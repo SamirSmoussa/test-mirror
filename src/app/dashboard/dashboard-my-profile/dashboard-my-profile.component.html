@@ -1,0 +1,124 @@
+<div class="p-4 sm:p-6 lg:p-8 bg-white rounded-lg shadow-dashboard-card">
+  <!-- <p>{{user?.username}}</p>
+      <p>{{user?.isActive}}</p> -->
+  <div class="flex flex-row justify-between">
+    <div class="flex items-center mb-6">
+      <div
+        class="flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-gray-200 font-medium text-2xl text-gray-700">
+        {{ accountService.getInitialsFirstTwoLetters(editUserForm.get("firstName")?.value) }}
+      </div>
+
+      <div class="ms-4">
+        <div class="font-semibold text-2xl capitalize text-gray-900">
+          {{ user?.firstName }} {{ user?.lastName }}
+        </div>
+        <div class="mt-0 text-gray-500">{{ user?.username }}</div>
+      </div>
+    </div>
+    <div>
+      <div
+        *ngIf="user?.accountType == 'Business'"
+        class="bg-BG-Brand-2 text-blue-main py-1 px-3 rounded-lg">
+        {{ user?.accountType }}
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="editUserForm" (ngSubmit)="saveUser()">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(editUserForm.get('username'))"
+        [label]="en == 'en' ? 'National ID / Iqama' : 'الهوية الوطنية / الإقامة'"
+        [placeholder]="''"></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(editUserForm.get('firstName'))"
+        [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+        [placeholder]="
+          en == 'en' ? 'Enter first name' : 'أدخل الاسم الأول'
+        "></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(editUserForm.get('lastName'))"
+        [label]="en == 'en' ? 'Last Name' : 'الاسم الأخير'"
+        [placeholder]="
+          en == 'en' ? 'Enter last name' : 'أدخل الاسم الأخير'
+        "></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'email'"
+        [formControl]="$any(editUserForm.get('email'))"
+        [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+        [placeholder]="
+          en == 'en' ? 'Enter email' : 'أدخل البريد الإلكتروني'
+        "></app-text-input-modern>
+      <!-- <app-text-input-modern
+        [type]="'tel'"
+        [formControl]="$any(editUserForm.get('phoneNumber'))"
+        [label]="en == 'en' ? 'Phone Number' : 'رقم الهاتف'"
+        [placeholder]="en == 'en' ? '05********' : '05********'"
+      ></app-text-input-modern> -->
+      <app-text-input-modern-2
+        [formControl]="$any(editUserForm.get('phoneNumber'))"
+        [type]="'tel'"
+        [label]="en == 'en' ? 'Phone Number' : 'رقم الهاتف'"
+        [placeholder]="en == 'en' ? '05xxxxxxxx' : '05xxxxxxxx'"
+        [startsWith]="'05'"
+        [exactLength]="10"
+        [isNumericOnly]="true"
+        [isRequired]="false"></app-text-input-modern-2>
+      <app-text-input-modern
+        [type]="'date'"
+        [formControl]="$any(editUserForm.get('dateOfBirth'))"
+        [label]="en == 'en' ? 'Date of Birth' : 'تاريخ الميلاد'"
+        [placeholder]="en == 'en' ? 'YYYY-MM-DD' : 'YYYY-MM-DD'"></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(editUserForm.get('country'))"
+        [label]="en == 'en' ? 'Country' : 'الدولة'"
+        [placeholder]="
+          en == 'en' ? 'Saudi Arabia' : 'المملكة العربية السعودية'
+        "></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(editUserForm.get('city'))"
+        [label]="en == 'en' ? 'City' : 'المدينة'"
+        [placeholder]="en == 'en' ? 'Riyadh' : 'الرياض'"></app-text-input-modern>
+
+      <div class="md:col-span-2">
+        <button
+          type="submit"
+          [disabled]="!editUserForm.valid || !editUserForm.dirty"
+          class="flex justify-center disabled:opacity-50 items-center w-full rounded-md bg-[--Blue] text-white py-2 px-4 shadow-custom-md disabled:shadow-none hover:bg-[#0967D2] transition-all duration-200 ease-in-out">
+          {{ en == "en" ? "Save" : "حفظ" }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div
+  *ngIf="user?.accountType == 'Business'"
+  class="p-4 sm:p-6 lg:p-8 bg-white rounded-lg shadow-dashboard-card mt-6">
+  <h1 class="text-lg font-semibold leading-6 text-primary mb-6">
+    {{ en == "en" ? "Companies" : "الشركات" }}
+  </h1>
+  <div class="grid gap-4" *ngFor="let company of user?.companies">
+    <div
+      [routerLink]="['/dashboard/establishment/view', company.id]"
+      class="bg-gray-50 ring-1 ring-gray-200 place-items-center px-5 py-5 rounded-lg flex w-full max-w-md mb-3 hover:shadow-custom-purple transition-all duration-200 ease-in-out cursor-pointer">
+      <div
+        class="flex-shrink-0 flex items-center justify-center h-14 w-14 rounded-full bg-gray-200 font-medium text-base text-gray-700">
+        {{ accountService.getInitialsFirstTwoLetters(company?.companyNameEnglish!) }}
+      </div>
+      <div class="ms-4">
+        <div class="font-semibold lg:font-semibold text-sm lg:text-base capitalize text-gray-900">
+          {{ company?.companyNameEnglish }}
+        </div>
+        <div class="mt-0 text-gray-500">
+          {{ company?.commercialRegisterNumber }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

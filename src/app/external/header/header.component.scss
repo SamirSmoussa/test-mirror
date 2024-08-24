@@ -1,0 +1,75 @@
+.language-icon {
+  background: linear-gradient(
+      0deg,
+      rgba(94, 94, 94, 0.18) 0%,
+      rgba(94, 94, 94, 0.18) 100%
+    ),
+    rgba(255, 255, 255, 0.06);
+  background-blend-mode: color-dodge, lighten;
+}
+.main-header .overlay,
+.dropdown-menu {
+  border: 1px solid var(--Windows-Glass);
+  background: var(--Windows-Glass);
+  // mix-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+}
+.dropdown-menu {
+  transition: all 0.3s ease-in-out;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+}
+
+.dropdown-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+.header-icon-menu a {
+  position: relative;
+}
+.header-icon-menu a.active {
+  opacity: 1;
+}
+.header-icon-menu a::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  top: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.35s;
+}
+.header-icon-menu a.active::after,
+.header-icon-menu a:hover::after {
+  opacity: 1;
+}
+.dropdown-menu {
+  width: 99%;
+}
+.dropdown-menu.active {
+  scrollbar-width: none !important;
+  width: 100%;
+}
+@media (min-width: 1024px) and (max-width: 1250px) {
+  header {
+    padding-left: 31px;
+    padding-right: 31px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .header-icon-menu {
+    display: none;
+  }
+}
+@media (max-width: 1024px) {
+  .platform-btn {
+    display: none;
+  }
+}

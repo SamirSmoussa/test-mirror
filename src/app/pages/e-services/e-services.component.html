@@ -1,0 +1,98 @@
+<div class="hero-banner relative h-[400px]">
+  <div class="bg-black h-full w-full absolute top-0 left-0 z-0">
+    <div class="overlay absolute top-0 left-0 right-0 bottom-0 z-[1] pointer-events-none"></div>
+    <!-- <video src="../../../assets/Default/bg-video.mp4" autoplay infinte class="w-full h-full object-cover"></video> -->
+    <video
+      class="animate-fade w-full h-full object-cover opacity-100"
+      preload="metadata"
+      autoplay
+      muted
+      loop
+      playsInline
+      [playsInline]="true"
+      [preload]="true"
+      [autoplay]="true"
+      [muted]="true"
+      [loop]="true"
+    >
+      <source src="https://swcc-cdn.swcc.gov.sa/1920X1080.mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="flex justify-center items-end h-full w-full relative pt-[110px] pb-[50px] z-[3]">
+    <div class="w-full flex flex-col items-center justify-center h-full">
+      <div class="flex max-w-[680px] w-11/12 sm:items-center justify-center h-full flex-col">
+        <h1
+          class="text-white text-center text-[28px] sm:block sm:h-auto flex items-center justify-center flex-col sm:text-[38px] font-light leading-[56px]"
+        >
+          {{ en == "en" ? "Electronic Services" : "الخدمات الإلكترونية" }}
+        </h1>
+        <div class="flex gap-[13.5px] justify-center items-center">
+          <p class="text-[13px] text-white opacity-70 leading-[18px] cursor-pointer" routerLink="/">
+            {{ en == "en" ? "Home" : "الرئيسية" }}
+          </p>
+          <p class="text-[13px] leading-[18px] right-arrow">
+            <img src="../../../assets/dashboard/menutab-icon/right-arrow.svg" alt="rightArrow" />
+          </p>
+          <p class="text-[13px] text-white opacity-95 leading-[18px] cursor-pointer">
+            {{ en == "en" ? "E-Services" : "الخدمات الإلكترونية" }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="px-[28px] sm:px-[31px] tablist lg:px-0 relative -mt-[20px]">
+  <div
+    class="w-full max-w-[1250px] mx-auto bg-[#fff] flex justify-between items-center px-[12px] sevices-tab-bar shadow-[0px 2px 8px 0px rgba(47,43,61,0.12)] rounded-[6px] pt-[3px]"
+  >
+    <div class="flex sm:gap-[12px]">
+      @for (item of menuTab; track $index) {
+      <button
+        class="flex px-2 sm:px-[15px] tab-btn py-[6px] h-[68px] items-center gap-1"
+        (click)="filterServiceData(item.title)"
+        [class.active]="selctedType === item.title"
+      >
+        <img [src]="item.imagePath" [alt]="item.alt" class="hidden sm:block w-[22px] h-[22px]" />
+        <span class="text-[13px] sm:text-[15px] text-[#113482] font-normal items-center leading-[22px]">
+          {{ item.title }}
+        </span>
+      </button>
+      }
+    </div>
+    <div class="relative mb-[3px] hidden sm:block">
+      <input
+        type="text"
+        placeholder="Search for a service"
+        class="ps-[40px] py-[7px] pr-[14px] rounded-[6px] opacity-90 border-[#2F2B3D38] text-[15px] font-normal leading-[24px]"
+        (input)="onSearch($event)"
+      />
+      <img
+        class="absolute top-1/2 -translate-y-1/2 left-[14px] w-[16px] h-[16px]"
+        src="../../../assets/dashboard/menutab-icon/search.svg"
+        alt="search"
+      />
+    </div>
+    <div class="mobile-search flex mb-[3px] sm:hidden w-[35px] items-center justify-center h-[35px] rounded-full">
+      <img class="w-[16px] h-[16px]" src="../../../assets/dashboard/menutab-icon/search.svg" alt="search" />
+    </div>
+  </div>
+</div>
+<div class="px-[28px] sm:px-[31px] service_main lg:px-0 mt-[43px]">
+  <div class="w-full max-w-[1250px] mx-auto flex justify-between items-center">
+    <div class="grid sm:grid-cols-1 md:grid-cols-2 pb-[68px] sm:pb-[76px] lg:pb-[85px] w-full lg:grid-cols-4 gap-10">
+      @for (service of filterdService; track $index) {
+      <div
+        class="flex gap-6 bg-white service_card cursor-pointer p-8 rounded-md justify-center items-center text-center flex-col"
+        (click)="navigateToServiceDetails(service.id)"
+      >
+        <img [src]="service.imgSrc" alt="service img" class="h-[67.25px] w-[73.27px]" />
+        <p class="font-normal leading-[22px] text-[15px]">
+          {{ en == "en" ? service.serviceTitle : service.serviceTitleAr }}
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

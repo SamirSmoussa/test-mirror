@@ -1,0 +1,40 @@
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { provideClientHydration } from '@angular/platform-browser';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideToastr } from 'ngx-toastr';
+import { GALLERY_CONFIG, GalleryConfig } from 'ng-gallery';
+
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { errorInterceptor } from './_shared/_interceptors/error.interceptor';
+import { jwtInterceptor } from './_shared/_interceptors/jwt.interceptor';
+import { loadingInterceptor } from './_shared/_interceptors/loading.interceptor';
+import { RECAPTCHA_V3_SITE_KEY, RecaptchaLoaderService, ReCaptchaV3Service } from 'ng-recaptcha-2';
+import { environment } from '../environments/environment';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    {
+      provide: GALLERY_CONFIG,
+      useValue: {
+        autoHeight: true,
+        imageSize: 'cover',
+      } as GalleryConfig,
+    },
+    {
+      provide: RECAPTCHA_V3_SITE_KEY,
+      useValue: environment.recaptchaSiteKey,
+    },
+    ReCaptchaV3Service,
+    RecaptchaLoaderService,
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideClientHydration(),
+    provideHttpClient(withFetch(), withInterceptors([errorInterceptor, jwtInterceptor, loadingInterceptor])),
+    provideAnimations(),
+    provideToastr({ positionClass: 'toast-bottom-right' }),
+    provideAnimationsAsync(),
+  ],
+};

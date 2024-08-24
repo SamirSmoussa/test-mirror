@@ -1,0 +1,441 @@
+<!-- src/app/header/header.component.html -->
+<header class="bg-white shadow-md hidden">
+  <nav
+    class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
+    aria-label="Global"
+  >
+    <div class="flex items-center gap-x-12">
+      <a href="#" class="-m-1.5 p-1.5">
+        <span class="sr-only">{{ en == "en" ? "Your Company" : "شركتك" }}</span>
+        <img
+          class="h-8 w-auto"
+          src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+          alt=""
+        />
+      </a>
+      <div class="hidden lg:flex lg:gap-x-12">
+        <ng-container>
+          <a
+            *ngFor="let item of navigation"
+            [routerLink]="item.href"
+            routerLinkActive="text-blue-600"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="text-sm font-semibold leading-6"
+          >
+            {{ item.name }}
+          </a>
+        </ng-container>
+        <a
+          [routerLink]="['/dashboard/home']"
+          routerLinkActive="text-blue-600"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-sm font-semibold leading-6"
+        >
+          {{ en == "en" ? "Dashboard" : "لوحة التحكم" }}
+        </a>
+      </div>
+    </div>
+    <div class="flex lg:hidden">
+      <button
+        type="button"
+        class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+        (click)="toggleMobileMenu()"
+      >
+        <span class="sr-only">{{
+          en == "en" ? "Open main menu" : "افتح القائمة الرئيسية"
+        }}</span>
+        {{ en == "en" ? "Open" : "افتح" }}
+        <svg class="h-6 w-6" aria-hidden="true">
+          <use xlink:href="#bars3-icon"></use>
+        </svg>
+      </button>
+    </div>
+    <div class="hidden lg:flex gap-x-4 items-center">
+      <a
+        *ngIf="currentLang == 'en'"
+        rel="alternate"
+        hreflang="ar"
+        href="{{ changeLang('ar') }}"
+        class="font-medium text-base flex flex-row-reverse gap-2 justify-center items-center mb-1"
+      >
+        العربية
+      </a>
+      <a
+        *ngIf="currentLang == 'ar'"
+        rel="alternate"
+        hreflang="en"
+        href="{{ changeLang('en') }}"
+        class="font-semibold flex flex-row-reverse gap-2 justify-center items-center"
+      >
+        English
+      </a>
+      <form
+        #loginForm="ngForm"
+        (ngSubmit)="login()"
+        autocomplete="off"
+        class="flex gap-x-4 items-center"
+        *ngIf="!(accountService.currentUser$ | async)"
+      >
+        <input
+          name="username"
+          [(ngModel)]="model.username"
+          type="text"
+          placeholder="{{ en == 'en' ? 'Username' : 'اسم المستخدم' }}"
+          class="rounded-md px-3 py-2 text-sm border border-gray-300"
+        />
+        <input
+          name="password"
+          [(ngModel)]="model.password"
+          type="password"
+          placeholder="{{ en == 'en' ? 'Password' : 'كلمة المرور' }}"
+          class="rounded-md px-3 py-2 text-sm border border-gray-300"
+        />
+        <button
+          type="submit"
+          class="rounded-md bg-blue-600 text-white px-3 py-2 text-sm font-semibold leading-6"
+        >
+          {{ en == "en" ? "Log in" : "تسجيل الدخول" }}
+        </button>
+      </form>
+      <div
+        *ngIf="accountService.currentUser$ | async"
+        class="relative"
+        appClickOutside
+        (appClickOutside)="hideDropdown()"
+      >
+        <button
+          type="button"
+          class="rounded-md text-black px-3 py-2 text-sm font-semibold leading-6"
+          (click)="toggleDropdown()"
+        >
+          <div class="flex justify-center items-center gap-5">
+            <img
+              class="h-8 w-8 rounded-full"
+              src="{{ user?.photoUrl || './assets/user.png' }}"
+              alt=""
+            />
+            <p>
+              {{ en == "en" ? "Welcome" : "مرحبا" }} {{ user?.username }}
+              <span aria-hidden="true">&darr;</span>
+            </p>
+          </div>
+        </button>
+        <div
+          *ngIf="showDropdown"
+          class="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded-md shadow-lg z-20"
+        >
+          <a
+            routerLink="/user/edit"
+            class="cursor-pointer block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          >
+            {{ en == "en" ? "Edit Profile" : "تعديل الملف الشخصي" }}
+          </a>
+          <a
+            (click)="logout()"
+            class="cursor-pointer block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          >
+            {{ en == "en" ? "Logout" : "تسجيل الخروج" }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <ng-container *ngIf="mobileMenuOpen">
+    <div class="fixed inset-0 z-10 bg-gray-800 opacity-75"></div>
+    <div
+      class="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+    >
+      <div class="flex items-center justify-between">
+        <a href="#" class="-m-1.5 p-1.5">
+          <span class="sr-only">{{
+            en == "en" ? "Your Company" : "شركتك"
+          }}</span>
+          <img
+            class="h-8 w-auto"
+            src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+            alt=""
+          />
+        </a>
+        <button
+          type="button"
+          class="-m-2.5 rounded-md p-2.5 text-gray-700"
+          (click)="toggleMobileMenu()"
+        >
+          <span class="sr-only">{{
+            en == "en" ? "Close menu" : "إغلاق القائمة"
+          }}</span>
+          {{ en == "en" ? "Close" : "إغلاق" }}
+          <svg class="h-6 w-6" aria-hidden="true">
+            <use xlink:href="#xmark-icon"></use>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-6 flow-root">
+        <div class="-my-6 divide-y divide-gray-500/10">
+          <div
+            *ngIf="accountService.currentUser$ | async"
+            class="space-y-2 py-6"
+          >
+            <a
+              *ngFor="let item of navigation"
+              [href]="item.href"
+              class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+            >
+              {{ item.name }}
+            </a>
+          </div>
+          <div class="py-6">
+            <form
+              #loginForm="ngForm"
+              (ngSubmit)="login()"
+              autocomplete="off"
+              class="flex flex-col gap-y-4"
+              *ngIf="!(accountService.currentUser$ | async)"
+            >
+              <input
+                name="username"
+                [(ngModel)]="model.username"
+                type="text"
+                placeholder="{{ en == 'en' ? 'Username' : 'اسم المستخدم' }}"
+                class="rounded-md px-3 py-2 text-base border border-gray-300"
+              />
+              <input
+                name="password"
+                [(ngModel)]="model.password"
+                type="password"
+                placeholder="{{ en == 'en' ? 'Password' : 'كلمة المرور' }}"
+                class="rounded-md px-3 py-2 text-base border border-gray-300"
+              />
+              <button
+                type="submit"
+                class="rounded-md bg-blue-600 text-white px-3 py-2 text-base font-semibold leading-7"
+              >
+                {{ en == "en" ? "Log in" : "تسجيل الدخول" }}
+              </button>
+            </form>
+            <div
+              *ngIf="accountService.currentUser$ | async"
+              class="relative mt-4"
+              appClickOutside
+              (appClickOutside)="hideDropdown()"
+            >
+              <button
+                type="button"
+                class="rounded-md bg-blue-600 text-white px-3 py-2 text-sm font-semibold leading-6"
+                (click)="toggleDropdown()"
+              >
+                {{ en == "en" ? "Dropdown" : "قائمة منسدلة" }}
+                <span aria-hidden="true">&darr;</span>
+              </button>
+              <div
+                *ngIf="showDropdown"
+                class="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded-md shadow-lg z-20"
+              >
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  {{ en == "en" ? "Profile" : "الملف الشخصي" }}
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  {{ en == "en" ? "Settings" : "الإعدادات" }}
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  {{ en == "en" ? "Logout" : "تسجيل الخروج" }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</header>
+
+<!-- test-task-header -->
+<header
+  class="absolute left-1/2 -translate-x-1/2 top-[39px] lg:top-[21px] px-[28px] sm:px-[31px] lg:px-0 z-20 w-full main-header max-w-[1250px] mx-auto"
+>
+  <div
+    class="overlay w-full flex items-center justify-between rounded-md p-3 sm:px-8 sm:py-[17px]"
+  >
+    <div class="flex items-center gap-2 sm:gap-[22px]">
+      <a href="#" class="flex">
+        <img
+          class="mobile-logo block w-9 h-9 object-contain sm:hidden"
+          src="../../../assets/logos/swa-logo-plain.svg"
+          alt="logo"
+        />
+        <img
+          src="../../../assets/logos/swa-logo-side-white-en.svg"
+          class="desktop-logo hidden sm:block w-[145px] object-contain"
+          alt=""
+        />
+      </a>
+      <img
+        src="../../../assets/logos/saudi-vision-2030.svg.svg"
+        alt="saudi-vision-2030"
+        class="w-14 h-auto object-contain"
+      />
+    </div>
+    <div class="header-icon-menu flex items-center justify-between w-[460px]">
+      @for (tab of navigationTab; track $index) {
+      <a
+        class="flex flex-col items-center gap-1 opacity-60 transition-all hover:opacity-100 cursor-pointer"
+        (click)="setActiveTab(tab.href)"
+        [class.active]="activeTab === tab.href"
+      >
+        <img [src]="tab.logoSrc" [alt]="tab.name" class="w-6 h-6" />
+        <span
+          class="text-[15px] text-[#fff] font-normal items-center leading-[22px]"
+          >{{ tab.name }}</span
+        >
+      </a>
+      }
+    </div>
+    <div class="flex items-center justify-end gap-2">
+      <button
+        routerLink="/auth/login"
+        class="bg-white rounded-[6px] px-5 py-[7px] flex items-center gap-2 platform-btn"
+      >
+        <span
+          class="text-[13px] font-normal leading-[18px] tracking-[0.4px] text-black"
+          >{{ en == "en" ? "Business Platform" : "منصة الأعمال" }}</span
+        >
+        <img
+          src="../../../assets/dashboard/header-icons/external-link.svg.svg"
+          alt="link"
+          class="w-3 h-3"
+        />
+      </button>
+      <button class="language-icon px-[13px] py-[5px] rounded-md">
+        <img
+          src="../../../assets/dashboard/header-icons/language-test.svg"
+          alt="language"
+          class="w-[22px] h-[22px]"
+        />
+      </button>
+      <button class="py-[5px] pl-3" (click)="toggleMenu()">
+        <img
+          src="../../../assets/dashboard/header-icons/menu.svg.svg"
+          alt="menu"
+        />
+      </button>
+    </div>
+  </div>
+  <div
+    class="dropdown-menu flex-col flex gap-5 sm:gap-12 md:max-w-[600px] md:h-[calc(100svh-100px)] md:max-h-[753px] overflow-y-auto md:w-[95%] fixed sm:absolute z-20 rounded-md top-[-39px] md:left-[unset] left-0 w-full h-svh md:-top-[0px] p-6 md:p-8 md:right-[0px]"
+    [class.active]="isActiveToggleMenu"
+  >
+    <div class="flex justify-end sticky top-0">
+      <button (click)="toggleMenu()">
+        <img
+          src="../../../assets/dashboard/header-icons/close-circle.svg"
+          alt="close"
+          class="w-10 h-10"
+        />
+      </button>
+    </div>
+    <div class="toggle-menu flex flex-col gap-8 items-center">
+      @for (tab of navigationTab; track $index) {
+      <a
+        [routerLink]="tab.href"
+        (click)="toggleMenu()"
+        class="text-lg font-medium leading-[20px] text-[--toggle-menu] opacity-60 hover:opacity-100 hover:text-[24px] duration-300 transition-all"
+      >
+        {{ tab.name }}
+      </a>
+      }
+      <a
+        href="#"
+        class="text-lg font-medium leading-[20px] text-[--toggle-menu] opacity-60 hover:opacity-100 hover:text-[24px] duration-300 transition-all"
+      >
+        {{ en == "en" ? "SWA in Numbers" : "مؤسسة SWA بالأرقام" }}
+      </a>
+      <a
+        href="#"
+        class="text-lg font-medium leading-[20px] text-[--toggle-menu] opacity-60 hover:opacity-100 hover:text-[24px] duration-300 transition-all"
+      >
+        {{ en == "en" ? "Knowledge base" : "قاعدة المعرفة" }}
+      </a>
+      <a
+        href="#"
+        class="text-lg font-medium leading-[20px] text-[--toggle-menu] opacity-60 hover:opacity-100 hover:text-[24px] duration-300 transition-all"
+      >
+        {{ en == "en" ? "Join us" : "انضم إلينا" }}
+      </a>
+    </div>
+    <div class="mt-auto md:mt-0">
+      <ul class="flex justify-center items-center gap-10 pt-12 pb-8">
+        <li>
+          <a href="#"
+            ><img
+              src="../../../assets/dashboard/header-icons/facebook.svg"
+              alt=""
+              class="w-6 h-6 object-contain"
+          /></a>
+        </li>
+        <li>
+          <a href="#"
+            ><img
+              src="../../../assets/dashboard/header-icons/Ig.svg"
+              alt=""
+              class="w-6 h-6 object-contain"
+          /></a>
+        </li>
+        <li>
+          <a href="#"
+            ><img
+              src="../../../assets/dashboard/header-icons/X.svg"
+              alt=""
+              class="w-6 h-6 object-contain"
+          /></a>
+        </li>
+        <li>
+          <a href="#"
+            ><img
+              src="../../../assets/dashboard/header-icons/youtube.svg"
+              alt=""
+              class="w-8 object-contain"
+          /></a>
+        </li>
+      </ul>
+      <p
+        class="text-center text-[13px] font-normal pb-[11px] text-[rgba(255,255,255,0.66)]"
+      >
+        © 2024 SWA ,
+        {{ en == "en" ? "Designed and Developed by" : "تصميم وتطوير بواسطة" }}
+        <span class="text-[#fff]">ATIT</span>
+      </p>
+      <ul class="flex items-center justify-center gap-4">
+        <li>
+          <a
+            href="#"
+            class="text-[13px] font-normal text-[rgba(255,255,255,0.55)]"
+            >{{ en == "en" ? "License" : "الترخيص" }}</a
+          >
+        </li>
+        <li>
+          <a
+            href="#"
+            class="text-[13px] font-normal text-[rgba(255,255,255,0.55)]"
+            >{{ en == "en" ? "Terms" : "الشروط" }}</a
+          >
+        </li>
+        <li>
+          <a
+            href="#"
+            class="text-[13px] font-normal text-[rgba(255,255,255,0.55)]"
+            >{{ en == "en" ? "Support" : "الدعم" }}</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="book">
+<path id="Path" d="M3.86401 19C6.64862 17.3923 10.0794 17.3923 12.864 19C15.6486 17.3923 19.0794 17.3923 21.864 19" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Path_2" d="M3.86401 6C6.64862 4.3923 10.0794 4.3923 12.864 6C15.6486 4.3923 19.0794 4.3923 21.864 6" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Path_3" d="M3.86401 6V19" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Path_4" d="M12.864 6V19" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Path_5" d="M21.864 6V19" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

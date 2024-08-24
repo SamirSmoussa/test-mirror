@@ -1,0 +1,558 @@
+<form [formGroup]="companyForm" (ngSubmit)="submit()">
+  <div class="flex gap-3 place-items-center">
+    <div
+      class="p-2 rounded-lg transition-all duration-300 ease-in-out"
+      [ngClass]="{
+        'bg-blue-main text-white shadow-custom-purple': true,
+        'bg-primary-color/10 text-primary-color/90': false
+      }">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none">
+        <rect
+          x="2.75"
+          y="3.66699"
+          width="16.5"
+          height="14.6667"
+          rx="3"
+          stroke="currentColor"
+          stroke-opacity="0.9"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle
+          cx="8.25008"
+          cy="9.16634"
+          r="1.83333"
+          stroke="currentColor"
+          stroke-opacity="0.9"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M13.75 7.33333H15.5833"
+          stroke="currentColor"
+          stroke-opacity="0.9"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M13.75 11.0003H15.5833"
+          stroke="currentColor"
+          stroke-opacity="0.9"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M6.41675 14.6663H15.5834"
+          stroke="currentColor"
+          stroke-opacity="0.9"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div class="flex flex-col">
+      <p class="text-[15px] font-semibold text-primary-color/90">
+        {{ en == "en" ? "Establishment Information" : "معلومات المنشأة" }}
+      </p>
+      <p class="text-[13px] font-normal text-primary-color/70">
+        {{ en == "en" ? "Provide Establishment Details" : "ادخل تفاصيل المنشأة" }}
+      </p>
+    </div>
+  </div>
+  <!-- <h4 class="dashboard-h4-heading">
+      {{ en == "en" ? "Establishment Information" : "معلومات الشركة" }}
+    </h4>
+    <p class="dashboard-p">
+      {{ en == "en" ? "Provide Establishment Details" : "ادخل تفاصيل الشركة" }}
+    </p> -->
+
+  <hr class="my-6" />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        *ngIf="isViewMode"
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('establishmentType'))"
+        [label]="en == 'en' ? 'Establishment Type' : 'نوع المنشأة'"
+        [placeholder]="en == 'en' ? 'Establishment Type' : 'نوع المنشأة'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+      <app-dropdown-input
+        *ngIf="!isViewMode"
+        [formControl]="$any(companyForm.get('establishmentType'))"
+        [label]="en == 'en' ? 'Establishment Type' : 'نوع المنشأة'"
+        [placeholder]="en == 'en' ? 'Establishment Type' : 'نوع المنشأة'"
+        [options]="establishmentTypes"
+        [isRequired]="true"></app-dropdown-input>
+    </div>
+
+    <div class="col-span-1"></div>
+
+    <hr class="col-span-1 md:col-span-2 mt-3 mb-3" />
+
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('companyName'))"
+        [label]="en == 'en' ? 'Establishment Name (Arabic)' : 'اسم المنشأة'"
+        [placeholder]="en == 'en' ? 'Establishment Name (Arabic)' : 'اسم المنشأة'"
+        [isArabicOnly]="true"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('companyNameEnglish'))"
+        [label]="en == 'en' ? 'Establishment Name (English)' : 'اسم المنشأة (بالإنجليزية)'"
+        [placeholder]="en == 'en' ? 'Establishment Name (English)' : 'اسم المنشأة (بالإنجليزية)'"
+        [isEnglishOnly]="true"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('legalForm'))"
+        [label]="en == 'en' ? 'Establishment\'s Legal Form (Arabic)' : 'النموذج القانوني للمنشأة'"
+        [placeholder]="en == 'en' ? 'شركة فردية' : 'شركة فردية'"
+        [isArabicOnly]="true"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('legalFormEnglish'))"
+        [label]="
+          en == 'en'
+            ? 'Establishment\'s Legal Form (English)'
+            : 'النموذج القانوني للمنشأة (بالإنجليزية)'
+        "
+        [placeholder]="en == 'en' ? 'Sole Proprietorship' : 'Sole Proprietorship'"
+        [isEnglishOnly]="true"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        *ngIf="isViewMode"
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('memberType'))"
+        [label]="en == 'en' ? 'Member Type' : 'نوع عضوية المفوض'"
+        [placeholder]="en == 'en' ? 'Member Type' : 'نوع عضوية المفوض'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+      <app-dropdown-input
+        *ngIf="!isViewMode"
+        formControlName="memberType"
+        [label]="en == 'en' ? 'Member Type' : 'نوع عضوية المفوض'"
+        [options]="memberTypes"
+        [isRequired]="true"
+        [placeholder]="en == 'en' ? 'Member Type' : 'نوع عضوية المفوض'"></app-dropdown-input>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('capital'))"
+        [label]="en == 'en' ? 'Capital' : 'رأس المال'"
+        [isNumericOnly]="true"
+        [isRequired]="!isGovernment"
+        [placeholder]="en == 'en' ? '5000000' : '5000000'"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('headOfficeAddress'))"
+        [label]="en == 'en' ? 'Head Office Address' : 'عنوان المكتب الرئيسي'"
+        [placeholder]="en == 'en' ? '123 Olaya St., Riyadh 12345' : '123 Olaya St., Riyadh 12345'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('nationalAddress'))"
+        [label]="en == 'en' ? 'National Address' : 'العنوان الوطني'"
+        [placeholder]="en == 'en' ? 'RRRD2929' : 'RRRD2929'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <!-- <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('commercialRegisterNumber'))"
+        [label]="en == 'en' ? 'Commercial Register Number' : 'رقم السجل التجاري'"
+        [placeholder]="en == 'en' ? 'Commercial Register Number' : 'رقم السجل التجاري'"
+        [isDisabled]="isViewMode"></app-text-input-modern> -->
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('commercialRegisterNumber'))"
+        [label]="en == 'en' ? 'Establishment\'s Unified Number' : 'الرقم الموحدة للمنشأة'"
+        [placeholder]="en == 'en' ? '700*******' : '700*******'"
+        type="numeric"
+        [startsWith]="'700'"
+        [exactLength]="10"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'date'"
+        [formControl]="$any(companyForm.get('commercialRegisterEntryDate'))"
+        [label]="en == 'en' ? 'Establishment\'s Start Date' : 'تاريخ تأسيس المنشأة'"
+        [placeholder]="en == 'en' ? 'Establishment Start Date' : 'تاريخ تأسيس المنشأة'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+
+    <!-- <div class="col-span-1"></div> -->
+
+    <!-- File Inputs with Dropzone COMPONENT -->
+    <div class="col-span-1">
+      <app-file-dropzone
+        [isEditMode]="!isViewMode"
+        *ngIf="!company?.company?.commercialRegisterCertificate"
+        [control]="$any(companyForm.get('commercialRegisterCertificate'))"
+        [label]="en == 'en' ? 'Upload Commercial Register Certificate' : 'شهادة السجل التجاري'"
+        [maxFileSize]="2 * 1024 * 1024"
+        [allowedExtensions]="['pdf', 'jpg', 'png']"></app-file-dropzone>
+
+      <!-- <app-file-display
+        *ngIf="company?.company?.commercialRegisterCertificate"
+        [fileName]="company?.company?.commercialRegisterCertificate!"
+        [companyId]="company!.company.id"
+        [label]="en == 'en' ? 'Upload Commercial Register Certificate' : 'شهادة السجل التجاري'"
+        [isEditMode]="isEditMode"
+        (delete)="deleteFile('CommercialRegisterCertificate')"
+        (view)="viewFile(company!.company.id, company!.company!.commercialRegisterCertificate!)"
+        (download)="
+          downloadFile(company!.company.id, company!.company!.commercialRegisterCertificate!)
+        "
+        (openInPopup)="
+          openInPopup(company!.company.id, company!.company!.commercialRegisterCertificate!)
+        "></app-file-display> -->
+
+      <app-file-display
+        *ngIf="company?.company?.commercialRegisterCertificate"
+        [fileName]="company?.company?.commercialRegisterCertificate!"
+        [companyId]="company!.company.id"
+        [label]="en == 'en' ? 'Upload Commercial Register Certificate' : 'شهادة السجل التجاري'"
+        [isEditMode]="isEditMode"
+        (delete)="deleteFile('CommercialRegisterCertificate')"
+        (fileAction)="handleFileAction($event, company!.company.id)"></app-file-display>
+    </div>
+
+    <!-- Ownership Structure And Shares -->
+    <div class="col-span-1">
+      <app-file-dropzone
+        [isEditMode]="!isViewMode"
+        *ngIf="!company?.company?.ownershipStructureAndShares"
+        [control]="$any(companyForm.get('ownershipStructureAndShares'))"
+        [label]="en == 'en' ? 'Upload Ownership Structure' : 'هيكل الملكية'"
+        [maxFileSize]="2 * 1024 * 1024"
+        [allowedExtensions]="['pdf', 'jpg', 'png']"></app-file-dropzone>
+
+      <app-file-display
+        *ngIf="company?.company?.ownershipStructureAndShares"
+        [fileName]="company?.company?.ownershipStructureAndShares!"
+        [companyId]="company!.company.id"
+        [label]="en == 'en' ? 'Upload Ownership Structure' : 'هيكل الملكية'"
+        [isEditMode]="isEditMode"
+        (delete)="deleteFile('OwnershipStructureAndShares')"
+        (fileAction)="handleFileAction($event, company!.company.id)"></app-file-display>
+    </div>
+
+    <!-- Authority Issued Permit -->
+    <div class="col-span-1">
+      <app-file-dropzone
+        [isEditMode]="!isViewMode"
+        *ngIf="!company?.company?.authorityIssuedPermit"
+        [control]="$any(companyForm.get('authorityIssuedPermit'))"
+        [label]="en == 'en' ? 'Upload Previous Issued Permit' : 'تصريح سابق إن وجد'"
+        [maxFileSize]="2 * 1024 * 1024"
+        [allowedExtensions]="['pdf', 'jpg', 'png']"></app-file-dropzone>
+
+      <app-file-display
+        *ngIf="company?.company?.authorityIssuedPermit"
+        [fileName]="company?.company?.authorityIssuedPermit!"
+        [companyId]="company!.company.id"
+        [label]="en == 'en' ? 'Upload Previous Issued Permit' : 'تصريح سابق إن وجد'"
+        [isEditMode]="isEditMode"
+        (delete)="deleteFile('AuthorityIssuedPermit')"
+        (fileAction)="handleFileAction($event, company!.company.id)"></app-file-display>
+    </div>
+
+    <!-- Delegation Letter -->
+    <div class="col-span-1">
+      <app-file-dropzone
+        [isEditMode]="!isViewMode"
+        *ngIf="!company?.company?.delegationLetter"
+        [control]="$any(companyForm.get('delegationLetter'))"
+        [label]="en == 'en' ? 'Upload Delegation Letter' : 'خطاب تفويض ضابط الاتصال'"
+        [maxFileSize]="2 * 1024 * 1024"
+        [allowedExtensions]="['pdf', 'jpg', 'png']"></app-file-dropzone>
+
+      <app-file-display
+        *ngIf="company?.company?.delegationLetter"
+        [fileName]="company?.company?.delegationLetter!"
+        [companyId]="company!.company.id"
+        [label]="en == 'en' ? 'Upload Delegation Letter' : 'خطاب تفويض ضابط الاتصال'"
+        [isEditMode]="isEditMode"
+        (delete)="deleteFile('DelegationLetter')"
+        (fileAction)="handleFileAction($event, company!.company.id)"></app-file-display>
+    </div>
+  </div>
+
+  <div class="flex gap-3 place-items-center mt-9">
+    <div
+      class="p-2 rounded-lg transition-all duration-300 ease-in-out"
+      [ngClass]="{
+        'bg-blue-main text-white shadow-custom-purple': true,
+        'bg-primary-color/10 text-primary-color/90': false
+      }">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none">
+        <ellipse
+          cx="10.9999"
+          cy="6.41667"
+          rx="3.66667"
+          ry="3.66667"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path
+          d="M5.5 19.25V17.4167C5.5 15.3916 7.14162 13.75 9.16667 13.75H12.8333C14.8584 13.75 16.5 15.3916 16.5 17.4167V19.25"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div class="flex flex-col">
+      <p class="text-[15px] font-semibold text-primary-color/90">
+        {{ en == "en" ? "Contact Information" : "معلومات ضابط الإتصال" }}
+      </p>
+      <p class="text-[13px] font-normal text-primary-color/70">
+        {{ en == "en" ? "Provide Contact Details" : "ادخل تفاصيل ضابط الإتصال" }}
+      </p>
+    </div>
+  </div>
+  <!-- <h4 class="dashboard-h4-heading mt-12">
+      {{ en == "en" ? "Contact Information" : "معلومات ضابط الإتصال" }}
+    </h4>
+    <p class="dashboard-p">
+      {{ en == "en" ? "Provide Contact Details" : "ادخل تفاصيل ضابط الإتصال" }}
+    </p> -->
+
+  <hr class="my-6" />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('fullName'))"
+        [label]="en == 'en' ? 'Full Name' : 'الاسم كامل'"
+        [placeholder]="en == 'en' ? 'Enter Full Name' : 'أدخل الاسم كامل'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+
+    <div class="col-span-1">
+      <!-- <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('mobileNumber'))"
+        [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+        [placeholder]="en == 'en' ? '05********' : '05********'"
+        [required]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern> -->
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('mobileNumber'))"
+        [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+        [placeholder]="en == 'en' ? '05********' : '05********'"
+        type="numeric"
+        [startsWith]="'05'"
+        [exactLength]="10"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+
+    <div class="col-span-1">
+      <!-- <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(companyForm.get('phoneNumber'))"
+        [label]="en == 'en' ? 'Phone Number' : 'رقم الهاتف'"
+        [placeholder]="en == 'en' ? '01********' : '01********'"
+        [required]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern> -->
+      <app-text-input-modern-2
+        [formControl]="$any(companyForm.get('phoneNumber'))"
+        [label]="en == 'en' ? 'Phone Number' : 'رقم الهاتف'"
+        [placeholder]="en == 'en' ? '01********' : '01********'"
+        type="numeric"
+        [startsWith]="'01'"
+        [exactLength]="10"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+
+    <div class="col-span-1">
+      <app-text-input-modern-2
+        [type]="'email'"
+        [formControl]="$any(companyForm.get('email'))"
+        [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+        [placeholder]="en == 'en' ? 'example@swa.gov.sa' : 'example@swa.gov.sa'"
+        [isRequired]="true"
+        [isDisabled]="isViewMode"></app-text-input-modern-2>
+    </div>
+  </div>
+
+  <ng-container *ngIf="!isViewMode">
+    <div class="flex gap-3 place-items-center mt-9">
+      <div
+        class="p-2 rounded-lg transition-all duration-300 ease-in-out"
+        [ngClass]="{
+          'bg-blue-main text-white shadow-custom-purple': true,
+          'bg-primary-color/10 text-primary-color/90': false
+        }">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none">
+          <path
+            d="M8.25 10.0833L11 12.8333L18.3333 5.5"
+            stroke="currentColor"
+            stroke-opacity="0.9"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path
+            d="M18.3334 11.0003V16.5003C18.3334 17.5128 17.5126 18.3337 16.5001 18.3337H5.50008C4.48756 18.3337 3.66675 17.5128 3.66675 16.5003V5.50033C3.66675 4.4878 4.48756 3.66699 5.50008 3.66699H13.7501"
+            stroke="currentColor"
+            stroke-opacity="0.9"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="flex flex-col">
+        <p class="text-[15px] font-semibold text-primary-color/90">
+          {{ en == "en" ? "Pledge" : "تعهد" }}
+        </p>
+        <p class="text-[13px] font-normal text-primary-color/70">
+          {{ en == "en" ? "Confirm your information" : "أكد البيانات المدخلة" }}
+        </p>
+      </div>
+    </div>
+
+    <!-- <h4 class="dashboard-h4-heading mt-12">
+      {{ en == "en" ? "Pledge and Confirmation" : "الإقرار والتعهد" }}
+    </h4>
+    <p class="dashboard-p">
+      {{
+        en == "en"
+          ? "Pledge and Confirmation of the validity of the information provided"
+          : "الإقرار والتعهد بصحة المعلومات المقدمة"
+      }}
+    </p> -->
+
+    <hr class="my-6" />
+
+    <fieldset>
+      <legend class="sr-only">
+        {{ en == "en" ? "Confirmation" : "التأكيد" }}
+      </legend>
+      <div class="relative flex items-start mt-0">
+        <div class="flex h-6 items-center">
+          <input
+            type="checkbox"
+            formControlName="confirmation"
+            class="h-4 w-4 rounded border-gray-300 text-blue-main focus:ring-0 focus:ring-offset-0" />
+        </div>
+        <div class="ms-3 text-sm leading-6">
+          <label for="confirmation" class="font-medium text-gray-900"></label>
+          <span id="confirmation" class="text-gray-500">
+            <span class="sr-only">{{ en == "en" ? "confirmation" : "التأكيد" }}</span>
+            {{
+              en == "en"
+                ? "I have confirmed my details and pledge that this data is correct."
+                : "أتعهد بأن جميع البيانات المدخلة صحيحة."
+            }}
+          </span>
+        </div>
+      </div>
+    </fieldset>
+
+    <button
+      type="submit"
+      [disabled]="!companyForm.valid"
+      (mouseenter)="check()"
+      [ngClass]="{ 'bg-warning-main': false }"
+      class="mt-9 disabled:opacity-50 disabled:shadow-none me-auto flex justify-center items-center rounded-md bg-[--Blue] text-white py-2 px-4 shadow-custom-md hover:bg-[#0967D2] transition-all duration-200 ease-in-out">
+      <!-- {{
+        en == "en"
+          ? isEditMode
+            ? "Update Establishment"
+            : "Add Establishment"
+          : isEditMode
+          ? "تحديث الشركة"
+          : "إضافة الشركة"
+      }} -->
+
+      {{
+        en == "en"
+          ? isEditMode
+            ? "Update for Review"
+            : "Submit for Review"
+          : isEditMode
+          ? "تحديث المعلومات للمراجعة"
+          : "إضافة المنشأة للمراجعة"
+      }}
+    </button>
+  </ng-container>
+</form>
+
+<!-- Status History Card -->
+<!-- <div class="mt-8 p-6 bg-white rounded-lg shadow-md" *ngIf="isEditMode && statusHistory.length > 0">
+  <h3 class="text-lg font-semibold mb-4">{{ en == "en" ? "Status History" : "سجل الحالة" }}</h3>
+  <ul class="space-y-4">
+    <li *ngFor="let history of statusHistory" class="border-b pb-2">
+      <p>
+        <strong>{{ en == "en" ? "Old Status" : "الحالة السابقة" }}:</strong> {{ getFriendlyStatus(history.oldStatus) }}
+      </p>
+      <p>
+        <strong>{{ en == "en" ? "New Status" : "الحالة الجديدة" }}:</strong> {{ getFriendlyStatus(history.newStatus) }}
+      </p>
+      <p>
+        <strong>{{ en == "en" ? "Comment" : "التعليق" }}:</strong> {{ history.comment }}
+      </p>
+      <p>
+        <strong>{{ en == "en" ? "Changed By" : "تم التغيير بواسطة" }}:</strong> {{ history.changedByUserName }}
+      </p>
+      <p>
+        <strong>{{ en == "en" ? "Changed At" : "تاريخ التغيير" }}:</strong> {{ history.changedAt | date : "medium" }}
+      </p>
+    </li>
+  </ul>
+</div> -->
+
+<!-- <div
+  *ngIf="showPopup"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white p-4 rounded-lg shadow-lg w-11/12 h-5/6">
+    <iframe [src]="popupUrl" class="w-full h-full"></iframe>
+    <button (click)="closePopup()" class="mt-4 px-4 py-2 bg-red-500 text-white rounded">
+      Close
+    </button>
+  </div>
+</div> -->

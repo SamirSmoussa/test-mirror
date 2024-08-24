@@ -1,0 +1,160 @@
+<!-- <div *ngIf="accountService.currentUser$ | async" class="space-y-2 py-6">
+  {{ en == "en" ? "Logged In" : "تسجيل الدخول" }}
+</div> -->
+
+<form *ngIf="step == 1" [formGroup]="loginForm" (ngSubmit)="requstOTP()">
+  <app-auth-card>
+    <div class="w-full">
+      <h1
+        class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-1">
+        {{ en == "en" ? "Log in to your account" : "تسجيل الدخول إلى حسابك" }}
+      </h1>
+      <p class="text-[13px] md:text-[15px] font-normal self-stretch text-[#2F2B3D] opacity-70">
+        {{
+          en == "en"
+            ? "Welcome back! Please enter your phone number."
+            : "مرحبًا بعودتك! يرجى إدخال رقم هاتفك."
+        }}
+      </p>
+    </div>
+    <div class="flex flex-col gap-5 w-full">
+      <!-- inputmode="numeric" -->
+
+      <app-text-input-modern
+        [type]="'text'"
+        [formControl]="$any(loginForm.get('phoneNumber'))"
+        [label]="en == 'en' ? 'Enter your Phone Number' : 'أدخل رقم هاتفك'"
+        [placeholder]="en == 'en' ? 'Phone Number' : 'رقم الهاتف'"></app-text-input-modern>
+      <app-text-input-modern
+        [type]="'password'"
+        [ViewPassword]="'passwordField'"
+        [formControl]="$any(loginForm.get('password'))"
+        [label]="en == 'en' ? 'Enter your password' : 'أدخل كلمة المرور الخاصة بك'"
+        [placeholder]="en == 'en' ? '············' : '············'"></app-text-input-modern>
+
+      <div class="flex items-center justify-between">
+        <fieldset>
+          <legend class="sr-only">Confirmation</legend>
+          <!-- <div class="relative flex items-start ">
+                        <div class="flex h-6 items-center">
+                            <input type="checkbox"
+                                class="h-4 w-4 rounded border-gray-300 text-blue-main focus:ring-0 focus:ring-offset-0">
+                        </div>
+                        <div class="ml-3 text-sm leading-6">
+                            <label for="comments" class="font-medium text-gray-900"></label>
+                            <span id="comments-description" class="text-primary"><span class="sr-only">confirmation
+                                </span> Remember Me </span>
+                        </div>
+                    </div> -->
+        </fieldset>
+        <!-- <div class="forgot-password">
+                    <a routerLink="#" class="text-[#0A84FF] text-sm">Forgot Password?</a>
+                </div> -->
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="!loginForm.valid"
+        class="flex flex-col justify-center disabled:opacity-50 items-center self-stretch rounded-md bg-[--Blue] text-white py-2 px-4 shadow-custom-md hover:bg-[#0967D2] transition-all duration-200 ease-in-out">
+        {{ en == "en" ? "Login" : "تسجيل الدخول" }}
+      </button>
+    </div>
+
+    <!-- <h2
+      class="text-[13px] md:text-[15px] text-center font-normal self-stretch text-[#2F2B3DB2]"
+    >
+      {{ en == "en" ? "Forgot Your Password ?" : "هل نسيت كلمة المرور ؟" }}
+      <a href="#" class="text-[#0A84FF] ps-1">{{
+        en == "en" ? "Reset Password" : "استعادة رقم المرور"
+      }}</a>
+    </h2> -->
+
+    <h2 class="text-[13px] md:text-[15px] text-center font-normal self-stretch text-[#2F2B3DB2]">
+      {{ en == "en" ? "Don't have an account?" : "ليس لديك حساب؟" }}
+      <a [routerLink]="['/auth', 'register']" class="text-[#0A84FF] ps-1">
+        {{ en == "en" ? "Create Account" : "إنشاء حساب" }}
+      </a>
+
+      <!-- <a [routerLink]="['/auth', 'register']" class="text-[#0A84FF] ps-1">{{
+  en == "en" ? "Create Account" : "إنشاء حساب"
+}}</a> -->
+    </h2>
+  </app-auth-card>
+</form>
+
+<!-- (ngSubmit)="loginWithPhoneNumberAndCode()" -->
+<form *ngIf="step == 2" [formGroup]="otpForm">
+  <app-auth-card>
+    <div class="flex flex-col">
+      <h1 class="text-xl font-normal self-stretch text-[#2F2B3D] opacity-90">
+        {{ en == "en" ? "Two-Step Verification" : "التحقق بخطوتين" }}
+      </h1>
+      <p class="text-[13px] md:text-[15px] font-normal self-stretch text-[#2F2B3D] opacity-70">
+        {{
+          en == "en"
+            ? "We sent a verification code to your mobile. Enter the code from the mobile in the field below."
+            : "لقد قمنا بإرسال رمز التحقق إلى هاتفك المحمول. يُرجى إدخال الرمز في الحقل أدناه."
+        }}
+      </p>
+      <p class="text-[13px] md:text-[15px] font-medium self-stretch text-[#2F2B3D] opacity-90">
+        ******{{ getLastFourDigits() }}
+      </p>
+    </div>
+    <div class="flex flex-col gap-4 w-full" dir="ltr">
+      <div class="flex flex-row items-center justify-between mx-auto w-full">
+        <div class="w-10 md:w-12 h-12" *ngFor="let otpControl of getOtpControls(); let i = index">
+          <input
+            #otpInput
+            [formControl]="otpControl"
+            class="w-full h-full flex flex-col items-center justify-center text-center outline-none rounded-xl border border-gray-200 text-lg bg-white focus:bg-gray-50 focus:ring-1 ring-blue-700"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            (input)="onOtpInput($event, i)"
+            (keydown)="onOtpKeyDown($event, i)"
+            (paste)="onOtpPaste($event)" />
+        </div>
+      </div>
+      <h2 class="text-[13px] md:text-[15px] text-center font-medium self-stretch text-[#2F2B3DB2]">
+        {{ en == "en" ? "Didn't get the sms?" : "لم تصلك الرسالة النصية؟" }}
+        <a
+          class="text-[#0A84FF] ps-2 pr-2 cursor-pointer"
+          [class.disabled]="!isResendActive"
+          (click)="requstOTP()">
+          {{ en == "en" ? "Resend" : "إعادة إرسال" }}
+        </a>
+        <span *ngIf="remainingSeconds != 0">{{ timerValue }}</span>
+      </h2>
+      <button
+        type="submit"
+        [disabled]="!otpForm.valid"
+        [ngClass]="{ 'hover:bg-[#0967D2]': otpForm.valid }"
+        class="flex flex-col justify-center disabled:opacity-50 items-center self-stretch rounded-md bg-blue-main text-white py-2 px-4 shadow-custom-md transition-all duration-200 ease-in-out"
+        (click)="loginWithPhoneNumberAndCode()">
+        {{ en == "en" ? "Login" : "تسجيل الدخول" }}
+      </button>
+      <button
+        type="button"
+        class="flex flex-col justify-center opacity-70 hover:opacity-95 items-center self-stretch rounded-md ring-1 ring-blue-main text-blue-main py-2 px-4 hover:shadow-lg1 transition-all duration-200 ease-in-out"
+        (click)="goBack()">
+        {{ en == "en" ? "Back" : "العودة" }}
+      </button>
+      <!-- <button type="button" (click)="step = 1"
+                class="mt-2 flex flex-col justify-center disabled:opacity-50 items-center self-stretch rounded-md bg-[--Blue] text-white py-2 px-4 shadow-custom-md hover:bg-[#0967D2] transition-all duration-200 ease-in-out">Back</button> -->
+    </div>
+
+    <!-- <div
+      class="flex flex-row text-blue-main w-full place-items-center gap-1 hover:text-[#0066CC] transform transition-transform duration-300  cursor-pointer mb-4"
+      (click)="goBack()">
+      <svg class="w-5 h-5 translate-y-[1px] text-primary-color/80" [ngClass]="{ 'rotate-180': en == 'en' }" alt="Back"
+        width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="chevron-right">
+          <path id="Path" d="M8.16699 5.75L13.167 10.75L8.16699 15.75" stroke="currentColor" stroke-opacity="1"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+
+      <p>{{ en == "en" ? "Back" : "رجوع" }}</p>
+    </div> -->
+  </app-auth-card>
+</form>

@@ -1,0 +1,1827 @@
+<ng-template #menuItemsTemplate>
+  <ul role="list" class="flex flex-1 flex-col gap-y-7">
+    <!-- Dashboard -->
+    <!-- *appHasRole="['Admin', 'Thing']" -->
+    <li>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/80 mb-2">
+        {{ en == "en" ? "GENERAL" : "عام" }}
+      </div>
+
+      <ul role="list" class="-mx-2 space-y-1">
+        <!-- Dashboard -->
+        <!-- <li>
+          <app-menu-item link="/dashboard/home" [title]="en == 'en' ? 'Dashboard' : 'لوحة التحكم'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none">
+              <ellipse
+                cx="11.0001"
+                cy="12.8734"
+                rx="1.83333"
+                ry="1.83333"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M12.3291 11.5442L14.2083 9.66504"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M5.86665 19.2905C3.12008 17.1074 2.05465 13.4261 3.21074 10.1135C4.36683 6.80101 7.49151 4.58203 11 4.58203C14.5085 4.58203 17.6331 6.80101 18.7892 10.1135C19.9453 13.4261 18.8799 17.1074 16.1333 19.2905H5.86665Z"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+
+        <!-- User Management -->
+        <li *appHasRole="['Admin', 'Thing']">
+          <!-- *appHasRole="['Admin', 'Thing']" -->
+          <!-- <p>p {{ user?.roles }}</p> -->
+          <app-menu-item
+            link="/dashboard/users"
+            [title]="en == 'en' ? 'Users Management' : 'إدارة الحسابات'">
+            <svg
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="user">
+                <ellipse
+                  id="Oval"
+                  cx="10.9999"
+                  cy="7.3737"
+                  rx="3.66667"
+                  ry="3.66667"
+                  stroke="currentColor"
+                  stroke-opacity="0.9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path
+                  id="Path"
+                  d="M5.5 20.207V18.3737C5.5 16.3487 7.14162 14.707 9.16667 14.707H12.8333C14.8584 14.707 16.5 16.3487 16.5 18.3737V20.207"
+                  stroke="currentColor"
+                  stroke-opacity="0.9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </g>
+            </svg>
+          </app-menu-item>
+        </li>
+
+        <!-- Establishments -->
+        <li *appHasRole="['Admin', 'OrganisationsAdmin-FutureRole']">
+          <app-menu-item
+            link="/dashboard/establishments"
+            [title]="en == 'en' ? 'Manage Organisations' : 'إدارة المنشآت'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M2.75 19.2501H19.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M2.75 9.16659H19.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M4.58301 5.5L10.9997 2.75L17.4163 5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.66634 9.16675V19.2501"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M18.3333 9.16675V19.2501"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7.33333 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11.0003 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M14.6663 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+
+        <!-- All Services -->
+        <li *appHasNoRoles>
+          <app-menu-item
+            link="/dashboard/services"
+            [title]="en == 'en' ? 'All Services' : 'جميع الخدمات'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M6.2335 11.0404C4.90079 13.352 5.4195 16.2867 7.46386 18.0014C9.50822 19.7161 12.4884 19.7161 14.5328 18.0014C16.5772 16.2867 17.0959 13.352 15.7632 11.0404L10.9992 3.70703L6.23258 11.0404H6.2335Z"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Business Services - visible for user logged in as business and has no roles/admin roles -->
+    <li *appHasChosenCompanyAndNoRoles>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/80 mb-2">
+        {{ en == "en" ? "BUSINESS SERVICES" : "خدمات الأعمال" }}
+      </div>
+
+      <ul role="list" class="-mx-2 space-y-1">
+        <!-- Water Trading - Future Release -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/services/water-trading-eservice/service-detail"
+            [disabled]="true"
+            [title]="en == 'en' ? 'Water Trading' : 'المتاجرة بالمياه'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3 11H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 7H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 15H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 3V19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Desalinated Water -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/services/desalinated-water-eservice/service-detail"
+            [disabled]="true"
+            [title]="en == 'en' ? 'Desalinated Water' : 'المياه المحلاة'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M11 3V7M11 7C9.34315 7 8 8.34315 8 10C8 11.6569 9.34315 13 11 13C12.6569 13 14 14.3431 14 16C14 17.6569 12.6569 19 11 19M11 7C12.6569 7 14 8.34315 14 10C14 11.6569 12.6569 13 11 13C9.34315 13 8 14.3431 8 16C8 17.6569 9.34315 19 11 19M11 19V21"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 10H8M14 10H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 16H8M14 16H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Purified Water -->
+        <li>
+          <app-menu-item
+            link="/dashboard/services/purified-water-eservice/service-detail"
+            [title]="en == 'en' ? 'Purified Water' : 'المياه المنقاة'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M11 3C7.5 6.5 5 9.5 5 12.5C5 15.5 7.5 18 11 18C14.5 18 17 15.5 17 12.5C17 9.5 14.5 6.5 11 3Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 15C12.6569 15 14 13.6569 14 12C14 10.3431 12.6569 9 11 9C9.34315 9 8 10.3431 8 12C8 13.6569 9.34315 15 11 15Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Sewage Treatment -->
+        <li>
+          <app-menu-item
+            link="/dashboard/services/wastewater-treatment-eservice/service-detail"
+            [title]="en == 'en' ? 'Wastewater Treatment' : 'معالجة الصرف الصحي'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3 7C3 7 5.5 5 11 5C16.5 5 19 7 19 7"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 11C3 11 5.5 9 11 9C16.5 9 19 11 19 11"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 15C3 15 5.5 13 11 13C16.5 13 19 15 19 15"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 19C3 19 5.5 17 11 17C16.5 17 19 19 19 19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Strategic Water Storage -->
+        <li>
+          <app-menu-item
+            link="/dashboard/services/water-storage-eservice/service-detail"
+            [title]="en == 'en' ? 'Strategic Water Storage' : 'الخزن الإستراتيجي'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3 10H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 14H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M5 18H17C18.1046 18 19 17.1046 19 16V6C19 4.89543 18.1046 4 17 4H5C3.89543 4 3 4.89543 3 6V16C3 17.1046 3.89543 18 5 18Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Water Distribution - Future Release -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/services/water-retail-eservice/service-detail"
+            [disabled]="true"
+            [title]="en == 'en' ? 'Water Distribution' : 'توزيع المياه'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M11 3V7"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 15V19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 11H7"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M15 11H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M5.5 5.5L8 8"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M14 14L16.5 16.5"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M5.5 16.5L8 14"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M14 8L16.5 5.5"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Sewage Collection - Future Release -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/services/sewage-wastewater-eservice/service-detail"
+            [disabled]="true"
+            [title]="en == 'en' ? 'Sewage Collection' : 'تجميع الصرف الصحي'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3 7H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 11H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3 15H19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7 7V19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 7V19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M15 7V19"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+
+        <!-- Treated Water - Future Release -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/services/treated-water-eservice/service-detail"
+            [disabled]="true"
+            [title]="en == 'en' ? 'Treated Water' : 'المياه المعالجة'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M11 3C7.5 6.5 5 9.5 5 12.5C5 15.5 7.5 18 11 18C14.5 18 17 15.5 17 12.5C17 9.5 14.5 6.5 11 3Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 15L14 12"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 15L8 12"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+      </ul>
+    </li>
+
+    <!-- Assets - Visible to user logged in as business and to admin, admins see all companies data -->
+    <li>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold mb-3': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/70">
+        {{ en == "en" ? "ASSETS" : "الأصول" }}
+      </div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <li>
+          <app-menu-item
+            link="/dashboard/production-plants"
+            [title]="en == 'en' ? 'Production Plants' : 'محطات الانتاج'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3.66699 8.25H18.3337"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.66699 13.75H18.3337"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 3.66675V18.3334"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="3.66699"
+                y="3.66675"
+                width="14.6667"
+                height="14.6667"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <li>
+          <app-menu-item
+            link="/dashboard/treatment-plants"
+            [title]="en == 'en' ? 'Treatment Plants' : 'محطات المعالجة'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3.66699 8.25H18.3337"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.66699 13.75H18.3337"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 3.66675V18.3334"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="3.66699"
+                y="3.66675"
+                width="14.6667"
+                height="14.6667"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <li>
+          <app-menu-item
+            link="/dashboard/strategic-storages"
+            [title]="en == 'en' ? 'Strategic Storage' : 'المخازن الاستراتيجية'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M2.75 7.33325L11 3.66659L19.25 7.33325"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M2.75 11L11 14.6667L19.25 11"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M2.75 14.6667L11 18.3334L19.25 14.6667"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Transportation Lines -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/transport-lines"
+            [title]="en == 'en' ? 'Transport Lines' : 'خطوط النقل'"
+            [disabled]="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M3.66699 11H18.3337"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle
+                cx="3.66699"
+                cy="11"
+                r="1.83333"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle
+                cx="18.3337"
+                cy="11"
+                r="1.83333"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle
+                cx="11.0003"
+                cy="11"
+                r="1.83333"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Distribution Networks -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/distribution-networks"
+            [title]="en == 'en' ? 'Distribution Networks' : 'شبكات التوزيع'"
+            [disabled]="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <circle
+                cx="11"
+                cy="11"
+                r="2.75"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 3.66675V8.25008"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11 13.75V18.3333"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M18.3337 11H13.7503"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M8.25033 11H3.66699"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+      </ul>
+    </li>
+
+    <!-- Requests -->
+    <li>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold mb-3': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/70">
+        {{ en == "en" ? "Requests" : "الطلبات" }}
+      </div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <!-- Indicators - Future Release -->
+        <!-- <li>
+              <app-menu-item
+                link="/dashboard/indicators"
+                [title]="en == 'en' ? 'Indicators' : 'المؤشرات'"
+                [disabled]="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 22 22"
+                  fill="none">
+                  <rect
+                    x="9.16699"
+                    y="8.25"
+                    width="3.66667"
+                    height="11"
+                    rx="1.105"
+                    stroke="currentColor"
+                    stroke-opacity="1"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <rect
+                    x="15.583"
+                    y="2.75"
+                    width="3.66667"
+                    height="16.5"
+                    rx="1.105"
+                    stroke="currentColor"
+                    stroke-opacity="1"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <ellipse
+                    cx="4.58333"
+                    cy="17.4166"
+                    rx="1.83333"
+                    ry="1.83333"
+                    stroke="currentColor"
+                    stroke-opacity="1"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </app-menu-item>
+            </li> -->
+        <!-- Requests - Visible by all business admins -->
+        <li>
+          <app-menu-item
+            *appHasRole="[
+              'Admin',
+              'TechnicalAffairs',
+              'TariffsAndFinancialCompensation',
+              'BeneficiariesAffairs',
+              'ServiceProviders',
+              'UndersecretaryForRegulatoryAffairs'
+            ]"
+            link="/dashboard/license-requests"
+            [title]="en == 'en' ? 'Licenses' : 'التراخيص'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="3.66699"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="3.66699"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+
+        <li>
+          <app-menu-item
+            *appHasRole="[
+              'Admin',
+              'TechnicalAffairs',
+              'TariffsAndFinancialCompensation',
+              'BeneficiariesAffairs',
+              'ServiceProviders',
+              'UndersecretaryForRegulatoryAffairs'
+            ]"
+            link="/dashboard/visit-president"
+            [title]="en == 'en' ? 'President Visit' : 'زيارة معالي الرئيس'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none">
+              <path
+                d="M13.7499 18.491C14.5319 18.7178 15.342 18.8326 16.1562 18.832C17.4657 18.8351 18.7583 18.5365 19.9338 17.9594C19.9362 17.9068 19.9374 17.8539 19.9374 17.8008C19.9375 16.9922 19.6784 16.2048 19.1981 15.5544C18.7177 14.9039 18.0416 14.4245 17.2687 14.1866C16.4959 13.9487 15.6672 13.9647 14.9042 14.2325C14.1412 14.5002 13.4841 15.0055 13.0294 15.6741M13.7499 18.491V18.4883C13.7499 17.468 13.4887 16.5083 13.0294 15.6741M13.7499 18.491V18.5882C11.9861 19.6515 9.96478 20.2113 7.90527 20.207C5.76852 20.207 3.76927 19.6158 2.06244 18.5882L2.06152 18.4883C2.06082 17.1907 2.492 15.9298 3.28709 14.9044C4.08218 13.8789 5.19595 13.1473 6.45281 12.8247C7.70966 12.5022 9.03811 12.6072 10.2287 13.1231C11.4193 13.639 12.4053 14.5365 13.0294 15.6741M10.9999 6.80078C10.9999 7.62129 10.674 8.4082 10.0938 8.98839C9.51361 9.56858 8.7267 9.89453 7.90619 9.89453C7.08568 9.89453 6.29877 9.56858 5.71858 8.98839C5.13839 8.4082 4.81244 7.62129 4.81244 6.80078C4.81244 5.98027 5.13839 5.19336 5.71858 4.61317C6.29877 4.03298 7.08568 3.70703 7.90619 3.70703C8.7267 3.70703 9.51361 4.03298 10.0938 4.61317C10.674 5.19336 10.9999 5.98027 10.9999 6.80078ZM18.5624 8.86328C18.5624 9.50146 18.3089 10.1135 17.8577 10.5648C17.4064 11.016 16.7944 11.2695 16.1562 11.2695C15.518 11.2695 14.906 11.016 14.4547 10.5648C14.0035 10.1135 13.7499 9.50146 13.7499 8.86328C13.7499 8.2251 14.0035 7.61306 14.4547 7.16181C14.906 6.71055 15.518 6.45703 16.1562 6.45703C16.7944 6.45703 17.4064 6.71055 17.8577 7.16181C18.3089 7.61306 18.5624 8.2251 18.5624 8.86328Z"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.3804"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- My Requests - Normal and Business Users with no roles/admin roles -->
+        <li *appHasChosenCompanyAndNoRoles>
+          <app-menu-item
+            link="/dashboard/license-requests"
+            [title]="en == 'en' ? 'Licenses' : 'التراخيص'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="3.66699"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="3.66699"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Information Center -->
+    <li>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold mb-3': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/70">
+        {{ en == "en" ? "INFORMATION CENTER" : "مركز المعلومات" }}
+      </div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <!-- Indicators - Future Release -->
+        <!-- <li>
+          <app-menu-item
+            link="/dashboard/indicators"
+            [title]="en == 'en' ? 'Indicators' : 'المؤشرات'"
+            [disabled]="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="9.16699"
+                y="8.25"
+                width="3.66667"
+                height="11"
+                rx="1.105"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="15.583"
+                y="2.75"
+                width="3.66667"
+                height="16.5"
+                rx="1.105"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <ellipse
+                cx="4.58333"
+                cy="17.4166"
+                rx="1.83333"
+                ry="1.83333"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Requests - Visible by all business admins -->
+
+        <!-- Licenses - Visible by all business admins -->
+        <!-- <li>
+          <app-menu-item
+            *appHasRole="[
+              'Admin',
+              'TechnicalAffairs',
+              'TariffsAndFinancialCompensation',
+              'BeneficiariesAffairs',
+              'ServiceProviders',
+              'UndersecretaryForRegulatoryAffairs'
+            ]"
+            link="/dashboard/licenses"
+            [title]="en == 'en' ? 'Licenses' : 'التراخيص'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="2.75"
+                y="3.66675"
+                width="16.5"
+                height="14.6667"
+                rx="3"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle
+                cx="8.25033"
+                cy="9.16658"
+                r="1.83333"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M13.75 7.33333H15.5833"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M13.75 11.0001H15.5833"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M6.41699 14.6666H15.5837"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- My Establishment Info - Business user only -->
+        <!-- My Requests - Normal and Business Users with no roles/admin roles -->
+        <!-- <li *appHasChosenCompanyAndNoRoles>
+          <app-menu-item
+            link="/dashboard/my-requests"
+            [title]="en == 'en' ? 'My Requests' : 'طلباتي'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="3.66699"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="3.66675"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="3.66699"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="12.833"
+                y="12.8333"
+                width="5.5"
+                height="5.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li> -->
+        <!-- Services Quality - Admin only -->
+        <li>
+          <app-menu-item
+            *appHasRole="[
+              'Admin',
+              'TechnicalAffairs',
+              'TariffsAndFinancialCompensation',
+              'BeneficiariesAffairs',
+              'ServiceProviders',
+              'UndersecretaryForRegulatoryAffairs'
+            ]"
+            link="/dashboard/services-ratings"
+            [title]="en == 'en' ? 'Services Quality' : 'جودة الخدمات'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M17 3H5C3.89543 3 3 3.89543 3 5V17C3 18.1046 3.89543 19 5 19H17C18.1046 19 19 18.1046 19 17V5C19 3.89543 18.1046 3 17 3Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7 7H15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7 11H11"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M14 11L15.5 12.5L18 10"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7 15H11"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Org Information -->
+        <li *appHasChosenCompanyAndNoRoles="">
+          <app-menu-item
+            link="/dashboard/establishment/view/{{ user?.chosenCompany?.id }}"
+            [title]="en == 'en' ? 'Establishment Info' : 'معلومات المنشأة'"
+            [disabled]="user?.chosenCompany == null">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                d="M2.75 19.2501H19.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M2.75 9.16659H19.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M4.58301 5.5L10.9997 2.75L17.4163 5.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.66634 9.16675V19.2501"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M18.3333 9.16675V19.2501"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M7.33333 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11.0003 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M14.6663 12.8333V15.5833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+        <!-- Profile Management -->
+        <li>
+          <app-menu-item
+            link="/dashboard/my-profile"
+            [title]="en == 'en' ? 'Profile Management' : 'إدارة معلومات الحساب'">
+            <svg
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="user">
+                <ellipse
+                  id="Oval"
+                  cx="10.9999"
+                  cy="7.3737"
+                  rx="3.66667"
+                  ry="3.66667"
+                  stroke="currentColor"
+                  stroke-opacity="0.9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path
+                  id="Path"
+                  d="M5.5 20.207V18.3737C5.5 16.3487 7.14162 14.707 9.16667 14.707H12.8333C14.8584 14.707 16.5 16.3487 16.5 18.3737V20.207"
+                  stroke="currentColor"
+                  stroke-opacity="0.9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </g>
+            </svg>
+            <!-- <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M9.46458 3.95725C9.85508 2.34758 12.1449 2.34758 12.5354 3.95725C12.6543 4.44772 13.0002 4.85194 13.4664 5.0451C13.9327 5.23826 14.4631 5.19713 14.894 4.93442C16.3084 4.07275 17.9282 5.69158 17.0665 7.10692C16.8042 7.53762 16.7631 8.06766 16.9561 8.5336C17.149 8.99954 17.5527 9.34542 18.0428 9.46458C19.6524 9.85508 19.6524 12.1449 18.0428 12.5354C17.5523 12.6543 17.1481 13.0002 16.9549 13.4664C16.7617 13.9327 16.8029 14.4631 17.0656 14.894C17.9272 16.3084 16.3084 17.9282 14.8931 17.0665C14.4624 16.8042 13.9323 16.7631 13.4664 16.9561C13.0005 17.149 12.6546 17.5527 12.5354 18.0428C12.1449 19.6524 9.85508 19.6524 9.46458 18.0428C9.34574 17.5523 8.9998 17.1481 8.53357 16.9549C8.06734 16.7617 7.53689 16.8029 7.106 17.0656C5.69158 17.9272 4.07183 16.3084 4.9335 14.8931C5.19584 14.4624 5.23687 13.9323 5.04393 13.4664C4.851 13.0005 4.44727 12.6546 3.95725 12.5354C2.34758 12.1449 2.34758 9.85508 3.95725 9.46458C4.44772 9.34574 4.85194 8.9998 5.0451 8.53357C5.23826 8.06734 5.19713 7.53689 4.93442 7.106C4.07275 5.69158 5.69158 4.07183 7.10692 4.9335C8.02358 5.49083 9.21158 4.99767 9.46458 3.95725Z"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle
+                cx="11"
+                cy="11"
+                r="2.75"
+                stroke="currentColor"
+                stroke-opacity="1"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg> -->
+          </app-menu-item>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Profile -->
+    <!-- Support - Future Release -->
+
+    <!-- <li>
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold mb-3': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/70">
+        {{ en == "en" ? "PROFILE" : "الملف الشخصي" }}
+      </div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <li>
+          <app-menu-item
+            link="/dashboard/support"
+            [title]="en == 'en' ? 'Support' : 'الدعم'"
+            [disabled]="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none">
+              <rect
+                x="3.66699"
+                y="11.9167"
+                width="4.58333"
+                height="6.41667"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect
+                x="13.75"
+                y="11.9167"
+                width="4.58333"
+                height="6.41667"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.66699 13.7501V11.0001C3.66699 6.94999 6.95024 3.66675 11.0003 3.66675C15.0504 3.66675 18.3337 6.94999 18.3337 11.0001V13.7501"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+      </ul>
+    </li> -->
+
+    <!-- Componenets - Admin only -->
+    <li *appHasRole="['Admin', 'Thing']">
+      <div
+        [ngClass]="{ 'text-[16px] font-semibold mb-3': en == 'ar' }"
+        class="text-[13px] font-normal leading-6 text-primary/70">
+        {{ en == "en" ? "Others" : "أخرى" }}
+      </div>
+      <ul role="list" class="-mx-2 mt-2 space-y-1">
+        <li>
+          <app-menu-item
+            link="/dashboard/components"
+            [title]="en == 'en' ? 'Components' : 'المكونات'">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="23"
+              viewBox="0 0 22 23"
+              fill="none">
+              <rect
+                x="4.58337"
+                y="5.45703"
+                width="12.8333"
+                height="12.8333"
+                rx="2"
+                ry="2"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <line
+                x1="4.58337"
+                y1="9.95703"
+                x2="17.4167"
+                y2="9.95703"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <line
+                x1="9.08337"
+                y1="18.2904"
+                x2="9.08337"
+                y2="9.95703"
+                stroke="currentColor"
+                stroke-opacity="0.9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-menu-item>
+        </li>
+      </ul>
+    </li>
+
+    <li class="mt-auto">
+      <a
+        [routerLink]="'/'"
+        routerLinkActive="bg-gray-50 text-[--Side-Menu-Active-Text]"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="group -mx-2 flex gap-x-3 rounded-md p-2 text-[15px] font-normal leading-6 text-primary/70 hover:bg-gray-50 hover:text-[--Side-Menu-Active-Text] transition-all duration-200 ease-in-out">
+        <svg
+          [ngClass]="{
+            '-scale-100': en == 'en',
+            '': true
+          }"
+          fill="none"
+          height="24"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17 16L21 12M21 12L17 8M21 12L7 12M13 16V17C13 18.6569 11.6569 20 10 20H6C4.34315 20 3 18.6569 3 17V7C3 5.34315 4.34315 4 6 4H10C11.6569 4 13 5.34315 13 7V8"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2" />
+        </svg>
+
+        {{ en == "en" ? "Exit the system" : "الخروج من النظام" }}
+      </a>
+    </li>
+  </ul>
+</ng-template>
+<div class="fixed top-0 h-2 w-full bg-blue-main z-99"></div>
+<div class="fixed left-0 h-full w-2 bg-blue-main z-99"></div>
+<div class="fixed bottom-0 h-2 w-full bg-blue-main z-99"></div>
+<div class="fixed right-0 h-full w-2 bg-blue-main z-99"></div>
+
+<div>
+  <!-- Off-canvas menu for MOBILE, show/hide based on off-canvas menu state. -->
+  <div
+    class="relative z-50 lg:hidden"
+    role="dialog"
+    aria-modal="true"
+    [ngClass]="{
+      'opacity-100': dashboardSidebarMenuService.isMobileSidebarOpen,
+      'opacity-0': !dashboardSidebarMenuService.isMobileSidebarOpen,
+      'transition-all duration-300 ease-in-out': true
+    }">
+    >
+
+    <div
+      class="fixed inset-0 bg-gray-900/80"
+      (click)="dashboardSidebarMenuService.toggleMobileSidebar()"
+      [ngClass]="{
+        visible: dashboardSidebarMenuService.isMobileSidebarOpen,
+        'invisible delay-300': !dashboardSidebarMenuService.isMobileSidebarOpen,
+        '': true
+      }"></div>
+
+    <div
+      class="fixed inset-0 flex"
+      [ngClass]="{
+        'ltr:translate-x-0': dashboardSidebarMenuService.isMobileSidebarOpen,
+        'ltr:-translate-x-full rtl:translate-x-full':
+          !dashboardSidebarMenuService.isMobileSidebarOpen,
+        'transition-transform duration-300': true
+      }">
+      <div class="relative me-16 flex w-full max-w-xs flex-1">
+        <div class="absolute start-full top-0 flex w-16 justify-center pt-5">
+          <!-- <button type="button" class="-m-2.5 p-2.5"> -->
+          <button
+            type="button"
+            class="-m-2.5 p-2.5"
+            (click)="dashboardSidebarMenuService.toggleMobileSidebar()">
+            <span class="sr-only">Close sidebar</span>
+            <svg
+              class="h-6 w-6 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar component, swap this element with another sidebar if you like -->
+        <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 py-4">
+          <div class="flex h-16 items-center">
+            <!-- <img class="h-8 w-auto" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+                            alt="Your Company"> -->
+
+            @if (en == "en"){
+            <img
+              class="h-[45px] w-auto"
+              src="../../../assets/logos/swa-logo-side-dark-en.svg"
+              alt="swa logo plain" />
+            } @if (en == "ar"){
+            <img
+              class="h-[38px] w-auto"
+              src="../../../assets/logos/swa-logo-side-dark.svg"
+              alt="swa logo plain" />
+            }
+          </div>
+
+          <hr />
+          <nav class="flex flex-1 flex-col">
+            <ng-container *ngTemplateOutlet="menuItemsTemplate"></ng-container>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Static sidebar for DESKTOP lg:w-72  4.5rem -->
+  <div
+    class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col transition-all duration-200 ease-in-out hover:lg:w-72a"
+    [ngClass]="{
+      'lg:w-72': dashboardSidebarMenuService.isSidebarOpen,
+      'lg:w-[4.5rem]': !dashboardSidebarMenuService.isSidebarOpen
+    }">
+    <!-- Sidebar component, swap this element with another sidebar if you like -->
+    <div
+      class="flex grow flex-col gap-y-5 overflow-y-auto shadow-dashboard-card bg-white px-6 py-4">
+      <div class="flex h-16 shrink-0 items-center">
+        <!-- <img (click)="dashboardSidebarMenuService.toggleSidebar()" class="h-8 w-auto"
+                    src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company"> -->
+        <!-- <img (click)="dashboardSidebarMenuService.toggleSidebar()" class="h-8 w-auto"
+                    src="../../../assets/logos/swa-logo-plain.svg" alt="swa logo plain"> -->
+        @if (en == "en"){
+        <img
+          class="h-[45px] w-auto"
+          src="../../../assets/logos/swa-logo-side-dark-en.svg"
+          alt="swa logo plain" />
+        } @if (en == "ar"){
+        <img
+          class="h-[40px] w-auto"
+          src="../../../assets/logos/swa-logo-side-dark.svg"
+          alt="swa logo plain" />
+        }
+      </div>
+      <nav class="flex flex-1 flex-col">
+        <ng-container *ngTemplateOutlet="menuItemsTemplate"></ng-container>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div
+    class="header-blur pt-5 lg:ms-72 h-auto transition-all duration-200 ease-in-out"
+    [ngClass]="{
+      'lg:ms-72': dashboardSidebarMenuService.isSidebarOpen,
+      'lg:ms-20': !dashboardSidebarMenuService.isSidebarOpen
+    }">
+    <div
+      class="fixed top-5 start-7 lg:start-[19.7rem] end-7 z-40 flex h-16 shrink-0 items-center gap-x-4 shadow-dashboard-card rounded-lg bg-white px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        class="-m-2.5 p-2.5 text-gray-700 lg:hidden"
+        (click)="dashboardSidebarMenuService.toggleMobileSidebar()">
+        <span class="sr-only">Open sidebar</span>
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <!-- Separator -->
+      <div class="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true"></div>
+
+      <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
+        <form class="relative flex flex-1" action="#" method="GET">
+          <label for="search-field" class="sr-only">Search</label>
+
+          <svg
+            class="pointer-events-none absolute inset-y-0 start-0 h-full w-6 text-gray-400"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="10"
+              cy="10"
+              r="7"
+              stroke="#2F2B3D"
+              stroke-opacity="0.9"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path
+              d="M21 21L15 15"
+              stroke="#2F2B3D"
+              stroke-opacity="0.9"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+
+          <input
+            id="search-field"
+            class="block h-full w-full border-0 py-0 ps-10 pe-0 text-gray-900 placeholder:text-[#2F2B3D66] font-medium focus:ring-0 text-[15px]"
+            placeholder="{{ en == 'en' ? 'Search ⌘K' : 'البحث ⌘K' }}"
+            type="search"
+            name="search" />
+        </form>
+        <div class="flex items-center gap-x-4 lg:gap-x-6">
+          <!-- Language -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="dashboardSidebarMenuService.toggleLanguageDropdown()"
+              appClickOutside
+              (appClickOutside)="dashboardSidebarMenuService.hideLanguageDropdown()"
+              class="-m-1.5 flex items-center p-1.5"
+              id="user-menu-button"
+              aria-expanded="false"
+              aria-haspopup="true">
+              <span class="sr-only">View notifications</span>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 22 22"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <g id="language">
+                  <path
+                    id="Path"
+                    d="M3.66675 4.58333H10.0834"
+                    stroke="#2F2B3D"
+                    stroke-opacity="0.9"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    id="Path_2"
+                    d="M8.25008 2.75V4.58333C8.25008 8.63317 6.19766 11.9167 3.66675 11.9167"
+                    stroke="#2F2B3D"
+                    stroke-opacity="0.9"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    id="Path_3"
+                    d="M4.58325 8.25C4.5805 10.2153 7.28925 11.8323 10.7249 11.9167"
+                    stroke="#2F2B3D"
+                    stroke-opacity="0.9"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    id="Path_4"
+                    d="M11 18.334L14.6667 10.084L18.3333 18.334"
+                    stroke="#2F2B3D"
+                    stroke-opacity="0.9"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    id="Path_5"
+                    d="M17.5083 16.4993H11.825"
+                    stroke="#2F2B3D"
+                    stroke-opacity="0.9"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </g>
+              </svg>
+            </button>
+
+            <div
+              class="absolute end-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
+              [ngClass]="{
+                'transition ease-out duration-100 transform opacity-100 scale-100':
+                  dashboardSidebarMenuService.isLanguageDropdownOpen,
+                'transition ease-in duration-75 transform opacity-0 scale-95 pointer-events-none':
+                  !dashboardSidebarMenuService.isLanguageDropdownOpen
+              }"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="user-menu-button"
+              tabindex="-1">
+              <!-- Active: "bg-gray-50", Not Active: "" -->
+              <a
+                rel="alternate"
+                hreflang="ar"
+                href="{{ changeLang('ar') }}"
+                class="block px-3 py-1 text-sm leading-6 text-gray-900"
+                role="menuitem"
+                tabindex="-1"
+                id="user-menu-item-0">
+                Arabic
+              </a>
+              <a
+                rel="alternate"
+                hreflang="en"
+                href="{{ changeLang('en') }}"
+                class="cursor-pointer block px-3 py-1 text-sm leading-6 text-gray-900"
+                role="menuitem"
+                tabindex="-1"
+                id="user-menu-item-1">
+                English
+              </a>
+            </div>
+          </div>
+
+          <!-- Separator -->
+          <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true"></div>
+
+          <!-- Profile -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="dashboardSidebarMenuService.toggleProfileDropdown()"
+              appClickOutside
+              (appClickOutside)="dashboardSidebarMenuService.hideProfileDropdown()"
+              class="-m-1.5 flex items-center p-1.5"
+              id="user-menu-button"
+              aria-expanded="false"
+              aria-haspopup="true">
+              <span class="sr-only">Open user menu</span>
+              <div
+                [class.bg-red-4001]="user?.roles?.length! > 0"
+                [class.text-white1]="user?.roles?.length! > 0"
+                class="flex items-center justify-center h-[38px] w-[38px] rounded-full bg-gray-200 text-[15px] font-medium text-gray-700">
+                {{ initials }}
+              </div>
+            </button>
+            <div
+              class="absolute -end-[16px] md:-end-[24px] lg:ltr:-end-[32px] w11-[200px] w-[300px] p-5 rtl:end-0 z-10 mt-2.5 origin-top-start rounded-md bg-white shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
+              [ngClass]="{
+                'transition ease-out duration-100 transform opacity-100 scale-100':
+                  dashboardSidebarMenuService.isProfileDropdownOpen,
+                'transition ease-in duration-75 transform opacity-0 scale-95 pointer-events-none':
+                  !dashboardSidebarMenuService.isProfileDropdownOpen
+              }"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="user-menu-button"
+              tabindex="-1">
+              <!-- Roles section -->
+              <div class="mb-3" *ngIf="user?.roles?.length! > 0">
+                <p class="block text-sm ps-2 leading-6 text-gray-900 mb-2">
+                  {{ en == "en" ? "Your Roles" : "أدوارك" }}
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <!-- class="px-2 py-1 text-xs font-medium rounded-full bg-BG-Brand-2 text-blue-main"> -->
+
+                  <span
+                    *ngFor="let role of user?.roles"
+                    class="px-2 py-1 text-xs font-medium rounded-full bg-error-main/10 text-error-main">
+                    {{ role }}
+                  </span>
+                </div>
+              </div>
+              <!-- Active: "bg-gray-50", Not Active: "" -->
+              <div class="flex items-center dropdown-line pb-2">
+                <div class="hover-line w-0 transition-all h-[2px] bg-blue-main"></div>
+                <a
+                  [routerLink]="['/dashboard/my-profile']"
+                  class="block text-sm ps-2 leading-6 text-gray-900"
+                  role="menuitem"
+                  tabindex="-1"
+                  id="user-menu-item-0">
+                  {{ en == "en" ? "Your profile" : "ملفك الشخصي" }}
+                </a>
+              </div>
+              <div class="flex items-center dropdown-line py-2">
+                <div class="hover-line w-0 transition-all h-[2px] bg-blue-main"></div>
+                <a
+                  routerLink="/auth/account-type"
+                  class="block ps-2 text-sm leading-6 text-gray-900"
+                  role="menuitem"
+                  tabindex="-1"
+                  id="user-menu-item-1">
+                  {{ en == "en" ? "Change account type" : "تغيير نوع الحساب" }}
+                </a>
+              </div>
+              <div class="flex items-center dropdown-line pt-2">
+                <div class="hover-line w-0 transition-all h-[2px] bg-blue-main"></div>
+                <a
+                  (click)="logout()"
+                  appClickOutside
+                  class="cursor-pointer block ps-2 text-sm leading-6 text-gray-900"
+                  role="menuitem"
+                  tabindex="-1"
+                  id="user-menu-item-2">
+                  {{ en == "en" ? "Sign out" : "تسجيل الخروج" }}
+                </a>
+              </div>
+              <!-- <a
+                [routerLink]="'/dashboard/my-profile'"
+                class="block px-3 py-1 text-sm leading-6 text-gray-900"
+                role="menuitem"
+                tabindex="-1"
+                id="user-menu-item-0"
+                >{{ en == "en" ? "Your profile" : "ملفك الشخصي" }}</a
+              >
+              <a
+                (click)="logout()"
+                appClickOutside
+                class="cursor-pointer block px-3 py-1 text-sm leading-6 text-gray-900"
+                role="menuitem"
+                tabindex="-1"
+                id="user-menu-item-1"
+                >{{ en == "en" ? "Sign out" : "تسجيل الخروج" }}</a
+              > -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="pt-20 pb-10 lg:pt-24">
+      <!-- Adjusted padding-top to make space for the fixed header -->
+      <div class="px-7">
+        <!-- Your content -->
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

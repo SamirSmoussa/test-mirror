@@ -1,0 +1,280 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-5 gap-4 mb-4"
+    *appHasRole="['Admin', 'TechnicalAffairs' , 'TariffsAndFinancialCompensation', 'BeneficiariesAffairs', 'ServiceProviders', 'UndersecretaryForRegulatoryAffairs']">
+
+    <app-dashboard-card-small (click)="setFilterStatus('')" [title]="en == 'en' ? 'All Requests' : 'جميع الطلبات'"
+        [value]="statusCounts.total.toString()" iconBg="bg-BG-Brand-2" percentageClass="text-failed-main"
+        [underlineColor]="'#0066cc'" (cardClick)="setSelectedCard('')" [cardId]="''" [selectedCardId]="selectedCardId"
+        [description]="en == 'en' ? 'All Requests' : 'جميع الطلبات'" link="#">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="layout-grid">
+                <rect id="Rectangle" x="4.66699" y="4.66797" width="7" height="7" rx="1" stroke="#4A93E8"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect id="Rectangle_2" x="16.333" y="4.66797" width="7" height="7" rx="1" stroke="#4A93E8"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect id="Rectangle_3" x="4.66699" y="16.332" width="7" height="7" rx="1" stroke="#4A93E8"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect id="Rectangle_4" x="16.333" y="16.332" width="7" height="7" rx="1" stroke="#4A93E8"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+        </svg>
+
+    </app-dashboard-card-small>
+
+    <app-dashboard-card-small (click)="setFilterStatus('new')" [title]="en == 'en' ? 'New Requests' : 'طلبات جديدة'"
+        [value]="statusCounts.new.toString()" iconBg="bg-BG-Brand-3" percentageClass="text-failed-main"
+        [underlineColor]="'#3fbfff'" (cardClick)="setSelectedCard('new')" [cardId]="'new'"
+        [selectedCardId]="selectedCardId" [description]="en == 'en' ? 'New Requests' : 'طلبات جديدة'" link="#">
+        <svg fill="#00BAD1" width="28px" height="28px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M7,4V2A1,1,0,0,1,9,2V4A1,1,0,0,1,7,4ZM2,9H4A1,1,0,0,0,4,7H2A1,1,0,0,0,2,9Zm21,4v9a1,1,0,0,1-1,1H8a1,1,0,0,1-1-1V8A1,1,0,0,1,8,7h9a1.13,1.13,0,0,1,.707.293l5,5A1.089,1.089,0,0,1,23,13Zm-2,1H17a1,1,0,0,1-1-1V9H9V21H21Z" />
+        </svg>
+    </app-dashboard-card-small>
+
+    <app-dashboard-card-small (click)="setFilterStatus('under review')"
+        [title]="en == 'en' ? 'Under Review Requests' : 'طلبات قيد المراجعة'"
+        [value]="statusCounts.underReview.toString()" iconBg="bg-warning-main-15" iconColor="text-warning-main"
+        percentageClass="text-failed-main" [underlineColor]="'#FF9F43'" (cardClick)="setSelectedCard('under review')"
+        [cardId]="'under review'" [selectedCardId]="selectedCardId"
+        [description]="en == 'en' ? 'Under Review Requests' : 'طلبات قيد المراجعة'" link="#">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="10.5" stroke="#FF9F43" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <path d="M14 8.16602V13.9993L17.5 17.4993" stroke="#FF9F43" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </app-dashboard-card-small>
+
+    <app-dashboard-card-small (click)="setFilterStatus('accepted')"
+        [title]="en == 'en' ? 'Accepted Requests' : 'طلبات مقبولة'" [value]="statusCounts.accepted.toString()"
+        iconBg="bg-BG-Brand-5" percentageClass="text-failed-main" [underlineColor]="'#28C76F'"
+        (cardClick)="setSelectedCard('accepted')" [cardId]="'accepted'" [selectedCardId]="selectedCardId"
+        [description]="en == 'en' ? 'Accepted Requests' : 'طلبات مقبولة'">
+        <svg width="28px" height="28px" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M30 15C29.4477 15 29 14.5523 29 14V6H16C14.8954 6 14 6.89543 14 8V36C14 37.1046 14.8954 38 16 38H36C37.1046 38 38 37.1046 38 36V15H30ZM40 14V36C40 38.2091 38.2091 40 36 40H16C13.7909 40 12 38.2091 12 36V8C12 5.79086 13.7909 4 16 4H30L40 14ZM31 7.82843L36.1716 13H31V7.82843Z"
+                fill="#28C76F" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9 8C9.55228 8 10 8.44772 10 9V38C10 40.2091 11.7909 42 14 42H35C35.5523 42 36 42.4477 36 43C36 43.5523 35.5523 44 35 44H14C10.6863 44 8 41.3137 8 38V9C8 8.44772 8.44772 8 9 8Z"
+                fill="#28C76F" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M32.7071 21.2929C33.0976 21.6834 33.0976 22.3166 32.7071 22.7071L24 31.4142L19.2929 26.7071C18.9024 26.3166 18.9024 25.6834 19.2929 25.2929C19.6834 24.9024 20.3166 24.9024 20.7071 25.2929L24 28.5858L31.2929 21.2929C31.6834 20.9024 32.3166 20.9024 32.7071 21.2929Z"
+                fill="#28C76F" />
+        </svg>
+    </app-dashboard-card-small>
+
+    <app-dashboard-card-small [title]="en == 'en' ? 'Closed Requests' : 'طلبات مغلقة'"
+        [value]="statusCounts.closed.toString()" iconBg="bg-BG-Brand-4" percentageClass="text-failed-main"
+        [underlineColor]="'#808390'" (cardClick)="setSelectedCard('closed'); setFilterStatus('closed')"
+        [cardId]="'closed'" [selectedCardId]="selectedCardId"
+        [description]="en == 'en' ? 'Closed Requests' : 'طلبات مغلقة'">
+        <svg fill="#808390" width="28px" height="28px" viewBox="0 0 128 128" id="Layer_1" version="1.1"
+            xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <g>
+                <path
+                    d="M64,1C47.5,1,34,14.5,34,31v26H15v70h99V57H94V31C94,14.5,80.5,1,64,1z M42,31c0-12.1,9.9-22,22-22s22,9.9,22,22v26H42V31z    M106,65v54H23V65H106z" />
+                <rect height="22" width="8" x="60" y="81" />
+            </g>
+        </svg>
+    </app-dashboard-card-small>
+</div>
+
+
+
+<!-- Table + Filters -->
+<div class="py-4 sm:py-6 lg:py-8 bg-white rounded-lg shadow-dashboard-card">
+    <!-- <h3 class="text-xl font-semibold text-gray-700 mb-4">All Requests</h3> -->
+
+    <!-- Filters -->
+    <div class="px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between mt-0 gap-5">
+
+        <div class="w-3/4 flex">
+            <button (click)="setFilterType('')" [ngClass]="{
+                    'bg-blue-main-darker border-blue-main-darker text-white': filterType === '',
+                    'bg-gray-100 text-gray-300 hover:bg-blue-100': filterType !== ''
+                  }" class="w-1/3 h-[35.5px] rounded-s-md border transition-colors duration-300 font-medium">
+                {{en == 'en'? 'All' : 'الكل'}}
+            </button>
+            <button (click)="setFilterType('complaint')" [ngClass]="{
+                    'bg-blue-main-darker border-blue-main-darker text-white': filterType === 'complaint',
+                    'bg-gray-100 text-gray-300 hover:bg-blue-100': filterType !== 'complaint'
+                  }" class="w-1/3 h-[35.5px] border transition-colors duration-300 font-medium">
+                {{en == 'en'? 'Complaints' : 'الشكاوى'}}
+            </button>
+            <button (click)="setFilterType('suggestion')" [ngClass]="{
+                    'bg-blue-main-darker border-blue-main-darker text-white': filterType === 'suggestion',
+                    'bg-gray-100 text-gray-300 hover:bg-blue-100': filterType !== 'suggestion'
+                  }"
+                class="w-1/3 h-[35.5px] rounded-e-md border border-l-0 transition-colors duration-300 font-medium">
+                {{en == 'en'? 'Suggestions' : 'الملاحظات'}}
+            </button>
+        </div>
+
+        <div class="content-end md:w-1/4">
+            <label for="search" class="sr-only">
+                {{en == 'en' ? 'Find Request' : 'البحث عن الطلب'}}
+            </label>
+            <input type="text" name="search" id="search" [(ngModel)]="searchTerm" (input)="applyFilters()"
+                class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-500 placeholder:ps-3 focus:ring-2 focus:ring-inset focus:ring-blue-main sm:text-sm sm:leading-6"
+                placeholder="{{en == 'en' ? 'Find Request' : 'البحث عن الطلب'}}" />
+        </div>
+
+        <!-- <div class="hidden md:block w-1/3"></div> -->
+
+    </div>
+
+    <!-- Table -->
+    <div class="mt-6 flow-root">
+        <hr />
+        <div class="-my-2 overflow-x-auto">
+            <div class="inline-block min-w-full py-2 align-middle">
+                <table class="min-w-full divide-y divide-gray-300">
+                    <thead>
+                        <tr class="uppercase">
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Request Number' : 'رقم الطلب'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Visit Type' : 'نوع الزيارة'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Request Status' : 'حالة الطلب'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Request Date' : 'تاريخ الطلب'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Mobile Number' : 'رقم الجوال'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Identity Number' : 'رقم الهوية'}}</p>
+                                    <div class="h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14"></div>
+                                </div>
+                            </th>
+                            <th scope="col" class="w-1/7 px-3 py-3.5 text-center text-sm font-medium text-primary">
+                                <div class="flex flex-row justify-center align-middle place-items-center">
+                                    <p>{{en == 'en'? 'Request Details' : 'تفاصيل الطلب'}}</p>
+                                    <div class="relative h-4 lg:w-[2px] bg-[#2F2B3D] bg-opacity-[.12] -translate-x-14">
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr *ngFor="let request of filteredRequests"
+                            class="hover:bg-[#FAFCFE] rounded-lg p-5 transition-all duration-500 ease-in-out cursor-pointer">
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900">
+                                    {{request.requestNumber}}
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900">
+                                    {{ en == 'en' ? request.requestType :
+                                    translateRequestType(request.requestType??'') }}
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <!-- New Status -->
+                                <div *ngIf="['New', 'جديدة'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-BG-Brand-3 py-1 text-xs font-medium text-[#00BAD1] w-auto px-3">
+                                    {{ en == 'en' ? 'New' : 'جديدة' }}
+                                </div>
+
+                                <!-- Under Review Status -->
+                                <div *ngIf="['Under Review', 'قيد المراجعة'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-warning-main-15 py-1 text-xs font-medium text-warning-main w-auto px-3">
+                                    {{ en == 'en' ? 'Under Review' : 'قيد المراجعة' }}
+                                </div>
+
+                                <!-- Accepted Status -->
+                                <div *ngIf="['Accepted', 'مقبول'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-success-main-15 py-1 text-xs font-medium text-success-main w-auto px-3">
+                                    {{ en == 'en' ? 'Accepted' : 'مقبول' }}
+                                </div>
+
+                                <!-- Rejected Statuses -->
+                                <div *ngIf="['Rejected', 'مرفوضة', 'Rejected - Lack of Jurisdiction', 'مرفوض لعدم الاختصاص', 'Rejected - Requesting Information', 'مرفوض لطلب المزيد من المعلومات'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-error-main/15 py-1 text-xs font-medium text-error-main w-auto px-3">
+                                    {{ en == 'en' ? request.requestStatus :
+                                    translateRequestStatus(request.requestStatus??'') }}
+                                </div>
+
+                                <!-- Completed Status -->
+                                <div *ngIf="['Completed', 'مكتملة'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-BG-Brand-4 py-1 text-xs font-medium text-[#808390] w-auto px-3">
+                                    {{ en == 'en' ? 'Completed' : 'مكتملة' }}
+                                </div>
+
+                                <!-- Closed Statuses -->
+                                <div *ngIf="['Canceled', 'ملغية', 'Canceled - Absence', 'ملغي لعدم حضور المواطن', 'Canceled - Rescheduling', 'ملغي لإعادة الجدولة'].includes(request.requestStatus??''.toLowerCase())"
+                                    class="inline-flex items-center justify-center rounded-md bg-BG-Brand-4 py-1 text-xs font-medium text-[#808390] w-auto px-3">
+                                    {{ en == 'en' ? request.requestStatus :
+                                    translateRequestStatus(request.requestStatus??'') }}
+                                </div>
+                            </td>
+
+
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900">
+                                    {{request.requestCreateDate | date}}
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900">
+                                    {{request.beneficiaryMobileNumber}}
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900">
+                                    {{request.beneficiaryIdentityNumber}}
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap py-5 text-sm text-gray-500 text-center">
+                                <div class="text-gray-900 flex justify-center items-center">
+                                    <svg [routerLink]="['/dashboard/visit-president/visit-details', request.requestNumber]"
+                                        class="text-primary-color/60 hover:text-primary-color/100 w-6 h-6 cursor-pointer transition-all duration-300 ease-in-out"
+                                        width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="2.5" stroke="currentColor" />
+                                        <path
+                                            d="M18.2265 11.3805C18.3552 11.634 18.4195 11.7607 18.4195 12C18.4195 12.2393 18.3552 12.366 18.2265 12.6195C17.6001 13.8533 15.812 16.5 12 16.5C8.18799 16.5 6.39992 13.8533 5.77348 12.6195C5.64481 12.366 5.58048 12.2393 5.58048 12C5.58048 11.7607 5.64481 11.634 5.77348 11.3805C6.39992 10.1467 8.18799 7.5 12 7.5C15.812 7.5 17.6001 10.1467 18.2265 11.3805Z"
+                                            stroke="currentColor" />
+                                        <path
+                                            d="M17.5 3.5H17.7C19.4913 3.5 20.387 3.5 20.9435 4.0565C21.5 4.61299 21.5 5.50866 21.5 7.3V7.5"
+                                            stroke="currentColor" stroke-linecap="round" />
+                                        <path
+                                            d="M17.5 20.5H17.7C19.4913 20.5 20.387 20.5 20.9435 19.9435C21.5 19.387 21.5 18.4913 21.5 16.7V16.5"
+                                            stroke="currentColor" stroke-linecap="round" />
+                                        <path
+                                            d="M6.5 3.5H6.3C4.50866 3.5 3.61299 3.5 3.0565 4.0565C2.5 4.61299 2.5 5.50866 2.5 7.3V7.5"
+                                            stroke="currentColor" stroke-linecap="round" />
+                                        <path
+                                            d="M6.5 20.5H6.3C4.50866 20.5 3.61299 20.5 3.0565 19.9435C2.5 19.387 2.5 18.4913 2.5 16.7V16.5"
+                                            stroke="currentColor" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

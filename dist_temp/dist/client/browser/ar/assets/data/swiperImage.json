@@ -1,0 +1,17 @@
+[
+  {
+    "imagePath" : "../../../assets/Default/slider-1.png",
+    "alt":"slider-1"
+  },{
+    "imagePath":"../../../assets/Default/slider-2.png",
+    "alt":"slider-2"
+  },
+  {
+    "imagePath":"../../../assets/Default/slider-3.png",
+    "alt":"slider-3"
+  },
+  {
+    "imagePath":"../../../assets/Default/slider-4.png",
+    "alt":"slider-4"
+  }
+]

@@ -1,0 +1,20 @@
+# Generate Locales (Languages)
+ng extract-i18n
+
+# Build Production
+ng build      
+
+# Copy proxy-server.js from Backup Files to dist
+
+# Run Production
+cd dist/
+node proxy-server.js
+
+
+
+To Test RTL AR Language add the following to Angular.json
+ "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "localize": ["ar"], <-- Add this and then ng serve, hot reload takes 2 seconds longer so better remove it during UI/UX development

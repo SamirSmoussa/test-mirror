@@ -1,0 +1,167 @@
+<div class="flex flex-col space-y-8 mb-20 px-1 lg:px-7">
+  <div class="bg-gradient-primary-diagonal p-4 rounded-lg">
+    <h2 class="text-2xl font-semibold text-white text-center">
+      {{ en == "en" ? "SWA Interactive Map Systen" : "نظام خرائط الهيئة السعودية للمياه" }}
+    </h2>
+  </div>
+  <div class="bg-white rounded-lg shadow-dashboard-card mb-12 ring-blue-500 ring-4 m-1">
+    <div class="flex flex-col lg:flex-row place-items-center">
+      <div class="w-full lg:w-1/3 pt-3 pe-2 lg:pe-6 mb-6 lg:mb-0 ps-2 lg:ps-6">
+        <div class="grid grid-cols-1 gap-4">
+          <div class="bg-gradient-primary-diagonal rounded-lg p-4 mb-4">
+            <h2 class="text-2xl font-semibold text-white text-center">
+              {{ en == "en" ? "Organizations and Plants" : "المنشآت والمحطات" }}
+            </h2>
+          </div>
+          <app-dashboard-card
+            [isRounded]="false"
+            [title]="en == 'en' ? 'Total Plants' : 'إجمالي المحطات'"
+            [value]="totalPlants.toString()"
+            percentage=""
+            iconColor="text-blue-main"
+            iconBg="bg-BG-Brand-2"
+            percentageClass="text-success-main"
+            [description]="en == 'en' ? 'All Plants' : 'جميع المحطات'">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M22.75 9.75H3.25V22.75H22.75V9.75Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M11.9166 14.0833H14.0833"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M3.25 9.75L13 3.25L22.75 9.75"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-dashboard-card>
+
+          <app-dashboard-card
+            [isRounded]="false"
+            [title]="en == 'en' ? 'Active Plants' : 'المحطات النشطة'"
+            [value]="activePlants.toString()"
+            percentage=""
+            iconColor="text-success-main"
+            iconBg="bg-success-main-15"
+            percentageClass="text-success-main"
+            [description]="en == 'en' ? 'Operational Plants' : 'المحطات العاملة'">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13 22.75C18.3848 22.75 22.75 18.3848 22.75 13C22.75 7.61522 18.3848 3.25 13 3.25C7.61522 3.25 3.25 7.61522 3.25 13C3.25 18.3848 7.61522 22.75 13 22.75Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M13 7.58334V13L16.25 16.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-dashboard-card>
+
+          <app-dashboard-card
+            [isRounded]="false"
+            [title]="en == 'en' ? 'Under Annual Inspection' : 'تحت إشعار الصيانة الدورية'"
+            [value]="maintenancePlants.toString()"
+            percentage=""
+            iconColor="text-warning-main"
+            iconBg="bg-warning-main-15"
+            percentageClass="text-warning-main"
+            [description]="en == 'en' ? 'Plants Under Maintenance' : 'المحطات تحت الصيانة'">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13 14.0833C13.5973 14.0833 14.0833 13.5973 14.0833 13C14.0833 12.4027 13.5973 11.9167 13 11.9167C12.4027 11.9167 11.9167 12.4027 11.9167 13C11.9167 13.5973 12.4027 14.0833 13 14.0833Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M20.0417 14.0833C20.6389 14.0833 21.125 13.5973 21.125 13C21.125 12.4027 20.6389 11.9167 20.0417 11.9167C19.4444 11.9167 18.9583 12.4027 18.9583 13C18.9583 13.5973 19.4444 14.0833 20.0417 14.0833Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M5.95833 14.0833C6.55564 14.0833 7.04167 13.5973 7.04167 13C7.04167 12.4027 6.55564 11.9167 5.95833 11.9167C5.36103 11.9167 4.875 12.4027 4.875 13C4.875 13.5973 5.36103 14.0833 5.95833 14.0833Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-dashboard-card>
+
+          <app-dashboard-card
+            [isRounded]="false"
+            [title]="en == 'en' ? 'Inactive Plants' : 'المحطات غير النشطة'"
+            [value]="inactivePlants.toString()"
+            percentage=""
+            iconColor="text-secondary-main"
+            iconBg="bg-secondary-main-15"
+            percentageClass="text-secondary-main"
+            [description]="en == 'en' ? 'Non-operational Plants' : 'المحطات غير العاملة'">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13 22.75C18.3848 22.75 22.75 18.3848 22.75 13C22.75 7.61522 18.3848 3.25 13 3.25C7.61522 3.25 3.25 7.61522 3.25 13C3.25 18.3848 7.61522 22.75 13 22.75Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M8.66666 8.66666L17.3333 17.3333"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </app-dashboard-card>
+        </div>
+      </div>
+      <div class="w-full lg:w-2/3">
+        <app-leaflet-map
+          [mapData]="mapData"
+          [center]="center"
+          [zoom]="zoom"
+          [popupTemplate]="popupTemplate"
+          [iconSelector]="iconSelector"
+          [isDraggable]="isDraggable"
+          [mapClass]="
+            'h-[700px] w-full ltr:rounded-br-lg ltr:rounded-tr-lg  rtl:rounded-bl-lg rtl:rounded-tl-lg ring-0 z-10'
+          "
+          class=""
+          mapId="map1">
+          >
+        </app-leaflet-map>
+      </div>
+    </div>
+  </div>
+</div>

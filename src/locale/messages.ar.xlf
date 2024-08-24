@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="en" datatype="html">
+        <source>en</source>
+        <target state="new">ar</target>
+      </trans-unit>
+      <trans-unit id="1919953059996445670" datatype="html">
+        <source>En</source>
+        <target state="new">Ar</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

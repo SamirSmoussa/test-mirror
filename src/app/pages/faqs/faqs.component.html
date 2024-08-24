@@ -1,0 +1,292 @@
+<div class="hero-banner relative h-[400px]">
+  <div class="bg-black h-full w-full absolute top-0 left-0 z-0">
+    <div class="overlay absolute top-0 left-0 right-0 bottom-0 z-[1] pointer-events-none"></div>
+    <!-- <video src="../../../assets/Default/bg-video.mp4" autoplay infinte class="w-full h-full object-cover"></video> -->
+    <video
+      class="animate-fade w-full h-full object-cover opacity-100"
+      preload="metadata"
+      autoplay
+      muted
+      loop
+      playsInline
+      [playsInline]="true"
+      [preload]="true"
+      [autoplay]="true"
+      [muted]="true"
+      [loop]="true"
+    >
+      <source src="https://swcc-cdn.swcc.gov.sa/1920X1080.mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="flex justify-center items-end h-full w-full relative pt-[112px] pb-[50px] z-[3]">
+    <div class="w-full flex flex-col items-center justify-center h-full">
+      <div class="flex max-w-[680px] w-11/12 sm:items-center justify-center h-full flex-col gap-5">
+        <h1
+          class="text-white text-center not-italic text-[38px] sm:block sm:h-auto flex items-center justify-center flex-col sm:text-[38px] font-medium leading-[56px]"
+        >
+          FAQ’s
+        </h1>
+        <div class="flex gap-[13.5px] justify-center items-center">
+          <p
+            class="text-[13px] text-white opacity-70 leading-[18px] cursor-pointer not-italic font-medium"
+            routerLink="/"
+          >
+            Home
+          </p>
+          <p class="text-[13px] leading-[18px] right-arrow">
+            <img src="../../../assets/dashboard/menutab-icon/right-arrow.svg" alt="rightArrow" />
+          </p>
+          <p class="text-[13px] text-white opacity-95 leading-[18px] cursor-pointer not-italic font-medium">FAQ’s</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="px-[28px] sm:px-[31px] tablist lg:px-0 relative -mt-[20px]">
+  <!-- <div
+    class="gap-2 w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-1')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        What counts towards the 100 responses limit?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-1-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-1-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex items-center flex-col faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-2')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        How do you process service ?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5 rotate-90"
+        alt=""
+        id="accordion-2-icon"
+      />
+    </div>
+    <div class="w-full cursor-pointer" id="accordion-2-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-3')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        I have more questions. Where can I get help?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-3-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-3-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-4')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        What is your procedure for delivering services?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-4-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-4-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-5')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        Can you describe your service workflow?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-5-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-5-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-6')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        How do you manage and execute your service operations?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-6-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-6-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-7')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        What steps are involved in your service delivery process?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-7-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-7-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div>
+  <div
+    class="gap-2 mt-[8px] w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    (click)="toggleAccordion('accordion-8')"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        How does your team handle the service process from start to finish?
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        alt=""
+        id="accordion-8-icon"
+      />
+    </div>
+    <div class="hidden w-full cursor-pointer" id="accordion-8-content">
+      <p
+        class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]"
+      >
+        Donec placerat, lectus sed mattis semper, neque lectus feugiat lectus,
+        varius pulvinar diam eros in elit. Pellentesque convallis laoreet
+        laoreet.Donec placerat, lectus sed mattis semper, neque lectus feugiat
+        lectus, varius pulvinar diam eros in elit. Pellentesque convallis
+        laoreet laoreet.
+      </p>
+    </div>
+  </div> -->
+  @for (faq of faqs; track $index) {
+  <div
+    class="gap-2 w-full max-w-[1250px] mx-auto bg-[#fff] flex flex-col items-center faq-accordian rounded-[6px] py-3 pr-5 pl-6"
+    [class.mt-2]="$index !== 0"
+    (click)="toggleAccordion(faq.id)"
+  >
+    <div class="flex items-center w-full cursor-pointer justify-between">
+      <p class="text-[15px] font-normal leading-[22px] text-[#2F2B3DE5]">
+        {{ faq.question }}
+      </p>
+      <img
+        src="../../../assets/dashboard/menutab-icon/chevron-right.svg"
+        class="w-5 h-5"
+        [class.rotate-90]="$index === 1"
+        alt=""
+        [id]="faq.id + '-icon'"
+      />
+    </div>
+    <div class="w-full cursor-pointer" [id]="faq.id + '-content'" [class.hidden]="$index !== 1">
+      <p class="text-[15px] not-italic font-normal leading-[22px] text-[#2F2B3DB2]">
+        {{ faq.answer }}
+      </p>
+    </div>
+  </div>
+  }
+</div>

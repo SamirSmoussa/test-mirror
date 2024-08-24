@@ -1,0 +1,175 @@
+<!-- company-status-history.component.html -->
+<!-- Status Update Card -->
+<div *appHasRole="['Admin']" class="mt-8 p-6 bg-white rounded-lg shadow-dashboard-card">
+  <h3 class="text-lg font-semibold mb-4">{{ en == "en" ? "Update Status" : "تحديث الحالة" }}</h3>
+  <form [formGroup]="statusUpdateForm" (ngSubmit)="onUpdateStatus()">
+    <div class="mb-4">
+      <app-text-input-modern
+        [type]="'select'"
+        [formControl]="$any(statusUpdateForm.get('newStatus'))"
+        [label]="en == 'en' ? 'New Status' : 'الحالة الجديدة'"
+      >
+        <option *ngFor="let option of statusOptionsAction" [value]="option.value">{{ option.label }}</option>
+      </app-text-input-modern>
+    </div>
+    <div class="mb-4">
+      <app-text-input-modern
+        [type]="'textarea'"
+        [formControl]="$any(statusUpdateForm.get('comment'))"
+        [label]="en == 'en' ? 'Comment' : 'التعليق'"
+        [placeholder]="en == 'en' ? 'Enter your comment here' : 'أدخل تعليقك هنا'"
+      ></app-text-input-modern>
+    </div>
+    <button
+      type="submit"
+      [disabled]="!statusUpdateForm.valid || isNewStatusSameAsCurrent"
+      [ngClass]="{
+        ' hover:bg-blue-600': statusUpdateForm.valid && !isNewStatusSameAsCurrent,
+        '': !statusUpdateForm.valid || isNewStatusSameAsCurrent
+      }"
+      class="text-white bg-blue-500 px-4 py-2 rounded transition duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      {{ en == "en" ? "Update Status" : "تحديث الحالة" }}
+    </button>
+  </form>
+</div>
+
+<!-- Status History -->
+<div class="py-4 sm:py-6 lg:py-8 bg-white rounded-lg shadow-dashboard-card mt-6">
+  <div class="mt-6 flow-root">
+    <hr />
+    <div class="-my-2 overflow-x-auto">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <table class="min-w-full divide-y divide-gray-300">
+          <thead>
+            <tr class="uppercase">
+              <th
+                scope="col"
+                class="py-3.5 pe-0 text-left text-sm font-medium text-primary sm:pl-0 ps-4 sm:ps-4 lg:ps-10"
+              >
+                <div class="flex flex-row justify-between align-middle place-items-center">
+                  <p>{{ en == "en" ? "Changed By" : "تم التغيير بواسطة" }}</p>
+                  <div class="h-4 w-[2px] bg-[#2F2B3D] bg-opacity-[.12]"></div>
+                </div>
+              </th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-medium text-primary">
+                <div class="flex flex-row justify-between align-middle place-items-center">
+                  <p>{{ en == "en" ? "Comment" : "التعليق" }}</p>
+                  <div class="h-4 w-[2px] bg-[#2F2B3D] bg-opacity-[.12]"></div>
+                </div>
+              </th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-medium text-primary">
+                <div class="flex flex-row justify-between align-middle place-items-center">
+                  <p>{{ en == "en" ? "Changed At" : "تاريخ التغيير" }}</p>
+                  <div class="h-4 w-[2px] bg-[#2F2B3D] bg-opacity-[.12]"></div>
+                </div>
+              </th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-medium text-primary">
+                <div class="flex flex-row justify-between align-middle place-items-center">
+                  <p>{{ en == "en" ? "Old Status" : "الحالة السابقة" }}</p>
+                  <div class="h-4 w-[2px] bg-[#2F2B3D] bg-opacity-[.12]"></div>
+                </div>
+              </th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-medium text-primary">
+                <div class="flex flex-row justify-between align-middle place-items-center">
+                  <p>{{ en == "en" ? "New Status" : "الحالة الجديدة" }}</p>
+                  <div class="h-4 w-[2px] bg-[#2F2B3D] bg-opacity-[.12]"></div>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr
+              *ngFor="let status of statusHistory"
+              class="hover:bg-[#FAFCFE] rounded-lg p-5 transition-all duration-500 ease-in-out cursor-pointer"
+            >
+              <td class="whitespace-nowrap px-3 ps-4 lg:ps-10 text-sm text-gray-500">
+                <!-- <div class="text-gray-900">
+                  {{ status.changedByUserName }}
+                </div> -->
+                <div class="ms-0">
+                  <div class="font-medium text-gray-900">
+                    {{ en == "en" ? status.changedByUserFullName : status.changedByUserFullName }}
+                  </div>
+                  <div class="mt-1 text-gray-500">
+                    {{ en == "en" ? status.changedByUserName : status.changedByUserName }}
+                  </div>
+                </div>
+              </td>
+              <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500">
+                <div class="text-gray-900">
+                  {{ status.comment }}
+                </div>
+              </td>
+              <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500">
+                <div class="text-gray-900">
+                  {{ status.changedAt | date : "medium" }}
+                </div>
+              </td>
+              <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500">
+                <!-- Pending -->
+                <span
+                  *ngIf="status.oldStatus == 0"
+                  class="inline-flex items-center justify-center rounded-md bg-warning-main-15 py-1 text-xs font-medium text-warning-main w-24"
+                >
+                  {{ getFriendlyStatus(status.oldStatus) }}</span
+                >
+                <!-- Active -->
+                <span
+                  *ngIf="status.oldStatus == 1"
+                  class="inline-flex items-center justify-center rounded-md bg-success-main-15 py-1 text-xs font-medium text-success-main w-24"
+                >
+                  {{ getFriendlyStatus(status.oldStatus) }}</span
+                >
+                <!-- Sent for Edit -->
+                <span
+                  *ngIf="status.oldStatus == 2"
+                  class="inline-flex items-center justify-center rounded-md bg-warning-main-15 py-1 text-xs font-medium text-warning-main w-24"
+                >
+                  {{ en == "en" ? "Sent for Edit" : "ارسل للتحديث" }}</span
+                >
+                <!-- Disabled -->
+                <span
+                  *ngIf="status.oldStatus == 3"
+                  class="inline-flex items-center justify-center rounded-md bg-error-main/15 py-1 text-xs font-medium text-error-main w-24"
+                >
+                  {{ getFriendlyStatus(status.oldStatus) }}</span
+                >
+              </td>
+              <td class="whitespace-nowrap px-3 py-5 text-sm text-gray-500">
+                <!-- Pending -->
+                <span
+                  *ngIf="status.newStatus == 0"
+                  class="inline-flex items-center justify-center rounded-md bg-warning-main-15 py-1 text-xs font-medium text-warning-main w-24"
+                >
+                  {{ getFriendlyStatus(status.newStatus) }}</span
+                >
+                <!-- Active -->
+                <span
+                  *ngIf="status.newStatus == 1"
+                  class="inline-flex items-center justify-center rounded-md bg-success-main-15 py-1 text-xs font-medium text-success-main w-24"
+                >
+                  {{ getFriendlyStatus(status.newStatus) }}</span
+                >
+                <!-- Sent for Edit -->
+                <span
+                  *ngIf="status.newStatus == 2"
+                  class="inline-flex items-center justify-center rounded-md bg-warning-main-15 py-1 text-xs font-medium text-warning-main w-24"
+                >
+                  {{ en == "en" ? "Sent for Edit" : "ارسل للتحديث" }}</span
+                >
+                <!-- Disabled -->
+                <span
+                  *ngIf="status.newStatus == 3"
+                  class="inline-flex items-center justify-center rounded-md bg-error-main/15 py-1 text-xs font-medium text-error-main w-24"
+                >
+                  {{ getFriendlyStatus(status.newStatus) }}</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

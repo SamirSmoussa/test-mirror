@@ -1,0 +1,17 @@
+<ng-container *ngIf="!disabled; else disabledLink">
+  <a
+    [routerLink]="routerLink"
+    routerLinkActive="bg-side-menu-active-background2 bg-opacity-10 text-side-menu-active-text"
+    [routerLinkActiveOptions]="{ exact: exact }"
+    [class]="linkClass"
+  >
+    <ng-content></ng-content>
+    {{ text }}
+  </a>
+</ng-container>
+<ng-template #disabledLink>
+  <span [class]="disabledLinkClass" (click)="preventNavigation($event)">
+    <ng-content></ng-content>
+    {{ text }}
+  </span>
+</ng-template>

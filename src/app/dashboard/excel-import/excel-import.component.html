@@ -1,0 +1,69 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+    <!-- File Import Section -->
+    <div class="bg-white shadow-dashboard-card rounded-lg overflow-hidden">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">
+          {{ en == "en" ? "Import Excel File" : "استيراد/تغذية البيانات من ملف Excel" }}
+        </h3>
+        <div class="mt-2 max-w-xl text-sm text-gray-500">
+          <p>{{ en == "en" ? "Upload your Excel file containing storage unit data." : "يرجى تحميل ملف Excel المتضمن بيانات وحدات التخزين الخاصة بكم." }}</p>
+        </div>
+        <div class="mt-4 flex items-center">
+          <label for="excelFile" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-main hover:bg-blue-main-darker focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer">
+            <svg class="me-2 -ms-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+            </svg>
+            {{ en == "en" ? "Choose File" : "اختر الملف" }}
+          </label>
+          <input #fileInput id="excelFile" type="file" (change)="onFileChange($event)" accept=".xlsx, .xls" class="hidden" />
+          <span id="file-chosen" class="ms-3 text-sm text-gray-500">{{ fileName || (en == "en" ? "No file chosen" : "لم يتم اختيار ملف") }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storage Units Section -->
+    <div formArrayName="storageUnits" class="space-y-6">
+      <div *ngFor="let unit of storageUnits.controls; let i = index" [formGroupName]="i" class="bg-white shadow-dashboard-card rounded-lg overflow-hidden">
+        <div class="px-4 py-5 sm:p-6">
+          <h4 class="text-lg font-semibold text-primary-color mb-4">{{ en == "en" ? "Storage Unit " : "وحدة التخزين رقم " }}{{ i + 1 }}</h4>
+          <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
+            <app-text-input-modern formControlName="name" [label]="en == 'en' ? 'Name' : 'الاسم'" [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"></app-text-input-modern>
+            <app-text-input-modern formControlName="location" [label]="en == 'en' ? 'Location' : 'الموقع'" [placeholder]="en == 'en' ? 'Enter location' : 'أدخل الموقع'"></app-text-input-modern>
+            <app-dropdown-input formControlName="tankType" [label]="en == 'en' ? 'Tank Type' : 'نوع الخزان'" [options]="tankTypeOptions" [placeholder]="en == 'en' ? 'Select tank type' : 'اختر نوع الخزان'"></app-dropdown-input>
+            <app-text-input-modern class="border-0 p-0" formControlName="designCapacity" [label]="en == 'en' ? 'Design Capacity' : 'السعة التصميمية'" type="number" [placeholder]="en == 'en' ? 'Enter design capacity' : 'أدخل السعة التصميمية'"></app-text-input-modern>
+            <app-dropdown-input formControlName="sector" [label]="en == 'en' ? 'Sector' : 'القطاع'" [options]="sectorOptions" [placeholder]="en == 'en' ? 'Select sector' : 'اختر القطاع'"></app-dropdown-input>
+            <app-text-input-modern class="border-0 p-0" formControlName="commercialOperationDate" [label]="en == 'en' ? 'Commercial Operation Date' : 'تاريخ التشغيل التجاري'" type="date" [placeholder]="en == 'en' ? 'Select date' : 'اختر التاريخ'"></app-text-input-modern>
+            <app-text-input-modern class="border-0 p-0" formControlName="lifespanYears" [label]="en == 'en' ? 'Lifespan (Years)' : 'العمر الافتراضي (سنوات)'" type="number" [placeholder]="en == 'en' ? 'Enter lifespan' : 'أدخل العمر الافتراضي'"></app-text-input-modern>
+            <app-text-input-modern formControlName="manufacturer" [label]="en == 'en' ? 'Manufacturer' : 'الشركة المصنعة'" [placeholder]="en == 'en' ? 'Enter manufacturer' : 'أدخل اسم الشركة المصنعة'"></app-text-input-modern>
+          </div>
+        </div>
+        <div class="px-4 py-3 bg-gray-50 text-end sm:px-6">
+          <button type="button" (click)="removeStorageUnit(i)" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-error-main hover:bg-error-main-darker focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-error-main">
+            <svg class="me-2 -ms-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+            {{ en == "en" ? "Remove" : "إزالة" }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Storage Unit and Submit Buttons -->
+    <div class="flex justify-between items-center">
+      <button type="button" (click)="addStorageUnit()" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-main hover:bg-blue-main-darker focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring--main">
+        <svg class="me-2 -ms-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+        {{ en == "en" ? "Add Storage Unit" : "إضافة وحدة تخزين" }}
+      </button>
+      <button [disabled]="!form.valid || !form.dirty" type="submit" class="inline-flex disabled:opacity-50 disabled:shadow-none items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-success-main hover:bg-success-main focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+        {{ en == "en" ? "Submit" : "اعتماد" }}
+
+        <svg class="ms-2 -me-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+  </form>
+</div>

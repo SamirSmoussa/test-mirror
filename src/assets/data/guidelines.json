@@ -1,0 +1,81 @@
+[
+  {
+    "title": "Account Settings",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/user (1).svg",
+    "list":[
+      "How do I change my password?",
+      "How do I change my username?",
+      "How do I close my account?",
+      "How do I change my email address?",
+      "How can I regain access to my a ...",
+      "Are RSS feeds available on Market?"
+    ],
+    "type":"Business"
+  },
+  {
+    "title": "Item Support",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/Icon.svg",
+    "list":[
+      "What is Item Support?",
+      "How to contact an author",
+      "Where Is My Purchase Code?",
+      "Extend or renew Item Support",
+      "Item Support FAQ",
+      "Why has my item been removed?"
+    ],
+    "type":"Indivdalules"
+  },
+  {
+    "title": "Licenses",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/currency-dollar.svg",
+    "list":[
+      "Can I use the same license for the...",
+      "How do licenses work for any plugi...",
+      "I’m making a test site - it’s not for ...",
+      "which license do I need?",
+      "I want to make multiple end prod ...",
+      "For logo what license do I need?"
+    ],
+    "type":"Business"
+  },
+
+  {
+    "title": "Account Settings",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/user (1).svg",
+    "list":[
+      "How do I change my password?",
+      "How do I change my username?",
+      "How do I close my account?",
+      "How do I change my email address?",
+      "How can I regain access to my a ...",
+      "Are RSS feeds available on Market?"
+    ],
+    "type":"Indivdalules"
+  },
+  {
+    "title": "Item Support",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/Icon.svg",
+    "list":[
+      "What is Item Support?",
+      "How to contact an author",
+      "Where Is My Purchase Code?",
+      "Extend or renew Item Support",
+      "Item Support FAQ",
+      "Why has my item been removed?"
+    ],
+    "type":"Indivdalules"
+  },
+  {
+    "title": "Licenses",
+    "imgSrc": "../../../assets/dashboard/menutab-icon/currency-dollar.svg",
+    "list":[
+      "Can I use the same license for the...",
+      "How do licenses work for any plugi...",
+      "I’m making a test site - it’s not for ...",
+      "which license do I need?",
+      "I want to make multiple end prod ...",
+      "For logo what license do I need?"
+    ],
+    "type":"Business"
+  }
+]

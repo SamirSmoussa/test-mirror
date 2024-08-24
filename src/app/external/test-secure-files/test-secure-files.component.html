@@ -1,0 +1,13 @@
+<div class=" mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mt-20 lg:mb-10 ">
+
+    <div>
+        <!-- Option 1: Image Already Shown -->
+        <div *ngIf="imageUrl">
+            <img [src]="imageUrl" alt="Downloaded Image">
+        </div>
+
+        <!-- Option 2: Button to Download Image -->
+        <button (click)="downloadImage(companyId, filename)">Download Image</button>
+    </div>
+
+</div>
