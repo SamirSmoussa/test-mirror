@@ -1,0 +1,973 @@
+<!-- Feature -->
+<!-- <nav
+  [class]="
+    isHomeScrolled || mobileMenuOpen
+      ? 'bg-white text-[--Grey-Color] shadow-md fixed rounded-lg translate-y-3 !w-[95%] bg-opacity-[.98] start-1/2 translate-x-1/2  lg:rounded-none lg:translate-y-0 lg:w-full lg:bg-opacity-100 lg:start-0 lg:translate-x-0'
+      : !isHomeScrolled && isHomePage
+      ? 'bg-transparent text-white fixed w-full'
+      : 'sticky bg-white text-dark shadow-md rounded-lg translate-y-3 !w-[95%] bg-opacity-[.98] mx-auto  lg:rounded-none lg:translate-y-0 lg:w-full lg:bg-opacity-100 lg:start-0 lg:translate-x-0'
+  "
+  class="text-base sm:text-sm lg:py-3 top-0 w-full z-50 overflow-hidden border-b-[0.5px] border-[#ffffff94] transition-all ease-linear duration-100"
+> -->
+
+<nav
+  [class]="
+    isHomeScrolled || mobileMenuOpen
+      ? 'bg-white text-[--Grey-Color] shadow-md fixed'
+      : !isHomeScrolled && isHomePage
+      ? 'bg-transparent text-white fixed'
+      : 'sticky bg-white text-dark shadow-md'
+  "
+  class="text-base sm:text-sm lg:py-3 top-0 w-full z-50 overflow-hidden border-b-[0.5px] border-[#ffffff94] transition-all ease-linear duration-100"
+>
+  <!-- <p>{{isHomePage}}</p>
+    <p>{{isHomeScrolled}}</p>
+    <p>{{isSmallScreen}}</p>
+    <p>{{isLargeScreen}}</p>
+    <p>{{isLoaded}}</p> -->
+  <!-- <p>aaa</p>
+    <p>{{fullUrlWithoutPath}}</p>
+    <p>{{fullUrl}}</p> -->
+
+  <!-- mx-auto max-w-[1920px]  px-5 sm:px-4 lg:px-20 -->
+  <!-- Desktop Version .-->
+  <div class="mx-auto max-w-[1480px] px-5 sm:px-4 lg:px-10 xl:px-20">
+    <div
+      [class]="isHomeScrolled || !isHomePage ? 'h-20' : 'h-32'"
+      class="px-5 items-center text-center relative lg:h-24 transition-all ease-in-out duration-300"
+    >
+      <div
+        *ngIf="!isLargeScreen"
+        [class]="
+          isHomeScrolled || !isHomePage
+            ? 'translate-x-[200px] opacity-0  pointer-events-none'
+            : mobileMenuOpen
+            ? 'hidden'
+            : ''
+        "
+        class="lg:hidden lg:pt-[9px] absolute ltr:end-0 ltr:lg:end-auto ltr:lg:start-0 rtl:start-0 rtl:lg:end-auto rtl:lg:start-0 top-1/2 transform -translate-y-1/2"
+      >
+        <a
+          *ngIf="currentLang == 'en'"
+          rel="alternate"
+          hreflang="ar"
+          href="{{ changeLang('ar') }}"
+          [class]="isHomeScrolled ? 'text-[#212529]' : 'text-white'"
+          class="font-medium text-base flex flex-row-reverse gap-2 justify-center items-center mb-1"
+          >العربية
+          <!-- <ng-container *ngTemplateOutlet="langSvg"></ng-container> -->
+        </a>
+        <a
+          *ngIf="currentLang == 'ar'"
+          rel="alternate"
+          hreflang="en"
+          href="{{ changeLang('en') }}"
+          [class]="isHomeScrolled ? 'text-[#212529]' : 'text-white'"
+          class="font-semibold flex flex-row-reverse gap-2 justify-center items-center"
+        >
+          English
+
+          <!-- <ng-container *ngTemplateOutlet="langSvg"></ng-container> -->
+        </a>
+      </div>
+
+      <!-- Logo -->
+
+      <!-- Added 2 version both ltr because animation for some reason not smooth in rtl, both encapsulated in div to hide based on ltr or rtl container -->
+      <!-- Arabic -->
+
+      <!-- ' start-auto translate-x-3 start-0 ' : (isHomeScrolled ), -->
+
+      <!-- Desktop Logo -->
+      <div
+        class="hidden px-0 lg:block absolute lg:translate-x-3 lg:start-0 items-center top-1/2 transform -translate-y-1/2"
+      >
+        <a
+          href="/"
+          (click)="scrollToSection('home', $event)"
+          (click)="closeMobileMenu()"
+        >
+          <img
+            [src]="imageSource"
+            [ngClass]="{ 
+                            'duration-300 ease-in-out' : isHomePage && !isHomeScrolled && !openDesktopMenu ,
+                            }"
+            class="cursor-pointer h-9 lg:h-[90px] w-auto"
+            alt="SWA"
+          />
+        </a>
+      </div>
+
+      <!-- Mobile Logo-->
+      <!-- <div [ngClass]="{ 
+                'rtl:start-1/2  rtl:translate-x-1/2 ltr:start-1/2  ltr:-translate-x-1/2' : (isHomePage && !isHomeScrolled),
+                'rtl:-translate-x-1 rtl:start-0  ltr:-translate-x-1 ltr:end-0 ' : (isHomeScrolled) || (!isHomePage ),
+                }" class="lg:hidden px-0  absolute items-center top-1/2 transform -translate-y-1/2  ">
+                <a (click)="scrollToSection('home')" (click)="closeMobileMenu()">
+                    <img [src]="imageSourceMobile" [ngClass]="{ 
+                        'h-9 lg:h-[40px]' : (isHomeScrolled  )  || (!isHomePage),
+                        'duration-300 ease-in-out' : isHomePage && !isHomeScrolled && !openDesktopMenu ,
+                        }" class=" cursor-pointer h-20 lg:h-24 w-auto  " alt="SWA">
+
+                </a>
+            </div> -->
+
+      <!-- Mobile Logo Last -->
+      <!-- <div [ngClass]="{ 
+                'rtl:start-1/2  rtl:translate-x-1/2 ltr:start-1/2  ltr:-translate-x-1/2' : (isHomePage && !isHomeScrolled),
+                'rtl:-translate-x-1 rtl:start-0  ltr:-translate-x-1 ltr:end-0 ' : (isHomeScrolled) || (!isHomePage ),
+                'h-20 w-32 ' :  (isHomePage)&&(!isHomeScrolled  )  ,
+                'h-16 w-44 ' : (isHomeScrolled  )  && (isHomePage) || (!isHomePage),
+
+                }"
+                class="lg:hidden px-0 h-20 w-32 absolute items-center top-1/2 transform -translate-y-1/2  transition-all duration-[300ms] ease-in-out">
+                <a (click)="scrollToSection('home')" (click)="closeMobileMenu()">
+                    <img [src]="imageSourceMobile" [ngClass]="{ 
+                        'text-start' : (isHomeScrolled    && isHomePage) || (!isHomePage),
+                        }" class=" cursor-pointer w-full h-full    " alt="SWA">
+
+                </a>
+            </div> -->
+
+      <div
+        *ngIf="isHomePage && !isHomeScrolled"
+        class="lg:hidden px-0 h-20 w-32 rtl:start-1/2 rtl:translate-x-1/2 ltr:start-1/2 ltr:-translate-x-1/2 absolute items-center top-1/2 transform -translate-y-1/2 transition-all duration-[300ms] ease-in-out"
+      >
+        <a
+          href="/"
+          (click)="scrollToSection('home', $event)"
+          (click)="closeMobileMenu()"
+        >
+          <img
+            [src]="imageSourceMobile"
+            class="cursor-pointer w-full h-full"
+            alt="SWA"
+          />
+        </a>
+      </div>
+
+      <div
+        *ngIf="(isHomeScrolled && isHomePage) || !isHomePage"
+        class="lg:hidden px-0 h-16 w-32 rtl:start-1/2 rtl:translate-x-1/2 ltr:start-1/2 ltr:-translate-x-1/2 absolute items-center top-1/2 transform -translate-y-1/2 transition-all duration-[300ms] ease-in-out"
+      >
+        <a
+          href="/"
+          (click)="scrollToSection('home', $event)"
+          (click)="closeMobileMenu()"
+        >
+          <img
+            [src]="imageSourceMobile"
+            class="cursor-pointer w-full h-full text-start"
+            alt="SWA"
+          />
+        </a>
+      </div>
+
+      <!-- <div [ngClass]="{ 
+                'rtl:start-1/2  rtl:translate-x-1/2 ltr:start-1/2  ltr:-translate-x-1/2' : (isHomePage && !isHomeScrolled),
+                'rtl:-translate-x-1 rtl:start-0  ltr:-translate-x-1 ltr:end-0 ' : (isHomeScrolled) || (!isHomePage ),
+                }" class="lg:hidden px-0  absolute items-center top-1/2 transform -translate-y-1/2  ">
+                <a (click)="scrollToSection('home')" (click)="closeMobileMenu()">
+                    <img src="../../assets/images/logos/swa-logo-side-dark.svg" [ngClass]="{ 
+                        'h-9 w-auto bg-blue-400' : (isHomeScrolled  )  || (!isHomePage),
+                        'h-20 w-auto bg-green-400' : (!isHomeScrolled  )  && (isHomePage),
+                        '' : isHomePage && !isHomeScrolled && !openDesktopMenu ,
+                        }" class=" cursor-pointer  transition-all duration-300 ease-in-out  " alt="SWA">
+
+                </a>
+            </div> -->
+
+      <!-- <div [ngClass]="{ 
+                'rtl:start-1/2  rtl:translate-x-1/2 ltr:start-1/2  ltr:-translate-x-1/2' : (isHomePage && !isHomeScrolled),
+                'rtl:-translate-x-1 rtl:start-0  ltr:-translate-x-1 ltr:end-0 ' : (isHomeScrolled) || (!isHomePage ),
+                }" class="lg:hidden px-0  absolute items-center top-1/2 transform -translate-y-1/2  ">
+                <a (click)="scrollToSection('home')" (click)="closeMobileMenu()">
+                    <img [src]="imageSourceMobile" [ngClass]="{ 
+                        'h-9 ' : (isHomeScrolled  )  || (!isHomePage),
+                        'duration-300 ease-in-out' : isHomePage && !isHomeScrolled  ,
+                        }" class=" cursor-pointer h-20  text-center " alt="SWA">
+
+                   
+
+                </a>
+            </div> -->
+
+      <!-- <img src="../../assets/images/logos/swa-logo-side-dark.svg" [ngClass]="{ 
+                        'h-9 ' : (isHomeScrolled  )  || (!isHomePage),
+                        'duration-300 ease-in-out' : isHomePage && !isHomeScrolled  ,
+                        }" class=" cursor-pointer h-20  text-center " alt="SWA"> -->
+
+      <!-- <a class="absolute  top-[50px] start-1/2 translate-x-1/2 transform  transition-all ease-in-out duration-300 "
+                [class]=" isHomeScrolled || openDesktopMenu ? 'translate-x-3  rtl:start-3 ltr:end-3 lg:start-0 ' : (!isHomeScrolled && isHomePage && !openDesktopMenu ? ' ltr:start-1/2  ltr:-translate-x-1/2 rtl:start-1/2  rtl:translate-x-1/2 ' : '')"
+                (click)="scrollToSection('home')" (click)="isHomeisNotScrolled()" (click)="closeMobileMenu()">
+                <img [src]=" '../../assets/images/swa logo.png'  " class=" cursor-pointer h-20 lg:h-24 w-auto "
+                    alt="SWA">
+
+            </a> -->
+      <!-- <p class="text-sm">H: {{ isHomePage}}
+                HS: {{ isHomeScrolled}}
+                D: {{ openDesktopMenu}}
+                M: {{ mobileMenuOpen}}
+                Menu: {{ menuOpen}}
+                isAuthorityRoleMenu: {{ isAuthorityRoleMenu}}
+                isRegulatoryMenu: {{ isRegulatoryMenu}}
+                isSmallScreen: {{ isSmallScreen}}
+
+            </p> -->
+
+      <!-- Desktop Menu -->
+      <div
+        *ngIf="!isSmallScreen"
+        [ngClass]="{
+                'text-white': isHomePage && !isHomeScrolled,
+                'text-[#212529]': !isHomePage || isHomeScrolled,
+        }"
+        [class]="isHomeScrolled ? 'text-[--DARK-BLUE]' : 'text-white'"
+        class="hidden lg:flex start-[155px] xl:start-[190px] opacity-100 lg:px-0 absolute items-center top-1/2 transform -translate-y-1/2 select-none"
+      >
+        <div
+          class="lg:flex lg:ms-10 xl:gap-5 lg:gap-3 items-center relative top-2.5"
+        >
+          <a
+            [href]="fullUrlWithoutPath"
+            (click)="scrollToSection('home', $event)"
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            i18n="@@Home"
+            >Home</a
+          >
+          <a
+            [href]="fullUrlWithoutPath + '#about-us'"
+            (click)="scrollToSection('about-us', $event, 100)"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px] '
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            i18n="@@AboutUs"
+            >About SWA</a
+          >
+          <a
+            [href]="fullUrlWithoutPath + '#roles'"
+            (click)="scrollToSection('roles', $event, 300)"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px] '
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+          >
+            {{ en == "en" ? "SWA Roles" : "أدوار الهيئة" }}
+          </a>
+          <!-- <a [attr.href]="isServer ? '#about-us' : null" (click)="toggleDropdown(1)"
+                        [class]="isHomeScrolled || openDesktopMenu ? '  translate-x-0  transition-transform ease-in-out duration-[500ms]' : (!isHomeScrolled ? 'pointer-events-none -translate-x-[200px] ' : '')"
+                        class=" cursor-pointer  py-4 gap-2 inline-flex items-center border-transparent  hover:border-[--Blue]  hover:text-[--Blue]  transition-all ease-in-out  px-1 pt-1 font-semibold">
+                        {{en=="en"?"SWA Roles":"أدوار الهيئة"}} <i class="transition-all ease-in-out duration-200"
+                            [ngClass]="{'-rotate-180':menuOpen && isAuthorityRoleMenu}"
+                            class="scale-90 fa-solid fa-angle-down transition-all ease-in-out duration-200"></i></a> -->
+
+          <!-- <a [attr.href]="isServer ? '#about-us' : null" (click)="toggleDropdown(2)"
+                        [class]="isHomeScrolled || openDesktopMenu ? '  translate-x-0  ' : (!isHomeScrolled ? 'pointer-events-none -translate-x-[200px] ' : '')"
+                        class=" cursor-pointer  py-4 gap-2 inline-flex items-center border-transparent  hover:border-[--Blue]  hover:text-[--Blue]    px-1 pt-1 font-semibold  transition-all duration-300 ease-in-out">
+                        {{en=="en"?"Regulatory Services":"الخدمات التنظيمية"}}<i
+                            [ngClass]="{'-rotate-180':menuOpen && isRegulatoryMenu}"
+                            class="scale-90 fa-solid fa-angle-down transition-transform duration-300 ease-in-out "></i></a> -->
+
+          <a
+            [href]="fullUrlWithoutPath + '#news'"
+            (click)="scrollToSection('news', $event, 1000)"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px]'
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            i18n="@@SWANews"
+            >SWA News</a
+          >
+          <a
+            href="https://hcm23.sapsf.com/login?company=salinewate#/login"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0 '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px]'
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            i18n="@@StaffPortal"
+            >Staff Portal</a
+          >
+          <a
+            [routerLink]="['/', 'board-of-directors']"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px]'
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            >{{ en == "en" ? "Board of Directors" : "مجلس الإدارة" }}</a
+          >
+
+          <!-- <a
+            [routerLink]="['/', 'tamkeen1']"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px]'
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            >{{ en == "en" ? "Tamkeen Program1" : "1برنامج تمكين" }}</a
+          > -->
+
+          <a
+            [routerLink]="['/', 'tamkeen']"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? '  translate-x-0  '
+                : !isHomeScrolled
+                ? 'pointer-events-none -translate-x-[200px]'
+                : ''
+            "
+            class="cursor-pointer py-4 inline-flex items-center border-transparent hover:border-[--Blue] hover:text-[--Blue] px-1 pt-1 font-semibold transition-all duration-300 ease-in-out"
+            >{{ en == "en" ? "Tamkeen Program" : "برنامج تمكين" }}</a
+          >
+
+          <!-- <a [routerLink]="['/', 'regulations']"
+                        [class]="isHomeScrolled || openDesktopMenu ? '  translate-x-0  transition-transform ease-in-out duration-[700ms]' : (!isHomeScrolled ? 'pointer-events-none cursor-default -translate-x-[200px] ' : '')"
+                        class=" cursor-pointer hover:animate-pulse py-4 inline-flex items-center border-transparent  hover:border-[--Blue]  hover:text-[--Blue]  transition-all ease-in-out  px-1 pt-1 font-semibold"
+                        i18n="@@Regulations">
+                        Regulations</a> -->
+        </div>
+      </div>
+
+      <!-- Contact Us and Language and Beta Version -->
+      <div
+        *ngIf="!isSmallScreen"
+        [class]="
+          isHomePage && openDesktopMenu && !isHomeScrolled
+            ? 'opacity-100 end-0'
+            : isHomePage && isHomeScrolled
+            ? 'end-0 opacity-100'
+            : !isHomePage
+            ? 'opacity-100 end-0'
+            : ' end-[200px] opacity-0'
+        "
+        class="hidden lg:block lg:absolute end-0 top-1/2 transform -translate-y-1/2 transition-all ease-in-out duration-300"
+      >
+        <div
+          class="lg:pt-[9px] lg:flex flex-1 items-center justify-center px-2 lg:ms-6 lg:justify-end gap-5"
+        >
+          <!-- <div class="w-auto max-w-lg lg:max-w-xs">
+                        <label for="search" class="sr-only">Search</label>
+                        <div class="relative">
+    
+                            <input id="search" name="search"
+                                [class]="isScrolled ? 'text-black ring-[#777777] ring-1  placeholder:text-[#777777]' : 'text-white ring-1  ring-white placeholder:text-white'"
+                                class="block w-full rounded-full border-0 bg-transparent py-1 pl-10 pr-3  sm:leading-6 focus:ring-current"
+                                placeholder="البحث..." type="search">
+                        </div>
+                    </div> -->
+
+          <a
+            *ngIf="currentLang == 'en'"
+            rel="alternate"
+            hreflang="ar"
+            href="{{ changeLang('ar') }}"
+            [class]="
+              isHomeScrolled || !isHomePage
+                ? 'text-[#212529] '
+                : openDesktopMenu
+                ? 'text-white translate-x-0 transition-transform ease-in-out duration-[500ms]'
+                : !isHomeScrolled
+                ? 'pointer-events-none translate-x-[100px]'
+                : ''
+            "
+            class="font-semibold text-base flex flex-row-reverse gap-2 justify-center items-center mb-1"
+            >العربية
+            <ng-container *ngTemplateOutlet="langSvg"></ng-container>
+          </a>
+          <a
+            *ngIf="currentLang == 'ar'"
+            rel="alternate"
+            hreflang="en"
+            href="{{ changeLang('en') }}"
+            [class]="
+              isHomeScrolled || !isHomePage
+                ? 'text-[#212529] '
+                : openDesktopMenu
+                ? 'text-white translate-x-0 transition-transform ease-in-out duration-[500ms]'
+                : !isHomeScrolled
+                ? 'pointer-events-none translate-x-[100px]'
+                : ''
+            "
+            class="font-semibold flex flex-row-reverse gap-2 justify-center items-center"
+            >EN
+            <ng-container *ngTemplateOutlet="langSvg"></ng-container>
+          </a>
+          <!-- (click)="scrollToSection('contact-us', 600)" -->
+          <a
+            [routerLink]="['/', 'services']"
+            (click)="closeMobileMenu()"
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? 'bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white translate-x-0  transition-transform ease-in-out duration-[400ms]'
+                : !isHomeScrolled
+                ? 'pointer-events-none translate-x-[100px] bg-white text-[--DEEP-SKY-BLU]  hover:text-[--MIDNIGHT-BLUE]'
+                : 'bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white'
+            "
+            class="cursor-pointer hover:shadow-md border-[1px] font-medium px-3 py-1 rounded-full whitespace-nowrap min-w-[120px] overflow-hidden text-ellipsis text-center transition-all ease-in-out"
+            >{{ en == "en" ? "Services Portal" : "بوابة الخدمات" }}
+          </a>
+          <div
+            [class]="
+              isHomeScrolled || openDesktopMenu
+                ? 'border-[--DEEP-SKY-BLU]  text-[--DEEP-SKY-BLU]  '
+                : 'translate-x-[100px]'
+            "
+            [ngClass]="{
+              'text-white translate-x-0  transition-transform ease-in-out duration-[300ms]':
+                openDesktopMenu && !isHomeScrolled && isHomePage,
+              'border-[--DEEP-SKY-BLU] text-[--DEEP-SKY-BLU]':
+                isHomeScrolled || !isHomePage
+            }"
+            class="bg-transparent font-medium border-none rounded-full whitespace-nowrap overflow-hidden text-ellipsis text-center"
+          >
+            <p i18n="@@BetaVersion">Beta Version</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Icon -->
+      <div
+        dir="rtl"
+        [class]="
+          isHomeScrolled
+            ? 'lg:-end-[100px] lg:opacity-0'
+            : !isHomeScrolled && !isHomePage
+            ? ' opacity-100  '
+            : 'opacity-100'
+        "
+        class="absolute items-center transition-all ease-in-out duration-300 rtl:end-0 top-1/2 transform -translate-y-1/2"
+      >
+        <!-- Divider element -->
+
+        <!-- <div [class]="mobileMenuOpen ? 'border-transparent' : (!isScrolled  ? 'border-transparent' : 'border-gray-300') "
+                    class="border-l  h-20 me-5 ">
+                </div> -->
+
+        <button
+          aria-label="Menu"
+          [class]="isHomeScrolled ? '' : !isHomeScrolled ? '' : ''"
+          class="relative group border-0 lg:hidden"
+          (click)="toggleMobileMenu()"
+        >
+          <div
+            class="scale-110 relative flex overflow-hidden items-center justify-center w-[50px] h-[50px] transform transition-all duration-200"
+            [class.group-hover:ring-0]="mobileMenuOpen"
+            [class.ring-opacity-0]="!mobileMenuOpen"
+          >
+            <div
+              class="flex flex-col justify-between w-[30px] h-[20px] transform transition-all duration-300 origin-center overflow-hidden"
+            >
+              <div
+                [class]="
+                  mobileMenuOpen
+                    ? '  transform transition-transform duration-300 origin-left translate-y-6 delay-100'
+                    : isHomeScrolled
+                    ? '  transform transition-transform duration-300 origin-left'
+                    : '  transform transition-transform duration-300 origin-left'
+                "
+                [class.bg-black]="
+                  isHomeScrolled || !isHomePage || mobileMenuOpen
+                "
+                [class.bg-white]="
+                  !isHomeScrolled && isHomePage && !mobileMenuOpen
+                "
+                class="h-[2px] w-4"
+              ></div>
+              <div
+                [class]="
+                  mobileMenuOpen
+                    ? ' rounded transform transition-transform duration-300 translate-y-6 delay-75'
+                    : isHomeScrolled
+                    ? '  rounded transform transition-transform duration-300'
+                    : '  rounded transform transition-transform duration-300'
+                "
+                [class.bg-black]="
+                  isHomeScrolled || !isHomePage || mobileMenuOpen
+                "
+                [class.bg-white]="
+                  !isHomeScrolled && isHomePage && !mobileMenuOpen
+                "
+                class="h-[2px] w-10"
+              ></div>
+              <div
+                [class]="
+                  mobileMenuOpen
+                    ? ' transform transition-transform duration-300 origin-left translate-y-6'
+                    : isHomeScrolled
+                    ? '  -translate-x-[13px] transform transition-transform duration-300 origin-left'
+                    : ' -translate-x-1.5 transform transition-transform duration-300 origin-left'
+                "
+                [class.bg-black]="
+                  isHomeScrolled || !isHomePage || mobileMenuOpen
+                "
+                [class.bg-white]="
+                  !isHomeScrolled && isHomePage && !mobileMenuOpen
+                "
+                class="h-[2px] w-4"
+              ></div>
+
+              <div
+                class="absolute top-2.5 -translate-x-10 flex"
+                [class]="
+                  mobileMenuOpen
+                    ? 'items-center justify-between transform transition-all duration-500 translate-x-0 w-12'
+                    : 'items-center justify-between transform transition-all duration-500 w-0'
+                "
+              >
+                <div
+                  [class]="
+                    mobileMenuOpen
+                      ? 'absolute   rotate-45 '
+                      : 'absolute   rotate-0 '
+                  "
+                  [class.bg-black]="
+                    isHomeScrolled || mobileMenuOpen || openDesktopMenu
+                  "
+                  [class.bg-white]="
+                    isHomePage && !isHomeScrolled && !mobileMenuOpen
+                  "
+                  class="h-[2px] w-7 transform transition-transform duration-500 delay-300"
+                ></div>
+                <div
+                  [class]="
+                    mobileMenuOpen
+                      ? 'absolute  -rotate-45 '
+                      : 'absolute   rotate-0 '
+                  "
+                  [class.bg-black]="
+                    isHomeScrolled || mobileMenuOpen || openDesktopMenu
+                  "
+                  [class.bg-white]="
+                    isHomePage && !isHomeScrolled && !mobileMenuOpen
+                  "
+                  class="h-[2px] w-7 transform transition-transform duration-500 delay-300"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Version -->
+  <div
+    *ngIf="mobileMenuOpen && (isMedScreen || isSmallScreen)"
+    class="lg:hidden relative"
+    id="mobile-menu"
+  >
+    <div class="flex flex-row gap-0 shrink-0 flex-nowrap">
+      <div class="w-full space-y-0 pb-3 pt-0 ps-5 mt-0">
+        <!-- Menu items -->
+        <a
+          *ngIf="currentLang == 'ar'"
+          rel="alternate"
+          hreflang="en"
+          href="{{ changeLang('en') }}"
+          (click)="closeMobileMenu()"
+          class="block border-l-4 border-transparent mt-2 py-2 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+        >
+          EN
+        </a>
+        <a
+          *ngIf="currentLang == 'en'"
+          rel="alternate"
+          hreflang="ar"
+          href="{{ changeLang('ar') }}"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent mt-2 py-2 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+        >
+          العربية</a
+        >
+        <a
+          [href]="fullUrlWithoutPath + '#home'"
+          (click)="scrollToSection('home', $event)"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          i18n="@@Home"
+          >Home</a
+        >
+
+        <a
+          [href]="fullUrlWithoutPath + '#about-us'"
+          (click)="scrollToSection('about-us', $event, 50)"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          i18n="@@AboutUs"
+          >About SWA</a
+        >
+        <!-- <p>{{menuOpen}} {{isAuthorityRoleMenu}}</p>
+                <p>{{isHomeScrolled}} </p> -->
+        <a
+          [href]="fullUrlWithoutPath + '#roles'"
+          (click)="scrollToSection('roles', $event, 70)"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+        >
+          {{ en == "en" ? "SWA Roles" : "أدوار الهيئة" }}
+        </a>
+        <!-- <a (click)="toggleDropdown(1)"
+                    class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--Grey-Color] hover:text-[--Blue] text-base font-semibold">
+                    {{en=="en"?"SWA Roles":"أدوار الهيئة"}}
+                </a> -->
+        <!-- <a (click)="toggleDropdown(2)"
+                    class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold">
+                    {{en=="en"?"Regulatory Services":"الخدمات التنظيمية"}}
+                </a> -->
+        <a
+          [href]="fullUrlWithoutPath + '#news'"
+          (click)="scrollToSection('news', $event, 1900)"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          i18n="@@SWANews"
+          >SWA News</a
+        >
+
+        <a
+          href="https://hcm23.sapsf.com/login?company=salinewate#/login"
+          class="block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          i18n="@@StaffPortal"
+          >Staff Portal</a
+        >
+        <a
+          [routerLink]="['/', 'tamkeen']"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          >{{ en == "en" ? "Tamkeen Program" : "برنامج تمكين" }}</a
+        >
+        <a
+          [routerLink]="['/', 'board-of-directors']"
+          (click)="closeMobileMenu()"
+          class="cursor-pointer block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--DARK-BLUE] hover:text-[--Blue] text-base font-semibold"
+          >{{ en == "en" ? "Board of Directors" : "مجلس الادارة" }}</a
+        >
+      </div>
+
+      <div
+        *ngIf="mobileMenuOpen && isAuthorityRoleMenu"
+        class="w-full space-y-1 ltr:-translate-x-3 rtl:translate-x-3 mt-0 flex flex-col gap-3 justify-center pt-5 pe-5 pb-0"
+      >
+        <!-- Menu items -->
+
+        <a
+          [href]="fullUrlWithoutPath + '#roles'"
+          (click)="setAuthoritySectionTab(0)"
+          (click)="closeDropdown()"
+          (click)="scrollToSection('roles', $event)"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="300"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">01</span>
+          {{ en == "en" ? "Regaulatory Role" : "الخدمات التنظيمية" }}</a
+        >
+
+        <a
+          [href]="fullUrlWithoutPath + '#roles'"
+          (click)="closeDropdown()"
+          (click)="setAuthoritySectionTab(1)"
+          (click)="scrollToSection('roles', $event)"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="400"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">02</span>
+          {{ en == "en" ? "Supervisory Role" : "الدور الإشرافي" }}</a
+        >
+
+        <a
+          [href]="fullUrlWithoutPath + '#roles'"
+          (click)="setAuthoritySectionTab(2)"
+          (click)="closeDropdown()"
+          (click)="scrollToSection('roles', $event)"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">03</span>
+          {{
+            en == "en"
+              ? "Transitional Operational Role"
+              : "الدور التشغيلي المرحلي"
+          }}</a
+        >
+      </div>
+
+      <div
+        *ngIf="mobileMenuOpen && isRegulatoryMenu"
+        class="w-full space-y-1 translate-y-[41px] ltr:-translate-x-3 rtl:translate-x-3 mt-0 flex flex-col gap-3 justify-center pt-5 pe-5 pb-0"
+      >
+        <!-- Menu items -->
+        <a
+          [routerLink]="['/', 'regulations']"
+          (click)="closeDropdown()"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="300"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">01</span>
+          {{ en == "en" ? "SYSTEM AND REGULATIONS" : "النظام واللوائح" }}</a
+        >
+
+        <a
+          [routerLink]="['/', 'licenses']"
+          (click)="closeDropdown()"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="400"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">02</span>
+          {{ en == "en" ? "LICENSES" : "التراخيص" }}</a
+        >
+
+        <a
+          [routerLink]="['/', 'service']"
+          (click)="closeDropdown()"
+          (click)="closeMobileMenu()"
+          data-aos="fade-left"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          class="cursor-pointer ltr:text-[14px] rtl:text-[16px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+          ><span class="text-[16px] text-[#989899]">03</span>
+          {{ en == "en" ? "OTHER SERVICES" : "خدمات أخرى" }}</a
+        >
+      </div>
+    </div>
+    <!-- Centered container for additional elements -->
+    <div class="pt-5 px-3 flex flex-col items-start gap-5">
+      <!-- <div class="w-full">
+        <label for="search-mobile" class="sr-only">Search</label>
+        <input id="search-mobile" name="search"
+            class="border-[2px]  font-semibold text-base  rounded-full border-[#CED4DA] bg-white min-w-full px-6 py-5  text-black ring-1 ring-white placeholder:text-[#777] focus:ring-current"
+            placeholder="البحث..." type="search">
+    </div> -->
+
+      <!-- (click)="scrollToSection('contact-us', 720)" (click)="closeMobileMenu()" -->
+
+      <a
+        [routerLink]="['/', 'services']"
+        (click)="closeMobileMenu()"
+        class="mt-3 border-[1px] font-semibold text-base px-3 py-5 rounded-full whitespace-nowrap min-w-full bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white overflow-hidden text-ellipsis text-center transition-all ease-in-out"
+      >
+        {{ en == "en" ? "Services Portal" : "بوابة الخدمات" }}
+      </a>
+
+      <div
+        class="border-none font-semibold text-base px-3 py-4 rounded-full whitespace-nowrap min-w-full bg-transparent text-[--Grey-Color] overflow-hidden text-ellipsis text-center transition-all ease-in-out"
+      >
+        <p i18n="@@BetaVersion">Beta Version</p>
+      </div>
+
+      <div class="absolute top-48 -left-48 lg:-left-36 w-full -z-10">
+        <img
+          src="../../assets/images/logo-abstract-background.svg"
+          alt="logo abstract background"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!isHomeScrolled && !mobileMenuOpen && isHomePage"
+    class="absolute inset-0 bg-gradient-to-b from-[#0000004d] via-[rgba(0,0,0,0.09)] to-transparent -z-10"
+  ></div>
+</nav>
+
+<!-- Sub Full Width Menu -->
+<div
+  [ngClass]="{
+    'opacity-85 text-white bg-[#00000020] translate-y-[120px]': menuOpen && !isHomeScrolled && isHomePage ,
+    'opacity-95 text-[--title] bg-[#E8E9E9] translate-y-[120px]': menuOpen && (isHomeScrolled),
+    'opacity-0 pointer-events-none bg-[#bb8739] ': !menuOpen && (openDesktopMenu || !isHomeScrolled),
+    'translate-y-[0px] opacity-95 text-[--title] bg-white': !isHomePage && menuOpen,
+
+  }"
+  class="hidden lg:block lg:fixed w-full h-[330px] shadow-md z-50 translate-y-[120px]"
+>
+  <div class="flex flex-row max-w-6xl m-auto px-5 sm:px-4 lg:px-36 lg:py-14">
+    <div
+      *ngIf="menuOpen && isAuthorityRoleMenu"
+      class="text-nowrap h-full flex flex-col gap-5"
+    >
+      <a
+        [href]="fullUrlWithoutPath + '#roles'"
+        (click)="setAuthoritySectionTab(0)"
+        (click)="closeDropdown()"
+        (click)="scrollToSection('roles', $event)"
+        data-aos="fade-up"
+        data-aos-duration="300"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >01</span
+        >
+        {{ en == "en" ? "Regaulatory Role" : "الخدمات التنظيمية" }}</a
+      >
+
+      <a
+        [href]="fullUrlWithoutPath + '#roles'"
+        (click)="setAuthoritySectionTab(1)"
+        (click)="closeDropdown()"
+        (click)="scrollToSection('roles', $event)"
+        data-aos="fade-up"
+        data-aos-duration="400"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >02</span
+        >
+        {{ en == "en" ? "Supervisory Role" : "الدور الإشرافي" }}</a
+      >
+
+      <a
+        [href]="fullUrlWithoutPath + '#roles'"
+        (click)="setAuthoritySectionTab(2)"
+        (click)="closeDropdown()"
+        (click)="scrollToSection('roles', $event)"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >03</span
+        >
+        {{
+          en == "en"
+            ? "Transitional Operational Role"
+            : "الدور التشغيلي المرحلي"
+        }}</a
+      >
+    </div>
+
+    <div
+      *ngIf="menuOpen && isRegulatoryMenu"
+      class="text-nowrap h-full flex flex-col gap-5"
+    >
+      <a
+        [routerLink]="['/', 'regulations']"
+        (click)="closeDropdown()"
+        data-aos="fade-up"
+        data-aos-duration="300"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >01</span
+        >
+        {{ en == "en" ? "SYSTEM AND REGULATIONS" : "النظام واللوائح" }}</a
+      >
+
+      <a
+        [routerLink]="['/', 'licenses']"
+        (click)="closeDropdown()"
+        data-aos="fade-up"
+        data-aos-duration="400"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >02</span
+        >
+        {{ en == "en" ? "LICENSES" : "التراخيص" }}</a
+      >
+
+      <a
+        [routerLink]="['/', 'service']"
+        (click)="closeDropdown()"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="cursor-pointer text-[28px] hover:text-[--Blue] transition-all ease-in-out duration-300 uppercase flex shrink items-center gap-6"
+        ><span
+          class="text-[16px] text-[#989899]"
+          [ngClass]="{
+                        'opacity-85 text-white ': menuOpen && !isHomeScrolled && isHomePage ,
+                    
+                      }"
+          >03</span
+        >
+        {{ en == "en" ? "OTHER SERVICES" : "خدمات أخرى" }}</a
+      >
+    </div>
+  </div>
+</div>
+
+<!-- Gloab Icon -->
+<ng-template #langSvg>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-[18px] w-[18px] ltr:pt-0 ltr:translate-y-0.5"
+    viewBox="0 0 20 20"
+    fill="none"
+  >
+    <g clip-path="url(#clip0_538_771)">
+      <path
+        d="M1.4502 10.2941H6.2002M1.4502 10.2941C1.4502 15.0162 5.27816 18.8441 10.0002 18.8441M1.4502 10.2941C1.4502 5.57211 5.27816 1.74414 10.0002 1.74414M6.2002 10.2941H13.8002M6.2002 10.2941C6.2002 15.0162 7.90151 18.8441 10.0002 18.8441M6.2002 10.2941C6.2002 5.57211 7.90151 1.74414 10.0002 1.74414M10.0002 18.8441C12.0988 18.8441 13.8002 15.0162 13.8002 10.2941M10.0002 18.8441C14.7223 18.8441 18.5502 15.0162 18.5502 10.2941M10.0002 1.74414C12.0988 1.74414 13.8002 5.57211 13.8002 10.2941M10.0002 1.74414C14.7223 1.74414 18.5502 5.57211 18.5502 10.2941M13.8002 10.2941H18.5502"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip0_538_771">
+        <rect
+          width="19"
+          height="19"
+          fill="currentColor"
+          transform="translate(0.5 0.794189)"
+        />
+      </clipPath>
+    </defs>
+  </svg>
+</ng-template>

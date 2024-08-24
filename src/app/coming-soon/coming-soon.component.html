@@ -1,0 +1,64 @@
+<div id="home" class="relative h-screen">
+
+    <div class="w-full h-full overflow-hidden">
+        <!-- background black -->
+        <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
+
+
+
+        <ng-container *ngIf="isBrowser">
+            <video *ngIf="!isSmallScreen" class="animate-fade w-full h-full object-cover opacity-80" preload="metadata"
+                autoplay muted loop playsInline [playsInline]="true" [preload]="true" [autoplay]="true" [muted]="true"
+                [loop]="true">
+                <source src="https://swcc-cdn.swcc.gov.sa/swa_video.mp4">
+                Your browser does not support the video tag.
+            </video>
+            <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover opacity-80 " preload="metadata"
+                autoplay [muted]="true" muted loop playsinline webkit-playsinline>
+                <source src="https://swcc-cdn.swcc.gov.sa/swa_video_mobile.mp4">
+            </video>
+        </ng-container>
+        <!-- Overlay for video -->
+        <div class="absolute top-0 left-0 w-full h-full z-0"
+            style="background: linear-gradient(244deg, rgba(63, 191, 255, 0.20) 28.84%, rgba(0, 116, 255, 0.20) 69.41%), linear-gradient(98deg, rgba(12, 25, 117, 0.50) 0%, rgba(38, 179, 186, 0.50) 98.42%); opacity: 0.7;">
+        </div>
+        <!-- Overlay Text -->
+        <div
+            class="absolute bottom-[125px] ltr:max-sm:w-[70%] rtl:max-sm:w-[60%] top-1/2 transform -translate-y-1/2 ltr:end-1/2 rtl:start-1/2 translate-x-1/2 text-white flex flex-col gap-3 justify-center items-start z-10">
+            <div class="flex flex-row gap-3 items-center">
+                <div class="w-[5px] lg:w-[9px] h-[80%] bg-[--MEDIUM-AQUAMARINE] rounded-xl opacity-80"></div>
+                <h1 class="text-white opacity-80 font-bold text-[30px] lg:text-[50px] rtl:tracking-tighter lg:tracking-normal"
+                    i18n>Coming
+                    Soon..
+                </h1>
+            </div>
+            <h2 class="ps-5 lg:ps-6 text-white opacity-80 font-medium text-[24px] lg:text-[36px]" i18n>Sustainable Water
+                Sector</h2>
+        </div>
+
+        <div dir="ltr" class="absolute top-10  start-10   text-white">
+
+
+            <a *ngIf="en == 'ar'" rel="alternate" hreflang="en" href="{{ changeLang('en') }}"
+                class="font-medium flex flex-row-reverse gap-2 justify-center items-center">English
+
+                <!-- <ng-container *ngTemplateOutlet="langSvg"></ng-container> -->
+
+            </a>
+
+        </div>
+
+        <div dir="rtl" class="absolute top-10  start-10   text-white">
+
+            <a *ngIf="en == 'en'  " rel="alternate" hreflang="ar" href="{{ changeLang('ar') }}"
+                class="font-medium text-base flex flex-row-reverse gap-2 justify-center items-center mb-1">العربية
+                <!-- <ng-container *ngTemplateOutlet="langSvg"></ng-container> -->
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</div>

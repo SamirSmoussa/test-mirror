@@ -1,4 +1,11 @@
-import { Component, Input, Self, HostListener, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  Input,
+  Self,
+  HostListener,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   ControlValueAccessor,
@@ -17,9 +24,12 @@ import {
     <div class="relative">
       <label
         [for]="label"
-        class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-1 flex items-center">
+        class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+      >
         {{ label }}
-        <span *ngIf="isRequired" class="text-error-main opacity-50">*</span>
+        <span *ngIf="isRequired" class="text-error-main opacity-50 ms-1"
+          >*</span
+        >
       </label>
       <div
         [attr.tabindex]="disabled ? -1 : 0"
@@ -28,14 +38,16 @@ import {
         (click)="toggleDropdown()"
         (keydown)="onKeyDown($event)"
         [ngClass]="{
-          'border-error-main focus:border-error-main': control.touched && control.invalid,
+          'border-error-main focus:border-error-main':
+            control.touched && control.invalid,
           'text-gray-500': !selectedOption,
           'text-black': selectedOption,
           'bg-gray-50': disabled,
           'cursor-default': disabled,
           'cursor-pointer': !disabled
         }"
-        class="w-full py-[8px] px-2 rounded-[6px] border border-[#2F2B3D38] text-[15px] font-normal focus:outline-none focus:ring-2 focus:ring-blue-500 flex justify-between items-center">
+        class="w-full py-[7px] px-3   text-[15px] font-normal   border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] focus:border-transparent transition-colors duration-200 flex justify-between items-center"
+      >
         <span>{{ selectedOption ? selectedOption.label : placeholder }}</span>
         <svg
           class="w-4 h-4 ms-2 transition-all duration-200 ease-in-out"
@@ -43,17 +55,20 @@ import {
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="2"
-            d="M19 9l-7 7-7-7"></path>
+            d="M19 9l-7 7-7-7"
+          ></path>
         </svg>
       </div>
       <div
         *ngIf="isOpen"
-        class="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg">
+        class="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg"
+      >
         <input
           #searchInput
           type="text"
@@ -61,7 +76,8 @@ import {
           (input)="onSearch()"
           (keydown)="onInputKeyDown($event)"
           class="w-full p-2 border-b border-gray-300"
-          [placeholder]="en == 'en' ? 'Search...' : 'بحث...'" />
+          [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
+        />
         <ul class="max-h-60 overflow-auto">
           <li
             *ngFor="let option of filteredOptions; let i = index"
@@ -70,13 +86,18 @@ import {
             class="p-2 cursor-pointer"
             [ngClass]="{
               'bg-blue-100': option.value === selectedOption?.value,
-              'bg-gray-100': i === highlightedIndex && option.value !== selectedOption?.value
-            }">
+              'bg-gray-100':
+                i === highlightedIndex && option.value !== selectedOption?.value
+            }"
+          >
             {{ option.label }}
           </li>
         </ul>
       </div>
-      <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+      <div
+        *ngIf="control.touched && control.invalid"
+        class="text-error-main text-sm mt-1"
+      >
         <div *ngIf="control.errors?.['required']">
           {{ label }} {{ en == 'en' ? 'is required' : 'مطلوب' }}
         </div>
@@ -102,7 +123,10 @@ export class DropdownInputComponent implements ControlValueAccessor {
   disabled = false;
   private wasOpened = false;
 
-  constructor(@Self() public ngControl: NgControl, private elementRef: ElementRef) {
+  constructor(
+    @Self() public ngControl: NgControl,
+    private elementRef: ElementRef
+  ) {
     this.ngControl.valueAccessor = this;
   }
 
@@ -128,25 +152,12 @@ export class DropdownInputComponent implements ControlValueAccessor {
   }
 
   writeValue(value: any): void {
-    // console.log('Dropdown received value:', value);
-    if (value !== undefined && value !== null) {
-      const normalizedValue = this.normalizeValue(value);
+    if (value !== undefined) {
       this.selectedOption = this.options.find(
-        (option) => this.normalizeValue(option.value) === normalizedValue
+        (option) => option.value === value
       );
-    } else {
-      this.selectedOption = null;
     }
-    // console.log('Selected option:', this.selectedOption);
     this.updateDisabledState();
-  }
-
-  private normalizeValue(value: any): string {
-    if (typeof value === 'string') {
-      return value.replace(/[_\s]/g, '').toLowerCase();
-    }
-    // convertof not a string
-    return String(value).replace(/[_\s]/g, '').toLowerCase();
   }
 
   updateDisabledState() {
@@ -247,7 +258,10 @@ export class DropdownInputComponent implements ControlValueAccessor {
         break;
       case 'Enter':
         event.preventDefault();
-        if (this.highlightedIndex >= 0 && this.highlightedIndex < this.filteredOptions.length) {
+        if (
+          this.highlightedIndex >= 0 &&
+          this.highlightedIndex < this.filteredOptions.length
+        ) {
           this.selectOption(this.filteredOptions[this.highlightedIndex]);
         }
         break;

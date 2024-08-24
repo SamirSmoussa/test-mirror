@@ -1,40 +1,132 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>الهيئة السعودية للمياه</title>
+    <!-- <title>الهيئة السعودية للمياه</title> -->
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Default description for SWA" />
-    <meta name="keywords" content="SWA, Angular, SSR" />
-    <!-- Open Graph tags -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SWA" />
-    <meta property="og:image" content="URL to your default image" />
-    <!-- Twitter Card tags -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@yourtwitterhandle" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google reCAPTCHA v3 script.. -->
+    <!-- <script src="https://www.google.com/recaptcha/api.js?render=6LfldTQpAAAAAMe8yZY54VfKd_CGsTtqiVfiS-7j"></script> -->
+    <!-- <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf"
+    crossorigin="anonymous"> -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
 
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link
+      rel="preload"
+      href="assets/images/swa logo.png"
+      as="image"
+      type="image/png"
+    />
+
+    <!-- <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    /> -->
+
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-ExtraLight.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Light.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Medium.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-SemiBold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/IBMPlexSansArabic-Thin.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin="anonymous"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome styles -->
+    <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css" />
+    <link rel="stylesheet" href="assets/fontawesome/css/brands.min.css" />
+    <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css" />
+
+    <!-- <meta name="description" content="الهيئة السعودية للمياه" /> -->
+
+    <style></style>
   </head>
 
-  <body class="min-h-screen overflow-x-hidden">
+  <body>
     <app-root></app-root>
-    <svg style="display: none">
-      <symbol id="bars3-icon" viewBox="0 0 24 24">
-        <path d="M3 12h18M3 18h18M3 6h18" />
-      </symbol>
-      <symbol id="xmark-icon" viewBox="0 0 24 24">
-        <path d="M6 18L18 6M6 6l12 12" />
-      </symbol>
-    </svg>
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3"></script>
+    <script>
+      (function (d) {
+        var s = d.createElement("script");
+        /* uncomment the following line to override default position*/
+        s.setAttribute("data-position", 5);
+        /* uncomment the following line to override default size (values: small, large)*/
+        /* s.setAttribute("data-size", "small");*/
+        /* uncomment the following line to override default language (e.g., fr, de, es, he, nl, etc.)*/
+        s.setAttribute("data-language", "ar");
+        /* uncomment the following line to override color set via widget (e.g., #053f67)*/
+        /* s.setAttribute("data-color", "#053e67");*/
+        /* uncomment the following line to override type set via widget (1=person, 2=chair, 3=eye, 4=text)*/
+        /* s.setAttribute("data-type", "1");*/
+        /* s.setAttribute("data-statement_text:", "Our Accessibility Statement");*/
+        /* s.setAttribute("data-statement_url", "http://www.example.com/accessibility")";*/
+        /* uncomment the following line to override support on mobile devices*/
+        /* s.setAttribute("data-mobile", true);*/
+        /* uncomment the following line to set custom trigger action for accessibility menu*/
+        /* s.setAttribute("data-trigger", "triggerId")*/
+        s.setAttribute("data-account", "0UYGxnoXJv");
+        s.setAttribute("src", "https://cdn.userway.org/widget.js");
+        (d.body || d.head).appendChild(s);
+      })(document);
+    </script>
+    <noscript
+      >Please ensure Javascript is enabled for purposes of
+      <a href="https://userway.org">website accessibility</a></noscript
+    >
   </body>
 </html>

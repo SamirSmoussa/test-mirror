@@ -1,0 +1,134 @@
+<!--Video-->
+<app-video-banner
+  [isBrowser]="isBrowser"
+  [isSmallScreen]="isSmallScreen"
+  [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
+  [videoSrcSmall]="'https://swcc-cdn.swcc.gov.sa/1080X1920.mp4'"
+  [Title]="title"
+  [breadcrumbName]="en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية'"
+  [breadcrumbLink]="'/services'"
+></app-video-banner>
+
+<!-- Main -->
+<div
+  class="relative overflow-visible mx-auto px-5 max-w-4xl sm:px-6 lg:px-24 my-10"
+>
+  <div class="flex flex-col gap-5 mb-10">
+    <!-- <h5 class="text-brand-500 font-semibold text-base text-center">
+      {{
+        en === "en"
+          ? "Saudi Water Authority's President Office"
+          : "مكتب معالي رئيس الهيئة السعودية للمياه"
+      }}
+    </h5> -->
+    <h1 class="text-gray-900 font-semibold text-[48px] text-center">
+      {{ en === "en" ? "License Request" : "طلب رخصة" }}
+    </h1>
+    <p class="text-gray-600 font-normal text-xl text-center leading-8">
+      {{
+        en === "en"
+          ? "Please fill out this form and your request will be reviewed."
+          : "يرجى إكمال نموذج طلب الرخصة وسيتم التواصل معك قريباً."
+      }}
+    </p>
+    <hr class="lg:col-span-2" />
+    
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <app-dropdown-input
+        formControlName="licenseCategoryId"
+        [label]="en == 'en' ? 'License Category' : 'النشاط'"
+        [options]="licenseOptions"
+        [placeholder]="en == 'en' ? 'Select' : 'اختر النشاط'"
+        [isRequired]="true"
+      ></app-dropdown-input>
+    
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('companyName'))"
+        [label]="en == 'en' ? 'Company Name' : 'اسم الشركة'"
+        [placeholder]="en == 'en' ? 'Enter company name' : 'أدخل اسم الشركة'"
+        [isRequired]="true"
+      ></app-text-input-modern-2>
+  
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('commercialRegisterNumber'))"
+        [label]="en == 'en' ? 'Commercial Register Number' : 'رقم السجل التجاري'"
+        [placeholder]="en == 'en' ? 'Enter register number' : 'أدخل رقم السجل التجاري'"
+        [isRequired]="true"
+        [maxLength]="10"
+        [isNumericOnly]="true"
+      ></app-text-input-modern-2>
+  
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('fullName'))"
+        [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
+        [placeholder]="en == 'en' ? 'Enter full name' : 'أدخل الاسم الكامل'"
+        [isRequired]="true"
+      ></app-text-input-modern-2>
+  
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('mobileNumber'))"
+        [type]="'tel'"
+        [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+        [placeholder]="en == 'en' ? '05********' : '05********'"
+        [isRequired]="true"
+        [startsWith]="'05'"
+        [exactLength]="10"
+        [isNumericOnly]="true"
+      ></app-text-input-modern-2>
+  
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('email'))"
+        [type]="'email'"
+        [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+        [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
+        [isRequired]="true"
+      ></app-text-input-modern-2>
+  
+      <div class="flex flex-col gap-5 lg:col-span-2">
+        <app-checkbox-input
+          class="lg:col-span-2"
+          formControlName="agreement"
+          [labelHtml]="
+            en == 'en'
+              ? 'You agree to the services <a href=\'#\' target=\'_blank\' class=\'underline\'>Terms & Conditions</a>.'
+              : 'أنت توافق على <a href=\'#\' target=\'_blank\' class=\'text-blue-600 hover:underline\'>شروط وأحكام</a> الخدمات.'
+          "
+          [isRequiredTrue]="true"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must agree to the Terms & Conditions to proceed'
+              : 'يجب عليك الموافقة على الشروط والأحكام للمتابعة'
+          "
+        ></app-checkbox-input>
+  
+        <app-checkbox-input
+          class="lg:col-span-2"
+          formControlName="certifyData"
+          [label]="
+            en == 'en'
+              ? 'I confirm all data are accurate'
+              : 'أؤكد أن جميع البيانات دقيقة'
+          "
+          [isRequiredTrue]="true"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must confirm that all data is accurate'
+              : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+          "
+        ></app-checkbox-input>
+      </div>
+    </div>
+    
+    <button
+      type="submit"
+      [disabled]="form.invalid"
+      class="mt-6 text-white btn btn-primary btn-md w-full"
+    >
+      {{ en == "en" ? "Submit Request" : "تقديم الطلب" }}
+    </button>
+  </form>
+</div>

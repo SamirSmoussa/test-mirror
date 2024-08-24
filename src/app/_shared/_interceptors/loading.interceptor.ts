@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { Inject, inject } from '@angular/core';
-import { BusyService } from '../_services/busy.service';
 import { delay, finalize } from 'rxjs';
+import { BusyService } from '../../../services/busy.service';
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   const busyService = inject(BusyService);

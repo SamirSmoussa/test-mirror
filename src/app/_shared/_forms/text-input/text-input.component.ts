@@ -7,7 +7,7 @@ import { ControlValueAccessor, FormControl, NgControl, ReactiveFormsModule } fro
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './text-input.component.html',
-  styleUrl: './text-input.component.scss'
+  styleUrls: ['./text-input.component.scss']
 })
 export class TextInputComponent implements ControlValueAccessor {
   @Input() label = '';

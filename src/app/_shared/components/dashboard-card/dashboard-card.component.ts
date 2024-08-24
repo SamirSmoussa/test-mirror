@@ -6,7 +6,7 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './dashboard-card.component.html',
-  styleUrl: './dashboard-card.component.scss',
+  styleUrls: ['./dashboard-card.component.scss'],
 })
 export class DashboardCardComponent {
   @Input() title: string = '';

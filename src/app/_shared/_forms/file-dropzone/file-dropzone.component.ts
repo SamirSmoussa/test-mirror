@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  TemplateRef,
+} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { NgxDropzoneModule } from 'ngx-dropzone';
 import { TruncatePipe } from '../../directives/truncate.pipe';
@@ -9,17 +15,16 @@ import { TruncatePipe } from '../../directives/truncate.pipe';
   standalone: true,
   imports: [CommonModule, NgxDropzoneModule, TruncatePipe],
   templateUrl: './file-dropzone.component.html',
-  styleUrl: './file-dropzone.component.scss',
+  styleUrls: ['./file-dropzone.component.scss'],
 })
 export class FileDropzoneComponent {
   en = $localize`:@@en:en`;
-  @Input() fileName!: string;
   @Input() control: FormControl = new FormControl();
   @Input() label: string = '';
   @Input() isEditMode = true;
   @Input() maxFileSize: number = 2 * 1024 * 1024; // 2MB default
   @Input() allowedExtensions: string[] = ['pdf', 'jpg', 'png']; // Default allowed extensions
-  @Input() allowDelete = true;
+  @Input() description: string | TemplateRef<any> | null = null;
 
   @Output() fileChanged = new EventEmitter<File>();
   @Output() fileRemoved = new EventEmitter<void>();
@@ -35,8 +40,12 @@ export class FileDropzoneComponent {
       if (!this.allowedExtensions.includes(fileExtension)) {
         this.showError(
           this.en == 'en'
-            ? `File type not allowed. Allowed types: ${this.allowedExtensions.join(', ').toUpperCase()}`
-            : `نوع الملف غير مسموح به. الأنواع المسموح بها: ${this.allowedExtensions.join(', ').toUpperCase()}`
+            ? `File type not allowed. Allowed types: ${this.allowedExtensions
+                .join(', ')
+                .toUpperCase()}`
+            : `نوع الملف غير مسموح به. الأنواع المسموح بها: ${this.allowedExtensions
+                .join(', ')
+                .toUpperCase()}`
         );
         return;
       }
@@ -45,8 +54,12 @@ export class FileDropzoneComponent {
       if (file.size > this.maxFileSize) {
         this.showError(
           this.en == 'en'
-            ? `File size exceeds the limit of ${this.formatFileSize(this.maxFileSize)}`
-            : `حجم الملف يتجاوز الحد الأقصى المسموح به وهو ${this.formatFileSize(this.maxFileSize)}`
+            ? `File size exceeds the limit of ${this.formatFileSize(
+                this.maxFileSize
+              )}`
+            : `حجم الملف يتجاوز الحد الأقصى المسموح به وهو ${this.formatFileSize(
+                this.maxFileSize
+              )}`
         );
         return;
       }
@@ -87,5 +100,9 @@ export class FileDropzoneComponent {
     const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  isTemplateRef(value: any): value is TemplateRef<any> {
+    return value instanceof TemplateRef;
   }
 }

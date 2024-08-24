@@ -1,0 +1,384 @@
+<!--Video-->
+<app-video-banner
+  [isBrowser]="isBrowser"
+  [isSmallScreen]="isSmallScreen"
+  [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
+  [videoSrcSmall]="'https://swcc-cdn.swcc.gov.sa/1080X1920.mp4'"
+  [Title]="title"
+  [breadcrumbName]="en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية'"
+  [breadcrumbLink]="'/services/visit-eservice/visit-president'"
+></app-video-banner>
+
+<!-- Main -->
+<div
+  class="relative overflow-visible mx-auto px-5 max-w-4xl sm:px-6 lg:px-24 my-10"
+>
+  <div class="flex flex-col gap-5 mb-10">
+    <h5 class="text-brand-500 font-semibold text-base text-center">
+      {{
+        en === "en"
+          ? "Saudi Water Authority's President Office"
+          : "مكتب معالي رئيس الهيئة السعودية للمياه"
+      }}
+    </h5>
+    <h1 class="text-gray-900 font-semibold text-[48px] text-center">
+      {{ en === "en" ? "Get in touch" : "تواصل معنا" }}
+    </h1>
+    <p class="text-gray-600 font-normal text-xl text-center leading-8">
+      {{
+        en === "en"
+          ? "Do you want to reach out to Saudi Water" +
+            " Authority President ? Please fill out this form and your request will" +
+            "be reviewed."
+          : "هل ترغب في التواصل مع مكتب معالي رئيس الهيئة السعودية للمياه؟ " +
+            "يرجى إكمال نموذج طلب الزيارة وسيتم التواصل معك قريباً."
+      }}
+    </p>
+    <hr class="lg:col-span-2" />
+
+    <!-- Request Type -->
+    <div class="mx-auto">
+      <app-toggle-button-group
+        [options]="requestTypeOptions"
+        [(selectedValue)]="requestType"
+      ></app-toggle-button-group>
+    </div>
+
+    <hr class="lg:col-span-2" />
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- First Name -->
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('beneficiaryFirstName'))"
+        [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+        [placeholder]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+        [isRequired]="true"
+        (input)="onInputChange($event)"
+      >
+      </app-text-input-modern-2>
+
+      <!-- Last Name -->
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('beneficiaryLastName'))"
+        [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+        [placeholder]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+        [isRequired]="true"
+        (input)="onLastNameInputChange($event)"
+      >
+      </app-text-input-modern-2>
+
+      <!-- National ID/Iqama -->
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+        [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+        [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
+        [isRequired]="true"
+        [exactLength]="10"
+        [isNumericOnly]="true"
+        (input)="onIdNumberInput($event)"
+      >
+      </app-text-input-modern-2>
+
+      <!-- Phone Number -->
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('beneficiaryMobileNumber'))"
+        [type]="'tel'"
+        [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+        [placeholder]="en == 'en' ? '05********' : '05********'"
+        [isRequired]="true"
+        [startsWith]="'05'"
+        [exactLength]="10"
+        [isNumericOnly]="true"
+        (input)="onNumberInput($event)"
+      >
+      </app-text-input-modern-2>
+
+      <!-- Province -->
+      <app-dropdown-input
+        formControlName="beneficiaryRegion"
+        [label]="en == 'en' ? 'Province' : 'المحافظة'"
+        [options]="provinces"
+        [placeholder]="en == 'en' ? 'Select province' : 'اختر المحافظة'"
+        [isRequired]="true"
+      >
+      </app-dropdown-input>
+
+      <!-- City -->
+      <app-dropdown-input
+        formControlName="beneficiaryCity"
+        [label]="en == 'en' ? 'City' : 'المدينة'"
+        [options]="cities"
+        [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'"
+        [isRequired]="true"
+      >
+      </app-dropdown-input>
+
+      <!-- On onBehalf ? -->
+      <app-checkbox-input
+        class="lg:col-span-2"
+        formControlName="onBehalf"
+        [label]="
+          en == 'en'
+            ? 'Is the request being submitted on behalf of another person?'
+            : 'هل يتم تقديم الطلب نيابة عن شخص آخر؟'
+        "
+        [isRequired]="false"
+      ></app-checkbox-input>
+
+      <!-- Primary Identity Number -->
+      <app-text-input-modern-2
+        *ngIf="form.get('onBehalf')?.value === true"
+        [formControl]="$any(form.get('onBehalfIdentityNumber'))"
+        [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية الأساسي'"
+        [isRequired]="form.get('onBehalf')?.value === true"
+        [placeholder]="
+          en == 'en'
+            ? 'Enter primary identity number'
+            : 'أدخل رقم الهوية الأساسي'
+        "
+        [exactLength]="10"
+        [isNumericOnly]="true"
+        (input)="onBehalIdNumberInput($event)"
+      >
+      </app-text-input-modern-2>
+
+      <!-- Primary Mobile Number -->
+      <app-text-input-modern-2
+        *ngIf="form.get('onBehalf')?.value === true"
+        [formControl]="$any(form.get('onBehalfMobileNumber'))"
+        [type]="'tel'"
+        [label]="en == 'en' ? 'Primary Mobile Number' : 'رقم الجوال الأساسي'"
+        [isRequired]="form.get('onBehalf')?.value === true"
+        [placeholder]="
+          en == 'en' ? 'Enter primary mobile number' : 'أدخل رقم الجوال الأساسي'
+        "
+        [startsWith]="'05'"
+        [exactLength]="10"
+        [isNumericOnly]="true"
+        (input)="onBehalNumberInput($event)"
+      >
+      </app-text-input-modern-2>
+
+      <hr class="lg:col-span-2" />
+
+      <!-- Meeting Type -->
+      <div class="text-center lg:col-span-2">
+        <p
+          class="text-[13px] w-full text-center font-medium leading-[14px] text-gray-700 mb-2"
+        >
+          {{ en == "en" ? "Visit Location" : "مكان الزيارة" }}
+        </p>
+        <app-toggle-button-group
+          [options]="visitTypeOptions"
+          [(selectedValue)]="meetingType"
+        ></app-toggle-button-group>
+      </div>
+
+      <!-- Related Authority Name -->
+      <app-dropdown-input
+        formControlName="complainRelatedAuthorityName"
+        *ngIf="requestType == 'Complaint'"
+        [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'"
+        [options]="companies"
+        [placeholder]="
+          en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'
+        "
+      >
+      </app-dropdown-input>
+
+      <!-- Complaint Number -->
+      <app-text-input-modern-2
+        *ngIf="requestType == 'Complaint' || requestTypeAr == 'شكوى'"
+        [formControl]="
+          $any(form.get('complainRelatedAuthorityComplaintNumber'))
+        "
+        [isNumericOnly]="true"
+        [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+        [placeholder]="
+          en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
+        "
+      ></app-text-input-modern-2>
+
+      <!-- Has Met Relevant Party -->
+      <div
+        class="space-y-4"
+        *ngIf="requestType == 'Complaint' || requestTypeAr == 'شكوى'"
+      >
+        <label
+          class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+        >
+          {{
+            en == "en"
+              ? "Has the relevant party been met?"
+              : "هل تم الاجتماع بالجهة ذات العلاقة؟"
+          }}
+        </label>
+        <div class="flex space-x-4 rtl:space-x-reverse">
+          <label class="inline-flex items-center">
+            <input
+              type="radio"
+              formControlName="complainRelatedAuthorityMeetingHeld"
+              [value]="true"
+              name="complainRelatedAuthorityMeetingHeld"
+              class="form-radio h-3 w-3 text-blue-500 transition duration-50 ease-in-out"
+            />
+            <span
+              class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+            >
+              {{ en == "en" ? "Yes" : "نعم" }}
+            </span>
+          </label>
+          <label class="inline-flex items-center">
+            <input
+              type="radio"
+              formControlName="complainRelatedAuthorityMeetingHeld"
+              [value]="false"
+              name="complainRelatedAuthorityMeetingHeld"
+              checked
+              class="form-radio h-3 w-3 text-blue-500 transition duration-50 ease-in-out"
+            />
+            <span
+              class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+            >
+              {{ en == "en" ? "No" : "لا" }}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Prefer Presence of Relevant Party -->
+      <div
+        class="space-y-4"
+        *ngIf="requestType == 'Complaint' || requestTypeAr == 'شكوى'"
+      >
+        <label
+          class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+        >
+          {{
+            en == "en"
+              ? "Would you prefer the relevant party to be present at the interview?"
+              : "هل تفضل حضور الجهة ذات العلاقة في المقابلة؟"
+          }}
+        </label>
+        <div class="flex space-x-4 rtl:space-x-reverse">
+          <label class="inline-flex items-center">
+            <input
+              type="radio"
+              formControlName="complainRelatedAuthorityPreferPresence"
+              [value]="true"
+              name="complainRelatedAuthorityPreferPresence"
+              class="form-radio h-3 w-3 text-blue-500 transition duration-50 ease-in-out"
+            />
+            <span
+              class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+            >
+              {{ en == "en" ? "Yes" : "نعم" }}
+            </span>
+          </label>
+          <label class="inline-flex items-center">
+            <input
+              type="radio"
+              formControlName="complainRelatedAuthorityPreferPresence"
+              [value]="false"
+              name="complainRelatedAuthorityPreferPresence"
+              checked
+              class="form-radio h-3 w-3 text-blue-500 transition duration-50 ease-in-out"
+            />
+            <span
+              class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+            >
+              {{ en == "en" ? "No" : "لا" }}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <hr class="lg:col-span-2" />
+
+      <!-- Visit Subject -->
+      <app-text-input-modern-2
+        class="lg:col-span-2"
+        [formControl]="$any(form.get('requestSubject'))"
+        [label]="en == 'en' ? 'Visit Subject' : 'عنوان المقابلة'"
+        [placeholder]="en == 'en' ? 'Subject' : 'العنوان'"
+        [isRequired]="true"
+      ></app-text-input-modern-2>
+
+      <!-- Visit Message -->
+      <app-text-input-modern-2
+        class="lg:col-span-2"
+        [formControl]="$any(form.get('requestMessage'))"
+        [type]="'textarea'"
+        [label]="en == 'en' ? 'Visit Purpose' : 'موضوع المقابلة'"
+        [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع المقابلة...'"
+        [description]="
+          en == 'en'
+            ? 'Please provide a brief description of the interview subject'
+            : 'يرجى تقديم وصف موجز لموضوع المقابلة'
+        "
+        [isRequired]="true"
+      ></app-text-input-modern-2>
+
+      <!-- Upload File -->
+      <app-file-dropzone
+        class="lg:col-span-2"
+        [control]="$any(form.get('requestFile'))"
+        [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'"
+        [maxFileSize]="2 * 1024 * 1024"
+        [allowedExtensions]="['pdf']"
+        [description]="
+          en == 'en'
+            ? 'Combine all your files in 1 PDF document.'
+            : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
+        "
+      ></app-file-dropzone>
+
+      <!-- Agreement and Certification -->
+      <div class="flex flex-col gap-5 lg:col-span-2">
+        <app-checkbox-input
+          class="lg:col-span-2"
+          [(ngModel)]="agreementChecked"
+          [ngModelOptions]="{ standalone: true }"
+          [labelHtml]="
+            en == 'en'
+              ? 'You agree to the services <a href=\'#\' target=\'_blank\' class=\'underline\'>Terms & Conditions</a>.'
+              : 'أنت توافق على <a href=\'#\' target=\'_blank\' class=\'text-blue-600 hover:underline\'>شروط وأحكام</a> الخدمات.'
+          "
+          [isRequiredTrue]="false"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must agree to the Terms & Conditions to proceed'
+              : 'يجب عليك الموافقة على الشروط والأحكام للمتابعة'
+          "
+        ></app-checkbox-input>
+
+        <app-checkbox-input
+          class="lg:col-span-2"
+          [(ngModel)]="dataAccuracyChecked"
+          [ngModelOptions]="{ standalone: true }"
+          [label]="
+            en == 'en'
+              ? 'I confirm all data are accurate'
+              : 'أؤكد أن جميع البيانات دقيقة'
+          "
+          [isRequiredTrue]="false"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must confirm that all data is accurate'
+              : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+          "
+        ></app-checkbox-input>
+      </div>
+    </div>
+    <button
+      (mouseenter)="check()"
+      type="submit"
+      [disabled]="form.invalid || !agreementChecked || !dataAccuracyChecked"
+      class="mt-6 text-white btn btn-primary btn-md w-full"
+    >
+      {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
+    </button>
+  </form>
+</div>

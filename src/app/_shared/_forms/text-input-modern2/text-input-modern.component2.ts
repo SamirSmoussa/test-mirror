@@ -1,13 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  Component,
-  ContentChild,
-  Input,
-  Self,
-  SimpleChanges,
-  TemplateRef,
-} from '@angular/core';
+import { Component, Input, Self, TemplateRef } from '@angular/core';
 import {
   ControlValueAccessor,
   NgControl,
@@ -16,7 +8,6 @@ import {
   Validators,
   ValidationErrors,
   ValidatorFn,
-  AbstractControl,
 } from '@angular/forms';
 import { convertToEnglishNumbers } from '../../_helpers/number-utils';
 import {
@@ -39,14 +30,23 @@ import { TooltipComponent } from '../../components/tooltip/tooltip.component';
 export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() label = '';
   @Input() placeholder = '';
-  @Input() type: 'text' | 'password' | 'email' | 'tel' | 'date' | 'numeric' | 'textarea' = 'text';
+  @Input() type:
+    | 'text'
+    | 'password'
+    | 'email'
+    | 'tel'
+    | 'date'
+    | 'numeric'
+    | 'textarea' = 'text';
   @Input() description: string | TemplateRef<any> | null = null;
-  @Input() isRequired: boolean = false;
-  @Input() isDisabled = false;
 
+  @Input() isRequired: boolean = false;
+
+  @Input() isDisabled = false;
   @Input() isBirthDate = false;
   @Input() startsWith: string | null = null;
   @Input() exactLength: number | null = null;
+  @Input() maxLength: number | null = null;
   @Input() isNumericOnly = false;
   @Input() isArabicOnly = false; // New Input
   @Input() isEnglishOnly = false; // New Input
@@ -54,6 +54,10 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   en = $localize`:@@en:en`;
   today = new Date().toISOString().split('T')[0];
   isPasswordVisible = false;
+
+  constructor(@Self() public ngControl: NgControl) {
+    this.ngControl.valueAccessor = this;
+  }
 
   // Tooltip related
   // @Input() tooltip: string | TemplateRef<any> | null = null;
@@ -69,42 +73,18 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
   @Input() tooltip: string | TemplateRef<any> | null = null;
 
-  constructor(@Self() public ngControl: NgControl, private cdr: ChangeDetectorRef) {
-    this.ngControl.valueAccessor = this;
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['isRequired']) {
-      this.updateValidators();
-    }
-  }
-
   ngOnInit(): void {
     if (this.isDisabled) this.control.disable();
-    this.updateValidators();
+    this.setValidators();
   }
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
   }
 
-  private updateValidators(): void {
-    const validators = this.control.validator ? [this.control.validator] : [];
-    if (this.isRequired) {
-      validators.push(Validators.required);
-    }
-    this.control.setValidators(validators);
-    this.control.updateValueAndValidity({ emitEvent: false });
-    this.cdr.detectChanges(); // Force change detection
-  }
-
-  // Implement this method to properly handle error state
-  shouldShowError(): boolean {
-    return this.control.invalid && (this.control.touched || this.control.dirty);
-  }
-
   get inputType(): string {
-    if (this.type === 'password') return this.isPasswordVisible ? 'text' : 'password';
+    if (this.type === 'password')
+      return this.isPasswordVisible ? 'text' : 'password';
     if (this.type === 'numeric') return 'tel';
     return this.type;
   }
@@ -141,7 +121,8 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     if (this.type === 'password') validators.push(passwordValidator());
 
     if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
-    if (this.exactLength) validators.push(exactLengthValidator(this.exactLength));
+    if (this.exactLength)
+      validators.push(exactLengthValidator(this.exactLength));
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
@@ -151,7 +132,8 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
   getErrorMessage(errorKey: string, errorValue: any): string {
     const errorMessages: { [key: string]: string } = {
-      required: this.en === 'en' ? `${this.label} is required` : `${this.label} مطلوب`,
+      required:
+        this.en === 'en' ? `${this.label} is required` : `${this.label} مطلوب`,
       invalidPassword: this.getPasswordErrorMessage(errorValue),
 
       minlength:

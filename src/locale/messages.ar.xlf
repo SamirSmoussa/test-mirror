@@ -1,14 +1,134 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file source-language="en" datatype="plaintext" original="ng2.template">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="AboutUs" datatype="html">
+        <source>About SWA</source>
+        <target state="new">عن الهيئة</target>
+      </trans-unit>
+      <trans-unit id="Home" datatype="html">
+        <source>Home</source>
+        <target state="new">الرئيسية</target>
+      </trans-unit>
+      <trans-unit id="News" datatype="html">
+        <source>News</source>
+        <target state="new"> أخبار الهيئة </target>
+      </trans-unit>
+      <trans-unit id="ContactUs" datatype="html">
+        <source>Contact Us</source>
+        <target state="new"> تواصل معنا </target>
+      </trans-unit>
+      <trans-unit id="BetaVersion" datatype="html">
+        <source>Beta Version</source>
+        <target state="new">نسخة تجريبية</target>
+      </trans-unit>
+      <trans-unit id="113542355734823829" datatype="html">
+        <source> The Saudi Water Authority (SWA) is responsible for regulating and monitoring water sector business and services to enhance water sustainability and achieve the objectives of Saudi Arabia’s Vision 2030. </source>
+        <target state="new"> تهدف الهيئة إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يسهم في تعزيز الاستدامة المائية وتحقيق أهداف رؤية المملكة. </target>
+      </trans-unit>
+      <trans-unit id="4320350416440937644" datatype="html">
+        <source>Sustainability</source>
+        <target state="new">الاستدامة</target>
+      </trans-unit>
+      <trans-unit id="9156030291194464559" datatype="html">
+        <source> Progressing towards a sustainable water industry to enhance water security, and protect the environment </source>
+        <target state="new"> نحو صناعة مياه مُستدامة تساهم في تعزيز الأمن المائي وحماية البيئة </target>
+      </trans-unit>
+      <trans-unit id="7731851299634437408" datatype="html">
+        <source>Innovation</source>
+        <target state="new">الابتكار</target>
+      </trans-unit>
+      <trans-unit id="8700777189422095939" datatype="html">
+        <source> Developing water technologies to meet economic and environmental goals </source>
+        <target state="new"> سعيًا لتطوير تقنيات المياه وتحقيق مستهدفات الاقتصاد والبيئة </target>
+      </trans-unit>
+      <trans-unit id="5051275796279096757" datatype="html">
+        <source>Development</source>
+        <target state="new">التنمية</target>
+      </trans-unit>
+      <trans-unit id="4597460553214700647" datatype="html">
+        <source> Promoting water industry stability to support societal and economic growth </source>
+        <target state="new"> تعزيز استقرار صناعة المياه للمساهمة في النمو المجتمعي والاقتصادي </target>
+      </trans-unit>
+      <trans-unit id="7582536896090963302" datatype="html">
+        <source>Life</source>
+        <target state="new">الحياة</target>
+      </trans-unit>
+      <trans-unit id="9053887232300275306" datatype="html">
+        <source> Water is essential for supporting life, stabilizing society, and improving individual well-being </source>
+        <target state="new"> حيث المياه تزدهر الحياة ويستقر المجتمع وترتقي رفاهية الفرد </target>
+      </trans-unit>
+      <trans-unit id="3234096197722286830" datatype="html">
+        <source> We are always here to attend to your needs and opinions with great care. We are pleased to be ready to assist you with any inquiry or assistance you need. </source>
+        <target state="new">نحن هنا دائماً لاستقبال احتياجاتكم وآرائكم بكل اهتمام. يسعدنا أن نكون على استعداد لمساعدتكم في أي استفسار أو مساعدة تحتاجونها.</target>
+      </trans-unit>
+      <trans-unit id="6028371114637047813" datatype="html">
+        <source>First Name</source>
+        <target state="new">الاسم الأول</target>
+      </trans-unit>
+      <trans-unit id="4849527960471309377" datatype="html">
+        <source> Your Communication is Important to Us </source>
+        <target state="new">تواصلك محط اهتمامنا </target>
+      </trans-unit>
+      <trans-unit id="4407559560004943843" datatype="html">
+        <source>Last Name</source>
+        <target state="new">اسم العائلة</target>
+      </trans-unit>
+      <trans-unit id="4768749765465246664" datatype="html">
+        <source>Email</source>
+        <target state="new">البريد الالكتروني</target>
+      </trans-unit>
+      <trans-unit id="8194554728555410336" datatype="html">
+        <source>Phone Number</source>
+        <target state="new">رقم الهاتف</target>
+      </trans-unit>
+      <trans-unit id="2283782444966072919" datatype="html">
+        <source>Write your message here...</source>
+        <target state="new">اكتب رسالتك هنا...</target>
+      </trans-unit>
+      <trans-unit id="4943998242904350511" datatype="html">
+        <source> Submit </source>
+        <target state="new"> إرسال </target>
+      </trans-unit>
       <trans-unit id="en" datatype="html">
         <source>en</source>
         <target state="new">ar</target>
       </trans-unit>
-      <trans-unit id="1919953059996445670" datatype="html">
-        <source>En</source>
-        <target state="new">Ar</target>
+      <trans-unit id="9000426887693786057" datatype="html">
+        <source>This Page Does Not Exist!</source>
+        <target state="new">صفحة غير موجودة!</target>
+      </trans-unit>
+      <trans-unit id="2348067191666250096" datatype="html">
+        <source>This page does not exist or has been removed <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> We suggest going back to home page </source>
+        <target state="new">هذه الصفحة غير موجودة أو تمت إزالتها! <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> نقترح عليك العودة إلى الرئيسية </target>
+      </trans-unit>
+      <trans-unit id="4154379982726028743" datatype="html">
+        <source> Back to Home </source>
+        <target state="new"> العودة الى الرئيسية </target>
+      </trans-unit>
+      <trans-unit id="4696061008724882365" datatype="html">
+        <source>Coming Soon.. </source>
+        <target state="new">قـريـبــــــاً.. </target>
+      </trans-unit>
+      <trans-unit id="3846570514712552912" datatype="html">
+        <source>Sustainable Water Sector</source>
+        <target state="new"> لـقطـاع مـائـي مـسـتـدام</target>
+      </trans-unit>
+      <trans-unit id="Saudi Water Authority" datatype="html">
+        <source> Saudi Water Authority </source>
+        <target state="new">الهيئة السعودية للمياه</target>
+      </trans-unit>
+      <trans-unit id="7016966564280352518" datatype="html">
+        <source> Ambition to build a water future </source>
+        <target state="new">الطموح لبناء مستقبل مائي</target>
+      </trans-unit>
+      <trans-unit id="StaffPortal" datatype="html">
+        <source>Staff Portal</source>
+        <target state="new">بوابة الموظفين</target>
+      </trans-unit>
+      <trans-unit id="SWANews" datatype="html">
+        <source>SWA News</source>
+        <target state="new">أخبار الهيئة</target>
       </trans-unit>
     </body>
   </file>

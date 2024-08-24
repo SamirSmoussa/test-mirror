@@ -56,7 +56,12 @@ export function exactLengthValidator(length: number): ValidatorFn {
     if (value) {
       const convertedValue = convertToEnglishNumbers(value);
       if (convertedValue.length !== length) {
-        return { exactLength: { requiredLength: length, actualLength: convertedValue.length } };
+        return {
+          exactLength: {
+            requiredLength: length,
+            actualLength: convertedValue.length,
+          },
+        };
       }
     }
     return null;

@@ -1,16 +1,18 @@
-<div
-  *ngIf="showLogo"
-  [@fadeAnimation]
-  class="fixed inset-0 bg-primary-color z-100 lg:z-[100] flex items-center justify-center">
-  <img src="../assets/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
-</div>
-
-<div
+<!-- <div
   *ngIf="busyService.isLoading"
   @fade
-  class="fixed inset-0 bg-black bg-opacity-20 z-100 lg:z-[100] flex items-center justify-center">
-  <img src="../assets/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
-</div>
+  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center"
+>
+  <img
+    src="../assets/images/logos/swa-logo-plain.svg"
+    alt="logo"
+    class="w-32 animate-pulse"
+  />
+</div> -->
 
-<!-- <app-header></app-header> -->
-<router-outlet></router-outlet>
+<app-header></app-header>
+<router-outlet> </router-outlet>
+<app-privacy class="hidden"></app-privacy>
+
+<app-footer></app-footer>
+<!-- <app-coming-soon></app-coming-soon> -->

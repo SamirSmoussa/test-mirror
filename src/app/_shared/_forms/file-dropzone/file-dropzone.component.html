@@ -1,5 +1,7 @@
 <div>
-  <label class="block text-[13px] font-semibold leading-6 text-[#2F2B3D] opacity-90">
+  <label
+    class="block text-[13px] font-semibold leading-6 text-[#2F2B3D] opacity-90"
+  >
     {{ label }}
     <span *ngIf="isRequired()" class="text-error-main opacity-50">*</span>
   </label>
@@ -37,23 +39,44 @@
         </defs>
       </svg>
       <p class="text-gray-500 text-center text-[13px]">
-        {{ en == "en" ? "Click to upload or drag and drop" : "اضغط للتحميل أو سحب وإفلات" }}
+        {{
+          en == "en"
+            ? "Click to upload or drag and drop"
+            : "اضغط للتحميل أو سحب وإفلات"
+        }}
       </p>
       <p class="text-gray-500 text-center text-[13px]">
         {{
           en == "en"
-            ? allowedExtensions.join(", ").toUpperCase() + " (max " + formatFileSize(maxFileSize) + ")"
-            : allowedExtensions.join(", ").toUpperCase() + " (بحد أقصى " + formatFileSize(maxFileSize) + ")"
+            ? allowedExtensions.join(", ").toUpperCase() +
+              " (max " +
+              formatFileSize(maxFileSize) +
+              ")"
+            : allowedExtensions.join(", ").toUpperCase() +
+              " (بحد أقصى " +
+              formatFileSize(maxFileSize) +
+              ")"
         }}
       </p>
     </div>
     <ng-container *ngIf="control.value">
-      <div class="absolute inset-0 flex flex-row items-center justify-between p-6 border border-gray-300 rounded-lg">
+      <div
+        class="absolute inset-0 flex flex-row items-center justify-between p-6 border border-gray-300 rounded-lg"
+      >
         <div class="flex items-center">
           <div class="bg-BG-Brand-2 rounded-full p-2">
-            <svg class="w-6 h-6 translate-x-[1px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              class="w-6 h-6 translate-x-[1px]"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
               <g id="SVGRepo_iconCarrier">
                 <path
                   d="M19 9V17.8C19 18.9201 19 19.4802 18.782 19.908C18.5903 20.2843 18.2843 20.5903 17.908 20.782C17.4802 21 16.9201 21 15.8 21H8.2C7.07989 21 6.51984 21 6.09202 20.782C5.71569 20.5903 5.40973 20.2843 5.21799 19.908C5 19.4802 5 18.9201 5 17.8V6.2C5 5.07989 5 4.51984 5.21799 4.09202C5.40973 3.71569 5.71569 3.40973 6.09202 3.21799C6.51984 3 7.0799 3 8.2 3H13M19 9L13 3M19 9H14C13.4477 9 13 8.55228 13 8V3"
@@ -66,19 +89,19 @@
             </svg>
           </div>
 
-          <div class="flex flex-col justify-start gap-1" [ngClass]="{'translate-y-3': control.value.name}">
+          <div class="flex flex-col justify-start gap-1 translate-y-3">
             <p class="text-gray-600 truncate ms-3">
-              {{ control.value.name ? (control.value.name | truncate : 24) : (fileName | truncate : 24) }}
+              {{ control.value.name | truncate : 24 }}
               <!-- {{test | truncate: 24}} -->
               <!-- Tech design requirements.pdf -->
             </p>
-            <p class="text-sm text-gray-600 truncate ms-3 font-semibold" *ngIf="control.value.size">
+            <p class="text-sm text-gray-600 truncate ms-3 font-semibold">
               {{ (control.value.size / 1024).toFixed(2) }} KB
               <!-- 243 KB -->
             </p>
           </div>
         </div>
-        <svg *ngIf="allowDelete"
+        <svg
           (click)="removeFile($event)"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -98,11 +121,27 @@
       </div>
     </ng-container>
   </ngx-dropzone>
-  <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+
+  <!-- Description section -->
+  <div *ngIf="description" class="text-[13px] text-gray-500 mt-1">
+    <ng-container *ngIf="isTemplateRef(description); else plainText">
+      <ng-container *ngTemplateOutlet="description"></ng-container>
+    </ng-container>
+    <ng-template #plainText>
+      <span [innerHTML]="description"></span>
+    </ng-template>
+  </div>
+
+  <div
+    *ngIf="control.touched && control.invalid"
+    class="text-error-main text-sm mt-1"
+  >
     <ng-container *ngIf="errorMessage; else defaultError">
       {{ errorMessage }}
     </ng-container>
-    <ng-template #defaultError> {{ label }} {{ en == "en" ? "is required" : "مطلوب" }} </ng-template>
+    <ng-template #defaultError>
+      {{ label }} {{ en == "en" ? "is required" : "مطلوب" }}
+    </ng-template>
   </div>
 </div>
 <style>

@@ -2,32 +2,50 @@ const { delay } = require('rxjs');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    // mode: 'jit',
-
   content: [
     "./src/**/*.{html,ts}",
   ],
-
   theme: {
+    screens: {
+      'xs': '540px',
+      'sm': '640px',
+      'md': '768px',
+      'lg': '1024px',
+      'xl': '1280px',
+      '2xl': '1536px',
+      '3xl': '1920px', // Add this new breakpoint
+    },
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px',
+        '3xl': '1920px', // Add this new container width
+      },
+    },
     extend: {
       fontSize: {
-           // 72px font size, 90px line height, -2% letter spacing
-           'display-2xl': ['4.5rem', { lineHeight: '5.625rem', letterSpacing: '-0.02em' }],
-        
-           // 60px font size, 72px line height, -2% letter spacing
-           'display-xl': ['3.75rem', { lineHeight: '4.5rem', letterSpacing: '-0.02em' }],
-           
-           // 48px font size, 60px line height, -2% letter spacing
-           'display-lg': ['3rem', { lineHeight: '3.75rem', letterSpacing: '-0.02em' }],
-           
-           // 36px font size, 44px line height, -2% letter spacing
-           'display-md': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.02em' }],
-           
-           // 30px font size, 38px line height
-           'display-sm': ['1.875rem', { lineHeight: '2.375rem' }],
-           
-           // 24px font size, 32px line height
-           'display-xs': ['1.5rem', { lineHeight: '2rem' }],
+        // 72px font size, 90px line height, -2% letter spacing
+        'display-2xl': ['4.5rem', { lineHeight: '5.625rem', letterSpacing: '-0.02em' }],
+
+        // 60px font size, 72px line height, -2% letter spacing
+        'display-xl': ['3.75rem', { lineHeight: '4.5rem', letterSpacing: '-0.02em' }],
+
+        // 48px font size, 60px line height, -2% letter spacing
+        'display-lg': ['3rem', { lineHeight: '3.75rem', letterSpacing: '-0.02em' }],
+
+        // 36px font size, 44px line height, -2% letter spacing
+        'display-md': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.02em' }],
+
+        // 30px font size, 38px line height
+        'display-sm': ['1.875rem', { lineHeight: '2.375rem' }],
+
+        // 24px font size, 32px line height
+        'display-xs': ['1.5rem', { lineHeight: '2rem' }],
       },
       colors: {
         gray: {
@@ -100,7 +118,7 @@ module.exports = {
         'theme-blue': '#0A84FF',
         'side-menu-active-text': '#2F2B3DE5',
         'side-menu-active-background': '#2F2B3D',
-        'side-menu-active-background2':'rgb(6 11 226 / 4%);',
+        'side-menu-active-background2': 'rgb(6 11 226 / 4%);',
         'primary-color': '#2F2B3D',
         'primary': 'rgba(47, 43, 61, 0.9)', // #2F2B3D with 90% opacity
         'secondary': 'rgba(47, 43, 61, 0.7)', // #2F2B3D with 70% opacity
@@ -111,22 +129,18 @@ module.exports = {
         'warning-main': '#FF9F43',
         'warning-main-15': 'rgba(255, 159, 67, 0.15)', // #FF9F43 with 16% opacity
         'error-main': "#FF4C51",
-        'error-main-darker': "#E63136",
         'BG-Brand-2': "#ECF2FC",
-        'BG-Brand-3': "rgb(0 186 209 / 0.16)",
-        'BG-Brand-4': "rgb(128 131 144 / 0.16)",
-        'BG-Brand-5': "rgb(40 199 111 / 0.16)",
-        'BG-Brand-6': "rgb(255 76 81 / 0.16)",
-        'BG-Brand-6': "rgb(255 159 67 / 0.16)",
         'blue-main': "#0A84FF",
         'blue-main-darker': '#086ACB',
+        'blue-dark': '#0C1975',
+        'teal': '#07DDB9',
+        'light-blue': '##85E2FF',
+
         indigo: {
           // '600': 'red',
         },
+
       },
-      gradientColorStops: theme => ({
-        ...theme('colors'),
-      }),
       backgroundImage: {
         'gradient-gray': 'linear-gradient(180deg, #F9FAFB 0%, #EAECF0 100%)',
         'gradient-primary': 'linear-gradient(180deg, #0A84FF 0%, #0065D1 100%)',
@@ -143,11 +157,8 @@ module.exports = {
         'gradient-warning-to-error': 'linear-gradient(to top left, #FF9F43, #FF4C51)',
       },
       animation: {
-        'custom-bounce': '', // Customize duration here
-        fade: '',
-        'spin-border': '',
-        'border-spin': '',
-        'glow': 'glow 5s ease-in-out infinite',
+        'custom-bounce': 'bounce 4s infinite', // Customize duration here
+        fade: 'fadeIn 1.2s ease-in-out',
       },
       keyframes: {
         bounce: {
@@ -155,13 +166,9 @@ module.exports = {
           '50%': { transform: 'none', animationTimingFunction: 'cubic-bezier(0,0,0.2,1)' },
         },
         fadeIn: {
-					from: { opacity: 0 },
-					to: { opacity: 1 },
-				},
-        glow: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
-        }
+          from: { opacity: 0 },
+          to: { opacity: 1 },
+        },
       },
       boxShadow: {
         'custom-md': '0px 2px 6px 0px #7367F04D',
@@ -173,9 +180,17 @@ module.exports = {
         'custom-success': '0px 2px 6px 0px rgba(40, 199, 111, 0.30)',
         'custom-success-strong': '0px 2px 6px 0px rgba(40, 199, 111, 0.45)',
 
+        'tamkeen-shadow': '15px 5px 19.9px 7px rgba(12, 25, 117, 0.07)',
+        'tamkeen2-shadow': '0px 2px 16px 1px rgba(12, 25, 117, 0.15)',
+        'board-of-directors-shadow': '2px 2px 32px 0px rgba(22, 31, 112, 0.20);',
+
       },
-      height: {
-        'calc-lg': 'calc(100% - 150px)',
+
+      textAlignLast: {
+        start: 'text-align-last: start;',
+        end: 'text-align-last: end;',
+        center: 'text-align-last: center;',
+        justify: 'text-align-last: justify;',
       },
     },
     zIndex: {
@@ -188,40 +203,20 @@ module.exports = {
       '99': 99,
       '100': 100,
     },
-    // lineHeight: {
-    //   '6.5': '1.86', // or any value you need
-    // },
   },
 
   plugins: [
     require('@tailwindcss/forms'),
-    function({ addUtilities, theme, addComponents }) {
-      addComponents({
-        '.border-animation': {
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            top: '0',
-            left: '0',
-            right: '0',
-            bottom: '0',
-            border: '',
-            animation: '',
-          },
-        },
-      })
-      const newUtilities = {
-        '.underline-dashboard-card': {
-          'border-bottom-width': '3px',
-          'border-bottom-style': 'solid',
-          'border-bottom-color': 'var(--underline-color)',
-        },
-      }
-      addUtilities(newUtilities, ['responsive', 'hover'])
-    }
     // require('@tailwindcss/aspect-ratio'),
-
-
+    function ({ addUtilities }) {
+      const newUtilities = {
+        '.text-align-last-start': { 'text-align-last': 'start' },
+        '.text-align-last-end': { 'text-align-last': 'end' },
+        '.text-align-last-center': { 'text-align-last': 'center' },
+        '.text-align-last-justify': { 'text-align-last': 'justify' },
+      };
+      addUtilities(newUtilities, ['responsive', 'hover']);
+    },
   ],
-  
 }
+

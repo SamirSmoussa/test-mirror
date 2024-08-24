@@ -1,0 +1,31 @@
+<div id="" class="mx-auto max-w-[1360px] px-8  lg:px-2 pb-24 pt-10 relative">
+    <a routerLink="/news">
+        <h2 class="text-4xl font-bold text-[--Blue] mb-14" data-aos="fade-up" data-aos-duration="300"
+            data-aos-easing="ease-in-out" i18n="@@News">News</h2>
+    </a>
+
+    <div class="flex flex-col md:flex-row gap-8 ">
+        <ng-container *ngFor="let news of latestNews; let i = index">
+            <a [routerLink]="['/news', news.id]"
+                class="block lg:w-5/6 shadow-xl rounded-xl overflow-hidden group transition duration-300 ease-in-out lg:hover:scale-110"
+                [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="i === 0 ? 500 : i === 1 ? 700 : 900"
+                data-aos-easing="ease-in-out">
+                <div class="relative aspect-[3/4]">
+                    <img [src]="news.imageUrl" alt="News" loading="lazy"
+                        class="w-full h-full object-cover transition duration-500 ease-in-out scale-105 lg:group-hover:scale-100">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#1F2041] via-[rgba(31,32,65,0.32)] to-transparent ">
+                    </div>
+                    <div class="absolute top-0 left-0 p-5 max-[390px]:text-base  text-xl text-white">
+                        {{ news.date }}
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 w-full p-7 max-[390px]:text-base max-[390px]:leading-10  text-xl lg:text-[20px] font-medium text-white text-start leading-10">
+                        {{ en === 'ar' ? news.titleAr : news.title }}
+                    </div>
+                </div>
+            </a>
+        </ng-container>
+    </div>
+
+</div>
