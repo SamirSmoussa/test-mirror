@@ -28,6 +28,7 @@ import { UrlService } from '../../services/url.service';
 import { CountUpDirective } from '../directives/count-up-directive';
 // import * as Aos from 'aos';
 // import { SwiperModule } from 'swiper/angular';
+import { register } from 'swiper/element/bundle';
 
 @Component({
   standalone: true,
@@ -580,9 +581,13 @@ export class HomeComponent implements OnInit {
   @ViewChild('numbers') targetElement: ElementRef | undefined;
   swiperEl: any;
   rolesNewTab = 0;
+
   ngAfterViewInit() {
     this.getCountElements();
     if (this.isBrowser) {
+      // Register Swiper custom elements
+      register();
+
       this.swiperEl = document.querySelector('swiper-container') as any;
       this.updateIndicator();
       const swiperParams = {
@@ -622,12 +627,17 @@ export class HomeComponent implements OnInit {
         },
       };
 
-      this.swiperEl = document.querySelector('swiper-container') as any;
       // now we need to assign all parameters to Swiper element
       Object.assign(this.swiperEl, swiperParams);
 
       // and now initialize it
-      this.swiperEl.initialize();
+      if (this.swiperEl.initialize) {
+        this.swiperEl.initialize();
+      } else {
+        console.warn(
+          'Swiper initialization method not found. Make sure Swiper is properly loaded.'
+        );
+      }
     }
     // this.updateIndicatorMobile();
   }
