@@ -1,12 +1,11 @@
-// sitemap-crawler.mjs
 import axios from 'axios';
-import * as cheerio from 'cheerio';  // Changed this line
+import * as cheerio from 'cheerio';
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { createGzip } from 'zlib';
 
-export class SitemapCrawler {
+class SitemapCrawler {
   constructor(baseUrl, languages) {
-    this.baseUrl = new URL(baseUrl);
+    this.baseUrl = new URL(baseUrl); // Convert baseUrl to a URL object for easier comparison
     this.languages = languages;
     this.visitedUrls = new Set();
     this.sitemapUrls = [];
@@ -25,7 +24,7 @@ export class SitemapCrawler {
     try {
       const response = await axios.get(url.href, {
         headers: {
-          'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`,
+          'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`, // Use the base URL's origin
         },
         timeout: 5000,
         validateStatus: function (status) {
@@ -41,14 +40,16 @@ export class SitemapCrawler {
 
       const $ = cheerio.load(response.data);
 
+      // Add the current URL to sitemap if it is a clean URL (no fragments, no media)
       if (!url.hash && !this.isMediaUrl(url.href)) {
         this.addToSitemap(url.href);
       }
 
+      // Find and crawl all internal links that do not have fragments or media
       const links = $('a[href]')
         .map((i, link) => new URL($(link).attr('href'), this.baseUrl))
         .get()
-        .filter(link => link.hostname === this.baseUrl.hostname && !link.hash && !this.isMediaUrl(link.href));
+        .filter(link => link.hostname === this.baseUrl.hostname && !link.hash && !this.isMediaUrl(link.href)); // Only follow internal links without fragments and media
 
       for (const link of links) {
         if (!this.visitedUrls.has(link.href)) {
@@ -102,3 +103,5 @@ export class SitemapCrawler {
     return data;
   }
 }
+
+export default SitemapCrawler;
