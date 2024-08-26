@@ -5,39 +5,21 @@ import { createGzip } from 'zlib';
 
 class SitemapCrawler {
   constructor(baseUrl, languages) {
-    try {
-      this.baseUrl = new URL(baseUrl);
-      console.log('SitemapCrawler initialized with base URL:', this.baseUrl.href);
-    } catch (error) {
-      console.error('Invalid base URL provided to SitemapCrawler:', baseUrl);
-      throw new Error(`Invalid base URL: ${baseUrl}`);
-    }
+    this.baseUrl = new URL(baseUrl);
     this.languages = languages;
     this.visitedUrls = new Set();
     this.sitemapUrls = [];
   }
 
   async crawl(startPath = '/') {
-    console.log('Starting crawl with languages:', this.languages);
     for (const lang of this.languages) {
-      try {
-        const startUrl = new URL(`${lang}${startPath}`, this.baseUrl);
-        console.log(`Crawling language: ${lang}, starting at: ${startUrl.href}`);
-        await this.crawlPage(startUrl);
-      } catch (error) {
-        console.error(`Error starting crawl for language ${lang}:`, error);
-      }
+      await this.crawlPage(new URL(`${lang}${startPath}`, this.baseUrl));
     }
-    console.log('Crawl completed. Total URLs found:', this.sitemapUrls.length);
   }
 
   async crawlPage(url) {
-    if (this.visitedUrls.has(url.href)) {
-      console.log('Skipping already visited URL:', url.href);
-      return;
-    }
+    if (this.visitedUrls.has(url.href)) return;
     this.visitedUrls.add(url.href);
-    console.log('Crawling page:', url.href);
 
     try {
       const response = await axios.get(url.href, {
@@ -45,9 +27,7 @@ class SitemapCrawler {
           'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`,
         },
         timeout: 5000,
-        validateStatus: function (status) {
-          return (status >= 200 && status < 300) || status === 429;
-        },
+        validateStatus: (status) => (status >= 200 && status < 300) || status === 429,
       });
 
       if (response.status === 429) {
@@ -65,16 +45,14 @@ class SitemapCrawler {
       const links = $('a[href]')
         .map((i, link) => {
           try {
-            return new URL($(link).attr('href'), this.baseUrl);
+            return new URL($(link).attr('href'), url);
           } catch (error) {
-            console.error('Invalid URL found:', $(link).attr('href'));
+            console.warn(`Invalid URL found: ${$(link).attr('href')}`);
             return null;
           }
         })
         .get()
         .filter(link => link && link.hostname === this.baseUrl.hostname && !link.hash && !this.isMediaUrl(link.href));
-
-      console.log(`Found ${links.length} valid internal links on ${url.href}`);
 
       for (const link of links) {
         if (!this.visitedUrls.has(link.href)) {
@@ -97,7 +75,7 @@ class SitemapCrawler {
   }
 
   isMediaUrl(url) {
-    return /\.(jpg|jpeg|png|gif|webp|mp4|mp3|pdf)$/.test(url);
+    return /\.(jpg|jpeg|png|gif|webp|mp4|mp3|pdf)$/i.test(url);
   }
 
   delay(ms) {

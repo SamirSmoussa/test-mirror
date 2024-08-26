@@ -17,12 +17,12 @@ const __dirname = path.dirname(__filename);
 
 // Load environment configuration safely
 try {
-  const environmentPath = pathToFileURL(path.join(__dirname, 'environment.js')).href;
+  const environmentPath = pathToFileURL(path.join(__dirname, 'environment.mjs')).href;
   const environmentModule = await import(environmentPath);
   environment = environmentModule.default;
   console.log('Environment loaded successfully:', environment);
 } catch (err) {
-  console.error('Error loading environment.js:', err);
+  console.error('Error loading environment.mjs:', err);
   environment = null; // Set to null if not found or error occurs
 }
 
