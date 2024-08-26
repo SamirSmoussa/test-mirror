@@ -1,3 +1,5 @@
+// root routing module angular 18
+
 import { Routes } from '@angular/router';
 import { BoardOfDirectorsComponent } from './board-of-directors/board-of-directors.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
