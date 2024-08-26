@@ -18,9 +18,11 @@ const __dirname = path.dirname(__filename);
 // Load environment configuration safely
 try {
   const environmentPath = pathToFileURL(path.join(__dirname, 'environment.js')).href;
-  environment = await import(environmentPath);
+  const environmentModule = await import(environmentPath);
+  environment = environmentModule.default;
+  console.log('Environment loaded successfully:', environment);
 } catch (err) {
-  console.error('Error loading environment.js:', err.message);
+  console.error('Error loading environment.js:', err);
   environment = null; // Set to null if not found or error occurs
 }
 
@@ -57,15 +59,21 @@ async function generateSitemap(hostname) {
   console.log('Starting sitemap generation');
 
   try {
+    console.log('Environment:', environment);
+    console.log('Hostname:', hostname);
+    
+    const baseUrl = environment.url || `https://${hostname}`;
+    console.log('Using base URL for sitemap generation:', baseUrl);
+
     const languages = ['en', 'ar'];
-    const crawler = new SitemapCrawler(hostname, languages);
+    const crawler = new SitemapCrawler(baseUrl, languages);
 
     await crawler.crawl();
     sitemapBuffer = await crawler.generateSitemap();
     lastGeneratedTime = new Date();
     console.log('Sitemap generated successfully');
   } catch (error) {
-    console.error('Error generating sitemap:', error.message);
+    console.error('Error generating sitemap:', error);
     sitemapError = error.message;
   } finally {
     isSitemapGenerating = false;
@@ -181,9 +189,13 @@ const run = async () => {
     console.log(`Node Express server listening on http://localhost:${port}`);
     // Start sitemap generation immediately if environment and sitemap-crawler are available
     if (environment && SitemapCrawler) {
+      console.log('Environment and SitemapCrawler available, starting sitemap generation');
+      console.log('Environment URL:', environment.url);
       generateSitemap(environment.url);
     } else {
       console.log('Skipping sitemap generation at startup due to missing environment or sitemap-crawler.mjs');
+      if (!environment) console.log('Environment is missing');
+      if (!SitemapCrawler) console.log('SitemapCrawler is missing');
     }
   });
 };

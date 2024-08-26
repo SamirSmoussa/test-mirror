@@ -5,26 +5,44 @@ import { createGzip } from 'zlib';
 
 class SitemapCrawler {
   constructor(baseUrl, languages) {
-    this.baseUrl = new URL(baseUrl); // Convert baseUrl to a URL object for easier comparison
+    try {
+      this.baseUrl = new URL(baseUrl);
+      console.log('SitemapCrawler initialized with base URL:', this.baseUrl.href);
+    } catch (error) {
+      console.error('Invalid base URL provided to SitemapCrawler:', baseUrl);
+      throw new Error(`Invalid base URL: ${baseUrl}`);
+    }
     this.languages = languages;
     this.visitedUrls = new Set();
     this.sitemapUrls = [];
   }
 
   async crawl(startPath = '/') {
+    console.log('Starting crawl with languages:', this.languages);
     for (const lang of this.languages) {
-      await this.crawlPage(new URL(`${lang}${startPath}`, this.baseUrl));
+      try {
+        const startUrl = new URL(`${lang}${startPath}`, this.baseUrl);
+        console.log(`Crawling language: ${lang}, starting at: ${startUrl.href}`);
+        await this.crawlPage(startUrl);
+      } catch (error) {
+        console.error(`Error starting crawl for language ${lang}:`, error);
+      }
     }
+    console.log('Crawl completed. Total URLs found:', this.sitemapUrls.length);
   }
 
   async crawlPage(url) {
-    if (this.visitedUrls.has(url.href)) return;
+    if (this.visitedUrls.has(url.href)) {
+      console.log('Skipping already visited URL:', url.href);
+      return;
+    }
     this.visitedUrls.add(url.href);
+    console.log('Crawling page:', url.href);
 
     try {
       const response = await axios.get(url.href, {
         headers: {
-          'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`, // Use the base URL's origin
+          'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`,
         },
         timeout: 5000,
         validateStatus: function (status) {
@@ -40,16 +58,23 @@ class SitemapCrawler {
 
       const $ = cheerio.load(response.data);
 
-      // Add the current URL to sitemap if it is a clean URL (no fragments, no media)
       if (!url.hash && !this.isMediaUrl(url.href)) {
         this.addToSitemap(url.href);
       }
 
-      // Find and crawl all internal links that do not have fragments or media
       const links = $('a[href]')
-        .map((i, link) => new URL($(link).attr('href'), this.baseUrl))
+        .map((i, link) => {
+          try {
+            return new URL($(link).attr('href'), this.baseUrl);
+          } catch (error) {
+            console.error('Invalid URL found:', $(link).attr('href'));
+            return null;
+          }
+        })
         .get()
-        .filter(link => link.hostname === this.baseUrl.hostname && !link.hash && !this.isMediaUrl(link.href)); // Only follow internal links without fragments and media
+        .filter(link => link && link.hostname === this.baseUrl.hostname && !link.hash && !this.isMediaUrl(link.href));
+
+      console.log(`Found ${links.length} valid internal links on ${url.href}`);
 
       for (const link of links) {
         if (!this.visitedUrls.has(link.href)) {
@@ -67,7 +92,7 @@ class SitemapCrawler {
         }
       }
     } catch (error) {
-      console.error(`Error crawling ${url.href}:`, error.message);
+      console.error(`Error crawling ${url.href}:`, error);
     }
   }
 
