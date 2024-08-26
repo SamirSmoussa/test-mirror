@@ -1,4 +1,4 @@
-// server.ts angular 18
+// server.ts for Angular 18
 
 import { APP_BASE_HREF } from '@angular/common';
 import { CommonEngine } from '@angular/ssr';
@@ -11,11 +11,16 @@ import cookieParser from 'cookie-parser';
 import compression from 'compression';
 import cors from 'cors';
 
+// Import these from your app module or create constants if not available
+// import { FULL_SWITCH_URL, FULL_URL } from './src/app/app.module';
+
 export function app(lang: string): express.Express {
   const server = express();
 
   // Use compression middleware to gzip responses
   server.use(compression());
+
+  // Use cookie-parser middleware to parse cookies
   server.use(cookieParser());
 
   // Configure CORS
@@ -59,8 +64,10 @@ export function app(lang: string): express.Express {
   const browserDistFolder = resolve(serverDistFolder, `../../browser/${lang}`);
   const indexHtml = join(serverDistFolder, 'index.server.html');
 
+  // Create CommonEngine instance for SSR
   const commonEngine = new CommonEngine();
 
+  // Set view engine and views directory
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
 
@@ -73,18 +80,18 @@ export function app(lang: string): express.Express {
     })
   );
 
-  // All regular routes use the Angular engine
+  // Handle all other routes using Angular engine
   server.get('*', (req, res, next) => {
     const { protocol, originalUrl, baseUrl, headers } = req;
     let fullUrl = `${protocol}://${headers.host}${originalUrl}`;
     let switchFullUrl = fullUrl; // Initialize with the same URL
 
-    // Check if the URL is just the root, and if so, append the language code
+    // Handle root URL by appending the language code
     if (originalUrl === '/') {
       fullUrl += `${lang}`;
     }
 
-    // Check if the URL has the language code and switch between 'en' and 'ar'
+    // Implement language switching logic between 'en' and 'ar'
     if (fullUrl.includes('/en/')) {
       switchFullUrl = fullUrl.replace('/en/', '/ar/');
     } else if (fullUrl.includes('/ar/')) {
@@ -96,6 +103,7 @@ export function app(lang: string): express.Express {
       switchFullUrl = fullUrl.replace('/ar', '/en/');
     }
 
+    // Set language cookie
     res.cookie('lang2', lang, {
       maxAge: 900000,
       httpOnly: true,
@@ -103,6 +111,7 @@ export function app(lang: string): express.Express {
       sameSite: 'strict',
     });
 
+    // Render the page using CommonEngine
     commonEngine
       .render({
         bootstrap,
@@ -113,8 +122,9 @@ export function app(lang: string): express.Express {
         providers: [
           { provide: APP_BASE_HREF, useValue: baseUrl },
           { provide: LOCALE_ID, useValue: lang },
-          { provide: 'FULL_SWITCH_URL', useValue: switchFullUrl },
-          { provide: 'FULL_URL', useValue: fullUrl },
+          // { provide: FULL_SWITCH_URL, useValue: switchFullUrl },
+          // { provide: FULL_URL, useValue: fullUrl },
+          { provide: 'language', useValue: lang }, // Added for consistency with Angular 16 version
         ],
       })
       .then((html) => res.send(html))
@@ -124,15 +134,18 @@ export function app(lang: string): express.Express {
   return server;
 }
 
-// function run(): void {
-//   const port = process.env['PORT'] || 4000;
-//   const lang = process.env['LANG'] || 'en';
+// Uncomment and adjust if you want to run the server directly from this file
+/*
+function run(): void {
+  const port = process.env['PORT'] || 4000;
+  const lang = process.env['LANG'] || 'en';
 
-//   // Start up the Node server
-//   const server = app(lang);
-//   server.listen(port, () => {
-//     console.log(`Node Express server listening on http://localhost:${port}`);
-//   });
-// }
+  // Start up the Node server
+  const server = app(lang);
+  server.listen(port, () => {
+    console.log(`Node Express server listening on http://localhost:${port}`);
+  });
+}
 
-// run();
+run();
+*/
