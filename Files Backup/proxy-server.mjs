@@ -1,22 +1,57 @@
+// proxy-server.mjs
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import cookieParser from "cookie-parser";
 import express from "express";
-import path from "path";
-import { fileURLToPath, pathToFileURL } from "url";
 import compression from "compression";
+import { environment } from './environment.mjs';
+import { SitemapCrawler } from './sitemap-crawler.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+let sitemapBuffer = null;
+let isSitemapGenerating = false;
+let lastGeneratedTime = null;
+let sitemapError = null;
 
 const getTranslatedServer = async (lang) => {
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = path.dirname(__filename);
-
-  const distFolder = path.join(__dirname, `/client/server/${lang}`);
-  const serverPath = pathToFileURL(path.join(distFolder, 'server.mjs')).href;
+  const distFolder = path.join(__dirname, `/client/server/${lang}/`);
+  // const { app } = await import(`${distFolder}/server.mjs`);
+  const serverPath = new URL(`file:///${distFolder}/server.mjs`).href;
   const { app } = await import(serverPath);
   return app(lang);
 };
 
-const run = async () => {
-  const port = process.env.PORT || 4000;
+async function generateSitemap(hostname) {
+  if (isSitemapGenerating) {
+    console.log('Sitemap generation already in progress');
+    return;
+  }
 
+  isSitemapGenerating = true;
+  sitemapError = null;
+  console.log('Starting sitemap generation');
+
+  try {
+    const languages = ['en', 'ar'];
+    const crawler = new SitemapCrawler(hostname, languages);
+
+    await crawler.crawl();
+    sitemapBuffer = await crawler.generateSitemap();
+    lastGeneratedTime = new Date();
+    console.log('Sitemap generated successfully');
+  } catch (error) {
+    console.error('Error generating sitemap:', error.message);
+    sitemapError = error.message;
+  } finally {
+    isSitemapGenerating = false;
+  }
+}
+
+async function run() {
+  const port = process.env.PORT || 4000;
   const appAr = await getTranslatedServer("ar");
   const appEn = await getTranslatedServer("en");
   const server = express();
@@ -24,10 +59,54 @@ const run = async () => {
   server.use(compression());
   server.use(cookieParser());
 
-  server.get("/current-lang", (req, res) => {
-    res.json({ lang: req.cookies["lang2"] || "en" });
+  // Route for robots.txt
+  server.get('/robots.txt', (req, res) => {
+    const sitemapUrl = `https://${req.get('host')}/sitemap.xml`;
+    res.type('text/plain');
+    res.send(`User-agent: *\nDisallow:\nSitemap: ${sitemapUrl}`);
   });
 
+  // Sitemap route
+  server.get('/sitemap.xml', (req, res) => {
+    if (isSitemapGenerating) {
+      res.status(202).type('text/plain').send('Sitemap is currently being generated. Please check back in a few minutes.');
+    } else if (sitemapError) {
+      res.status(500).type('text/plain').send(`An error occurred while generating the sitemap: ${sitemapError}. Please try again later.`);
+    } else if (!sitemapBuffer) {
+      res.status(404).type('text/plain').send('Sitemap not found. It might still be in progress, or there was an issue during generation.');
+    } else {
+      res.header('Content-Type', 'application/xml');
+      res.header('Content-Encoding', 'gzip');
+      res.send(sitemapBuffer);
+    }
+  });
+
+  // Route to manually trigger sitemap generation
+  server.get('/generate-sitemap', (req, res) => {
+    if (isSitemapGenerating) {
+      res.send('Sitemap generation is already in progress.');
+    } else {
+      generateSitemap(req.hostname);
+      res.send('Sitemap generation has been triggered. It will be available shortly.');
+    }
+  });
+
+  // Route to check sitemap status
+  server.get('/sitemap-status', (req, res) => {
+    res.json({
+      available: !!sitemapBuffer,
+      generating: isSitemapGenerating,
+      lastGenerated: lastGeneratedTime ? lastGeneratedTime.toISOString() : null,
+      error: sitemapError
+    });
+  });
+
+  // Add a route to get the current language
+  server.get("/current-lang", (req, res) => {
+    res.json({ lang: req.cookies["lang2"] || "ar" });
+  });
+
+  // Middleware to update 'lang2' cookie based on the current route
   server.use(["/en/*", "/ar/*"], (req, res, next) => {
     const lang = req.originalUrl.includes("/ar/") ? "ar" : "en";
     res.cookie("lang2", lang, {
@@ -42,6 +121,7 @@ const run = async () => {
   server.use("/ar", appAr);
   server.use("/en", appEn);
 
+  // Use a middleware to determine the default language based on the cookie
   server.use((req, res, next) => {
     let lang = req.cookies["lang2"];
     if (!lang) {
@@ -53,12 +133,11 @@ const run = async () => {
       });
       lang = "ar";
     }
-    if (lang === "en") {
-      return appEn(req, res, next);
-    }
-    return appAr(req, res, next);
+    const app = lang === "ar" ? appAr : appEn;
+    app(req, res, next);
   });
 
+  // Error-handling middleware
   server.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).send("Something broke!");
@@ -66,8 +145,10 @@ const run = async () => {
 
   server.listen(port, () => {
     console.log(`Node Express server listening on http://localhost:${port}`);
+    // Start sitemap generation immediately
+    generateSitemap(environment.url);
   });
-};
+}
 
 run().catch(err => {
   console.error('Error during server initialization:', err);

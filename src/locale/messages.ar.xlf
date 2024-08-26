@@ -14,17 +14,9 @@
         <source>News</source>
         <target state="new"> أخبار الهيئة </target>
       </trans-unit>
-      <trans-unit id="ContactUs" datatype="html">
-        <source>Contact Us</source>
-        <target state="new"> تواصل معنا </target>
-      </trans-unit>
       <trans-unit id="BetaVersion" datatype="html">
         <source>Beta Version</source>
         <target state="new">نسخة تجريبية</target>
-      </trans-unit>
-      <trans-unit id="113542355734823829" datatype="html">
-        <source> The Saudi Water Authority (SWA) is responsible for regulating and monitoring water sector business and services to enhance water sustainability and achieve the objectives of Saudi Arabia’s Vision 2030. </source>
-        <target state="new"> تهدف الهيئة إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يسهم في تعزيز الاستدامة المائية وتحقيق أهداف رؤية المملكة. </target>
       </trans-unit>
       <trans-unit id="4320350416440937644" datatype="html">
         <source>Sustainability</source>
@@ -105,14 +97,6 @@
       <trans-unit id="4154379982726028743" datatype="html">
         <source> Back to Home </source>
         <target state="new"> العودة الى الرئيسية </target>
-      </trans-unit>
-      <trans-unit id="4696061008724882365" datatype="html">
-        <source>Coming Soon.. </source>
-        <target state="new">قـريـبــــــاً.. </target>
-      </trans-unit>
-      <trans-unit id="3846570514712552912" datatype="html">
-        <source>Sustainable Water Sector</source>
-        <target state="new"> لـقطـاع مـائـي مـسـتـدام</target>
       </trans-unit>
       <trans-unit id="Saudi Water Authority" datatype="html">
         <source> Saudi Water Authority </source>

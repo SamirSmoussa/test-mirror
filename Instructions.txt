@@ -3,6 +3,8 @@ ng extract-i18n
 
 # Build Production
 ng build      
+ng build --configuration=production
+ng build --configuration=staging
 
 # Copy proxy-server.js from Backup Files to dist
 
