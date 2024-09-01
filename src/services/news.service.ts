@@ -239,7 +239,7 @@ export class NewsService {
                 <div class="absolute inset-0 flex items-end p-6">
                 <div>
                     <h3 class="font-semibold text-white">
-                    <a href="#">
+                    <a routerLink="['#']">
                         <span class="absolute inset-0"></span>
                     </a>
                     </h3>
@@ -253,7 +253,7 @@ export class NewsService {
                 <div class="absolute inset-0 flex items-end p-6">
                 <div>
                     <h3 class="font-semibold text-white">
-                    <a href="#">
+                    <a routerLink="['#']">
                         <span class="absolute inset-0"></span>
                     </a>
                     </h3>
@@ -293,7 +293,7 @@ export class NewsService {
                     <div class="absolute inset-0 flex items-end p-6">
                     <div>
                         <h3 class="font-semibold text-white">
-                        <a href="#">
+                        <a routerLink="['#']">
                             <span class="absolute inset-0"></span>
                         </a>
                         </h3>
@@ -307,7 +307,7 @@ export class NewsService {
                     <div class="absolute inset-0 flex items-end p-6">
                     <div>
                         <h3 class="font-semibold text-white">
-                        <a href="#">
+                        <a routerLink="['#']">
                             <span class="absolute inset-0"></span>
                         </a>
                         </h3>
@@ -365,7 +365,7 @@ export class NewsService {
                             <div class="absolute inset-0 flex items-end p-6">
                                 <div>
                                     <h3 class="font-semibold text-white">
-                                        <a href="#">
+                                        <a routerLink="['#']">
                                             <span class="absolute inset-0"></span>
                                         </a>
                                     </h3>
@@ -379,7 +379,7 @@ export class NewsService {
                             <div class="absolute inset-0 flex items-end p-6">
                                 <div>
                                     <h3 class="font-semibold text-white">
-                                        <a href="#">
+                                        <a routerLink="['#']">
                                             <span class="absolute inset-0"></span>
                                         </a>
                                     </h3>
@@ -418,7 +418,7 @@ export class NewsService {
                         <div class="absolute inset-0 flex items-end p-6">
                             <div>
                                 <h3 class="font-semibold text-white">
-                                    <a href="#">
+                                    <a routerLink="['#']">
                                         <span class="absolute inset-0"></span>
                                     </a>
                                 </h3>
@@ -432,7 +432,7 @@ export class NewsService {
                         <div class="absolute inset-0 flex items-end p-6">
                             <div>
                                 <h3 class="font-semibold text-white">
-                                    <a href="#">
+                                    <a routerLink="['#']">
                                         <span class="absolute inset-0"></span>
                                     </a>
                                 </h3>
@@ -580,7 +580,7 @@ export class NewsService {
                             <div class="absolute inset-0 flex items-end p-6">
                                 <div>
                                     <h3 class="font-semibold text-white">
-                                        <a href="#">
+                                       <a routerLink="['#']">
                                             <span class="absolute inset-0"></span>
                                         </a>
                                     </h3>
@@ -594,7 +594,7 @@ export class NewsService {
                             <div class="absolute inset-0 flex items-end p-6">
                                 <div>
                                     <h3 class="font-semibold text-white">
-                                        <a href="#">
+                                        <a routerLink="['#']">
                                             <span class="absolute inset-0"></span>
                                         </a>
                                     </h3>
