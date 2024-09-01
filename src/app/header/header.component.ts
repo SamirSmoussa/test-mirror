@@ -21,6 +21,7 @@ import {
   CommonModule,
   isPlatformBrowser,
   isPlatformServer,
+  PlatformLocation,
 } from '@angular/common';
 import { fadeInOutAnimation } from '../../animations/animations';
 import { DropdownService } from '../../services/dropdown.service';
@@ -56,6 +57,7 @@ export class HeaderComponent implements OnInit {
   isLargeScreen = false;
   isLoaded = false;
   imageSource2: string = '../../assets/images/swa logo.png';
+  private platformLocation:PlatformLocation;
   get authoritySection() {
     return this.sharedService.getAuthoritySection();
   }
@@ -147,8 +149,10 @@ export class HeaderComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
     private dropdownService: DropdownService,
-    private elRef: ElementRef
+    private elRef: ElementRef,
+    platformLocation:PlatformLocation
   ) {
+    this.platformLocation=platformLocation;
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
     this.fullUrl = this.urlService.fullSwitchUrl;
@@ -443,6 +447,32 @@ export class HeaderComponent implements OnInit {
           newFullUrl = hostname + '/' + lang;
         }
       }
+    }
+    else if(this.isServer){
+      
+      const protocol = this.platformLocation.protocol.replace(':', '');
+      //if hostname is blank return the default address
+      if(this.platformLocation.hostname.trim.length==0){
+        return 'http://localhost:4000/en/';
+      }
+          const host = this.platformLocation.hostname;
+          const port = this.platformLocation.port ? `:${this.platformLocation.port}` : '';
+          const path = this.platformLocation.pathname + this.platformLocation.search;
+          newFullUrl=`${protocol}://${host}${port}${path}`;
+          const langRegex = /\/(ar|en)(\/|$)/;
+          if (langRegex.test(newFullUrl)) {
+            // Replace the existing language segment with the new language
+            newFullUrl = newFullUrl.replace(langRegex, `/${lang}$2`);
+          } 
+          else {
+            // If the URL does not contain a language segment, add the new language segment
+            if (newFullUrl.endsWith('/')) {
+              newFullUrl = `${protocol}://${host}${port}` + '/' + lang;
+            } else {
+              newFullUrl = `${protocol}://{${host}${port}` + '/' + lang;
+            }
+          }
+        
     }
 
     return newFullUrl;

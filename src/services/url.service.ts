@@ -1,5 +1,5 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, isPlatformServer, PlatformLocation } from '@angular/common';
 
 @Injectable({
   providedIn: 'root' // This makes the service globally available
@@ -7,8 +7,11 @@ import { isPlatformBrowser } from '@angular/common';
 export class UrlService {
   private _fullUrl: string = '';
   private _fullSwitchUrl: string = '';
+  private platformLocation:PlatformLocation;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+  constructor(@Inject(PLATFORM_ID) private platformId: Object, platformLocation:PlatformLocation) {
+    this.platformLocation=platformLocation;
+  }
 
   set fullUrl(url: string) {
     this._fullUrl = this.conditionalEnsureHttps(url);
@@ -18,6 +21,20 @@ export class UrlService {
   get fullUrl(): string {
     if (isPlatformBrowser(this.platformId)) {
       return this.conditionalEnsureHttps(window.location.href);
+    }
+    else if(isPlatformServer(this.platformId)){
+      // return new URL(this.conditionalEnsureHttps(this.serverUrl));
+      // return new URL(this.Url);
+      
+      const protocol = this.platformLocation.protocol.replace(':', '');
+      if(this.platformLocation.hostname.trim.length==0){
+        return 'http://localhost:4000/en/';
+      }
+          const host = this.platformLocation.hostname;
+          const port = this.platformLocation.port ? `:${this.platformLocation.port}` : '';
+          const path = this.platformLocation.pathname + this.platformLocation.search;
+          return '${protocol}://${host}${port}${path}';
+        
     }
     return this._fullUrl;
   }
@@ -54,9 +71,27 @@ export class UrlService {
   private getUrlObject(): URL | null {
     if (isPlatformBrowser(this.platformId)) {
       return new URL(this.conditionalEnsureHttps(window.location.href));
-    } else if (this._fullUrl) {
-      return new URL(this._fullUrl);
+    } 
+    //server side logic
+    else if(isPlatformServer(this.platformId)){
+      // return new URL(this.conditionalEnsureHttps(this.serverUrl));
+      // return new URL(this.Url);
+      
+      const protocol = this.platformLocation.protocol.replace(':', '');
+      if(this.platformLocation.hostname.trim.length==0){
+        return new URL(this.conditionalEnsureHttps('http://localhost:4000/en/'));
+      }
+          const host = this.platformLocation.hostname;
+          const port = this.platformLocation.port ? `:${this.platformLocation.port}` : '';
+          const path = this.platformLocation.pathname + this.platformLocation.search;
+          return new URL(this.conditionalEnsureHttps(`${protocol}://${host}${port}${path}`));
+        
     }
+    else if (this._fullUrl) {
+       return new URL(this._fullUrl);
+
+    }
+
     return null;
   }
 
