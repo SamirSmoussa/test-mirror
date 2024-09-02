@@ -29,10 +29,11 @@ import { CountUpDirective } from '../directives/count-up-directive';
 // import * as Aos from 'aos';
 // import { SwiperModule } from 'swiper/angular';
 import { register } from 'swiper/element/bundle';
+import { LatestNewsSectionComponent } from '../news/latest-news-section/latest-news-section.component';
 
 @Component({
   standalone: true,
-  imports: [NgOptimizedImage, CommonModule, RouterLink, CountUpDirective],
+  imports: [NgOptimizedImage, CommonModule, RouterLink, CountUpDirective, LatestNewsSectionComponent],
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],

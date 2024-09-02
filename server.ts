@@ -76,7 +76,7 @@ export function app(lang: string): express.Express {
     '*.*',
     express.static(browserDistFolder, {
       maxAge: '1y',
-      index: 'index.html',
+      // index: 'index.html',
     })
   );
 

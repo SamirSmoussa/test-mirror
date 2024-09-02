@@ -343,6 +343,41 @@
           [ngModelOptions]="{ standalone: true }"
           [labelHtml]="
             en == 'en'
+              ? 'You agree to the services Terms & Conditions.'
+              : 'أنت توافق على شروط وأحكام الخدمات.'
+          "
+          [isRequiredTrue]="false"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must agree to the Terms & Conditions to proceed'
+              : 'يجب عليك الموافقة على الشروط والأحكام للمتابعة'
+          "
+        ></app-checkbox-input>
+
+        <app-checkbox-input
+          class="lg:col-span-2"
+          [(ngModel)]="dataAccuracyChecked"
+          [ngModelOptions]="{ standalone: true }"
+          [label]="
+            en == 'en'
+              ? 'I confirm all data are accurate'
+              : 'أؤكد أن جميع البيانات دقيقة'
+          "
+          [isRequiredTrue]="false"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must confirm that all data is accurate'
+              : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+          "
+        ></app-checkbox-input>
+      </div>
+      <!-- <div class="flex flex-col gap-5 lg:col-span-2">
+        <app-checkbox-input
+          class="lg:col-span-2"
+          [(ngModel)]="agreementChecked"
+          [ngModelOptions]="{ standalone: true }"
+          [labelHtml]="
+            en == 'en'
               ? 'You agree to the services <a href=\'#\' target=\'_blank\' class=\'underline\'>Terms & Conditions</a>.'
               : 'أنت توافق على <a href=\'#\' target=\'_blank\' class=\'text-blue-600 hover:underline\'>شروط وأحكام</a> الخدمات.'
           "
@@ -370,7 +405,7 @@
               : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
           "
         ></app-checkbox-input>
-      </div>
+      </div> -->
     </div>
     <button
       (mouseenter)="check()"
