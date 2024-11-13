@@ -28,6 +28,9 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        'ibm-plex-sans': ['"IBM Plex Sans"', 'sans-serif'],
+      },
       fontSize: {
         // 72px font size, 90px line height, -2% letter spacing
         'display-2xl': ['4.5rem', { lineHeight: '5.625rem', letterSpacing: '-0.02em' }],
@@ -46,8 +49,344 @@ module.exports = {
 
         // 24px font size, 32px line height
         'display-xs': ['1.5rem', { lineHeight: '2rem' }],
+
+        'desktop-h1': ['56px', { // Desktop H1
+          lineHeight: '62px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+       'tablet-h1': ['48px', { // Tablet H1
+          lineHeight: '56px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'mobile-h1': ['32px', { // Mobile H1
+          lineHeight: '40px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+
+        'desktop-h2': ['48px', { // Desktop H1
+          lineHeight: '56px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'tablet-h2': ['40px', { // Tablet H1
+          lineHeight: '48px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'mobile-h2': ['28px', { // Mobile H1
+          lineHeight: '36px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+
+        'desktop-h3': ['40px', { // Desktop H1
+          lineHeight: '48px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'tablet-h3': ['32px', { // Tablet H1
+          lineHeight: '40px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'mobile-h3': ['26px', { // Mobile H1
+          lineHeight: '34px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+
+
+        'desktop-Subtitle1': ['32px', { // Desktop H1
+          lineHeight: '40px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'tablet-Subtitle1': ['24px', { // Tablet H1
+          lineHeight: '32px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'mobile-Subtitle1': ['22px', { // Mobile H1
+          lineHeight: '30px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+
+        'desktop-Subtitle2': ['24px', { // Desktop H1
+          lineHeight: '30px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'tablet-Subtitle2': ['20px', { // Tablet H1
+          lineHeight: '28px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'mobile-Subtitle2': ['20px', { // Mobile H1
+          lineHeight: '28px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-l-bold': ['18px', { // Text L Bold
+          lineHeight: '24px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-l-Medium': ['18px', { 
+          lineHeight: '30px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'Text-l-Reqular': ['18px', {
+          lineHeight: '24px',
+          fontWeight: '400',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-M-Bold': ['16px', {
+          lineHeight: '20px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-M-Medium': ['16px', {
+          lineHeight: '20px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-M-Reqular': ['16px', {
+          lineHeight: '20px',
+          fontWeight: '400',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-S-Bold': ['14px', {
+          lineHeight: '18px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'Text-S-Medium': ['14px', {
+          lineHeight: '18px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'Text-S-Regular': ['14px', {
+          lineHeight: '18px',
+          fontWeight: '400',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+
+        'Text-XS-Bold': ['12px', {
+          lineHeight: '16px',
+          fontWeight: '700',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'Text-XS-Medium': ['12px', {
+          lineHeight: '16px',
+          fontWeight: '500',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+        'Text-XS-Regular': ['12px', {
+          lineHeight: '16px',
+          fontWeight: '400',
+          fontFamily: '"IBM Plex Sans"',
+          fontStyle: 'normal',
+        }],
+         
+        
+       
       },
       colors: {
+        Navy_Blue: {
+          light: {
+            DEFAULT: '#E6E6F0', // Normal state
+            hover: '#D9D9E8',   // Hover state
+            active: '#B0B0D0',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#006', 
+            hover: '#00005C',   
+            active: '#000052',  
+          },
+          Dark: {
+            DEFAULT: '#00004D', 
+            hover: '#00003D',   
+            active: '#00002E',  
+          },
+          Darker: {
+            DEFAULT: '#000024', 
+            hover: '#000024',   
+            active: '#000024',  
+          },
+        },
+        Cobalt_Blue: {
+          light: {
+            DEFAULT: '#E6ECF7', // Normal state
+            hover: '#D9E2F3',   // Hover state
+            active: '#B0C3E7',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#003EB1', 
+            hover: '#00389F',   
+            active: '#00328E',  
+          },
+          Dark: {
+            DEFAULT: '#002F85', 
+            hover: '#00256A',   
+            active: '#001C50',  
+          },
+          Darker: {
+            DEFAULT: '#00163E', 
+            hover: '#00163E',   
+            active: '#00163E',  
+          },
+        },
+        Bright_Navy_Blue: {
+          light: {
+            DEFAULT: '#E8F1FC', // Normal state
+            hover: '#DDEAFB',   // Hover state
+            active: '#B8D3F7',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#1971E5', 
+            hover: '#1766CE',   
+            active: '#145AB7',  
+          },
+          Dark: {
+            DEFAULT: '#1355AC', 
+            hover: '#0F4489',   
+            active: '#0B3367',  
+          },
+          Darker: {
+            DEFAULT: '#092850', 
+            hover: '#092850',   
+            active: '#092850',  
+          },
+        },
+        Maya_Blue: {
+          light: {
+            DEFAULT: '#EFFAFF', // Normal state
+            hover: '#E7F7FF',   // Hover state
+            active: '#CDEEFF',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#5FC8FF', 
+            hover: '#56B4E6',   
+            active: '#4CA0CC',  
+          },
+          Dark: {
+            DEFAULT: '#4796BF', 
+            hover: '#397899',   
+            active: '#2B5A73',  
+          },
+          Darker: {
+            DEFAULT: '#214659', 
+            hover: '#214659',   
+            active: '#214659',  
+          },
+        },
+        Robin_Egg_Blue: {
+          light: {
+            DEFAULT: '#E8FBF9', // Normal state
+            hover: '#DDF9F7',   // Hover state
+            active: '#B8F3EE',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#1AD9C7', 
+            hover: '#1AD9C7',   
+            active: '#15AE9F',  
+          },
+          Dark: {
+            DEFAULT: '#14A395', 
+            hover: '#108277',   
+            active: '#0C625A',  
+          },
+          Darker: {
+            DEFAULT: '#094C46', 
+            hover: '#094C46',   
+            active: '#094C46',  
+          },
+        },
+        Bright_Gray: {
+          light: {
+            DEFAULT: '#FDFDFD', // Normal state
+            hover: '#FCFCFC',   // Hover state
+            active: '#F9F9F9',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#EDEDED', 
+            hover: '#D5D5D5',   
+            active: '#BEBEBE',  
+          },
+          Dark: {
+            DEFAULT: '#B2B2B2', 
+            hover: '#8E8E8E',   
+            active: '#6B6B6B',  
+          },
+          Darker: {
+            DEFAULT: '#535353', 
+            hover: '#535353',   
+            active: '#535353',  
+          },
+        },
+        Black: {
+          light: {
+            DEFAULT: '#E7E7E7', // Normal state
+            hover: '#DBDBDB',   // Hover state
+            active: '#B6B6B6',  // Active state
+          },
+          Normal: {
+            DEFAULT: '#121212', 
+            hover: '#101010',   
+            active: '#0E0E0E',  
+          },
+          Dark: {
+            DEFAULT: '#0E0E0E', 
+            hover: '#0B0B0B',   
+            active: '#080808',  
+          },
+          Darker: {
+            DEFAULT: '#060606', 
+            hover: '#060606',   
+            active: '#060606',  
+          },
+        },
         gray: {
           25: '#FCFCFD',
           50: '#F9FAFB',
@@ -132,13 +471,42 @@ module.exports = {
         'BG-Brand-2': "#ECF2FC",
         'blue-main': "#0A84FF",
         'blue-main-darker': '#086ACB',
+        'bright-navy-blue': '#1971E5',
         'blue-dark': '#0C1975',
         'teal': '#07DDB9',
         'light-blue': '##85E2FF',
+        'bright-grey': '#6B6B6B',
 
         indigo: {
           // '600': 'red',
         },
+
+      },
+      boxShadow: {
+        // Define the shadows
+        //'xs': '0 1px 2px 0 rgba(0, 0, 0, 0.05)', // Extra small shadow
+        //'sm': '0 1px 3px 0 rgba(0, 0, 0, 0.1)',  // Small shadow
+        xs: '0px 1.411px 2.821px 0px rgba(16, 24, 40, 0.05)',
+        sm: '0px 1.411px 4.232px rgba(16,24,40,0.10), 0px 1.411px 2.821px rgba(16,24,40,0.06)',
+        md: '0px 1.411px 2.821px rgba(16,24,40,0.05)',
+        lg: '0px 1.411px 2.821px rgba(16,24,40,0.05)',
+        xl: '0px 33.857px 67.714px -16.928px rgba(16,24,40,0.18)',
+        '2xl': '0px 47.762px 95.524px -23.881px rgba(16,24,40,0.18)',
+        '3xl': '0px 45.142px 90.285px -16.928px rgba(16,24,40,0.14)',
+        'custom-md': '0px 2px 6px 0px #7367F04D',
+        'custom-gray-md': '0px 2px 4px 0px #A5A3AE4D',
+        'dashboard-card': '0px 2px 8px 0px rgba(47, 43, 61, 0.12)',
+        'dashboard-card-strong': '0px 2px 8px 0px rgba(47, 43, 61, 0.30)',
+        'dashboard-header': '0px 2px 8px 0px rgba(47, 43, 61, 0.12)',
+        'custom-purple': '0px 2px 6px 0px rgba(115, 103, 240, 0.30)',
+        'custom-success': '0px 2px 6px 0px rgba(40, 199, 111, 0.30)',
+        'custom-success-strong': '0px 2px 6px 0px rgba(40, 199, 111, 0.45)',
+
+        'tamkeen-shadow': '15px 5px 19.9px 7px rgba(12, 25, 117, 0.07)',
+        'tamkeen2-shadow': '0px 2px 16px 1px rgba(12, 25, 117, 0.15)',
+        'board-of-directors-shadow': '2px 2px 32px 0px rgba(22, 31, 112, 0.20);',
+        
+        'nav-dropdown-md': '0 4px 6px -1px rgb(0 0 0 / 0.1), 2px 2px 4px 2px rgb(0 0 0 / 0.1)',
 
       },
       backgroundImage: {
@@ -159,6 +527,8 @@ module.exports = {
       animation: {
         'custom-bounce': 'bounce 4s infinite', // Customize duration here
         fade: 'fadeIn 1.2s ease-in-out',
+        'fade-fast': 'fadeIn 1.0s ease-in-out',
+
       },
       keyframes: {
         bounce: {
@@ -169,21 +539,38 @@ module.exports = {
           from: { opacity: 0 },
           to: { opacity: 1 },
         },
-      },
-      boxShadow: {
-        'custom-md': '0px 2px 6px 0px #7367F04D',
-        'custom-gray-md': '0px 2px 4px 0px #A5A3AE4D',
-        'dashboard-card': '0px 2px 8px 0px rgba(47, 43, 61, 0.12)',
-        'dashboard-card-strong': '0px 2px 8px 0px rgba(47, 43, 61, 0.30)',
-        'dashboard-header': '0px 2px 8px 0px rgba(47, 43, 61, 0.12)',
-        'custom-purple': '0px 2px 6px 0px rgba(115, 103, 240, 0.30)',
-        'custom-success': '0px 2px 6px 0px rgba(40, 199, 111, 0.30)',
-        'custom-success-strong': '0px 2px 6px 0px rgba(40, 199, 111, 0.45)',
-
-        'tamkeen-shadow': '15px 5px 19.9px 7px rgba(12, 25, 117, 0.07)',
-        'tamkeen2-shadow': '0px 2px 16px 1px rgba(12, 25, 117, 0.15)',
-        'board-of-directors-shadow': '2px 2px 32px 0px rgba(22, 31, 112, 0.20);',
-
+        
+        borderRadius: {
+          'none': 'var(--radius-none, 0px)',
+          'xxs': 'var(--radius-xxs, 2px)',
+          'xs': 'var(--radius-xs, 4px)',
+          'sm': 'var(--radius-sm, 6px)',
+          'md': 'var(--radius-md, 8px)',
+          'lg': 'var(--radius-lg, 10px)',
+          'xl': 'var(--radius-xl, 12px)',
+          '2xl': 'var(--radius-2xl, 16px)',
+          '3xl': 'var(--radius-3xl, 20px)',
+          '4xl': 'var(--radius-4xl, 24px)',
+          'full': 'var(--radius-full, 9999px)',
+        },
+        spacing: {
+          '1': '4px',
+          '2': '8px',
+          '4': '16px',
+          '6': '24px',
+          '8': '32px',
+          '10': '40px',
+          '12': '48px',
+          '14': '56px',
+          '16': '64px',
+          '18': '72px',
+          '20': '80px',
+          '22': '88px',
+          '24': '96px',
+          '26': '104px',
+          '28': '112px',
+          '30': '120px',
+        },
       },
 
       textAlignLast: {
@@ -192,6 +579,12 @@ module.exports = {
         center: 'text-align-last: center;',
         justify: 'text-align-last: justify;',
       },
+      inset: {
+        '1rem': '1rem',
+        '5rem': '5rem',
+        '10rem': '10rem',
+        
+      }
     },
     zIndex: {
       '0': 0,
@@ -202,6 +595,14 @@ module.exports = {
       '50': 50,
       '99': 99,
       '100': 100,
+    },
+  },
+
+  variants: {
+    extend: {
+      textColor: ['hover', 'active'],
+      backgroundColor: ['hover', 'active'],
+
     },
   },
 
@@ -219,4 +620,3 @@ module.exports = {
     },
   ],
 }
-

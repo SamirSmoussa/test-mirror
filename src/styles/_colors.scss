@@ -16,18 +16,31 @@
 //   color: black;
 // }
 
+
 :root {
-  --my-color: red;
-  --DEEP-SKY-BLU: #3fbfff;
-  --Blue: #0074ff;
-  --paragraph: #1f2041;
-  --title: #1f2041;
-  --Grey-Color: #666666;
-  --MEDIUM-AQUAMARINE: #07ddb9;
-  --MIDNIGHT-BLUE: #0c1975;
-  --BLUE-2: #0066cc;
-  --LIGHT-BLUE: #7adbe7;
-  --DARK-BLUE: #1c3f86;
-  --Windows-Glass: rgba(128, 128, 128, 0.3);
-  --toggle-menu: rgb(255, 255, 255);
-}
+    --my-color: red; 
+    --DEEP-SKY-BLU: #3FBFFF;
+    --Blue: #0074FF;
+    --paragraph: #1F2041;
+    --title: #1F2041;
+    --Grey-Color: #666666;
+    --MEDIUM-AQUAMARINE: #07DDB9;
+    --MIDNIGHT-BLUE: #0C1975;
+
+    --BLUE-2: #0066CC;
+    --LIGHT-BLUE: #7ADBE7;
+    --DARK-BLUE: #1C3F86;
+
+    --Windows-Glass: rgba(128, 128, 128, 0.3);
+    --toggle-menu: rgb(255, 255, 255);
+
+    // map site colors 
+
+    --Bright_Navy_Blue_header :#1971E5 ;
+    --Bright_Navy_Blue :#1766CE ;
+    --Bright_Gray : #535353;
+
+    //breadcrumb
+    --Bright-Navy-Blue-Light-Active: #B8D3F7;
+    --Bright-Navy-Blue-Light: #E8F1FC;
+  }

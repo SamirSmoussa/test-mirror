@@ -1,0 +1,94 @@
+.btn {
+  @apply px-6 py-3 inline-flex items-center justify-center font-medium transition-all duration-300 ease-in-out shadow-lg leading-none rounded-lg flex-none;
+  
+    // Base padding
+    // padding: 4px 2px;
+
+
+    &-with-icon {
+      @apply gap-2;
+      svg {
+        @apply w-[1.3em] h-[1.3em] ;
+      }
+    }
+  
+    &-sm {
+      @apply text-sm px-4 py-2 ;
+      // padding: 0.5rem 1.5rem;
+      &.btn-with-icon svg {
+        @apply w-[1.275em] h-[1.275em];
+      }
+    }
+  
+    &-md {
+      @apply text-base;
+      // Default size, no need for special styling
+    }
+  
+    &-lg {
+      @apply text-lg px-8 py-4;
+      // padding: 1rem 2.5rem;
+      &.btn-with-icon svg {
+        @apply w-[1.425em] h-[1.425em];
+      }
+    }
+  
+    &-primary { @apply bg-brand-500 text-white hover:bg-brand-600; }
+    &-secondary { @apply bg-gray-200 text-gray-800 hover:bg-gray-300; }
+    &-success { @apply bg-success-500 text-white hover:bg-success-600; }
+    &-warning { @apply bg-warning-500 text-white hover:bg-warning-600; }
+    &-error { @apply bg-error-500 text-white hover:bg-error-600; }
+    &-disabled { @apply bg-gray-300  cursor-not-allowed opacity-50 text-gray-400 shadow-none; }
+    &-disable { @apply cursor-not-allowed opacity-50 shadow-none; 
+    
+    }
+  
+    &-outlined-primary { @apply border border-brand-500 text-brand-500 hover:bg-brand-100 shadow-none; }
+    &-outlined-secondary { @apply border border-gray-500 text-gray-500 hover:bg-gray-100 shadow-none; }
+    &-outlined-success { @apply border border-success-500 text-success-500 hover:bg-success-100 shadow-none; }
+    &-outlined-warning { @apply border border-warning-500 text-warning-500 hover:bg-warning-100 shadow-none; }
+    &-outlined-error { @apply border border-error-500 text-error-500 hover:bg-error-100 shadow-none; }
+  
+
+    &-gradient-primary, &-gradient-success, &-gradient-warning, &-gradient-error {
+      @apply transition-all duration-300 ease-in-out;
+      background-size: 200% 100%;
+      background-position: 0 0;
+  
+      &:hover {
+        background-position: 100% 0;
+      }
+    }
+  
+    &-gradient-primary { 
+      @apply bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600 text-white; 
+    }
+  
+    &-gradient-success { 
+      @apply bg-gradient-to-r from-success-400 via-success-500 to-success-600 text-white; 
+    }
+  
+    &-gradient-warning { 
+      @apply bg-gradient-to-r from-warning-400 via-warning-500 to-warning-600 text-white; 
+    }
+  
+    &-gradient-error { 
+      @apply bg-gradient-to-r from-error-400 via-error-500 to-error-600 text-white; 
+    }
+    
+
+    &-rounded { @apply rounded-full; }
+    &-with-icon { @apply flex items-center; }
+    &-animated { 
+      @apply relative overflow-hidden;
+      &::after {
+        content: '';
+        @apply absolute inset-0 bg-white opacity-0 transition-opacity duration-300;
+      }
+      &:hover::after {
+        @apply opacity-20;
+      }
+    }
+
+    
+  }

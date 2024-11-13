@@ -9,32 +9,18 @@ html {
 }
 
 body {
-
+  // margin: $margin-body;
   // font-family: $font-family-body;
-  // font-family: $font-family-public-sans;
-
+  font-family: $font-family-body;
+  // letter-spacing: -0.5px !important;
 }
 [lang="ar"] {
   body {
-    font-family: $font-family-body;
-
     // margin: $margin-body;
     // font-family: $font-family-body-Arabic;
     // letter-spacing: -0.5px !important;
   }
-}
-
-[lang="en"] {
-  body {
-    // font-family: $font-family-body;
-
-    font-family: $font-family-public-sans;
-
-    // margin: $margin-body;
-    // font-family: $font-family-body-Arabic;
-    // letter-spacing: -0.5px !important;
   }
-}
 
 p,
 h1,
@@ -47,3 +33,10 @@ h6 {
   // padding: 0;
 }
 
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.svg-shadow {
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}

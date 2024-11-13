@@ -29,7 +29,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "localize": ["en"],
+            "localize": ["en", "ar"],
             "allowedCommonJsDependencies": [
               "cookie-parser",
               "compression",

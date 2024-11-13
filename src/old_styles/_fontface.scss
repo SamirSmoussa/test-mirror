@@ -1,0 +1,94 @@
+// _fontface.scss
+
+// -------------------------
+// Font Face
+// -------------------------
+
+// @font-face {
+//   font-family: "Lexend";
+//   src: url("../assets/fonts/Lexend-Regular.ttf") format("truetype"); 
+//   font-weight: 400;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Lexend";
+//   src: url("../assets/fonts/Lexend-Light.ttf") format("truetype");
+//   font-weight: 300;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Lexend";
+//   src: url("../assets/fonts/Lexend-Bold.ttf") format("truetype");
+//   font-weight: 700;
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// /* Koulen */
+// @font-face {
+//   font-family: "Koulen";
+//   src: url("../assets/fonts/Koulen-Regular.ttf") format("truetype");
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Tajawal";
+//   src: url("../assets/fonts/Tajawal-Regular.ttf") format("truetype");
+//   font-weight: 400; /* Regular */
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// @font-face {
+//   font-family: "Tajawal";
+//   src: url("../assets/fonts/Tajawal-Bold.ttf") format("truetype");
+//   font-weight: 700; /* Bold */
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+
+// /* Poppins */
+// @font-face {
+//   font-family: "Poppins";
+//   src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype");
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+// /* Axiforma */
+// @font-face {
+//   font-family: "Axiforma";
+//   src: url("../assets/fonts/Axiforma-Regular.ttf") format("truetype");
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+
+/* IBM Plex Sans Arabic */
+// @font-face {
+//   font-family: "IBM-Plex-Sans-Arabic";
+//   src: url("/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+//   font-style: normal;
+//   font-display: swap;
+// }
+
+@font-face {
+  font-family: "IBM-Plex-Sans-Arabic";
+  src: url("../assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+// @font-face {
+//   font-family: "IBM-Plex-Sans-Arabic";
+//   src: local("Helvetica Neue"), local("Arial"), url("../assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+//   font-style: normal;
+//   font-display: swap;
+// }
+
