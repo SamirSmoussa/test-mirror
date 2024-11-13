@@ -1,10 +1,13 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { ICard } from './ICard.interface';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-cards-slider',
   templateUrl: './cards-slider.component.html',
   styleUrls: ['./cards-slider.component.scss'],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class CardsSliderComponent implements OnInit {
   @ViewChild('scrollContainer', { static: false }) scrollContainer!: ElementRef;

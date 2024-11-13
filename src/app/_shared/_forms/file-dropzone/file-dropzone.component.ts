@@ -25,6 +25,7 @@ export class FileDropzoneComponent {
   @Input() maxFileSize: number = 2 * 1024 * 1024; // 2MB default
   @Input() allowedExtensions: string[] = ['pdf', 'jpg', 'png']; // Default allowed extensions
   @Input() description: string | TemplateRef<any> | null = null;
+  @Input() isRequired: boolean = true;
 
   @Output() fileChanged = new EventEmitter<File>();
   @Output() fileRemoved = new EventEmitter<void>();
@@ -41,11 +42,11 @@ export class FileDropzoneComponent {
         this.showError(
           this.en == 'en'
             ? `File type not allowed. Allowed types: ${this.allowedExtensions
-                .join(', ')
-                .toUpperCase()}`
+              .join(', ')
+              .toUpperCase()}`
             : `نوع الملف غير مسموح به. الأنواع المسموح بها: ${this.allowedExtensions
-                .join(', ')
-                .toUpperCase()}`
+              .join(', ')
+              .toUpperCase()}`
         );
         return;
       }
@@ -55,11 +56,11 @@ export class FileDropzoneComponent {
         this.showError(
           this.en == 'en'
             ? `File size exceeds the limit of ${this.formatFileSize(
-                this.maxFileSize
-              )}`
+              this.maxFileSize
+            )}`
             : `حجم الملف يتجاوز الحد الأقصى المسموح به وهو ${this.formatFileSize(
-                this.maxFileSize
-              )}`
+              this.maxFileSize
+            )}`
         );
         return;
       }
@@ -80,13 +81,13 @@ export class FileDropzoneComponent {
     this.fileRemoved.emit();
   }
 
-  isRequired(): boolean {
-    if (this.control && this.control.validator) {
-      const validator = this.control.validator({} as FormControl);
-      return validator && validator['required'];
-    }
-    return false;
-  }
+  // isRequired(): boolean {
+  //   if (this.control && this.control.validator) {
+  //     const validator = this.control.validator({} as FormControl);
+  //     return validator && validator['required'];
+  //   }
+  //   return false;
+  // }
 
   private showError(message: string) {
     this.errorMessage = message;

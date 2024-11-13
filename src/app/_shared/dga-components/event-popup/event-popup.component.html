@@ -1,77 +1,95 @@
 <!-- Pop-up Overlay -->
-<div *ngIf="!showEventPopup"
+<div *ngIf="!showEventPopup && showEventPopup !== undefined"
   class="fixed inset-0 flex items-center justify-center z-[999999] bg-black/40 backdrop-blur-sm">
 
   <!-- Pop-up Content -->
   <div
-    class="relative overflow-hidden bg-gradient-to-tr from-[#1849a9] to-[#102a56] rounded-lg shadow-2xl max-w-[90%] xl:w-[800px] p-5 animate-slide-up transition-transform transform text-white">
+    class="relative overflow-hidden bg-gradient-to-tl from-[#000721] to-[#003263] rounded-lg shadow-2xl max-w-[90%] xl:w-[800px] p-5 animate-slide-up transition-transform transform duration-700 text-white">
     <!-- Close Button -->
-    <div class="absolute top-0 end-0 -z-20 w-[500px]">
-      <img src="../../../../assets/images/logo-abstract-background.svg" alt="logo" width="100%" height="100%">
-    </div>
-    <button class="absolute top-3 right-3 text-gray-200 hover:text-white transition-transform transform hover:scale-110"
+
+    <img
+      class="absolute -bottom-[200px] left-[-100px] sm:-bottom-[300px] sm:-left-[150px] md:-bottom-[400px] md:-left-[200px] lg:-bottom-[500px] lg:-left-[240px] xl:-bottom-[550px] xl:-left-[300px] -z-20 opacity-40 rotate-3 blur-md scale-105 shadow-2xl transition-all duration-700 ease-in-out hover:scale-110"
+      src="../../../../assets/images/dga-image/idws-apstract.png" alt="logo" width="1400" height="1400" />
+
+
+
+    <!-- <button class="absolute top-3 right-3 text-gray-200 hover:text-white transition-transform transform hover:scale-110"
       (click)="closePopup()">
-      <i class="fa-solid fa-times text-2xl"></i>
-    </button>
+      <i class="fa-solid fa-times text-2xl text-[#11eef2]"></i>
+    </button> -->
 
     <!-- Event Details -->
     <div class="flex flex-col gap-8 items-center justify-center mt-auto">
 
-      <div class="flex justify-around w-full flex-wrap items-center">
-        <img src="../../../../assets/images/logos/swa-logo-white-lines.svg" alt="swa" width="100" height="100">
+      <div class="flex justify-between w-full flex-wrap items-center">
+        <button class=" text-gray-200 hover:text-white transition-transform transform hover:scale-110"
+          (click)="acceptEventOrNotInterest()">
+          <i class="fa-solid fa-times text-2xl text-[#11eef2]"></i>
+        </button>
+        <!-- <img src="../../../../assets/images/logos/swa-logo-white-lines.svg" alt="swa" width="100" height="100"> -->
         <img src="../../../../assets/images/dga-image/idws-logo.png" alt="idws" width="100" height="100">
       </div>
 
       <!-- Event Information -->
       <div class="">
-        <div class="mb-7">
+        <div class="mb-7 leading-10">
 
-          <h1 class="text-2xl font-bold text-center">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl  mb-7 text-center font-semibold text-[#11eef2]">
             {{ en === 'ar'
             ? 'يسعدنا دعوتكم لحضور
-            مؤتمر الابتكار في استدامة المياه
-            بحضور دولي واسع للأكاديميين والمبتكرين'
-            : 'We’re pleased to invite you to attend the
-            Innovation-Driven Water Sustainability Conference
-            With a broad international presence of academics and innovators'
+            '
+            : 'We’re pleased to invite you to attend the '
+            }}
+          </h1>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-4xl mb-7 text-center font-semibold">
+            {{ en === 'ar'
+            ? ' مؤتمر الابتكار في استدامة المياه
+            '
+            : 'Innovation-Driven Water Sustainability Conference'
+            }}
+          </h1>
+          <h1
+            class="text-base sm:text-lg md:text-xl lg:text-2xl bg-[#0067ab]/60 py-2 px-4 w-fit font-extralight  mx-auto">
+            {{ en === 'ar'
+            ? 'بحضور دولي واسع للأكاديميين والمبتكرين'
+            : 'Bringing global academics and innovators '
             }}
           </h1>
         </div>
 
 
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <p class="flex items-center gap-2 text-lg">
-            <i class="fa-solid fa-location-dot"></i>
-            {{ en == 'ar' ? 'جدة - الريتز كارلتون' : 'Jeddah - The Ritz-Carlton' }}
-          </p>
-          <p class="flex items-center gap-2 text-lg">
-            <i class="fa-solid fa-calendar-days"></i>
-            {{ en == 'ar' ? '25-27 نوفمبر 2024' : '25-27 November 2024' }}
-          </p>
+        <div class="flex flex-wrap items-center justify-around">
+
+          <div class="flex items-center gap-4 text-sm sm:text-base md:text-lg">
+
+            <img src="../../../../assets/images/dga-icons/event-location.svg" alt="swa" width="30" height="30" />
+            <div>
+              <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
+                {{ en == 'ar' ? 'جدة' : 'Jeddah' }}
+              </p>
+              <p class="text-base sm:text-lg md:text-xl text-[#11eef2] font-extralight">
+                {{ en == 'ar' ? 'الريتز كارلتون' : 'The Ritz-Carlton' }}
+              </p>
+            </div>
+          </div>
+
+
+
+          <div class="flex items-center gap-4 text-sm sm:text-base md:text-lg">
+            <img src="../../../../assets/images/dga-icons/event-calendar.svg" alt="swa" width="30" height="30" />
+            <div>
+              <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
+                {{ en == 'ar' ? '27-25' : '27-25' }}
+              </p>
+              <p class="text-base sm:text-lg md:text-xl text-[#11eef2] font-extralight">
+                {{ en == 'ar' ? 'نوفمبر' : 'November' }}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-4 text-center font-bold rounded-md p-2   text-[#00ced1]">
-        <div class="flex flex-col items-center text">
-          <span class="text-2xl">{{ countdown.days }}</span>
-          <span class="text-sm">{{ en == 'ar' ? 'يوم' : 'Days' }}</span>
-        </div>
-        <div class="text-2xl text-white px-1">:</div>
-        <div class="flex flex-col items-center ">
-          <span class="text-2xl">{{ countdown.hours }}</span>
-          <span class="text-sm">{{ en == 'ar' ? 'ساعة' : 'Hours' }}</span>
-        </div>
-        <div class="text-2xl text-white px-1">:</div>
-        <div class="flex flex-col items-center">
-          <span class="text-2xl">{{ countdown.minutes }}</span>
-          <span class="text-sm">{{ en == 'ar' ? 'دقيقة' : 'Minutes' }}</span>
-        </div>
-        <div class="text-2xl text-white  px-1">:</div>
-        <div class="flex flex-col items-center ">
-          <span class="text-2xl">{{ countdown.seconds }}</span>
-          <span class="text-sm">{{ en == 'ar' ? 'ثانية' : 'Seconds' }}</span>
-        </div>
-      </div>
+
 
     </div>
 
@@ -79,16 +97,34 @@
     <div class="mt-8 flex justify-center gap-6">
       <!-- Register Now Button -->
       <a href="https://idwsc.com" target="_blank" (click)="acceptEventOrNotInterest()">
-        <button class="bg-[#00ced1] text-white font-bold px-8 py-3 rounded-lg  transition-all">
-          {{ en == 'ar' ? 'سجل الان' : 'Register Now' }}
+        <button
+          class="border-[1px] border-[#11eef2] hover:border-[#20b2aa]  hover:bg-[#20b2aa]  text-white text-2xl font-bold px-8 py-2  transition-all">
+          {{ en == 'ar' ? 'سجــل الان' : 'Register Now' }}
         </button>
       </a>
 
-      <!-- Not Interested Button -->
-      <button (click)="acceptEventOrNotInterest()"
-        class="border-[2px] border-[#00ced1] hover:border-[#20b2aa] text-[#00ced1] hover:text-[#20b2aa] font-bold px-6 py-1 rounded-lg  transition-all">
-        {{ en == 'ar' ? 'غير مهتم' : 'Not Interested' }}
-      </button>
+    </div>
+
+    <div class="mt-8 flex justify-center gap-6">
+
+      <div>
+
+        <a href="https://idwsc.com" target="_blank">Idwsc.com</a>
+      </div>
+
+
+      <p class="mx-2">|</p>
+
+
+      <div class="flex items-center gap-2">
+        <p>Idwscom</p>
+        <a href="https://x.com/Idwscom" target="_blank">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/idwsc/">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </div>
     </div>
   </div>
 </div>

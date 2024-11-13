@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ILocalizedItem } from '../_models/ILocalizedItem.interface';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from 'src/services/url.service';
+import { UrlService } from '../../../services/url.service';
 
 @Injectable({
   providedIn: 'root',

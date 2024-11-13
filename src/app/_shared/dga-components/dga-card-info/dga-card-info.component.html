@@ -5,7 +5,7 @@
   <div *ngIf="data.img"
     class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]"
     [ngClass]="{ 'mb-6': !desc }">
-    <img class="w-full h-full" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar">
+    <img loading="lazy" class="w-full h-full" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar">
   </div>
 
 

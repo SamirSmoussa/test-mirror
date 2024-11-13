@@ -1,0 +1,82 @@
+<section class="buttons-showcase flex flex-col items-center justify-center p-4 sm:p-8">
+  <h2 class="text-3xl md:text-4xl font-bold mb-8 text-brand-500">Buttons Showcase</h2>
+
+  <!-- Gradient Buttons -->
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Gradient Buttons</h3>
+    <div *ngFor="let type of ['Primary', 'Success', 'Warning', 'Error', 'Disabled']">
+      <div class="flex flex-wrap gap-4 mb-4 place-items-end">
+        <button
+          *ngFor="let button of gradientButtons | filterElementPipe : type"
+          [class]="button.class">
+          {{ button.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons with Icons -->
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Gradient Buttons with Icons</h3>
+    <div *ngFor="let type of ['Primary', 'Success', 'Warning', 'Error', 'Disabled']">
+      <div class="flex flex-wrap gap-4 mb-4 place-items-end">
+        <button
+          *ngFor="let button of iconsButtons | filterElementPipe : type"
+          [class]="button.class"
+          [innerHTML]="button.label"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Buttons -->
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Standard Buttons</h3>
+    <div *ngFor="let type of ['Primary', 'Success', 'Warning', 'Error', 'Disabled']">
+      <div class="flex flex-wrap gap-4 mb-4 place-items-end">
+        <button
+          *ngFor="let button of standardButtons | filterElementPipe : type"
+          [class]="button.class">
+          {{ button.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Buttons with Icons -->
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Standard Buttons with Icons</h3>
+    <div *ngFor="let type of ['Primary', 'Success', 'Warning', 'Error', 'Disabled']">
+      <div class="flex flex-wrap gap-4 mb-4 place-items-end">
+        <button
+          *ngFor="let button of standardIconButtons | filterElementPipe : type"
+          [class]="button.class"
+          [innerHTML]="button.label"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outlined Buttons -->
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Outlined Buttons</h3>
+    <div *ngFor="let type of ['Primary', 'Success', 'Warning', 'Error', 'Disabled']">
+      <div class="flex flex-wrap gap-4 mb-4 place-items-end">
+        <button
+          *ngFor="let button of outlinedButtons | filterElementPipe : type"
+          [class]="button.class">
+          {{ button.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Special Buttons -->
+  <div class="w-full max-w-5xl">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Special Buttons</h3>
+    <div class="flex flex-wrap gap-4 place-items-end">
+      <button
+        *ngFor="let button of specialButtons"
+        [class]="button.class"
+        [innerHTML]="button.label"></button>
+    </div>
+  </div>
+</section>

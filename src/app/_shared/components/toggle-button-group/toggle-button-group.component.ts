@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { RouterModule } from '@angular/router';
 
 interface ToggleOption {
   value: string;
@@ -29,7 +28,7 @@ interface ToggleOption {
   `,
   styles: [],
   standalone: true,
-  imports: [CommonModule, RouterModule]
+  imports: [CommonModule]
 })
 export class ToggleButtonGroupComponent {
   @Input() options: ToggleOption[] = [];

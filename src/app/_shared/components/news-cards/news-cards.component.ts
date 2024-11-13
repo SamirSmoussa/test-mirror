@@ -13,9 +13,9 @@ import {
   isPlatformServer,
 } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { UrlService } from 'src/services/url.service';
+import { UrlService } from '../../../../services/url.service';
 import { ILocalizedItem } from '../../_models/ILocalizedItem.interface';
-import { NewsItem, NewsService } from 'src/services/news.service';
+import { NewsItem, NewsService } from '../../../../services/news.service';
 
 @Component({
   standalone: true,

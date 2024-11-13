@@ -1,12 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ILocalizedItem } from '../../_models/ILocalizedItem.interface';
 import { ILink, IPreviousRoutes } from './IPreviousRoutes.interface';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-page-container',
   templateUrl: './page-container.component.html',
   styleUrls: ['./page-container.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule]
 })
 export class PageContainerComponent implements OnInit {
   @Input() language: string = $localize`:@@en:en`;

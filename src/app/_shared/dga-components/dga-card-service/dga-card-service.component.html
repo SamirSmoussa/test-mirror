@@ -10,7 +10,7 @@
   <div class="flex justify-between items-center  gap-2">
     <div *ngIf="icon"
       class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
-      <img class="w-6 h-6" [src]="data.icon" alt="icon">
+      <img loading="lazy" class="w-6 h-6" [src]="data.icon" alt="icon">
     </div>
     <div *ngIf="tags" class="flex flex-wrap gap-2 ">
 

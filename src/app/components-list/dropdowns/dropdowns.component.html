@@ -1,0 +1,32 @@
+<!-- Dropdowns Section -->
+<section class="mb-12 w-full max-w-5xl mx-auto">
+  <h2 class="text-xl font-semibold mb-4">Dropdowns</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <app-dropdown
+      [label]="en == 'en' ? 'Type' : 'النوع'"
+      [options]="typeOptions"
+      [selectedOption]="selectedType"
+      [placeholder]="en == 'en' ? 'Select Type' : 'اختر النوع'"
+      (optionSelected)="onTypeSelected($event)"></app-dropdown>
+
+    <app-dropdown
+      [label]="en == 'en' ? 'City' : 'المدينة'"
+      [options]="cityOptions"
+      [selectedOption]="selectedCity"
+      [placeholder]="en == 'en' ? 'Select City' : 'اختر المدينة'"
+      (optionSelected)="onCitySelected($event)"></app-dropdown>
+
+    <app-dropdown
+      [label]="en == 'en' ? 'Status' : 'الحالة'"
+      [options]="statusOptions"
+      [selectedOption]="selectedStatus"
+      [placeholder]="en == 'en' ? 'Select Status' : 'اختر الحالة'"
+      (optionSelected)="onStatusSelected($event)"></app-dropdown>
+  </div>
+
+  <button
+    (click)="clearFilter()"
+    class="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">
+    {{ en == "en" ? "Clear Filters" : "مسح الفلاتر" }}
+  </button>
+</section>

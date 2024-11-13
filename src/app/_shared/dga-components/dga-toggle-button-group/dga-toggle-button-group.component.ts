@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 interface ToggleOption {
@@ -28,6 +29,8 @@ interface ToggleOption {
     </div>
   `,
   styles: [],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class DgaToggleButtonGroupComponent {
   @Input() options: ToggleOption[] = [];

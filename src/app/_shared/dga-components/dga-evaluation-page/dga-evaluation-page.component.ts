@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EvaluationPageService } from '../../_services/evaluation-page.service';
 import { IpAddressService } from '../../_services/ip-address.service';
 import { EvaluationPage } from '../../_models/evaluation-page';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../../environments/environment';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 
 @Component({

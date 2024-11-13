@@ -1,10 +1,14 @@
 
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dga-counter',
   templateUrl: './dga-counter.component.html',
-  styleUrls: ['./dga-counter.component.scss']
+  styleUrls: ['./dga-counter.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule]
 })
 export class DgaCounterComponent {
 

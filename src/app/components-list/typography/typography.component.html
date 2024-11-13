@@ -1,0 +1,45 @@
+<section class="typography-showcase flex flex-col items-center justify-center p-4 sm:p-8">
+  <h2 class="text-3xl md:text-4xl font-bold mb-8 text-brand-500">Typography</h2>
+
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Display Styles</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div *ngFor="let style of displayStyles" class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="text-lg font-medium mb-4 text-gray-700">{{ style.name }}</h4>
+        <div class="space-y-4">
+          <div *ngFor="let weight of fontWeights" class="space-y-1">
+            <p class="text-sm text-gray-500">{{ weight | titlecase }}</p>
+            <p [class]="style.class + ' ' + weight" [style.lineHeight]="style.lineHeight">
+              The quick brown fox
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full max-w-5xl mb-12">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Text Styles</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let style of textStyles" class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="text-lg font-medium mb-4 text-gray-700">{{ style.name }}</h4>
+        <div class="space-y-4">
+          <div *ngFor="let weight of fontWeights" class="space-y-1">
+            <p class="text-sm text-gray-500">{{ weight | titlecase }}</p>
+            <p [class]="style.class + ' ' + weight">The quick brown fox jumps over the lazy dog.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full max-w-5xl">
+    <h3 class="text-2xl font-semibold mb-6 text-left text-gray-800">Additional Styles</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div *ngFor="let style of additionalStyles" class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="text-lg font-medium mb-4 text-gray-700">{{ style.name }}</h4>
+        <p [class]="style.class">The quick brown fox jumps over the lazy dog.</p>
+      </div>
+    </div>
+  </div>
+</section>

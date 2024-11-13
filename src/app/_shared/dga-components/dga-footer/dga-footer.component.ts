@@ -1,12 +1,14 @@
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
-import { Router } from '@angular/router';
-import { UrlService } from 'src/services/url.service';
+import { Router, RouterModule } from '@angular/router';
+import { UrlService } from '../../../../services/url.service';
 
 @Component({
   selector: 'app-dga-footer',
   templateUrl: './dga-footer.component.html',
-  styleUrls: ['./dga-footer.component.scss']
+  styleUrls: ['./dga-footer.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule]
 })
 export class DgaFooterComponent {
   currentLang: string = 'ar';

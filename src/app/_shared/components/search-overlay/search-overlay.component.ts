@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { NewsItem, NewsService } from 'src/services/news.service';
+import { NewsItem, NewsService } from '../../../../services/news.service';
 import { SearchDataService } from '../../_services/search-data.service';
 
 import {
