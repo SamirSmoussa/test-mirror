@@ -111,6 +111,9 @@ export function app(lang: string): express.Express {
       sameSite: 'strict',
     });
 
+
+    console.log('Request URL:', req.originalUrl);
+    console.log('Language:', lang);
     // Render the page using CommonEngine
     commonEngine
       .render({
@@ -127,8 +130,15 @@ export function app(lang: string): express.Express {
           { provide: 'language', useValue: lang }, // Added for consistency with Angular 16 version
         ],
       })
-      .then((html) => res.send(html))
-      .catch((err) => next(err));
+      .then(html => {
+        // Log the first few hundred characters of rendered HTML
+        console.log('Rendered HTML preview:', html.substring(0, 500));
+        res.send(html);
+      })
+      .catch(err => {
+        console.error('Render error:', err);
+        next(err);
+      });
   });
 
   return server;

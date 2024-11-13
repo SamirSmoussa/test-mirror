@@ -1,0 +1,142 @@
+<!-- Home Video Section -->
+<div id="home" class="relative h-[65vh]">
+  <div class="w-full h-full overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
+
+    <div
+      class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10">
+      <div class="h-full w-full relative">
+        <div [ngClass]="{
+            'opacity-0': !showContent,
+            'animate-fade-fast': showContent
+          }" class="absolute bottom-40 end-0 text-white flex flex-col gap-5 justify-center items-center"></div>
+
+        <div [ngClass]="{
+            'opacity-0': !showContent,
+            'animate-fade-fast': showContent
+          }" class="absolute text-left bottom-32 start-0 flex flex-col gap-0 items-start">
+          <h1 class="text-shadow ltr:mt-2 rtl:mt-4 dga-text-xl-mobile lg:dga-text-xl mb-2 text-white">
+            {{
+            en == "en" ? "Saudi Water Authority" : "الهيئة السعودية للمياه"
+            }}
+          </h1>
+          <p class="text-shadow font-normal ltr:mt-auto rtl:mt-2 text-3xl text-white">
+            {{
+            en == "en" ? "Sustainability and Innovation" : "استدامة وابتكار"
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="isBrowser">
+      <video *ngIf="!isSmallScreen" class="animate-fade w-full h-full object-cover object-center opacity-80"
+        preload="metadata" autoplay [muted]="true" muted loop playsinline webkit-playsinline>
+        <source src="https://swcc-cdn.swcc.gov.sa/swa/SWA_Website_V10_Desktop.mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover object-center" preload="metadata"
+        autoplay [muted]="true" muted loop playsinline webkit-playsinline style="z-index: -1; opacity: 1">
+        <source src="https://swcc-cdn.swcc.gov.sa/swa/SWA_Website_V10_Mobile.mp4" />
+      </video>
+    </ng-container>
+  </div>
+</div>
+
+
+<app-event-popup></app-event-popup>
+
+<!-- About SWA Section -->
+<section id="about-us" class="relative bg-white overflow-hidden">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+    <div class="relative z-10 flex flex-col">
+      <div class="absolute top-0 end-[-70px]"></div>
+
+      <div id="aboutSWASection" class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{ aboutAuthority[language] }}
+            </h2>
+            <a [routerLink]="['/', 'about-us']">
+              <app-dga-button [color]="
+                  'border-[1px] border-black hover:text-white hover:bg-[var(--dga-black-btn-color)]'
+                " [icon]="
+                  en == 'en'
+                    ? 'fa-solid fa-arrow-right'
+                    : 'fa-solid fa-arrow-left'
+                " [title]="en == 'en' ? 'More' : 'المزيد'" data-aos="fade-up" data-aos-duration="400"
+                data-aos-easing="ease-in-out"></app-dga-button>
+            </a>
+          </div>
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ aboutAuthorityArticle[language] }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWA Roles Section -->
+<section class="bg-white">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+    <div class="flex flex-col gap-y-7">
+      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{ authorityRoles[language] }}
+      </h2>
+      <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]" data-aos="fade-up"
+        data-aos-duration="400" data-aos-easing="ease-in-out">
+        {{ authorityRolesArticle[language] }}
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <ng-container *ngFor="let card of cardsData; let i = index">
+          <app-dga-card-info [data]="card" data-aos="fade-down" [attr.data-aos-duration]="400 + 200 * i"
+            data-aos-easing="ease-in-out"></app-dga-card-info>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWA News Section -->
+<section class="bg-[var(--gray-bg-color)]">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative" data-aos="fade-up"
+    data-aos-duration="300" data-aos-easing="ease-in-out">
+    <section class="flex justify-between mb-7">
+      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{ en == "en" ? "Latest News" : "آخر الأخبار" }}
+      </h2>
+      <a [routerLink]="['/', 'news']">
+        <app-dga-button [color]="
+            'border-[1px] border-black hover:text-white hover:bg-[var(--dga-black-btn-color)]'
+          " [icon]="
+            language == 'en'
+              ? 'fa-solid fa-arrow-right'
+              : 'fa-solid fa-arrow-left'
+          " [title]="en == 'en' ? 'Show All' : 'عرض الكل'" data-aos="fade-up" data-aos-duration="400"
+          data-aos-easing="ease-in-out"></app-dga-button>
+      </a>
+    </section>
+    <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
+      data-aos-duration="400" data-aos-easing="ease-in-out">
+      {{
+      en == "en"
+      ? "Stay up to date with the latest events and decisions of the Saudi Water Authority."
+      : "كن على اطلاع دائم بآخر الأحداث والقرارات الخاصة بالهيئة السعودية للمياه."
+      }}
+    </p>
+    <div id="#home_news">
+      <app-dga-latest-news></app-dga-latest-news>
+    </div>
+  </div>
+</section>
+
+<app-event-section></app-event-section>
+
+
+<app-dga-slide-services [color]="'bg-white'"></app-dga-slide-services>

@@ -2,9 +2,11 @@
 
 import { Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { DgaHomeComponent } from './dga-home/dga-home.component';
 
 export const routes: Routes = [
-
+  { path: '', component: DgaHomeComponent, pathMatch: 'full' },
+  { path: 'home', component: DgaHomeComponent },
 
   // { path: '', component: HomeComponent, pathMatch: 'full' },
   // { path: 'home', component: HomeComponent },
