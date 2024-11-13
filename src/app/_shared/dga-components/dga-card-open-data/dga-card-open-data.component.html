@@ -1,0 +1,59 @@
+<div
+  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100  hover:border-[#161b26] dga-shadow-sm transition-all ease-in-out duration-300 ">
+
+  <!-- file format -->
+  <div class="w-full flex justify-between items-center">
+
+
+
+    <div class="flex items-center justify-center px-2 py-1 border rounded" [ngClass]="{
+      'text-[#1849A9]  border-[#1849A9]/50 bg-[#1849A9]/10': data.format === 'CSV',
+      'text-[#085D3A]  border-[#085D3A]/50 bg-[#085D3A]/10': data.format === 'XLSX'
+    }">
+      <span class="text-xs font-bold">{{data.format}}</span>
+    </div>
+    <!-- date -->
+    <div class="text-end">
+      <p class="text-gray-400 text-[14px]">
+        {{ en === "ar" ? "الاصدار" : "release" }} -
+        {{ data.createdAt | date : "dd-MM-yy" }}
+      </p>
+      <p *ngIf="
+            data.updatedAt && data.updatedAt != data.createdAt
+          " class="text-gray-400 text-[14px]" dir="rtl">
+        {{ en === "ar" ? "تم التحديث" : "updated" }} -
+        {{ data.updatedAt | date : "dd-MM-yy" }}
+      </p>
+    </div>
+  </div>
+
+
+
+  <!-- content -->
+  <div class="text-[#161b26] flex-grow my-4">
+    <h2 class="text-[16px] font-bold">
+      {{ en == "en" ? data.descriptionAr : data.descriptionAr }}
+
+    </h2>
+
+    <p class="text-sm mt-4">
+      {{ en == "ar" ? data.serviceDescriptionAr : data.serviceDescription }}
+    </p>
+  </div>
+
+
+
+
+
+
+
+
+  <!-- Button section -->
+  <div class="mt-auto">
+    <a [href]="data.downloadUrl">
+      <app-dga-button [title]="en == 'en' ? 'Download' : 'تنزيل'"
+        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+    </a>
+
+  </div>
+</div>

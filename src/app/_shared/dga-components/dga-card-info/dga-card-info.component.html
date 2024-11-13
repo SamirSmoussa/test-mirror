@@ -1,0 +1,30 @@
+<div
+  class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white hover:border-[#161b26] transition-all ease-linear duration-300">
+
+  <!-- icon -->
+  <div *ngIf="data.img"
+    class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]"
+    [ngClass]="{ 'mb-6': !desc }">
+    <img class="w-full h-full" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar">
+  </div>
+
+
+  <div *ngIf="icon"
+    class="w-12 h-12 p-4 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+    <i [ngClass]="icon" class="fa text-[var(--dga-green-text-color)] text-[24px]"></i>
+  </div>
+
+  <!-- content -->
+  <div class="text-[var(--dga-black-text-color)]  " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+    <h1 class="text-md font-bold">{{en === 'en' ? data.title.en : data.title.ar}}</h1>
+  </div>
+
+  <!-- desc -->
+  <div *ngIf="desc">
+    <p class="text-sm " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+      {{en === 'en' ? data.content.en : data.content.ar}}
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,34 @@
+import { Component, Input } from '@angular/core';
+import { DgaButtonComponent } from '../dga-button/dga-button.component';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-dga-card-service',
+  standalone: true,
+  templateUrl: './dga-card-service.component.html',
+  styleUrls: ['./dga-card-service.component.scss'],
+  imports: [DgaButtonComponent, CommonModule, RouterModule]
+
+})
+export class DgaCardServiceComponent {
+
+  @Input() data: any
+  @Input() desc = false
+  @Input() icon = false
+  @Input() tags = true
+  @Input() link: any
+
+  url = ''
+
+  en = $localize`:@@en:en`
+
+  ngOnInit(): void {
+    this.url = this.data.slug === 'request-license'
+      ? 'desalinated-water-eservice'
+      : this.data.slug == 'water-bill-calculator-details'
+        ? '../water-bill-calculator'
+        : this.data.slug
+  }
+
+}

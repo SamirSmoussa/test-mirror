@@ -1,0 +1,21 @@
+<div *ngIf="!acceptPolicyValue"
+  class="flex flex-col lg:flex-row gap-20 sticky bottom-0 bg-black bg-opacity-80 z-[999] text-white backdrop-blur-md mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5">
+  <p class="text-sm text-justify">
+    {{ en == 'en'
+    ? 'This site uses cookies to uniquely identify the user and understand their needs as a user to provide ease of
+    access and a better user experience. By continuing to use this site, you agree to the privacy policy of this site.
+    Additionally, the user can refuse the use of cookies by adjusting browser settings.'
+    : 'يستخدم هذا الموقع ملفات تعريف الارتباط للتعرف على المستخدم بشكل فريد و فهم احتياجاته كمستخدم لتوفير سهولة الوصول
+    و تجربة مستخدم أفضل. من خلال الاستمرار في استخدام هذا الموقع فإنك توافق على' }}
+    <a class="underline text-[var(--dga-green-text-color)]" [routerLink]="['/privacy-policy']">
+      {{ en == 'en' ? 'the privacy policy' : 'سياسة الخصوصية' }}
+    </a>
+    {{ en == 'en'
+    ? 'of this site.'
+    : 'لهذا الموقع. بالإضافة إلى ذلك, يستطيع المستخدم رفض استخدام ملفات تعريف الارتباط عن طريق ضبط إعدادات المتصفح.' }}
+  </p>
+  <button (click)="acceptPolicy()"
+    class="text-[14px] font-bold px-8 py-2 bg-[var(--dga-primary-btn-color)] text-white hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] transition-all duration-300 rounded">
+    {{ en == 'en' ? 'Accept' : 'قبول' }}
+  </button>
+</div>

@@ -1,11 +1,11 @@
 export interface VisitPresidentRequest {
   requestNumber?: number;
   requestType?: string;
-  requestTypeAr?: string;
+  // requestTypeAr?: string;
   requestStatus?: string;
-  requestStatusAr?: string;
-  requestCreateDate?: string;
-  requestCloseDate?: string;
+  // requestStatusAr?: string;
+  // requestCreateDate?: string;
+  // requestCloseDate?: string;
   requestSubject?: string;
   requestMessage?: string;
   requestFilePath?: string;
@@ -16,28 +16,27 @@ export interface VisitPresidentRequest {
   beneficiaryIdentityNumber?: string;
   beneficiaryMobileNumber?: string;
   beneficiaryRegion?: string;
-  beneficiaryRegionAr?: string;
+  // beneficiaryRegionAr?: string;
   beneficiaryCity?: string;
-  beneficiaryCityAr?: string;
+  // beneficiaryCityAr?: string;
 
   onBehalf?: boolean;
   onBehalfIdentityNumber?: string;
   onBehalfMobileNumber?: string;
 
   complainRelatedAuthorityName?: string;
-  complainRelatedAuthorityNameAr?: string;
+  // complainRelatedAuthorityNameAr?: string;
   complainRelatedAuthorityComplaintNumber?: string;
   complainRelatedAuthorityMeetingHeld?: boolean;
-  complainRelatedAuthorityMeetingHeldAr?: boolean;
+  // complainRelatedAuthorityMeetingHeldAr?: boolean;
   complainRelatedAuthorityPreferPresence?: boolean;
-  complainRelatedAuthorityPreferPresenceAr?: boolean;
+  // complainRelatedAuthorityPreferPresenceAr?: boolean;
 
   meetingType?: string;
-  meetingTypeAr?: string;
+  // meetingTypeAr?: string;
   meetingAddress?: string;
-  meetingAddressAr?: string;
+  // meetingAddressAr?: string;
   minutesOfMeeting?: string;
   meetingInvitations?: string;
   meetingLink?: string;
 }
-

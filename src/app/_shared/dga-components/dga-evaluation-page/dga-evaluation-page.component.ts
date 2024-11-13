@@ -1,0 +1,150 @@
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CheckboxInputComponent } from '../../_forms/checkbox-input/checkbox-input.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { EvaluationPageService } from '../../_services/evaluation-page.service';
+import { IpAddressService } from '../../_services/ip-address.service';
+import { EvaluationPage } from '../../_models/evaluation-page';
+import { environment } from 'src/environments/environment';
+import { DgaButtonComponent } from '../dga-button/dga-button.component';
+
+@Component({
+  selector: 'app-dga-evaluation-page',
+  templateUrl: './dga-evaluation-page.component.html',
+  styleUrls: ['./dga-evaluation-page.component.scss'],
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, CheckboxInputComponent, DgaButtonComponent],
+})
+export class DgaEvaluationPageComponent implements OnInit {
+  evaluationPage: EvaluationPage | undefined;
+  userIpAddress: string = '';
+  reasons: any[] = [];
+  showReasons: any[] = [];
+  en = $localize`:@@en:en`;
+  isBrowser: boolean | undefined;
+  selectedReasons: any[] = [];
+  fullUrl: string = '';
+  lastUpdate!: Date;
+
+  showSuccessMessage: boolean = false;
+  showSubQuestions: boolean = false;
+  showHavePreviouslyProvidedFeedbackMsg: boolean = false;
+
+  constructor(private readonly evaluationPageService: EvaluationPageService,
+    private readonly ipAddressService: IpAddressService, @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+
+  }
+
+
+  ngOnInit(): void {
+    if (this.isBrowser) {
+      this.fullUrl = window.location.href;
+
+    }
+
+    this.getUserIp();
+
+    if (environment.production || environment.staging) {
+      this.getReasons();
+      this.getEvaluationCounts();
+    }
+  }
+
+  getUserIp() {
+    this.ipAddressService.getUserIp().subscribe({
+      next: (response) => {
+        this.userIpAddress = response.ip;
+      },
+      error: (error) => {
+        this.userIpAddress = '';
+      }
+    })
+  }
+
+  getReasons() {
+    if (environment.production || environment.staging) {
+      this.evaluationPageService.getReasons().subscribe({
+        next: (response) => {
+          this.reasons = response;
+        },
+        error: (error) => {
+        }
+      })
+    }
+  }
+
+  answer: boolean = false;
+  likeIt(answer: boolean): void {
+    this.showReasons = this.reasons.filter(w => w.showForYes == answer);
+    this.showSubQuestions = true;
+
+    this.answer = answer;
+  }
+
+  submit(): void {
+    this.evaluationPage = {
+      answer: this.answer,
+      fullUrl: this.fullUrl,
+      ipAddress: this.userIpAddress,
+      ReasonIds: this.selectedReasons
+    };
+
+    this.evaluationPageService.add(this.evaluationPage).subscribe({
+      next: () => {
+        this.showSubQuestions = false;
+        this.showSuccessMessage = true;
+
+        this.getEvaluationCounts();
+      },
+      error: (res) => {
+        this.showSubQuestions = false;
+        this.showHavePreviouslyProvidedFeedbackMsg = true;
+      },
+      complete: () => {
+      }
+    })
+  }
+
+  onCheckboxChange(event: any) {
+
+    let index = this.selectedReasons.findIndex(s => s == event);
+
+    if (index == -1) {
+      this.selectedReasons = [...this.selectedReasons, event]
+    }
+    else {
+      this.selectedReasons.splice(index, 1);
+    }
+  }
+
+
+  totalEvaluations: number = 0;
+  yesCount: number = 0;
+
+  getEvaluationCounts(): void {
+    if (environment.production || environment.staging) {
+      this.evaluationPageService.getEvaluationCounts(this.fullUrl).subscribe({
+        next: (res) => {
+          this.totalEvaluations = res.totalEvaluations;
+          this.yesCount = res.yesCount;
+          this.lastUpdate = res.latestPageUpdate
+        },
+        error: () => {
+
+        },
+        complete: () => {
+
+        }
+      })
+    }
+  }
+
+  reset(): void {
+    this.fullUrl = window.location.href;
+    this.showHavePreviouslyProvidedFeedbackMsg = false;
+    this.showSubQuestions = false;
+    this.showSuccessMessage = false;
+  }
+}

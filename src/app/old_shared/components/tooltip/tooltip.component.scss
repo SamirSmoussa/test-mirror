@@ -1,0 +1,48 @@
+:host {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-trigger {
+  display: inline-block;
+}
+
+.tooltip-container {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.2s, visibility 0.2s;
+  z-index: 1000;
+  line-height: 21px;
+  
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.tooltip-content {
+  // width: 100%;
+  min-width: 200px;
+  // max-width: 300px;
+  // word-wrap: break-word;
+}
+
+.tooltip-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}

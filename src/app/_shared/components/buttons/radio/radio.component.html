@@ -1,0 +1,10 @@
+<button 
+  (click)="handleClick()"
+  class="flex items-center space-x-2 rtl:space-x-reverse rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+  <div [ngClass]="{'bg-blue-500 border-blue-500': isSelected, 'border-gray-400': !isSelected}"
+  class="w-6 h-6 rounded-full border-2">
+<div *ngIf="isSelected" class="w-4 h-4 bg-white rounded-full m-0.5"></div>
+</div>
+<span class=" text-[#535353] text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal">{{buttonName}}</span>
+
+</button>

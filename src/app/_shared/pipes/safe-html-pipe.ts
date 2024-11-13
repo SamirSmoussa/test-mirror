@@ -2,7 +2,6 @@ import { Inject, Pipe, PipeTransform, PLATFORM_ID } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Pipe({
-  standalone: true,
   name: 'safeHtml',
 })
 export class SafeHtmlPipe implements PipeTransform {

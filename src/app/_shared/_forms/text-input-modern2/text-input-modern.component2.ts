@@ -8,6 +8,7 @@ import {
   Validators,
   ValidationErrors,
   ValidatorFn,
+  AbstractControl,
 } from '@angular/forms';
 import { convertToEnglishNumbers } from '../../_helpers/number-utils';
 import {
@@ -39,6 +40,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     | 'numeric'
     | 'textarea' = 'text';
   @Input() description: string | TemplateRef<any> | null = null;
+  @Input() rows = 3;
 
   @Input() isRequired: boolean = false;
 
@@ -46,7 +48,6 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isBirthDate = false;
   @Input() startsWith: string | null = null;
   @Input() exactLength: number | null = null;
-  @Input() maxLength: number | null = null;
   @Input() isNumericOnly = false;
   @Input() isArabicOnly = false; // New Input
   @Input() isEnglishOnly = false; // New Input
@@ -112,20 +113,29 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     this.control.setValue(value, { emitEvent: false });
   }
 
+  noOnlyWhitespaceValidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const isOnlyWhitespace = (control.value || '').trim().length === 0;
+      return isOnlyWhitespace ? { onlyWhitespace: true } : null;
+    };
+  }
+
   private setValidators(): void {
     const validators: ValidatorFn[] = [];
-    if (this.isRequired) validators.push(Validators.required);
 
-    // Add email validator when type is 'email'
+    if (this.isRequired) validators.push(Validators.required);
     if (this.type === 'email') validators.push(Validators.email);
     if (this.type === 'password') validators.push(passwordValidator());
-
     if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
     if (this.exactLength)
       validators.push(exactLengthValidator(this.exactLength));
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
+
+    // Add the noWhitespaceValidator to disallow spaces
+    validators.push(this.noOnlyWhitespaceValidator());
+
     this.control.setValidators(validators);
     this.control.updateValueAndValidity();
   }

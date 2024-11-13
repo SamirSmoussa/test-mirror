@@ -1,0 +1,101 @@
+<!-- <div *ngFor="let card of cardData">
+  {{ card }}
+</div> -->
+
+<div
+  class="xl:w-[1223px] lg:w-[1000px] mx-auto max-w-[1500px] grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 pt-14 gap-x-[22px] gap-y-[39px] pb-10 md:px-2 px-4"
+>
+  <div
+    *ngFor="let card of cardData; let i = index"
+    class="loop shadow-[#1e281075] shadow-lg rounded-xl h-full flex flex-col justify-between"
+    [attr.data-aos]="'fade-up'"
+    data-aos-easing="ease-in-out"
+    [style.background-image]="'url(' + card.img + ')'"
+    style="background-size: cover; background-position: center"
+  >
+    <div class="absolute inset-0 bg-black opacity-50 rounded-xl"></div>
+    <div class="px-6 py-[34px] flex flex-col gap-[46px] h-full relative z-10">
+      <div class="flex justify-between items-center">
+        <div class="flex gap-2">
+          <div class="shadow-md border-[1.5px] rounded-xl text-white"></div>
+          <div class="text-shadow text-base font-medium leading-5 text-white">
+            {{ card.title }}
+          </div>
+        </div>
+
+        <div
+          class="shadow-md py-2 px-2 rounded-[5px] bg-white bg-opacity-100"
+          [style.background]="getIconColor(card)"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+            width="24"
+            height="24"
+            [style.fill]="setTitleColor(card)"
+          >
+            <g>
+              <path
+                d="M463.996,126.864L340.192,3.061C338.231,1.101,335.574,0,332.803,0H95.726C67.724,0,44.944,22.782,44.944,50.784v410.434 
+              c0,28.001,22.781,50.783,50.783,50.783h320.547c28.002,0,50.783-22.781,50.783-50.783V134.253 
+              C467.056,131.482,465.955,128.824,463.996,126.864z M343.255,35.679l88.127,88.126H373.14c-7.984,0-15.49-3.109-21.134-8.753 
+              c-5.643-5.643-8.752-13.148-8.751-21.131V35.679z M446.158,461.217c0,16.479-13.406,29.885-29.884,29.885H95.726 
+              c-16.479,0-29.885-13.406-29.885-29.885V50.784c0.001-16.479,13.407-29.886,29.885-29.886h226.631v73.021 
+              c-0.002,13.565,5.28,26.318,14.871,35.909c9.592,9.592,22.345,14.874,35.911,14.874h73.018V461.217z"
+              ></path>
+            </g>
+            <g>
+              <path
+                d="M275.092,351.492h-4.678c-5.77,0-10.449,4.678-10.449,10.449s4.679,10.449,10.449,10.449h4.678
+              c5.77,0,10.449-4.678,10.449-10.449S280.862,351.492,275.092,351.492z"
+              ></path>
+            </g>
+            <g>
+              <path
+                d="M236.61,351.492H135.118c-5.77,0-10.449,4.678-10.449,10.449s4.679,10.449,10.449,10.449H236.61
+              c5.77,0,10.449-4.678,10.449-10.449S242.381,351.492,236.61,351.492z"
+              ></path>
+            </g>
+            <g>
+              <path
+                d="M376.882,303.747H135.119c-5.77,0-10.449,4.678-10.449,10.449c0,5.771,4.679,10.449,10.449,10.449h241.763
+              c5.77,0,10.449-4.678,10.449-10.449C387.331,308.425,382.652,303.747,376.882,303.747z"
+              ></path>
+            </g>
+            <g>
+              <path
+                d="M376.882,256H135.119c-5.77,0-10.449,4.678-10.449,10.449c0,5.771,4.679,10.449,10.449,10.449h241.763
+              c5.77,0,10.449-4.678,10.449-10.449C387.331,260.678,382.652,256,376.882,256z"
+              ></path>
+            </g>
+            <g>
+              <path
+                d="M376.882,208.255H135.119c-5.77,0-10.449,4.678-10.449,10.449c0,5.771,4.679,10.449,10.449,10.449h241.763
+              c5.77,0,10.449-4.678,10.449-10.449S382.652,208.255,376.882,208.255z"
+              ></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div
+        class="text-shadow md:text-2xl text-lg md:leading-[34px] leading-7 text-white font-medium flex-grow"
+      >
+        {{ card.description }}
+      </div>
+      <div class="flex justify-between">
+        <div>
+          <button
+            class="!hover:text-shadow shadow-md md:py-4 py-3 md:text-base text-sm px-10 rounded-xl border-[1px] border-white text-white hover:bg-white hover:text-Navy_Blue-Normal font-medium transition-all ease-in-out duration-300"
+            (click)="downloadPDF(card.fileUrl)"
+          >
+            {{ en === "ar" ? "عرض" : "View" }}
+          </button>
+        </div>
+        <div class="md:text-base text-sm text-white flex items-end">
+          {{ card.date }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

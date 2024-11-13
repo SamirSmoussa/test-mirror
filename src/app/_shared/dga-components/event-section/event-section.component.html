@@ -1,0 +1,64 @@
+<div
+  class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative my-7 bg-[var(--dga-green-light-bg-color)] border-y-4 border-[var(--dga-green-border-color)] shadow-lg"
+>
+  <div class="relative flex flex-col xl:flex-row justify-between items-center">
+    <div class="flex flex-col items-start w-full xl:w-[70%]">
+      <div class="flex justify-between items-center w-full mb-6">
+        <h1
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+        >
+          {{ en == "ar" ? "فعاليات الهيئة" : "Authority Events" }}
+        </h1>
+      </div>
+
+      <p class="text-lg text-[#161616] leading-relaxed">
+        {{
+          en == "ar"
+            ? "يسعدنا دعوتكم لحضور مؤتمر الابتكار في استدامة المياه بحضور دولي واسع للأكاديميين والمبتكرين."
+            : "We are pleased to invite you to attend the Innovation in Water Sustainability Conference with wide international participation of academics and innovators."
+        }}
+      </p>
+
+      <div
+        *ngIf="countdown"
+        class="mt-8 p-4 rounded-2xl border-2 border-transparent bg-white hover:border-[#161b26] transition-all ease-linear duration-300 flex flex-col xl:flex-row justify-between xl:items-end dga-shadow-sm gap-4 w-full"
+      >
+        <div class="flex flex-col gap-4">
+          <p class="flex gap-2 items-center text-[var(--dga-green-text-color)] text-lg font-bold">
+            <img src="../../../../assets/images/dga-icons/Location-Icon.svg" alt="Location-Icon" width="30" height="30">
+            {{ en == 'ar' ? 'جدة - الريتز كارلتون' : 'Jeddah - The Ritz-Carlton' }}
+          </p>
+          <p class="flex gap-2 items-center text-[var(--dga-green-text-color)] text-lg font-bold">
+            <img src="../../../../assets/images/dga-icons/Calender-Icon.svg" alt="Calender-Icon" width="30" height="30">
+            {{ en == 'ar' ? '25-27 نوفمبر 2024' : '25-27 November 2024' }}
+
+          </p>
+
+          <p
+            class="text-xl xl:text-2xl font-bold text-[var(--dga-green-text-color)]"
+          >
+            {{ countdown.days }} {{ en == "ar" ? "يوم" : "days" }},
+            {{ countdown.hours }} {{ en == "ar" ? "ساعة" : "hours" }},
+            {{ countdown.minutes }} {{ en == "ar" ? "دقيقة" : "minutes" }},
+            {{ countdown.seconds }} {{ en == "ar" ? "ثانية" : "seconds" }}
+          </p>
+        </div>
+
+        <a href="https://idwsc.com" target="_blank">
+          <button
+            class="bg-[var(--dga-green-text-color)] hover:bg-[var(--dga-green-text-color-darker)] w-full xl:w-auto text-white font-bold px-4 py-2 rounded"
+          >
+            {{ en == "ar" ? "سجل الان" : "Register Now" }}
+          </button>
+        </a>
+      </div>
+    </div>
+    <div class="hidden xl:block">
+      <img
+        src="../../../../assets/images/dga-image/event-logo.png"
+        alt="Event Illustration"
+        class="w-[300px] h-[300px] object-cover object-center rounded-xl opacity-90"
+      />
+    </div>
+  </div>
+</div>

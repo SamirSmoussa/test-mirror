@@ -1,0 +1,46 @@
+<!-- Header Section -->
+<div
+  class="min-h-[280px] pt-5 mb-7  flex items-center bg-cover bg-no-repeat bg-center bg-gradient-to-tr from-[#14573A] to-[#1B8354] relative overflow-hidden "
+  [ngClass]="isBodyOverlapped ? 'pb-24' : 'pb-5'">
+
+  <!-- <div class="absolute -end-[400px] pointer-events-none bottom-0 opacity-35 ">
+    <img src="https://swcc-cdn.swcc.gov.sa/swa/footer_bg_img.webp" alt="logo background" loading="lazy"
+      class="w-[1200px] object-cover" />
+  </div> -->
+
+  <div class="mx-auto w-full max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5">
+    <div>
+      <section class="">
+        <!-- route -->
+        <app-dga-breadcrumb [previousRoutes]="previousRoutes" [language]="language"
+          [pageName]="pageName"></app-dga-breadcrumb>
+        <!-- main header -->
+        <h1 class="text-white dga-text-md  font-bold my-[36px] " *ngIf="pageName">
+          {{ pageName[language] }}
+        </h1>
+      </section>
+      <p class="mt-3 text-white text-[16px]  max-w-[98%] lg:max-w-[60%]" *ngIf="headerContent">
+        {{ headerContent[language] }}
+      </p>
+
+      <a [href]="link" *ngIf="buttonContent" target="_blank">
+        <button class="mt-1 text-black bg-white text-sm  px-4 py-2 rounded ">
+          {{ buttonContent[language] }}
+        </button>
+      </a>
+
+    </div>
+  </div>
+</div>
+<!-- normal Page -->
+<!-- overlapped page -->
+
+
+<section [ngClass]="{
+  'bg-white rounded-lg mx-auto w-[90%] md:w-[85%] max-w-[1300px]  py-6 relative -mt-10 md:-mt-16 mb-6 shadow-lg border border-[#E5E7EB]':
+    isBodyOverlapped
+}">
+  <div class="">
+    <ng-content></ng-content>
+  </div>
+</section>

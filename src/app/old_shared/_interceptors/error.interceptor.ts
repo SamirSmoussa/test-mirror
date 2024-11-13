@@ -1,0 +1,100 @@
+import { isPlatformBrowser } from '@angular/common';
+import {
+  HttpInterceptorFn,
+  HttpRequest,
+  HttpHandlerFn,
+  HttpEvent,
+  HttpErrorResponse,
+} from '@angular/common/http';
+import { inject } from '@angular/core';
+import { NavigationExtras, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { catchError, Observable, throwError } from 'rxjs';
+
+// This interceptor is used to catch errors from the API and display them to the user.
+export const errorInterceptor: HttpInterceptorFn = (
+  req: HttpRequest<unknown>,
+  next: HttpHandlerFn
+): Observable<HttpEvent<unknown>> => {
+  const router = inject(Router);
+  const toastr = inject(ToastrService);
+
+  return next(req).pipe(
+    catchError((error: HttpErrorResponse) => {
+      let title = 'Error';
+      let detail = 'Something unexpected went wrong';
+      if (error) {
+        switch (error.status) {
+          case 400:
+            // console.log('error');
+            // console.log(error);
+            // console.log(error.error);
+            // console.log(error.error.errors);
+            // console.log(error.error.remainingSeconds);
+            // console.log('break');
+
+            if (error.error.remainingSeconds) {
+              // toastr.error(error.error.detail, error.error.title);
+              localStorage.setItem('remainingSeconds', error.error.remainingSeconds);
+              return throwError(() => error);
+            }
+
+            if (error.error.errors) {
+              const modelStateErrors = Object.values(error.error.errors).flat();
+              toastr.error(modelStateErrors.join(', '), error.error.title);
+            } else {
+              const title = error.error.title || 'Bad Request';
+              const detail = error.error.detail || 'A bad request occurred';
+              toastr.error(detail, title);
+            }
+            break;
+          case 401:
+            // toastr.error('Unauthorized', error.status.toString());
+            title = error.error.title || 'Unauthorized';
+            detail = error.error.detail || 'You don not have permission to access this resource';
+
+            toastr.error(detail, title);
+            return throwError(() => error);
+
+            break;
+          case 403:
+            toastr.error('Forbidden', error.status.toString());
+            return throwError(() => error);
+
+            break;
+          case 404:
+            console.log(error);
+            console.log(error.error);
+
+            // Use the title and detail from the error response
+            title = error.error.title || 'Not Found';
+            detail = error.error.detail || 'The requested resource was not found';
+
+            // Use toastr to show the error message
+            toastr.error(detail, title);
+
+            // Optionally, you can still navigate to a not-found page
+            // router.navigateByUrl('/not-found');
+
+            return throwError(() => error);
+          case 500:
+            // console.log(error.error.title);
+            // console.log(error.error.detail);
+            // console.log(error.error.status);
+            // console.log(error.error.stackTrace);
+
+            const navigationExtras: NavigationExtras = { state: { error: error.error } };
+            router.navigateByUrl('/server-error', navigationExtras);
+            break;
+          default:
+            const defaultTitle = error.error.title || 'Error';
+            const defaultDetail = error.error.detail || 'Something unexpected went wrong';
+            toastr.error(defaultDetail, defaultTitle);
+            console.error(error);
+            break;
+        }
+      }
+      return throwError(() => new Error(error.message));
+    })
+  );
+};

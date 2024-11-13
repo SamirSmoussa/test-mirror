@@ -20,13 +20,10 @@ import {
 } from '@angular/animations';
 import { UserwayService } from './_shared/_services/userway.service';
 import { BusyService } from '../services/busy.service';
-import { HeaderComponent } from './header/header.component';
-import { FooterComponent } from './footer/footer.component';
-import { PrivacyComponent } from './privacy/privacy.component';
 
 @Component({
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, PrivacyComponent],
+  imports: [RouterOutlet],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
