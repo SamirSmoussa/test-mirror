@@ -4,8 +4,6 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
 import { register } from 'swiper/element/bundle';
 
 // Register Swiper custom elements
@@ -16,7 +14,7 @@ register();
   templateUrl: './dga-national-water-strategy.component.html',
   styleUrls: ['./dga-national-water-strategy.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent],
+  imports: [CommonModule, RouterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaNationalWaterStrategyComponent implements OnInit {

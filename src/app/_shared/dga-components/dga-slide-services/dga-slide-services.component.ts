@@ -1,11 +1,13 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, ViewChild } from '@angular/core';
 import { EServicesService } from '../../EServices.service';
+
+import { register } from 'swiper/element/bundle';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from "../dga-button/dga-button.component";
-import { DgaCardServiceComponent } from '../dga-card-service/dga-card-service.component';
-import { register } from 'swiper/element/bundle';
+import { FormsModule } from '@angular/forms';
 
+// Register Swiper custom elements
 register();
 
 @Component({
@@ -13,8 +15,8 @@ register();
   templateUrl: './dga-slide-services.component.html',
   styleUrls: ['./dga-slide-services.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaButtonComponent, DgaCardServiceComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [CommonModule, RouterModule, DgaButtonComponent, FormsModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaSlideServicesComponent {
   @Input() color = 'bg-[var(--dga-green-light-bg-color)]';

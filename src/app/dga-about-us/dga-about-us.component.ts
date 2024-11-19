@@ -7,8 +7,8 @@ import { Title } from '@angular/platform-browser';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { ICard } from '../_shared/components/cards-slider/ICard.interface';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { ContentComponent } from "../components-list/content/content.component";
+import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { register } from 'swiper/element/bundle';
 
 // Register Swiper custom elements
@@ -19,7 +19,7 @@ register();
   templateUrl: './dga-about-us.component.html',
   styleUrls: ['./dga-about-us.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent],
+  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaAboutUsComponent {

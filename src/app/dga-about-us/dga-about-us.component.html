@@ -148,11 +148,12 @@
         </p>
       </app-content>
       <div class="self-stretch" style="position: relative">
-        <swiper-container class="shadow-none " #swiperRef init="false" [spaceBetween]="30" pagination="true"
-          id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" loop="true"
-          autoplay-delay="2000" autoplay-disable-on-interaction="false" navigation="false"
-          [breakpoints]="{ '600': { slidesPerView: 1, spaceBetween: 0 }, '768': { slidesPerView: 2, spaceBetween: 20 }, '1025': { slidesPerView: 3, spaceBetween: 20 } }"
-          [par] speed="2000">
+        <swiper-container class="shadow-none " #swiperRef init="false" [spaceBetween]="20" pagination="true"
+          id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" autoplay-delay="4000"
+          autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{  '600': { slidesPerView: 1, spaceBetween: 0 , speed : 500},
+      '768': { slidesPerView: 2, spaceBetween: 20},
+      '1025': { slidesPerView: 3, spaceBetween: 20 , speed : 2000}
+    }" [autoplay]="{ pauseOnMouseEnter: true , pauseOnTouch : true }" [allowTouchMove]="true">
           <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1  py-4 h-auto">
             <div class="mb-4 h-full">
               <div

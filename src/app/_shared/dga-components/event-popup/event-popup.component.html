@@ -4,44 +4,58 @@
 
   <!-- Pop-up Content -->
   <div
-    class="relative overflow-hidden bg-gradient-to-tl from-[#000721] to-[#003263] rounded-lg shadow-2xl max-w-[90%] xl:w-[800px] p-5 animate-slide-up transition-transform transform duration-700 text-white">
+    class="relative overflow-hidden bg-gradient-to-tl bg-cover bg-center from-[#000721] to-[#003263] rounded-lg  w-[92%] md:w-[800px] p-5 animate-slide-up transition-transform transform duration-700 text-white"
+    style="background-image: url('../../assets/images/dga-image/eventBG.png');">
     <!-- Close Button -->
 
-    <img
-      class="absolute -bottom-[200px] left-[-100px] sm:-bottom-[300px] sm:-left-[150px] md:-bottom-[400px] md:-left-[200px] lg:-bottom-[500px] lg:-left-[240px] xl:-bottom-[550px] xl:-left-[300px] -z-20 opacity-40 rotate-3 blur-md scale-105 shadow-2xl transition-all duration-700 ease-in-out hover:scale-110"
-      src="../../../../assets/images/dga-image/idws-apstract.png" alt="logo" width="1400" height="1400" />
+    <div class="absolute inset-0 pointer-events-none">
+      <!-- First Image -->
+      <img class="absolute bottom-0 left-0 opacity-40 blur-sm -z-20
+               w-[120%] sm:w-[100%] md:w-[90%] lg:w-[80%]
+               h-auto" src="../../../../assets/images/dga-image/Rectangle-multe.png" alt="decorative shape"
+        loading="lazy" />
+
+      <!-- Second Image -->
+      <img class="absolute -bottom-[120px] md:-bottom-[225px] xl:-bottom-[225px] left-[5%] sm:left-[10%]
+               opacity-40 blur-sm -z-20
+               w-[120%] sm:w-[100%] md:w-[90%] lg:w-[80%]
+               h-auto" src="../../../../assets/images/dga-image/Rectangle-single.png" alt="decorative shape"
+        loading="lazy" />
+    </div>
 
 
 
-    <!-- <button class="absolute top-3 right-3 text-gray-200 hover:text-white transition-transform transform hover:scale-110"
-      (click)="closePopup()">
-      <i class="fa-solid fa-times text-2xl text-[#11eef2]"></i>
-    </button> -->
+
+
 
     <!-- Event Details -->
     <div class="flex flex-col gap-8 items-center justify-center mt-auto">
 
-      <div class="flex justify-between w-full flex-wrap items-center">
+      <div class="flex justify-between w-full flex-wrap items-center" [ngClass]="{ 'flex-row-reverse': en == 'en' }">
         <button class=" text-gray-200 hover:text-white transition-transform transform hover:scale-110"
           (click)="acceptEventOrNotInterest()">
-          <i class="fa-solid fa-times text-2xl text-[#11eef2]"></i>
+          <i class="fa-solid fa-times text-2xl text-[#10F0F2]"></i>
         </button>
-        <!-- <img src="../../../../assets/images/logos/swa-logo-white-lines.svg" alt="swa" width="100" height="100"> -->
-        <img src="../../../../assets/images/dga-image/idws-logo.png" alt="idws" width="100" height="100">
+        <a href="https://idwsc.com" target="_blank">
+          <img src="../../../../assets/images/dga-image/idws-logo.png" alt="idws" width="100" height="auto"
+            loading="lazy">
+
+        </a>
       </div>
 
       <!-- Event Information -->
       <div class="">
         <div class="mb-7 leading-10">
 
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl  mb-7 text-center font-semibold text-[#11eef2]">
+          <h1
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl ltr:lg:text-4xl  mb-7 text-center font-semibold text-[#10F0F2]">
             {{ en === 'ar'
             ? 'يسعدنا دعوتكم لحضور
             '
             : 'We’re pleased to invite you to attend the '
             }}
           </h1>
-          <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-4xl mb-7 text-center font-semibold">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-4xl ltr:lg:text-4xl mb-7 text-center font-semibold">
             {{ en === 'ar'
             ? ' مؤتمر الابتكار في استدامة المياه
             '
@@ -49,7 +63,11 @@
             }}
           </h1>
           <h1
-            class="text-base sm:text-lg md:text-xl lg:text-2xl bg-[#0067ab]/60 py-2 px-4 w-fit font-extralight  mx-auto">
+            class="text-base sm:text-lg md:text-xl lg:text-2xl bg-[#0066AB] py-2 px-6 w-fit  md:min-w-[450px] text-center  overflow-hidden font-extralight  mx-auto relative">
+
+            <img class="absolute bottom-0 right-0 opacity-25  " src="../../../../assets/images/dga-image/touch.png"
+              alt="logo" width="587" height="100" loading="lazy" />
+
             {{ en === 'ar'
             ? 'بحضور دولي واسع للأكاديميين والمبتكرين'
             : 'Bringing global academics and innovators '
@@ -62,12 +80,13 @@
 
           <div class="flex items-center gap-4 text-sm sm:text-base md:text-lg">
 
-            <img src="../../../../assets/images/dga-icons/event-location.svg" alt="swa" width="30" height="30" />
+            <img src="../../../../assets/images/dga-image/idws-location.svg" alt="swa" width="35" height="35"
+              loading="lazy" />
             <div>
               <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
                 {{ en == 'ar' ? 'جدة' : 'Jeddah' }}
               </p>
-              <p class="text-base sm:text-lg md:text-xl text-[#11eef2] font-extralight">
+              <p class="text-base sm:text-lg md:text-xl text-[#10F0F2] font-extralight">
                 {{ en == 'ar' ? 'الريتز كارلتون' : 'The Ritz-Carlton' }}
               </p>
             </div>
@@ -76,13 +95,14 @@
 
 
           <div class="flex items-center gap-4 text-sm sm:text-base md:text-lg">
-            <img src="../../../../assets/images/dga-icons/event-calendar.svg" alt="swa" width="30" height="30" />
+            <img src="../../../../assets/images/dga-image/idws-date.svg" alt="swa" width="40" height="40"
+              loading="lazy" />
             <div>
               <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
-                {{ en == 'ar' ? '27-25' : '27-25' }}
+                {{ en == 'ar' ? '27-25' : '25-27' }}
               </p>
-              <p class="text-base sm:text-lg md:text-xl text-[#11eef2] font-extralight">
-                {{ en == 'ar' ? 'نوفمبر' : 'November' }}
+              <p class="text-base sm:text-lg md:text-xl text-[#10F0F2] font-extralight">
+                {{ en == 'ar' ? 'نوفـمــبر' : 'November' }}
               </p>
             </div>
           </div>
@@ -98,8 +118,8 @@
       <!-- Register Now Button -->
       <a href="https://idwsc.com" target="_blank" (click)="acceptEventOrNotInterest()">
         <button
-          class="border-[1px] border-[#11eef2] hover:border-[#20b2aa]  hover:bg-[#20b2aa]  text-white text-2xl font-bold px-8 py-2  transition-all">
-          {{ en == 'ar' ? 'سجــل الان' : 'Register Now' }}
+          class="border-[1px] border-[#10F0F2] hover:border-[#20b2aa]  hover:bg-[#20b2aa]  text-white text-xl font-bold px-10 py-2  transition-all">
+          {{ en == 'ar' ? 'ســــجــــل الآن' : 'Register Now' }}
         </button>
       </a>
 

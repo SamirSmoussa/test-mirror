@@ -7,12 +7,13 @@ import {
   PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
-import { NewsItem, NewsService } from '../../services/news.service';
+import { NewsItem, NewsService } from '../../../src/services/news.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { DgaNewsCardComponent } from "../_shared/dga-components/dga-news-card/dga-news-card.component";
 import { register } from 'swiper/element/bundle';
-import { DgaNewsCardComponent } from '../_shared/dga-components/dga-news-card/dga-news-card.component';
 
+// Register Swiper custom elements
 register();
 
 @Component({
@@ -21,7 +22,7 @@ register();
   styleUrls: ['./dga-latest-news.component.scss'],
   standalone: true,
   imports: [CommonModule, RouterModule, DgaNewsCardComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaLatestNewsComponent {
   @Input() id: any;

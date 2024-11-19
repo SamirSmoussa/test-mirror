@@ -191,7 +191,10 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
         ar: 'عضو مجلس الإدارة',
       },
       image: '/assets/images/board-directors-v2/ماجد المبدل.webp',
-      biography: { en: '', ar: '' },
+      biography: {
+        en: 'General Supervisor of Achievement Support and Performance Management Centers, Ministry of Municipalities and Housing',
+        ar: 'المشرف العام على مراكز دعم الإنجاز وإدارة الأداء بوزارة الشؤون البلدية والإسكان',
+      },
     },
     {
       name: {

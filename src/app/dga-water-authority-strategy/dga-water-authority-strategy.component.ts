@@ -4,10 +4,8 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { ICard } from '../_shared/components/cards-slider/ICard.interface';
+import { TroubleshootingPageComponent } from '../troubleshooting-page/troubleshooting-page.component';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
-import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
 import { register } from 'swiper/element/bundle';
 
 // Register Swiper custom elements
@@ -18,7 +16,7 @@ register();
   templateUrl: './dga-water-authority-strategy.component.html',
   styleUrls: ['./dga-water-authority-strategy.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaCardInfoComponent],
+  imports: [CommonModule, RouterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaWaterAuthorityStrategyComponent implements OnInit {
@@ -48,7 +46,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
 
   };
   message: ILocalizedItem = {
-    en: 'Mession',
+    en: 'Mission',
     ar: 'الرسالة',
   };
   messageArticle: ILocalizedItem = {

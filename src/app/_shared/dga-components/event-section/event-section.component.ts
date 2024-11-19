@@ -8,12 +8,11 @@ import {
   PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { from } from 'rxjs';
-
 import { register } from 'swiper/element/bundle';
 
-// Register Swiper custom elements
 register();
 
 @Component({
@@ -21,7 +20,7 @@ register();
   templateUrl: './event-section.component.html',
   styleUrls: ['./event-section.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class EventSectionComponent implements OnInit, OnDestroy {
