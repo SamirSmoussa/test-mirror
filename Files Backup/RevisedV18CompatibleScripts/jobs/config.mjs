@@ -9,6 +9,6 @@ export const timezone= "Asia/Riyadh";
     //it'll check for the previously stored sitemap url's; if it's not present it'll thrown an error
 
     //Sitemap Generation (At server startup)
-export const sitemap= false;
+export const sitemap= true;
     //Search Indexing (At server startup) 
-export const searchIndexing= false
+export const searchIndexing= true

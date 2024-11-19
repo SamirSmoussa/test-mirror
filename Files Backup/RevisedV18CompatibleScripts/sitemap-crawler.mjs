@@ -1,8 +1,8 @@
-const axios = require('axios');
-const cheerio = require('cheerio');
-const { SitemapStream, streamToPromise } = require('sitemap');
-const { createGzip } = require('zlib');
-const fs = require('fs').promises;
+import axios from 'axios';
+import * as cheerio from 'cheerio';
+import { SitemapStream, streamToPromise } from 'sitemap';
+import { createGzip } from 'zlib';
+import { promises as fs } from 'fs';
 
 class SitemapCrawler {
   constructor(baseUrl, languages) {
@@ -143,4 +143,4 @@ class SitemapCrawler {
 
 }
 
-module.exports = SitemapCrawler;
+export default SitemapCrawler;

@@ -14,6 +14,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 // import { SwiperModule } from 'swiper/angular';
 import { register } from 'swiper/element/bundle';
 import { CountUpDirective } from '../directives/count-up-directive';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // Register Swiper custom elements
 register();
@@ -24,7 +25,7 @@ register();
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, CountUpDirective],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, CountUpDirective, BrowserAnimationsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class HomeComponent implements OnInit {

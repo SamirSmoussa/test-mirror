@@ -34,8 +34,10 @@
               "cookie-parser",
               "compression",
               "leaflet",
-              "swiper"
+              "swiper",
+              "aos"
             ],
+            "deleteOutputPath": false,
             "outputPath": "dist/client",
             "index": "src/index.html",
             "browser": "src/main.ts",
@@ -64,7 +66,8 @@
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/ngx-spinner/animations/ball-circus.css",
               "node_modules/leaflet/dist/leaflet.css",
-              "src/assets/swiper/swiper-bundle.min.css"
+              "src/assets/swiper/swiper-bundle.min.css",
+              "node_modules/aos/dist/aos.css"
             ],
             "scripts": ["src/assets/swiper/swiper-bundle.min.js"],
             "server": "src/main.server.ts",
@@ -194,7 +197,7 @@
                 "output": "./assets/"
               }
             ],
-            "styles": ["src/styles/styles.scss"],
+            "styles": ["src/styles/styles.scss", "node_modules/aos/dist/aos.css"],
             "scripts": []
           }
         }

@@ -9,13 +9,14 @@ import { UrlService } from '../../../../../src/services/url.service';
 import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
 import { MobileMenuComponent } from "../../../header/mobile-menu-new/mobile-menu-new.component";
+import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
 
 @Component({
   selector: 'app-dga-navbar',
   templateUrl: './dga-navbar.component.html',
   styleUrls: ['./dga-navbar.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, MobileMenuComponent]
+  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective]
 })
 export class DgaNavbarComponent implements OnInit {
 

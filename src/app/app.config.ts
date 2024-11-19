@@ -43,7 +43,7 @@ export const appConfig: ApplicationConfig = {
       withFetch(),
       withInterceptors([errorInterceptor, loadingInterceptor])
     ),
-    // provideAnimations(),
+    provideAnimations(),
     provideToastr({ positionClass: 'toast-bottom-right' }),
     provideAnimationsAsync(),
     provideRouter(

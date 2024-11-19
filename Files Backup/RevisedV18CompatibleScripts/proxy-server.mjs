@@ -1,10 +1,11 @@
-// const fs = require('fs');
-const path = require('path');
-const cookieParser = require("cookie-parser");
-const express = require("express");
-const compression = require("compression");
-const axios = require('axios');
-
+// import fs from 'fs';
+import path from 'path';
+import cookieParser from "cookie-parser";
+import express from "express";
+import compression from "compression";
+import { fileURLToPath, pathToFileURL } from "url";
+import axios from 'axios';
+import { startScheduler } from './jobs/jobs.mjs';
 
 let SitemapCrawler;
 let environment;
@@ -13,35 +14,42 @@ let isSitemapGenerating = false;
 let lastGeneratedTime = null;
 let sitemapError = null;
 
-searchIndexFlag=null;
-const config = require('./jobs/config.mjs');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+let searchIndexFlag=null;
+import * as config from './jobs/config.mjs'
 
 // Load environment configuration safely
 try {
-  environment = require(path.join(__dirname, 'environment'));
+  const environmentPath = pathToFileURL(path.join(__dirname, 'environment.mjs')).href;
+  const environmentModule = await import(environmentPath);
+  environment = environmentModule.default;
+  console.log('Environment loaded successfully:', environment);
 } catch (err) {
-  console.error('Error loading environment.js:', err.message);
+  console.error('Error loading environment.mjs:', err);
   environment = null; // Set to null if not found or error occurs
 }
 
-
 // Load SitemapCrawler safely
 try {
-  SitemapCrawler = require('./sitemap-crawler');
+  const crawlerPath = pathToFileURL(path.join(__dirname, 'sitemap-crawler.mjs')).href;
+  const crawlerModule = await import(crawlerPath);
+  SitemapCrawler = crawlerModule.default;
 } catch (err) {
-  console.error('Error loading sitemap-crawler.js:', err.message);
+  console.error('Error loading sitemap-crawler.mjs:', err.message);
   SitemapCrawler = null; // Set to null if not found or error occurs
 }
 
-const getTranslatedServer = (lang) => {
-  const distFolder = path.join(process.cwd(), `/server/${lang}/`);
-  const server = require(`${distFolder}/main.js`);
-  return server.app(lang);
+const getTranslatedServer = async (lang) => {
+  const distFolder = path.join(__dirname, `/server/${lang}`);
+  const serverPath = pathToFileURL(path.join(distFolder, 'server.mjs')).href;
+  const { app } = await import(serverPath);
+  return app(lang);
 };
 
 async function generateSitemap(hostname) {
   if (!environment || !SitemapCrawler) {
-    console.log('Skipping sitemap generation due to missing environment or sitemap-crawler.js');
+    console.log('Skipping sitemap generation due to missing environment or sitemap-crawler.mjs');
     return;
   }
 
@@ -55,8 +63,14 @@ async function generateSitemap(hostname) {
   console.log('Starting sitemap generation');
 
   try {
+    console.log('Environment:', environment);
+    console.log('Hostname:', hostname);
+    
+    const baseUrl = environment.url || `https://${hostname}`;
+    console.log('Using base URL for sitemap generation:', baseUrl);
+
     const languages = ['en', 'ar'];
-    const crawler = new SitemapCrawler(hostname, languages);
+    const crawler = new SitemapCrawler(baseUrl, languages);
 
     await crawler.crawl();
     sitemapBuffer = await crawler.generateSitemap();
@@ -121,46 +135,22 @@ async function generateSitemap(hostname) {
       console.log("Search Indexing has been disabled!")
     }
   } catch (error) {
-    console.error('Error generating sitemap:', error.message);
+    console.error('Error generating sitemap:', error);
     sitemapError = error.message;
   } finally {
     isSitemapGenerating = false;
   }
 }
 
-function run() {
+const run = async () => {
   const port = process.env.PORT || 4200;
-  const appAr = getTranslatedServer("ar");
-  const appEn = getTranslatedServer("en");
+
+  const appAr = await getTranslatedServer("ar");
+  const appEn = await getTranslatedServer("en");
   const server = express();
 
   server.use(compression());
   server.use(cookieParser());
-
-    // Redirect root URL to default language if no language cookie is present
-  // server.get('/', (req, res) => {
-  //   let lang = req.cookies['lang2'];
-  //   if (!lang) {
-  //     lang = 'en';  // Default language
-  //     res.cookie('lang2', lang, {
-  //       maxAge: 900000,
-  //       httpOnly: true,
-  //       secure: true,
-  //       sameSite: 'strict',
-  //     });
-  //   }
-  //   res.redirect(302, `/${lang}/`);  // Redirect to the default or detected language
-  // });
-
-  // Redirect to trailing slash
-  // server.use((req, res, next) => {
-  //   if (req.path.substr(-1) !== '/' && req.path.indexOf('.') === -1) {
-  //     const query = req.url.slice(req.path.length);
-  //     res.redirect(301, `${req.path}/${query}`);
-  //   } else {
-  //     next();
-  //   }
-  // });
 
   // Route for robots.txt
   server.get('/robots.txt', (req, res) => {
@@ -173,26 +163,20 @@ function run() {
     res.send(`User-agent: *\nDisallow:\nSitemap: ${sitemapUrl}`);
   });
 
-// Sitemap route
-server.get('/sitemap.xml', (req, res) => {
-  if (isSitemapGenerating) {
-    // Inform the user that the sitemap is currently being generated
-    res.status(202).type('text/plain').send('Sitemap is currently being generated. Please check back in a few minutes.');
-  } else if (sitemapError) {
-    // Inform the user that there was an error during sitemap generation
-    res.status(500).type('text/plain').send(`An error occurred while generating the sitemap: ${sitemapError}. Please try again later.`);
-  } else if (!sitemapBuffer) {
-    // Inform the user that the sitemap is not available yet
-    res.status(404).type('text/plain').send('Sitemap not found. It might still be in progress, or there was an issue during generation.');
-  } else {
-    // Sitemap is available, serve it
-    res.header('Content-Type', 'application/xml');
-    res.header('Content-Encoding', 'gzip');
-    res.send(sitemapBuffer);
-  }
-});
-
-
+  // Sitemap route
+  server.get('/sitemap.xml', (req, res) => {
+    if (isSitemapGenerating) {
+      res.status(202).type('text/plain').send('Sitemap is currently being generated. Please check back in a few minutes.');
+    } else if (sitemapError) {
+      res.status(500).type('text/plain').send(`An error occurred while generating the sitemap: ${sitemapError}. Please try again later.`);
+    } else if (!sitemapBuffer) {
+      res.status(404).type('text/plain').send('Sitemap not found. It might still be in progress, or there was an issue during generation.');
+    } else {
+      res.header('Content-Type', 'application/xml');
+      res.header('Content-Encoding', 'gzip');
+      res.send(sitemapBuffer);
+    }
+  });
 
   // Route to manually trigger sitemap generation
   server.get('/generate-sitemap', async (req, res) => {
@@ -390,39 +374,44 @@ server.get('/sitemap.xml', (req, res) => {
       });
       lang = "ar";
     }
-    const app = lang === "ar" ? appAr : appEn;
-    app(req, res, next);
+    if (lang === "en") {
+      return appEn(req, res, next);
+    }
+    return appAr(req, res, next);
   });
 
   // Error-handling middleware
-  server.use(function (err, req, res, next) {
+  server.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).send("Something broke!");
   });
 
-
   server.listen(port, () => {
     console.log(`Node Express server listening on http://localhost:${port}`);
-    jobs= require('./jobs/jobs');
+    startScheduler();
     // Start sitemap generation immediately if environment and sitemap-crawler are available
     if (environment && SitemapCrawler) {
       if(config.sitemap){
+      // console.log('Environment and SitemapCrawler available, starting sitemap generation');
+      // console.log('Environment URL:', environment.url);
       generateSitemap(environment.url);
+    }
+    else{
+      console.log("Sitemap generation has been disabled!");
+      if(config.searchIndexing){
+        console.log("Skipping search indexing since sitemap generation is disabled! You can still trigger search indexing through api request if previously generated sitemap_urls.json file is present");
       }
       else{
-        console.log("Sitemap generation has been disabled!");
-        if(config.searchIndexing){
-          console.log("Skipping search indexing since sitemap generation is disabled! You can still trigger search indexing through api request if previously generated sitemap_urls.json file is present");
-        }
-        else{
-          console.log("Search indexing has been disabled!")
-        }
+        console.log("Search indexing has been disabled!")
       }
+    }
     } else {
-      console.log('Skipping sitemap generation at startup due to missing environment or sitemap-crawler.js!');
+      console.log('Skipping sitemap generation at startup due to missing environment or sitemap-crawler.mjs');
+      if (!environment) console.log('Environment is missing');
+      if (!SitemapCrawler) console.log('SitemapCrawler is missing');
     }
   });
-}
+};
 
 function generateSitemapAndIndexing(){
   if (environment && SitemapCrawler) {
@@ -447,8 +436,8 @@ function generateSitemapAndIndexing(){
   }
 }
 
-run();
+run().catch(err => {
+  console.error('Error during server initialization:', err);
+});
 
-module.exports = generateSitemapAndIndexing;
-
-
+export { generateSitemapAndIndexing }

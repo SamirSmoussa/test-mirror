@@ -39,6 +39,7 @@ import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calcu
 import { DgaOpenDataRequestComponent } from './dga-open-data-request/dga-open-data-request.component';
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
+import { SearchResultsComponent } from './search-results/search-results.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -125,7 +126,7 @@ export const routes: Routes = [
   { path: 'open-data', component: DgaOpenDataComponent },
   // { path: 'water-strategy', component: NationalWaterStrategyComponent },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
-  // { path: 'search', component: SearchResultsComponent },
+  { path: 'search', component: SearchResultsComponent },
   // { path: 'terms-and-policies', component: PoliciesComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
   // { path: 'use-and-disclaimer', component: PoliciesComponent },

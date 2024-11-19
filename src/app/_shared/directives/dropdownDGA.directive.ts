@@ -2,6 +2,7 @@ import { Directive, ElementRef, HostListener, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[appDropdowndga]',
+  standalone: true
 })
 export class DropdownDGADirective {
   private isOpen = false;

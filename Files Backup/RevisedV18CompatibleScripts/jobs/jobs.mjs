@@ -1,7 +1,12 @@
-const cron = require('node-cron');
-const fs = require('fs');
-const config = require('./config.mjs');
-const generateSitemapAndIndexing=require('../proxy-server');
+// const cron = require('node-cron');
+// const fs = require('fs');
+// const config = require('./config.mjs');
+// const generateSitemapAndIndexing=require('../proxy-server');
+
+import cron from 'node-cron';
+import fs from 'fs';
+import * as config from './config.mjs';
+import { generateSitemapAndIndexing } from '../proxy-server.mjs';
 
 
 async function performTask() {
@@ -28,6 +33,7 @@ async function performTask() {
     });
 }
 
+function startScheduler() {
 // Schedule the task using the configuration
 cron.schedule(config.cronExpressionNight, () => {
     console.log('Running scheduled task...');
@@ -49,6 +55,9 @@ if(config.scheduled)
 console.log('Task scheduler started');
 else
 console.log('Task Scheduler Disabled');
+}
+
+export { startScheduler };
 
 
 // setInterval(performTask, config.taskInterval);

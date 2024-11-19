@@ -492,8 +492,6 @@ export function app(lang: string): express.Express {
         ],
       })
       .then(html => {
-        // Log the first few hundred characters of rendered HTML
-        console.log('Rendered HTML preview:', html.substring(0, 500));
         res.send(html);
       })
       .catch(err => {
