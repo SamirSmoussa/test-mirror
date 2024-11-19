@@ -1,0 +1,370 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <!-- About Section-->
+  <div id="about-us" class="overflow-hidden">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pt-32 pb-8 lg:pt-36 relative">
+      <div class="mx-auto max-w-[1500px] px-4 relative flex flex-col lg:flex-row gap-16">
+        <!-- Content goes here -->
+        <!-- <div class="flex flex-col gap-16"> -->
+        <div class="content-center lg:w-3/6">
+          <h1 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="text-4xl font-bold text-[--Blue] mb-10 ps-2">
+            <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+            {{ en == "en" ? "About the laboratories" : "نبذة عن المختبرات" }}
+          </h1>
+          <app-content>
+            <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+              <p>
+                {{en == 'en' ?
+                "The Water Technology Innovation and Research Development Institute (WTIIRA) has contributed to the
+                field of water desalination by leading applied research and development activities in the Kingdom with
+                the aim of improving quality and enhancing efficiency.":
+                "ساهم معهد ابتكار تقنيات المياه وتطوير الأبحاث (WTIIRA) في مجال تحلية المياه من خلال قيادة أنشطة البحث
+                والتطوير التطبيقية في المملكة بهدف تحسين الجودة وتعزيز الكفاءة."}}
+              </p>
+              <br>
+              <p>
+                {{en == 'en' ?
+                "Given the Institute's great interest in the quality of produced water and its endeavor to continuously
+                develop it in line with future trends and the vision of the Kingdom, its laboratories must be highly
+                specialized and professional. Therefore, the Institute developed the human capabilities, equipment,
+                techniques, analytical methods, and administrative systems for its locally and internationally
+                accredited laboratories."
+                :
+                "ونظراً لاهتمام المعهد الكبير بجودة المياه المنتجة وسعيه لتطويرها بشكل مستمر بما يتماشى مع التوجهات
+                المستقبلية ورؤية المملكة، يجب أن تكون مختبراته على درجة عالية من التخصص والمهنية. ولذلك قام المعهد
+                بتطوير القدرات البشرية والمعدات والتقنيات والأساليب التحليلية والأنظمة الإدارية لمختبراته المعتمدة
+                محلياً ودولياً."}}
+              </p>
+              <br>
+              <p>
+                {{en == 'en' ?
+                "What distinguishes Watera laboratories is that they include qualified scientific and technical
+                personnel who have the ability to operate devices effectively and efficiently."
+                :
+                "ونظراً لاهتمام المعهد الكبير بجودة المياه المنتجة وسعيه لتطويرها بشكل مستمر بما يتماشى مع التوجهاوما
+                يميز مختبرات واتيرا أنها تضم ​​كوادر علمية وفنية مؤهلة ولديها القدرة على تشغيل الأجهزة بفعالية وكفاءة
+                عالية."}}
+              </p>
+              <br>
+            </div>
+          </app-content>
+        </div>
+        <!-- </div> -->
+        <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+          class="-z-10 overflow-hidden rounded-xl lg:w-3/6">
+          <!-- <div class="vdoClip w-full h-full">
+            <video src="../../assets/videos/about_vid.mp4" ></video>
+        </div> -->
+
+          <div class="vdoClip">
+            <video class="animate-fade w-full h-full object-cover opacity-80 rounded-xl" preload="metadata" autoplay
+              muted loop playsInline [playsInline]="true" [preload]="true" [autoplay]="true" [muted]="true"
+              [loop]="true">
+              <source *ngIf="language != 'en'" src="https://swcc-cdn.swcc.gov.sa/about-us-video.mp4" />
+              <source *ngIf="language == 'en'"
+                src="https://swcc-cdn.swcc.gov.sa/swa/SWA%20English%20840%20x%20672%20Render.MP4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Section -->
+  <section class="relative bg-[#E8F1FC80] w-full" data-aos="fade-up" data-aos-duration="500"
+    data-aos-easing="ease-in-out">
+    <!-- Background image with reduced opacity -->
+    <div
+      class="absolute inset-0 bg-[url('/assets/images/sustainability/swa-background-logo.svg')] bg-left-bottom bg-no-repeat opacity-30 pointer-events-none">
+    </div>
+
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative z-10">
+      <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+        {{en == 'en' ?"Our vision":"رؤيتنا"}}
+      </p>
+
+      <p class="text-[#535353] font-normal xl:!leading-9 leading-normal xl:text-2xl text-lg rtl:lg:text-justify">
+        {{en == "en" ? "To be the world's leading institute for innovating and commercializing water and environmental
+        solutions by 2030" : "أن نكون المعهد الرائد عالميًا في ابتكار وتسويق حلول المياه والبيئة بحلول عام 2030"}}
+      </p>
+
+      <div class="mt-8">
+        <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[4px] border-[#17C3B3]  ps-2 mb-1">
+          {{ en == 'en' ? "" : "قيمنا" }}
+        </p>
+
+
+
+        <div class="flex flex-wrap justify-center gap-y-[32px] lg:gap-y-[64px] gap-x-[34px] p-6">
+          <ng-container *ngFor="let items of values; let i = index">
+            <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
+              class="flex flex-col items-center justify-center grow basis-full md:basis-[45%] lg:basis-[30%] h-[180px] bg-white shadow-md rounded-lg px-[32px] py-[16px] hover:bg-[#FCFCFC]"
+              [ngStyle]="{
+            'box-shadow':
+              '0px 1.41px 2.82px 0px rgba(16, 24, 40, 0.06), 0px 1.41px 4.23px 0px rgba(16, 24, 40, 0.1)'
+          }">
+
+              <div class="w-[62px] h-[4px] bg-[#1AD9C7] rounded mx-auto mb-[32px]"></div>
+              <p
+                class="text-[20px] md:text-[25px] lg:text-[32px] text-[#1971E5] font-medium text-center leading-relaxed">
+                {{ en == 'en' ? items.en : items.ar}}
+              </p>
+            </div>
+          </ng-container>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- slider Section -->
+
+  <section class="mx-auto max-w-[1500px] px-4 sm:px-4 lg:px-20 pt-8 md:pt-[120px] pb-8 md:pb-20" data-aos="fade-up"
+    data-aos-duration="500" data-aos-easing="ease-in-out">
+    <div class="self-stretch items-center gap-4 mb-[5rem]">
+      <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+        {{en == 'en' ?"Certificates and accreditation":"الشهادات والاعتماد"}}
+      </p>
+
+      <p class="text-[#535353] font-normal xl:!leading-9 leading-normal xl:text-2xl text-lg rtl:lg:text-justify"
+        data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+        {{en == "en" ? "WTIIRA laboratories operate according to strict standards and requirements, and our
+        responsibility extends not only to producing water, but also to caring for the quality of water as a usable
+        product in accordance with applicable local and international quality specifications. WTIIRA laboratories have
+        achieved ISO/IEC 17025 requirements from internal and international accreditation bodies."
+        : "تعمل مختبرات WTIIRA وفق معايير ومتطلبات صارمة، ولا تتعدى مسؤوليتنا مسؤولية إنتاج المياه فحسب، بل تمتد أيضًا
+        إلى الاهتمام بجودة المياه كمنتج صالح للاستخدام وفقًا لمواصفات الجودة المحلية والعالمية المعمول بها. وقد حققت
+        مختبرات WTIIRA متطلبات ISO/IEC 17025 من هيئات الاعتماد الداخلية والدولية."}}
+      </p>
+    </div>
+
+    <div class="h-[460.01px] flex flex-col justify-start items-start gap-10">
+      <div class="self-stretch" style="position: relative">
+        <swiper-container #swiperRef init="false" [spaceBetween]="24" [loop]="false" [pagination]="{
+              type: 'progressbar',
+              el:
+                en == 'ar'
+                  ? '#' + 'progressbar-ar-' + swiperId
+                  : '#' + 'progressbar-en-' + swiperId
+            }" [navigation]="false" [breakpoints]="{
+              '600': { slidesPerView: 1, spaceBetween: 10 },
+              '768': { slidesPerView: 2, spaceBetween: 20 },
+              '1024': { slidesPerView: 3, spaceBetween: 24 }
+            }" class="mySwiper11" id="123">
+          <swiper-slide *ngFor="let certificate of certificates" class="aos-init aos-animate" data-aos="fade-up"
+            data-aos-duration="400" data-aos-easing="ease-in-out">
+            <div class="relative w-full h-[350px] rounded-lg overflow-hidden group">
+              <!-- Background Image -->
+              <div
+                class="absolute inset-0 bg-cover bg-center rounded-lg transition-all duration-500 ease-in-out  group-hover:scale-110"
+                style="background-image: url('{{ certificate.image }}')"></div>
+
+              <!-- Overlay -->
+              <div
+                class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 rounded-lg transition-all duration-500 ease-in-out">
+                <div class="flex flex-col p-4 mt-[25px] transition-all duration-500 ease-in-out">
+                  <!-- Main text -->
+                  <p
+                    class="text-[#FDFDFD] text-2xl font-medium mb-20 group-hover:mb-5 transition-all duration-500 ease-in-out">
+                    {{ en == "en" ? certificate.title : certificate.titleAr }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+        </swiper-container>
+      </div>
+
+      <div *ngIf="certificates.length - getColumn() >= 0 " class="w-full flex h-[70.01px] flex-col justify-start gap-6">
+        <div class="self-stretch h-1.5 relative">
+          <div *ngIf="en == 'ar'" [id]="'progressbar-ar-' + swiperId" class="external-progressbar-ar"></div>
+          <div *ngIf="en == 'en'" [id]="'progressbar-en-' + swiperId" class="external-progressbar-en"></div>
+        </div>
+
+        <div class="flex justify-end items-start gap-2">
+          <button (click)="scrollRight()"
+            class="w-10 h-10 flex items-center justify-center border border-[#1971E5] text-[#1971E5] rounded-lg shadow-sm hover:bg-gray-50"
+            [disabled]="!isMorePrevious" [ngClass]="{
+              'border-[#B2B2B2] text-[#8E8E8E]': !isMorePrevious,
+            }">
+            <i class="fa-solid fa-chevron-{{
+                  language == 'en' ? 'left' : 'right'
+                }}"></i>
+          </button>
+          <button (click)="scrollLeft()"
+            class="w-10 h-10 flex items-center justify-center border-[#1971E5] text-[#1971E5] border rounded-lg shadow-sm hover:bg-gray-50"
+            [disabled]="!isMoreNext" [ngClass]="{
+          'border-[#B2B2B2] text-[#8E8E8E]': !isMoreNext,
+
+        }">
+            <i class="fa-solid fa-chevron-{{
+                  language == 'en' ? 'right' : 'left'
+                }}"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- values Section -->
+  <section class="relative bg-[#E8F1FC80] w-full" data-aos="fade-up" data-aos-duration="500"
+    data-aos-easing="ease-in-out">
+    <!-- Background image with reduced opacity -->
+    <div
+      class="absolute inset-0 bg-[url('/assets/images/sustainability/swa-background-logo.svg')] bg-left-bottom bg-no-repeat opacity-30 pointer-events-none">
+    </div>
+
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative z-10">
+
+      <div>
+        <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[4px] border-[#17C3B3]  ps-2 mb-1">
+          {{ en == 'en' ? "Our analytical services" : "خدماتنا التحليلية" }}
+        </p>
+
+
+
+        <div class="flex flex-wrap justify-center gap-y-[32px] lg:gap-y-[64px] gap-x-[34px] p-6">
+          <ng-container *ngFor="let items of analytical_services; let i = index">
+            <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
+              class="flex flex-col items-center justify-center grow basis-full md:basis-[45%] lg:basis-[30%] h-[180px] bg-white shadow-md rounded-lg px-[32px] py-[16px] hover:bg-[#FCFCFC]"
+              [ngStyle]="{
+            'box-shadow':
+              '0px 1.41px 2.82px 0px rgba(16, 24, 40, 0.06), 0px 1.41px 4.23px 0px rgba(16, 24, 40, 0.1)'
+          }">
+
+              <div class="w-[62px] h-[4px] bg-[#1AD9C7] rounded mx-auto mb-[32px]"></div>
+              <p
+                class="text-[20px] md:text-[25px] lg:text-[32px] text-[#1971E5] font-medium text-center leading-relaxed">
+                {{ en == 'en' ? items.en : items.ar}}
+              </p>
+            </div>
+          </ng-container>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- tabs Section -->
+
+  <section class="relative bg-[#fafafa] w-full" data-aos="fade-up" data-aos-duration="500"
+    data-aos-easing="ease-in-out">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative z-10" data-aos="fade-up"
+      data-aos-duration="400" data-aos-easing="ease-in-out">
+
+      <div class="self-stretch items-center inline-flex gap-4 mb-4">
+        <div
+          class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5]  ps-2 mb-1 border-s-4 border-[#17C3B3]">
+          {{
+          en == "en"
+          ? "Laboratories of the Water Technology Innovation and Research Institute
+
+          "
+          : "مختبرات ابتكار تقنيات المياه والأبحاث"
+          }}
+        </div>
+      </div>
+
+
+      <div class="overflow-hidden">
+        <div class="max-w-[1440px] mx-auto w-full overflow-x-auto">
+          <div
+            class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+            <div class="flex w-full gap-2">
+              <button *ngFor="let tab of Tabs, index as i"
+                class="p-4 border-b-4 inline-block text-[16px] md:text-[24px] outline-none transition-all duration-300 whitespace-nowrap hover:text-[#1971E5]"
+                [ngClass]="selectTabs === tab ? 'border-[#17C3B3] text-[#1971E5] scale-105' : 'scale-90 border-transparent text-[#B2B2B2]'"
+                (click)="selectTab(tab, i)">
+                {{ en === 'ar' ? tab.ar : tab.en }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- content Section-->
+        <div id="about-us" class="overflow-hidden mb-4" data-aos="fade-up" data-aos-duration="400"
+          data-aos-easing="ease-in-out">
+          <div class="mx-auto max-w-[1500px]  pt-20 relative">
+            <div class="mx-auto max-w-[1500px] relative flex flex-col lg:flex-row gap-4">
+
+              <div class="bg-[#fff] loop  mb-4 p-4 rounded-lg overflow-hidden"
+                [ngStyle]="{'box-shadow':
+              '0px 16.928px 22.571px -5.643px rgba(16, 24, 40, 0.08), 0px 5.643px 8.464px -2.821px rgba(16, 24, 40, 0.03)'}">
+                <h3 class="text-[32px] font-bold text-[#1971E5]  mb-4">{{en === 'ar' ?
+                  selectTabs.ar : selectTabs.en}}</h3>
+                <p class="text-[#535353] text-[18px] leading-relaxed"
+                  [innerHTML]="en === 'ar' ? content.descAr : content.descEn">
+                </p>
+
+                <div *ngIf="selectTabs.en != Tabs[3].en">
+                  <h4 class="text-[#1971E5] text-[20px] font-bold mb-4 mt-8 border-s-4 ps-2 border-[#17C3B3]">
+                    {{en === 'ar' ? 'الاجهزة' : 'Devices'}}
+                  </h4>
+                  <ul class="list-disc ps-8  text-start ">
+
+
+                    <li class="my-4 " *ngFor="let field of content.Areas">
+                      <p dir="ltr">
+                        {{en === 'ar' ? field.ar : field.en}}
+                      </p>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div *ngIf="selectTabs.en == Tabs[3].en" class="flex flex-col md:flex-row gap-10">
+                  <div class="w-full md:1/2">
+
+                    <h4 class="text-[#1971E5] text-[20px] font-bold mb-4 mt-8 border-s-4 ps-2 border-[#17C3B3]">
+                      {{en === 'ar' ? 'أهداف المختبر المتنقل' : 'Objectives of the mobile laboratory'}}
+                    </h4>
+                    <ul class="list-disc ps-8  text-start ">
+
+
+                      <li class="my-4 " *ngFor="let field of content.Areas1">
+                        {{en === 'ar' ? field.ar : field.en}}
+                      </li>
+
+                    </ul>
+                  </div>
+                  <div class="w-full md:1/2">
+
+                    <h4 class="text-[#1971E5] text-[20px] font-bold mb-4 mt-8 border-s-4 ps-2 border-[#17C3B3]">
+                      {{en === 'ar' ? 'الأجهزة الرئيسية' : 'Main devices'}}
+                    </h4>
+                    <ul class="list-disc ps-8  text-start ">
+
+
+                      <li class="my-4 " *ngFor="let field of content.Areas2">
+                        {{en === 'ar' ? field.ar : field.en}}
+                      </li>
+
+                    </ul>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

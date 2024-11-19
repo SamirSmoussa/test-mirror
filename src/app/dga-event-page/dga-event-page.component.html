@@ -1,0 +1,244 @@
+<div
+  class="min-h-[280px] py-5 mb-7 flex items-center bg-cover bg-no-repeat bg-center bg-gradient-to-tr from-[#14573A] to-[#1B8354] relative overflow-hidden"
+  style="background-image: url('../../assets/images/dga-image/event-paner.webp');">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0"
+    style="background: linear-gradient(180deg, rgba(0, 0, 0, 0) -13.29%, rgba(0, 0, 0, 0.7) 50%);"></div>
+
+  <div class="relative mx-auto w-full max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 text-center text-white space-y-6">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+      {{ en === 'ar' ? 'فعالية مجتمع أبحاث المياه' : 'Water Research Community Event' }}
+    </h1>
+    <p class="text-xl leading-relaxed w-full  md:w-3/4 mx-auto">
+      {{ en === 'ar' ?
+      'يسر معهد ابتكار تقنيات المياه والأبحاث المتقدمة، الذراع البحثي للهيئة السعودية للمياه، بالتعاون مع جامعة خليفة،
+      دعوتكم للمشاركة في الاجتماع الرابع لمجتمع أبحاث المياه. يهدف هذا الحدث الطموح إلى جمع نخبة من الباحثين والخبراء من
+      القطاعين الأكاديمي والصناعي لتعزيز التعاون البحثي وتطوير حلول مبتكرة في قطاع المياه.' :
+      'The Institute for Water Technology Innovation and Advanced Research, the research arm of the Saudi Water
+      Authority, in collaboration with Khalifa University, invites you to participate in the fourth Water Research
+      Community meeting. This ambitious event aims to bring together top researchers and experts from academic and
+      industrial sectors to enhance research collaboration and develop innovative solutions in the water sector.' }}
+    </p>
+
+    <p class="text-xl font-semibold leading-relaxed w-3/4 mx-auto">
+      {{ en === 'ar' ? 'انضم إلينا في الحدث البحثي الأبرز في مجال المياه!' : 'Join us at the premier research event in
+      the water sector!' }}
+    </p>
+
+
+    <a href="water-research-community/registration" routerLink="/water-research-community/registration">
+      <button class="rounded px-4 py-2 bg-white text-black mt-4 transition-transform transform hover:scale-105"> {{
+        en === "ar" ? "سجّل الآن" : "Register Now" }}
+        <i class="mx-2" [ngClass]="en == 'ar' ? 'fa-solid fa-arrow-left' : 'fa-solid fa-arrow-right'"></i>
+      </button>
+    </a>
+  </div>
+
+</div>
+
+
+<!-- About  Section -->
+<section id="about-us" class="relative bg-[var(--gray-bg-color)]  overflow-hidden">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+    <div class="relative z-10 flex flex-col">
+      <div class="absolute top-0 end-[-70px]"></div>
+
+      <div id="aboutSWASection" class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{ en == "en" ? "About Event" : "عن الفعالية" }}
+            </h2>
+          </div>
+          <p class="w-full md:w-[85%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ en == "en" ? 'This is the fourth meeting of its kind and the first in the Gulf region, bringing together
+            a select group of experts and researchers from the industrial and academic sectors. This ambitious
+            initiative aims to strengthen strategic partnerships between the Institute for Water Technologies Innovation
+            and Advanced Research and national universities, research centers, and stakeholders in the water sector.
+            Additionally, the initiative seeks to expand its reach in the Gulf region in its fourth edition, fostering
+            research collaboration with universities in the Gulf Cooperation Council (GCC) countries to support
+            innovation, increase productivity, and contribute effectively to the national economy, in alignment with
+            Saudi Vision 2030.': 'يعد هذا الاجتماع الرابع من نوعه والأول خليجياً، حيث يجمع نخبة من
+            الخبراء والباحثين من القطاعين الصناعي والأكاديمي. تهدف هذه المبادرة الطموحة إلى تعزيز الشراكات الاستراتيجية
+            بين معهد ابتكار تقنيات المياه والأبحاث المتقدمة والجامعات والمراكز البحثية الوطنية والجهات ذات العلاقة في
+            مجال قطاع المياه. كما تسعى المبادرة إلى التوسع الخليجي في النسخة الرابعة لتعزيز التعاون البحثي مع جامعات
+            مجلس التعاون لدول الخليج العربية لدعم الابتكار وزيادة الإنتاجية، والمساهمة الفعالة في الاقتصاد الوطني، بما
+            يتماشى مع رؤية المملكة 2030.' }}
+          </p>
+
+          <div class="flex items-center gap-4">
+            <img src="../../assets/images/dga-icons/Location-Icon.svg" alt="" width="30" height="30">
+            <p class="font-semibold">
+              {{en == 'en' ? 'Abu Dhabi - Conrad Etihad Towers' : 'مدينة أبوظبي - فندق كونراد أبراج الاتحاد'}}
+            </p>
+
+          </div>
+
+          <div class="flex items-center gap-4">
+            <img src="../../assets/images/dga-icons/Calender-Icon.svg" alt="" width="30" height="30">
+            <p class="font-semibold">
+              {{en == 'en' ? '4 December 2024' : '4 ديسمبر 2024'}}
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- partner  Section -->
+<section id="about-us" class="relative  bg-white overflow-hidden">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+    <div class="relative z-10 flex flex-col">
+      <div class="absolute top-0 end-[-70px]"></div>
+
+      <div id="aboutSWASection" class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-20 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{ en == "en" ? "Official Sponsor" : "الراعي الرسمي" }}
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-center justify-items-center w-full h-full">
+            <img src="../../assets/images/dga-image/SWA Logo.png" alt="event-partner"
+              class="w-40 md:w-72 object-contain">
+            <img src="../../assets/images/dga-image/event-partner.jpeg" alt="event-partner"
+              class="w-40 md:w-72 object-contain">
+            <img src="../../assets/images/dga-image/WTIIRA-LOGO-1024x541 1.png" alt="event-partner"
+              class="w-40 md:w-72 object-contain">
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- goals -->
+
+<section class="relative bg-[var(--gray-bg-color)] w-full">
+
+
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+
+    <h2
+      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+      {{ en == 'en' ? 'Objectives' : 'الأهداف' }}
+    </h2>
+
+
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]  md:w-full mx-auto">
+      <ng-container *ngFor="let pillar of goals; let i = index">
+
+        <app-dga-card-info [desc]="false" [data]="pillar"></app-dga-card-info>
+
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+
+<!-- pillarTitle -->
+
+<section class="relative bg-white w-full">
+
+
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+
+    <h2
+      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+      {{en == 'en' ?
+      'Pillars': 'المحاور'}}
+    </h2>
+
+    <p class="w-full md:w-[70%] mb-7 dga-text-title-desc text-[var(--dga-black-text-color)]">
+      {{ en == 'en'
+      ? 'Through knowledge exchange among experts from the Water Technology Innovation and Research Institute, the Water
+      Research Community initiative in its annual events will outline a clear roadmap for advancing research in the
+      water sector.'
+      : 'من خلال تبادل المعرفة بين خبراء معهد ابتكار تقنيات المياه والأبحاث المتقدمة، ستقوم مبادرة مجتمع أبحاث المياه في
+      فعالياتها السنوية برسم خارطة طريق واضحة لتطوير البحث المتقدم في قطاع المياه' }}
+    </p>
+
+
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]  md:w-full mx-auto">
+      <ng-container *ngFor="let pillar of pillars; let i = index">
+
+        <app-dga-card-info [desc]="false" [data]="pillar"></app-dga-card-info>
+
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+
+<section class="relative bg-[var(--gray-bg-color)] w-full">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+
+    <!-- Card Container -->
+    <div
+      class="w-full h-full px-4  py-10 flex flex-col lg:flex-row items-center  gap-2 rounded-2xl border-2 border-[#D2D6DB] bg-white">
+
+
+      <div class="w-full h-full flex items-center gap-4 ">
+
+        <!-- Icon -->
+        <div
+          class=" w-12 hidden md:flex h-12 p-3  justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+          <img class="w-full h-full" src="../../assets/images/dga-icons/alarm-clock.svg" alt="icon">
+        </div>
+        <div>
+          <!-- Content Title -->
+          <div class="text-[var(--dga-black-text-color)]" [ngClass]="en === 'ar' ? 'text-justify' : ''">
+            <h1 class="text-md font-bold">
+              {{ en === 'en' ? "Don't miss this opportunity and register now!" : 'لا تفوّت هذه الفرصة وسارع بالتسجيل!'
+              }}
+            </h1>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <p class="text-sm mt-2" [ngClass]="en === 'ar' ? 'text-justify' : ''">
+              {{ en === 'en' ?
+              'Register now and submit your research to be part of shaping the future of the water sector!' :
+              'سجّل الآن وقدّم أبحاثك لتكون جزءاً من التأثير في مستقبل قطاع المياه!' }}
+            </p>
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- Button -->
+      <div class="w-full flex justify-center mt-7  xl:mt-0 xl:justify-end items-center">
+        <app-dga-button
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+          [icon]="en == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+          [title]="en == 'en' ? 'Register Now' : 'سجّل الآن'" [routerLink]="['/water-research-community/registration']">
+        </app-dga-button>
+      </div>
+
+
+    </div>
+  </div>
+</section>

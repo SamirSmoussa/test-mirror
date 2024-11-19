@@ -1,18 +1,21 @@
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, ElementRef, EventEmitter, HostListener, Inject, OnInit, Output, PLATFORM_ID } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 
 import { Subscription, filter } from 'rxjs';
-import { DropdownService } from '../../../../services/dropdown.service';
-import { SharedService } from '../../../../services/shared.service';
-import { UrlService } from '../../../../services/url.service';
+import { DropdownService } from '../../../../../src/services/dropdown.service';
+import { SharedService } from '../../../../../src/services/shared.service';
+import { UrlService } from '../../../../../src/services/url.service';
 import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
+import { MobileMenuComponent } from "../../../header/mobile-menu-new/mobile-menu-new.component";
 
 @Component({
   selector: 'app-dga-navbar',
   templateUrl: './dga-navbar.component.html',
-  styleUrls: ['./dga-navbar.component.scss']
+  styleUrls: ['./dga-navbar.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule, MobileMenuComponent]
 })
 export class DgaNavbarComponent implements OnInit {
 

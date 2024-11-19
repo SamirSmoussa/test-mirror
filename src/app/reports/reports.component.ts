@@ -1,0 +1,727 @@
+import { Component, OnInit } from '@angular/core';
+import { FooterComponent } from '../footer/footer.component';
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../src/services/url.service';
+import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { PageContainerComponent } from "../_shared/components/page-container/page-container.component";
+
+@Component({
+  selector: 'app-reports',
+  templateUrl: './reports.component.html',
+  styleUrls: ['./reports.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule, PageContainerComponent]
+})
+export class ReportsComponent implements OnInit {
+  en = $localize`:@@en:en`;
+  language: string = $localize`:@@en:en`;
+
+  currentPage: number = 1;
+  itemsPerPage: number = 9;
+  totalPages!: number;
+  paginatedCards: any[] = [];
+  filteredCards: any[] = [];
+  pages: number[] = [];
+  showDotsBefore: boolean = false;
+  showDotsAfter: boolean = false;
+  selectedCategory: string = 'الكل';
+  hideAnnualReports = true;
+  searchTerm: string = '';
+
+  // الفئات المتاحة
+  categories =
+    this.en === 'ar'
+      ? [
+        'الكل',
+        'التقارير السنوية',
+        'التقارير المتخصصة',
+        'الأوراق البحثية',
+        'أخرىٰ',
+      ]
+      : [
+        'All',
+        'Annual Reports',
+        'Specialized Reports',
+        'Research Papers',
+        'Other',
+      ];
+
+  cardData = [
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description:
+        this.en === 'ar'
+          ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
+          : '2024 Semi-Annual Report | Wateera',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/WTIIRA%20NL%202.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/WTIIRA%20NL%202.pdf',
+      date: '2024',
+      img: '/assets/images/reports/watera.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تطبيقات الذكاء الاصطناعي في صناعة تحلية المياه'
+          : 'AI Applications in The Desalination Industry',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/AIReport-SoftCopy.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/AIReport-SoftCopy.pdf',
+      date: '2024',
+      img: '/assets/images/reports/1.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية'
+          : 'Standards for Unbottled Drinking Water Quality in Saudi Arabia',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf',
+      date: '2024',
+      img: '/assets/images/reports/11.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'أنماط الابتكار في صناعة التحلية'
+          : 'Innovation Patterns in the Desalination Industry',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/انماط الابتكار في صناعة التحلية.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/انماط الابتكار في صناعة التحلية.pdf',
+      date: '2024',
+      img: '/assets/images/reports/2.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'استهلاك الطاقة في صناعة تحلية المياه'
+          : 'Energy Consumption in the Water Desalination Industry',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf',
+      date: '2024',
+      img: '/assets/images/reports/3.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description: this.en === 'ar' ? 'تقرير النشرة الإخبارية الدورية للربع الثاني 2023 - معهد الابتكار' : 'Newsletter for Q2 2023 - Innovation Institute',
+      fileUrl: this.en === 'ar' ? 'https://swa-cdn.swa.gov.sa/Reports/النشرة الإخبارية الدورية للربع الثاني من عام 2023.pdf' : 'https://swa-cdn.swa.gov.sa/Reports/النشرة الإخبارية الدورية للربع الثاني من عام 2023.pdf',
+      date: '2023',
+      img: "/assets/images/reports/4.webp"
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تاريخ ومستقبل تقنية التناضح العكسي'
+          : 'The History and Future of Reverse Osmosis Technology',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تاريخ ومستقبل تقنية التناضح العكسي.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تاريخ ومستقبل تقنية التناضح العكسي.pdf',
+      date: '2023',
+      img: '/assets/images/reports/5.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تقرير عناصر التكلفة الرأسمالية لمنظومات إنتاج المياه'
+          : 'Capital Cost Elements for Water Production Systems',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تقرير عناصر التكلفة الرأسمالية لمنظومات إنتاج المياه.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/Capital Cost Elements In the Desalination.pdf',
+      date: '2023',
+      img: '/assets/images/reports/6.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تقرير التعاون الدولي'
+          : 'International Cooperation Report',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تقرير التعاون الدولي.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تقرير التعاون الدولي.pdf',
+      date: '2023',
+      img: '/assets/images/reports/7.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تقرير استمرارية الأعمال في صناعة التحلية 2023'
+          : 'Business Continuity Report in Desalination Industry 2023',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تقرير استمرارية الأعمال.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تقرير استمرارية الأعمال.pdf',
+      date: '2023',
+      img: '/assets/images/reports/8.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'خفض الانبعاثات الكربونية في قطاع المياه'
+          : 'Carbon Emission Reduction in the Water Sector',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/خفض الانبعاثات الكربونية في قطاع المياه.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/خفض الانبعاثات الكربونية في قطاع المياه.pdf',
+      date: '2023',
+      img: '/assets/images/reports/9.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تجربة المؤسسة في رفع ثقافة السلامة'
+          : 'The Institution’s Experience in Raising Safety Culture',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تجربة المؤسسة في رفع ثقافة السلامة.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تجربة المؤسسة في رفع ثقافة السلامة.pdf',
+      date: '2023',
+      img: '/assets/images/reports/10.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'المنظومة المتكاملة لتحلية مياه البحر، وتوليد الطاقة، والعديد من الموارد'
+          : 'Integrated Desalination, Power Generation, and Resource Systems',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/المنظومة المتكاملة لتحلية مياه البحر، وتوليد الطاقة، والعديد من الموارد.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/Integrated seawater hub A nexus of sustainable water, energy, and resource generation.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_1.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'نمذجة ومحاكاة عملية التقطير بضغط البخار الحراري متعدد التأثيرات'
+          : 'Modeling and Simulation of Multi-Effect Thermal Vapor Distillation',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/نمذجة ومحاكاة عملية التقطير بضغط البخار الحراري متعدد التأثيرات.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/نمذجة ومحاكاة عملية التقطير بضغط البخار الحراري متعدد التأثيرات.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_2.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري'
+          : 'Emergence of Pathogenic Bacteria in Biofilm Reactors',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_3.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'دور الطبقة الفرعية اللزجة في إذابة كربونات الكالسيوم'
+          : 'Role of Substrate Layer in Calcium Carbonate Dissolution',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/دور الطبقة الفرعية اللزجة في إذابة كربونات الكالسيوم.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/دور الطبقة الفرعية اللزجة في إذابة كربونات الكالسيوم.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_4.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'ظهور جسيمات اكسوبوليمر الخارجية الشفافة وتفاعلها'
+          : 'Emergence and Interaction of Transparent Exopolymer Particles',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_5.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'احتمالية استخدام الطاقة الشمسية في محطات الأقمار الصناعية لتحلية المياه التابعة للمؤسسة العامة لتحلية المياه'
+          : 'Potential Use of Solar Energy in Desalination Satellite Plants for the General Corporation for Desalination',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/احتمالية استخدام الطاقة الشمسية في محطات الأقمار الصناعية لتحلية المياه التابعة للمؤسسة العامة لتحلية المياه.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/احتمالية استخدام الطاقة الشمسية في محطات الأقمار الصناعية لتحلية المياه التابعة للمؤسسة العامة لتحلية المياه.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_6.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'السيطرة على المواد الضارة في التناضح العكسي لتحلية المياه وإعادة استخدام الممارسات الحالية والتقنيات الناشئة الصديقة للبيئة'
+          : 'Controlling Harmful Substances in Reverse Osmosis Desalination and Reusing Current Practices and Emerging Environmentally Friendly Technologies',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/السيطرة على المواد الضارة في التناضح العكسي.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/السيطرة على المواد الضارة في التناضح العكسي.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_7.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'مثبطات التآكل للتنظيف الحمضي للمبادلات الحرارية لتحلية المياه: التقدم والتحديات والآفاق المستقبلية'
+          : 'Corrosion Inhibitors for Acid Cleaning of Desalination Heat Exchangers: Progress, Challenges, and Future Prospects',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/مثبطات التآكل للتنظيف الحمضي للمبادلات الحرارية لتحلية المياه التقدم والتحديات والآفاق المستقبلية.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/مثبطات التآكل للتنظيف الحمضي للمبادلات الحرارية لتحلية المياه التقدم والتحديات والآفاق المستقبلية.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_8.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'تطهير مياه منتج التناضح العكسي في منظومة إنتاج الجبيل التابعة للمؤسسة العامة لتحلية المياه باستخدام ثاني أكسيد الكلور'
+          : 'Disinfection of Reverse Osmosis Water in Jubail Production System Using Chlorine Dioxide',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تطهير مياه منتج التناضح العكسي في منظومة إنتاج الجبيل التابعة للمؤسسة العامة لتحلية المياه باستخدام ثاني أكسيد الكلور.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تطهير مياه منتج التناضح العكسي في منظومة إنتاج الجبيل التابعة للمؤسسة العامة لتحلية المياه باستخدام ثاني أكسيد الكلور.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_9.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'دراسة مقارنة عن التلوث الحيوي (Biofouling)'
+          : 'Comparative Study on Biofouling',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/دراسة مقارنة عن التلوث الحيوي (Biofouling) البكتيري والطحلبي في مرحلة المعالجة.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/دراسة مقارنة عن التلوث الحيوي (Biofouling) البكتيري والطحلبي في مرحلة المعالجة.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_10.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'التحليل النظري والتجريبي لتقنية التناضح العكسي المعزز'
+          : 'Theoretical and Experimental Analysis of Enhanced Reverse Osmosis',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/التحليل النظري والتجريبي لتقنية للتناضح العكسي المعزز.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/Theoretical and Experimental Analysis of Osmotically Assisted Reverse.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_11.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'نظرة عامة حول عمليات تصريف تحلية المياه والبيئات الساحلية لشبه الجزيرة العربية'
+          : 'Overview of Water Desalination Operations and Coastal Environments',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/نظرة عامة حول عمليات تصريف تحلية المياه والبيئات الساحلية لشبه الجزيرة العربية.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/نظرة عامة حول عمليات تصريف تحلية المياه والبيئات الساحلية لشبه الجزيرة العربية.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_12.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'تقييم مدى ملاءمة مصدر المياه لموقع منظومة إنتاج التناضح العكسي المقترح'
+          : 'Evaluation of Water Source Suitability for Reverse Osmosis Systems',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تقييم مدى ملاءمة مصدر المياه لموقع منظومة إنتاج التناضح العكسي المقترح.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تقييم مدى ملاءمة مصدر المياه لموقع منظومة إنتاج التناضح العكسي المقترح.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_13.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'تطوير مانع التآكل الأخضر لاستخدامه في التنظيف الحمضي لمنظومة إنتاج تحلية المياه بتقنية التقطير بالوميض متعدد المراحل'
+          : 'Development of Green Anti-Corrosion Agent for Water Systems Cleaning',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تطوير مانع التآكل الأخضر لاستخدامه في التنظيف الحمضي لمنظومة إنتاج تحلية المياه بتقنية التقطير بالوميض متعدد المراحل.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تطوير مانع التآكل الأخضر لاستخدامه في التنظيف الحمضي لمنظومة إنتاج تحلية المياه بتقنية التقطير بالوميض متعدد المراحل.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_14.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج'
+          : 'Modeling and Simulation of Multi-Effect Thermal Vapor Distillation',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_15.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'تأثير إضافة الكلور في مياه التبريد على أنواع مجدافيات الأرجل (عوالق من القشريات) المختارة والمنقولة'
+          : 'Effect of Chlorine Addition in Cooling Water on Various Corrosions',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/تأثير إضافة الكلور في مياه التبريد على أنواع مجدافيات الأرجل (عوالق من القشريات) المختارة والمنقولة.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/تأثير إضافة الكلور في مياه التبريد على أنواع مجدافيات الأرجل (عوالق من القشريات) المختارة والمنقولة.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_16.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'توصيف وتحديد الجزيئات العضوية في منظومة التحلية الحرارية'
+          : 'Characterization and Identification of Organic Molecules in Thermal Desalination System',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/توصيف وتحديد الجزيئات العضوية في مقياس منظومة إنتاج التحلية الحرارية.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/توصيف وتحديد الجزيئات العضوية في مقياس منظومة إنتاج التحلية الحرارية.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_17.webp',
+    },
+    {
+      title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
+      description:
+        this.en === 'ar'
+          ? 'آفاق تحسين أداء منظومات الإنتاج بتقنية التناضح العكسي لمياه البحر'
+          : 'Improving the Performance of Water Production Systems Using Reverse Osmosis Technology',
+      fileUrl:
+        this.en === 'ar'
+          ? 'https://swa-cdn.swa.gov.sa/Reports/آفاق تحسين أداء منظومات الإنتاج بتقنية التناضح العكسي لمياه البحر.pdf'
+          : 'https://swa-cdn.swa.gov.sa/Reports/The Evolution of Water Reverse Osmosis Technology.pdf',
+      date: '2023',
+      img: '/assets/images/reports/search_18.webp',
+    },
+  ];
+
+  constructor(
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService
+  ) { }
+
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      // link: { path: '/home', fragment: 'aboutSWASection' },
+    },
+  ];
+  pageName: ILocalizedItem = {
+    en: 'Water Authority Reports',
+    ar: 'تقارير قطاع المياه',
+  };
+  ngOnInit(): void {
+    this.filteredCards = this.cardData;
+    this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
+    this.updatePagination();
+    this.updateDisplayedCards();
+    this.setMetaTags();
+  }
+
+  setTitleColor(card: any): string {
+    if (
+      card.title.trim() ===
+      (this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports')
+    ) {
+      return '#1971E5'; // اللون الأزرق للتقارير المتخصصة
+    } else if (
+      card.title.trim() ===
+      (this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers')
+    ) {
+      return '#1AD9C7'; // اللون المناسب للأوراق البحثية
+    } else if (card.title.trim() === (this.en === 'ar' ? 'أخرىٰ' : 'Other')) {
+      return '#5FC8FF'; // اللون المناسب للأخرى
+    } else {
+      return '#000000'; // اللون الافتراضي (الأسود)
+    }
+  }
+
+  getIconColor(card: any): string {
+    const color = this.setTitleColor(card);
+    if (color === '#1971E5') {
+      return 'invert(42%) sepia(63%) saturate(4263%) hue-rotate(192deg) brightness(100%) contrast(94%)'; // لون أزرق
+    } else if (color === '#1AD9C7') {
+      return 'invert(76%) sepia(27%) saturate(670%) hue-rotate(131deg) brightness(96%) contrast(94%)'; // لون سماوي
+    } else if (color === '#214659') {
+      return 'invert(14%) sepia(12%) saturate(437%) hue-rotate(153deg) brightness(98%) contrast(95%)'; // لون رمادي
+    } else {
+      return ''; // فلتر افتراضي (بدون تغيير)
+    }
+  }
+
+  getIconBgColor(card: any): string {
+    const color = this.setTitleColor(card);
+    if (color === '#1971E5') {
+      return '#E8F1FC'; // لون أزرق
+    } else if (color === '#1AD9C7') {
+      return '#E8FBF9'; // لون سماوي
+    } else if (color === '#5FC8FF') {
+      return '#E8FBF9'; // لون رمادي
+    } else {
+      return ''; // فلتر افتراضي (بدون تغيير)
+    }
+  }
+
+  // فلترة البطاقات بناءً على الفئة المختارة
+  filterCards(): void {
+    if (
+      this.selectedCategory.toLowerCase() ===
+      (this.en == 'ar' ? 'الكل' : 'All').toLowerCase()
+    ) {
+      this.paginatedCards = this.cardData; // عرض جميع البطاقات
+    } else {
+      this.paginatedCards = this.cardData.filter((card) => {
+        return (
+          card.title.trim().toLowerCase() ===
+          this.selectedCategory.trim().toLowerCase()
+        );
+      });
+    }
+
+    this.totalPages = Math.ceil(this.paginatedCards.length / this.itemsPerPage);
+    this.updatePagination();
+    this.updateDisplayedCards();
+  }
+
+  // دالة لتحويل العناوين إلى الفئة المناسبة باللغة الإنجليزية
+  getCategoryTitle(title: string): string {
+    if (title.toLowerCase().includes('annual reports')) {
+      return 'annual reports';
+    } else if (title.toLowerCase().includes('Specialized Reports')) {
+      return 'Specialized Reports';
+    } else if (title.toLowerCase().includes('Research Papers')) {
+      return 'Research Papers';
+    } else {
+      return 'other';
+    }
+  }
+
+  selectCategory(category: string): void {
+    console.log('Selected category:', category);
+    this.selectedCategory = category;
+    this.currentPage = 1; // Reset to first page
+    this.applyFilters();
+  }
+
+  applyFilters(): void {
+    this.filteredCards = this.cardData.filter((card) => {
+      const matchesCategory =
+        this.selectedCategory === 'الكل' ||
+        this.selectedCategory === 'All' ||
+        card.title.trim() === this.selectedCategory;
+      const matchesSearchTerm =
+        !this.searchTerm ||
+        card.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        card.description.toLowerCase().includes(this.searchTerm.toLowerCase());
+      return matchesCategory && matchesSearchTerm;
+    });
+
+    this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
+    this.updatePagination();
+    this.updateDisplayedCards();
+  }
+
+  toggleAnnualReports() {
+    this.hideAnnualReports = !this.hideAnnualReports;
+  }
+
+  downloadPDF(fileUrl: string): void {
+    window.open(fileUrl, '_blank'); // تحميل ملف PDF في نافذة جديدة
+  }
+
+  getTextColorClass(index: number): string {
+    const colorClasses = ['text-[#1971E5]', 'text-[#5FC8FF]', 'text-[#1AD9C7]'];
+    return colorClasses[index % 3];
+  }
+
+  getBorderColorClass(index: number): string {
+    const colorClasses = [
+      'border-[#1971E5]',
+      'border-[#5FC8FF]',
+      'border-[#1AD9C7]',
+    ];
+    return colorClasses[index % 3];
+  }
+
+  getImageSrc(index: number): string {
+    const images = [
+      '../../assets/images/reports/docs-blue.png',
+      '../../assets/images/reports/docs-sky.png',
+      '../../assets/images/reports/docs-green.png',
+    ];
+    return images[index % 3];
+  }
+  //fix it
+  updatePagination(): void {
+    this.pages = [];
+    const half = Math.floor(5 / 2);
+    let startPage = Math.max(2, this.currentPage - half);
+    let endPage = Math.min(this.totalPages - 1, this.currentPage + half);
+
+    if (this.currentPage <= half + 1) {
+      endPage = Math.min(this.totalPages - 1, 5);
+    }
+
+    if (this.currentPage > this.totalPages - half) {
+      startPage = Math.max(2, this.totalPages - 5 + 1);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      this.pages.push(i);
+    }
+
+    this.showDotsBefore = startPage > 2;
+    this.showDotsAfter = endPage < this.totalPages - 1;
+  }
+
+  onSearch(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    this.searchTerm = inputElement?.value || '';
+    this.currentPage = 1; // Reset to first page
+    this.applyFilters();
+  }
+
+  updateDisplayedCards(): void {
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const end = start + this.itemsPerPage;
+    this.paginatedCards = this.filteredCards.slice(start, end);
+  }
+
+  goToPage(page: number): void {
+    this.currentPage = page;
+    this.updatePagination();
+    this.updateDisplayedCards();
+  }
+
+  prevPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+      this.updateDisplayedCards();
+    }
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePagination();
+      this.updateDisplayedCards();
+    }
+  }
+
+  get startItem(): number {
+    return (this.currentPage - 1) * this.itemsPerPage + 1;
+  }
+
+  get endItem(): number {
+    return Math.min(
+      this.startItem + this.itemsPerPage - 1,
+      this.filteredCards.length
+    );
+  }
+
+  setMetaTags() {
+    const title =
+      this.en === 'en'
+        ? 'SWA | Reports'
+        : 'الهيئة السعودية للمياه | تقارير قطاع المياه';
+    const description = this.en === 'en' ? 'Reports' : 'تقارير قطاع المياه';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Update the canonical URL
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    // Set keywords meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Reports'
+          : 'الهيئة السعودية للمياه, SWA, تقارير',
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: title });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
+  }
+}

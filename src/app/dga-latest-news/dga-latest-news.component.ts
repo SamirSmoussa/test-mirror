@@ -11,6 +11,7 @@ import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { register } from 'swiper/element/bundle';
+import { DgaNewsCardComponent } from '../_shared/dga-components/dga-news-card/dga-news-card.component';
 
 register();
 
@@ -19,7 +20,7 @@ register();
   templateUrl: './dga-latest-news.component.html',
   styleUrls: ['./dga-latest-news.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, DgaNewsCardComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DgaLatestNewsComponent {

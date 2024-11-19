@@ -1,0 +1,203 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <!-- About Section-->
+  <div id="about-us" class="overflow-hidden">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pt-32 lg:pt-36 relative">
+      <div class="mx-auto max-w-[1500px] px-4 relative flex flex-col lg:flex-row gap-16">
+        <!-- Content goes here -->
+        <!-- <div class="flex flex-col gap-16"> -->
+        <div class="content-center lg:w-3/6">
+          <h1 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="text-4xl font-bold text-[--Blue] mb-10 ps-2">
+            <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+            {{ en == "en" ? "About Institute" : "نبذة عن المعهد" }}
+          </h1>
+          <app-content>
+            <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+              {{en == "en" ?
+              "The Saudi Water Authority (SWA) relies heavily on the activities of the Research and Development Center
+              to support its facilities in the fields of desalination and power generation, in addition to water
+              treatment units. The activities of the Research and Development Center aim to ensure scientific excellence
+              in research and development applications, develop water technologies and pioneer contributions to the
+              Kingdom’s innovations in water technology."
+              : "تعتمد الهيئة السعودية للمياه (SWA) بشكل كبير على أنشطة مركز البحث والتطوير لدعم مرافقها في مجالي
+              التحلية وتوليد الطاقة، بالإضافة إلى وحدات معالجة المياه. تهدف أنشطة مركز البحث والتطوير إلى ضمان التفوق
+              العلمي في تطبيقات البحث والتطوير، وتطوير تقنيات المياه والمساهمة الرائدة في ابتكارات المملكة في تكنولوجيا
+              المياه."}}
+            </div>
+          </app-content>
+        </div>
+        <!-- </div> -->
+        <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+          class="-z-10 overflow-hidden rounded-xl lg:w-3/6">
+          <!-- <div class="vdoClip w-full h-full">
+            <video src="../../assets/videos/about_vid.mp4" ></video>
+        </div> -->
+
+          <div class="vdoClip">
+            <video class="animate-fade w-full h-full object-cover opacity-80" preload="metadata" autoplay muted loop
+              playsInline [playsInline]="true" [preload]="true" [autoplay]="true" [muted]="true" [loop]="true">
+              <source *ngIf="language != 'en'" src="https://swcc-cdn.swcc.gov.sa/about-us-video.mp4" />
+              <source *ngIf="language == 'en'"
+                src="https://swcc-cdn.swcc.gov.sa/swa/SWA%20English%20840%20x%20672%20Render.MP4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- About Section-->
+  <div id="about-us" class="overflow-hidden">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-12 lg:py-14 relative">
+      <div class="mx-auto max-w-[1500px] px-4 relative">
+        <!-- Content goes here -->
+        <!-- <div class=""> -->
+        <div class="content-center ">
+          <h1 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="text-4xl font-bold text-[--Blue] mb-10 ps-2">
+            <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+            {{ en == "en" ? "History of the institute" : "تاريخ المعهد" }}
+          </h1>
+          <app-content *ngFor="let item of Establishment">
+            <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+              {{
+              en == "en"
+              ? item?.en
+              : item?.ar
+              }}
+            </div>
+            <br>
+          </app-content>
+        </div>
+        <!-- </div> -->
+
+        <div class="absolute -top-0 lg:-top-42 -end-0 lg:-end-44 w-3/4 -rotate-[80deg] -z-50">
+          <img src="../../assets/images/logo-abstract-background.svg" alt="logo abstract background" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="mx-auto max-w-[1500px] px-4 sm:px-4 lg:px-20 pt-8 md:pt-[120px] pb-8 md:pb-20">
+    <div class="self-stretch items-center inline-flex gap-4 mb-[5rem]">
+      <div
+        class="ps-2 text-right text-[#1971e5] text-[20px] md:text-[25px] lg:text-[32px] font-bold leading-10 aos-init aos-animate"
+        data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+        <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+        {{
+        en == "en"
+        ? "Institute objectives"
+        : "أهداف المعهد"
+        }}
+      </div>
+    </div>
+
+    <div class="h-[460.01px] flex flex-col justify-start items-start gap-10">
+      <div class="self-stretch" style="position: relative">
+        <swiper-container #swiperRef init="false" [spaceBetween]="24" [loop]="false" [pagination]="{
+              type: 'progressbar',
+              el:
+                en == 'ar'
+                  ? '#' + 'progressbar-ar-' + swiperId
+                  : '#' + 'progressbar-en-' + swiperId
+            }" [navigation]="false" [breakpoints]="{
+              '600': { slidesPerView: 1, spaceBetween: 10 },
+              '768': { slidesPerView: 2, spaceBetween: 20 },
+              '1024': { slidesPerView: 3, spaceBetween: 24 }
+            }" class="mySwiper11" id="123">
+          <swiper-slide *ngFor="let card of cards" class="aos-init aos-animate" data-aos="fade-up"
+            data-aos-duration="600" data-aos-easing="ease-in-out">
+            <div class="relative w-full h-[350px] rounded-lg overflow-hidden group">
+              <!-- Background Image -->
+              <div class="absolute inset-0 bg-cover bg-center rounded-lg"
+                style="background-image: url('{{ card.image }}')"></div>
+
+              <!-- Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent rounded-lg">
+                <div class="flex flex-col p-4 h-full items-start justify-end transition-all duration-500 ease-in-out">
+                  <!-- Main text -->
+                  <p class="text-[#FDFDFD] text-2xl font-medium mb-5 transition-all duration-500 ease-in-out">
+                    {{ en == "en" ? card.title : card.titleAr }}
+                  </p>
+                  <!-- Secondary Text -->
+                  <p
+                    class="text-[#FDFDFD] text-lg font-normal opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-[500px] overflow-hidden transition-all duration-700 ease-in-out">
+                    {{ en == "en" ? card.descriptionEn : card.descriptionAr }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+        </swiper-container>
+      </div>
+
+      <div class="w-full flex h-[70.01px] flex-col justify-start gap-6">
+        <div class="self-stretch h-1.5 relative">
+          <div *ngIf="en == 'ar'" [id]="'progressbar-ar-' + swiperId" class="external-progressbar-ar"></div>
+          <div *ngIf="en == 'en'" [id]="'progressbar-en-' + swiperId" class="external-progressbar-en"></div>
+        </div>
+
+        <div class="flex justify-end items-start gap-2">
+          <button (click)="scrollRight()"
+            class="w-10 h-10 flex items-center justify-center border border-[#1971E5] text-[#1971E5] rounded-lg shadow-sm hover:bg-gray-50"
+            [disabled]="!isMorePrevious" [ngClass]="{
+              'border-[#B2B2B2] text-[#8E8E8E]': !isMorePrevious,
+            }">
+            <i class="fa-solid fa-chevron-{{
+                  language == 'en' ? 'left' : 'right'
+                }}"></i>
+          </button>
+          <button (click)="scrollLeft()"
+            class="w-10 h-10 flex items-center justify-center border-[#1971E5] text-[#1971E5] border rounded-lg shadow-sm hover:bg-gray-50"
+            [disabled]="!isMoreNext" [ngClass]="{
+          'border-[#B2B2B2] text-[#8E8E8E]': !isMoreNext,
+
+        }">
+            <i class="fa-solid fa-chevron-{{
+                  language == 'en' ? 'right' : 'left'
+                }}"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="about-us-decr" class="overflow-hidden bg-[#e8f1fc80]" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+    <section class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative ">
+      <p data-aos="fade-left" data-aos-duration="400" data-aos-easing="ease-in-out"
+        class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+        {{en == 'ar' ? ' الابتكار وتطوير أبحاث تقنيات المياه في أرقام' : 'Water Technologies Innovation and
+        Research Institute in Numbers'}}
+
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-y-[32px] lg:gap-y-[64px] gap-x-[34px] p-6">
+        <ng-container *ngFor="let items of numbers; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
+            class="flex flex-col items-center justify-center grow basis-full md:basis-[45%] lg:basis-[30%] bg-white shadow-md rounded-lg px-[32px] py-[16px] hover:bg-[#FCFCFC]"
+            [ngStyle]="{'box-shadow':'0px 1.41px 2.82px 0px rgba(16, 24, 40, 0.06), 0px 1.41px 4.23px 0px rgba(16, 24, 40, 0.1)'}">
+
+            <div class="w-[55px] h-[55px] bg-[#E8FBF9] flex justify-center items-center mb-4 rounded-lg">
+              <img [src]="items.img" class="w-[35px]" />
+            </div>
+
+            <p class="text-[40px] md:text-[25px] lg:text-[32px] font-bold text-[#1AD9C7]  ps-2 mb-4">
+              {{ items.value }}
+            </p>
+
+            <p class="text-[15x] md:text-[20px] lg:text-[20px] text-[#535353] font-normal text-center leading-relaxed">
+              {{ en == "en" ? items.en : items.ar }}
+            </p>
+          </div>
+        </ng-container>
+      </div>
+    </section>
+  </div>
+</app-page-container>

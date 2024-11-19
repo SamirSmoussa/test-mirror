@@ -5,6 +5,7 @@ import {
   HostListener,
   ElementRef,
   ViewChild,
+  SimpleChange,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -113,6 +114,7 @@ export class DropdownInputComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() options: any[] = [];
   @Input() isRequired = false;
+  @Input() isDisabled = false;
   en = $localize`:@@en:en`;
 
   isOpen = false;

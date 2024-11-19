@@ -1,0 +1,56 @@
+<!-- <div class="relative w-full h-52 lg:h-80 bg-[#0074FF] flex items-center justify-center shadow-md">
+    <div class="text-white text-center text-[50px] lg:text-[70px] font-bold">
+        <h1>
+            {{ en === 'ar' ? 'أخبار الهيئة السعودية للمياه' : 'News' }}
+        </h1>
+    </div>
+</div> -->
+
+<app-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
+  <div
+    id=""
+    class="mx-auto max-w-[1360px] px-8 lg:px-2 pb-24 pt-10 relative mt-0 lg:mt-10"
+  >
+    <!-- <h1 class="text-4xl font-bold text-[--Blue] mb-14" data-aos="fade-up" data-aos-duration="300"
+        data-aos-easing="ease-in-out" i18n="@@News">News</h1> -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ng-container *ngFor="let news of news; let i = index">
+        <a
+          [routerLink]="['/news', news.id]"
+          class="block shadow-xl rounded-xl overflow-hidden group transition duration-300 ease-in-out hover:scale-105"
+          [attr.data-aos]="'fade-up'"
+          [attr.data-aos-duration]="i === 0 ? 500 : i === 1 ? 700 : 900"
+          data-aos-easing="ease-in-out"
+        >
+          <div class="relative aspect-[3/4]">
+            <img
+              [src]="news.imageUrl"
+              alt="News"
+              loading="lazy"
+              class="w-full h-full object-cover transition duration-500 ease-in-out scale-105 group-hover:scale-100"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#1F2041] via-[rgba(31,32,65,0.32)] to-transparent"
+            ></div>
+            <div class="absolute top-0 left-0 p-5 text-xl text-white">
+              {{ news.date }}
+            </div>
+            <!-- <div class="absolute top-0 start-0 p-5 text-xl text-white">
+                        {{en=='en'? "Read More" : " >> المزيد"}}
+                    </div> -->
+            <div
+              class="absolute bottom-0 left-0 w-full p-7 text-xl lg:text-[20px] font-medium text-white text-start leading-10"
+            >
+              {{ en === "ar" ? news.titleAr : news.title }}
+            </div>
+          </div>
+        </a>
+      </ng-container>
+    </div>
+  </div>
+</app-page-container>

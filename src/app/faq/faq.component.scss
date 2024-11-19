@@ -1,0 +1,25 @@
+@keyframes borderFadeIn {
+  0% {
+    border-color: #1971e500;
+  }
+  100% {
+    border-color: #1971e5;
+  }
+}
+
+@keyframes borderFadeOut {
+  0% {
+    border-color: #1971e5;
+  }
+  100% {
+    border-color: #1971e500;
+  }
+}
+
+.animate-border-in {
+  animation: borderFadeIn 430ms forwards ease-in-out;
+}
+
+.animate-border-out {
+  animation: borderFadeOut 430ms forwards ease-in-out;
+}

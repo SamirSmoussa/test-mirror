@@ -1,0 +1,334 @@
+import { Component } from '@angular/core';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../src/services/url.service';
+import * as AOS from 'aos';
+import { PatentsService } from './patents.service';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { PageContainerComponent } from "../_shared/components/page-container/page-container.component";
+
+@Component({
+  selector: 'app-patients',
+  templateUrl: './patents.component.html',
+  styleUrls: ['./patents.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule, PageContainerComponent],
+})
+export class PatentsComponent {
+  language = $localize`:@@en:en`;
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+    },
+    {
+      title: {
+        en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
+      },
+      link: { path: '/watiira' }
+
+    },
+
+  ];
+
+  headerContent: ILocalizedItem = {
+    en: 'The Institute for Water Technology Innovation and Research Development has made remarkable strides in patenting, both nationally and internationally. WTIIRA has successfully obtained numerous patents recognized globally and locally, with many more patents currently undergoing the registration process.',
+
+    ar: 'لقد حقق معهد ابتكار تقنيات المياه وتطوير الأبحاث خطوات ملحوظة في تسجيل براءات الاختراع، على المستويين الوطني والدولي. نجحت WTIIRA في الحصول على العديد من براءات الاختراع المعترف بها عالميًا ومحليًا، مع وجود العديد من براءات الاختراع الأخرى التي تخضع حاليًا لعملية التسجيل',
+  };
+  pageName: ILocalizedItem = { en: 'List of Patents', ar: 'براءات الاختراع' };
+  patentsList: any = []
+  patentsListBackup: any = []
+  currentPage = 1;
+  itemsPerPage = 10;
+  totalPages: any;
+  pages: number[] = [];
+  showDotsBefore = false;
+  showDotsAfter = false;
+  paginatedRules: any;
+  totalCount: number = 0;
+  selectedTab: string = 'Descending';
+
+
+  // filter
+  sortOrder = [
+    { id: 1, ar: 'تصاعدي', en: 'Ascending' },
+    { id: 2, ar: 'تنازلي', en: 'Descending' },
+  ];
+  stateFilter = [{
+    statusAr: 'الكل',
+    statusEn: 'All',
+  }
+  ];
+  filterByYears = null
+  selectedState: string = 'All';
+  selectedOrder: string = 'Descending';
+
+
+
+  constructor(
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService,
+    private patentsService: PatentsService
+  ) { }
+
+  ngOnInit() {
+
+    this.patentsService.patents$.subscribe(data => {
+      this.patentsList = data
+      this.patentsList.map((d: any) => {
+        this.stateFilter.push({
+          statusAr: d.statusAr,
+          statusEn: d.statusEn,
+        });
+      });
+      this.stateFilter = this.stateFilter.filter(this.onlyUnique);
+      this.patentsListBackup = data
+    });
+    this.sortPatents();
+    this.setupPagination();
+    this.setMetaTags();
+  }
+  ngAfterViewInit(): void {
+    // Initialize AOS after the view is fully loaded
+    AOS.init({
+      duration: 400, // Duration of the animation
+      easing: 'ease-in-out', // Easing for the animation
+      once: true, // Animation happens only once on first load
+    });
+  }
+
+  // filterFun
+  selectedOrderFun(data: any) {
+    this.selectedOrder = data.target.value
+    this.sortPatents()
+    this.updatePageList();
+    this.paginatedRules = this.patentsList.slice(0, this.itemsPerPage);
+  }
+  sortPatents() {
+    switch (this.selectedOrder) {
+      case 'Descending':
+        this.patentsList.sort((a: any, b: any) => b.date - a.date);
+        break;
+      case 'Ascending':
+        this.patentsList.reverse();
+        break;
+    }
+  }
+
+  selectStateFun(data: any) {
+    if (this.filterByYears == null) {
+      this.patentsList = this.patentsListBackup
+    }
+    this.selectedState = data.target.value
+    this.statePatents()
+    this.updatePageList();
+    this.paginatedRules = this.patentsList.slice(0, this.itemsPerPage);
+  }
+  statePatents() {
+    if (this.filterByYears != '') {
+      this.patentsList = this.patentsListBackup
+    }
+    if (this.selectedState == 'All') {
+      this.patentsList = this.patentsListBackup
+    }
+    else {
+
+      this.patentsList = this.patentsList.filter((d: any) => {
+        return d.statusEn === this.selectedState;
+      });
+    }
+    this.updatePageList
+  }
+
+  searchByYears(value: any) {
+    if (value.target.value == '') {
+      this.patentsList = this.patentsListBackup
+      this.updatePageList();
+      this.paginatedRules = this.patentsList.slice(0, this.itemsPerPage);
+    } else {
+      this.patentsList = this.patentsListBackup
+      this.filterByYears = value.target.value
+      const substring = String(this.filterByYears); // Convert to string if necessary
+      this.patentsList = this.patentsList.filter((patent: any) => patent.date.startsWith(substring));
+      this.updatePageList();
+      this.paginatedRules = this.patentsList.slice(0, this.itemsPerPage);
+    }
+  }
+
+  get currentPageItemsStart(): number {
+    return (this.currentPage - 1) * this.itemsPerPage + 1;
+  }
+
+  get currentPageItemsEnd(): number {
+    return Math.min(
+      this.currentPage * this.itemsPerPage,
+      this.patentsList.length
+    );
+  }
+
+  onlyUnique(value: any, index: number, self: any[]): boolean {
+    // Check for uniqueness based on a combination of properties, like statusAr and statusEn
+    return index === self.findIndex((item) =>
+      item.statusAr === value.statusAr && item.statusEn === value.statusEn
+    );
+  }
+  setupPagination() {
+
+    this.totalPages = Math.ceil(this.patentsList.length / this.itemsPerPage);
+    this.totalCount = this.patentsList.length;
+    this.updatePageList();
+    this.paginatedRules = this.patentsList.slice(0, this.itemsPerPage);
+  }
+
+  updatePageList() {
+    // If there are more than 5 pages, show only a few pages and dots
+    const pageListSize = 3; // Adjust this number for how many pages to display
+    if (this.totalPages <= pageListSize + 2) {
+      this.pages = Array.from({ length: this.totalPages - 2 }, (_, i) => i + 2);
+      this.showDotsBefore = this.showDotsAfter = false;
+    } else {
+      if (this.currentPage <= pageListSize) {
+        this.pages = Array.from({ length: pageListSize }, (_, i) => i + 2);
+        this.showDotsBefore = false;
+        this.showDotsAfter = true;
+      } else if (this.currentPage >= this.totalPages - pageListSize + 1) {
+        this.pages = Array.from(
+          { length: pageListSize },
+          (_, i) => this.totalPages - pageListSize + i
+        );
+        this.showDotsBefore = true;
+        this.showDotsAfter = false;
+      } else {
+        this.pages = Array.from(
+          { length: pageListSize },
+          (_, i) => this.currentPage - Math.floor(pageListSize / 2) + i
+        );
+        this.showDotsBefore = this.showDotsAfter = true;
+      }
+    }
+  }
+
+  goToPage(page: number) {
+    this.currentPage = page;
+    const startIndex = (page - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.paginatedRules = this.patentsList.slice(startIndex, endIndex);
+    this.updatePageList();
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+      this.goToPage(this.currentPage - 1);
+    }
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.goToPage(this.currentPage + 1);
+    }
+  }
+
+  setMetaTags() {
+    const title =
+      this.language === 'en'
+        ? 'List of Patents | Saudi Water'
+        : 'قائمة براءات الاختراع | السعودية للمياه';
+    const description =
+      this.language === 'en'
+        ? 'Browse the list of patents related to water technologies, including innovations in water treatment, desalination, and more.'
+        : 'تصفح قائمة براءات الاختراع المتعلقة بتقنيات المياه، بما في ذلك الابتكارات في معالجة المياه، وتحلية المياه، والمزيد.';
+    const defaultImage =
+      this.urlService.urlWithoutLang +
+      'assets/images/default_patents_image.png';
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Set basic meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      contlanguaget:
+        this.language === 'language'
+          ? 'Saudi Water Authority, SWA, Regulations'
+          : 'الهيئة السعودية للمياه, SWA, أنظمة ,لوائح ,قرارات',
+    });
+    this.metaService.updateTag({
+      name: 'description',
+      contlanguaget: description,
+    });
+
+    // Set Oplanguage Graph meta tags
+    this.metaService.updateTag({
+      property: 'og:type',
+      contlanguaget: 'website',
+    });
+    this.metaService.updateTag({
+      property: 'og:url',
+      contlanguaget: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', contlanguaget: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      contlanguaget: description,
+    });
+    this.metaService.updateTag({
+      property: 'og:image',
+      contlanguaget: defaultImage,
+    });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      contlanguaget: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      contlanguaget: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', contlanguaget: title });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      contlanguaget: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      contlanguaget: defaultImage,
+    });
+  }
+
+  selectTab(tab: string) {
+    this.selectedTab = tab;
+    this.sortPatents();
+    this.setupPagination();
+  }
+
+
+
+  toggleSortOrder() {
+    // this.sortOrder = this.sortOrder === 'asc' ? 'desc' : 'asc';
+    this.sortPatents();
+    this.setupPagination();
+  }
+
+  search(event: any): void {
+    let kw = event.target.value.toLowerCase();
+
+    if (!!kw) {
+      const filteredList = this.patentsList.filter((w: any) =>
+        this.language === 'en'
+          ? w.TitleEn.toLowerCase().includes(kw)
+          : w.TitleAr.toLowerCase().includes(kw)
+      );
+
+      this.paginatedRules = filteredList;
+      this.totalCount = filteredList.length;
+    } else {
+      this.setupPagination();
+    }
+
+    this.updatePageList();
+  }
+}

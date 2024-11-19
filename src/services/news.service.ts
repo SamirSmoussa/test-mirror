@@ -2469,7 +2469,7 @@ export class NewsService {
 
 The Saudi Water Authority has stressed that all entities involved in water services activities, whether from the public or private sector, must submit electronic applications for the issuance of licenses to conduct their operations. This initiative aims to regulate the sector and improve the quality and reliability of water services. The Authority stated that methodologies have been established to monitor the performance of licensed entities through various indicators covering supply chains, with a focus on water quality and usage efficiency. Additionally, they will verify compliance with these indicators and license conditions, which will lead to improved service quality. Today, the Saudi Water Authority launched a public awareness campaign titled “Your License is Easier” to clarify the licensing process for those engaging in water service activities in both sectors. The activities requiring a license include: Desalinated water production, purified water production, transportation of desalinated and purified water, strategic water storage, distribution of desalinated and purified water, collection of sewage, treatment of sewage, transport and distribution of treated water, water trading, and principal buyer activities under the jurisdiction of the Saudi Water Authority. It is important to note that the Saudi Water Authority is responsible for regulating and overseeing water and sewage service activities in the Kingdom by issuing licenses for these activities. This is aimed at protecting consumer interests, monitoring water quality, and supporting the supply chain. The Authority urges everyone that engaging in any water and sewage service activity without obtaining the necessary licenses is a violation of the Water Law and subject to penalties. Those wishing to engage in water service activities can communicate and submit licensing requests within minutes       </p>
       <br/>
-     
+
       `,
       contentAr: `
 
@@ -2482,7 +2482,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       </p>
       <br/>
       <p>
-كما أطلقت الهيئة حملتها التوعوية بعنوان "ترخيصك أيسر" بهدف توضيح آلية إصدار التراخيص مقدمي أنشطة تقديم خدمات المياه للقطاع العام والخاص، مبينة أن رخصة مزاولة أنشطة خدمات المياه تتمثل في ( إنتاج المياه المحلاة، إنتاج المياه المنقاة، نقل المياه المحلاة والمنقاة، الخزن الاستراتيجي للمياه، توزيع المياه المحلاة والمنقاة، تجميع ومعالجة مياه الصرف الصحي، نقل وتوزيع المياه المعالجة، المتاجرة بالمياه، وأخيراً أنشطة المشتري الرئيس التي تقع ضمن اختصاص الهيئة السعودية للمياه). 
+كما أطلقت الهيئة حملتها التوعوية بعنوان "ترخيصك أيسر" بهدف توضيح آلية إصدار التراخيص مقدمي أنشطة تقديم خدمات المياه للقطاع العام والخاص، مبينة أن رخصة مزاولة أنشطة خدمات المياه تتمثل في ( إنتاج المياه المحلاة، إنتاج المياه المنقاة، نقل المياه المحلاة والمنقاة، الخزن الاستراتيجي للمياه، توزيع المياه المحلاة والمنقاة، تجميع ومعالجة مياه الصرف الصحي، نقل وتوزيع المياه المعالجة، المتاجرة بالمياه، وأخيراً أنشطة المشتري الرئيس التي تقع ضمن اختصاص الهيئة السعودية للمياه).
       </p>
       </br>
       <p>
@@ -2502,12 +2502,12 @@ The Saudi Water Authority has stressed that all entities involved in water servi
         'Saudi Water Authority Participates in the Biban 24 Forum, Highlighting Its Efforts in Supporting and Empowering Innovation and Sustainability',
       titleAr:
         'الهيئة السعودية للمياه تشارك في ملتقى "بيبان 24" بإبراز جهودها في دعم وتمكين الابتكار والاستدامة',
-      imageUrl: '../../assets/images/news/news-39.webp',
+      imageUrl: '../../assets/images/news/news-39-2.webp',
       location: this.en == 'ar' ? 'الرياض' : 'Riyadh',
       dateEn: 'November 6, 2024',
       date: this.en == 'ar' ? '6 نوفمبر, 2024' : 'November 6, 2024',
       readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
-      contentImageUrl: '../../assets/images/news/news-39.webp',
+      contentImageUrl: '../../assets/images/news/news-39-2.webp',
       content: `
 
       <p>
@@ -2531,7 +2531,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       <br/>
       <p>
 
-وتتضمن مشاركة الهيئة مجموعةً من الأنشطة التفاعلية، وتشمل عروضًا توضيحية وورش عمل يقدمها خبراء القطاع؛ لإبراز جهودها في دعم وتمكين رواد الأعمال، وتشجيع ثقافة الابتكار، بالاضافة إلى نشر الوعي بأهمية الابتكار والاستدامة في إدارة الموارد المائية. 
+وتتضمن مشاركة الهيئة مجموعةً من الأنشطة التفاعلية، وتشمل عروضًا توضيحية وورش عمل يقدمها خبراء القطاع؛ لإبراز جهودها في دعم وتمكين رواد الأعمال، وتشجيع ثقافة الابتكار، بالاضافة إلى نشر الوعي بأهمية الابتكار والاستدامة في إدارة الموارد المائية.
       </p>
       <br/>
       <p>
@@ -2548,11 +2548,38 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       </br>
       `,
     },
+    {
+      id: 40,
+      shortTitle: 'Water Sector Boosts Production',
+      shortTitleAr: 'منظومة المياه تزيد الإنتاج',
+      title:
+        'Water Sector Increases Water Production Capacity in Al-Majma’ah by Over 62%',
+      titleAr:
+        'منظومة المياه تزيد من قدراتها الإنتاجية للمياه بمحافظة المجمعة بأكثر من 62%',
+      imageUrl: '../../assets/images/news/news-40.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'November 10, 2024',
+      date: this.en == 'ar' ? '10 نوفمبر 2024م' : 'November 10, 2024',
+      readTime: this.en == 'ar' ? 'دقيقتان للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-40.webp',
+      content: `<p>Continuing its efforts to meet customer demand for desalinated water efficiently and reliably through a range of innovative initiatives that maximize existing assets without increasing capital costs, and utilizing the sector’s national capabilities, the water production teams at the Al-Majma’ah purification plant have successfully achieved a 62% increase in production from the same operational assets. This increase raises the plant’s total production to 13,000 cubic meters per day—an addition of 5,000 cubic meters per day—ensuring sustainable water resource use and enhancing water services in the region.</p>
+            </br>
+            <p>This achievement is part of a series of engineering solutions developed by qualified national talents within the water sector, implementing and maintaining these systems and providing the best operational practices to improve efficiency and elevate service quality across the entire supply chain. This aligns with the National Water Strategy, supply and demand plans, and aims to ensure round-the-clock water availability for beneficiaries across the Kingdom.</p>
+            `,
+      contentAr: `
+            <p>استمراراً لجهود منظومة المياه في تلبية احتياجات عملائها من المياه المحلاة بكفاءة وموثوقية، بعدد من المبادرات المبتكرة، تعظم الاستفادة من الأصول القائمة، بدون زيادة في التكاليف الرأس مالية؛ والاستعانة بالقدرات الوطنية التي يمتلكها القطاع، نجحت الفرق الفنية في منظومة الإنتاج بمحطة تنقية المجمعة التابعة لتحلية المياه في تحقيق زيادة في الإنتاج من نفس الأصول العاملة، وبنسبة زيادة تصل إلى 62%، ليبلغ إجمالي ما تنتجه المحطة إلى 13 ألف متر مكعب يومياً؛ بزيادة تقدر بـ5 ألاف متر مكعب يومياً، وضمان الاستفادة المستدامة من الموارد المائية، والارتقاء بمستوى خدمات المياه في المنطقة.</p>
+            </br>
+            <p>يأتي هذا الإنجاز امتداداً للحلول الهندسية التي ابتكرتها منظومة المياه بكوادر وطنية مؤهلة؛ لتنفيذ وتشغيل وصيانة هذه المنظومات، وتقديم أفضل الحلول والممارسات التشغيلية التي تُسهم في رفع الكفاءة والارتقاء بالخدمات المقدمة في كامل سلسلة الإمداد، وفق الاستراتيجية الوطنية للمياه، وخطط العرض والطلب، وضمان توافر المياه على مدار الساعة للمستفيدين في كل أنحاء المملكة.</p>
+            `,
+    },
 
     // Add other news items as needed
   ];
 
-  constructor(private sanitizer: DomSanitizer) { }
+  constructor(private sanitizer: DomSanitizer) {}
 
   sanitizeUrl(url: string): SafeUrl {
     return this.sanitizer.bypassSecurityTrustUrl(url);
@@ -2595,9 +2622,5 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     // Create a copy of the newsItems array, sort by date
     const sortedNews = [...this.newsItems].sort(this.compareDates);
     return of(sortedNews);
-  }
-
-  getAllNewsData(): NewsItem[] {
-    return this.newsItems;
   }
 }

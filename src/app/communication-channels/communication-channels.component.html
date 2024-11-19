@@ -1,0 +1,42 @@
+<app-dga-page-container [language]="language" [isBodyOverlapped]="true" [previousRoutes]="previousRoutes"
+  [pageName]="pageName">
+  <section>
+    <div class="w-full">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 ">
+        <ng-container *ngFor="let item of contactInfo; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="100 * i + 300" data-aos-easing="ease-in-out"
+            class="p-5 flex flex-col items-center gap-4 relative">
+            <div *ngIf="![0, 2].includes(i)" class="hidden lg:block absolute top-[30%] {{
+                language == 'en' ? '-left-[2%]' : '-right-[2%]'
+              }} w-[4px] h-[62px] bg-[var(--dga-green-border-color)] rounded"></div>
+            <!-- Icon -->
+            <img [src]="item.icon" [alt]="item.title[language]" class="w-[35px] h-[35px]" />
+
+            <!-- Title -->
+            <h1
+              class="text-center text-[var(--dga-green-text-color)] text-base md:text-lg font-bold leading-4 md:leading-7">
+              {{ item.title[language] }}
+            </h1>
+
+            <!-- Content -->
+            <a heef="" *ngIf="item.content"
+              class="text-center text-[15px] md:text-[18px] font-medium leading-7 hover:underline hover:text-[var(--dga-green-text-color)] "
+              [class.cursor-pointer]="item.action" (click)="
+                item.action &&
+                  performAction(item.action, item.content[language])
+              ">
+              {{ item.content[language] }}
+            </a>
+
+            <!-- Link -->
+            <div *ngIf="item.link" class="text-center leading-7">
+              <a [href]="item.link.url" class="text-[15px] md:text-[18px] font-medium hover:underline">
+                {{ item.link.title[language] }}
+              </a>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

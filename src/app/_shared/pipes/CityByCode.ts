@@ -7,7 +7,7 @@ export interface SaudiCity {
 }
 @Pipe({
     name: 'cityByCode',
-    standalone: false,
+    standalone: true,
 })
 export class CityByCodePipe implements PipeTransform {
     allCities: SaudiCity[] = [

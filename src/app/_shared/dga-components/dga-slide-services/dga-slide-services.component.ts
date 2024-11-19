@@ -3,6 +3,7 @@ import { EServicesService } from '../../EServices.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from "../dga-button/dga-button.component";
+import { DgaCardServiceComponent } from '../dga-card-service/dga-card-service.component';
 import { register } from 'swiper/element/bundle';
 
 register();
@@ -12,7 +13,7 @@ register();
   templateUrl: './dga-slide-services.component.html',
   styleUrls: ['./dga-slide-services.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaButtonComponent],
+  imports: [CommonModule, RouterModule, DgaButtonComponent, DgaCardServiceComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DgaSlideServicesComponent {

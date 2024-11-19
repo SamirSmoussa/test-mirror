@@ -81,7 +81,7 @@ async function generateSitemap(hostname) {
 }
 
 const run = async () => {
-  const port = process.env.PORT || 4000;
+  const port = process.env.PORT || 4200;
 
   const appAr = await getTranslatedServer("ar");
   const appEn = await getTranslatedServer("en");

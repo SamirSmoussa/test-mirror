@@ -1,0 +1,143 @@
+<!-- Header Section -->
+<div
+  class="h-[100vh] lg:h-[80vh] flex items-center bg-cover bg-no-repeat bg-center"
+  [ngStyle]="{
+    'background-image':
+      'linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), linear-gradient(180deg, rgba(12, 25, 117, 0.00) 0%, rgba(13, 23, 92, 0.80) 69.96%, #0E1651 100%), url(\'assets/images/board-of-directors header.png\')'
+  }"
+>
+  <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-0">
+    <div class="ps-12 py-12 md:py-24 lg:py-[233.5px]">
+      <div class="max-w-[742px]">
+        <div class="inline-block py-4 border-t-8 border-[#07ddb9]">
+          <h1
+            class="text-white text-2xl md:text-[32px] font-bold leading-[1.8]"
+          >
+            {{ en === "ar" ? "مجلس الإدارة" : "Board of Directors" }}
+          </h1>
+        </div>
+        <app-content
+        >
+        <div
+        data-aos="fade-up"
+          data-aos-duration=" 300"
+          data-aos-easing="ease-in-out"
+        
+    >
+          {{
+            en === "ar"
+              ? "يضم مجلس إدارة هيئة المياه نخبة من القادة والخبراء الذين يعملون على تطوير البنية التحتية وتعزيز استدامة الموارد في المملكة. حيث يركز على تحسين خدمات المياه والنقل من خلال سياسات مبتكرة واستراتيجيات مستدامة لدعم النمو الاقتصادي ورفاهية المجتمع."
+              : "The Water Authority Board of Directors includes a select group of leaders and experts working to develop infrastructure and enhance resource sustainability in the Kingdom. It focuses on improving water and transport services through innovative policies and sustainable strategies to support economic growth and community well-being."
+          }}
+        
+        </div>
+        </app-content>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="h-[820px] lg:h-[770px] relative bg-white">
+  <div class="m-auto text-center w-full mt-[50px]">
+    <div
+      class="px-9 py-5 border-t-8 border-[#07ddb9] flex-col justify-center items-center gap-4 inline-flex"
+    >
+      <div class="text-[#0074ff] text-[40px] font-bold leading-[84.51px]">
+        {{ en === "ar" ? "مجـــلس الإدارة" : "Board of Directors" }}
+      </div>
+    </div>
+  </div>
+  <div
+    class="m-auto text-center w-full mt-[50px] sm:mt-[75px] lg:mt-[100px] relative px-4 sm:px-8 lg:px-0"
+  >
+    <div
+      class="flex flex-col lg:flex-row-reverse justify-end items-center gap-8 lg:gap-[50px] max-w-[1128px] mx-auto"
+    >
+      <div
+        class="order-2 lg:order-1 w-full lg:w-[744px] flex-col justify-start items-start gap-7 inline-flex"
+      >
+        <div
+          class="w-full px-6 bg-[#07ddb9]/10 border-s-8 border-[#07ddb9] justify-center items-center gap-2.5 inline-flex"
+        >
+          <div
+            class="text-[#0074ff] text-lg lg:text-[32px] font-bold leading-tight lg:leading-[57.62px] text-start py-2"
+          >
+            {{ en === "ar" ? chairman.nameAr : chairman.name }}
+          </div>
+        </div>
+        <div
+          class="self-stretch text-justify text-[#2f2f2f] text-base sm:text-lg lg:text-[22px] font-normal leading-relaxed lg:leading-10"
+        >
+          {{ en === "ar" ? chairman.descriptionAr : chairman.description }}
+        </div>
+      </div>
+      <div
+        class="mt-9 lg:mt-0 order-1 lg:order-2 w-[334px] h-[264.09px] py-6 bg-[#0c1975] rounded-[21.75px] shadow-board-of-directors-shadow flex-col justify-end items-center gap-3 inline-flex"
+      >
+        <img
+          class="w-[292.06px] h-[279.21px] rounded-[20px]"
+          [src]="chairman.image"
+          alt="Chairman"
+        />
+        <div
+          class="self-stretch text-center text-white text-lg sm:text-xl lg:text-[22px] font-bold leading-tight lg:leading-10 px-3"
+        >
+          {{ en === "ar" ? chairman.titleAr : chairman.title }}
+        </div>
+        <div
+          class="self-stretch text-center text-white text-sm lg:text-base font-normal leading-[17.23px]"
+        >
+          {{ en === "ar" ? chairman.roleAr : chairman.role }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="w-[516px] h-[27px] bottom-0 absolute bg-[#0074ff] end-0"></div> -->
+  <div
+    class="w-1/2 sm:w-[516px] h-[27px] bottom-0 absolute bg-[#0074ff] end-0"
+  ></div>
+</div>
+
+<!-- Board members section -->
+<ng-container *ngFor="let chunk of [0, 3, 6]; let i = index">
+  <div class="bg-white w-full relative py-12 sm:py-16 lg:py-[144px]">
+    <div class="max-w-[1358px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-10"
+      >
+        <ng-container
+          *ngFor="let member of boardMembers.slice(chunk, chunk + 3)"
+        >
+          <div
+            class="w-full lg:w-[426px] h-auto lg:h-[515px] p-5 bg-white rounded-[20px] shadow-board-of-directors-shadow flex flex-col justify-start items-center gap-4 transition-colors duration-300 hover:bg-[#0c1975] group"
+          >
+            <img
+              class="w-40 h-40 sm:w-60 sm:h-60 rounded-full lg:rounded-[200px] object-cover"
+              [src]="member.image"
+              alt="Board Member"
+            />
+            <div
+              class="self-stretch text-center text-[#0074ff] text-xl font-bold leading-7 transition-colors duration-300 group-hover:text-[#07ddb9]"
+            >
+              {{ en === "ar" ? member.nameAr : member.name }}
+            </div>
+            <div
+              class="self-stretch text-center text-blue-dark text-base font-bold leading-7 transition-colors duration-300 group-hover:text-white"
+            >
+              {{ en === "ar" ? member.titleAr : member.title }}
+            </div>
+            <div
+              class="self-stretch text-center text-blue-dark text-base font-normal leading-7 transition-colors duration-300 group-hover:text-white"
+            >
+              {{ en === "ar" ? member.roleAr : member.role }}
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <div
+      class="w-1/2 sm:w-[516px] h-[27px] bottom-0 absolute bg-[#0074ff]"
+      [ngClass]="i % 2 === 0 ? 'start-0' : 'end-0'"
+    ></div>
+  </div>
+</ng-container>

@@ -1,0 +1,679 @@
+<div
+          class="lg:flex lg:ms-10 xl:gap-5 lg:gap-3 items-center relative top-2.5"
+        >
+          <!-- Dropdown Menu Desktop -->
+
+          <!-- عن الهيئة -->
+          <li appDropdown class="relative list-none" data-dropdown-type="mega">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "About the Authority" : "عن الهيئة" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute start-[00%] transform translate-x-[0px] bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[1000px] w-max"
+            >
+              <div
+                class="grid grid-cols-4 gap-20 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{ en == "en" ? "About the Authority" : "عن الهيئة" }}
+                    </span>
+                  </div>
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "About the Authority and Establishment"
+                            : "نبذة عن الهيئة والتأسيس"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{ en == "en" ? "Board of Directors" : "مجلس الإدارة" }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Organizational Structure"
+                            : "الهيكل التنظيمي"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{ en == "en" ? "Achievements" : "الإنجازات" }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{ en == "en" ? "Sustainability" : "الاستدامة" }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Regulations, Bylaws and Resolutions"
+                            : "الأنظمة واللوائح والقرارات"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{
+                        en == "en"
+                          ? "Water Sector Strategies"
+                          : "استراتيجيات قطاع المياه"
+                      }}
+                    </span>
+                  </div>
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Water Authority Strategy"
+                            : "استراتيجية هيئة المياه"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Water Authority Vision 2030"
+                            : "هيئة المياه ورؤية 2030"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "National Water Strategy"
+                            : "الاستراتيجية الوطنية للمياه"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{
+                        en == "en"
+                          ? "Water Authority and Society"
+                          : "هيئة المياه والمجتمع"
+                      }}
+                    </span>
+                  </div>
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Water Authority and Society"
+                            : "هيئة المياه والمجتمع"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{
+                        en == "en" ? "Affiliated Entities" : "الجهات التابعة"
+                      }}
+                    </span>
+                  </div>
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Water Technology and Innovation Research Center"
+                            : "مختبر ابتكار تقنيات المياه والأبحاث"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Saudi Water Academy"
+                            : "الأكاديمية السعودية للمياه"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- مركز المعلومات -->
+          <li appDropdown class="relative list-none">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "Information Center" : "مركز المعلومات" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute left-1/2 transform -translate-x-1/2 bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[500px] w-max"
+            >
+              <div
+                class="grid grid-cols-2 gap-16 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{ en == "en" ? "Information Center" : "مركز المعلومات" }}
+                    </span>
+                  </div>
+
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Research and Innovative Projects"
+                            : "الأبحاث والمشاريع الابتكارية"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Data Circulation Policy"
+                            : "سياسة تداول البيانات"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Digital Government Controls"
+                            : "ضوابط الحكومة الرقمية"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Artificial Intelligence"
+                            : "الذكاء الاصطناعي"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <div
+                    class="place-content-start md:place-content-center1 flex mb-1"
+                  >
+                    <div class="flex-shrink-0 h-[25px] w-1 bg-teal"></div>
+                    <span
+                      class="ms-[10px] text-[#0074FF] text-lg font-semibold"
+                    >
+                      {{ en == "en" ? "Open Data" : "البيانات المفتوحة" }}
+                    </span>
+                  </div>
+
+                  <ul class="list-disc-small ps-3">
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Browse Open Data"
+                            : "تصفح البيانات المفتوحة"
+                        }}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        [routerLink]="['/']"
+                        class="block py-2 hover:text-bright-navy-blue -ms-0"
+                      >
+                        {{
+                          en == "en"
+                            ? "Request Open Data"
+                            : "طلب البيانات المفتوحة"
+                        }}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- خدمات الهيئة -->
+          <li appDropdown class="relative list-none">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "SWA Services" : "خدمات الهيئة" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute left-1/2 transform -translate-x-1/2 bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[500px] w-max"
+            >
+              <div
+                class="grid grid-cols-2 gap-10 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Request for water services licensing"
+                          : "طلب ترخيص خدمات المياه"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Request an appointment to meet His Excellency the President"
+                          : "طلب موعد لمقابلة معالي الرئيس"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Complaints escalation service"
+                          : "خدمة تصعيد الشكاوى"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "All services" : "جميع الخدمات" }}
+                    </a>
+                  </li>
+                </ul>
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Service level agreement"
+                          : "اتفاقية مستوى الخدمة"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Statistics of all services"
+                          : "احصائية كافة الخدمات"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Services performance dashboard"
+                          : "لوحة قياس أداء الخدمات"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Government integration between the authority and government agencies"
+                          : "التكامل الحكومي بين الهيئة والجهات الحكومية"
+                      }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- منظومات قطاع المياه -->
+          <li appDropdown class="relative list-none">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "Water Sector System" : "منظومة قطاع المياه" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute left-1/2 transform -translate-x-1/2 bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[500px] w-max"
+            >
+              <div
+                class="grid grid-cols-2 gap-16 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Water Sector Governance"
+                          : "حوكمة قطاع المياه"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Water Production (Public, Private)"
+                          : "إنتاج المياه (العام ، الخاص)"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Water Transport and Technologies Company"
+                          : "شركة النقل وتقنيات المياه"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "National Water Company (NWC)"
+                          : "شركة المياه الوطنية (NWC)"
+                      }}
+                    </a>
+                  </li>
+                </ul>
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "General Irrigation Corporation"
+                          : "المؤسسة العامة للري"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Artificial Intelligence"
+                          : "الذكاء الاصطناعي"
+                      }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- المركز الاعلامي -->
+          <li appDropdown class="relative list-none">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "Media Center" : "المركز الاعلامي" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute left-1/2 transform -translate-x-1/2 bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[500px] w-max"
+            >
+              <div
+                class="grid grid-cols-2 gap-4 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Calendar, Conferences and Events"
+                          : "التقويم والمؤتمرات والفعاليات"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "Authority News" : "أخبار الهيئة" }}
+                    </a>
+                  </li>
+                </ul>
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Photo and Video Gallery"
+                          : "مكتبة الصور والفيديو"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "Visual Identity" : "الهوية البصرية" }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- تواصل معنا -->
+          <li appDropdown class="relative list-none">
+            <a class="nav-dropdown-toggle">
+              {{ en == "en" ? "Contact Us" : "تواصل معنا" }}
+              <i
+                class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
+              ></i>
+            </a>
+            <div
+              class="dropdown-menu hidden absolute left-1/2 transform -translate-x-1/2 bg-white shadow-nav-dropdown-md py-2 mt-2 rounded-md z-50 min-w-[150px] max-w-[500px] w-max"
+            >
+              <div
+                class="grid grid-cols-2 gap-4 py-4 px-6 text-start text-base font-medium text-[#6B6B6B]"
+              >
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en" ? "Communication Channels" : "قنوات التواصل"
+                      }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "Escalate Complaints" : "تصعيد الشكاوى" }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "FAQs" : "الأسئلة الشائعة" }}
+                    </a>
+                  </li>
+                </ul>
+                <ul class="list-disc-small ps-5">
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{ en == "en" ? "FAQs" : "الأسئلة الشائعة" }}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      [routerLink]="['/']"
+                      class="block py-2 hover:text-bright-navy-blue -ms-0"
+                    >
+                      {{
+                        en == "en"
+                          ? "Contact His Excellency the President"
+                          : "تواصل مع معالي الرئيس"
+                      }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </div>

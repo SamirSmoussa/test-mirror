@@ -1,0 +1,252 @@
+<!-- Video -->
+<app-video-banner [isBrowser]="isBrowser" [isSmallScreen]="isSmallScreen"
+    [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
+    [videoSrcSmall]="'https://swcc-cdn.swcc.gov.sa/1080X1920.mp4'" [Title]=" en == 'en'
+      ? ' Service Level Agreement'
+      : ' إتفاقية مستوى الخدمة' " [breadcrumbName]="en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية'"
+    [breadcrumbLink]="'/services'"></app-video-banner>
+
+<!-- Main Contant-->
+<div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-10 relative">
+    <!-- Table List -->
+    <div class="pt-0 py-7 sm:px-4 lg:px-0 relative -mt-20">
+        <div
+            class="w-full max-w-[1350px] mx-auto bg-white flex flex-col lg:flex-row justify-between items-center px-3 py-2 rounded-lg shadow-md">
+            <!-- Service Details -->
+            <div class="mx-auto max-w-2xl px-4 lg:py-10 sm:px-6 py-6 lg:max-w-6xl lg:px-8">
+                <section aria-labelledby="details-heading">
+                    <div class="mt-3 grid lg:grid-cols-12 sm:grid-cols-1 gap-y-3 lg:gap-x-8">
+                        <div class="lg:col-span-8 sm:col-span-12 ms-3 order-1">
+                            <div class="mb-8">
+                                <div class="flex flex-row items-center">
+                                    <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                                    <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">
+                                        {{en === "en" ? "Service Level Agreement" : "اتفاقية مستوى الخدمات"}}
+                                    </span>
+                                </div>
+                                <p class="text-base text-[--paragraph] mt-3 ps-6">
+                                    {{en === "en" ? ServiceLevelAgreement : ServiceLevelAgreementAr}}
+                                </p>
+                            </div>
+                            <div class="mb-8">
+                                <div class="flex flex-row items-center">
+                                    <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                                    <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">{{
+                                        en === "en"
+                                        ? "Privacy and confidentiality of information"
+                                        : "الخصوصية وسرية المعلومات"
+                                        }}</span>
+                                </div>
+                                <p class="text-base text-[--paragraph] mt-3 ps-6">
+                                    {{en === "en" ? PrivacyConfidentiality : PrivacyConfidentialityAr}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!--Table-->
+    <div class="bg-white justify-between items-center rounded-lg shadow-md" data-delay="">
+        <div class="mx-auto max-w-2xl px-4 lg:py-10 sm:px-6 py-6 lg:max-w-6xl lg:px-8">
+            <section aria-labelledby="details-heading">
+                <div class="mt-3 grid lg:grid-cols-12 sm:grid-cols-1 gap-y-3 lg:gap-x-8">
+                    <div class="lg:col-span-8 sm:col-span-12 ms-3 order-1">
+                        <div class="mb-8">
+                            <div class="flex flex-row items-center">
+                                <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                                <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">
+                                    {{en === "en" ? "Service Level Agreement Table" : "جدول اتفاقية مستوى الخدمات"}}
+                                </span>
+                            </div>
+                        </div>   
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="max-w-6xl lg:max-w-6xl lg:w-[1100px] border border-gray-200 bg-white rounded-lg shadow-md">
+                        <thead>
+                            <tr class="bg-[var(--DARK-BLUE)] lg:h-[73px] text-white text-center">
+                                <th class="px-4 py-3">{{en === "en" ? "Main Service" : "الخدمة الرئيسية"}}</th>
+                                <th class="px-4 py-3">{{en === "en" ? "Sub Service" : "الخدمة الفرعية"}}</th>
+                                <th class="px-4 py-3">{{en === "en" ? "Execution Time" : "وقت التنفيذ"}}</th>
+                                <th class="px-4 py-3">{{en === "en" ? "Service Availability" : "توافر الخدمة"}}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center text-gray-900">
+                            <tr>
+                                <td class="border px-4 py-2" rowspan="3">
+                                    {{en === "en" ? "Engineering Services and ProjectManagement" :
+                                    "الخدمات الهندسية وإدارة المشاريع"}}</td>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Engineering Consultations andDesigns" :
+                                    "طلب الاستشارات والتصاميم الهندسية"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Supervision and ProjectManagement"
+                                    : "طلب الإشراف وإدارة المشاريع"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Project Execution"
+                                    : "طلب تنفيذ المشاريع"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2" rowspan="4">
+                                    {{en === "en" ? "Operation and Maintenance Services"
+                                    : "خدمات التشغيل والصيانة"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "Request for Operation" : "طلب التشغيل"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Equipment Maintenance"
+                                    : "طلب صيانة المعدات"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Operation and Maintenance"
+                                    : "طلب التشغيل والصيانة"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Desalination Workshops"
+                                    : "طلب ورش التحلية"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2" rowspan="3">{{en === "en" ? "Research and Consulting Services"
+                                    : "الخدمات البحثية والاستشارية"}}</td>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Research Collaboration"
+                                    : "طلب تعاون بحثي"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">{{en === "en" ? "Request for Industrial Material Evaluation" :
+                                    "طلب تقييم المواد الصناعية"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Request for Consulting Studies"
+                                    : "طلب الدراسات الاستشارية"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2" rowspan="5">
+                                    {{en === "en" ? "Laboratories Services"
+                                    : "المعامل والمختبرات"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "Oil Analysis" : "تحاليل زيوت"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Water Analysis and Quality Control"
+                                    : "تحاليل مياه ومراقبة جودة المياه"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Raw Chemical Material Analysis"
+                                    : "تحاليل مواد كيميائية خام"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Transformer Oil Analysis"
+                                    : "تحاليل زيوت المحولات"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Cable Transformer Oil Analysis"
+                                    : "زيوت كابلات المحولات"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2" rowspan="3">{{en === "en" ? "Water and Energy Supply Solutions"
+                                    : "حلول إمدادات المياه والطاقة"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "Water Supply" : "امداد المياه"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">{{en === "en" ? "Energy Supply" : "امداد الطاقة"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">{{en === "en" ? "Mobile Units" : "الوحدات المتنقلة"}}</td>
+                                <td class="border px-4 py-2">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">{{en === "en" ? "Open Data Request" : "طلب بيانات مفتوحة"}}
+                                </td>
+                                <td class="border px-4 py-2 bg-gray-100">{{en === "en" ? "None" : "لا يوجد"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">10 {{en === "en" ? "days" : "أيام"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Inquiry About Previous Requests"
+                                    : "الاستعلام عن طلبات سابقة"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "None" : "لا يوجد"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "Immediate" : "فوري"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">{{en === "en" ? "Report Violations" : "الإبلاغ عن المخالفات"}}
+                                </td>
+                                <td class="border px-4 py-2 bg-gray-100">{{en === "en" ? "None" : "لا يوجد"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">{{en === "en" ? "Immediate" : "فوري"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">24/7</td>
+                            </tr>
+                            <tr class="bg-gray-100">
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Inquiry About Bank Guarantee"
+                                    : "الاستعلام عن ضمان بنكي"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "None" : "لا يوجد"}}</td>
+                                <td class="border px-4 py-2">{{en === "en" ? "Immediate" : "فوري"}}</td>
+                                <td class="border px-4 py-2">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="border px-4 py-2">
+                                    {{en === "en" ? "Compensation for Real Estate Conflicting with the Corporation's Assets"
+                                    : "خدمة تعويض عن العقارات المتعارضة مع أصول المؤسسة"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">{{en === "en" ? "None" : "لا يوجد"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">30 {{en === "en" ? "days" : "يوم"}}</td>
+                                <td class="border px-4 py-2 bg-gray-100">24/7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        
+    </div>
+
+</div>

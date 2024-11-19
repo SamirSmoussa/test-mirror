@@ -1,0 +1,261 @@
+<app-page-container [language]="language" [headerContent]="headerContent" [previousRoutes]="previousRoutes"
+  [pageName]="pageName" [isBodyOverlapped]="true">
+
+
+  <section>
+    <form [formGroup]="calcForm" (ngSubmit)="onSubmit()" action=""
+      class="w-full max-w-[1440px] mx-auto px-1 md:px-1 lg:px-0 relative">
+
+      <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Customer category -->
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "فئة العميل" : "Customer category" }}
+          </h2>
+          <div class="flex flex-col gap-2">
+            <label class="cursor-pointer flex w-fit gap-2 items-center " *ngFor="let category of CustomerCategory"
+              [for]="category.en">
+              <input (change)="selectCategory(category.value)" type="radio" name="category" [id]="category.en"
+                [value]="category.value" formControlName="category" class="" />
+              <h1 class="text-[#2F2B3D]">
+                {{ language === "ar" ? category.ar : category.en }}
+              </h1>
+            </label>
+          </div>
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('category')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+
+        <!-- Meter size -->
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "حجم العداد (مم)" : "Meter size (mm)" }}
+          </h2>
+          <div class="flex flex-col gap-2">
+            <label class="cursor-pointer flex w-fit gap-2 items-center " *ngFor="let size of MeterSize" [for]="size.en">
+              <input type="radio" name="meterSize" [id]="size.en" [value]="size.value" formControlName="meterSize"
+                class="" />
+              <span class="text-[#2F2B3D]">
+                {{ language === "ar" ? size.ar : size.en }}
+              </span>
+            </label>
+          </div>
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('meterSize')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+
+        <!-- Number of units -->
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "عدد الوحدات" : "Number of units" }}
+          </h2>
+          <div class="flex flex-col gap-2">
+
+            <label class="cursor-pointer flex w-fit gap-2 items-center " *ngFor="let unit of UnitsOptions"
+              [for]="unit.en">
+              <input (change)="enterUnit = false" type="radio" name="units" [id]="unit.en" [value]="unit.value"
+                formControlName="units" class="" />
+              <span class="text-[#2F2B3D]">
+                {{ language === "ar" ? unit.ar : unit.en }}
+              </span>
+            </label>
+
+            <!-- enter number of units -->
+            <label for="more" class="cursor-pointer flex w-fit gap-2 items-center "
+              *ngIf="calcForm.value.category !== 'Non-Residential' && calcForm.value.category !== 'Governmental'">
+              <input type="radio" name="units" value="more" id="more" (change)="enterUnit = true" />
+              <span class="text-[#2F2B3D]">
+                {{ language === "ar" ? ' أدخل عدد الوحدات' : 'Enter number of units' }}
+              </span>
+            </label>
+
+            <input *ngIf="enterUnit" type="number"
+              class="w-full md:w-2/3 h-8 rounded-md border-[1px] border-[#BEBEBE] placeholder:text-[12px]"
+              [placeholder]="language === 'ar' ? 'ادخل عدد الوحدات' : 'Enter number of units'" min="0"
+              formControlName="units" />
+          </div>
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('units')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+
+        <!-- Wastewater Connection: -->
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "هل لديك وصلة صرف صحي؟" : "Do you have a wastewater connection ?" }}
+          </h2>
+          <div class="flex flex-col gap-2">
+            <label class="cursor-pointer flex w-fit gap-2 items-center "
+              *ngFor="let item of wastewaterConnectionOptions" [for]="item.en">
+              <input type="radio" name="Connection" [id]="item.en" [value]="item.value" formControlName="Connection"
+                class="" />
+              <span class="text-[#2F2B3D]">
+                {{ language === "ar" ? item.ar : item.en }}
+              </span>
+            </label>
+          </div>
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('Connection')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+
+      </div>
+
+      <div class="w-full grid grid-cols-1 md:grid-cols-2  gap-6 mt-14">
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "دورة الفوترة (أيام)" : "Billing cycle (days)" }}
+          </h2>
+
+          <input type="number" name="BillingCycle" id=""
+            class="w-full md:w-1/2 h-8 rounded-md border-[1px] border-[#BEBEBE] placeholder:text-[12px]"
+            [placeholder]="language === 'ar' ? 'ادخل عدد دورة الفوترة' : 'Enter billing cycle'" min="0"
+            formControlName="BillingCycle" />
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('BillingCycle')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-semibold text-xl leading-6 text-[#1971E5] mb-4">
+            {{ language === "ar" ? "استهلاك المياه (م³)" : "Water consumption (m³)" }}
+          </h2>
+
+          <input type="number" name="WaterConsumption" id=""
+            class="w-full md:w-1/2 h-8 rounded-md border-[1px] border-[#BEBEBE] placeholder:text-[12px]"
+            [placeholder]="language === 'ar' ? 'ادخل عدد استهلاك المياه' : 'Enter water consumption'" min="0"
+            formControlName="WaterConsumption" />
+          <p class="text-red-500 text-[12px] mt-2" *ngIf="calcForm.get('WaterConsumption')?.invalid && submitForm  ">
+            {{ language === "ar" ? "هذا الحقل مطلوب" : "This field is required" }}
+          </p>
+        </div>
+      </div>
+
+      <div class="w-full flex gap-2">
+
+        <button type="submit"
+          class="w-full h-14 mt-24 shadow-md bg-[#1971E5] hover:bg-[#0F52B5] border border-[#0F52B5] text-white font-bold py-2 px-4 rounded-md transition-all ease-in-out duration-300">{{
+          language === "ar" ? "احسب الفاتورة" : "Calculate bill" }}</button>
+        <button type="button" (click)="clear()" [@inOutAnimation]
+          class="w-full md:w-[150px] h-14 mt-24 bg-Bright_Gray-Normal text-black font-bold py-2 px-4 rounded-md">{{
+          language
+          ===
+          "ar" ?
+          "إعادة تعيين" : "Reset" }}</button>
+      </div>
+
+
+    </form>
+
+
+  </section>
+
+  <!-- Result Section -->
+  <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+    <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+  </div>
+
+  <section *ngIf="result && !showLogo" class=" w-full max-w-[1440px] mx-auto px-1 md:px-1 lg:px-0 mt-10 bg-white "
+    [@inOutAnimation]>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full table-auto border-collapse border border-gray-300 hidden md:table">
+        <thead>
+          <tr class="bg-Bright_Gray-Normal text-black md:text-wrap xl:text-nowrap">
+            <th class="px-4 py-2 border-e border-gray-300 text-center">{{ language === 'ar' ? 'معلومات الفاتورة' : 'Bill
+              Information' }}</th>
+
+            <th class="px-4 py-2 border-e border-gray-300 text-center">{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة'
+              : 'Before VAT' }} <p class="text-xs">{{language === 'ar' ? '(ريال سعودي)' : '(SAR)'}}</p>
+            </th>
+
+            <th class="px-4 py-2 border-e border-gray-300 text-center">{{ language === 'ar' ? 'ضريبة القيمة المضافة'
+              : 'VAT' }}</th>
+
+            <th class="px-4 py-2 border-e border-gray-300 text-center">{{ language === 'ar' ? 'قيمة ضريبة
+              القيمةالمضافة': 'VAT Value'}} <p class="text-xs">{{language === 'ar' ? '(ريال سعودي)' : '(SAR)'}}</p>
+            </th>
+
+            <th class="px-4 py-2 text-center">{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' : 'After
+              VAT' }} <p class="text-xs">{{language === 'ar' ? '(ريال سعودي)' : '(SAR)'}}</p>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let bill of bills; let i = index" class="border-b border-gray-300"
+            [ngClass]="i == bills.length - 1 ? 'bg-[#1971E5] text-white' : ''">
+            <td class="px-4 py-2 border-e border-gray-300 text-center">{{ en === 'en' ? bill?.nameEn : bill?.nameAr }}
+            </td>
+            <td class="px-4 py-2 border-e border-gray-300 text-center">{{bill.beforeVAT | number}}</td>
+            <td class="px-4 py-2 border-e border-gray-300 text-center">{{bill.vat}}</td>
+            <td class="px-4 py-2 border-e border-gray-300 text-center">{{bill.vatValue | number}}</td>
+            <td class="px-4 py-2 text-center">{{bill.afterVAT | number}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Mobile Version (Stacked) -->
+      <div class="block md:hidden">
+        <h3 class="text-lg font-semibold mb-4 text-[#1971E5]">{{ language === 'ar' ? 'معلومات الفاتورة' : 'Bill
+          Information' }}</h3>
+        <div *ngFor="let bill of bills; let i = index" class="border border-gray-300 mb-4 rounded-md " [ngStyle]="{
+                'box-shadow':
+                'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px'
+              }">
+          <div class="bg-Bright_Gray-Normal text-black p-2 font-bold text-sm md:text-base"
+            [ngClass]="i == bills.length - 1 ? 'bg-[#1971E5] text-white' : ''">
+            {{ language === 'en' ? bill?.nameEn : bill?.nameAr }}
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed  ">
+            <span>{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة' : 'Before VAT' }}</span>
+            <span>{{bill.beforeVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR' }}</span>
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed bg-gray-50">
+            <span>{{ language === 'ar' ? 'ضريبة القيمة المضافة (%)' : 'VAT (%)' }}</span>
+            <span>{{bill.vat}}</span>
+
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed ">
+            <span>{{ language === 'ar' ? 'قيمة ضريبة القيمة المضافة' : 'VAT Value' }}</span>
+            <span>{{bill.vatValue | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
+
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed bg-gray-50 ">
+            <span>{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' : 'After VAT' }}</span>
+            <span>{{bill.afterVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <div class="flex flex-col md:flex-row gap-4 items-center mt-6 justify-center">
+      <div class="flex flex-col gap-1 justify-center items-center">
+        <h3 class="text-2xl lg:text-3xl font-bold text-[#1971E5] text-center">
+          {{ language === 'ar' ? 'استهلاكك للمياه يعادل' : 'Your water consumption is equivalent to' }}
+        </h3>
+        <h3 class="text-3xl font-bold text-[#07ddb9]"> {{(calcForm.value.WaterConsumption / 18).toFixed(2) | number}}
+          {{language === 'ar' ?
+          'صهريج' : 'Tanker'}}</h3>
+      </div>
+
+      <div class="w-[200px] flex flex-col items-center justify-center">
+        <img src="../../assets/images/tanker.svg" alt="tanker">
+        <p class="text-[12px] mt-2">
+          {{ language === 'ar' ? 'صهريج بسعة 18 م³' : 'Tanker with capacity of 18 m³' }}</p>
+
+      </div>
+
+    </div>
+
+
+  </section>
+
+
+</app-page-container>

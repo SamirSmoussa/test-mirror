@@ -1,0 +1,76 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <div class="bg-neutral-50">
+    <div
+      class="pt-8 md:pt-[120px] pb-8 md:pb-20 flex flex-col justify-center gap-16 mx-auto max-w-[1500px] px-4 sm:px-4 lg:px-20">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1 max-w-full md:max-w-[724px]">
+          <div
+            class="text-Bright_Navy_Blue-Normal text-xl md:text-[32px] font-bold leading-8 md:leading-10 aos-init aos-animate mb-4"
+            data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{
+            en == "en"
+            ? "Saudi Water Authority & Saudi Vision 2030"
+            : "الهيئة السعودية للمياه ورؤية السعودية 2030"
+            }}
+          </div>
+          <app-content>
+            <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+              {{ vision }}
+            </div>
+          </app-content>
+        </div>
+
+        <div class="w-full md:w-[303px] h-auto flex justify-center items-center mt-4 md:mt-0 aos-init aos-animate"
+          data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out" style="margin: auto">
+          <div class="w-full md:w-[303px] px-10 h-auto relative">
+            <img src="../../assets/images/vision/vision-img.png"
+              [alt]="language === 'en' ? ' Vision logo' : 'شعار الرؤية '" loading="lazy"
+              class="w-full h-full object-cover transition duration-500 ease-in-out scale-105 lg:group-hover:scale-100" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#e8f1fc]">
+    <div class="mx-auto max-w-[1500px] px-4 sm:px-4 lg:px-20 pt-8 md:pt-[120px] pb-8 md:pb-20">
+      <div class="self-stretch items-center inline-flex gap-4 mb-[5rem]">
+        <div class="ps-2 text-right text-[#1971e5] md:text-[32px] font-bold leading-10 aos-init aos-animate"
+          data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+          <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+          {{
+          en == "en"
+          ? "The Saudi Water Authority aligns with Saudi Vision 2030 in several key areas"
+          : "تواكب الهيئة رؤية السعودية 2030 في عدة محاور رئيسية"
+          }}
+        </div>
+      </div>
+      <!-- عرض البطاقات الجديدة -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div *ngFor="let card of cards"
+          class="relative p-4 bg-white shadow-lg rounded-lg transition-transform transform hover:scale-105 overflow-hidden">
+
+          <!-- تعديل حجم الصورة -->
+          <img [src]="card.img" alt="{{ en == 'en' ? card.titleEn : card.titleAr }}"
+            class="w-[185.786px] h-[70px] mb-4 object-contain" />
+
+          <!-- عنوان البطاقة -->
+          <h3 class="text-[#1971e5] text-lg font-bold mb-2">{{ en == 'en' ? card.titleEn : card.titleAr }}</h3>
+
+          <!-- محتوى البطاقة -->
+          <p class="mb-16 text-gray-700">{{ en == 'en' ? card.contentEn : card.contentAr }}</p>
+
+          <!-- إضافة الصورة كخلفية في الزاوية اليسرى -->
+          <img src="assets/images/vision/Vector.svg" alt="Logo" class="absolute left-0 bottom-0 w-1/2 h-auto">
+
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+
+
+</app-page-container>

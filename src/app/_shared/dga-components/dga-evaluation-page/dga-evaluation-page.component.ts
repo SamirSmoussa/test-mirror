@@ -41,14 +41,12 @@ export class DgaEvaluationPageComponent implements OnInit {
   ngOnInit(): void {
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
+      this.getUserIp();
 
-    }
-
-    this.getUserIp();
-
-    if (environment.production || environment.staging) {
-      this.getReasons();
-      this.getEvaluationCounts();
+      if (environment.production || environment.staging) {
+        this.getReasons();
+        this.getEvaluationCounts();
+      }
     }
   }
 

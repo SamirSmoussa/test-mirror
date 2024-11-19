@@ -1,0 +1,53 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- Message Section-->
+  <section class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+    <div class="flex flex-col lg:flex-row items-center gap-x-10">
+      <div class="grow">
+        <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+          {{ message[language] }}
+        </p>
+
+        <app-content>
+          <div data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="text-2xl text-[#6B6B6B] leading-relaxed mb-8 lg:text-justify">
+            {{ messageArticle[language] }}
+          </div>
+        </app-content>
+      </div>
+      <div data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+        <div class="relative w-full lg:w-[30rem] h-[348px] overflow-hidden rounded-xl shadow-3xl">
+          <img src="/assets/images/sustainability/img1.webp" class="object-cover object-center h-full" alt=""
+            srcset="" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Strategic Objectives Section -->
+  <section class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative bg-[#FAFAFA]">
+    <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+      class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+      {{ strategicObjectivesTitle[language] }}
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-y-[32px] lg:gap-y-[64px] gap-x-[24px] p-6">
+      <ng-container *ngFor="let objective of strategicObjectives; let i = index">
+        <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
+          class="grow basis-full md:basis-[45%] lg:basis-[30%] bg-white shadow-md rounded-lg px-[32px] py-[16px] hover:bg-[#FCFCFC]"
+          [ngStyle]="{
+            'box-shadow':
+              '0px 1.41px 2.82px 0px rgba(16, 24, 40, 0.06), 0px 1.41px 4.23px 0px rgba(16, 24, 40, 0.1)'
+          }">
+          <div
+            class="w-[62px] h-[4px] bg-[#1AD9C7] rounded mx-auto mt-[15px] md:mt-[30px] lg:mt-[64px] mb-[15px] lg:mb-[20px] lg:mb-[32px]">
+          </div>
+          <p class="text-[15x] md:text-[20px] lg:text-[24px] text-[#535353] font-normal text-center leading-relaxed">
+            {{ objective[language] }}
+          </p>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</app-page-container>
