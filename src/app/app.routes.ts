@@ -43,6 +43,7 @@ import { SearchResultsComponent } from './search-results/search-results.componen
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
+  { path: '/', component: DgaHomeComponent, pathMatch: 'full' },
   { path: 'home', component: DgaHomeComponent },
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },

@@ -98,14 +98,42 @@ export function app(lang: string): express.Express {
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
 
+  // server.use((req:CustomRequest, res, next) => {
+  //   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  //   const path = req.url.split('?')[0].replace(/\/$/, '');
+  //   const slashCount = (path.match(/\//g) || []).length;
+    
+  //   if (path.startsWith('/') && slashCount === 1) {
+  //     console.log("yes");
+  //     next(); // Continue to static file handler
+  //   } else {
+  //     console.log("Skip")
+  //     req.skipStatic = true;
+  //     next();
+  //   }
+  // });
+
   // Serve static files from /browser
   server.get(
     '**',
     express.static(browserDistFolder, {
       maxAge: '1y',
       index: 'index.html',
+      // fallthrough: true
     })
   );
+
+  // server.use((req: CustomRequest, res, next) => {
+  //   if (!req.skipStatic) {
+  //     console.log("middleware")
+  //     express.static(browserDistFolder, {
+  //       maxAge: '1y',
+  //       index: 'index.html'
+  //     })(req, res, next);
+  //   } else {
+  //     next();
+  //   }
+  // });
 
   async function generateSearchIndex() {
     searchFlag = true;
@@ -441,8 +469,9 @@ export function app(lang: string): express.Express {
       next();
     });
   // Handle all other routes using Angular engine
-  server.get('*', (req, res, next) => {
+  server.get('**', (req, res, next) => {
     const { protocol, originalUrl, baseUrl, headers } = req;
+    console.log(req.url);
     let fullUrl = `${protocol}://${headers.host}${originalUrl}`;
     let switchFullUrl = fullUrl; // Initialize with the same URL
 
@@ -480,7 +509,8 @@ export function app(lang: string): express.Express {
         bootstrap,
         inlineCriticalCss: false, // Disable inline critical CSS  50% -> Unmatched selector: %
         documentFilePath: indexHtml,
-        url: fullUrl,
+        // url: fullUrl,
+        url: req.url,
         publicPath: browserDistFolder,
         providers: [
           // { provide: APP_BASE_HREF, useValue: baseUrl },
