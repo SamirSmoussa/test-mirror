@@ -100,40 +100,17 @@ export function app(lang: string): express.Express {
 
   // server.use((req:CustomRequest, res, next) => {
   //   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
-  //   const path = req.url.split('?')[0].replace(/\/$/, '');
-  //   const slashCount = (path.match(/\//g) || []).length;
-    
-  //   if (path.startsWith('/') && slashCount === 1) {
-  //     console.log("yes");
-  //     next(); // Continue to static file handler
-  //   } else {
-  //     console.log("Skip")
-  //     req.skipStatic = true;
-  //     next();
-  //   }
   // });
 
   // Serve static files from /browser
-  server.get(
-    '**',
-    express.static(browserDistFolder, {
-      maxAge: '1y',
-      index: 'index.html',
-      // fallthrough: true
-    })
-  );
-
-  // server.use((req: CustomRequest, res, next) => {
-  //   if (!req.skipStatic) {
-  //     console.log("middleware")
-  //     express.static(browserDistFolder, {
-  //       maxAge: '1y',
-  //       index: 'index.html'
-  //     })(req, res, next);
-  //   } else {
-  //     next();
-  //   }
-  // });
+  // server.get(
+  //   '**',
+  //   express.static(browserDistFolder, {
+  //     maxAge: 0,
+  //     index: 'index.html',
+  //     // fallthrough: true
+  //   })
+  // );
 
   async function generateSearchIndex() {
     searchFlag = true;

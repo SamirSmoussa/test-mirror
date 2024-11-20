@@ -4,7 +4,8 @@ export const environment = {
   production: false,
   staging: true,
   apiUrl: 'https://e-services-swa-api.atit.sa',
-  url: 'https://tst.swa.gov.sa',
+  // url: 'https://tst.swa.gov.sa',
+  url: 'https://swa-dga.atit.sa',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   //Search
@@ -12,8 +13,10 @@ export const environment = {
   // searchUrl: 'https://tst.swa.gov.sa',
   // indexUrl: 'https://swa.atit.sa',
   // searchUrl: 'https://swa.atit.sa',
-  indexUrl: 'http://localhost:4200',
-  searchUrl: 'http://localhost:4200',
+  indexUrl: 'https://swa-dga.atit.sa',
+  searchUrl: 'https://swa-dga.atit.sa',
+  // indexUrl: 'http://localhost:4200',
+  // searchUrl: 'http://localhost:4200',
 
   //Botpress chatbot (Staging - tst.swa.gov.sa)
   clientId: '7d0670e0-7e5a-4188-9108-149675297565',
