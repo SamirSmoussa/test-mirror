@@ -40,12 +40,11 @@ export class InputsComponent {
     }
   }
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit() {
     this.initializeForm();
     this.form.valueChanges.subscribe(() => {
-      console.log('Form Dirty:', this.form.dirty); // Check if changes set the form to dirty
     });
   }
 

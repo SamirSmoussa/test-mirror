@@ -1,0 +1,129 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <section class="bg-[#FAFAFA]">
+    <!-- chairman section  -->
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pt-32 lg:pt-[200px] pb-[32px] lg:pb-[64px] relative">
+      <div class="flex flex-col xl:flex-row items-center gap-8 lg:gap-[50px] w-full">
+        <!-- image with title -->
+        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="mt-9 xl:mt-0 w-full xl:w-[33%] h-[264.09px] py-6 bg-[#EDEDED] rounded-2xl flex-col justify-end items-center gap-3 inline-flex">
+          <img class="w-[240px] h-[240px] md:h-[279.21px] md:w-[292px] rounded-[20px]" [src]="chairman.image"
+            alt="Chairman" />
+          <h1
+            class="self-stretch text-center text-[var(--dga-green-text-color)]  text-[24px] font-bold leading-tight lg:leading-10 px-3">
+            {{ language === "ar" ? chairman.titleAr : chairman.title }}
+          </h1>
+          <p
+            class="self-stretch text-center text-[16px] text-[var(--dga-black-text-color)] font-normal leading-[17.23px]">
+            {{ language === "ar" ? chairman.roleAr : chairman.role }}
+          </p>
+        </div>
+
+        <!-- title  and details -->
+        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="flex-col justify-center items-center gap-4 inline-flex w-full xl:w-[70%]">
+          <div class="w-full  items-start justify-start gap-2.5 inline-flex">
+
+            <h3 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ language === "ar" ? chairman.nameAr : chairman.name }}
+            </h3>
+
+          </div>
+          <p class="self-stretch  text-start dga-text-title-desc ">
+            {{
+            language === "ar" ? chairman.descriptionAr : chairman.description
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Board members section -->
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pb-10 lg:pb-10 relative">
+      <div class="grid gap-8 xl:gap-10 w-full mx-auto grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+        <ng-container *ngFor="let member of boardMembers; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
+            class="p-5 rounded-2xl dga-shadow-sm flex flex-col justify-start items-center gap-4  border-2 border-transparent bg-white hover:border-[#161b26] transition-all ease-linear duration-300">
+            <!-- member image -->
+            <img class="w-[200px] h-[200px] rounded-full object-cover" [src]="member.image"
+              [alt]="member.name[language]" />
+            <!-- member name -->
+
+            <h3 class="self-stretch text-center text-[var(--dga-green-text-color)] dga-text-20 font-bold">
+              {{ member.name[language] }}
+            </h3>
+            <!-- member title -->
+            <h4 class="self-stretch text-center text-[16px] font-bold text-[var(--dga-black-text-color)]">
+              {{ member.title[language] }}
+            </h4>
+            <!-- member role -->
+            <p class="self-stretch text-center  dga-text-title-desc">
+              {{ member.role[language] }}
+            </p>
+            <!-- member biography link -->
+            <div class="grow"></div>
+
+            <button
+              class="justify-self-end flex flex-row items-center  bg-[#F3F4F6] hover:bg-[#E5E7EB] active:bg-[#D1D5DB] transition-all ease-linear duration-300 px-4 py-2 rounded text-[16px] font-medium gap-x-[8px] cursor-pointer"
+              (click)="selectedMember = member">
+              {{ biographyLink[language] }}
+              <i class="fa-solid fa-arrow-{{
+                  language == 'en' ? 'right' : 'left'
+                }}"></i>
+            </button>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- overlay -->
+      <div *ngIf="selectedMember" class="fixed inset-0 bg-black bg-opacity-50 z-99" (click)="selectedMember = null">
+      </div>
+
+      <!-- selected member biography -->
+      <div *ngIf="selectedMember"
+        class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg shadow-lg w-[95vw] xl:w-[70vw] max-h-[90vh] z-100 bg-white">
+
+        <!-- Header -->
+        <header
+          class="flex flex-row justify-between sticky top-0 left-0 w-full p-4 px-10 items-center border-b-2 bg-white z-10">
+          <!-- Close Button -->
+          <i class="fa-solid fa-x text-[#6B6B6B] cursor-pointer text-xl " (click)="selectedMember = null"></i>
+
+          <!-- SWA Logo -->
+          <img src="../../assets/images/logos/swa-logo-dark.svg" alt="SWA Logo"
+            class="w-[50px] md:w-[70px] xl:w-[80px]" />
+        </header>
+
+        <!-- Content Area -->
+        <div class="overflow-y-auto py-7 px-6 md:px-8 xl:px-10 max-h-[70vh]">
+          <!-- member details -->
+          <div class="text-start mb-7">
+            <!-- member name -->
+            <h3
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ selectedMember.name[language] }}
+            </h3>
+            <!-- member title -->
+            <p class="self-stretch  dga-text-20 leading-relaxed">
+              {{ selectedMember.title[language] }}
+            </p>
+          </div>
+
+          <!-- member biography details -->
+          <div class="">
+            <!-- biography title -->
+            <h2 class="dga-text-24 mb-7 text-[var(--dga-green-text-color)]">
+              {{ briefSummary[language] }}
+            </h2>
+            <!-- biography -->
+            <p class="self-stretch dga-text-title-desc text-justify">
+              {{ selectedMember.biography[language] }}
+            </p>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

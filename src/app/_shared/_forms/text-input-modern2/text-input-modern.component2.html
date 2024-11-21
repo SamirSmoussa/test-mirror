@@ -32,17 +32,21 @@
         <ng-content></ng-content>
       </select>
 
+      <!-- Textarea Input -->
       <textarea
         *ngSwitchCase="'textarea'"
         [formControl]="control"
         [id]="label"
         [placeholder]="placeholder"
         (input)="onInput($event)"
-        [ngClass]="{'error': control.touched && control.invalid}"
-        class="w-full p-3 text-base font-normal placeholder:text-gray-400 text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] focus:border-transparent transition-colors duration-200"
-        rows="3"
+        [ngClass]="{
+  'border-1 border-red-500 focus:border-gray-300': control.touched && control.invalid
+}"
+        class="w-full text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
+        [rows]="rows"
       ></textarea>
 
+      <!-- Default Input -->
       <input
         *ngSwitchDefault
         [formControl]="control"
@@ -51,17 +55,19 @@
         [placeholder]="placeholder"
         (input)="onInput($event)"
         [ngClass]="{
-          'text-end': inputType === 'tel' && en === 'ar',
-          'border-error-main focus:border-error-main': control.touched && control.invalid,
-          'pr-10': type === 'password'
-        }"
-        class="w-full px-3 py-2 leading-none text-base font-normal placeholder:text-gray-400 text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] focus:border-transparent transition-colors duration-200"
+  'text-end': inputType === 'tel' && en === 'ar',
+  'border-1 border-red-500 focus:border-gray-300': control.touched && control.invalid,
+  'pr-10': type === 'password'
+}"
+        class="w-full px-3 py-2 text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
         [attr.inputmode]="inputMode"
         [attr.pattern]="type === 'numeric' ? '[0-9]*' : null"
         [attr.max]="isBirthDate ? today : null"
         [maxlength]="exactLength || null"
       />
 
+      <span class="border_dga"></span>
+      <span class="textarea_border_dga"></span>
       <button
         *ngIf="type === 'password'"
         (click)="togglePassword()"
@@ -134,8 +140,9 @@
     *ngIf="control.touched && control.invalid"
     class="text-error-main text-sm mt-1"
   >
-    <div *ngFor="let error of control.errors | keyvalue" class="error-message">
-      {{ getErrorMessage(error.key, error.value) }}
+    <div class="error-message">
+      <!-- {{ getErrorMessage(error.key, error.value) }} -->
+      {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
     </div>
   </div>
 </div>

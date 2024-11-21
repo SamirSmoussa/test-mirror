@@ -78,6 +78,7 @@ export class SweetAlertService {
       title: title,
       text: text,
       confirmButtonText: confirmButtonText,
+      confirmButtonColor: this.brandColor,
     });
   }
 
@@ -87,6 +88,8 @@ export class SweetAlertService {
       title: title,
       text: text,
       confirmButtonText: confirmButtonText,
+      confirmButtonColor: this.brandColor,
+      cancelButtonColor: this.dangerColor,
     });
   }
 

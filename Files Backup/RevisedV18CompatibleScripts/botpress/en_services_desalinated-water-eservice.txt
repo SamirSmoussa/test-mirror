@@ -1,0 +1,5 @@
+Title: 
+    Description: 
+    Headings: Footer,  Browse ,  Contact ,  Related links ,  Follow us 
+    Body Text: Main Page / Service Description Requirements and Regulations Targeted audience: Time: Service delivery channels: Services protal Service type: Technical support: Start The Service Did you benefit from the information provided on this page? Yes No 0 0
+    url: https://tst.swa.gov.sa/en/services/desalinated-water-eservice

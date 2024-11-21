@@ -1,20 +1,17 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-// import * as AOS from 'aos';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { NewsItem, NewsService } from '../../../src/services/news.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
-import { NewsItem, NewsService } from '../../services/news.service';
-import { UrlService } from '../../services/url.service';
-import { LatestNewsSectionComponent } from './latest-news-section/latest-news-section.component';
+import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { UrlService } from '../../../src/services/url.service';
+import { LatestNewsSectionComponent } from "./latest-news-section/latest-news-section.component";
 
-// const siteUrl = 'https://swa.atit.sa/';
-// const siteUrl = 'https://swa.gov.sa/';
 @Component({
-  standalone: true,
-  imports: [CommonModule, LatestNewsSectionComponent],
   selector: 'app-news',
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule, LatestNewsSectionComponent]
 })
 export class NewsComponent implements OnInit {
   newsId: string | null = null;
@@ -22,8 +19,8 @@ export class NewsComponent implements OnInit {
   showImage = false;
   en = $localize`:@@en:en`;
   isBrowser: boolean;
-
   urlWithoutLang = '';
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private route: ActivatedRoute,
@@ -31,35 +28,25 @@ export class NewsComponent implements OnInit {
     private newsService: NewsService,
     private metaService: Meta,
     private titleService: Title,
-    private urlService: UrlService
+    private urlService: UrlService,
+    private sanitizer: DomSanitizer
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
-    if (this.isBrowser) {
-      // AOS.init();
-    }
-    // console.log('fullUrl:', urlService.fullUrl);
-    // console.log('urlWithoutLang:', urlService.urlWithoutLang);
-    // console.log('urlWithoutPath:', urlService.urlWithoutPath);
     this.urlWithoutLang = urlService.urlWithoutLang;
   }
 
   ngOnInit() {
-    // this.setMetaTags2();
     this.route.paramMap.subscribe((params) => {
       this.newsId = params.get('id');
       if (this.newsId) {
         const id = parseInt(this.newsId, 10);
         this.newsService.getNewsById(id).subscribe({
-          //Object is possibly 'undefined'.ts(2532)
-
-          next: (item: any) => {
+          next: (item) => {
             this.showImage = true;
             this.newsItem = item;
-
             this.setMetaTagsNews();
           },
           error: () => {
-            // Redirect to the 404 page or handle the invalid ID appropriately
             this.router.navigate(['/404']);
           },
         });
@@ -75,68 +62,49 @@ export class NewsComponent implements OnInit {
     this.showImage = false;
   }
 
-  toAbsoluteUrl2(relativePath: string) {
-    return new URL(relativePath, this.urlService.urlWithoutLang).href;
+  sanitizeUrl(url: string): SafeUrl {
+    return this.sanitizer.bypassSecurityTrustUrl(url);
   }
 
-  toAbsoluteUrl(relativePath: string): string {
+  toAbsoluteUrl(relativePath: string): SafeUrl {
     try {
       const baseUrl = this.urlWithoutLang;
-      // console.log('Base URL:', baseUrl);
       var url = new URL(relativePath, baseUrl).href;
-      // console.log('URL:', url);
-      return url;
+      return this.sanitizeUrl(url);
     } catch (error) {
       console.error('Failed to construct URL:', error);
-      // Handle the error appropriately, maybe return a fallback URL or log the error
-      return '';
+      return this.sanitizeUrl('');
     }
   }
 
   setMetaTagsNews() {
-    // const siteUrl = 'https://swa.atit.sa/';
-    // const siteUrl = 'https://swa.gov.sa/';
-    // Define the truncateString function first
-    const truncateString = (value: string, limit: number = 50): string => {
-      if (!value) return ''; // Handle null or undefined values
+    const truncateString = (value: string, limit: number = 30): string => {
+      if (!value) return '';
       return value.length > limit ? value.substring(0, limit) + '...' : value;
     };
 
-    // Then use it in your title logic
     const title =
       this.en === 'en'
         ? 'SWA | ' + truncateString(this.newsItem?.shortTitle || '')
         : 'الهيئة السعودية للمياه | ' +
-          truncateString(this.newsItem?.shortTitleAr || ''); // this.newsItem = this.newsService.getNewsById2(2);
+          truncateString(this.newsItem?.shortTitleAr || '');
+
     const imageUrl = this.newsItem?.contentImageUrl
       ? this.toAbsoluteUrl(this.newsItem.contentImageUrl)
-      : this.urlWithoutLang + 'assets/images/default_meta_image.png';
-
-    // const image = this.urlService.urlWithoutLang + this.newsItem!.contentImageUrl;
-    // if (this.isBrowser) {
-    //   console.log('image Server', image);
-
-    // }
-
-    // if (this.isBrowser) {
-    //   console.log('image Broswer', image);
-
-    // }
+      : this.sanitizeUrl(
+          this.urlWithoutLang + 'assets/images/default_meta_image.png'
+        );
 
     const description =
       this.en === 'en' ? this.newsItem!.title : this.newsItem!.titleAr;
-    // const image = siteUrl + 'assets/images/news/minister-large.webp';
 
-    // Set the page title
     this.titleService.setTitle(title);
 
-    // Update the canonical URL
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
     });
 
-    // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
       content:
@@ -147,7 +115,6 @@ export class NewsComponent implements OnInit {
 
     this.metaService.updateTag({ name: 'description', content: description });
 
-    // Set Open Graph meta tags
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({
       property: 'og:url',
@@ -158,9 +125,11 @@ export class NewsComponent implements OnInit {
       property: 'og:description',
       content: description,
     });
-    this.metaService.updateTag({ property: 'og:image', content: imageUrl });
+    this.metaService.updateTag({
+      property: 'og:image',
+      content: imageUrl.toString(),
+    });
 
-    // Set Twitter card meta tags
     this.metaService.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
@@ -174,6 +143,9 @@ export class NewsComponent implements OnInit {
       name: 'twitter:description',
       content: description,
     });
-    this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: imageUrl.toString(),
+    });
   }
 }

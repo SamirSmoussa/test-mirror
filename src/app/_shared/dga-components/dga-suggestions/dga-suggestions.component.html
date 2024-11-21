@@ -1,0 +1,33 @@
+<div class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2 border-[#D2D6DB] bg-white ">
+
+  <!-- icon -->
+  <div class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+    <img class="w-full h-full" src="../../../../assets/images/dga-icons/checkmark-circle-02.svg" alt="icon">
+  </div>
+
+  <!-- <div *ngIf="icon"
+    class="w-12 h-12 p-4 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+    <i [ngClass]="icon" class="fa text-[var(--dga-green-text-color)] text-[24px]"></i>
+  </div> -->
+
+  <!-- content -->
+  <div class="text-[var(--dga-black-text-color)] mt-4  " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+    <h1 class="text-md font-bold">{{en === 'en' ? 'Comments & Suggestions' : 'التعليقات والاقتراحات'}}</h1>
+  </div>
+
+  <!-- desc -->
+  <div>
+    <p class="text-sm  mb-4" [ngClass]="en === 'ar' ? 'text-justify' : ''">
+      {{en === 'en' ? 'If you have any comments or suggestions about government services, you can contact us' : 'لأي
+      استفسار أو ملاحظات حول الخدمات الحكومية، يمكنك التواصل معنا'}}
+    </p>
+
+  </div>
+
+  <app-dga-button
+    [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+    [icon]="en == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+    [title]=" en == 'en' ? 'Contact us' : 'تواصل مع الهيئة'"
+    [routerLink]="['/', 'communication-channels']"></app-dga-button>
+
+</div>

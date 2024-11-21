@@ -1,0 +1,108 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+
+  <div
+    class="w-full max-w-[1350px] mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 px-4 py-3 ">
+
+    <!-- Request Type Section -->
+    <div class="flex  w-full md:w-auto overflow-x-auto">
+      <app-dga-toggle-button-group [options]="categories" [(selectedValue)]="selectedCategory"
+        (click)="selectCategory(selectedCategory)"></app-dga-toggle-button-group>
+    </div>
+
+    <!-- Search Input -->
+
+    <form class=" relative w-full md:w-[320px]" [formGroup]="form">
+      <app-search-input [placeholder]="language == 'en' ? 'Search Reports' : 'بحث عن تقرير'"
+        [formControl]="$any(form.get('search'))" (input)="onSearch($event)"
+        (click)="onSearch($event)"></app-search-input>
+    </form>
+
+
+  </div>
+
+  <hr class="w-full max-w-[1350px] mx-auto my-4">
+
+
+  <section class="px-5 ">
+
+    <!-- cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 ">
+
+      <app-dga-reports-card *ngFor="let card of paginatedCards; let i = index" [news]="card"></app-dga-reports-card>
+
+    </div>
+
+
+    <!-- pagination -->
+    <div class="bg-white z-50 mt-10">
+      <div class="flex md:flex-row flex-col md:justify-between md:items-center items-start md:gap-0 gap-4">
+        <div class="text-[#B2B2B2] text-[16px] font-medium">
+          {{ en === "ar" ? "إظهار" : "Showing" }} {{ startItem }}
+          {{ en === "ar" ? "إلى" : "to" }} {{ endItem }}
+          {{ en === "ar" ? "من" : "of" }} {{ filteredCards.length }}
+          {{ en === "ar" ? "ملف" : "files" }}
+        </div>
+
+
+        <div class="flex justify-center items-center ">
+          <!-- Left Arrow -->
+          <button (click)="prevPage()"
+            class="px-4 py-2 hover:bg-gray-200 text-black disabled:text-gray-400 disabled:cursor-not-allowed rounded ffocus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
+            [disabled]="currentPage === 1">
+            &lt;
+          </button>
+
+          <!-- First Page -->
+          <button (click)="goToPage(1)"
+            class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
+            [ngClass]="{ 'font-semibold': currentPage === 1 }">
+            1
+            <span *ngIf="currentPage === 1  "
+              class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
+          </button>
+
+          <!-- Dots (before current) -->
+          <button *ngIf="showDotsBefore"
+            class="px-3 py-2 text-black text-center rounded focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black ">...</button>
+
+          <!-- Page Numbers -->
+          <div class="flex">
+            <button *ngFor="let page of pages" (click)="goToPage(page)"
+              class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative  focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
+              [ngClass]="{ 'font-semibold': currentPage === page }">
+              {{ page }}
+              <span *ngIf="currentPage === page  "
+                class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
+            </button>
+          </div>
+
+          <!-- Dots (after current) -->
+          <span *ngIf="showDotsAfter"
+            class="px-3 py-2 text-black text-center focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black ">...</span>
+
+          <!-- Last Page -->
+          <button *ngIf="totalPages > 1" (click)="goToPage(totalPages)"
+            class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black "
+            [ngClass]="{ 'font-semibold': currentPage === totalPages }">
+            {{ totalPages }}
+            <span *ngIf="currentPage === totalPages"
+              class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
+          </button>
+
+          <!-- Right Arrow -->
+          <button (click)="nextPage()"
+            class="px-4 py-2 hover:bg-gray-200 text-black  disabled:text-gray-400 disabled:cursor-not-allowed rounded focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
+            [disabled]="currentPage === totalPages">
+            &gt;
+          </button>
+
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

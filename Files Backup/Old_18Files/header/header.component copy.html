@@ -1,0 +1,271 @@
+<nav [class]="isHomePage && isScrolled ? 'bg-white text-[--Grey-Color] shadow-md fixed' : (isHomePage ? 'bg-transparent text-white fixed' : 'sticky bg-white text-dark shadow-md')"
+    class="text-base sm:text-sm lg:py-3 top-0 w-full z-50  ">
+
+    <div class="mx-auto max-w-7xl px-2 sm:px-4 lg:px-8 ">
+
+        <div class="flex px-5 h-25 items-center justify-between">
+
+            <!-- Right Section -->
+            <div class="flex   lg:px-0 items-center">
+                <div class="flex flex-shrink-0 items-center">
+                    <a (click)="scrollToSection('home')" (click)="isHomeisNotScrolled()" (click)="closeMobileMenu()">
+                        <img [src]="isScrolled ? '../../assets/images/swa logo dark.png' : '../../assets/images/swa logo.png'"
+                            class="animate-fade cursor-pointer h-16 lg:h-24 w-auto" alt="Your Company">
+
+                    </a>
+                    <!-- <a (click)="scrollToSection('home')" (click)="isHomeisNotScrolled()" (click)="closeMobileMenu()">
+                        <img [src]="isScrolled ? '../../assets/images/swa logo dark.png' : '../../assets/images/swa logo.png'"
+                            class="animate-fade cursor-pointer h-16 lg:h-24 w-auto" alt="Your Company">
+
+                    </a> -->
+                </div>
+                <div class="hidden lg:ms-10 lg:flex lg:gap-5 items-center relative top-2.5">
+                    <a (click)="scrollToSection('home')" (click)="isHomeisNotScrolled()"
+                        class=" cursor-pointer hover:animate-pulse py-4 inline-flex items-center border-b-2 border-transparent  hover:border-[--Blue]  hover:text-[--Blue]  transition-all ease-in-out  px-1 pt-1 font-semibold"
+                        i18n="@@Home">Home</a>
+
+                    <a (click)="scrollToSection('about-us')"
+                        class="cursor-pointer hover:animate-pulse py-4 inline-flex items-center border-b-2 border-transparent  hover:border-[--Blue]  hover:text-[--Blue]  transition-all ease-in-out  px-1 pt-1 font-semibold"
+                        i18n="@@AboutUs">About SWA</a>
+                    <!-- <a (click)="scrollToSection('goals')"
+                        [class]="isScrolled ? 'hover:border-[--Blue]  hover:text-[--Blue]' : 'hover:border-[--Blue]  hover:text-[--Blue] '"
+                        class="cursor-pointer hover:animate-pulse py-4 inline-flex items-center border-b-2 border-transparent    transition-all ease-in-out px-1 pt-1 font-semibold  ">أهداف
+                        الهيئة</a> -->
+                    <a (click)="scrollToSection('news', 1000)"
+                        [class]="isScrolled ? 'hover:border-[--Blue]  hover:text-[--Blue]' : 'hover:border-[--Blue]  hover:text-[--Blue] '"
+                        class="cursor-pointer hover:animate-pulse py-4  inline-flex items-center border-b-2 border-transparent transition-all ease-in-out px-1 pt-1 font-semibold  "
+                        i18n="@@News">
+                        News
+                    </a>
+                    <a [routerLink]="['/', 'regulations']"
+                        class="py-4 inline-flex hover:animate-pulse items-center border-b-2 border-transparent  hover:border-[--Blue]  hover:text-[--Blue]  transition-all ease-in-out px-1 pt-1 font-semibold"
+                        i18n="@@Regulations">
+                        Regulations</a>
+
+                </div>
+            </div>
+
+
+            <!-- Left Section -->
+            <div class="hidden lg:flex flex-1 items-center justify-center px-2 lg:ms-6 lg:justify-end gap-5">
+                <!-- <div class="w-auto max-w-lg lg:max-w-xs">
+                    <label for="search" class="sr-only">Search</label>
+                    <div class="relative">
+
+                        <input id="search" name="search"
+                            [class]="isScrolled ? 'text-black ring-[#777777] ring-1  placeholder:text-[#777777]' : 'text-white ring-1  ring-white placeholder:text-white'"
+                            class="block w-full rounded-full border-0 bg-transparent py-1 pl-10 pr-3  sm:leading-6 focus:ring-current"
+                            placeholder="البحث..." type="search">
+                    </div>
+                </div> -->
+                <div class="flex">
+
+                </div>
+                <a *ngIf="currentLang == 'en'  " rel="alternate" hreflang="ar" href="{{ changeLang('ar') }}"
+                    [class]="isScrolled ? 'text-[#212529]' : ''"
+                    class="font-semibold text-base flex flex-row-reverse gap-2 justify-center items-center mb-1">عربي
+                    <ng-container *ngTemplateOutlet="langSvg"></ng-container>
+
+                </a>
+                <a *ngIf="currentLang == 'ar'" rel="alternate" hreflang="en" href="{{ changeLang('en') }}"
+                    [class]="isScrolled ? 'text-[#212529]' : ''"
+                    class="font-semibold flex flex-row-reverse gap-2 justify-center items-center">EN
+                    <ng-container *ngTemplateOutlet="langSvg"></ng-container>
+
+                </a>
+
+                <a (click)="scrollToSection('contact-us', 600)"
+                    [class]="isScrolled ? 'bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white' : 'bg-white text-[--DEEP-SKY-BLU]  hover:text-[--MIDNIGHT-BLUE]'"
+                    class="cursor-pointer hover:animate-pulse hover:shadow-md border-[1px] font-medium px-3 py-1 rounded-full whitespace-nowrap min-w-[120px] overflow-hidden text-ellipsis text-center transition-all ease-in-out"
+                    i18n="@@ContactUs">
+                    Contact Us
+                </a>
+                <div [class]="isScrolled ? 'border-[--DEEP-SKY-BLU] text-[--DEEP-SKY-BLU]' : ''"
+                    class="bg-transparent font-medium border-none  rounded-full whitespace-nowrap  overflow-hidden text-ellipsis text-center">
+                    <p i18n="@@BetaVersion">Beta Vesion</p>
+                </div>
+            </div>
+
+
+
+            <!-- 3rd Section - Mobile -->
+            <!-- <div class="flex items-center lg:hidden">
+
+                <div [class]="mobileMenuOpen ? 'border-transparent' : 'border-gray-300'" class="border-l  h-20 me-5 ">
+                </div>
+
+                <button (click)="toggleMobileMenu()" type="button" [class]="isScrolled ? 'text-black' : 'text-white'"
+                    class="relative inline-flex items-center justify-center rounded-md p-2    focus:outline-none "
+                    aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+
+                    <svg *ngIf="!mobileMenuOpen" class="block h-10 w-10" fill="none" viewBox="0 0 24 24" width="48"
+                        height="48" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 7h7m-14 5h14m-14 5h7" />
+                    </svg>
+
+
+                    <svg [class.block]="mobileMenuOpen == true" [class.hidden]="mobileMenuOpen == false"
+                        class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+            </div> -->
+
+            <!-- 3rd Section - Mobile -->
+            <div class="flex items-center lg:hidden">
+                <!-- Divider element -->
+
+                <div [class]="mobileMenuOpen ? 'border-transparent' : (!isScrolled  ? 'border-transparent' : 'border-gray-300') "
+                    class="border-l  h-20 me-5 ">
+                </div>
+
+                <button class="relative group border-0 " (click)="toggleMobileMenu()">
+                    <div class="scale-110 relative flex overflow-hidden items-center justify-center  w-[50px] h-[50px] transform transition-all duration-200 "
+                        [class.group-hover:ring-0]="mobileMenuOpen" [class.ring-opacity-0]="!mobileMenuOpen">
+                        <div
+                            class="flex flex-col justify-between w-[30px] h-[20px] transform transition-all duration-300 origin-center overflow-hidden">
+                            <div [class]="mobileMenuOpen ? '  transform transition-transform duration-300 origin-left translate-y-6 delay-100' : (isScrolled  ? '  transform transition-transform duration-300 origin-left' : '  transform transition-transform duration-300 origin-left') "
+                                [class.bg-black]="isScrolled" [class.bg-white]=" !isScrolled" class="h-[2px] w-4">
+                            </div>
+                            <div [class]="mobileMenuOpen ? ' rounded transform transition-transform duration-300 translate-y-6 delay-75' : (isScrolled ? '  rounded transform transition-transform duration-300' : '  rounded transform transition-transform duration-300')"
+                                [class.bg-black]="isScrolled" [class.bg-white]="!isScrolled" class="h-[2px] w-10">
+                            </div>
+                            <div [class]="mobileMenuOpen ? ' transform transition-transform duration-300 origin-left translate-y-6' : (isScrolled ? '  -translate-x-[13px] transform transition-transform duration-300 origin-left' :' -translate-x-1.5 transform transition-transform duration-300 origin-left' ) "
+                                [class.bg-black]="isScrolled" [class.bg-white]=" !isScrolled" class="h-[2px] w-4">
+                            </div>
+
+                            <div class="absolute top-2.5 -translate-x-10 flex"
+                                [class]="mobileMenuOpen ? 'items-center justify-between transform transition-all duration-500 translate-x-0 w-12' : 'items-center justify-between transform transition-all duration-500 w-0'">
+                                <div [class]="mobileMenuOpen ? 'absolute   rotate-45 ' : 'absolute   rotate-0 '"
+                                    [class.bg-black]=" isScrolled" [class.bg-white]="!isScrolled"
+                                    class="h-[2px] w-7 transform transition-transform duration-500 delay-300">
+                                </div>
+                                <div [class]="mobileMenuOpen ? 'absolute  -rotate-45 ' :  'absolute   rotate-0 ' "
+                                    [class.bg-black]=" isScrolled" [class.bg-white]=" !isScrolled"
+                                    class="h-[2px] w-7 transform transition-transform duration-500 delay-300">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+    <!-- <div *ngIf="!mobileMenuOpen" class="lg:hidden" id="mobile-menu">
+        <div class="space-y-1 pb-3 pt-2">
+            <a href="#"
+                class="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-white hover:bg-black hover:bg-opacity-10">عن
+                الهيئة</a>
+            <a href="#"
+                class="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-white hover:bg-black hover:bg-opacity-10">أهداف
+                الهيئة</a>
+            <a href="#"
+                class="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-white hover:bg-black hover:bg-opacity-10">الأخبار
+                والمشاريع</a>
+            <a href="#"
+                class="block border-l-4 border-transparent py-2 pl-3 pr-4 text-base font-medium text-white hover:bg-black hover:bg-opacity-10">التواصل</a>
+
+           
+        </div>
+
+    </div> -->
+
+
+    <!-- Mobile Version -->
+    <div *ngIf="mobileMenuOpen" class="lg:hidden relative overflow-hidden" id="mobile-menu">
+
+        <div class="space-y-1 pb-3 pt-0 px-5 mt-0">
+            <!-- Menu items -->
+            <a *ngIf="currentLang == 'ar'" rel="alternate" hreflang="en" href="{{ changeLang('en') }}"
+                (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent mt-4 py-2 ps-3 pe-4  text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold">
+                EN
+            </a>
+            <a *ngIf="currentLang == 'en'" rel="alternate" hreflang="ar" href="{{ changeLang('ar') }}"
+                (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent mt-4 py-2 ps-3 pe-4  text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold">
+                عربي</a>
+            <a (click)="scrollToSection('home')" (click)="isHomeisNotScrolled()" (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent py-4 ps-3 pe-4  text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold"
+                i18n="@@Home">Home
+            </a>
+
+            <a (click)="scrollToSection('about-us', 50)" (click)="closeMobileMenu()"
+                class="block  border-l-4 border-transparent py-4 ps-3 pe-4  text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold"
+                i18n="@@AboutUs">About SWA</a>
+            <!-- <a (click)="scrollToSection('goals', 50)" (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold">أهداف
+                الهيئة</a> -->
+            <a (click)="scrollToSection('news', 1900)" (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent py-4 ps-3 pe-4 text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold"
+                i18n="@@AboutUs">
+
+                News
+            </a>
+            <a [routerLink]="['/', 'regulations']" (click)="closeMobileMenu()"
+                class="block border-l-4 border-transparent py-3 ps-3 pe-4 text-[--Grey-Color] hover:text-[--Blue] text-lg font-semibold"
+                i18n="@@Regulations">
+                Regulations
+            </a>
+
+            <!-- Centered container for additional elements -->
+            <div class="pt-5 px-3 flex flex-col items-start gap-5">
+                <!-- <div class="w-full">
+                    <label for="search-mobile" class="sr-only">Search</label>
+                    <input id="search-mobile" name="search"
+                        class="border-[2px]  font-semibold text-base  rounded-full border-[#CED4DA] bg-white min-w-full px-6 py-5  text-black ring-1 ring-white placeholder:text-[#777] focus:ring-current"
+                        placeholder="البحث..." type="search">
+                </div> -->
+                <a (click)="scrollToSection('contact-us', 720)" (click)="closeMobileMenu()"
+                    class="mt-3 border-[1px] font-semibold text-base px-3 py-5 rounded-full whitespace-nowrap min-w-full bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white overflow-hidden text-ellipsis text-center transition-all ease-in-out"
+                    i18n="@@ContactUs">
+                    Contact Us</a>
+
+
+                <div
+                    class=" border-none font-semibold text-base px-3 py-4 rounded-full whitespace-nowrap min-w-full bg-transparent text-[--Grey-Color]  overflow-hidden text-ellipsis text-center transition-all ease-in-out">
+                    <p i18n="@@BetaVersion">BetaVersion</p>
+                </div>
+
+                <div class="absolute top-48 -left-48 lg:-left-36 w-full -z-10 ">
+                    <img src="../../assets/images/logo-abstract-background.svg" alt="logo abstract background">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div *ngIf="!isScrolled"
+        class="absolute inset-0 bg-gradient-to-b from-[#0000004d]  via-[rgba(0,0,0,0.09)] to-transparent -z-10">
+    </div>
+
+
+</nav>
+
+
+<ng-template #langSvg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px] ltr:pt-0 ltr:translate-y-0.5" viewBox="0 0 20 20"
+        fill="none">
+        <g clip-path="url(#clip0_538_771)">
+            <path
+                d="M1.4502 10.2941H6.2002M1.4502 10.2941C1.4502 15.0162 5.27816 18.8441 10.0002 18.8441M1.4502 10.2941C1.4502 5.57211 5.27816 1.74414 10.0002 1.74414M6.2002 10.2941H13.8002M6.2002 10.2941C6.2002 15.0162 7.90151 18.8441 10.0002 18.8441M6.2002 10.2941C6.2002 5.57211 7.90151 1.74414 10.0002 1.74414M10.0002 18.8441C12.0988 18.8441 13.8002 15.0162 13.8002 10.2941M10.0002 18.8441C14.7223 18.8441 18.5502 15.0162 18.5502 10.2941M10.0002 1.74414C12.0988 1.74414 13.8002 5.57211 13.8002 10.2941M10.0002 1.74414C14.7223 1.74414 18.5502 5.57211 18.5502 10.2941M13.8002 10.2941H18.5502"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <defs>
+            <clipPath id="clip0_538_771">
+                <rect width="19" height="19" fill="currentColor" transform="translate(0.5 0.794189)" />
+            </clipPath>
+        </defs>
+    </svg>
+</ng-template>

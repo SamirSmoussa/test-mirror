@@ -7,6 +7,9 @@ import {
   PLATFORM_ID,
   InjectionToken,
   Optional,
+  ViewChild,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import {
   trigger,
@@ -15,27 +18,39 @@ import {
   transition,
   animate,
 } from '@angular/animations'; // Import Angular animation functions
+import { DropdownService } from '../../../src/services/dropdown.service';
+import { environment } from '../../../src/environments/environment';
 import { Subscription, filter } from 'rxjs';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import {
-  CommonModule,
-  isPlatformBrowser,
-  isPlatformServer,
-  PlatformLocation,
-} from '@angular/common';
-import { fadeInOutAnimation } from '../../animations/animations';
-import { DropdownService } from '../../services/dropdown.service';
-import { SharedService } from '../../services/shared.service';
-import { UrlService } from '../../services/url.service';
+import { fadeInOutAnimation } from '../../../src/animations/animations';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { SharedService } from '../../../src/services/shared.service';
+import { UrlService } from '../../../src/services/url.service';
+// import { menuItems } from './menu-items';
+import { SearchOverlayComponent } from '../_shared/components/search-overlay/search-overlay.component';
+import { MenuItem, menuItems } from './menu-items';
+import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";
+// import { MenuItem } from './menu.interface';
 // export const FULL_URL = new InjectionToken<string>('fullUrl');
 
+// interface MenuItem {
+//   title: string;
+//   titleEn: string;
+//   children?: {
+//     title: string;
+//     titleEn: string;
+//     hasTitle?: boolean;
+//     children: { title: string; titleEn: string }[];
+//   }[];
+// }
+
 @Component({
-  standalone: true,
-  imports: [CommonModule, RouterLink],
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   animations: [fadeInOutAnimation],
+  standalone: true,
+  imports: [CommonModule, RouterModule, MobileMenuComponent]
 })
 export class HeaderComponent implements OnInit {
   currentLang: string = 'ar';
@@ -57,10 +72,19 @@ export class HeaderComponent implements OnInit {
   isLargeScreen = false;
   isLoaded = false;
   imageSource2: string = '../../assets/images/swa logo.png';
-  private platformLocation:PlatformLocation;
   get authoritySection() {
     return this.sharedService.getAuthoritySection();
   }
+
+  isMobileMenuOpen = false;
+  toggleMenu2() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu2() {
+    this.isMobileMenuOpen = false;
+  }
+  menuItems: MenuItem[] = menuItems;
 
   setAuthoritySectionTab(number: number) {
     this.sharedService.setAuthoritySection(number);
@@ -142,6 +166,7 @@ export class HeaderComponent implements OnInit {
 
   fullUrl = '';
   fullUrlWithoutPath = '';
+  @Output() openOverlay = new EventEmitter<void>();
   constructor(
     private sharedService: SharedService,
     // @Optional() @Inject(FULL_URL) private fullUrl2: InjectionToken<string>,
@@ -149,10 +174,8 @@ export class HeaderComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
     private dropdownService: DropdownService,
-    private elRef: ElementRef,
-    platformLocation:PlatformLocation
+    private elRef: ElementRef
   ) {
-    this.platformLocation=platformLocation;
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
     this.fullUrl = this.urlService.fullSwitchUrl;
@@ -172,9 +195,10 @@ export class HeaderComponent implements OnInit {
         this.isHomePage =
           url === '/' ||
           url.startsWith('/#') ||
-          url.startsWith('/services') ||
+          url.startsWith('/home') ||
+
           url.startsWith('/service/') ||
-          url.startsWith('/board-of-directors') ||
+          // url.startsWith('/board-of-directors') ||
           url.startsWith('/tamkeen');
 
         if (this.isHomePage) {
@@ -198,9 +222,10 @@ export class HeaderComponent implements OnInit {
       this.isHomePage =
         url === '/' ||
         url.startsWith('/#') ||
-        url.startsWith('/services') ||
         url.startsWith('/service/') ||
-        url.startsWith('/board-of-directors') ||
+        url.startsWith('/home') ||
+
+        // url.startsWith('/board-of-directors') ||
         url.startsWith('/tamkeen');
 
       // Check if the URL ends with any fragment after a home page route
@@ -413,7 +438,7 @@ export class HeaderComponent implements OnInit {
       //   this.dropdownService.toggleDropdown(false);
       // }
 
-      if (window.scrollY > 600 && window.scrollY < 700 && this.menuOpen) {
+      if (window.scrollY > 350 && window.scrollY < 400 && this.menuOpen) {
         // this.dropdownService.toggleDropdown(false);
         this.toggleDropdown(0);
       }
@@ -448,33 +473,11 @@ export class HeaderComponent implements OnInit {
         }
       }
     }
-    else if(this.isServer){
-      
-      const protocol = this.platformLocation.protocol.replace(':', '');
-      //if hostname is blank return the default address
-      if(this.platformLocation.hostname.trim.length==0){
-        return 'http://localhost:4000/en/';
-      }
-          const host = this.platformLocation.hostname;
-          const port = this.platformLocation.port ? `:${this.platformLocation.port}` : '';
-          const path = this.platformLocation.pathname + this.platformLocation.search;
-          newFullUrl=`${protocol}://${host}${port}${path}`;
-          const langRegex = /\/(ar|en)(\/|$)/;
-          if (langRegex.test(newFullUrl)) {
-            // Replace the existing language segment with the new language
-            newFullUrl = newFullUrl.replace(langRegex, `/${lang}$2`);
-          } 
-          else {
-            // If the URL does not contain a language segment, add the new language segment
-            if (newFullUrl.endsWith('/')) {
-              newFullUrl = `${protocol}://${host}${port}` + '/' + lang;
-            } else {
-              newFullUrl = `${protocol}://{${host}${port}` + '/' + lang;
-            }
-          }
-        
-    }
 
     return newFullUrl;
+  }
+
+  onOpenOverlay() {
+    this.openOverlay.emit();
   }
 }

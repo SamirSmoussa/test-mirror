@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withEnabledBlockingInitialNavigation, withViewTransitions } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import {
@@ -38,7 +38,6 @@ export const appConfig: ApplicationConfig = {
     ReCaptchaV3Service,
     RecaptchaLoaderService,
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes),
     provideClientHydration(),
     provideHttpClient(
       withFetch(),
@@ -47,5 +46,11 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideToastr({ positionClass: 'toast-bottom-right' }),
     provideAnimationsAsync(),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withViewTransitions(),
+      withEnabledBlockingInitialNavigation()
+    ),
   ],
 };

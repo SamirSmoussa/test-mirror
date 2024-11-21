@@ -1,0 +1,83 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-20 lg:py-16 relative overflow-visible">
+
+    <div class="max-w-[1440px] mx-auto w-full overflow-x-auto mb-12 px-5 ">
+      <div
+        class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+        <div class="flex w-full gap-2">
+          <button (click)="selectTab(tab.slug)" *ngFor="let tab of tabs, index as i"
+            class="p-4 border-b-4 inline-block  text-[16px] md:text-[24px] outline-none transition-all duration-500 whitespace-nowrap hover:text-[#1971E5]"
+            [ngClass]="tab.en === currentSector?.type?.title ? 'border-[#17C3B3] text-[#1971E5] scale-105' : 'scale-90 border-transparent text-[#B2B2B2]'">
+            {{ en === 'ar' ? tab.ar : tab.en }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="currentSector" class="flex flex-col lg:flex-row gap-6 md:gap-8 lg:gap-10 overflow-visible">
+      <div class="w-full lg:w-1/2 bg-[#fdfdfd] rounded-xl shadow flex flex-col justify-between p-6 sm:p-8 ">
+        <div class="flex flex-col h-full">
+          <div class="flex items-center gap-2 sm:gap-[8px] mb-4 sm:mb-6">
+            <span class="w-[3px] h-[29px] rounded-[3px] bg-[#1AD9C7]"></span>
+            <h1 class="text-[#1AD9C7] text-base sm:text-xl font-bold font-['IBM Plex Sans Arabic'] leading-relaxed">
+              {{
+              en === "ar"
+              ? currentSector.type.titleAr
+              : currentSector.type.title
+              }}
+            </h1>
+          </div>
+
+          <div
+            *ngFor="let i of currentSector.sub_titles?.length ? [].constructor(currentSector.sub_titles?.length) : []; let index = index">
+            <p
+              class="text-[#1971e5] text-2xl sm:text-[32px] font-medium font-['IBM Plex Sans Arabic'] leading-9 sm:leading-10 mb-4 sm:mb-6 ">
+              {{ en === "ar" ? currentSector.sub_titlesAr?.[index] ?? '' : currentSector.sub_titles?.[index] ?? '' }}
+            </p>
+            <!-- <p
+              class="text-[#535353] text-base sm:text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal mb-6 sm:mb-8 flex-grow overflow-auto text-justify">
+              {{ en === "ar" ? currentSector.sub_descriptionsAr?.[index] ?? '' : currentSector.sub_descriptions?.[index]
+              ?? '' }}
+            </p> -->
+            <p class="text-[#535353] text-base sm:text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal mb-6 sm:mb-8 flex-grow overflow-auto text-justify"
+              [innerHTML]="en == 'en' ? currentSector.sub_descriptions?.[index] : currentSector.sub_descriptionsAr?.[index]">
+            </p>
+            <!-- <p [innerHTML]="currentSector.sub_descriptions?.[0]"></p> -->
+          </div>
+
+
+          <p
+            class="text-[#1AD9C7] text-2xl sm:text-[32px] font-bold font-['IBM Plex Sans Arabic'] leading-9 sm:leading-10 mb-4 sm:mb-6 mt-16">
+
+            {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
+          </p>
+          <p *ngIf="currentSector.slug != 'swpc'"
+            class="text-[#535353] text-base sm:text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal mb-6 sm:mb-8 flex-grow overflow-auto">
+            {{
+            en === "ar"
+            ? currentSector.descriptionAr
+            : currentSector.description
+            }}
+          </p>
+
+          <div class="mt-auto">
+            <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 sm:px-10 py-2 sm:py-4 bg-[#1971e5] rounded-xl text-white text-base sm:text-[16px] font-medium font-['IBM Plex Sans Arabic'] leading-[20px]">
+              {{ en === "ar" ? "زيارة الموقع " : "Visit the Website" }}
+              <svg [style.transform]="en !== 'ar' ? 'rotate(180deg)' : ''" xmlns="http://www.w3.org/2000/svg" width="20"
+                height="21" viewBox="0 0 20 21" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M8.77544 4.7065C9.01952 4.95057 9.01952 5.3463 8.77544 5.59038L4.84238 9.52344H16.6668C17.012 9.52344 17.2918 9.80326 17.2918 10.1484C17.2918 10.4936 17.012 10.7734 16.6668 10.7734H4.84238L8.77544 14.7065C9.01952 14.9506 9.01952 15.3463 8.77544 15.5904C8.53136 15.8345 8.13563 15.8345 7.89155 15.5904L2.89155 10.5904C2.64748 10.3463 2.64748 9.95057 2.89155 9.7065L7.89155 4.7065C8.13563 4.46242 8.53136 4.46242 8.77544 4.7065Z"
+                  fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+      <div class="w-full lg:w-1/2 lg:h-[480px] rounded-xl overflow-visible z-40">
+        <img [src]="currentSector.image" [alt]="currentSector.title"
+          class="w-full overflow-visible h-full object-center" />
+      </div>
+    </div>
+  </div>
+</app-page-container>

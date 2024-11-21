@@ -1,4 +1,4 @@
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -8,15 +8,16 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Router, RouterLink } from '@angular/router';
-import { UrlService } from '../../services/url.service';
+import { DropdownService } from '../../../src/services/dropdown.service';
+import { Router, RouterModule } from '@angular/router';
+import { UrlService } from '../../../src/services/url.service';
 
 @Component({
-  standalone: true,
-  imports: [RouterLink],
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule]
 })
 export class FooterComponent {
   currentLang: string = 'ar';
@@ -42,22 +43,22 @@ export class FooterComponent {
       );
   }
 
-  scrollToSection(sectionId: string, offset = 100, event: MouseEvent) {
-    // Default offset is 100px
-    event.preventDefault();
-    this.router.navigateByUrl('/').then(() => {
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const offsetPosition = element.offsetTop - offset; // Use the provided offset
-          if (this.isBrowser) {
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth',
-            });
-          }
-        }
-      }, 0);
-    });
-  }
+  // scrollToSection(sectionId: string, offset = 100, event: MouseEvent) {  // Default offset is 100px
+  //   event.preventDefault();
+  //   this.router.navigateByUrl('/').then(() => {
+  //     setTimeout(() => {
+  //       const element = document.getElementById(sectionId);
+  //       if (element) {
+  //         const offsetPosition = element.offsetTop - offset;  // Use the provided offset
+  //         if (this.isBrowser) {
+  //           window.scrollTo({
+  //             top: offsetPosition,
+  //             behavior: 'smooth'
+  //           });
+  //         }
+
+  //       }
+  //     }, 0);
+  //   });
+  // }
 }

@@ -12,7 +12,7 @@
 </div>
 
 <!--Video-->
-<app-video-banner
+<!-- <app-video-banner
   [isBrowser]="isBrowser"
   [isSmallScreen]="isSmallScreen"
   [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
@@ -21,7 +21,56 @@
   [breadcrumbName]="en === 'ar' ? 'الخدمات' : 'Services'"
   [breadcrumbLink]="null"
 >
-</app-video-banner>
+</app-video-banner> -->
+
+<!-- Header Section -->
+<div
+  class="h-[20vh] md:h-[30vh] lg:h-[50vh] flex items-center bg-cover bg-no-repeat bg-center"
+  [ngClass]="{
+    'h-[30vh] md:h-[40vh] lg:h-[50vh]': isBodyOverlapped
+  }"
+  style="
+    background: linear-gradient(
+        0deg,
+        rgba(14, 14, 14, 0.4) 8.5%,
+        rgba(14, 14, 14, 0.11) 100%
+      ),
+      url('assets/images/HeaderImage.webp') lightgray 50% / cover no-repeat;
+  "
+>
+  <div class="w-full max-w-[1440px] mx-auto px-[16px] md:px-8 lg:px-0">
+    <div class="md:px-13 lg:px-24 py-[8px] md:py-24 lg:py-[233.5px] px-8">
+      <section class="">
+        <!-- route -->
+        <div
+          class="text-white text-[12px] md:text-[18px] font-normal"
+          *ngIf="previousRoutes && previousRoutes.length > 0"
+        >
+          <ng-container *ngFor="let route of previousRoutes">
+            <a class="font-bold">
+              {{ route.title[language] }}
+            </a>
+            <ng-template #routeWithoutLink>
+              <span class="font-bold">
+                {{ route.title[language] }}
+              </span>
+            </ng-template>
+            <span class="mx-2">/</span>
+          </ng-container>
+          <span class=" ">{{ pageName[language] }}</span>
+        </div>
+        <!-- main header -->
+        <h1
+          class="text-white text-[26px] lg:text-[40px] font-bold my-[6px] md:my-[20px] lg:my-[24px]"
+        >
+          {{ pageName[language] }}
+        </h1>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- normal Page -->
+<!-- overlapped page -->
 
 <!--Main-->
 <div
@@ -34,7 +83,7 @@
     >
       <div class="flex overflow-x-auto">
         <button
-          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1"
+          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1 bg-transparent"
           (click)="filterServiceData('All')"
           [class.active]="selctedType === 'All'"
           [ngClass]="{
@@ -68,7 +117,7 @@
         </button>
 
         <button
-          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1"
+          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1 bg-transparent"
           (click)="filterServiceData('Business')"
           [class.active]="selctedType === 'Business'"
           [ngClass]="{
@@ -147,7 +196,7 @@
         </button>
 
         <button
-          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1"
+          class="tab-btn flex pe-2 py-2 h-16 items-center gap-2 mx-1 bg-transparent"
           (click)="filterServiceData('Individuals')"
           [class.active]="selctedType === 'Individuals'"
           [ngClass]="{
@@ -210,11 +259,13 @@
   <div
     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 text-[--title]"
   >
+    <!-- (!environment.production || service.id != 19) -->
+
     <ng-container *ngFor="let service of filterdService">
       <a
         *ngIf="
-          service.imgSrc != '../../../assets/images/logos/SWCC_Logo.png1' &&
-          (!environment.production || service.id != 19)
+          service.imgSrc != '../../../assets/images/logos/SWCC_Logo.png' &&
+          service.id != 19
         "
         [routerLink]="[
           '/',

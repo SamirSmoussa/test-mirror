@@ -1,0 +1,111 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- Strategy and Policies section -->
+  <section class="w-full bg-[#FAFAFA]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+
+      <div class="grid grid-cols-2 items-center gap-4 lg:gap-16 mb-[40px]">
+        <!-- Title -->
+        <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="lg:mr-10 text-[18px] sm:text-[25px] md:text-[30px] lg:text-[40px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 lg:my-[40px]">
+          {{ strategyAndPoliciesTitle[language] }}
+        </p>
+
+        <!-- Logo -->
+        <img src="/assets/images/water-sector-governance/logos/وزارة البيئة.png" alt="Logo"
+          class="w-[150px] sm:w-[200px] lg:w-[298px] h-auto lg:my-[40px] lg:ml-10 justify-self-end" />
+      </div>
+      <div class="flex flex-wrap justify-center gap-[18px] lg:gap-[24px] w-[80%] md:w-full mx-auto">
+        <ng-container *ngFor="let item of strategyAndPolicies; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
+            class="w-full md:w-[45%] lg:w-[calc(33.333%-2rem)] bg-white p-5 rounded-lg shadow-custom-md h-[130px] lg:h-[238px]">
+            <div
+              class="w-[62px] h-[4px] bg-[#1AD9C7] rounded mx-auto mt-[15px] md:mt-[30px] lg:mt-[64px] mb-[15px] lg:mb-[20px] lg:mb-[32px]">
+            </div>
+            <p class="text-[18px] lg:text-[24px] text-[#535353] font-normal text-center leading-relaxed">
+              {{ item[language] }}
+            </p>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regulatory and Planning Oversight section -->
+  <section class="w-full bg-[#F1F5FB]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+      <div class="grid grid-cols-2 items-center gap-4 lg:gap-16 mb-[40px]">
+        <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="text-[25px] md:text-[30px] lg:text-[40px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4 lg:mb-10">
+          {{ regulatoryAndPlanningOversightTitle[language] }}
+        </p>
+        <img src="/assets/images/logos/logo side.webp" alt="Logo"
+          class="w-[150px] sm:w-[200px] lg:w-[298px] h-auto lg:my-[40px] lg:ml-10 justify-self-end" />
+      </div>
+
+      <!-- part 1 -->
+      <div class="flex flex-col lg:flex-row gap-[32px] lg:gap-[64px] justify-betwen items-start lg:items-center">
+        <div class="flex flex-col gap-[10px] lg:gap-[16px] items-start">
+          <ng-container *ngFor="let item of regulatoryAndPlanningOversight1; let i = index">
+            <div data-aos="fade-up" [attr.data-aos-duration]="i * 100 + 300" data-aos-easing="ease-in-out"
+              class="text-[20px] md:text-[25px] lg:text-[32px] font-medium flex gap-[15px]">
+              <span class="flex-none text-[#1AD9C7]">•</span>
+              <p class="text-[#535353]">{{ item[language] }}</p>
+            </div>
+          </ng-container>
+        </div>
+        <img data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          src="/assets/images/water-sector-governance/img1.webp"
+          class="object-cover object-center w-[90%] md:w-[45%] h-[300px] lg:h-[472px] rounded-[12px] self-center mx-auto"
+          alt="" srcset="">
+      </div>
+      <!-- part 2 -->
+      <div
+        class="flex flex-col-reverse lg:flex-row gap-[32px] lg:gap-[64px] justify-betwen items-start lg:items-center mt-10 lg:mt-20">
+        <img data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          src="/assets/images/water-sector-governance/img2.webp"
+          class="object-cover object-center w-[90%] md:w-[45%] h-[300px] lg:h-[472px] rounded-[12px] self-center mx-auto"
+          alt="" srcset="">
+        <div class="flex flex-col gap-[10px] lg:gap-[16px] items-start">
+          <ng-container *ngFor="let item of regulatoryAndPlanningOversight2; let i = index">
+            <div data-aos="fade-up" [attr.data-aos-duration]="i * 100 + 300" data-aos-easing="ease-in-out"
+              class="text-[20px] md:text-[25px] lg:text-[32px] font-medium flex gap-[15px]">
+              <span class="flex-none text-[#1AD9C7]">•</span>
+              <p class="text-[#535353]">{{ item[language] }}</p>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="w-full bg-[#F0F8FF]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+      <p class="text-[40px] font-bold text-[#1971E5] text-st mb-10 border-r-4 border-[#17C3B3] pr-2">
+
+      </p>
+      <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="text-[25px] md:text-[30px] lg:text-[40px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4 lg:mb-10">
+        {{ language === 'ar' ? 'العمليات' : 'Operations' }}
+      </p>
+
+      <div class="flex flex-wrap justify-between items-stretch">
+        <div *ngFor="let item of operations" class="w-full md:w-1/4 p-4 flex flex-col items-center justify-start">
+          <h2 class="text-lg font-bold mb-4 text-center">
+            {{ item.title[language] }}
+          </h2>
+          <div
+            [ngClass]="{'grid grid-cols-2 gap-4': item.logos.length > 1, 'flex justify-center': item.logos.length === 1}">
+            <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
+              class="w-auto mx-auto h-16 object-contain" />
+            <h3 class="text-lg font-bold mt-4 text-gray-400 " *ngIf="item.extraLogo">
+              {{ language == 'en' ? "And More" : "واخرى" }}
+            </h3>
+          </div>
+
+          <!-- <img *ngIf="item.extraLogo" [src]="item.extraLogo" [alt]="'Extra Logo'"
+            class="w-16 mx-auto h-16 object-contain mt-4" /> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+</app-page-container>

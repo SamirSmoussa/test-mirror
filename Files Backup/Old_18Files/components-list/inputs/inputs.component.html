@@ -1,0 +1,47 @@
+<form [formGroup]="form">
+  <!-- Text Inputs Section -->
+  <section class="mb-12 w-full max-w-5xl mx-auto">
+    <h2 class="text-xl font-semibold mb-4">Text Inputs</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('phoneNumber'))"
+        label="Phone Number"
+        placeholder="Enter phone number"
+        [type]="'numeric'"
+        [isNumericOnly]="true"
+        [startsWith]="'05'"
+        [exactLength]="10"></app-text-input-modern-2>
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('password'))"
+        [type]="'password'"
+        [label]="en == 'en' ? 'Enter your password' : 'أدخل كلمة المرور الخاصة بك'"
+        [placeholder]="en == 'en' ? '············' : '············'"></app-text-input-modern-2>
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('numericInput'))"
+        label="Numeric Input"
+        placeholder="Enter number"
+        [type]="'numeric'"
+        [isNumericOnly]="true"></app-text-input-modern-2>
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('arabicInput'))"
+        label="Arabic Input"
+        placeholder="أدخل النص بالعربية"
+        [isArabicOnly]="true"></app-text-input-modern-2>
+      <app-text-input-modern-2
+        [formControl]="$any(form.get('englishInput'))"
+        label="English Input"
+        placeholder="Enter English text"
+        [isEnglishOnly]="true"></app-text-input-modern-2>
+    </div>
+  </section>
+
+  <!-- <section class="mb-12 w-full max-w-5xl mx-auto">
+    <h2 class="text-xl font-semibold mb-2">File Upload</h2>
+    <app-file-dropzone
+      [formControl]="$any(form.get('file'))"
+      label="Upload File"
+      [maxFileSize]="5 * 1024 * 1024"
+      [allowedExtensions]="['pdf', 'jpg', 'png']"
+      (change)="onFileChange($event)"></app-file-dropzone>
+  </section> -->
+</form>

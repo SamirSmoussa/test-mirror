@@ -29,13 +29,15 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "localize": ["en"],
+             "localize": ["ar"],
             "allowedCommonJsDependencies": [
               "cookie-parser",
               "compression",
               "leaflet",
-              "swiper"
+              "swiper",
+              "aos"
             ],
+            "deleteOutputPath": false,
             "outputPath": "dist/client",
             "index": "src/index.html",
             "browser": "src/main.ts",
@@ -63,9 +65,11 @@
               "src/styles/styles.scss",
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/ngx-spinner/animations/ball-circus.css",
-              "node_modules/leaflet/dist/leaflet.css"
+              "node_modules/leaflet/dist/leaflet.css",
+              "src/assets/swiper/swiper-bundle.min.css",
+              "node_modules/aos/dist/aos.css"
             ],
-            "scripts": [],
+            "scripts": ["src/assets/swiper/swiper-bundle.min.js"],
             "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
@@ -79,7 +83,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "2MB",
-                  "maximumError": "3MB"
+                  "maximumError": "6MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -114,7 +118,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "2MB",
-                  "maximumError": "3MB"
+                  "maximumError": "6MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -193,7 +197,7 @@
                 "output": "./assets/"
               }
             ],
-            "styles": ["src/styles/styles.scss"],
+            "styles": ["src/styles/styles.scss", "node_modules/aos/dist/aos.css"],
             "scripts": []
           }
         }

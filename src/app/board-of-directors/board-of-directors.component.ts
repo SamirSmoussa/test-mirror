@@ -1,11 +1,8 @@
-import {
-  CommonModule,
-  isPlatformBrowser,
-  isPlatformServer,
-} from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
-import { Router } from '@angular/router';
-import { UrlService } from '../../services/url.service';
+import { Router, RouterModule } from '@angular/router';
+import { UrlService } from '../../../src/services/url.service';
+import { ContentComponent } from "../components-list/content/content.component";
 
 interface BoardMember {
   name: string;
@@ -19,7 +16,7 @@ interface BoardMember {
 
 @Component({
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule, ContentComponent],
   selector: 'app-board-of-directors',
   templateUrl: './board-of-directors.component.html',
   styleUrls: ['./board-of-directors.component.scss'],
@@ -75,16 +72,7 @@ export class BoardOfDirectorsComponent {
       image: '/assets/images/board-directors/معالي عبدالله العبدالكريم.png',
     },
     {
-      name: 'His Excellency Mr. Haitham bin Abdulrahman Al-Turaifi',
-      nameAr: 'سعادة أ. هيثم بن عبدالرحمن الطريف',
-      title: 'Assistant Minister of Finance for Financial Affairs',
-      titleAr: 'مساعد وزير المالية للشؤون المالية',
-      role: 'Board Member',
-      roleAr: 'عضو مجلس الإدارة',
-      image: '/assets/images/board-directors/هيثم الطريف.png',
-    },
-    {
-      name: 'His Excellency Eng. Nasser bin Hadi Al-Qahtani',
+      name: 'Eng. Nasser bin Hadi Al-Qahtani',
       nameAr: 'سعادة م. ناصر بن هادي القحطاني',
       title: 'Assistant Minister of Energy for Electricity Affairs',
       titleAr: 'مساعد وزير الطاقة لشؤون الكهرباء',
@@ -93,7 +81,7 @@ export class BoardOfDirectorsComponent {
       image: '/assets/images/board-directors/ناصر القحطاني.png',
     },
     {
-      name: 'His Excellency Eng. Abdul Rahman bin Muhammad Al-Zughaibi',
+      name: 'Eng. Abdul Rahman bin Muhammad Al-Zughaibi',
       nameAr: 'سعادة أ. عبدالرحمن بن محمد الزغيبي',
       title:
         'Deputy Minister for Economic Affairs and Privatization At Ministry Of Environment, Water & Agriculture',
@@ -103,26 +91,16 @@ export class BoardOfDirectorsComponent {
       image: '/assets/images/board-directors/عبدالرحمن الزغبي.png',
     },
     {
-      name: 'His Excellency Eng. Majid bin Abdullah Al-Mubddil',
-      nameAr: 'سعادة م. ماجد بن عبدالله المبدل',
-      title: 'Ministry of Municipalities and Housing',
-      titleAr: 'وزارة البلديات والإسكان',
+      name: 'Mr. Haitham bin Abdulrahman Al-Turaifi',
+      nameAr: 'سعادة أ. هيثم بن عبدالرحمن الطريف',
+      title: 'Assistant Minister of Finance for Financial Affairs',
+      titleAr: 'مساعد وزير المالية للشؤون المالية',
       role: 'Board Member',
       roleAr: 'عضو مجلس الإدارة',
-      image: '/assets/images/board-directors/ماجد المبدل.png',
+      image: '/assets/images/board-directors/هيثم الطريف.png',
     },
     {
-      name: 'His Excellency Dr. Sattam bin Fahd Al-Mojil',
-      nameAr: 'سعادة د. سطام بن فهد المعجل',
-      title: 'Ministry of Economy and Planning',
-      titleAr: 'وزارة الاقتصاد والتخطيط',
-      role: 'Board Member',
-      roleAr: 'عضو مجلس الإدارة',
-      image: '/assets/images/board-directors/سطام المعجل.png',
-    },
-
-    {
-      name: 'His Excellency Dr. Abdulrahman bin Mohammed Al-Barrak',
+      name: 'Dr. Abdulrahman bin Mohammed Al-Barrak',
       nameAr: 'سعادة د. عبدالرحمن بن محمد البراك',
       title: 'Board Member from the Private Sector',
       titleAr: 'عضو مجلس الإدارة من القطاع الأهلي',
@@ -131,13 +109,31 @@ export class BoardOfDirectorsComponent {
       image: '/assets/images/board-directors/عبدالرحمن البراك.png',
     },
     {
-      name: 'His Excellency Eng. Sami bin Abdulaziz Al-Makhdoub',
+      name: 'Eng. Sami bin Abdulaziz Al-Makhdoub',
       nameAr: 'سعادة م. سامي بن عبدالعزيز المخضوب',
       title: 'Board Member from the Private Sector',
       titleAr: 'عضو مجلس الإدارة من القطاع الأهلي',
       role: 'Board Member',
       roleAr: 'عضو مجلس الإدارة',
       image: '/assets/images/board-directors/سامي.png',
+    },
+    {
+      name: 'Eng. Majid bin Abdullah Al-Mubddil',
+      nameAr: 'سعادة م. ماجد بن عبدالله المبدل',
+      title: 'Ministry of Municipalities and Housing',
+      titleAr: 'وزارة البلديات والإسكان',
+      role: 'Board Member',
+      roleAr: 'عضو مجلس الإدارة',
+      image: '/assets/images/board-directors/ماجد المبدل.png',
+    },
+    {
+      name: 'Dr. Sattam bin Fahd Al-Mojil',
+      nameAr: 'سعادة د. سطام بن فهد المعجل',
+      title: 'Ministry of Economy and Planning',
+      titleAr: 'وزارة الاقتصاد والتخطيط',
+      role: 'Board Member',
+      roleAr: 'عضو مجلس الإدارة',
+      image: '/assets/images/board-directors/سطام المعجل.png',
     },
   ];
 

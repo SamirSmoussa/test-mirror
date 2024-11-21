@@ -1,41 +1,28 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { Router } from '@angular/router';
-import { LicenseService } from '../../../services/license.service';
-import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
-import { EServicesService } from '../../_shared/EServices.service';
-import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { VideoBannerComponent } from '../../_shared/components/video-banner/video-banner.component';
-import { DropdownComponent } from '../../_shared/components/dropdown/dropdown.component';
-import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import { Router, RouterModule } from '@angular/router';
+import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
+import { EServicesService } from '../../../../src/app/_shared/EServices.service';
+import { LicenseService } from '../../../../src/services/license.service';
+import { UrlService } from '../../../../src/services/url.service';
+import { VideoBannerComponent } from "../../_shared/components/video-banner/video-banner.component";
+import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
 
 @Component({
-  standalone: true,
-  imports: [
-    TextInputModernComponent2,
-    ReactiveFormsModule,
-    FormsModule,
-    VideoBannerComponent,
-    DropdownComponent,
-    DropdownInputComponent,
-    CheckboxInputComponent,
-  ],
   selector: 'app-license-request-form',
   templateUrl: './license-request-form.component.html',
   styleUrls: ['./license-request-form.component.scss'],
+  standalone: true,
+  imports: [FormsModule, ReactiveFormsModule, CommonModule, RouterModule, VideoBannerComponent, DropdownInputComponent, TextInputModernComponent2, CheckboxInputComponent]
 })
 export class LicenseRequestFormComponent implements OnInit {
   en = $localize`:@@en:en`;
   isSmallScreen = false;
-  isBrowser: boolean = false;
+  isBrowser?: boolean;
   form!: FormGroup;
   serviceData: any[] = [];
   filterdService: any[] = [];
@@ -46,7 +33,10 @@ export class LicenseRequestFormComponent implements OnInit {
     private service: LicenseService,
     private sweetAlertService: SweetAlertService,
     private eService: EServicesService,
-    private router: Router
+    private router: Router,
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService
   ) {
     this.form = this.fb.group({
       licenseCategoryId: ['', Validators.required],
@@ -67,6 +57,7 @@ export class LicenseRequestFormComponent implements OnInit {
 
   ngOnInit() {
     this.loadLicenseCategories();
+    this.setMetaTags();
   }
 
   licenseOptions: { value: string; label: string }[] = [];
@@ -102,6 +93,7 @@ export class LicenseRequestFormComponent implements OnInit {
         .then(() => {
           // console.log('OTP verification completed ---');
           this.postRequest();
+
         })
         .catch((error: any) => {
           console.error('OTP verification failed:', error);
@@ -126,6 +118,7 @@ export class LicenseRequestFormComponent implements OnInit {
 
     this.service.postLicenseForm(payload).subscribe({
       next: () => {
+
         this.router.navigate(['/services']);
 
         this.sweetAlertService.successWithRating(
@@ -145,4 +138,41 @@ export class LicenseRequestFormComponent implements OnInit {
   }
 
   rating() {}
+
+  setMetaTags() {
+    const title = this.en === 'en' ? 'SWA | Request a License' : 'الهيئة السعودية للمياه | طلب رخصة';
+    const description = this.en === 'en' ? 'Request a License' : 'طلب رخصة';
+    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Update the canonical URL
+    this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
+
+    // Set keywords meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Request a License'
+          : 'الهيئة السعودية للمياه, SWA, طلب رخصة',
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({ name: 'twitter:description', content: description });
+    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
+  }
 }

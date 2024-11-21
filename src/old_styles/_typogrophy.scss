@@ -1,0 +1,49 @@
+// _typogrophy.scss
+
+// -------------------------
+// Typogrophy
+// -------------------------
+
+html {
+  // font-size: $font-size-base;
+}
+
+body {
+
+  // font-family: $font-family-body;
+  // font-family: $font-family-public-sans;
+
+}
+[lang="ar"] {
+  body {
+    font-family: $font-family-body;
+
+    // margin: $margin-body;
+    // font-family: $font-family-body-Arabic;
+    // letter-spacing: -0.5px !important;
+  }
+}
+
+[lang="en"] {
+  body {
+    // font-family: $font-family-body;
+
+    font-family: $font-family-public-sans;
+
+    // margin: $margin-body;
+    // font-family: $font-family-body-Arabic;
+    // letter-spacing: -0.5px !important;
+  }
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  // margin: 0;
+  // padding: 0;
+}
+

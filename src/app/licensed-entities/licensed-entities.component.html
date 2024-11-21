@@ -1,0 +1,64 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+</app-page-container>
+<div class="container mx-auto px-4 py-8">
+  <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">
+    {{ pageName[language] }}
+  </h2>
+
+  <div *ngIf="loading" class="text-center">
+    <p class="text-gray-600">
+      {{ language == "en" ? "Loading entities..." : "جاري تحميل المنشآت..." }}
+    </p>
+  </div>
+
+  <div *ngIf="error" class="text-center text-red-500 mb-4">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div *ngFor="let entity of entities"
+      class="bg-white shadow-dashboard-card hover:shadow-dashboard-card-strong rounded-lg overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105"
+      (click)="navigateToDetails(entity.id)">
+      <div class="p-6">
+        <h3 class="text-xl font-semibold mb-2 text-gray-800">
+          {{
+          language == "en" ? entity.companyNameEnglish : entity.companyName
+          }}
+        </h3>
+        <p class="text-sm text-gray-500">
+          {{
+          language == "en"
+          ? "Commercial Register No.: " + entity.commercialRegisterNumber
+          : "رقم السجل التجاري: " + entity.commercialRegisterNumber
+          }}
+        </p>
+        <p class="text-sm text-gray-500">
+          {{
+          language == "en"
+          ? "Registration Date: " +
+          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
+          : "تاريخ التسجيل: " +
+          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
+          }}
+        </p>
+        <div class="mt-4">
+          <span class="text-sm font-semibold text-blue-600">
+            {{
+            language == "en"
+            ? "Number of Licenses: " + entity.licenses.length
+            : "عدد التراخيص: " + entity.licenses.length
+            }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && entities.length === 0" class="text-center text-gray-600">
+    {{
+    language == "en"
+    ? "No licensed entities currently available."
+    : "لا توجد منشآت مرخصة حالياً."
+    }}
+  </div>
+</div>

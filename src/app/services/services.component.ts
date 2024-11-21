@@ -6,11 +6,15 @@ import {
   Renderer2,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { EServicesService } from '../_shared/EServices.service';
 import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../src/services/url.service';
 import { of, delay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../src/environments/environment';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { ILink, IPreviousRoutes } from '../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 
 import {
   trigger,
@@ -19,16 +23,13 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { environment } from '../../environments/environment';
-import { UrlService } from '../../services/url.service';
-import { VideoBannerComponent } from '../_shared/components/video-banner/video-banner.component';
 
 @Component({
-  standalone: true,
-  imports: [VideoBannerComponent, CommonModule, RouterLink],
   selector: 'app-services',
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -45,8 +46,15 @@ export class ServicesComponent implements OnInit {
   selctedType = 'All';
   searchQuery: string = '';
   isSmallScreen = false;
-  isBrowser: boolean;
+  isBrowser?: boolean;
   showLogo = true;
+
+  isBodyOverlapped: boolean = true;
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+  ];
+  language: string = $localize`:@@en:en`;
+  pageName: ILocalizedItem = { en: 'Electronic Services', ar: 'الخدمات الإلكترونية' };
 
   environment = environment;
 
@@ -92,9 +100,10 @@ export class ServicesComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.loadInitialData();
+
     this.isBrowser = isPlatformBrowser(this.platformId);
     if (this.isBrowser) {
-      this.loadInitialData();
       setTimeout(() => {
         this.showLogo = false;
       }, 2000); // 2000ms = 2 seconds
@@ -114,10 +123,9 @@ export class ServicesComponent implements OnInit {
       this.renderer.removeClass(document.body, 'service-detail-active');
     }
   }
-
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
-      this.serviceData = data;
+      this.serviceData = data.filter((item: { slug: string; }) => item.slug !== 'escalating-complaints-eservice');
       this.filterServiceData('All');
       // this.makeRealHttpCall(); // Make the fake HTTP call
     });
@@ -229,7 +237,8 @@ export class ServicesComponent implements OnInit {
         : 'الهيئة السعودية للمياه | بوابة الخدمات';
     const description =
       this.en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية';
-    const imageUrl = 'assets/images/swa logo.png';
+    // const imageUrl = 'assets/images/swa logo.png';
+    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -258,7 +267,7 @@ export class ServicesComponent implements OnInit {
       property: 'og:description',
       content: description,
     });
-    this.metaService.updateTag({ property: 'og:image', content: imageUrl });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
     // Set Twitter card meta tags
     this.metaService.updateTag({
@@ -274,6 +283,6 @@ export class ServicesComponent implements OnInit {
       name: 'twitter:description',
       content: description,
     });
-    this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
+    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
   }
 }

@@ -1,0 +1,15 @@
+@media (min-width: 768px) {
+  .object-position-md-lg {
+    object-position: center 20%;
+  }
+}
+
+.custom-shadow2 {
+  box-shadow: 0 4px 6px rgba(0, 62, 177, 0.1);
+}
+
+.custom-shadow {
+  box-shadow: 
+      0 -4px 6px -1px rgba(0, 62, 177, 0.05),  /* Top shadow */
+      0 4px 6px -1px rgba(0, 62, 177, 0.05);   /* Bottom shadow */
+}

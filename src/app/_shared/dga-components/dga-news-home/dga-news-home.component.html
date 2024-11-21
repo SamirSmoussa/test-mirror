@@ -1,0 +1,47 @@
+<!-- header section  -->
+<section class="flex justify-between mb-16">
+  <!-- title -->
+  <p class="text-[30px] font-bold text-[#161616] " data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+    {{ mainTitle[language] }}
+  </p>
+
+  <!-- show more  Button-->
+
+  <app-dga-button [color]="'bg-green-800 text-white'" [outline]="true"
+    [icon]="language == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'" [title]="showMore[language]"
+    data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out"
+    [routerLink]="['/', 'news']"></app-dga-button>
+</section>
+
+<!-- cards section -->
+<section id="scroll-container" #scrollContainer class="flex items-stretch pb-6 overflow-hidden rounded-lg gap-x-6"
+  style="scroll-behavior: smooth">
+  <div #scrollItem data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out" *ngFor="let item of news"
+    class="flex-none w-full md:w-[calc(50%-1.3rem)] lg:w-[calc(33.333%-1.3rem)]">
+
+    <app-dga-news-card [news]="item"></app-dga-news-card>
+  </div>
+</section>
+
+<!-- pagination -->
+<!-- <section class="flex justify-end mt-2 me-3">
+  <div class="flex gap-1 {{ language == 'en' ? 'flex-row-reverse' : 'flex-row' }}">
+    <button (click)="goPrevious()"
+      class="w-10 h-10 flex items-center justify-center border border-[#1971E5] text-[#1971E5] rounded-lg shadow-sm hover:bg-gray-50"
+      [disabled]="previousDisabled || !isMorePrevious" [ngClass]="{
+        'border-[#B2B2B2] text-[#8E8E8E]': !isMorePrevious,
+
+      }">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <button (click)="goNext()"
+      class="w-10 h-10 flex items-center justify-center border-[#1971E5] text-[#1971E5] border rounded-lg shadow-sm hover:bg-gray-50"
+      [disabled]="nextDisabled || !isMoreNext" [ngClass]="{
+        'border-[#B2B2B2] text-[#8E8E8E]': !isMoreNext,
+
+      }">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+  </div>
+</section> -->

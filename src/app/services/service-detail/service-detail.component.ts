@@ -21,19 +21,22 @@ import {
   NavigationEnd,
   NavigationError,
   Router,
-  RouterLink,
+  RouterModule,
 } from '@angular/router';
-import { UrlService } from '../../../services/url.service';
-import { Service } from '../../_shared/_models/service';
-import { EServicesService } from '../../_shared/EServices.service';
-import { VideoBannerComponent } from '../../_shared/components/video-banner/video-banner.component';
+import { EServicesService } from '../../../../src/app/_shared/EServices.service';
+import { Service } from '../../../../src/app/_shared/_models/service';
+import { UrlService } from '../../../../src/services/url.service';
+import {
+  ILink,
+  IPreviousRoutes,
+} from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 
 @Component({
-  standalone: true,
-  imports: [VideoBannerComponent, CommonModule, RouterLink],
   selector: 'app-service-detail',
   templateUrl: './service-detail.component.html',
   styleUrls: ['./service-detail.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -46,12 +49,24 @@ import { VideoBannerComponent } from '../../_shared/components/video-banner/vide
 export class ServiceDetailComponent implements OnInit {
   en = $localize`:@@en:en`;
   isSmallScreen = false;
-  isBrowser: boolean = false;
+  isBrowser?: boolean;
   service: Service = {} as Service;
-  title: string = this.en === 'en' ? '' : '';
+  title: string = '';
   showLogo = true;
   serviceData: any[] = [];
-  filterdService: any[] = [];
+  filteredService: any[] = [];
+
+  isBodyOverlapped: boolean = true;
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    // { title: { en: 'Contact Us', ar: ' تواصل معنا' } },
+    // doesn't show if services/visit-eservice only
+    // {
+    //   title: { en: 'Services', ar: ' الخدمات الإلكترونية' },
+    //   link: { path: '/services' },
+    // },
+  ];
+  language: string = $localize`:@@en:en`;
 
   menuTab = [
     {
@@ -78,12 +93,12 @@ export class ServiceDetailComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private eService: EServicesService,
     private http: HttpClient,
-    private activeRoute: ActivatedRoute,
+    private route: ActivatedRoute,
+    private router: Router,
     private metaService: Meta,
     private titleService: TitleService,
     private urlService: UrlService,
-    private renderer: Renderer2,
-    private router: Router
+    private renderer: Renderer2
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     if (this.isBrowser) {
@@ -91,18 +106,37 @@ export class ServiceDetailComponent implements OnInit {
     }
   }
 
-  private checkScreenSize(width: number) {
-    this.isSmallScreen = width < 768;
-  }
-
   ngOnInit() {
     if (this.isBrowser) {
-      this.loadInitialData();
+      this.updatePreviousRoutes();
+
+      this.route.paramMap.subscribe((params) => {
+        const slug = params.get('slug');
+        this.loadInitialData(slug);
+      });
       this.loadInitialDataLicense();
       setTimeout(() => {
         this.showLogo = false;
-      }, 2000); // 2000ms = 2 seconds
+      }, 2000);
     }
+  }
+
+  private updatePreviousRoutes() {
+    const currentUrl = this.router.url;
+    if (!currentUrl.includes('services/visit-eservice')) {
+      this.previousRoutes.push({
+        title: { en: 'Services', ar: ' الخدمات الإلكترونية' },
+        link: { path: '/services' },
+      });
+    }
+  }
+
+  navigateTo(link: ILink) {
+    this.router.navigate([link.path], { fragment: link.fragment });
+  }
+
+  private checkScreenSize(width: number) {
+    this.isSmallScreen = width < 768;
   }
 
   ngAfterContentInit() {
@@ -116,36 +150,41 @@ export class ServiceDetailComponent implements OnInit {
       this.renderer.removeClass(document.body, 'service-detail-active');
     }
   }
-  loadInitialData() {
-    let slug = this.activeRoute.snapshot.paramMap.get('slug');
-
+  loadInitialDataOld(slug: string | null) {
     if (slug && slug !== 'null') {
       this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
-        this.service = data;
-        // Replace the service link with the correct one based on the environment
-        this.service.serviceLink = this.transformServiceLink(
-          this.service.serviceLink
-        );
-
-        this.title =
-          this.en === 'en'
-            ? `${this.service.serviceTitle}`
-            : `${this.service.serviceTitleAr}`;
-        this.setMetaTags();
+        this.updateServiceData(data);
       });
     } else {
       this.eService.getEservice().subscribe((data: any) => {
-        this.service = data[0];
-        // Replace the service link with the correct one based on the environment
-        this.service.serviceLink = this.transformServiceLink(
-          this.service.serviceLink
-        );
+        this.updateServiceData(data[0]);
+      });
+    }
+  }
 
-        this.title =
-          this.en === 'en'
-            ? `${this.service.serviceTitle} Service`
-            : `خدمة ${this.service.serviceTitleAr}`;
-        this.setMetaTags();
+  loadInitialData(slug: string | null) {
+    if (slug && slug !== 'null') {
+      this.eService.getEserviceBySlug(slug).subscribe({
+        next: (data: any) => {
+          if (data) {
+            this.updateServiceData(data);
+          } else {
+            // Redirect to 404 if no data found
+            this.router.navigate(['/404']);
+          }
+        },
+        error: (error) => {
+          // Redirect to 404 on error
+          this.router.navigate(['/404']);
+        },
+      });
+    } else {
+      this.eService.getEservice().subscribe((data: any) => {
+        if (data && data.length > 0) {
+          this.updateServiceData(data[0]);
+        } else {
+          this.router.navigate(['/404']);
+        }
       });
     }
   }
@@ -158,31 +197,83 @@ export class ServiceDetailComponent implements OnInit {
     });
   }
 
-  filterServiceData() {
-    this.filterdService = this.serviceData.filter(
-      (service: any) => service.category
+  // onCategoryChangeOld(event: any) {
+  //   const selectedSlug = event.target.value;
+  //   this.router.navigate(['/services/', selectedSlug]);
+  //   setTimeout(() => {
+  //     this.showLogo = false;
+  //     this.loadInitialData();
+  //   }, 10);
+  // }
+  updateServiceData(data: any) {
+    this.service = data;
+    this.service.serviceLink = this.transformServiceLink(
+      this.service.serviceLink
     );
+    this.title =
+      this.en === 'en'
+        ? `${this.service.serviceTitle}`
+        : `${this.service.serviceTitleAr}`;
+    this.setMetaTags();
   }
 
   onCategoryChange(event: any) {
     const selectedSlug = event.target.value;
-    this.router.navigate(['/services/', selectedSlug]);
-    setTimeout(() => {
+    if (this.router.url.includes('services/desalinated-water-eservice')) {
+      this.updateServiceDataWithoutRouting(selectedSlug);
+    } else {
+      this.router.navigate(['/services/', selectedSlug]);
+    }
+  }
+
+  updateServiceDataWithoutRouting(slug: string) {
+    this.showLogo = true;
+    this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
+      this.updateServiceData(data);
       this.showLogo = false;
-      this.loadInitialData();
-    }, 10);
+    });
+  }
+
+  filterServiceData() {
+    this.filteredService = this.serviceData.filter(
+      (service: any) => service.category
+    );
+  }
+
+  // onCategoryChangeOld(event: any) {
+  //   const selectedSlug = event.target.value;
+  //   this.router.navigate(['/services/', selectedSlug]);
+  //   setTimeout(() => {
+  //     this.showLogo = false;
+  //     this.loadInitialData();
+  //   }, 10);
+  // }
+
+  toAbsoluteUrl(relativePath: string): string {
+    try {
+      const baseUrl = this.urlService.urlWithoutLang;
+      var url = new URL(relativePath, baseUrl).href;
+      return url;
+    } catch (error) {
+      console.error('Failed to construct URL:', error);
+      return '';
+    }
   }
 
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? this.service.serviceTitle
-        : this.service.serviceTitleAr;
+        ? `Saudi Water Authority | ${this.service.serviceTitle}`
+        : `الهيئة السعودية للمياه | ${this.service.serviceTitleAr}`;
     const description =
       this.en === 'en'
         ? this.service.serviceDescription
         : this.service.serviceDescriptionAr;
-    const imageUrl = this.service.imgSrc;
+    // const imageUrl = this.service.imgSrc;
+    // const imageUrl = this.service.imgSrc ? this.toAbsoluteUrl(this.service.imgSrc)
+    // : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const imageUrl =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png'; //temp
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -241,5 +332,16 @@ export class ServiceDetailComponent implements OnInit {
       }
     }
     return link;
+  }
+
+  getRouterLink(slug: string): string[] {
+    const routeMap: { [key: string]: string[] } = {
+      'visit-eservice': ['/services/visit-eservice/visit-president/'],
+      'water-bill-calculator-details': [
+        '/services/water-bill-calculator-details/water-bill-calculator',
+      ],
+    };
+
+    return routeMap[slug] || ['/', 'services', slug];
   }
 }

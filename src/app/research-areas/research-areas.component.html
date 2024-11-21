@@ -1,0 +1,61 @@
+<!-- Header Section -->
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <div class="bg-[#fafafa] overflow-hidden">
+    <div class="px-5 sm:pt-20 pt-10 sm:px-4 lg:px-10 xl:px-20 max-w-[1440px] mx-auto w-full overflow-x-auto ">
+      <div
+        class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+        <div class="flex w-full gap-2">
+          <button *ngFor="let tab of Tabs, index as i"
+            class="p-4 border-b-4 inline-block text-[16px] md:text-[24px] outline-none transition-all duration-300 whitespace-nowrap hover:text-[#1971E5]"
+            [ngClass]="selectTabs === tab ? 'border-[#17C3B3] text-[#1971E5] scale-105' : 'scale-90 border-transparent text-[#B2B2B2]'"
+            (click)="selectTab(tab, i)">
+            {{ en === 'ar' ? tab.ar : tab.en }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- content Section-->
+    <div id="about-us" class="overflow-hidden mb-10">
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pt-20 relative">
+        <div class="mx-auto max-w-[1500px] px1-4 relative flex flex-col lg:flex-row gap-8 items-start">
+          <div class="bg-[#fff] loop  mb-4 p-10 rounded-lg overflow-hidden lg:w-1/2" [ngStyle]="{
+            'box-shadow':
+              '0px 16.928px 22.571px -5.643px rgba(16, 24, 40, 0.08), 0px 5.643px 8.464px -2.821px rgba(16, 24, 40, 0.03)'
+          }" data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+            <h3 class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] mb-4">
+              {{ en === "ar" ? selectTabs.ar : selectTabs.en }}
+            </h3>
+            <p class="text-[#535353] text-[16px] leading-relaxed"
+              [innerHTML]="en === 'ar' ? content.descAr : content.descEn"></p>
+            <div>
+              <h4 class="text-[#1971E5] text-[20px]  font-bold mb-4 mt-8 border-s-4 ps-2 border-[#17C3B3]">
+                {{ en === "ar" ? "مجالات البحث" : "Research Fields" }}
+              </h4>
+              <ul class="list-decimal ps-6 text-start">
+                <!-- <li
+                  data-aos="fade-up"
+                  data-aos-duration="400 +"
+                  data-aos-easing="ease-in-out"
+                  class="my-4"
+                  *ngFor="let field of content.Areas"
+                >
+                  {{ en === "ar" ? field.ar : field.en }}
+                </li> -->
+                <ng-container *ngFor="let field of content.Areas; let i = index">
+                  <li class="my-4">
+                    {{ en === "ar" ? field.ar : field.en }}
+                  </li>
+                </ng-container>
+              </ul>
+            </div>
+          </div>
+          <div class="lg:w-1/2 w-full flex items-start justify-center" data-aos="fade-up" data-aos-duration="400"
+            data-aos-easing="ease-in-out">
+            <img loading="lazy" class="w-full scale-105 md:scale-100 object-contain max-h-[600px] rounded-lg"
+              src="../../assets/images/related-sectors/5.png" alt="Related Sector Image" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-page-container>

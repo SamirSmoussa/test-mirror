@@ -94,7 +94,7 @@
                     </div> -->
         </div>
         <div
-          class="animate-fade absolute text-left ltr:text-lg text-2xl lg:text-4xl font-semibold bottom-32 start-0 text-white flex flex-col gap-0 items-start"
+          class="absolute text-left ltr:text-lg text-2xl lg:text-4xl font-semibold bottom-32 start-0 text-white flex flex-col gap-0 items-start"
         >
           <a
             alt="Play Button"
@@ -200,6 +200,57 @@
    
 </div> -->
 
+<!-- <nav class="navbar">
+  <a href="/" class="logo">
+    <img src="path-to-your-logo.png" alt="Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <li><a>الرئيسية</a></li>
+    <li appDropdown>
+      <a class="dropdown-toggle cursor-pointer">
+        عن الهيئة
+        <i class="fa-solid fa-angle-down caret"></i>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="#">نبذة عن الهيئة</a></li>
+        <li><a href="#">الهيكل التنظيمي</a></li>
+      </ul>
+    </li>
+    <li appDropdown>
+      <a class="dropdown-toggle cursor-pointer">
+        خدمات الهيئة
+        <i class="fa-solid fa-angle-down caret"></i>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="#">الخدمات الإلكترونية</a></li>
+        <li><a href="#">دليل الخدمات</a></li>
+      </ul>
+    </li>
+    <li appDropdown>
+      <a href="#" class="dropdown-toggle">مركز المعلومات</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">التقارير السنوية</a></li>
+        <li><a href="#">الإحصائيات</a></li>
+      </ul>
+    </li>
+    <li appDropdown>
+      <a href="#" class="dropdown-toggle">منظومة قطاع المياه</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">حوكمة قطاع المياه</a></li>
+        <li><a href="#">إنتاج المياه (العام / الخاص)</a></li>
+        <li><a href="#">شركة النقل وتقنيات المياه</a></li>
+        <li><a href="#">شركة المياه الوطنية (NWC)</a></li>
+      </ul>
+    </li>
+    <li><a href="/contact">تواصل معنا</a></li>
+  </ul>
+
+  <div class="language-switch">
+    <button>EN</button>
+  </div>
+</nav> -->
+
 <!-- About us Section -->
 <div id="about-us" class="overflow-hidden xl:pb-16">
   <div
@@ -240,8 +291,7 @@
               ? "The Saudi Water Authority (SWA) is responsible for regulating and monitoring water sector" +
                 "business and services to enhance water sustainability and achieve the objectives of Saudi Arabia’s Vision" +
                 "2030."
-              : "تهدف الهيئة إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم
-          في" +
+              : "تهدف الهيئة إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في" +
                 " تحقيق أهداف الاستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م."
           }}
         </p>
@@ -1524,7 +1574,7 @@
       data-aos-easing="ease-in-out"
       class="text-4xl font-bold text-[--Blue] colorDarkRed mb-8 lg:mb-16"
     >
-      {{ en == "en" ? "Identity Values" : "قيم الهوية" }}
+      {{ en == "en" ? "Authority Values" : "قيم الهيئة" }}
     </h2>
   </div>
 

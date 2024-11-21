@@ -1,32 +1,33 @@
-// src/app/services/userway.service.ts
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserwayService {
-  constructor(
-    @Inject(DOCUMENT) private document: Document,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  private script: HTMLScriptElement | null = null;
 
-  loadUserway(position: 'bottom-left' | 'bottom-right' = 'bottom-right') {
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  // s.setAttribute("data-widget_layout", "mini");
+  // s.setAttribute("data-position", 5);
+  // s.setAttribute("data-widget_layout", "mini");
+
+  loadScript(delay: number = 4000): void {
     if (isPlatformBrowser(this.platformId)) {
-      const script = this.document.createElement('script');
-      script.type = 'text/javascript';
-      script.innerHTML = `
-        window.onUserwayReady = function() {
-          UserWay.setPosition('${position}');
-        };
-        (function(d) {
-          var s = d.createElement("script");
-          s.setAttribute("data-account", "0UYGxnoXJv");
-          s.setAttribute("src", "https://cdn.userway.org/widget.js");
-          (d.body || d.head).appendChild(s);
-        })(document)
-      `;
-      this.document.body.appendChild(script);
+      setTimeout(() => {
+        this.script = document.createElement('script');
+        this.script.innerHTML = `
+          (function (d) {
+            var s = d.createElement("script");
+            s.setAttribute("data-position", 5);
+            s.setAttribute("data-language", "ar");
+            s.setAttribute("data-account", "0UYGxnoXJv");
+            s.setAttribute("src", "https://cdn.userway.org/widget.js");
+            (d.body || d.head).appendChild(s);
+          })(document);
+        `;
+        document.body.appendChild(this.script);
+      }, delay);
     }
   }
 }

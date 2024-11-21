@@ -7,21 +7,18 @@ interface ToggleOption {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule],
   selector: 'app-toggle-button-group',
   template: `
     <div
-      class="inline-flex rounded-full ring-1 ring-gray-200 w-auto flex-grow-0 flex-shrink p-[1px]"
+      class="inline-flex rounded-full md:ring-1 md:ring-gray-200 w-auto flex-grow-0 flex-shrink p-[1px] flex-wrap justify-center gap-2"
     >
       <button
         *ngFor="let option of options"
         type="button"
         class="px-4 py-2 font-medium text-sm rounded-full transition-all duration-200 ease-in-out text-nowrap"
         [ngClass]="{
-          'shadow-lg border-b-[1px] border-gray-300':
-            selectedValue === option.value,
-          'hover:bg-gray-25': selectedValue !== option.value
+          'bg-[#0074FF] text-white shadow-lg': selectedValue === option.value,
+          'text-gray-700 hover:bg-gray-100': selectedValue !== option.value
         }"
         (click)="onOptionClick(option.value)"
       >
@@ -30,6 +27,8 @@ interface ToggleOption {
     </div>
   `,
   styles: [],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class ToggleButtonGroupComponent {
   @Input() options: ToggleOption[] = [];

@@ -8,8 +8,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "slug": "request-license"
   },
   {
@@ -22,8 +26,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -102,8 +110,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -177,7 +189,6 @@
       }
     ]
   },
-
   {
     "id": "3",
     "category": "License",
@@ -188,8 +199,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -273,8 +288,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -353,8 +372,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -433,8 +456,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -513,8 +540,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -593,8 +624,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -678,8 +713,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -758,8 +797,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -848,8 +891,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -928,7 +975,6 @@
       }
     ]
   },
-
   {
     "id": "110",
     "serviceTitle": "Engineering Services and Project Management",
@@ -938,8 +984,12 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Submit your application via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -987,8 +1037,12 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1036,8 +1090,14 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business", "Individuals"],
-    "beneficiariesAr": ["الأعمال", "الأفراد"],
+    "beneficiaries": [
+      "Business",
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأعمال",
+      "الأفراد"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1085,8 +1145,14 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business", "Individuals"],
-    "beneficiariesAr": ["الأعمال", "الأفراد"],
+    "beneficiaries": [
+      "Business",
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأعمال",
+      "الأفراد"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1134,8 +1200,12 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1183,8 +1253,12 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business"],
-    "beneficiariesAr": ["الأعمال"],
+    "beneficiaries": [
+      "Business"
+    ],
+    "beneficiariesAr": [
+      "الأعمال"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1232,8 +1306,12 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Individuals"],
-    "beneficiariesAr": ["الأفراد"],
+    "beneficiaries": [
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأفراد"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "30 days",
@@ -1281,8 +1359,14 @@
     "imgSrc": "../../../assets/images/logos/SWCC_Logo.png",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة تنظيمية",
-    "beneficiaries": ["Business", "Individuals"],
-    "beneficiariesAr": ["الأعمال", "الأفراد"],
+    "beneficiaries": [
+      "Business",
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأعمال",
+      "الأفراد"
+    ],
     "applicationMethod": "Submit a request via the customer portal",
     "applicationMethodAr": "تقديم طلب عن طريق بوابة العملاء",
     "duration": "10 days",
@@ -1310,8 +1394,12 @@
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "Regulatory service",
     "serviceTypeAr": "خدمة غير تنظيمية",
-    "beneficiaries": ["Individuals"],
-    "beneficiariesAr": ["الأفراد"],
+    "beneficiaries": [
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأفراد"
+    ],
     "applicationMethod": "Visit Saudi Water Authority website, navigate to the Services section, select License Request, and fill out the form with the required information.",
     "applicationMethodAr": "زيارة موقع الهيئة السعودية للمياه ، الدخول إلى قسم الخدمات ، اختيار طلب الترخيص ، وملء النموذج بالمعلومات المطلوبة",
     "duration": "30 days",
@@ -1379,15 +1467,19 @@
   },
   {
     "id": "19",
-    "serviceTitle": "Request an Appointment to Meet the President of the Saudi Water Authority",
-    "serviceTitleAr": "طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه",
-    "serviceDescription": "The Saudi Water Authority is keen to enhance direct communication with esteemed citizens and listen to their opinions, suggestions, and complaints related to water services. In response to the directives of His Excellency the Minister of Environment, Water, and Agriculture, we are pleased to launch this new electronic service that enables them to request a meeting with the Honorable President of the Authority and track the status of their request easily and conveniently through the Authority's electronic platform.",
-    "serviceDescriptionAr": "تحرص الهيئة السعودية للمياه على تعزيز التواصل المباشر مع المواطنين الكرام والاستماع إلى آرائهم ومقترحاتهم وشكاواهم المتعلقة بخدمات المياه وتلبيةً لتوجيهات معالي وزير البيئة والمياه والزراعة، يسرنا أن نطلق هذه الخدمة الإلكترونية الجديدة التي تمكنهم من تقديم طلب لمقابلة معالي رئيس الهيئة ومتابعة حالة الطلب بكل سهولة ويسر عبر منصة الهيئة الإلكترونية.",
+    "serviceTitle": "Request an Appointment with the President of the Saudi Water Authority",
+    "serviceTitleAr": "خدمة مقابلة معالي رئيس الهيئة السعودية للمياه",
+    "serviceDescription": "Enhancing communication with citizens is at the core of our strategic vision. The Saudi Water Authority is committed to renewing and improving communication channels to listen to citizens' opinions and address their concerns. This digital service allows citizens to request an appointment with the President of the Saudi Water Authority, reaffirming our dedication and commitment to the interests and rights of all beneficiaries.",
+    "serviceDescriptionAr": "تعزيز سُبل التواصل مع المواطنين من صميم رؤيتنا الاستراتيجية، حيث تحرص الهيئة السعودية للمياه على تجديد وتحسين آليات التواصل للاستماع إلى آراء المواطنين والعمل على حل شكاواهم، وتنطلق الخدمة الرقمية لطلب مقابلة مع معالي رئيس الهيئة السعودية للمياه، تأكيدًا للالتزام والاهتمام الراسخ بمصالح وحقوق المستفيدين.",
     "imgSrc": "../../../assets/images/logos/swa-logo-plain.svg",
     "serviceType": "External and Internal",
     "serviceTypeAr": "خارجية وداخلية",
-    "beneficiaries": ["Individuals"],
-    "beneficiariesAr": ["الأفراد"],
+    "beneficiaries": [
+      "Individuals"
+    ],
+    "beneficiariesAr": [
+      "الأفراد"
+    ],
     "applicationMethod": "Online through the Authority's platform",
     "applicationMethodAr": "عبر المنصة الإلكترونية للهيئة",
     "duration": "10 days",
@@ -1401,23 +1493,28 @@
     "requirements": [
       {
         "id": 1,
-        "requirement": "The entered data must be correct and accurate.",
-        "requirementAr": "أن تكون البيانات المدخلة صحيحة ودقيقة"
+        "requirement": "<p class=\"font-bold\"> Accurate Data Submission:</p>Applicants must provide correct and accurate information when submitting the appointment request.",
+        "requirementAr": "<p class=\"font-bold\"> تقديم بيانات دقيقة:<p/>يجب تقديم بيانات صحيحة ودقيقة عند تقديم طلب المقابلة."
       },
       {
         "id": 2,
-        "requirement": "The system does not allow any modifications after the request has been created.",
-        "requirementAr": "لا يسمح النظام بتعديل على بعد أنشاء الطلب"
+        "requirement": "<p class=\"font-bold\">Modifications:</p>Applicants must log in via the Nafath service and agree to the terms and conditions to submit the request.",
+        "requirementAr": "<p class=\"font-bold\">التعديلات:</p>لا يسمح بتعديل أي بيانات في الطلب بعد إنشائه، وفقًا للإجراءات المتبعة."
       },
       {
         "id": 3,
-        "requirement": "The system allows access to the service only after verifying login through the Nafath service and confirming acceptance of the terms and conditions.",
-        "requirementAr": "لا يسمح النظام بالوصول للخدمة الا بعد توثيق الدخول عبر خدمة نفاذ وتأكيده على قبول الشروط والاحكام"
+        "requirement": "<p class=\"font-bold\">Service Access:</p>No changes to the application data are allowed after submission, in accordance with the established procedures.",
+        "requirementAr": "<p class=\"font-bold\">الوصول للخدمة:</p>يجب توثيق الدخول عبر خدمة نفاذ، والموافقة على الشروط والأحكام لتقديم الطلب."
       },
       {
         "id": 4,
-        "requirement": "The visit request goes through the following statuses:<ul class=\"list-disc pl-5\"><li class=\"mb-2\">Request under review for two days</li><li class=\"mb-2\">Request accepted and appointment being scheduled within 8 working days</li><li class=\"mb-2\">Appointment set and sent via SMS, if the appointment is via video call, the link is sent</li><li class=\"mb-2\">If attended, the status in the system is completed and no message is sent to the beneficiary</li><li class=\"mb-2\">If the beneficiary does not attend, the status is changed to canceled due to non-attendance whether the visit is at the Authority's premises or via video call</li><li class=\"mb-2\">The appointment is postponed by the office of the Honorable President and a new appointment is being scheduled within one working day</li><li class=\"mb-2\">The system allows the beneficiary to create a request up to once a month</li></ul>",
-        "requirementAr": "يمر طلب الزيارة بالحالات التالية:<ul class=\"list-disc ps-5\"><li class=\"mb-2\">طلب قيد المراجعة لمدة يومين</li><li class=\"mb-2\">قبول الطلب وجاري تحديد الموعد خلال فترة 8 أيام عمل</li><li class=\"mb-2\">تم تحديد الموعد ويتم ارساله في الرسالة النصية وإذا كان الموعد عبر الاتصال المرئي يتم ارسال الرابط</li><li class=\"mb-2\">في حال حضور تكون الحالة في النظام مكتمل ولا يتم ارسال أي رسالة للمستفيد</li><li class=\"mb-2\">في حالة عدم حضور المستفيد يتم تغير الحالة الى ملغي بسبب عدم حضور سواء كان حضوره الى مقر الهيئة او عبر الاتصال المرئي</li><li class=\"mb-2\">تم تأجيل الموعد من مكتب معالي الرئيس وجاري تحديد موعد جديد خلال يوم عمل</li><li class=\"mb-2\">يسمح النظام للمستفيد الوحد من انشاء طلب بحد أقصى مرة شهريا</li></ul>"
+        "requirement": "<p class=\"font-bold\">Request Eligibility:</p>Beneficiaries are allowed to request a meeting with the President once a month.",
+        "requirementAr": "<p class=\"font-bold\">إمكانية تقديم الطلب:</p>يسمح النظام للمستفيد بتقديم طلب لقاء معالي الرئيس مرة واحدة شهريًا."
+      },
+      {
+        "id": 5,
+        "requirement": "<p class=\"font-bold\">Request Review Process:<p/><ul class=\"list-disc pl-5\"><li class=\"mb-2\">The application will be reviewed within two days of submission.</li><li class=\"mb-2\">The meeting will be scheduled within eight working days from the date of the request.</li><li class=\"mb-2\">Once the appointment is set, the details will be sent via SMS to the applicant.</li><li class=\"mb-2\">If the appointment is postponed by the President's Office, a new date will be set within one working day.</li><li class=\"mb-2\">For virtual meetings, a video call link will be included in the message.</li><li class=\"mb-2\">If the beneficiary attends the scheduled meeting with the President, the application status will be updated to 'Completed'.</li><li class=\"mb-2\">If the beneficiary fails to attend, the application status will be changed to 'Cancelled,' whether the meeting was in person or virtual.</li></ul>",
+        "requirementAr": "<p class=\"font-bold\">إجراءات مراجعة الطلب:<p/><ul class=\"list-disc ps-5\"><li class=\"mb-2\">يتم مراجعة قيد الطلب خلال يومين من تاريخه.</li><li class=\"mb-2\">يتم تحديد موعد اللقاء خلال فترة لا تتجاوز 10 أيام عمل من تاريخ تقديم الطلب.</li><li class=\"mb-2\">بعد تحديد الموعد يتم إرسال التفاصيل في رسالة نصية إلى مقدمه.</li><li class=\"mb-2\">في حالة تأجيل الموعد من مكتب معالي رئيس الهيئة، يتم تحديد موعد جديد خلال يوم عمل.</li><li class=\"mb-2\">في حالة كان اللقاء عبر تقنيات الاتصال المرئي، يتم إرفاق رابط مكالمة الفيديو في الرسالة.</li><li class=\"mb-2\">في حالة حضور المستفيد مقدم الطلب إلى لقائه مع معالي رئيس الهيئة، يتم تحويل حالة الطلب إلى 'مكتمل'.</li><li class=\"mb-2\">في حالة عدم حضور المستفيد، يتم تغيير حالة الطلب إلى 'ملغي'، سواء كان اللقاء حضوريًا أو عن طريق الاتصال المرئي. </li></ul>"
       }
     ]
   }

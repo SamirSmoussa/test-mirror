@@ -1,0 +1,102 @@
+<div class="bg-[#e8f1fc]">
+    <div class="mx-auto max-w-[1500px] px-4h-[724.01px] px-4 pt-8 md:pt-[120px] pb-8 md:pb-20">
+        
+        <div class="self-stretch items-center inline-flex gap-4  mb-[5rem]">
+            <div class="ps-2 text-right text-[#1971e5] md:text-[32px] font-bold leading-10 aos-init aos-animate"
+                data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+                <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#1AD9C7] rounded-full"></span>
+                {{ en == 'en' ? 'Strategic objectives' : 'الأهداف الاستراتيجيـة'}}
+            </div>
+        </div>
+            
+        <div class="h-[460.01px] flex flex-col justify-start items-start gap-10">
+            
+            <div class="self-stretch" style="position: relative;">
+                <swiper-container
+                    #swiperRef
+                    init="false"
+                    [spaceBetween]="24"
+                    [loop]="false"
+                    [pagination]="{
+                        type: 'progressbar',
+                        el: en == 'ar' ? '#' + 'progressbar-ar-' + swiperId : '#' + 'progressbar-en-' + swiperId
+                    }"
+                    [navigation]="false"
+                    [breakpoints]="{
+                        '600': { slidesPerView: 1, spaceBetween: 10 },
+                        '768': { slidesPerView: 2, spaceBetween: 20 },
+                        '1024': { slidesPerView: 3.5, spaceBetween: 24 }
+                    }"
+                    class="mySwiper11"
+                    id="123">
+            
+                    <swiper-slide *ngFor="let card of cards" class="aos-init aos-animate"
+                        data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+                        <div class="w-full h-[350px] relative flex flex-col md:flex-row gap-8 shadow-xl rounded-xl overflow-hidden group">
+                            <div class="w-full h-[350px] rounded-xl overflow-hidden relative">
+                                <img [src]="card.image" alt="Background" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#1F2041] via-[rgba(31,32,65,0.32)] to-transparent"></div>
+                                <div class="w-full absolute bottom-0 left-0 p-6">
+                                    <div class="absolute bottom-0 left-0 p-7 text-xl lg:text-[20px] font-medium text-white text-start leading-10">
+                                        {{ en == 'en' ? card.title : card.titleAr }}
+            
+                                        <div class="text-[16px] font-normal">
+                                            {{ en == 'en' ? card.descriptionEn : card.descriptionAr }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </swiper-slide>
+                </swiper-container>
+                
+            </div>
+    
+    
+                 <app-content>
+              <!-- <div class="self-stretch h-1.5 relative"> -->
+                    <div *ngIf="en == 'ar'" [id]="'progressbar-ar-' + swiperId" class="external-progressbar-ar"></div>
+                    <div *ngIf="en == 'en'" [id]="'progressbar-en-' + swiperId" class="external-progressbar-en"></div>
+                    </app-content>
+
+                
+                <div class="flex justify-end items-start gap-2">
+                    <button (click)="scrollRight()"
+                        class="p-2 rounded-lg border border-[#1971e5] justify-center items-center gap-2 flex">
+                        <div class="w-6 h-6 relative">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" *ngIf="en == 'ar'">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M8.51192 4.43057C8.82641 4.161 9.29989 4.19743 9.56946 4.51192L15.5695 11.5119C15.8102 11.7928 15.8102 12.2072 15.5695 12.4881L9.56946 19.4881C9.29989 19.8026 8.82641 19.839 8.51192 19.5695C8.19743 19.2999 8.161 18.8264 8.43057 18.5119L14.0122 12L8.43057 5.48811C8.161 5.17361 8.19743 4.70014 8.51192 4.43057Z"
+                                    fill="#1971E5" />
+                            </svg>
+    
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" *ngIf="en == 'en'">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M15.4881 4.43057C15.8026 4.70014 15.839 5.17361 15.5694 5.48811L9.98781 12L15.5694 18.5119C15.839 18.8264 15.8026 19.2999 15.4881 19.5695C15.1736 19.839 14.7001 19.8026 14.4306 19.4881L8.43056 12.4881C8.18981 12.2072 8.18981 11.7928 8.43056 11.5119L14.4306 4.51192C14.7001 4.19743 15.1736 4.161 15.4881 4.43057Z"
+                                    fill="#1971E5" />
+                            </svg>
+                        </div>
+                    </button>
+                    <button (click)="scrollLeft()"
+                        class="p-2 rounded-lg border border-[#8e8e8e] justify-center items-center gap-2 flex">
+                        <div class="w-6 h-6 relative">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" *ngIf="en == 'ar'">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M15.4881 4.43057C15.8026 4.70014 15.839 5.17361 15.5694 5.48811L9.98781 12L15.5694 18.5119C15.839 18.8264 15.8026 19.2999 15.4881 19.5695C15.1736 19.839 14.7001 19.8026 14.4306 19.4881L8.43056 12.4881C8.18981 12.2072 8.18981 11.7928 8.43056 11.5119L14.4306 4.51192C14.7001 4.19743 15.1736 4.161 15.4881 4.43057Z"
+                                    fill="#8e8e8e" />
+                            </svg>
+    
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" *ngIf="en == 'en'">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M8.51192 4.43057C8.82641 4.161 9.29989 4.19743 9.56946 4.51192L15.5695 11.5119C15.8102 11.7928 15.8102 12.2072 15.5695 12.4881L9.56946 19.4881C9.29989 19.8026 8.82641 19.839 8.51192 19.5695C8.19743 19.2999 8.161 18.8264 8.43057 18.5119L14.0122 12L8.43057 5.48811C8.161 5.17361 8.19743 4.70014 8.51192 4.43057Z"
+                                    fill="#8e8e8e" />
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+<!-- </div> -->

@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, ElementRef, HostListener, Inject, InjectionToken, OnInit, Optional, PLATFORM_ID } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from 'express';
-import { UrlService } from 'src/services/url.service';
+import { UrlService } from '../../../src/services/url.service';
 
 @Component({
   selector: 'app-coming-soon',
