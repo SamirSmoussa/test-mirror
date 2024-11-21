@@ -2575,6 +2575,57 @@ The Saudi Water Authority has stressed that all entities involved in water servi
             <p>يأتي هذا الإنجاز امتداداً للحلول الهندسية التي ابتكرتها منظومة المياه بكوادر وطنية مؤهلة؛ لتنفيذ وتشغيل وصيانة هذه المنظومات، وتقديم أفضل الحلول والممارسات التشغيلية التي تُسهم في رفع الكفاءة والارتقاء بالخدمات المقدمة في كامل سلسلة الإمداد، وفق الاستراتيجية الوطنية للمياه، وخطط العرض والطلب، وضمان توافر المياه على مدار الساعة للمستفيدين في كل أنحاء المملكة.</p>
             `,
     },
+    {
+      id: 41,
+      shortTitle: 'Environmental Cooperation Agreement',
+      shortTitleAr: 'اتفاقية التعاون البيئي',
+      title: 'SWA and NCEC Sign Environmental Cooperation Pathways Agreement',
+      titleAr: 'الهيئة السعودية للمياه والمركز الوطني للرقابة على الالتزام البيئي يوقعان اتفاقية تعزيز مسارات التعاون البيئي',
+      imageUrl: '../../assets/images/news/news-41.jpeg',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'November 20, 2024',
+      date: this.en == 'ar' ? '20 نوفمبر 2024' : 'November 20, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-41.jpeg',
+      content: `
+        <p>
+          As part of ongoing efforts to promote environmental sustainability and preserve natural resources, the Saudi Water Authority (SWA) and the National Center for Environmental Compliance (NCEC) have signed the Environmental Cooperation Pathways Agreement, aimed at enhancing environmental compliance within the water sector. This initiative comes as part of ongoing efforts to promote environmental sustainability and preserve natural resources.
+        </p>
+        </br>
+        <p>
+          The agreement includes provisions for joint collaboration in supporting environmental monitoring initiatives, strengthening environmental compliance, and exchanging expertise to address environmental challenges. Additionally, the agreement designates the Saudi Water Academy, the training arm of the Authority, as an accredited body in the environmental field. This recognition is based on the academy’s distinguished expertise, advanced programs, and partnerships with leading global universities, coupled with its commitment to delivering high-quality specialized training programs to enhance skills and develop talent.
+        </p>
+        </br>
+        <p>
+          Furthermore, the agreement supports the implementation of community activities aimed at environmental conservation and resource protection, while ensuring the provision of necessary enablers for environmental work and delivering high-quality, flexible services in coordination with various sectors.
+        </p>
+        </br>
+        <p>
+          This step aligns with the goals of Saudi Vision 2030 to foster collaboration among government entities and encourage contributions toward building a sustainable, green future.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          وقّعت الهيئة السعودية للمياه والمركز الوطني للرقابة على الالتزام البيئي اتفاقية مسارات التعاون البيئية والتي تهدف لرفع مستوى الالتزام البيئي في قطاع المياه، وذلك في إطار الجهود المستمرة لتعزيز الاستدامة البيئية والمحافظة على الموارد الطبيعية.
+        </p>
+        </br>
+        <p>
+          شملت بنود الاتفاقية التعاون المشترك في دعم مبادرات الرقابة البيئية، وتعزيز الالتزام البيئي، وتبادل الخبرات لمواجهة التحديات البيئية. كما تم الاتفاق على اعتماد أكاديمية المياه، الذراع التدريبي للهيئة، كجهة تدريب معتمدة في المجال البيئي، استناداً إلى خبرتها المميزة وبرامجها المتطورة وشراكاتها مع أرقى الجامعات العالمية الرائدة، مع الالتزام بتقديم برامج تدريبية تخصصية عالية الجودة لتنمية القدرات وتطوير الكفاءات.
+        </p>
+        </br>
+        <p>
+          بالإضافة إلى ذلك، تعزز اتفاقية مسارات التعاون البيئية إلى تنفيذ أنشطة مجتمعية تهدف إلى المحافظة على البيئة وتعزيز مواردها، وتوفير الممكنات اللازمة للعمل البيئي، وتقديم خدمات ذات جودة ومرونة عالية بالتكامل مع مختلف القطاعات.
+        </p>
+        </br>
+        <p>
+          تأتي هذه الخطوة تماشياً مع مستهدفات رؤية المملكة 2030 في تفعيل التعاون بين الجهات الحكومية، وتشجيع الإسهام في بناء مستقبل أخضر مستدام.
+        </p>
+      `,
+    }
+
 
     // Add other news items as needed
   ];
