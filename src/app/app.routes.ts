@@ -40,6 +40,7 @@ import { DgaOpenDataRequestComponent } from './dga-open-data-request/dga-open-da
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
+import { TamkeenComponent } from './tamkeen/tamkeen.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -248,7 +249,7 @@ export const routes: Routes = [
   // { path: 'services', component: ServicesComponent },
   // { path: 'services/:slug', component: ServiceDetailComponent },
   // { path: 'sla', component: SlaComponent },
-  // { path: 'tamkeen', component: TamkeenComponent },
+  { path: 'tamkeen', component: TamkeenComponent },
   // {
   //   path: 'services/visit-eservice/visit-president',
   //   component: VisitComponent,
