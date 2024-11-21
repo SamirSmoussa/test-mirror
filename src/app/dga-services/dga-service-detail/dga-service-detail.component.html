@@ -19,12 +19,22 @@
 
           </h2>
 
-          <a [href]="service.serviceLink" target="_blank">
+          <a *ngIf="service.category === 'License'" [href]="service.serviceLink" target="_blank">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
               "></app-dga-button>
           </a>
+
+          <a *ngIf="service.category !== 'License'" [routerLink]="service.serviceLink">
+
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request service'" [color]="
+                'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+              "></app-dga-button>
+          </a>
+
+
+
         </div>
         <p class="text-[var(--dga-black-text-color)] dga-text-title-desc">
           {{
@@ -44,75 +54,153 @@
   </div>
   <!-- right Column: -->
   <div *ngIf="!showLogo" class="lg:col-span-8">
-    <div class="max-w-5xl mx-auto py-1">
-      <div
-        class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
-        <!-- Loop through tabs -->
-        <button *ngFor="let tab of tabs; let i = index" (click)="changeTab(i)"
-          [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'" class="text-sm font-semibold relative pb-2">
-          {{ language === "ar" ? tab.titleAr : tab.titleEn }}
-          <span *ngIf="tab.isActive"
-            class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
-        </button>
-      </div>
-    </div>
 
-    <!-- requirements -->
-    <div class="text-justify w-full md:w-[70%]" *ngIf="currentTab == 1">
-      <ol class="py-2 list-decimal text-base text-[--dga-green-text-color] mt-3 ps-6">
-        <li *ngFor="let item of service.requirements; let i = index" class="mb-6">
-          <span [innerHTML]="
-              language === 'ar' ? item.requirementAr : item.requirement
-            "></span>
-        </li>
-      </ol>
-      <!-- <div class="mt-4 list-decimal list-inside">
-          <div class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
-            *ngFor="let item of service.requirements; let i = index"
-            [innerHTML]="language === 'ar' ? item.requirementAr : item.requirement">
-          </div>
-        </div> -->
-    </div>
 
-    <!-- steeps -->
-    <div class="text-justify" *ngIf="currentTab == 0">
-      <div class="mt-4 w-full">
-        <!-- skelton code -->
-        <!-- <div role="status"
-          class="flex items-center w-full justify-center h-[375px]  bg-gray-100 rounded-lg animate-pulse">
-          <svg class="w-10 h-10 text-gray-200 dark:text-gray-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-            fill="currentColor" viewBox="0 0 16 20">
-            <path d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z" />
+
+    <div *ngIf="service.category == 'License'">
+
+      <div class="max-w-5xl mx-auto py-1">
         <div
-          role="status"
-          class="flex items-center w-full justify-center h-[375px] bg-gray-100 rounded-lg animate-pulse"
-        >
-          <svg
-            class="w-10 h-10 text-gray-200 dark:text-gray-600"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="currentColor"
-            viewBox="0 0 16 20"
-          >
-            <path
-              d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z"
-            />
-            <path
-              d="M14.066 0H7v5a2 2 0 0 1-2 2H0v11a1.97 1.97 0 0 0 1.934 2h12.132A1.97 1.97 0 0 0 16 18V2a1.97 1.97 0 0 0-1.934-2ZM9 13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2Zm4 .382a1 1 0 0 1-1.447.894L10 13v-2l1.553-1.276a1 1 0 0 1 1.447.894v2.764Z"
-            />
-          </svg>
-          <span class="sr-only">Loading...</span>
-        </div> -->
+          class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+          <!-- Loop through tabs -->
+          <button *ngFor="let tab of tabsLicense; let i = index" (click)="changeTab(i,tabsLicense)"
+            [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'" class="text-sm font-semibold relative pb-2">
+            {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+            <span *ngIf="tab.isActive"
+              class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+          </button>
+        </div>
+      </div>
 
-        <ol class="mt-4 list-decimal list-inside">
-          <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
-            *ngFor="let item of steps; let i = index">
-            {{language === 'ar' ? item.ar : item.en}}
+      <!-- requirements -->
+      <div class="text-justify w-full md:w-[70%]" *ngIf="currentTab == 1">
+        <ol class="py-2 list-decimal text-base text-[--dga-green-text-color] mt-3 ps-6">
+          <li *ngFor="let item of service.requirements; let i = index" class="mb-6">
+            <span [innerHTML]="
+          language === 'ar' ? item.requirementAr : item.requirement
+        "></span>
           </li>
         </ol>
-
+        <!-- <div class="mt-4 list-decimal list-inside">
+      <div class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
+        *ngFor="let item of service.requirements; let i = index"
+        [innerHTML]="language === 'ar' ? item.requirementAr : item.requirement">
       </div>
+    </div> -->
+      </div>
+
+      <!-- steeps -->
+      <div class="text-justify" *ngIf="currentTab == 0">
+        <div class="mt-4 w-full">
+
+          <ol class="mt-4 list-decimal list-inside">
+            <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
+              *ngFor="let item of stepsLicense; let i = index">
+              {{language === 'ar' ? item.ar : item.en}}
+            </li>
+          </ol>
+
+        </div>
+      </div>
+
     </div>
+
+
+    <div *ngIf="service.category !== 'License' && service.id.toString() !== '22'">
+
+      <div class="max-w-5xl mx-auto py-1">
+        <div
+          class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+          <!-- Loop through tabs -->
+          <ng-container *ngFor="let tab of tabsNotLicense; let i = index">
+
+            <button (click)="changeTab(i , tabsNotLicense)" [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'"
+              class="text-sm font-semibold relative pb-2">
+              {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+              <span *ngIf="tab.isActive"
+                class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+            </button>
+          </ng-container>
+
+        </div>
+      </div>
+
+      <!-- steep -->
+      <div class="text-justify" *ngIf="currentTab == 0">
+        <div class="mt-4 w-full">
+
+          <ol class="mt-4 list-decimal list-inside">
+            <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
+              *ngFor="let item of steepNotLicense; let i = index">
+              {{language === 'ar' ? item.ar : item.en}}
+            </li>
+          </ol>
+
+        </div>
+      </div>
+
+      <!-- requirements -->
+      <div class="text-justify" *ngIf="currentTab == 2">
+        <ol class="mt-4 list-decimal list-inside">
+          <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
+            *ngFor="let item of service?.requirements; let i = index">
+            {{ language === "ar" ? item.requirementAr : item.requirement }}
+          </li>
+        </ol>
+      </div>
+
+      <!-- policies -->
+      <div class="text-justify" *ngIf="currentTab == 1">
+        <ol class="mt-4 list-decimal list-inside">
+          <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
+            *ngFor="let item of service?.policies; let i = index"
+            [innerHTML]="language === 'ar' ? item.policyAr : item.policy"></li>
+        </ol>
+      </div>
+
+
+
+
+    </div>
+
+
+    <div *ngIf="service.category !== 'License' && service.id.toString() == '22'">
+
+      <div class="max-w-5xl mx-auto py-1">
+        <div
+          class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+          <!-- Loop through tabs -->
+          <ng-container *ngFor="let tab of tabsNotLicenseId22; let i = index">
+
+            <button (click)="changeTab(i , tabsNotLicenseId22)"
+              [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'" class="text-sm font-semibold relative pb-2">
+              {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+              <span *ngIf="tab.isActive"
+                class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+            </button>
+          </ng-container>
+
+        </div>
+      </div>
+
+
+      <!-- requirements -->
+      <div class="text-justify">
+        <ol class="mt-4 list-decimal list-inside">
+          <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
+            *ngFor="let item of service?.requirements; let i = index">
+            {{ language === "ar" ? item.requirementAr : item.requirement }}
+          </li>
+        </ol>
+      </div>
+
+
+
+
+
+
+    </div>
+
   </div>
 
   <!-- left Column: Information Section -->
