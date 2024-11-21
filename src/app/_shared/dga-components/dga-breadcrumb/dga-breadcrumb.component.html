@@ -1,0 +1,16 @@
+<div class=" text-[16px]   font-bold" [ngClass]="textColor" *ngIf="previousRoutes && previousRoutes.length > 0">
+  <ng-container *ngFor="let route of previousRoutes">
+    <span *ngIf="route.link; else routeWithoutLink" class="font-bold cursor-pointer" (click)="navigateTo(route.link)">
+      {{ route.title[language] }}
+    </span>
+    <ng-template #routeWithoutLink>
+      <span class="text-[14px] font-normal">
+        {{ route.title[language] }}
+      </span>
+    </ng-template>
+
+    <span class="mx-2 text-[#9DA4AE]">></span>
+  </ng-container>
+
+  <span class="text-[14px] font-normal">{{ pageName[language] }} </span>
+</div>

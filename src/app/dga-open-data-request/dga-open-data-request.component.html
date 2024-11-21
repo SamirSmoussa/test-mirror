@@ -1,0 +1,207 @@
+<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+<app-dga-page-container [isBodyOverlapped]="isBodyOverlapped" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [headerContent]="headerContent" [language]="language">
+
+
+  <div>
+    <form [formGroup]="openDataForm" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 md:px-12 pb-7">
+
+        <h4 class="text-[var(--dga-black-text-color)] md:col-span-2 dga-text-24"> {{ en == 'en' ? 'Contact Information'
+          :
+          'معلومات التواصل' }}</h4>
+        <!-- Entity Name -->
+        <app-text-input-modern-2 formControlName="entityName" [label]="en == 'en' ? 'Entity Name' : 'إسم الجهة'"
+          [placeholder]="en == 'en' ? 'Official Entity Name' : 'الإسم الرسمي للجهة'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Entity Type -->
+        <app-dropdown-input formControlName="entityType" [label]="en == 'en' ? 'Entity Type' : 'صفة الجهة'"
+          [options]="entities" [placeholder]="en == 'en' ? 'Select Type' : 'حدد الصفة'" [isRequired]="true">
+        </app-dropdown-input>
+
+        <!-- Applicant Name -->
+        <app-text-input-modern-2 formControlName="applicantName"
+          [label]="en == 'en' ? 'Applicant Name' : 'إسم مقدم الطلب'"
+          [placeholder]="en == 'en' ? 'Full Name' : 'الإسم الثلاثي'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- National ID/Iqama -->
+        <app-text-input-modern-2 formControlName="identityNumber"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+          [placeholder]="en == 'en' ? '109*******' : '109*******'" type="numeric" [exactLength]="10"
+          [isNumericOnly]="true" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Mobile Number -->
+        <app-text-input-modern-2 formControlName="mobileNumber" [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+          [placeholder]="en == 'en' ? '05********' : '05********'" type="numeric" [startsWith]="'05'" [exactLength]="10"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Email -->
+        <app-text-input-modern-2 [type]="'email'" formControlName="email"
+          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [placeholder]="en == 'en' ? 'example@swa.gov.sa' : 'example@swa.gov.sa'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+      </div>
+
+      <hr class="border-gray-300 ">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 md:px-12 py-7">
+        <h4 class="text-[var(--dga-black-text-color)] md:col-span-2 dga-text-24"> {{ en == 'en' ? 'Request Information'
+          :
+          'بيانات الطلب' }}</h4>
+
+        <!-- Request Importance -->
+        <app-dropdown-input formControlName="requestImportance"
+          [label]="en == 'en' ? 'Request Importance' : 'أهمية الطلب'" [options]="importance"
+          [placeholder]="en == 'en' ? 'Select Importance' : 'حدد الأهمية'" [isRequired]="true">
+        </app-dropdown-input>
+
+        <!-- Request Importance Clarifications -->
+        <app-text-input-modern-2 class="lg:col-span-1" formControlName="importanceClarifications" [type]="'textarea'"
+          [label]="en == 'en' ? 'Clarifications of the importance of the request' : 'توضيحات أهمية الطلب'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Data Description -->
+        <app-text-input-modern-2 class="lg:col-span-1" formControlName="dataDescription" [type]="'textarea'"
+          [label]="en == 'en' ? 'Description of required data' : 'وصف البيانات المطلوبة'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Data Purpose -->
+        <app-text-input-modern-2 class="lg:col-span-1" formControlName="dataPurpose" [type]="'textarea'"
+          [label]="en == 'en' ? 'What is the purpose of the data request and where will it be used?' : 'ما الغرض من طلب البيانات وأين سيتم استخدامها؟'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Shared Info Agrements Check -->
+        <div class="space-y-4">
+          <label class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+            {{
+            en == "en"
+            ? "Is there a prior data sharing agreement?"
+            : "هل توجد اتفاقية مشاركة بيانات مسبقة؟"
+            }}
+          </label>
+          <div class="flex space-x-4 rtl:space-x-reverse">
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="sharedInfoAgreementsCheck" [value]="true"
+                name="sharedInfoAgreementsCheck"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "Yes" : "نعم" }}
+              </span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="sharedInfoAgreementsCheck" [value]="false"
+                name="sharedInfoAgreementsCheck" checked
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "No" : "لا" }}
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Personal Data Check -->
+        <div class="space-y-4">
+          <label class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+            {{
+            en == "en"
+            ? "Does it contain personal data?"
+            : "هل تحتوي على بيانات شخصية؟"
+            }}
+          </label>
+          <div class="flex space-x-4 rtl:space-x-reverse">
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="personalDataCheck" [value]="true" name="personalDataCheck"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "Yes" : "نعم" }}
+              </span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="personalDataCheck" [value]="false" name="personalDataCheck" checked
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "No" : "لا" }}
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Entity Data Office Check -->
+        <div class="space-y-4">
+          <label class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+            {{
+            en == "en"
+            ? "Is the applicant the representative of the data office at the entity?"
+            : "هل مقدم الطلب هو ممثل مكتب البيانات لدى الجهة؟"
+            }}
+          </label>
+          <div class="flex space-x-4 rtl:space-x-reverse">
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="entityDataOfficeCheck" [value]="true" name="entityDataOfficeCheck"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "Yes" : "نعم" }}
+              </span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="entityDataOfficeCheck" [value]="false" name="entityDataOfficeCheck"
+                checked
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "No" : "لا" }}
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Entity Legal Justification Check -->
+        <div class="space-y-4">
+          <label class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+            {{
+            en == "en"
+            ? "Does the entity have a legal justification for requesting the data?"
+            : "هل يوجد لدى الجهة مسوغ قانوني لطلب البيانات؟"
+            }}
+          </label>
+          <div class="flex space-x-4 rtl:space-x-reverse">
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="entityLegalJustificationCheck" [value]="true"
+                name="entityLegalJustificationCheck"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "Yes" : "نعم" }}
+              </span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="radio" formControlName="entityLegalJustificationCheck" [value]="false"
+                name="entityLegalJustificationCheck" checked
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
+                {{ en == "en" ? "No" : "لا" }}
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="px-4 md:px-12">
+        <button (mouseenter)="check()" type="submit" [disabled]="openDataForm.invalid"
+          class="  text-white btn bg-black btn-md w-full disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] ">
+          {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</app-dga-page-container>

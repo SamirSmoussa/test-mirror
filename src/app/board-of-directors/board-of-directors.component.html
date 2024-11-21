@@ -16,15 +16,22 @@
             {{ en === "ar" ? "مجلس الإدارة" : "Board of Directors" }}
           </h1>
         </div>
-        <p
-          class="mt-7 text-white text-base md:text-[22px] leading-relaxed md:leading-10"
+        <app-content
         >
+        <div
+        data-aos="fade-up"
+          data-aos-duration=" 300"
+          data-aos-easing="ease-in-out"
+        
+    >
           {{
             en === "ar"
               ? "يضم مجلس إدارة هيئة المياه نخبة من القادة والخبراء الذين يعملون على تطوير البنية التحتية وتعزيز استدامة الموارد في المملكة. حيث يركز على تحسين خدمات المياه والنقل من خلال سياسات مبتكرة واستراتيجيات مستدامة لدعم النمو الاقتصادي ورفاهية المجتمع."
               : "The Water Authority Board of Directors includes a select group of leaders and experts working to develop infrastructure and enhance resource sustainability in the Kingdom. It focuses on improving water and transport services through innovative policies and sustainable strategies to support economic growth and community well-being."
           }}
-        </p>
+        
+        </div>
+        </app-content>
       </div>
     </div>
   </div>

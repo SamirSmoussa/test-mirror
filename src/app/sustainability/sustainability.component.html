@@ -1,0 +1,197 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- توجهنا ونهجنا -->
+  <section class="w-full overflow-hidden">
+    <section class="container py-[40px] lg:py-[108px] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+      <div class="flex flex-col lg:flex-row gap-x-10">
+        <div class="grow">
+          <p data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+            class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+            {{ ourDirection[language] }}
+          </p>
+          <app-content>
+            <div class="text-justify"
+              data-aos="fade-up"
+              data-aos-duration=" 300"
+              data-aos-easing="ease-in-out"
+            >
+              {{ ourDirectionArticle[language] }}
+            </div>
+          </app-content>
+          <p data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+            class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 my-4">
+
+            {{ ourApproach[language] }}
+          </p>
+          <app-content>
+            <div class="text-justify"
+              data-aos="fade-up"
+              data-aos-duration=" 300"
+              data-aos-easing="ease-in-out"
+            >
+              {{ ourApproachArticle[language] }}
+            </div>
+          </app-content>
+        </div>
+        <div
+          data-aos="fade-up"
+          data-aos-duration=" 300"
+          data-aos-easing="ease-in-out"
+        >
+          <div
+            class="relative w-full lg:w-[28rem] rt:h-[44rem] h-[35rem] overflow-hidden rounded-xl shadow-3xl"
+          >
+            <img
+              src="/assets/images/sustainability/img1.webp"
+              class="object-cover object-center w-full h-full"
+              alt=""
+              srcset=""
+            />
+            <div class="absolute inset-0 bg-[#00000033]"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute -top-0 lg:-top-0 -end-0 lg:-end-44 w-3/4 -rotate-[80deg] -z-50 ltr:rotate-180">
+        <img src="../../assets/images/logo-abstract-background.svg" alt="logo abstract background" />
+      </div>
+    </section>
+  </section>
+  <!-- الشفافية -->
+  <section class="bg-[#E8F1FC80]">
+    <div
+      class="container flex flex-col lg:flex-row gap-x-16 py-[40px] lg:py-[108px] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative"
+    >
+      <div
+        data-aos="fade-up"
+        data-aos-duration=" 300"
+        data-aos-easing="ease-in-out"
+        class="flex-1 w-full lg:w-[28rem] rt:h-[325px] overflow-hidden rounded-xl shadow-3xl"
+      >
+        <img
+          src="/assets/images/sustainability/شفافية.jpg"
+          class="object-cover object-center w-full h-full"
+          alt=""
+          srcset=""
+        />
+      </div>
+      <div class="flex-1 mt-[20px] lg:mt-0 content-center">
+        <p data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+          {{ transparency[language] }}
+        </p>
+
+        <app-content class="text-justify"
+        
+          data-aos="fade-up"
+          data-aos-duration=" 300"
+          data-aos-easing="ease-in-out"
+        >
+          {{ transparencyArticle[language] }}
+        </app-content>
+      </div>
+    </div>
+  </section>
+  <!-- الاستادمة في الهيئة -->
+  <section class="bg-[#FAFAFA]">
+    <section class="container py-[40px] lg:py-[108px] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+      <div class="flex flex-col lg:flex-row items-start gap-x-10">
+        <div class="basis-full lg:basis-7/12">
+          <p data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+            class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+            {{ authoritySustainability[language] }}
+          </p>
+
+          <app-content class="text-justify"
+            data-aos="fade-up"
+            data-aos-duration=" 300"
+            data-aos-easing="ease-in-out"
+          >
+            {{ authoritySustainabilityArticle[language] }}
+          </app-content>
+        </div>
+        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="border-t-8 rounded-xl bg-white border-[#1971E5] flex flex-col items-center px-6 py-10 gap-y-6 basis-full mx-auto lg:basis-5/12">
+          <p class="text-[20px] md:text-[25px] lg:text-[32px] font-medium text-[#1971E5]">
+            {{ communicationChannels[language] }}
+          </p>
+          <p class="text-lg font-normal text-[#535353]">
+            {{ contactMsg[language] }}
+          </p>
+          <div class="flex {{
+              language == 'en' ? 'flex-row' : 'flex-row-reverse'
+            }} flex-wrap gap-x-1">
+            <div class="flex {{
+                language == 'en' ? 'flex-row' : 'flex-row-reverse'
+              }} gap-x-1">
+              <img src="/assets/images/sustainability/email.svg" alt="" srcset="" />
+              <span class="font-normal text-lg text-[#8E8E8E]">{{
+                "Sustainability@swcc.gov.sa"
+                }}</span>
+            </div>
+            <div class="flex {{
+                language == 'en' ? 'flex-row' : 'flex-row-reverse'
+              }} gap-x-1"
+            >
+              <img
+                src="/assets/images/sustainability/phone.svg"
+                alt=""
+                srcset=""
+              /><span class="font-normal text-lg text-[#8E8E8E]"
+                >011-4631111</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- some topics -->
+
+  <div class="flex flex-col lg:flex-row items-start gap-x-6 mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+    <div class="basis-full lg:basis-7/12">
+      <p data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+        class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4">
+
+        {{ cardtitle[language] }}
+      </p>
+    </div>
+  </div>
+  <section
+    class="container my-20 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 md:grid-rows-1 xl:grid-cols-3 gap-6 mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+    <ng-container *ngFor="let card of cardsData; let i = index">
+      <div class="relative w-full h-[486px] rounded-lg overflow-hidden group" data-aos="fade-up"
+        [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out">
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-cover bg-center rounded-lg" style="background-image: url('{{ card.img }}')">
+        </div>
+
+        <!-- Overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black to-transparent rounded-lg transition-all duration-500 ease-in-out group-hover:bg-gradient-to-t group-hover:from-black group-hover:via-black/70 group-hover:to-transparent">
+          <div class="flex flex-col p-4 mt-[380px] group-hover:mt-[235px] transition-all duration-500 ease-in-out">
+            <!-- Main text -->
+            <p
+              class="text-[#FDFDFD] text-xl lg:text-2xl font-medium mb-20 group-hover:mb-5 transition-all duration-500 ease-in-out">
+              {{ card.title[language] }}
+            </p>
+            <!-- Secondary Text -->
+            <ul class="text-[#FDFDFD] text-lg font-normal list-inside">
+              <li *ngFor="let item of card.list">
+                <div class="flex items-center gap-x-3">
+                  <img class="w-[19px] h-[20px] md:w-[24px] md:h-[25px] {{
+                      language == 'en' ? 'rotate-180' : ''
+                    }} " src="/assets/images/sustainability/arrow.png" alt="" srcset="" />
+                  <p>{{ item[language] }}</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </section>
+</app-page-container>

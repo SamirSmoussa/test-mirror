@@ -1,0 +1,42 @@
+<!-- header -->
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="true">
+
+
+  <!-- Main -->
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+    <div class="flex flex-col gap-10 " data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+
+      <!-- content -->
+      <div class="mb-8" *ngFor="let policy of policies">
+        <div class="flex flex-row items-center mb-7">
+          <h2
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+            {{ en === "ar" ? policy.titlear : policy.titleen }}
+          </h2>
+        </div>
+        <p class="list-decimal text-base text-[--paragraph]"
+          [innerHTML]="en === 'ar' ? policy.contentar : policy.contenten"></p>
+      </div>
+
+      <!-- relatedLinks -->
+      <div class=" w-full">
+        <div class="mb-7">
+
+          <h2
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+            {{ en === "ar" ? "روابط ذات صلة" : "Related links" }}
+          </h2>
+        </div>
+        <div class="flex items-center">
+          <ng-template *ngFor="let link of relatedLinks">
+            <button [routerLink]="link.url" *ngIf="link.name !== title"
+              class=" border border-[#D2D6DB] hover:bg-[#D2D6DB] px-3 py-2 me-4 rounded flex items-center justify-center  transition duration-200">
+              {{ link.name }}
+            </button>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-dga-page-container>

@@ -45,7 +45,7 @@ import { environment } from '../../../../environments/environment';
         <button
           (click)="submit()"
           [disabled]="!rating"
-          class="flex-grow  px-6 py-2 btn btn-primary"
+          class="flex-grow  px-6 py-2 btn bg-[#1b8354] text-white"
         >
           {{ en == 'en' ? 'Submit' : 'إرسال' }}
         </button>
@@ -71,7 +71,7 @@ export class RatingComponent implements OnInit {
   submitError: string = '';
   submitSuccess: boolean = false;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   ngOnInit() {
     this.fullUrl = window.location.href;

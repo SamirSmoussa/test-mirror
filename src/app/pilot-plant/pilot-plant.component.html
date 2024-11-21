@@ -1,0 +1,183 @@
+<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- sec1 -->
+  <section class="bg-[#E8F1FC80]">
+    <div
+      class="container flex flex-col gap-x-16 py-[40px] lg:py-[108px] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+      <div class="content-center w-full">
+        <h1 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="text-4xl font-bold text-[--Blue] mb-10 ps-2">
+          <span class="absolute start-0 top-1/2 -translate-y-1/2 w-1 h-4/5 bg-[#17C3B3] rounded-full"></span>
+          {{
+          en == "en"
+          ? "About the experimental station"
+          : "نبذة عن المحطة التجريبية"
+          }}
+        </h1>
+        <app-content>
+          <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{
+            en == "ar"
+            ? " يمتلك معهد ابتكار تكنولوجيا المياه وتقدم الأبحاث بنية أساسية تجريبية واسعة النطاق للبحث في
+            مختلف تقنيات
+            معالجة المياه وتحلية المياه، ولديه خبرة واسعة في قيادة واختبار هذه التقنيات لتقييم العمليات والمحاكاة
+            والتحسين وتطوير مخططات العمليات المبتكرة لتحلية المياه واستخراج المحلول الملحي. الوحدات التجريبية الرئيسية
+            المتاحة في المنشأة التجريبية مخصصة لمعالجة مياه البحر المسبقة والتناضح العكسي والتحلية الحرارية والطاقة
+            المتجددة وتطبيقات تصريف السوائل الصفرية."
+            : "The Water Technology and Innovation Research Institute possesses
+            a large-scale experimental infrastructure for researching various water treatment and desalination
+            technologies. It has extensive experience in leading and testing these technologies to evaluate processes,
+            simulations, optimization, and the development of innovative process schemes for desalination and brine
+            extraction. The main experimental units available at the facility are dedicated to pre-treatment of
+            seawater, reverse osmosis, thermal desalination, renewable energy, and zero liquid discharge applications."
+            }}
+          </div>
+        </app-content>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-x-16 py-[40px] lg:py-[108px]">
+        <div class="flex-1 mt-[20px] lg:mt-0 mb-6 content-center">
+          <app-content data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out">
+            {{
+            en == "ar"
+            ? "يمتلك معهد ابتكار تكنولوجيا المياه وتقدم الأبحاث بنية أساسية تجريبية واسعة النطاق للبحث في
+            مختلف تقنيات معالجة المياه وتحلية المياه، ولديه خبرة واسعة في قيادة واختبار هذه التقنيات لتقييم العمليات
+            والمحاكاة والتحسين وتطوير مخططات العمليات المبتكرة لتحلية المياه واستخراج المحلول الملحي. الوحدات التجريبية
+            الرئيسية المتاحة في المنشأة التجريبية مخصصة لمعالجة مياه البحر المسبقة والتناضح العكسي والتحلية الحرارية
+            والطاقة المتجددة وتطبيقات تصريف السوائل الصفرية."
+            : "The Water Technology and Innovation Research Institute
+            has a large-scale experimental infrastructure for researching various water treatment and desalination
+            technologies. It has extensive experience in leading and testing these technologies to evaluate processes,
+            simulations, optimization, and the development of innovative process schemes for desalination and brine
+            extraction. The main experimental units available at the facility are dedicated to seawater pre-treatment,
+            reverse osmosis, thermal desalination, renewable energy, and zero liquid discharge applications."
+            }}
+          </app-content>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="flex-1 w-full lg:w-[28rem] h-[325px] overflow-hidden rounded-xl shadow-3xl">
+          <img src="../../assets/images/about-us/about_03.png" class="object-cover object-center w-full h-full" alt=""
+            srcset="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#fff]">
+    <div
+      class="container flex flex-col gap-x-16 py-[50px] lg:py-[80px] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 relative">
+      <div class="flex flex-col lg:flex-row gap-x-16">
+        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="flex-1 w-full lg:w-[28rem] h-[368px] overflow-hidden rounded-xl shadow-3xl">
+          <img src="../../assets/images/about-us/about_03.png" class="object-cover object-center w-full h-full" alt=""
+            srcset="" />
+        </div>
+
+        <div class="flex-1 mt-[20px] lg:mt-0 mb-6 content-center">
+          <app-content data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out">
+            {{
+            en == "ar"
+            ? "يضم المصنع التجريبي فريق تشغيل وصيانة فعال لديه القدرة على تشغيل وتعديل وإعادة تصميم الوحدات
+            حسب متطلبات ظروف اختبار البحث. يعمل المصنع التجريبي كذراع داعم لمعهد ابتكار تكنولوجيا المياه وتقدم الأبحاث
+            لتنفيذ أعماله البحثية المبتكرة. علاوة على ذلك، يتمتع المصنع التجريبي بصلاحية اختبار وتقييم وإصدار شهادات
+            المنتجات الصناعية مثل المواد الكيميائية والأغشية والمواد والمعدات والتقنيات الجديدة لاستخدامها في أكثر من 32
+            محطة تحلية مياه البحر التابعة للمؤسسة العامة لتحلية المياه المالحة المنتشرة على نطاق واسع في المملكة العربية
+            السعودية."
+            : "The experimental plant includes an effective operation and maintenance team capable of
+            operating, modifying, and redesigning units according to research testing requirements. The experimental
+            plant acts as a supporting arm for the Water Technology and Innovation Research Institute to implement its
+            innovative research work. Furthermore, the experimental plant has the authority to test, evaluate, and
+            certify industrial products such as chemicals, membranes, materials, and new equipment and technologies for
+            use in more than 32 seawater desalination plants operated by the Saline Water Conversion Corporation (SWCC)
+            across Saudi Arabia."
+            }}
+          </app-content>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- tabs Section -->
+
+  <section class="relative bg-[#E8F1FC80] w-full" data-aos="fade-up" data-aos-duration="400"
+    data-aos-easing="ease-in-out">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative z-10">
+      <div class="self-stretch items-center inline-flex gap-4 mb-4">
+        <div
+          class="text-[20px] md:text-[25px] lg:text-[32px] border-s-4 border-[#17C3B3]   font-bold text-[#1971E5] ps-2 mb-1">
+          {{
+          en == "en"
+          ? "The main units of the experimental station"
+          : "الوحدات الرئيسية للمحطة التجريبية"
+          }}
+        </div>
+      </div>
+
+      <div class="overflow-hidden">
+        <div class="max-w-[1440px] mx-auto w-full overflow-x-auto">
+          <div
+            class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+            <div class="flex  w-full gap-2">
+              <button *ngFor="let tab of Tabs, index as i"
+                class="p-4 border-b-4 inline-block text-[16px] md:text-[24px] outline-none transition-all duration-300 whitespace-nowrap hover:text-[#1971E5]"
+                [ngClass]="selectTabs === tab ? 'border-[#17C3B3] text-[#1971E5] scale-105' : 'scale-90 border-transparent text-[#B2B2B2]'"
+                (click)="selectTab(tab, i)">
+                {{ en === 'ar' ? tab.ar : tab.en }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- content Section-->
+        <div class="overflow-hidden" *ngFor="let item of content.data" data-aos="fade-up" data-aos-duration="400"
+          data-aos-easing="ease-in-out">
+          <div class="mx-auto max-w-[1500px] pt-20 relative">
+            <div class="mx-auto max-w-[1500px] relative flex flex-col lg:flex-row gap-4">
+              <div class="bg-[#fff] loop mb-4 p-8 rounded-lg overflow-hidden w-full lg:w-[70%] h-fit"
+                [ngStyle]="{'box-shadow':
+              '0px 16.928px 22.571px -5.643px rgba(16, 24, 40, 0.08), 0px 5.643px 8.464px -2.821px rgba(16, 24, 40, 0.03)'}">
+                <h3
+                  class="text-[20px] md:text-[25px] lg:text-[32px] font-bold text-[#1971E5] border-s-4 border-[#17C3B3] ps-2 mb-4">
+                  {{ en === "ar" ? item.titleAr : item.titleEn }}
+                </h3>
+                <p class="text-[#535353] text-[18px] leading-relaxed my-8"
+                  [innerHTML]="en === 'ar' ? item.descAr : item.descEn"></p>
+
+                <ul class="list-disc ps-6 text-start marker:text-[#17C3B3]">
+                  <li class="text-[#535353] font-bold mt-4 text-[16px] md:text-[20px]">
+                    {{ en === "ar" ? item.infoAr : item.infoEn }}
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:w-1/2 w-full flex items-start justify-center">
+                <img loading="lazy" class="w-full scale-105 md:scale-100 object-contain max-h-[400px] rounded-lg"
+                  src="../../assets/images/related-sectors/5.png" alt="Related Sector Image" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- comment this sec -->
+  <!-- <section class="w-full bg-[#FAFAFA]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+      <p data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="text-[25px] md:text-[30px] lg:text-[40px] font-bold text-[#1971E5] border-s-[3px] border-[#17C3B3] ps-2 mb-4 lg:mb-10">
+        {{ en == "en" ? "Our customers" : "عملاءنا" }}
+      </p>
+      <div class="flex flex-wrap gap-x-6 gap-y-14 justify-center items-center">
+        <ng-container *ngFor="let logo of logos; let j = index">
+          <img data-aos="fade-up" [attr.data-aos-duration]="50 * j + 300" data-aos-easing="ease-in-out" class="w-auto {{
+              logos.length == 1 ? 'col-span-4 lg:col-span-2' : ''
+            }}" [src]="logo" alt="" srcset="" />
+        </ng-container>
+      </div>
+    </div>
+  </section> -->
+</app-page-container>

@@ -18,7 +18,6 @@ $font-family-title: "Koulen", cursive;
 // $font-family-body: "Poppins", sans-serif;
 $font-family-body: "IBM-Plex-Sans-Arabic", sans-serif;
 $font-family-body-Arabic: "Tajawal", sans-serif;
-$font-family-public-sans: "Public Sans", sans-serif;
 
 $font-size-base: 16px;
 
@@ -35,3 +34,52 @@ $margin-body: 0px;
 $margin-section: 0px;
 $pading-section: 0px;
 $btn-padding: 10px 20px;
+
+// -------------------------------------
+// dga disgin
+
+:root {
+  --dga-primary-btn-color: #1b8354;
+  --dga-primary-btn-color-hover: #166a45;
+  --dga-primary-btn-color-active: #104631;
+
+  --dga-black-btn-color: #161616;
+  --dga-black-btn-color-hover: #0b1423;
+  --dga-black-btn-color-active: #0b1423;
+
+  --dga-outline-btn-color: #e1e2e4;
+  --dga-outline-btn-color-hover: #d4d5d7;
+  --dga-outline-btn-color-active: #0b1423;
+
+  --dga-green-text-color: #1b8354;
+  --dga-green-text-color-darker: #14573a;
+  --dga-black-text-color: #161616;
+  --dga-dark-text-color: #161616;
+  --dga-gray-text-color: #6c737f;
+
+  --dga-green-light-bg-color: #f3fcf6;
+  --dga-green-darker-bg-color: #104631;
+
+  --dga-green-border-color: #54c08a;
+  --dga-gray-border-color: #f3f4f6;
+  --dga-border-color: #d2d6db;
+
+  --text-xl: 60px;
+  --text-xl-mobile: 36px;
+
+  --gray-bg-color: #f9fafb;
+
+  --navbar-bg-color: #074d31;
+}
+
+// .dga-text-xl {
+//   font-size: 60px !important;
+//   line-height: 72px !important;
+//   font-weight: 700 !important;
+// }
+
+// .dga-text-xl-mobile {
+//   font-size: 36px !important;
+//   line-height: 48px !important;
+//   font-weight: 700 !important;
+// }

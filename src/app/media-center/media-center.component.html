@@ -1,0 +1,238 @@
+<app-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
+  <section
+    class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative"
+  >
+    <!-- filters -->
+    <div
+      class="w-full lg:gap-0 gap-10 items-start flex lg:flex-row flex-col md:justify-between lg:items-center"
+    >
+      <div class="flex justify-center gap-4">
+        <!-- Tab 1 -->
+        <button
+          class="sm:px-6 sm:py-4 px-3 py-2 rounded-xl sm:text-[18px] text-[14px] font-[IBM Plex Sans Arabic] sm:leading-[30px] hover:border-blue-500 hover:text-blue-500 hover:scale-95 transition duration-300 ease-in-out"
+          [ngClass]="{
+            ' border-[1px] border-[#BEBEBE] text-[#535353] ': currentTab !== 1,
+            ' border border-[#1971E5] text-[#1971E5] font-medium leading-6 scale-95':
+              currentTab === 1
+          }"
+          (click)="switchTab(1)"
+        >
+          {{ language === "ar" ? "الكل" : "All" }}
+        </button>
+
+        <!-- Tab 2 -->
+        <button
+          class="sm:px-6 sm:py-4 px-3 py-2 rounded-xl sm:text-[18px] text-[14px] font-[IBM Plex Sans Arabic] sm:leading-[30px] hover:border-blue-500 hover:text-blue-500 hover:scale-95 transition duration-300 ease-in-out"
+          [ngClass]="{
+            'border-[1px] border-[#BEBEBE] text-[#535353] ': currentTab !== 2,
+            'border border-[#1971E5] text-[#1971E5] font-medium leading-6 scale-95':
+              currentTab === 2
+          }"
+          (click)="switchTab(2)"
+        >
+          {{ language === "ar" ? "الأخبار" : "News" }}
+        </button>
+
+        <!-- Tab 3 -->
+        <button
+          class="sm:px-6 sm:py-4 px-3 py-2 rounded-xl sm:text-[18px] text-[14px] font-[IBM Plex Sans Arabic] sm:leading-[30px] hover:border-blue-500 hover:text-blue-500 hover:scale-95 transition duration-300 ease-in-out"
+          [ngClass]="{
+            'border-[1px] border-[#BEBEBE] text-[#535353]': currentTab !== 3,
+            'border border-[#1971E5] text-[#1971E5] font-medium leading-6 scale-95':
+              currentTab === 3
+          }"
+          (click)="switchTab(3)"
+        >
+          {{ language === "ar" ? "الصور" : "Photos" }}
+        </button>
+
+        <!-- Tab 4 -->
+        <button
+          class="sm:px-6 sm:py-4 px-3 py-2 rounded-xl sm:text-[18px] text-[14px] font-[IBM Plex Sans Arabic] sm:leading-[30px] hover:border-blue-500 hover:text-blue-500 hover:scale-95 transition duration-300 ease-in-out"
+          [ngClass]="{
+            'border-[1px] border-[#BEBEBE] text-[#535353]': currentTab !== 4,
+            'border border-[#1971E5] text-[#1971E5] font-medium leading-6 scale-95':
+              currentTab === 4
+          }"
+          (click)="switchTab(4)"
+        >
+          {{ language === "ar" ? "الفيديوهات" : "Videos" }}
+        </button>
+      </div>
+      <div class="flex gap-5">
+        <div class="flex gap-[5px]">
+          <img
+            class="w-[26px] h-[26px] flex justify-center items-center hover:cursor-pointer"
+            src="../../assets/images/icons/sort.png"
+            alt=""
+          />
+          <p
+            class="md:text-[20px] text-[16px] text-[#535353] font-light md:leading-[26px] hover:cursor-pointer hover:text-[#003EB1]"
+          >
+            {{ language === "ar" ? "تصفح حسب" : "Explore By" }}
+          </p>
+        </div>
+        <div
+          class="font-medium leading-[26px] md:text-[20px] text-[16px] text-[#003EB1] hover:cursor-pointer hover:text-[#003EB1]"
+        >
+          {{ language === "ar" ? "الأحدث" : "Latest" }}
+        </div>
+        <div
+          class="text-[#535353] font-medium leading-[26px] md:text-[20px] text-[16px] hover:cursor-pointer hover:text-[#003EB1]"
+        >
+          {{ language === "ar" ? "الأكثر زيارة" : "Most Visited" }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Content for Tab 1 (All) -->
+    <div *ngIf="currentTab === 1" class="all">
+      <div class="flex w-full gap-4 py-14 lg:ps-0 ps-2">
+        <div class="border-[3px] border-[#1AD9C7] rounded"></div>
+        <div
+          class="text-[#1971E5] text-[40px] font-bold leading-[48px] font-[IBM Plex Sans Arabic]"
+        >
+        <!-- TODO check title depend on the filter type -->
+          {{ language === "ar" ? "الكل" : "All" }}
+        </div>
+      </div>
+      <div
+        class="card-container grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-x-4 gap-y-10 w-full lg:px-0 px-3"
+      >
+        <div
+          *ngFor="let card of paginatedCards; let i = index"
+          class="card loop shadow-[#10182875] shadow-lg rounded-xl overflow-hidden group transition duration-300 ease-in-out hover:scale-105 cursor-pointer"
+          [attr.data-aos]="'fade-up'"
+          [attr.data-aos-duration]="i === 0 ? 500 : i === 1 ? 700 : 900"
+          data-aos-easing="ease-in-out"
+        >
+          <div
+            class="flex flex-col transition duration-500 ease-in-out scale-105 group-hover:scale-100"
+          >
+            <div>
+              <!-- Use a default image or handle images specifically if needed -->
+              <img
+                [src]="getCardImage(card.id, i)"
+                class="object-cover rounded-t-xl h-[240px] w-full"
+                alt="card image"
+              />
+            </div>
+            <div class="px-6 py-4 gap-4 flex flex-col">
+              <div class="flex gap-2">
+                <div
+                  [ngClass]="getBorderColorClass(card.id)"
+                  class="border rounded"
+                ></div>
+                <div
+                  [ngClass]="getTitleTextColorClass(card.id)"
+                  class="text-[16px] font-medium leading-5"
+                >
+                  {{ card.title }}
+                </div>
+              </div>
+              <div class="font-medium text-xl text-justify">
+                {{
+                  language === "ar"
+                    ? "مجلس إدارة الهيئة السعودية للمياه يعقد اجتماعه الأول برئاسة معالي وزير البيئة والمياه والزراعة"
+                    : "The Board of Directors of the Saudi Water Authority holds its first meeting, chaired by His Excellency the Minister of Environment, Water and Agriculture"
+                }}
+              </div>
+              <div class="text-[#8E8E8E] text-[16px] leading-5">20.05.2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="w-full lg:px-0 px-3 pt-[52px]">
+      <div
+        class="px-6 py-3 flex md:flex-row flex-col w-full justify-between md:items-center items-start md:gap-0 gap-4"
+      >
+        <div class="text-[#B2B2B2] text-[16px] font-medium">
+          {{ language === "ar" ? "إظهار" : "Showing" }} {{ startItem }}
+          {{ language === "ar" ? "إلى" : "to" }} {{ endItem }}
+          {{ language === "ar" ? "من" : "of" }} {{ getFilteredData().length }}
+          {{ language === "ar" ? "ملف" : "files" }}
+        </div>
+        <div
+          class="flex justify-center items-center border-[1px] border-[#E0E0E0] rounded-[4px]"
+        >
+          <!-- Left Arrow -->
+          <button
+            (click)="prevPage()"
+            class="px-3 py-[6px] hover:bg-gray-200 text-[#006EB6] border-e-[1px] border-e-[#E0E0E0]"
+            [disabled]="currentPage === 1"
+          >
+            &lt;
+          </button>
+
+          <!-- First Page -->
+          <button
+            (click)="goToPage(1)"
+            class="border-e-[1px] border-e-[#E0E0E0] px-3 py-[6px] hover:bg-gray-200 text-[#006EB6] focus:text-white focus:bg-blue-500"
+            [ngClass]="{
+              'bg-blue-500 !text-white': currentPage === 1
+            }"
+          >
+            1
+          </button>
+
+          <!-- Dots (before current) -->
+          <button
+            *ngIf="showDotsBefore"
+            class="px-2 py-[6px] text-[#006EB6] text-center border-e-[1px] border-e-[#E0E0E0]"
+          >
+            ...
+          </button>
+
+          <!-- Page Numbers -->
+          <div class="flex">
+            <button
+              *ngFor="let page of pages"
+              (click)="goToPage(page)"
+              [ngClass]="{
+                'bg-blue-500 text-white': page === currentPage,
+                'hover:bg-gray-200': page !== currentPage,
+                'border-e-[1px] border-e-[#E0E0E0]': page !== currentPage
+              }"
+              class="px-3 py-[6px] text-[#006EB6] focus:text-white"
+            >
+              {{ page }}
+            </button>
+          </div>
+
+          <!-- Dots (after current) -->
+          <span
+            *ngIf="showDotsAfter"
+            class="px-2 py-[6px] text-[#006EB6] flex text-center border-e-[1px] border-e-[#E0E0E0]"
+            >...</span
+          >
+
+          <!-- Last Page -->
+          <button
+            (click)="goToPage(totalPages)"
+            class="px-3 py-[6px] hover:bg-gray-200 text-[#006EB6] focus:bg-blue-500 focus:text-white border-e-[1px] border-e-[#E0E0E0]"
+            [ngClass]="{
+              'bg-blue-500 !text-white': currentPage === totalPages
+            }"
+          >
+            {{ totalPages }}
+          </button>
+
+          <!-- Right Arrow -->
+          <button
+            (click)="nextPage()"
+            class="px-3 py-[6px] hover:bg-gray-200 text-[#006EB6]"
+          >
+            &gt;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</app-page-container>

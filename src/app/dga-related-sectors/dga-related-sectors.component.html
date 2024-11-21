@@ -1,0 +1,93 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+
+  <!-- tabs  -->
+  <div class=" w-full overflow-x-auto mb-12 px-7 ">
+    <div
+      class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+      <div
+        class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px] ">
+        <!-- Loop through tabs -->
+        <button *ngFor="let tab of tabs; let i = index" (click)="selectAndChangeTab(tab.slug , i)"
+          [ngClass]="tab.en === currentSector?.type?.title ? 'text-gray-800' : 'text-gray-500'"
+          class="text-sm font-semibold relative pb-2">
+          {{ language === 'ar' ? tab.ar : tab.en }}
+          <span *ngIf="tab.en === currentSector?.type?.title"
+            class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- content  -->
+  <div *ngIf="currentSector" class="flex flex-col-reverse xl:flex-row  xl:gap-10 overflow-visible">
+    <div class="w-full xl:w-1/2 flex flex-col justify-between p-6 sm:p-8 ">
+      <div class="flex flex-col h-full">
+        <!-- <div class="flex items-center gap-2 sm:gap-[8px] mb-4 sm:mb-6">
+            <h1 class="dga-text-20 text-[var(--dga-green-text-color)] font-bold">
+              {{
+              en === "ar"
+              ? currentSector.type.titleAr
+              : currentSector.type.title
+              }}
+            </h1>
+          </div> -->
+
+        <!-- sub titles -->
+        <div>
+          <div
+            *ngFor="let i of currentSector.sub_titles?.length ? [].constructor(currentSector.sub_titles?.length) : []; let index = index">
+            <h1 class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6 ">
+              {{ en === "ar" ? currentSector.sub_titlesAr?.[index] ?? '' : currentSector.sub_titles?.[index] ?? '' }}
+            </h1>
+            <!-- <p
+              class="text-[#535353] text-base sm:text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal mb-6 sm:mb-8 flex-grow overflow-auto text-justify">
+              {{ en === "ar" ? currentSector.sub_descriptionsAr?.[index] ?? '' : currentSector.sub_descriptions?.[index]
+              ?? '' }}
+            </p> -->
+            <p class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto text-justify"
+              [innerHTML]="en == 'en' ? currentSector.sub_descriptions?.[index] : currentSector.sub_descriptionsAr?.[index]">
+            </p>
+            <!-- <p [innerHTML]="currentSector.sub_descriptions?.[0]"></p> -->
+          </div>
+
+        </div>
+
+
+
+        <p class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 ">
+
+          {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
+        </p>
+        <p *ngIf="currentSector.slug != 'swpc'" class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto">
+          {{
+          en === "ar"
+          ? currentSector.descriptionAr
+          : currentSector.description
+          }}
+        </p>
+
+        <!-- button  -->
+        <div class="mt-auto">
+          <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
+            <app-dga-button
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+              [icon]="language == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+              [title]="en == 'en' ? 'Visit the Website' : 'زيارة الموقع'"></app-dga-button>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- img -->
+    <div class="w-full xl:w-1/2 xl:h-[480px] rounded-xl">
+      <img [src]="currentSector.image" [alt]="currentSector.title" class="w-full h-full object-center" />
+    </div>
+  </div>
+
+
+</app-dga-page-container>

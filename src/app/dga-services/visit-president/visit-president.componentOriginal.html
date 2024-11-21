@@ -1,0 +1,141 @@
+<!--Video-->
+<app-video-banner [isBrowser]="isBrowser" [isSmallScreen]="isSmallScreen"
+    [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
+    [videoSrcSmall]="'https://swcc-cdn.swcc.gov.sa/1080X1920.mp4'" [Title]="title"
+    [breadcrumbName]="en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية'"
+    [breadcrumbLink]="'/services/visit-eservice/visit-president'"></app-video-banner>
+
+<!-- Main -->
+<div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-10 relative">
+    <div class="pt-0 py-7 sm:px-4 lg:px-0 relative -mt-20">
+        <div
+            class="w-full max-w-[1350px] mx-auto bg-white flex flex-col lg:flex-row justify-between items-center px-3 py-2 rounded-lg shadow-md">
+            <div class="w-full max-w-[1350px]">
+                <h1 class="text-2xl font-bold mb-6">Request Form</h1>
+                <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+                  <div class="mb-4">
+                    <label for="requestType" class="block text-gray-700">Type of Request</label>
+                    <select id="requestType" formControlName="requestType" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <option value="feedback">Visit to Provide Feedback</option>
+                      <option value="complaint">Visit to File a Complaint</option>
+                    </select>
+                  </div>
+              
+                  <!-- Common Fields -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label for="requestNumber" class="block text-gray-700">Request Number</label>
+                      <input type="text" id="requestNumber" formControlName="requestNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm" readonly>
+                    </div>
+                    <div>
+                        <label for="visitType" class="block text-gray-700">Type of Visit</label>
+                        <input type="text" id="visitType" formControlName="visitType" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm" readonly>
+                      </div>
+                    <div>
+                      <label for="identityNumber" class="block text-gray-700">Enter Identity Number</label>
+                      <input type="text" id="identityNumber" formControlName="identityNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <div *ngIf="requestForm.get('identityNumber')!.invalid && requestForm.get('identityNumber')!.touched" class="text-red-500">
+                        Identity number must be 10 digits and start with 1 or 2.
+                      </div>
+                    </div>
+                    <div>
+                      <label for="agreement" class="block text-gray-700">Confirm Agreement to Terms and Conditions</label>
+                      <input type="checkbox" id="agreement" formControlName="agreement" class="mt-1">
+                    </div>
+                    <div>
+                      <label for="region" class="block text-gray-700">Region</label>
+                      <select id="region" formControlName="region" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                        <option *ngFor="let region of regions" [value]="region">{{region}}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="city" class="block text-gray-700">City</label>
+                      <select id="city" formControlName="city" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                        <option *ngFor="let city of cities" [value]="city">{{city}}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="mobileNumber" class="block text-gray-700">Mobile Number</label>
+                      <input type="text" id="mobileNumber" formControlName="mobileNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <div *ngIf="requestForm.get('mobileNumber')!.invalid && requestForm.get('mobileNumber')!.touched" class="text-red-500">
+                        Mobile number must be 9 digits and start with 966.
+                      </div>
+                    </div>
+                    <div>
+                      <label for="interviewAddress" class="block text-gray-700">Interview Address</label>
+                      <input type="text" id="interviewAddress" formControlName="interviewAddress" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                      <label for="interviewSubject" class="block text-gray-700">Interview Subject</label>
+                      <textarea id="interviewSubject" formControlName="interviewSubject" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm"></textarea>
+                      <div *ngIf="requestForm.get('interviewSubject')!.invalid && requestForm.get('interviewSubject')!.touched" class="text-red-500">
+                        Interview subject must be under 1000 characters.
+                      </div>
+                    </div>
+                    <div>
+                      <label for="onBehalf" class="block text-gray-700">Is the request being made on behalf of another person?</label>
+                      <input type="checkbox" id="onBehalf" formControlName="onBehalf" class="mt-1">
+                    </div>
+                    <div *ngIf="requestForm.get('onBehalf')!.value">
+                      <label for="primaryIdentityNumber" class="block text-gray-700">Identity Number of the Primary Applicant</label>
+                      <input type="text" id="primaryIdentityNumber" formControlName="primaryIdentityNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <div *ngIf="requestForm.get('primaryIdentityNumber')!.invalid && requestForm.get('primaryIdentityNumber')!.touched" class="text-red-500">
+                        Identity number must be 10 digits and start with 1 or 2.
+                      </div>
+                    </div>
+                    <div *ngIf="requestForm.get('onBehalf')!.value">
+                      <label for="primaryMobileNumber" class="block text-gray-700">Mobile Number of the Primary Applicant</label>
+                      <input type="text" id="primaryMobileNumber" formControlName="primaryMobileNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <div *ngIf="requestForm.get('primaryMobileNumber')!.invalid && requestForm.get('primaryMobileNumber')!.touched" class="text-red-500">
+                        Mobile number must be 9 digits and start with 966.
+                      </div>
+                    </div>
+                    <div>
+                      <label for="attachFiles" class="block text-gray-700">Attach Files</label>
+                      <input type="file" id="attachFiles" (change)="onFileChange($event)" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                      <div *ngIf="fileError" class="text-red-500">{{ fileError }}</div>
+                    </div>
+                    <div>
+                      <label for="certifyData" class="block text-gray-700">I certify the accuracy of the data</label>
+                      <input type="checkbox" id="certifyData" formControlName="certifyData" class="mt-1">
+                    </div>
+                  </div>
+              
+                  <!-- Fields for Complaint Only -->
+                  <div *ngIf="requestForm.get('requestType')!.value === 'complaint'" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div>
+                      <label for="relatedAuthority" class="block text-gray-700">Related Authority for the Complaint</label>
+                      <select id="relatedAuthority" formControlName="relatedAuthority" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                        <option value="National Water Company">National Water Company</option>
+                        <option value="Marafiq Company">Marafiq Company</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="complaintNumber" class="block text-gray-700">Complaint Number with the Authority</label>
+                      <input type="text" id="complaintNumber" formControlName="complaintNumber" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                      <label for="meetingHeld" class="block text-gray-700">Has a meeting with the related authority been held?</label>
+                      <select id="meetingHeld" formControlName="meetingHeld" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="preferPresence" class="block text-gray-700">Do you prefer the presence of the related authority at the interview?</label>
+                      <select id="preferPresence" formControlName="preferPresence" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                  </div>
+              
+                  <div class="mt-6">
+                    <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md" [disabled]="requestForm.invalid">Submit</button>
+                  </div>
+                </form>
+              </div>
+                
+        </div>
+    </div>
+</div>

@@ -1,0 +1,2515 @@
+<!-- Desktop and Mobile Video - Hidden -->
+
+<div id="home" class="relative h-screen">
+  <div class="w-full h-full overflow-hidden">
+    <!-- background black -->
+    <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
+
+    <!-- Overlay Text -->
+    <!-- <div *ngIf="isBrowser" -->
+    <div
+      class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10"
+    >
+      <div class="h-full w-full relative">
+        <div
+          class="absolute bottom-[125px] end-0 text-white flex flex-col gap-5 justify-center items-center"
+        >
+          <a
+            href="https://www.linkedin.com/company/saudi-water-authority/?_l=en_US"
+            target="_blank"
+          >
+            <i
+              alt="LinkedIn"
+              class="fa-brands fa-linkedin-in opacity-80 text-2xl"
+            ></i>
+          </a>
+          <a href="https://twitter.com/swa_gov" target="_blank">
+            <i
+              alt="Twitter"
+              class="fa-brands fa-x-twitter opacity-80 text-2xl"
+            ></i>
+          </a>
+          <a
+            href="https://www.facebook.com/people/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%8A%D8%A7%D8%A9/61557153702553/"
+            target="_blank"
+          >
+            <i
+              alt="Facebook"
+              class="fa-brands fa-facebook-f opacity-80 text-2xl"
+            ></i>
+          </a>
+          <div class="w-[0.8px] h-[40px] bg-white opacity-80"></div>
+          <div
+            class="mt-3 group transition-all ease-in-out duration-300 hover:translate-y-2"
+          >
+            <a
+              [href]="fullUrlWithoutPath + '#about-us'"
+              alt="go down"
+              (click)="scrollToSection('about-us')"
+              class="animate-custom-bounce cursor-pointer rounded-full border-[1px] border-white bg-white bg-opacity-20 text-white p-2 text-center w-12 h-12 flex items-center justify-center transition-all ease-in-out duration-300 group-hover:bg-opacity-40 group-hover:scale-110"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="transition-all ease-in-out duration-300 group-hover:scale-110"
+                width="14"
+                height="16"
+                viewBox="0 0 14 16"
+                fill="none"
+              >
+                <g clip-path="url(#clip0_611_2587)">
+                  <path
+                    d="M7.00928 2.44336L6.99025 13.1896"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M11.6914 9.67676L7.13314 14.1239L2.8335 9.92914"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_611_2587">
+                    <rect
+                      width="15"
+                      height="13"
+                      fill="white"
+                      transform="translate(13.5 0.5) rotate(90)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </a>
+          </div>
+
+          <!-- <div class="mt-3 group transition-all ease-in-out duration-300 hover:translate-y-2  ">
+                        <a (click)="scrollToSection('about-us')"
+                            class="animate-custom-bounce cursor-pointer bg-opacity-20 rounded-full border-[1px] border-gray-400 border-opacity-60 bg-gray-400 text-white p-2 text-center w-12 h-12 flex items-center justify-center transition-all ease-in-out duration-300 group-hover:bg-opacity-40 group-hover:scale-110">
+                            <i
+                                class="fa-solid fa-chevron-down transition-all ease-in-out duration-300 group-hover:scale-110"></i>
+                        </a>
+                    </div> -->
+        </div>
+        <div
+          class="animate-fade absolute text-left ltr:text-lg text-2xl lg:text-4xl font-semibold bottom-32 start-0 text-white flex flex-col gap-0 items-start"
+        >
+          <a
+            alt="Play Button"
+            href="https://swcc-cdn.swcc.gov.sa/1920X1080.mp4"
+            target="_blank"
+            class=""
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="text-white hover:opacity-80 transition-all ease-in-out duration-200"
+              width="73"
+              height="73"
+              viewBox="0 0 73 73"
+              fill="none"
+            >
+              <circle
+                cx="36.5"
+                cy="36.5"
+                r="36.5"
+                fill="#4196C1"
+                fill-opacity="0.4"
+              />
+              <path
+                d="M30.1461 48.8824L49.8824 36.1948L30.1461 23.5071V48.8824ZM37.1948 64.3896C33.2945 64.3896 29.6292 63.649 26.1988 62.1678C22.7685 60.6867 19.7845 58.6782 17.247 56.1426C14.7094 53.6051 12.701 50.6211 11.2217 47.1908C9.74246 43.7604 9.00188 40.0951 9 36.1948C9 32.2945 9.74058 28.6292 11.2217 25.1988C12.7029 21.7685 14.7113 18.7845 17.247 16.247C19.7845 13.7094 22.7685 11.701 26.1988 10.2217C29.6292 8.74246 33.2945 8.00188 37.1948 8C41.0951 8 44.7604 8.74058 48.1908 10.2217C51.6211 11.7029 54.6051 13.7113 57.1426 16.247C59.6801 18.7845 61.6895 21.7685 63.1706 25.1988C64.6518 28.6292 65.3914 32.2945 65.3896 36.1948C65.3896 40.0951 64.649 43.7604 63.1678 47.1908C61.6867 50.6211 59.6782 53.6051 57.1426 56.1426C54.6051 58.6801 51.6211 60.6895 48.1908 62.1706C44.7604 63.6518 41.0951 64.3914 37.1948 64.3896Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+
+          <p i18n="@@Saudi Water Authority" class="ltr:mt-2 rtl:mt-4">
+            Saudi Water Authority
+          </p>
+          <p i18n class="ltr:mt-auto rtl:mt-2">
+            Ambition to build a water future
+          </p>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngIf="isBrowser">
+      <video
+        *ngIf="!isSmallScreen"
+        class="animate-fade w-full h-full object-cover opacity-80"
+        preload="metadata"
+        autoplay
+        muted
+        loop
+        playsInline
+        [playsInline]="true"
+        [preload]="true"
+        [autoplay]="true"
+        [muted]="true"
+        [loop]="true"
+      >
+        <!-- <source src="https://swcc-cdn.swcc.gov.sa/swa_video.mp4"> -->
+        <source src="https://swcc-cdn.swcc.gov.sa/1920X1080.mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <video
+        *ngIf="isSmallScreen"
+        class="animate-fade w-full h-full object-cover"
+        preload="metadata"
+        autoplay
+        [muted]="true"
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        style="z-index: -1; opacity: 1"
+      >
+        <!-- <source src="https://swcc-cdn.swcc.gov.sa/swa_video_mobile.mp4"> -->
+        <source src="https://swcc-cdn.swcc.gov.sa/1080X1920.mp4" />
+      </video>
+
+      <!-- <video class=" animate-fade w-full h-full object-cover" preload="metadata" autoplay [muted]="true" muted
+                loop playsinline webkit-playsinline style="z-index: -1; opacity: 1; ">
+                <source src="https://swcc-cdn.swcc.gov.sa/swa_video.mp4" media="(min-width: 770px)">
+                <source src="https://swcc-cdn.swcc.gov.sa/swa_video_mobile.mp4" media="(max-width: 769px)">
+                Your browser does not support the video tag.
+            </video> -->
+    </ng-container>
+  </div>
+</div>
+
+<!-- Mobile Video - Hidden -->
+<!-- <div id="home" class="hidden relative h-screen lg:hidden">
+    <div class="w-full h-full overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-black -z-10 "></div>
+
+        <video *ngIf="isBrowser" class="animate-fade w-full h-full object-cover" preload="metadata" autoplay
+            [muted]="true" muted loop playsinline webkit-playsinline style="z-index: -1; opacity: 1;">
+            <source src="https://swcc-cdn.swcc.gov.sa/swa_video_mobile.mp4">
+        </video>
+    </div>
+
+    <div
+        class="group transition-all ease-in-out duration-300 hover:translate-y-2 absolute  left-1/2 transform -translate-x-1/2  bottom-24 lg:bottom-24">
+        <a (click)="scrollToSection('about-us')"
+            class="animate-custom-bounce cursor-pointer   bg-opacity-20 rounded-full border-[1px] border-gray-400 border-opacity-60 bg-gray-400 text-white p-2 text-center w-12 h-12 flex items-center justify-center transition-all ease-in-out duration-300 group-hover:bg-opacity-40 group-hover:scale-110">
+            <i class="fa-solid fa-chevron-down transition-all ease-in-out duration-300 group-hover:scale-110"></i>
+        </a>
+    </div>
+
+   
+</div> -->
+
+<!-- About us Section -->
+<div id="about-us" class="overflow-hidden xl:pb-16">
+  <div
+    class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-32 lg:py-36 relative"
+  >
+    <!-- Content goes here -->
+    <div class="flex flex-col gap-16">
+      <div class="lg:w-3/6">
+        <!-- <h1 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+                    class="text-4xl font-bold text-[--Blue] mb-10 colorDarkRed" i18n="@@AboutUs">About
+                    SWA</h1> -->
+
+        <h1
+          data-aos="fade-up"
+          data-aos-duration="300"
+          data-aos-easing="ease-in-out"
+          class="text-4xl font-bold text-[--Blue] mb-10 colorDarkRed"
+        >
+          {{
+            en == "en"
+              ? "Saudi Water Authority (SWA)"
+              : "الهيئة السعودية للمياه"
+          }}
+        </h1>
+        <!-- <p>{{isSmallScreen}}</p>
+                <p>{{isTabletScreen}}</p>
+                <p>{{is2kScreen}}</p>
+                <p>{{is4kScreen}}</p> -->
+
+        <p
+          class="text-xl text-[--paragraph] text-justify lg:text-start"
+          data-aos="fade-up"
+          data-aos-duration="400"
+          data-aos-easing="ease-in-out"
+        >
+          {{
+            en == "en"
+              ? "The Saudi Water Authority (SWA) is responsible for regulating and monitoring water sector" +
+                "business and services to enhance water sustainability and achieve the objectives of Saudi Arabia’s Vision" +
+                "2030."
+              : "تهدف الهيئة إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم
+          في" +
+                " تحقيق أهداف الاستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م."
+          }}
+        </p>
+      </div>
+      <!-- <div class="lg:w-5/6 ">
+                <div class="flex gap-2 items-center mb-5">
+                    <div class="bg-[--MEDIUM-AQUAMARINE] w-3 h-10"></div>
+                    <h2 class="text-3xl font-bold text-[--Blue]">الرؤية</h2>
+                </div>
+                <p class="text-2xl text-[--paragraph] ps-5">الريادة العالمية في إدارة الموارد المائية</p>
+            </div>
+            <div class=" lg:w-5/6 ">
+                <div class="flex gap-2 items-center mb-5">
+                    <div class="bg-[--MEDIUM-AQUAMARINE] w-3 h-10"></div>
+                    <h2 class="text-3xl font-bold text-[--Blue]">الرسالة</h2>
+                </div>
+                <p class="text-2xl text-[--paragraph] ps-5">
+                    تحقيق الاستدامة في مصادر وخدمات المياه عبر التنظيم الفعّال لقطاع المياه وبناء القدرات الابتكارية
+                    والتدريبية وتطوير البنية التحتية للقطاع بما يحقق الكفاءة الأمثل ويدعم الاستخدام العادل والمستدام
+                    لموارد المياه.
+                </p>
+            </div> -->
+    </div>
+
+    <div
+      class="absolute -top-0 lg:-top-72 -end-0 lg:-end-44 w-3/4 -rotate-[80deg]"
+    >
+      <img
+        src="../../assets/images/logo-abstract-background.svg"
+        alt="logo abstract background"
+      />
+    </div>
+
+    <div
+      data-aos="zoom-in"
+      data-aos-duration="500"
+      data-aos-easing="ease-in-out"
+      class="hidden lg:block absolute top-10 end-36 -z-10 w-1/4"
+    >
+      <img
+        loading="lazy"
+        src="../../assets/images/logos/swa-logo-plain.svg"
+        alt="logo plain"
+      />
+    </div>
+  </div>
+</div>
+
+<!-- Number -->
+
+<div
+  #numbers
+  id="numbers"
+  class="hidden pt-16 overflow-hidden relative text-white transition-all ease-in-out duration-300 bg-cover bg-center"
+  style="background-image: url('../../assets/images/title_bg24.jpg')"
+>
+  <div
+    class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#ffffff] to-[#ffffff] opacity-20"
+  ></div>
+  <div
+    class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#3FBFFF] to-[#41595800]"
+  ></div>
+
+  <div
+    class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#0C1975] to-[#26B3BA] opacity-50"
+  ></div>
+
+  <!-- Numbers Title -->
+  <div
+    class="hidden lg:flex flex-col lg:flex-row z-40 mb-5 mx-auto max-w-[1920px] px-5 sm:px-4 lg:px-20"
+  >
+    <div
+      class="w-full lg:w-[10%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-10 lg:pt-16 flex flex-row lg:flex-col gap-20 lg:gap-10 justify-center items-center z-20"
+    ></div>
+
+    <div class="w-full lg:w-[50%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 z-20">
+      <div
+        class="p-0 m-0 lg:w-[100%] w-full text-[48px] select-none opacity-80 font-semibold"
+      >
+        <h2>
+          {{ en == "en" ? "SWA in Numbers" : "الهيئة بالارقام" }}
+        </h2>
+      </div>
+    </div>
+
+    <div
+      class="relative w-[90%] lg:w-[40%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 z-10"
+    ></div>
+  </div>
+
+  <div
+    class="flex flex-col lg:flex-row z-40 pb-16 overflow-hidden mx-auto max-w-[1920px] px-5 sm:px-4 lg:px-20"
+  >
+    <!-- Mid Section Mobile -->
+    <div
+      class="flex flex-col gap-5 justify-center items-center lg:hidden w-full lg:w-[50%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 z-20"
+    >
+      <div
+        [ngClass]="{
+                'ltr:translate-x-[350px] rtl:-translate-x-[385px]': activeSection == 0, 
+                'ltr:translate-x-[170px] rtl:translate-x-[-193px]': activeSection == 1,
+                'ltr:translate-x-[-0px] rtl:translate-x-[-2px]': activeSection == 2,
+                'ltr:translate-x-[-170px] rtl:translate-x-[193px]': activeSection == 3,
+                'ltr:translate-x-[-350px] rtl:translate-x-[385px]': activeSection == 4,
+                }"
+        class="flex flex-row gap-12 opacity-100 text-3xl justify-center items-center transition-all ease-in-out duration-300 overflow-visible"
+      >
+        <!-- Simplified repeated blocks -->
+        <div
+          *ngFor="let section of sections; let i = index"
+          class="flex flex-col flex-nowrap gap-0 items-center justify-center overflow-visible"
+        >
+          <h2
+            (click)="activateNumberSection(i)"
+            [ngClass]="{
+              'scale-150 font-bold': activeSection === i,
+              'scale-75 font-normal opacity-40': activeSection !== i
+            }"
+            class="cursor-pointer overflow-visible text-nowrap flex-nowrap font-semibold ltr:w-32 rtl:w-36 text-2xl transition-all ease-in-out duration-300 text-center"
+          >
+            {{ section.name }}
+          </h2>
+        </div>
+      </div>
+      <div
+        class="opacity-100 w-28 h-[2px] rounded-xl mt-0.5 bg-[--MEDIUM-AQUAMARINE] transition-all ease-in-out duration-300"
+      ></div>
+    </div>
+
+    <!-- Start Section -->
+    <div
+      class="w-full lg:w-[10%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-10 lg:pt-16 flex flex-row lg:flex-col gap-20 lg:gap-10 justify-center items-center z-20"
+    >
+      <div
+        (click)="activateNumberSection(activeSection - 1)"
+        [ngClass]="{
+                'hover:border-opacity-0 hover:bg-[#07ddb9cb]': activeSection !== 0, 
+               
+                }"
+        class="ltr:max-lg:rotate-90 rtl:max-lg:-rotate-90 lg:rotate-0 lg:-scale-y-100 border-[1.34px] border-white bg-transparent opacity-90 w-16 h-16 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+      >
+        <svg
+          class=""
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 60 60"
+          fill="none"
+        >
+          <g mask="url(#mask0_715_922)">
+            <mask
+              id="mask1_715_922"
+              style="mask-type: alpha"
+              maskUnits="userSpaceOnUse"
+              x="20"
+              y="18"
+              width="20"
+              height="25"
+            >
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </mask>
+            <g mask="url(#mask1_715_922)">
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div
+        (click)="activateNumberSection(activeSection + 1)"
+        [ngClass]="{
+                'hover:border-opacity-0 hover:bg-[#07ddb9cb]': activeSection !== 4, 
+               
+                }"
+        class="ltr:max-lg:-rotate-90 rtl:max-lg:rotate-90 lg:rotate-0 border-[1.34px] hover:border-opacity-0 border-white bg-transparent hover:bg-[#07ddb9cb] w-16 h-16 opacity-90 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+      >
+        <svg
+          class=""
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 60 60"
+          fill="none"
+        >
+          <g mask="url(#mask0_715_922)">
+            <mask
+              id="mask1_715_922"
+              style="mask-type: alpha"
+              maskUnits="userSpaceOnUse"
+              x="20"
+              y="18"
+              width="20"
+              height="25"
+            >
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </mask>
+            <g mask="url(#mask1_715_922)">
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Mid Section -->
+    <div
+      class="hidden lg:block w-full lg:w-[40%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 z-20"
+    >
+      <div class="pt-8 flex flex-col gap-20 opacity-100 text-3xl">
+        <!-- Simplified repeated blocks -->
+        <div
+          *ngFor="let section of sections; let i = index"
+          class="flex gap-3 items-center"
+        >
+          <div
+            [ngClass]="{
+              'scale-[2.5] opacity-100 font-bold translate-x-[0px]':
+                activeSection === i
+            }"
+            class="opacity-0 h-12 lg:h-8 w-[3px] -translate-x-[30px] rounded-xl mt-0.5 bg-[--MEDIUM-AQUAMARINE] transition-all ease-in-out duration-300"
+          ></div>
+          <p
+            (click)="activateNumberSection(i)"
+            [ngClass]="{'scale-[2.5] rtl:-translate-x-[100px] ltr:translate-x-[100px] font-bold': activeSection === i , }"
+            class="select-none cursor-pointer font-semibold text-nowrap w-32 text-3xl transition-all ease-in-out duration-300"
+          >
+            {{ section.name }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Section -->
+    <div
+      class="relative w-[90%] h-[550px] lg:w-[50%] mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 z-10"
+    >
+      <!-- Production  -->
+      <div *ngIf="activeSection == 0" class="absolute flex flex-col gap-5">
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-offset="-10"
+              data-aos-easing="ease-in-out"
+            >
+              +<span #number1 id="number1">40</span>
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-offset="-10"
+              data-aos-easing="ease-in-out"
+            >
+              {{ en == "en" ? "" : "" }}
+              {{ en == "en" ? "Production Facility" : "منظومة إنتاج" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+            data-aos-offset="-10"
+          >
+            {{
+              en == "en"
+                ? "public and private production facility with a capacity of "
+                : " منظومة إنتاج للقطاعين العام والخاص بسعة إنتاج أكثر من "
+            }}
+
+            <span class="font-bold">
+              {{ en == "en" ? "11+ million m3/day" : "11+ مليون م3/يوم" }}
+            </span>
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+              data-aos-offset="-10"
+            >
+              +<span #number2 id="number2">7.5</span>M
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+              data-aos-offset="-10"
+            >
+              {{ en == "en" ? "m3/day" : "م3/يوم" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="200"
+            data-aos-offset="-10"
+          >
+            {{
+              en == "en"
+                ? "Desalination and purification of water"
+                : "تحلية مياه البحر "
+            }}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="400"
+              data-aos-offset="-10"
+            >
+              +<span #number3 id="number3">3.5</span>M
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="400"
+              data-aos-offset="-10"
+            >
+              {{ en == "en" ? "m3/day" : "م3/يوم" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="400"
+            data-aos-offset="-10"
+          >
+            {{
+              en == "en"
+                ? "Desalination and purification of water for wells and dams"
+                : "تحلية وتنقية مياه الآبار والسدود"
+            }}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="600"
+              data-aos-offset="-10"
+            >
+              +<span #number4 id="number4">140</span>
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="600"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="400"
+              data-aos-offset="-10"
+            >
+              {{ en == "en" ? "Purification Units" : "وحدة تنقية" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="600"
+            data-aos-offset="-10"
+          >
+            {{
+              en == "en"
+                ? "Purification units with a total capacity of"
+                : "وحدة تنقية بسعة إجمالية"
+            }}
+            <span class="font-bold">
+              {{ en == "en" ? "+4 million m3/day" : "4+ مليون م3/يوم" }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Transmission  -->
+      <div *ngIf="activeSection == 1" class="absolute flex flex-col gap-7">
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold min-w-[180px] lg:min-w-[210px]"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+            >
+              +<span id="number7">19.4</span>M
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
+              km
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+          >
+            {{
+              en == "en"
+                ? "Designed capacity of the transportation systems"
+                : "السعات التصميمية لمنظومات النقل"
+            }}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold min-w-[200px] lg:min-w-[220px]"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            >
+              +<span id="number8">14,200</span>
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            >
+              km
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="200"
+          >
+            {{
+              en == "en"
+                ? "Total length of water transportation lines"
+                : "أطوال خطوط نقل المياه"
+            }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Storage  -->
+      <div *ngIf="activeSection == 2" class="absolute flex flex-col gap-7">
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] min-w-[180px] lg:min-w-[220px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+            >
+              +<span id="number11">25.5</span>M
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
+              {{ en == "en" ? "m3/day" : "م3/يوم" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+          >
+            {{
+              en == "en"
+                ? "Total capacity of strategic storage"
+                : "سعات الخزن الاستراتيجي"
+            }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Distrubution  -->
+      <div *ngIf="activeSection == 3" class="absolute flex flex-col gap-7">
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+            >
+              +<span #number5 id="number5">129,000</span>
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
+              km
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+          >
+            {{
+              en == "en"
+                ? "Total length of water distribution grid"
+                : "إجمالي أطوال شبكات توزيع المياه"
+            }}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            >
+              +<span #number6 id="number6">99.72</span> %
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            ></p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="200"
+          >
+            {{
+              en == "en"
+                ? "of customers use electronic meters"
+                : "نسبة العملاء مستخدمي العدادات الإلكترونية"
+            }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Sewerage -->
+      <div *ngIf="activeSection == 4" class="absolute flex flex-col gap-7">
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] min-w-[140px] lg:min-w-[170px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+            >
+              +<span id="number9">18</span>%
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
+              {{ en == "en" ? "Tertiary Treatment" : "معالجة الثلاثية" }}
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+          >
+            {{
+              en == "en"
+                ? "Water treatment as tertiary treatment"
+                : "من المياه معالجة بتقنية المعالجة الثلاثية"
+            }}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex gap-4 lg:gap-5 items-center">
+            <p
+              dir="ltr"
+              class="text-[50px] lg:text-[60px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="300"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            >
+              +<span id="number10">646000</span>
+            </p>
+            <p
+              class="text-[22px] font-semibold"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+              data-aos-delay="200"
+            >
+              km
+            </p>
+          </div>
+          <p
+            class="text-[18px] font-light"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+            data-aos-delay="200"
+          >
+            {{
+              en == "en"
+                ? "Total length of sewerage pipes"
+                : "أطوال أنابيب الصرف الصحي"
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Number New -->
+
+<div #numbers id="numbers" class="relative overflow-hidden -mt-10 -mb-20 z-10">
+  <!-- <img *ngIf="!isSmallScreen" src="../../assets/images/water-background.png" class="w-full" alt="water background"> -->
+  <img
+    *ngIf="!isSmallScreen && !isTabletScreen && !is2kScreen && !is4kScreen"
+    src="../../assets/images/water-background-blue-Desktop.webp"
+    class="w-full"
+    alt="water background"
+  />
+  <img
+    *ngIf="isTabletScreen"
+    src="../../assets/images/water-background-blue-Tablet.webp"
+    class="w-full"
+    alt="water background"
+  />
+  <img
+    *ngIf="is2kScreen"
+    src="../../assets/images/water-background-blue-2k.webp"
+    class="w-full"
+    alt="water background"
+  />
+  <img
+    *ngIf="is4kScreen"
+    src="../../assets/images/water-background-blue-4k.webp"
+    class="w-full"
+    alt="water background"
+  />
+  <img
+    *ngIf="isSmallScreen"
+    src="../../assets/images/water-background-blue-Mobile.webp"
+    class="w-full"
+    alt="water background"
+  />
+
+  <div
+    class="absolute top-1/2 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 w-[90%] md:w-[100%] h-[90%] md:h-[100%] flex flex-col ltr:gap-5 rtl:gap-7 ltr:md:gap-5 rtl:md:gap-5 ltr:lg:gap-10 rtl:lg:gap-10 md:justify-center items-center mx-auto max-w-[1500px] px-1 sm:px-4 xl:px-20 -m-5 md:-m-0"
+  >
+    <!-- Title SWA in Numbers -->
+    <div
+      class="swa-numbers-title w-full text-white font-bold text-center xl:mb-5"
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+    >
+      <h2>
+        {{
+          en == "en"
+            ? "About Saudi Water Authority"
+            : "سلسلة القيمة الشاملة لقطاع المياه"
+        }}
+      </h2>
+    </div>
+
+    <!-- Desktop Tabs New before Go Live -->
+    <div class="tab-menu hidden md:block">
+      <div
+        class="rounded-lg relative w-full bg-[#FFFFFF] bg-opacity-20 h-1 mb-4"
+      >
+        <div class="indicator rounded-lg bg-[#3FBFFF]">
+          <img
+            class="m-auto"
+            src="../../assets/images/noto_droplet.svg"
+            alt="noto_droplet"
+          />
+        </div>
+      </div>
+      <div class="tabs">
+        <ng-container *ngFor="let tab of sectionsNew; let i = index">
+          <div
+            class="tab text-nowrap whitespace-pre text-[20px] lg:text-[26px] bg-transparent"
+            #tabItem
+            [class.active]="i === selectedTabIndex"
+            (click)="setActiveSectionNew(i + 1)"
+          >
+            {{ tab.name }}
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs New before Go Live -->
+
+    <!-- <div class="tab-menu  lg:hidden ">
+            <div class="relative overflow-y-hidden overflow-x-auto no-scrollbar w-[120%] left-[-10%] ">
+
+                <div class="rounded-lg relative  bg-[#FFFFFF] bg-opacity-20 w-[130%] h-1 mb-4">
+
+                    <div class="indicatorMobile rounded-lg  bg-[#3FBFFF]">
+
+                        <img class="m-auto" src="../../assets/images/noto_droplet.svg" alt="noto_droplet">
+                    </div>
+                </div>
+                <div class="tabs  ">
+                    <ng-container *ngFor="let tab of sectionsNew; let i = index">
+
+                        <div class="tab text-nowrap whitespace-pre" #tabItemMobile
+                            [class.active]="i === selectedTabIndex" (click)="setActiveSectionNew(i+1)">
+                            {{ tab.name }}
+                        </div>
+                        <div *ngIf="i == 4" class="invisible tab text-nowrap whitespace-pre" #tabItemMobile
+                            [class.active]="i === selectedTabIndex">
+                            {{ tab.name }}
+                        </div>
+
+
+                    </ng-container>
+
+                </div>
+
+            </div>
+
+        </div> -->
+    <!-- 
+        <div class="tab-menu  lg:hidden">
+            <div class="relative overflow-y-hidden overflow-x-auto no-scrollbar w-[120%] left-[-10%] pl-5 ">
+
+
+
+                <div class="tabs  ">
+                    <ng-container *ngFor="let tab of sectionsNew; let i = index">
+
+                        <div class="tab text-nowrap whitespace-pre" #tabItem [class.active]="i === selectedTabIndex"
+                            (click)="setActiveSectionNew(i+1)">
+                            {{ tab.name }}
+                        </div>
+                        <div *ngIf="i==4" class="invisible tab text-nowrap whitespace-pre" #tabItem
+                            [class.active]="i === selectedTabIndex">
+                            {{ tab.name }}
+                        </div>
+                    </ng-container>
+
+                </div>
+                <hr class=" indicator" />
+            </div>
+        </div> -->
+
+    <!-- Navigation Tabs/Pills on Desktop -->
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+      *ngIf="!isSmallScreen"
+      class="hidden flex gap-5 justify-between items-center w-full text-white text-center text-opacity-90 font-semibold"
+    >
+      <div *ngFor="let section of sectionsNew; let i = index" class="flex-1">
+        <p
+          class="select-none bg-[#3FBFFF] text-nowrap whitespace-pre text-base lg:text-xl xl:text-2xl rounded-[60px] w-full py-2 px-4 cursor-pointer shadow-md transition-all duration-300 ease-in-out"
+          [ngClass]="{
+                        'bg-opacity-100 hover:bg-opacity-100': activeSectionNew === section.id,
+                        'bg-opacity-[0.3] hover:bg-opacity-60': activeSectionNew !== section.id,
+                    }"
+          (click)="setActiveSectionNew(section.id)"
+        >
+          {{ section.name }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs/Pills on Mobile -->
+    <div
+      *ngIf="!isSmallScreen"
+      class="hidden flex gap-5 justify-center w-full text-white text-center text-opacity-90 font-semibold text-base lg:text-4xl"
+    >
+      <ng-container
+        *ngFor="let section of sectionsNew; let i = index"
+        class="transition-all duration-300 ease-in-out"
+      >
+        <p
+          class="select-none absolute bg-[#3FBFFF] rounded-[60px] w-[200px] py-2 cursor-pointer shadow-md transition-all duration-[500ms] lg:duration-[800ms] ease-in-out"
+          [ngClass]="{
+            'bg-opacity-100 hover:bg-opacity-100':
+              activeSectionNew === section.id,
+            'bg-opacity-[0.3] hover:bg-opacity-60':
+              activeSectionNew !== section.id
+          }"
+          [style.transform]="'translateX(' + calcTranslateX(i) + 'px)'"
+          (click)="setActiveSectionNew(section.id)"
+        >
+          {{ section.name }}
+        </p>
+      </ng-container>
+    </div>
+
+    <!-- New  Navigation Tabs/Pills on Mobile -->
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+      *ngIf="isSmallScreen"
+      class="relative py-7 overflow-y-hidden overflow-x-auto no-scrollbar flex flex-row gap-10 w-[120%] z-30 text-white text-center justify-center items-center text-opacity-90 font-semibold text-xl lg:text-4xl"
+    >
+      <ng-container
+        *ngFor="let section of sectionsNew; let i = index"
+        class="transition-all duration-300 ease-in-out"
+      >
+        <p
+          class="select-none whitespace-pre text-nowrap absolute bg-[#3FBFFF] rounded-[60px] w-[200px] py-2 cursor-pointer shadow-md transition-all duration-[500ms] lg:duration-[800ms] ease-in-out"
+          [ngClass]="{
+            'bg-opacity-100 hover:bg-opacity-100':
+              activeSectionNew === section.id,
+            'bg-opacity-[0.3] hover:bg-opacity-60':
+              activeSectionNew !== section.id
+          }"
+          [style.transform]="'translateX(' + calcTranslateXOneTime(i) + 'px)'"
+          (click)="setActiveSectionNew(section.id)"
+        >
+          {{ section.name }}
+        </p>
+        <p
+          *ngIf="i == 4"
+          class="select-none invisible absolute bg-[#3FBFFF] rounded-[60px] w-[100px] py-2 cursor-pointer shadow-md transition-all duration-[500ms] lg:duration-[800ms] ease-in-out"
+          [ngClass]="{
+            'bg-opacity1-100 hover:bg-opacity1-100':
+              activeSectionNew === section.id,
+            'bg-opacity1-[0.3] hover:bg-opacity1-60':
+              activeSectionNew !== section.id
+          }"
+          [style.transform]="
+            'translateX(' + calcTranslateXOneTime(i + 0.7) + 'px)'
+          "
+        >
+          Decoy
+        </p>
+      </ng-container>
+    </div>
+
+    <!-- Arrows -->
+    <div
+      *ngIf="isSmallScreen"
+      class="hidden flex gap-5 justify-center items-center w-full mt-10 bg-red1-400"
+    >
+      <div
+        (click)="activateNumberSectionNew(activeSectionNew - 1)"
+        [ngClass]="{
+                'hover:border-opacity-0 hover:bg-[#07ddb9cb]': activeSectionNew !== 1, 
+               
+                }"
+        class="ltr:max-lg:rotate-90 rtl:max-lg:-rotate-90 lg:rotate-0 lg:-scale-y-100 border-[1.34px] border-white bg-transparent opacity-90 w-16 h-16 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+      >
+        <svg
+          class=""
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 60 60"
+          fill="none"
+        >
+          <g mask="url(#mask0_715_922)">
+            <mask
+              id="mask1_715_922"
+              style="mask-type: alpha"
+              maskUnits="userSpaceOnUse"
+              x="20"
+              y="18"
+              width="20"
+              height="25"
+            >
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </mask>
+            <g mask="url(#mask1_715_922)">
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div
+        (click)="activateNumberSectionNew(activeSectionNew + 1)"
+        [ngClass]="{
+                'hover:border-opacity-0 hover:bg-[#07ddb9cb]': activeSectionNew !== 5, 
+               
+                }"
+        class="ltr:max-lg:-rotate-90 rtl:max-lg:rotate-90 lg:rotate-0 border-[1.34px] hover:border-opacity-0 border-white bg-transparent hover:bg-[#07ddb9cb] w-16 h-16 opacity-90 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+      >
+        <svg
+          class=""
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 60 60"
+          fill="none"
+        >
+          <g mask="url(#mask0_715_922)">
+            <mask
+              id="mask1_715_922"
+              style="mask-type: alpha"
+              maskUnits="userSpaceOnUse"
+              x="20"
+              y="18"
+              width="20"
+              height="25"
+            >
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </mask>
+            <g mask="url(#mask1_715_922)">
+              <path
+                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                fill="white"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <!-- Section Title and Details -->
+
+    <!-- Definitions -->
+
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+      class="relative w-full mt1-10 md:mt-0"
+    >
+      <!-- Decoy -->
+
+      <p
+        class="invisible swa-numbers-def text-white px-2 lg:px-5 text-justify"
+        [innerHTML]="sectionsNew[0].definition"
+      ></p>
+      <!-- Visible Data -->
+
+      <ng-container *ngFor="let section of sectionsNew">
+        <p
+          class="absolute swa-numbers-def top-0 w-full text-white px-2 lg:px-5 text-justify transition-all duration-[500ms] lg:duration-[700ms] ease-in-out"
+          [ngClass]="{
+            'opacity-100 visible': activeSectionNew === section.id,
+            'opacity-0 invisible': activeSectionNew !== section.id,
+            'opacity-0 ltr:-translate-x-[120%] rtl:translate-x-[120%]':
+              activeSectionNew > section.id,
+            'opacity-0 ltr:translate-x-[120%] rtl:-translate-x-[120%]':
+              activeSectionNew < section.id
+          }"
+          [innerHTML]="section.definition"
+        ></p>
+      </ng-container>
+    </div>
+
+    <!-- Chain Supply Service -->
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+      class="relative w-full mt-7 md:mt-0"
+    >
+      <!-- Desktop Decoy for auto hieght to match content height -->
+      <div
+        *ngIf="!isSmallScreen"
+        class="invisible mt-0 lg:mt-0 swa-numbers-card bg-[#D9D9D9] bg-opacity-[0.2] rounded-[20px] flex flex-col md:flex-row gap-0"
+      >
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].details[0].title }}</h3>
+          <p>{{ sectionsNew[0].details[0].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].details[1].title }}</h3>
+          <p>{{ sectionsNew[0].details[1].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].details[2].title }}</h3>
+          <p>{{ sectionsNew[0].details[2].description }}</p>
+        </div>
+      </div>
+
+      <!-- Mobile Decoy for auto hieght to match content height -->
+      <div
+        *ngIf="isSmallScreen"
+        class="invisible mt-0 lg:mt-0 swa-numbers-card bg-[#D9D9D9] bg-opacity-[0.2] rounded-[20px] flex flex-col md:flex-row gap-0"
+      >
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[activeSectionNew - 1].details[0].title }}</h3>
+          <p>{{ sectionsNew[activeSectionNew - 1].details[0].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[activeSectionNew - 1].details[1].title }}</h3>
+          <p>{{ sectionsNew[activeSectionNew - 1].details[1].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[activeSectionNew - 1].details[2].title }}</h3>
+          <p>{{ sectionsNew[activeSectionNew - 1].details[2].description }}</p>
+        </div>
+      </div>
+
+      <!-- Loop through actual visable content -->
+      <ng-container *ngFor="let section of sectionsNew">
+        <div
+          class="mt-0 lg:mt-0 w-full absolute top-0 swa-numbers-card bg-[#D9D9D9] bg-opacity-[0.2] rounded-[20px] flex flex-col md:flex-row gap-0 transition-all duration-[500ms] lg:duration-[800ms] ease-in-out"
+          [ngClass]="{
+            'opacity-100 visible': activeSectionNew === section.id,
+            'opacity-0 invisible': activeSectionNew !== section.id,
+            'opacity-0 ltr:-translate-x-[120%] rtl:translate-x-[120%]':
+              activeSectionNew > section.id,
+            'opacity-0 ltr:translate-x-[120%] rtl:-translate-x-[120%]':
+              activeSectionNew < section.id
+          }"
+        >
+          <p
+            class="absolute text-center -top-6 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 bg-[#1A7ED2] rounded-[60px] text-[20px] text-nowrap py-[6px] px-[26px] shadow-md font-semibold text-white text-opacity-90"
+          >
+            {{
+              en == "en"
+                ? section.name + " Supply Chains"
+                : "سلاسل خدمة إمداد " + section.name
+            }}
+          </p>
+
+          <ng-container
+            *ngFor="
+              let detail of section.details;
+              let i = index;
+              let isLast = last
+            "
+          >
+            <div class="content-container flex-1">
+              <h3
+                class="transition-all duration-[530ms] ease-in-out"
+                [style.transitionDelay]="
+                  getTransitionDelay(i, section.id, 'title')
+                "
+                [ngClass]="{
+                  'opacity-100': activeSectionNew === section.id,
+                  'opacity-01 -translate-x-[120%1]':
+                    activeSectionNew > section.id,
+                  'opacity-01 translate-x-[120%1]':
+                    activeSectionNew < section.id
+                }"
+              >
+                {{ detail.title }}
+              </h3>
+              <p
+                class="text-center transition-all duration-[550ms] ease-in-out"
+                [ngClass]="{
+                  'opacity-100': activeSectionNew === section.id,
+                  'opacity-0 ': activeSectionNew > section.id,
+                  'opacity-10 ': activeSectionNew < section.id
+                }"
+              >
+                {{ detail.description }}
+              </p>
+            </div>
+            <div class="hr-container" *ngIf="!isLast">
+              <hr />
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Important Numbers for each Section -->
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-easing="ease-in-out"
+      [attr.data-aos-offset]="!isSmallScreen ? '-600' : '-1000'"
+      class="relative w-full"
+    >
+      <!-- Decoy -->
+      <div
+        class="invisible w-full mt-5 swa-numbers-card-alt pt-5 bg-[#34688A] bg-opacity-[0.4] rounded-[20px] flex flex-col md:flex-row gap-0 text-center transition-all duration-700 ease-in-out"
+      >
+        <p
+          class="absolute -top-6 start-1/2 -translate-x-1/2 bg-[#316587] rounded-[60px] text-[22px] text-center py-[6px] w-[250px] shadow-md font-semibold text-white text-opacity-90"
+        >
+          Most Important No.
+        </p>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].importantNumbers[0].number }}</h3>
+          <p class="small">{{ sectionsNew[0].importantNumbers[0].unit }}</p>
+          <p>{{ sectionsNew[0].importantNumbers[0].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].importantNumbers[1].number }}</h3>
+          <p class="small">{{ sectionsNew[0].importantNumbers[1].unit }}</p>
+          <p>{{ sectionsNew[0].importantNumbers[1].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].importantNumbers[2].number }}</h3>
+          <p class="small">{{ sectionsNew[0].importantNumbers[2].unit }}</p>
+          <p>{{ sectionsNew[0].importantNumbers[2].description }}</p>
+        </div>
+        <div class="hr-container">
+          <hr />
+        </div>
+        <div class="content-container flex-1">
+          <h3>{{ sectionsNew[0].importantNumbers[3].number }}</h3>
+          <p class="small">{{ sectionsNew[0].importantNumbers[3].unit }}</p>
+          <p>{{ sectionsNew[0].importantNumbers[3].description }}</p>
+        </div>
+      </div>
+      <!-- Visible Numbers -->
+      <ng-container *ngFor="let section of sectionsNew">
+        <div
+          class="absolute top-0 w-full mt-5 swa-numbers-card-alt pt-5 bg-[#34688A] bg-opacity-[0.4] rounded-[20px] flex flex-col md:flex-row gap-0 text-center transition-all duration-[900ms] ease-in-out"
+          [ngClass]="{
+            'opacity-100 visible': activeSectionNew === section.id,
+            'opacity-0 invisible': activeSectionNew !== section.id,
+            'opacity-0 ltr:-translate-x-[120%] rtl:translate-x-[120%]':
+              activeSectionNew > section.id,
+            'opacity-0 ltr:translate-x-[120%] rtl:-translate-x-[120%]':
+              activeSectionNew < section.id
+          }"
+        >
+          <p
+            class="absolute -top-6 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 bg-[#305F94] rounded-[60px] text-[22px] py-[6px] px-[24px] text-nowrap shadow-md font-semibold text-white text-opacity-90"
+          >
+            {{
+              en == "en" ? section.name + " Numbers" : "أرقام " + section.name
+            }}
+          </p>
+          <ng-container
+            *ngFor="let number of section.importantNumbers; let isLast = last"
+          >
+            <div class="content-container flex-1">
+              <h3 dir="ltr" class="opacity-95">
+                {{ number.numberPrefex }}
+                <!-- <span appCountUp [endVal]="number.number">{{number.number
+                                    }}</span> -->
+                <span
+                  *ngIf="delayedActiveSectionNew === 1"
+                  appCountUp
+                  [endVal]="number.number"
+                  >{{ number.number }}</span
+                >
+                <span
+                  *ngIf="delayedActiveSectionNew === 2"
+                  appCountUp
+                  [endVal]="number.number"
+                  >{{ number.number }}</span
+                >
+                <span
+                  *ngIf="delayedActiveSectionNew === 3"
+                  appCountUp
+                  [endVal]="number.number"
+                  >{{ number.number }}</span
+                >
+                <span
+                  *ngIf="delayedActiveSectionNew === 4"
+                  appCountUp
+                  [endVal]="number.number"
+                  >{{ number.number }}</span
+                >
+                <span
+                  *ngIf="delayedActiveSectionNew === 5"
+                  appCountUp
+                  [endVal]="number.number"
+                  >{{ number.number }}</span
+                >
+                {{ number.numberPostfex }}
+              </h3>
+              <p class="small">{{ number.unit }}</p>
+              <p class="text-justify">{{ number.description }}</p>
+            </div>
+            <div class="hr-container">
+              <hr *ngIf="!isLast" />
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#ffffff] to-[#ffffff]  opacity-20 ">
+</div>
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#3FBFFF] to-[#41595800]   ">
+</div>
+
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#0C1975] to-[#26B3BA]  opacity-50 ">
+</div> -->
+
+<!-- Values Section -->
+<div id="values" class="relative overflow-hidden pt-[70px] z-20 lg:-z-0">
+  <div
+    class="absolute left-1/2 transform -translate-x-1/2 translate-y-1/2 w-full max-w-[1920px] px-4 lg:px-20"
+  >
+    <h2
+      data-aos="fade-up"
+      data-aos-duration="300"
+      data-aos-easing="ease-in-out"
+      class="text-4xl font-bold text-[--Blue] colorDarkRed mb-8 lg:mb-16"
+    >
+      {{ en == "en" ? "Identity Values" : "قيم الهوية" }}
+    </h2>
+  </div>
+
+  <div
+    class="opacity-100 absolute bottom-28 -start-48 scale-x-100 w-[70%] -1rotate-90"
+  >
+    <img
+      loading="lazy"
+      src="../../assets/images/logo-abstract-background.svg"
+      alt="logo abstract background"
+    />
+  </div>
+
+  <div
+    class="opacity-100 absolute top-36 -end-80 scale-x-100 w-[70%] -1rotate-90"
+  >
+    <img
+      loading="lazy"
+      src="../../assets/images/logo-abstract-background.svg"
+      alt="logo abstract background"
+    />
+  </div>
+
+  <div
+    class="flex flex-col lg:gap-6 lg:my-32 mx-auto max-w-[1920px] lg:px-20 lg:flex-row h-[95vh] lg:h-[70vh] lg:max-h-[600px] relative"
+    (mouseenter)="hover = true"
+    (mouseleave)="hover = false"
+    [attr.data-aos]="!isSmallScreen ? 'fade-up' : null"
+    [attr.data-aos-duration]="!isSmallScreen ? '600' : null"
+    [attr.data-aos-easing]="!isSmallScreen ? 'ease-in-out' : null"
+  >
+    <div
+      class="group lg:-mx-2 relative flex-grow hover:flex-grow-[2] transition-all duration-500 ease-in-out w-full h-14 lg:w-14 lg:h-full"
+    >
+      <img
+        loading="lazy"
+        src="../../assets/images/values/قيمة الاستدامة.webp"
+        alt="Description of Image 4"
+        class="w-full h-full object-cover brightness-50 group-hover:brightness-75 transition-all duration-500 ease-in-out"
+      />
+      <span
+        class="absolute top-5 start-10 font-medium text-3xl text-white p-2 transition-all duration-500 ease-in-out group-hover:scale-125 group-hover:translate-y-5 -translate-x-5 ltr:translate-x-5 lg:group-hover:-translate-x-10 ltr:lg:group-hover:translate-x-10"
+        i18n
+        >Sustainability</span
+      >
+      <div
+        class="bg-red1-400 w-[100wv] lg:w-[25vw] xl:w-[28vw] absolute top-32 start-20 text-white font-medium text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 group-hover:translate-x-7 ltr:group-hover:-translate-x-7 ltr:lg:group-hover:-translate-x-7 transition-all duration-700 ease-in-out"
+      >
+        <p i18n>
+          Progressing towards a sustainable water industry to enhance water
+          security, and protect the environment
+        </p>
+      </div>
+
+      <div
+        class="animate-pulse group-hover:animate-none absolute top-5 start-5 h-20 w-1 group-hover:h-[85%] transition-all duration-500 ease-in-out bg-[--MEDIUM-AQUAMARINE]"
+      ></div>
+    </div>
+    <div
+      class="group lg:-mx-2 relative flex-grow hover:flex-grow-[2] transition-all duration-500 ease-in-out w-full h-14 lg:w-14 lg:h-full"
+    >
+      <img
+        loading="lazy"
+        src="../../assets/images/values/قيمة الابتكار.webp"
+        alt="Description of Image 3"
+        class="w-full h-full object-cover brightness-50 group-hover:brightness-[.6] transition-all duration-500 ease-in-out"
+      />
+      <span
+        class="absolute top-5 start-10 font-medium text-3xl text-white p-2 transition-all duration-500 ease-in-out group-hover:scale-125 group-hover:translate-y-5 -translate-x-5 ltr:translate-x-5 lg:group-hover:-translate-x-10 ltr:lg:group-hover:translate-x-10"
+        i18n
+        >Innovation</span
+      >
+
+      <div
+        class="bg-red1-400 w-[100wv] lg:w-[25vw] xl:w-[28vw] absolute top-32 start-20 text-white font-medium text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 group-hover:translate-x-7 ltr:group-hover:-translate-x-7 ltr:lg:group-hover:-translate-x-7 transition-all duration-700 ease-in-out"
+      >
+        <p i18n>
+          Developing water technologies to meet economic and environmental goals
+        </p>
+      </div>
+
+      <div
+        class="animate-pulse group-hover:animate-none absolute top-5 start-5 h-20 w-1 group-hover:h-[85%] transition-all duration-500 ease-in-out bg-[--MEDIUM-AQUAMARINE]"
+      ></div>
+    </div>
+    <div
+      class="group lg:-mx-2 relative flex-grow hover:flex-grow-[2] transition-all duration-500 ease-in-out w-full h-14 lg:w-14 lg:h-full"
+    >
+      <img
+        loading="lazy"
+        src="../../assets/images/values/قيمة التنمية.webp"
+        alt="Description of Image 2"
+        class="w-full h-full object-cover brightness-50 group-hover:brightness-[.6] transition-all duration-500 ease-in-out"
+      />
+      <span
+        class="absolute top-5 start-10 font-medium text-3xl text-white p-2 transition-all duration-500 ease-in-out group-hover:scale-125 group-hover:translate-y-5 -translate-x-5 ltr:translate-x-5 lg:group-hover:-translate-x-10 ltr:lg:group-hover:translate-x-10"
+        i18n
+        >Development</span
+      >
+      <div
+        class="bg-red1-400 w-[100wv] lg:w-[25vw] xl:w-[28vw] absolute top-32 start-20 text-white font-medium text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 group-hover:translate-x-7 ltr:group-hover:-translate-x-7 ltr:lg:group-hover:-translate-x-7 transition-all duration-700 ease-in-out"
+      >
+        <p i18n>
+          Promoting water industry stability to support societal and economic
+          growth
+        </p>
+      </div>
+
+      <div
+        class="animate-pulse group-hover:animate-none absolute top-5 start-5 h-20 w-1 group-hover:h-[85%] transition-all duration-500 ease-in-out bg-[--MEDIUM-AQUAMARINE]"
+      ></div>
+    </div>
+    <div
+      class="group lg:-ms-2 relative flex-grow hover:flex-grow-[2] transition-all duration-300 ease-in-out w-full h-14 lg:w-14 lg:h-full overflow-hidden"
+    >
+      <img
+        loading="lazy"
+        src="../../assets/images/values/قيمة الحياة.webp"
+        alt="Description of Image 1"
+        class="w-full h-full object-cover brightness-50 group-hover:brightness-75 transition-all duration-500 ease-in-out"
+      />
+      <span
+        class="absolute top-5 start-10 font-medium text-3xl text-white p-2 transition-all duration-500 ease-in-out group-hover:scale-125 group-hover:translate-y-5 -translate-x-5 ltr:group-hover:translate-x-2 ltr:translate-x-5 lg:group-hover:-translate-x-10 ltr:lg:group-hover:translate-x-10"
+        i18n
+        >Life</span
+      >
+      <div
+        class="bg-red1-400 w-[100wv] lg:w-[25vw] xl:w-[28vw] absolute top-32 start-20 text-white font-medium text-2xl lg:text-3xl opacity-0 group-hover:opacity-100 group-hover:translate-x-7 ltr:group-hover:-translate-x-7 ltr:lg:group-hover:-translate-x-7 transition-all duration-700 ease-in-out"
+      >
+        <p i18n>
+          Water is essential for supporting life, stabilizing society, and
+          improving individual well-being
+        </p>
+      </div>
+
+      <div
+        class="animate-pulse group-hover:animate-none absolute top-5 start-5 h-20 w-1 group-hover:h-[85%] transition-all duration-500 ease-in-out bg-[--MEDIUM-AQUAMARINE]"
+      ></div>
+    </div>
+
+    <!-- <span [class.opacity-60]="!hover" [class.opacity-0]="hover"
+        class="hidden absolute inset-0 lg:flex items-center justify-center font-normal text-4xl text-white p-2 transition-opacity duration-500 ease-in-out  pointer-events-none">
+        قيم الهيئة
+    </span> -->
+  </div>
+</div>
+
+<!-- Goals Section -->
+<!-- <div id="goals" class="ps-5  sm:ps-6 lg:ps-8 py-16 gap-5 lg:gap-16 flex flex-col lg:flex-row">
+    <div class="flex-1">
+        <p class="text-3xl font-bold text-[--Blue] mb-0 lg:mb-0 lg:text-center">أهداف الهيئة</p>
+    </div>
+    <div class=" flex-grow-[2] text-[#626569] text-xl lg:text-2xl font-semibold ">
+
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>تنظيم الرقابة على قطاع المياه.</p>
+        </div>
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>تعزيز ⁠إدارة الأمن المائي بما يحقق أهداف رؤية السعودية 2030.</p>
+        </div>
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>بناء قدرات قطاع المياه.</p>
+        </div>
+
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>دعم البحث والابتكار.</p>
+        </div>
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>إدارة ومراقبة سلسلة الإمداد في قطاع المياه.</p>
+        </div>
+        <div class="py-5 px-5 border-b-[0.8px] border-gray-300 flex gap-5 items-center">
+            <div
+                class="flex-shrink-0 bg-opacity-20 rounded-full  bg-[#3FBFFF] text-[#0099FF] p-[0.55rem] text-center w-8 h-8 flex items-center justify-center">
+                <img src="../../assets/svg/check.svg" class="w-full h-full" alt="check">
+            </div>
+            <p>تطوير السياسات والخطط والبرامج والمبادرات ذات الصلة.</p>
+        </div>
+    </div>
+</div> -->
+
+<!-- Roles New -->
+
+<!-- <div id="roles" class="   relative text-white transition-all ease-in-out duration-300 bg-cover bg-center z-0"
+    style="background-image: url('../../assets/images/roles-background.webp');">
+    <div
+        class="absolute  top-0 left-0 w-full h-full bg-gradient-to-b from-[#000000] to-[#000000] opacity-40 -z-20  backdrop-blur-lg">
+    </div> -->
+
+<div
+  id="roles"
+  class="py-14 select-none relative text-white transition-all ease-in-out duration-300 bg-cover bg-center z-0"
+  style="background-image: url('../../assets/images/roles-background-4.webp')"
+>
+  <!-- <div class="absolute  top-0 left-0 w-full h-full bg-gradient-to-b from-[#0C1975] to-[#26B3BA] opacity-60 -z-20  ">
+    </div> -->
+  <div
+    class="absolute top-0 left-0 w-full h-full -z-20"
+    style="
+      background: linear-gradient(
+        164deg,
+        rgba(12, 25, 117, 0.8) -0.7%,
+        rgba(38, 179, 186, 0.8) 162.56%
+      );
+    "
+  ></div>
+
+  <!-- <div class="">
+        <div
+            class="text-justify flex h-[620px] lg:h-[800px]  flex-col justify-start items-center gap-8 lg:gap-14   mx-auto max-w-[1050px]  px-5 sm:px-4 lg:px-20 py-24 lg:pb-36 z-20">
+
+            <h1 class="text-[35px] lg:text-[50px] cursor-pointer font-bold" (click)="swiperEl.swiper.slideNext();">
+                {{en == "en" ? "Authority roles" : "أدوار الهيئة"}}
+
+            </h1>
+
+            <div
+                class="hidden overflow-hidden bg-white bg-opacity-30 rounded-full py-3 px-3 flex flex-row  gap-0 lg:gap-10 max-[400px]:text-[10px] text-[12px] lg:text-[16px] font-normal w-full justify-between backdrop-blur-md shadow-lg ">
+                <p (click)="setAuthoritySectionTab(0)" [ngClass]="{
+                    ' bg-opacity-30 text-[--MIDNIGHT-BLUE]': authoritySection == 0,
+                    ' bg-opacity-0 hover:bg-opacity-30': authoritySection != 0
+                }"
+                    class="
+                    ltr:max-[390px]:text-[11px]  
+                    rtl:max-[390px]:text-xs  
+                    ltr:max-[640px]:text-[12px]  
+                    rtl:max-[640px]:text-[14px] 
+                    min-[768px]:text-xl 
+
+                    bg-[#3FBFFF] bg-opacity-0 rtl:max-[440px]:w-[110px] lg:min-w-[240px] rounded-full transition-all ease-in-out duration-500 py-2 px-3 md:py-6 md:px-6 text-center cursor-pointer flex justify-center items-center">
+                    {{en == "en" ? "Supervisory role" : "الدور الإشرافي"}}
+
+                </p>
+                <p (click)="setAuthoritySectionTab(1)" [ngClass]="{
+                    ' bg-opacity-30 text-[--MIDNIGHT-BLUE]': authoritySection == 1,
+                    ' bg-opacity-0 hover:bg-opacity-30': authoritySection != 1
+                }"
+                    class=" 
+                    ltr:max-[390px]:text-[11px]  
+                    rtl:max-[390px]:text-xs  
+                    ltr:max-[640px]:text-[12px]  
+                    rtl:max-[640px]:text-[14px] 
+                    min-[768px]:text-xl 
+
+                    bg-[#3FBFFF] bg-opacity-00 rtl:max-[440px]:w-[120px] lg:min-w-[240px] rounded-full transition-all ease-in-out duration-500 py-2 px-3 md:py-6 md:px-6 text-center cursor-pointer ">
+                    {{en == "en" ? "Regulatory Services" : "الخدمات التنظيمية"}}
+
+                </p>
+                <p (click)="setAuthoritySectionTab(2)" [ngClass]="{
+                    ' bg-opacity-30 text-[--MIDNIGHT-BLUE]': authoritySection == 2,
+                    ' bg-opacity-0 hover:bg-opacity-30': authoritySection != 2
+                }"
+                    class="
+                    ltr:max-[390px]:text-[11px]  
+                    rtl:max-[390px]:text-xs  
+                    ltr:max-[640px]:text-[12px]  
+                    rtl:max-[640px]:text-[14px] 
+                    min-[768px]:text-xl 
+                    bg-[#3FBFFF] bg-opacity-0 rounded-full rtl:max-[440px]:w-[140px] lg:min-w-[250px] rtl:text-nowrap transition-all ease-in-out duration-500 py-2 px-3 md:py-6 md:px-6 text-center cursor-pointer ">
+                    {{en == "en" ? "Interim operational role" : "الدور التشغيلي المرحلي"}}
+
+                </p>
+            </div>
+            <div class="hidden flex flex-col gap-5 lg:gap-8 justify-start w-full px-3">
+                <h1 *ngIf="authoritySection == 0" class="font-semibold self-start text-[24px] lg:text-[35px]"
+                    data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    {{en == "en" ? "Supervisory role" : "الدور الإشرافي"}}
+
+                </h1>
+
+                <h1 *ngIf="authoritySection == 1" class="font-semibold self-start text-[24px] lg:text-[35px]"
+                    data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    {{en == "en" ? "Regulatory Services" : "الخدمات التنظيمية"}}
+
+                </h1>
+
+                <h1 *ngIf="authoritySection == 2" class="font-semibold self-start text-[24px] lg:text-[35px]"
+                    data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                    {{en == "en" ? "Interim operational role" : "الدور التشغيلي المرحلي"}}
+
+                </h1>
+
+                <div *ngIf="authoritySection == 0 && en=='en'"
+                    class="text-[12px] lg:text-xl w-full flex-shrink-0 h-[150px]" data-aos="fade-up"
+                    data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    Providing strategic support for the water system to ensure the implementation of national
+                    legislation, directions, and policies, as well as contributing to building and leading
+                    water-related
+                    initiatives through:
+                    <br>
+                    <br>
+                    <ul>
+                        <li>Empowering planning and water security</li>
+                        <li>Leading industry localization programs</li>
+                        <li>Promoting local content in the water sector</li>
+                        <li>Enhancing the exchange of experiences, knowledge, and scientific research locally and
+                            globally</li>
+                    </ul>
+
+                </div>
+
+                <div *ngIf="authoritySection == 0 && en=='ar'"
+                    class=" text-[15px] lg:text-xl w-full flex-shrink-0 h-[150px] " data-aos="fade-up"
+                    data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    الدعم الاستراتيجي لمنظومة المياه بما يضمن تطبيق التوجهات والتشريعات والسياسات والمشاركة في بناء
+                    وقيادة المبادرات المرتبطة بقطاع المياه.
+                    من خلال:
+                    <ul class="leading-8 list-disc list-outside ps-4 mt-5">
+                        <li>تمكين التخطيط والأمن المائي.</li>
+                        <li>قيادة برامج توطين الصناعة.</li>
+                        <li>رفع نسبة المحتوى المحلي.</li>
+                        <li>تعزيز جهود تبادل الخبرات والمعارف والبحث العلمي محلياً وعلمياً.</li>
+                    </ul>
+                </div>
+
+
+                <p *ngIf="authoritySection == 1 && en=='en'"
+                    class="text-[12px] lg:text-xl w-full flex-shrink-0 h-[150px]" data-aos="fade-up"
+                    data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    Enforcing regulations that ensure safe, clean, reliable, and high-quality water supplies at
+                    reasonable
+                    competitive prices, achieving justice among consumers, and guaranteeing water access for
+                    everyone to
+                    fulfill their needs while safeguarding the rights of consumers, service providers, and the
+                    public
+                    interest.
+                </p>
+
+                <p *ngIf="authoritySection == 1 && en=='ar'"
+                    class="text-[12px] lg:text-xl w-full flex-shrink-0 h-[150px]" data-aos="fade-up"
+                    data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    تنظيم عملية توفير إمدادات المياه بشكل آمن، ونظيف، وموثوق به، وبجودة عالية، وبأسعار تنافسية
+                    معقولة،
+                    تحقق العدالة بين المستهلكين، مع حصول كل شخص على المياه لتلبية حاجاته، بما يكفل حماية حقوق
+                    المستهلكين
+                    ومقدمي الخدمة والمصلحة العامة.
+                </p>
+
+                <p *ngIf="authoritySection == 2 && en=='en'" class="text-[12px] lg:text-xl w-full flex-shrink-0 "
+                    data-aos="fade-up" data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    SWCC is SWA’s transitional operational wing, responsible for operating groundwater and surface
+                    water
+                    purification assets and sources, as well as desalination assets owned by the public sector.
+                </p>
+
+                <p *ngIf="authoritySection == 2 && en=='ar'" class="text-[12px] lg:text-xl w-full flex-shrink-0 "
+                    data-aos="fade-up" data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                    تحلية المياه هي الذراع التشغيلي المرحلي التابع للهيئة السعودية للمياه المنوط بالعمليات التشغيلية
+                    لأصول ومصادر تنقية المياه الجوفية والسطحية وأصول تحلية المياه المالحة المملوكة للقطاع العام.
+                </p>
+
+
+                <div *ngIf="authoritySection == 2" class="flex gap-5  items-center" data-aos="fade-up"
+                    data-aos-duration="1200" data-aos-delay="" data-aos-easing="ease-in-out">
+                    <p class="text-[12px] lg:text-[18px]">{{en == "en" ? "Explore SWCC" :
+                        "زيارة موقع تحلية المياه"}}
+                    </p>
+
+                    <a [href]="'https://swcc.gov.sa/' + (en) + '/'" target="_blank"
+                        class=" rtl:rotate-90 ltr:-rotate-90 border-[2.34px]   border-[--MEDIUM-AQUAMARINE] text-[--MEDIUM-AQUAMARINE] hover:bg-[--MEDIUM-AQUAMARINE]  hover:text-white  bg-transparent  opacity-90 w-12 h-12 rounded-full cursor-pointer transition-all ease-in-out duration-300">
+                        <svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none">
+                            <g mask="url(#mask0_715_922)">
+                                <mask id="mask1_715_922" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="20"
+                                    y="18" width="20" height="25">
+                                    <path
+                                        d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                                        fill="currentColor" />
+                                </mask>
+                                <g mask="url(#mask1_715_922)">
+                                    <path
+                                        d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                                        fill="currentColor" />
+                                </g>
+                            </g>
+
+                        </svg>
+
+                    </a>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+    </div> -->
+
+  <div class="">
+    <div
+      class="text-justify flex flex-col justify-start items-center mx-auto max-w-[1050px] px-5 sm:px-4 lg:px-20 py-0 mb-12 lg:mb-16 lg:pb-0 z-20"
+    >
+      <h2 class="text-[35px] lg:text-[50px] font-bold">
+        {{ en == "en" ? "Authority roles" : "أدوار الهيئة" }}
+      </h2>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div
+      (click)="swiperEl.swiper.slidePrev()"
+      [ngClass]="{
+            'hover:border-opacity-0 hover:bg-[#07ddb9cb]': rolesNewTab !=0, 
+           
+            }"
+      class="hidden lg:block absolute z-20 start-0 md:start-10 lg:start-10 xl:start-40 top-[30%] ltr:rotate-90 rtl:-rotate-90 border-[1.34px] border-white bg-transparent opacity-90 w-16 h-16 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+    >
+      <svg
+        class=""
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 60 60"
+        fill="none"
+      >
+        <g mask="url(#mask0_715_922)">
+          <mask
+            id="mask1_715_922"
+            style="mask-type: alpha"
+            maskUnits="userSpaceOnUse"
+            x="20"
+            y="18"
+            width="20"
+            height="25"
+          >
+            <path
+              d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+              fill="white"
+            />
+          </mask>
+          <g mask="url(#mask1_715_922)">
+            <path
+              d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+              fill="white"
+            />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div
+      (click)="swiperEl.swiper.slideNext()"
+      [ngClass]="{
+            'hover:border-opacity-0 hover:bg-[#07ddb9cb]': rolesNewTab !=2, 
+           
+            }"
+      class="hidden lg:block absolute z-20 end-5 md:end-10 lg:end-10 xl:end-40 top-[30%] ltr:-rotate-90 rtl:rotate-90 border-[1.34px] border-white bg-transparent opacity-90 w-16 h-16 rounded-full cursor-pointer transition-all ease-in-out duration-300"
+    >
+      <svg
+        class=""
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 60 60"
+        fill="none"
+      >
+        <g mask="url(#mask0_715_922)">
+          <mask
+            id="mask1_715_922"
+            style="mask-type: alpha"
+            maskUnits="userSpaceOnUse"
+            x="20"
+            y="18"
+            width="20"
+            height="25"
+          >
+            <path
+              d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+              fill="white"
+            />
+          </mask>
+          <g mask="url(#mask1_715_922)">
+            <path
+              d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+              fill="white"
+            />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <swiper-container
+      class="bg-red-5s00 relative"
+      init="false"
+      navigation="false"
+      pagination="true"
+      mousewheel-force-to-axis="false"
+    >
+      <swiper-slide>
+        <div
+          class="mx-auto h-full max-w-[1050px] px-10 sm:px-10 lg:px-32 xl:px-20 py-0 pb-10 lg:pb-10"
+        >
+          <div class="w-full h-full">
+            <h2
+              class="font-semibold self-start text-[22px] md:text-[24px] lg:text-[30px] mb-10"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-easing="ease-in-out"
+            >
+              {{
+                en == "en"
+                  ? "Supervisory role"
+                  : "الإشراف على تنفيذ التوجهات الاستراتيجية"
+              }}
+              <div
+                class="h-[5px] w-[100%] md:w-[350px] lg:w-[250px] mt-5 rounded-full group-hover:bg-white bg-[#07DDB9]"
+              ></div>
+            </h2>
+
+            <div
+              *ngIf="en == 'en'"
+              class="text-[14px] lg:text-xl w-full flex-shrink-0 pb-10"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              Providing strategic support for the water system to ensure the
+              implementation of national legislation, directions, and policies,
+              as well as contributing to building and leading water-related
+              initiatives through:
+              <br />
+              <br />
+              <ul>
+                <li>Empowering planning and water security</li>
+                <li>Leading industry localization programs</li>
+                <li>Promoting local content in the water sector</li>
+                <li>
+                  Enhancing the exchange of experiences, knowledge, and
+                  scientific research locally and globally
+                </li>
+              </ul>
+            </div>
+
+            <!-- <div *ngIf="en=='ar'"
+                            class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0 pb-10 leading-10"
+                            data-aos="fade-up" data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                            الدعم الاستراتيجي لمنظومة المياه بما يضمن تطبيق التوجهات والتشريعات والسياسات والمشاركة في
+                            بناء
+                            وقيادة المبادرات المرتبطة بقطاع المياه.
+                            من خلال:
+                            <ul class="leading-8 lg:leading-10 list-disc list-outside ps-4 mt-5">
+                                <li>تمكين التخطيط والأمن المائي.</li>
+                                <li>قيادة برامج توطين الصناعة.</li>
+                                <li>رفع نسبة المحتوى المحلي.</li>
+                                <li>تعزيز جهود تبادل الخبرات والمعارف والبحث العلمي محلياً وعلمياً.</li>
+                            </ul>
+                        </div> -->
+
+            <div
+              *ngIf="en == 'ar'"
+              class="leading-[40px!important] text-[18px] lg:text-lg w-full flex-shrink-0 pb-10 leading-10"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              التكامل مع الاستراتيجيات الوطنية، وبرامج توطين صناعة قطاع المياه
+              ورفع نسبة المحتوى المحلي، وبرامج تطبيق المعايير البيئية
+              والاجتماعية وجودة الحياة، وبرامج تعزيز البحث والابتكار والتعاون
+              الدولي لحلول المياه.
+            </div>
+          </div>
+        </div>
+      </swiper-slide>
+      <swiper-slide>
+        <div
+          class="mx-auto max-w-[1050px] px-10 sm:px-10 lg:px-20 py-0 pb-10 lg:pb-10"
+        >
+          <div class="w-full">
+            <h2
+              class="font-semibold self-start text-[24px] lg:text-[30px] mb-10"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-easing="ease-in-out"
+            >
+              {{
+                en == "en" ? "Regulatory Services" : "تخطيط وإدارة الأمن المائي"
+              }}
+              <div
+                class="h-[5px] w-[220px] lg:w-[250px] mt-5 rounded-full group-hover:bg-white bg-[#07DDB9]"
+              ></div>
+            </h2>
+
+            <p
+              *ngIf="en == 'en'"
+              class="text-[14px] lg:text-xl w-full flex-shrink-0 pb-10"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              Enforcing regulations that ensure safe, clean, reliable, and
+              high-quality water supplies at reasonable competitive prices,
+              achieving justice among consumers, and guaranteeing water access
+              for everyone to fulfill their needs while safeguarding the rights
+              of consumers, service providers, and the public interest.
+            </p>
+
+            <!-- <p *ngIf="en=='ar'"
+                            class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0 pb-10 "
+                            data-aos="fade-up" data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                            تنظيم عملية توفير إمدادات المياه بشكل آمن، ونظيف، وموثوق به، وبجودة عالية، وبأسعار تنافسية
+                            معقولة،
+                            تحقق العدالة بين المستهلكين، مع حصول كل شخص على المياه لتلبية حاجاته، بما يكفل حماية حقوق
+                            المستهلكين
+                            ومقدمي الخدمة والمصلحة العامة.
+                        </p> -->
+            <p
+              *ngIf="en == 'ar'"
+              class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0 pb-10"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              تكامل مشاريع وخدمات سلسلة الإمداد المائي وتعظيم المنافع، وضمان
+              توفر متطلبات الأمن المائي ووضع الخطط والبرامج اللازمة لذلك،
+              ومراقبة وتحليل البيانات وقياس أداء الخدمات والمشاريع.
+            </p>
+          </div>
+        </div>
+      </swiper-slide>
+      <swiper-slide>
+        <div
+          class="mx-auto max-w-[1050px] px-10 sm:px-10 lg:px-20 py-0 pb-10 lg:pb-10"
+        >
+          <div class="w-full">
+            <h2
+              class="font-semibold self-start text-[24px] lg:text-[35px] mb-10"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-easing="ease-in-out"
+            >
+              {{
+                en == "en" ? "Interim operational role" : "تنظيم قطاع المياه"
+              }}
+              <div
+                class="h-[5px] w-[150px] lg:w-[250px] mt-5 rounded-full group-hover:bg-white bg-[#07DDB9]"
+              ></div>
+            </h2>
+
+            <p
+              *ngIf="en == 'en'"
+              class="text-[14px] lg:text-xl w-full flex-shrink-0"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              SWCC is SWA’s transitional operational wing, responsible for
+              operating groundwater and surface water purification assets and
+              sources, as well as desalination assets owned by the public
+              sector.
+            </p>
+
+            <!-- <p *ngIf=" en=='ar'"
+                            class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0  leading-8"
+                            data-aos="fade-up" data-aos-duration="1100" data-aos-delay="" data-aos-easing="ease-in-out">
+                            تحلية المياه هي الذراع التشغيلي المرحلي التابع للهيئة السعودية للمياه المنوط بالعمليات
+                            التشغيلية
+                            لأصول ومصادر تنقية المياه الجوفية والسطحية وأصول تحلية المياه المالحة المملوكة للقطاع العام.
+                        </p> -->
+
+            <p
+              *ngIf="en == 'ar'"
+              class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0 leading-8"
+              data-aos="fade-up"
+              data-aos-duration="1100"
+              data-aos-delay=""
+              data-aos-easing="ease-in-out"
+            >
+              إصدار التراخيص والتصاريح والأدلة المرتبطة بالجهات والأصول
+              التشغيلية، وتحديد مواصفات وضوابط جودة المياه والخدمات المرتبطة
+              بها، وتنظيم الاتفاقيات التجارية في قطاع المياه.
+            </p>
+
+            <!-- <div class="flex gap-5  items-center mt-10" data-aos="fade-up" data-aos-duration="1200"
+                            data-aos-delay="" data-aos-easing="ease-in-out">
+                            <p class="text-[16px] lg:text-[18px]">{{en == "en" ? "Explore SWCC" :
+                                "زيارة موقع تحلية المياه"}}
+                            </p>
+
+                            <a [href]="'https://swcc.gov.sa/' + (en) + '/'" target="_blank"
+                                class=" rtl:rotate-90 ltr:-rotate-90 border-[2.34px]   border-[--MEDIUM-AQUAMARINE] text-[--MEDIUM-AQUAMARINE] hover:bg-[--MEDIUM-AQUAMARINE]  hover:text-white  bg-transparent  opacity-90 w-12 h-12 rounded-full cursor-pointer transition-all ease-in-out duration-300">
+                                <svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none">
+                                    <g mask="url(#mask0_715_922)">
+                                        <mask id="mask1_715_922" style="mask-type:alpha" maskUnits="userSpaceOnUse"
+                                            x="20" y="18" width="20" height="25">
+                                            <path
+                                                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                                                fill="currentColor" />
+                                        </mask>
+                                        <g mask="url(#mask1_715_922)">
+                                            <path
+                                                d="M40 33L38.59 31.59L31 39.17L31 18L29 18L29 39.17L21.41 31.59L20 33L30 43L40 33Z"
+                                                fill="currentColor" />
+                                        </g>
+                                    </g>
+
+                                </svg>
+
+                            </a>
+                        </div> -->
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+
+    <div
+      class="mx-auto h-full max-w-[1050px] px-10 sm:px-10 lg:px-32 xl:px-20 py-0 pb-0 lg:pb-0 pt-10 lg:pt-10"
+    >
+      <p
+        *ngIf="en == 'en'"
+        class="text-[14px] lg:text-xl w-full flex-shrink-0 pb-10"
+        data-aos="fade-in"
+        data-aos-duration="1500"
+        data-aos-delay="500"
+        data-aos-easing="ease-in-out"
+      >
+        The organization will continue, through its operational arm (SWCC), to
+        operate the assets of desalinated water production until they are
+        transferred according to the relevant committees (based on Cabinet
+        Decision No. 652).
+      </p>
+
+      <p
+        *ngIf="en == 'ar'"
+        class="leading-[40px!important] text-[18px] lg:text-xl w-full flex-shrink-0 pb-10"
+        data-aos="fade-in"
+        data-aos-duration="1500"
+        data-aos-delay="0"
+        data-aos-easing="ease-in-out"
+      >
+        ستواصل الهيئة عبر ذراعها التشغيلي المرحلي (تحلية المياه) تشغيل أصول
+        إنتاج المياه المحلاة حتى نقلها وفق اللجان المعنية (بناءً على قرار مجلس
+        الوزراء رقم 652)
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- background: linear-gradient(130deg, rgba(12, 25, 117, 0.50) 5.2%, rgba(38, 179, 186, 0.50) 113.43%); -->
+<!-- style="background: linear-gradient(56deg, rgba(36, 214, 240, 0.86) -2.46%, rgba(22, 31, 112, 0.86) 59.39%), url('../../assets/images/roles-background-temp.jpg');" -->
+
+<!-- For Background Image -->
+<div class="relative overflow-hidden">
+  <div
+    class="opacity-100 absolute top-[20%] scale-[280%] lg:scale-75 lg:top-[47%] -left-[5%] lg:left-[65%] w-full lg:w-[50%]"
+  >
+    <img
+      loading="lazy"
+      src="../../assets/images/logo-abstract-background2.svg"
+      alt="logo abstract background"
+    />
+  </div>
+  <!-- Governor Section -->
+  <!-- <div id="governor" class="mx-auto max-w-7xl px-7 sm:px-6 lg:px-8 pt-24 pb-16 lg:pb-10 relative overflow-hidden">
+
+        <div class="flex  flex-col lg:flex-row gap-0 lg:gap-24">
+            <div class="w-full lg:w-[45%] ">
+                <img src="../../assets/images/Governor-large.png" alt="News" class=" w-full h-full object-cover ">
+
+            </div>
+            <div class="w-full lg:w-[55%] flex flex-col gap-10 pt-10">
+                <p class="text-[--title] text-4xl text-center lg:text-start">معالي المهندس عبدالله بن إبراهيم
+                    العبدالكريم
+                </p>
+                <p class="text-[--MIDNIGHT-BLUE] text-xl text-center lg:text-start">رئيس الهيئة السعودية للمياه</p>
+                <div class=" border-s-4 border-[--DEEP-SKY-BLU] ps-5 relative">
+                    <p class="pt-16 pb-5 pe-5 text-2xl text-[--paragraph] text-justify">تهدف الهيئة إلى تنظيم الأعمال
+                        والخدمات
+                        المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يسهم في تعزيز الاستدامة المالية
+                        وتحقيق
+                        أهداف رؤية المملكة.
+
+                    </p>
+                    <svg class="w-10 h-10 absolute top-0 end-0" viewBox="0 0 34 34" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="d8d61f87327ec2b5a49c.svg">
+                            <path id="Vector"
+                                d="M14.1057 25.665C12.7823 24.4168 11.7296 23.3114 10.9475 22.3489C10.1655 21.3714 9.77452 20.5593 9.77452 19.9126C9.77452 19.5216 9.93992 19.2058 10.2708 18.9651C10.6016 18.7245 11.0077 18.5064 11.4889 18.3109C11.9552 18.1305 12.4439 17.9274 12.9553 17.7019C13.4666 17.4763 13.9403 17.183 14.3764 16.8221C14.7975 16.4461 15.151 15.9799 15.4367 15.4234C15.7074 14.867 15.8428 14.1602 15.8428 13.3029C15.8428 12.7916 15.745 12.2427 15.5495 11.6562C15.3389 11.0696 15.0306 10.5282 14.6246 10.0319C14.2035 9.53564 13.6846 9.12207 13.068 8.79121C12.4514 8.46035 11.7371 8.29492 10.925 8.29492C9.97752 8.29492 9.15792 8.46035 8.46612 8.79121C7.75932 9.10703 7.18032 9.53564 6.72912 10.0771C6.27792 10.6185 5.93952 11.2501 5.71392 11.972C5.48842 12.6938 5.37562 13.4608 5.37562 14.2729C5.37562 15.8972 5.62372 17.371 6.12002 18.6944C6.60122 20.0028 7.23292 21.1684 8.01492 22.191C8.79692 23.1986 9.66922 24.0709 10.6317 24.8078C11.5792 25.5297 12.5191 26.1087 13.4515 26.5448L14.1057 25.665ZM26.513 25.665C25.1895 24.4168 24.1368 23.3114 23.3548 22.3489C22.5727 21.3714 22.1817 20.5593 22.1817 19.9126C22.1817 19.5216 22.3471 19.2058 22.678 18.9651C23.0089 18.7245 23.4149 18.5064 23.8962 18.3109C24.3624 18.1305 24.8512 17.9274 25.3625 17.7019C25.8738 17.4763 26.3476 17.183 26.7837 16.8221C27.2048 16.4461 27.5582 15.9799 27.8439 15.4234C28.1146 14.867 28.25 14.1602 28.25 13.3029C28.25 12.7916 28.1522 12.2427 27.9567 11.6562C27.7462 11.0696 27.4379 10.5282 27.0318 10.0319C26.6107 9.53564 26.0919 9.12207 25.4753 8.79121C24.8587 8.46035 24.1443 8.29492 23.3322 8.29492C22.3847 8.29492 21.5651 8.46035 20.8733 8.79121C20.1665 9.10703 19.5875 9.53564 19.1363 10.0771C18.6851 10.6185 18.3468 11.2501 18.1212 11.972C17.8956 12.6938 17.7828 13.4608 17.7828 14.2729C17.7828 15.8972 18.0309 17.371 18.5272 18.6944C19.0085 20.0028 19.6401 21.1684 20.4221 22.191C21.2042 23.1986 22.0764 24.0709 23.0389 24.8078C23.9864 25.5297 24.9264 26.1087 25.8588 26.5448L26.513 25.665Z"
+                                fill="#3FBFFF" />
+                        </g>
+                    </svg>
+
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+  <!-- News Section -->
+  <app-latest-news-section></app-latest-news-section>
+  <!-- <app-news-home-section></app-news-home-section> -->
+</div>
+<div id="news"></div>
+
+<!-- <div id="contact-us" class="mt-[530px] lg:mt-60  w-full h-24 relative "> -->
+<div
+  class="hidden ltr:pt-[510px] rtl:pt-[480px] lg:pt-[200px] pb-3"
+  data-aos="fade-up"
+  data-aos-duration="600"
+  data-aos-easing="ease-in-out"
+>
+  <div
+    id="contact-us"
+    class="mx-auto max-w-7xl px-7 sm:px-6 lg:px-2 pb-24 pt-10 relative"
+  >
+    <div
+      class="bg-[#ECF1F5] py-8 px-6 lg:p-8 w-[86%] overflow-hidden absolute left-1/2 -bottom-[60%] lg:-bottom-[70%] transform -translate-x-1/2 rounded-2xl"
+    >
+      <div class="relative">
+        <div
+          class="absolute top-32 lg:bottom-72 -left-40 lg:-start-10 w-[130%] lg:w-[50%] -z-10"
+        >
+          <img
+            src="../../assets/images/logo-abstract-background.svg"
+            alt="logo abstract background"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="h-full w-full flex flex-col lg:flex-row z-20">
+        <!-- Right Side -->
+        <div class="w-full lg:w-[45%] p-4">
+          <p class="font-semibold text-2xl mb-3 text-[--MIDNIGHT-BLUE]" i18n>
+            Your Communication is Important to Us
+          </p>
+          <p class="text-[#111314A8] opacity-65" i18n>
+            We are always here to attend to your needs and opinions with great
+            care. We are pleased to be ready to assist you with any inquiry or
+            assistance you need.
+          </p>
+        </div>
+        <!-- Left Side -->
+        <form class="w-full lg:w-[55%] flex flex-col justify-around lg:pt-12">
+          <!-- First row for names -->
+          <div class="flex flex-wrap gap-2 lg:gap-0">
+            <div class="w-full lg:w-1/2 p-2 rounded">
+              <input
+                type="text"
+                i18n-placeholder
+                name="first-name"
+                id="first-name"
+                autocomplete="given-name"
+                placeholder="First Name"
+                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900 ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6"
+              />
+            </div>
+            <div class="w-full lg:w-1/2 p-2 rounded">
+              <input
+                type="text"
+                i18n-placeholder
+                name="last-name"
+                id="last-name"
+                autocomplete="family-name"
+                placeholder="Last Name"
+                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900 ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6"
+              />
+            </div>
+            <div class="w-full lg:w-1/2 p-2 rounded">
+              <input
+                type="text"
+                i18n-placeholder
+                name="Email"
+                id="Email"
+                autocomplete="given-name"
+                placeholder="Email"
+                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900 ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6"
+              />
+            </div>
+            <div class="w-full lg:w-1/2 p-2 rounded">
+              <input
+                type="text"
+                i18n-placeholder
+                name="Phone-Number"
+                id="Phone-Number"
+                autocomplete="family-name"
+                placeholder="Phone Number"
+                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900 ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6"
+              />
+            </div>
+          </div>
+
+          <!-- Second row for message -->
+          <div class="w-full p-2 mt-2 lg:mt-0 rounded">
+            <textarea
+              id="about"
+              i18n-placeholder
+              name="about"
+              rows="3"
+              placeholder="Write your message here..."
+              class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900 ring-0 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+            ></textarea>
+          </div>
+          <!-- Submit button -->
+          <div class="w-full p-2 mt-4 lg:mt-2 rounded text-end">
+            <button
+              type="button"
+              class="w-full h-14 lg:w-[200px] bg-[--Blue] hover:bg-[--DEEP-SKY-BLU] text-white font-bold py-2 px-4 rounded-3xl transition-all ease-in-out duration-100"
+              i18n
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div id="contact-us" class="mx-auto max-w-7xl mt-[460px] lg:mt-[200px] px-7 sm:px-6 lg:px-2 pb-24 pt-10 relative">
+
+        <div
+            class="bg-[#ECF1F5] py-8 px-6 lg:p-8 w-[86%] overflow-hidden absolute left-1/2 -bottom-[60%] lg:-bottom-[70%] transform -translate-x-1/2 rounded-2xl">
+            <div class="relative ">
+                <div class="absolute top-32 lg:bottom-72 -left-40 lg:-start-10 w-[130%] lg:w-[50%] -z-10">
+                    <img src="../../assets/images/logo-abstract-background.svg" alt="logo abstract background">
+
+                </div>
+            </div>
+            <div class=" h-full w-full flex flex-col lg:flex-row z-20">
+                <div class="w-full lg:w-[45%] p-4 ">
+                    <p class="font-semibold text-2xl mb-3 text-[--MIDNIGHT-BLUE]">تواصلك محط اهتمامنا</p>
+                    <p class="text-[#111314A8] opacity-65">نحن هنا دائماً لاستقبال احتياجاتكم وآرائكم بكل اهتمام. يسعدنا
+                        أن
+                        نكون على استعداد لمساعدتكم في أي
+                        استفسار أو مساعدة تحتاجونها.</p>
+                </div>
+                <form class="w-full lg:w-[55%] flex flex-col justify-around lg:pt-12">
+                    <div class="flex flex-wrap gap-2 lg:gap-0">
+                        <div class="w-full lg:w-1/2  p-2 rounded">
+                            <input type="text" name="first-name" id="first-name" autocomplete="given-name"
+                                placeholder="الاسم الأول"
+                                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900  ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6">
+                        </div>
+                        <div class="w-full lg:w-1/2 p-2 rounded">
+                            <input type="text" name="last-name" id="last-name" autocomplete="family-name"
+                                placeholder="اسم العائلة"
+                                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900  ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6">
+                        </div>
+                        <div class="w-full lg:w-1/2 p-2 rounded">
+                            <input type="text" name="first-name" id="first-name" autocomplete="given-name"
+                                placeholder="البريد الالكتروني"
+                                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900  ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6">
+                        </div>
+                        <div class="w-full lg:w-1/2 p-2 rounded">
+                            <input type="text" name="last-name" id="last-name" autocomplete="family-name"
+                                placeholder="رقم الهاتف"
+                                class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900  ring-inset ring-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[--Blue] sm:text-sm sm:leading-6">
+                        </div>
+                    </div>
+
+                    <div class="w-full p-2 mt-2 lg:mt-0 rounded">
+                        <textarea id="about" name="about" rows="3" placeholder="اكتب رسالتك هنا..."
+                            class="block w-full rounded-lg border-0 ps-5 py-3.5 text-gray-900  ring-0 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+                    </div>
+
+                    <div class="w-full  p-2 mt-4 lg:mt-2 rounded text-end">
+                        <button type="button"
+                            class="w-full h-14 lg:w-[200px] bg-[--Blue] hover:bg-[--DEEP-SKY-BLU] text-white font-bold py-2 px-4 rounded-3xl ">
+                            إرسال
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+
+
+        </div>
+
+    </div> -->

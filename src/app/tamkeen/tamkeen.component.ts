@@ -1,42 +1,27 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import {
-  Component,
-  HostListener,
-  Inject,
-  Input,
-  OnInit,
-  PLATFORM_ID,
-} from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, HostListener, Inject, Input, OnInit, PLATFORM_ID } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../src/services/url.service';
 import { SafeHtmlPipe } from '../_shared/pipes/safe-html-pipe';
-import { PrivacyComponent } from '../privacy/privacy.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SafeHtmlPipe, PrivacyComponent],
   selector: 'app-tamkeen',
   templateUrl: './tamkeen.component.html',
   styleUrls: ['./tamkeen.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule, SafeHtmlPipe]
 })
 export class TamkeenComponent implements OnInit {
   en = $localize`:@@en:en`;
   isBrowser: boolean;
 
-  fingerprint_Message_01: string =
-    this.en == 'en'
-      ? 'Tamkeen Program was a total enhancement and development journey of my practical skills and approaches through working hand in hand with leaders and experts as part of the water system within a supportive work environment driven by innovation and excellence.'
-      : 'كان برنامج تمكين رحلة صقلت خلالها مهاراتي بالعمل مع قيادات ضمن فريق واحد، وساهمت في تطويري على كافة الأصعدة، ودعمتني بكافة سُبل التمكين ضمن بيئة داعمة للابتكار والتميّز لأكون جزءًا من منظومة المياه.';
+  fingerprint_Message_01: string = this.en == 'en' ? 'Tamkeen Program was a total enhancement and development journey of my practical skills and approaches through working hand in hand with leaders and experts as part of the water system within a supportive work environment driven by innovation and excellence.' : 'كان برنامج تمكين رحلة صقلت خلالها مهاراتي بالعمل مع قيادات ضمن فريق واحد، وساهمت في تطويري على كافة الأصعدة، ودعمتني بكافة سُبل التمكين ضمن بيئة داعمة للابتكار والتميّز لأكون جزءًا من منظومة المياه.';
 
-  fingerprint_Message_02: string =
-    this.en == 'en'
-      ? 'The Tamkeen program served as my entry point into the job market, particularly within the water sector. What distinguishes Tamkeen for me is the opportunity to tackle the challenges faced by experts, engage in real-world experiences, and participate in strategic transformations aimed at the sustainability of the water'
-      : 'برنامج تمكين هو نقطة دخولي سوق العمل وبالتحديد قطاع المياه، وبالنسبة لي ما يميز تمكين هو مواجهة التحديات التي تواجه الخبراء، وخوض تجارب واقعية والمشاركة في مسيرة التحولات الاستراتيجية الهادفة إلى استدامة منظومة المياه.';
+  fingerprint_Message_02: string = this.en == 'en' ? 'The Tamkeen program served as my entry point into the job market, particularly within the water sector. What distinguishes Tamkeen for me is the opportunity to tackle the challenges faced by experts, engage in real-world experiences, and participate in strategic transformations aimed at the sustainability of the water' : 'برنامج تمكين هو نقطة دخولي سوق العمل وبالتحديد قطاع المياه، وبالنسبة لي ما يميز تمكين هو مواجهة التحديات التي تواجه الخبراء، وخوض تجارب واقعية والمشاركة في مسيرة التحولات الاستراتيجية الهادفة إلى استدامة منظومة المياه.';
 
-  fingerprint_Message_03: string =
-    this.en == 'en'
-      ? 'Tamkeen Program is designed to achieve the objectives of the Saudi Vision 2030, empowering young Saudi talents in their first steps on a challenging path to the future. Tamkeen invested in us and motivated us to create and innovate and today we work as one unit in an encouraging environment and achieve tangible sustainable impact in the water sector.'
-      : 'برنامج يخدم رؤية السعودية 2030، ويؤهل الكوادر السعودية الشابة، تمكين كان خطوة البداية لطريق مليء بالتحديات، استثمر فينا وحفزنا للإبداع والابتكار، واليوم نعمل بجهود متكاملة في بيئة داعمة لتحقيق أثرٍ ملموسٍ، ومستدام لقطاع المياه.';
+  fingerprint_Message_03: string = this.en == 'en' ? 'Tamkeen Program is designed to achieve the objectives of the Saudi Vision 2030, empowering young Saudi talents in their first steps on a challenging path to the future. Tamkeen invested in us and motivated us to create and innovate and today we work as one unit in an encouraging environment and achieve tangible sustainable impact in the water sector.' : 'برنامج يخدم رؤية السعودية 2030، ويؤهل الكوادر السعودية الشابة، تمكين كان خطوة البداية لطريق مليء بالتحديات، استثمر فينا وحفزنا للإبداع والابتكار، واليوم نعمل بجهود متكاملة في بيئة داعمة لتحقيق أثرٍ ملموسٍ، ومستدام لقطاع المياه.';
 
   fingerprintCards = [
     {
@@ -45,7 +30,7 @@ export class TamkeenComponent implements OnInit {
       nameAr: 'لطيفة الصبيح',
       titleEn: 'Manager of Planning and Development of Shared Services',
       titleAr: 'مدير إدارة تخطيط وتطوير الخدمات المشتركة',
-      message: this.fingerprint_Message_01,
+      message: this.fingerprint_Message_01
     },
     {
       imageSrc: '../../assets/images/tamkeen/firas_02.webp',
@@ -53,7 +38,7 @@ export class TamkeenComponent implements OnInit {
       nameAr: 'فراس الجهني',
       titleEn: 'Team Leader of Reports and Information',
       titleAr: 'قائد فريق التقارير والمعلومات',
-      message: this.fingerprint_Message_02,
+      message: this.fingerprint_Message_02
     },
     {
       imageSrc: '../../assets/images/tamkeen/asma_02.png',
@@ -61,14 +46,15 @@ export class TamkeenComponent implements OnInit {
       nameAr: 'أسماء الشهري',
       titleEn: 'Reports and Disclosures Lead',
       titleAr: 'قائد فريق التقارير والإفصاحات',
-      message: this.fingerprint_Message_03,
-    },
+      message: this.fingerprint_Message_03
+    }
   ];
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private metaService: Meta,
-    private titleService: Title
+    private titleService: Title,
+    private urlService: UrlService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -82,46 +68,41 @@ export class TamkeenComponent implements OnInit {
 
   setMetaTags() {
     const title = this.en === 'en' ? 'Tamkeen 2024' : 'تمكين لعام 2024م';
-    const description =
-      this.en === 'en'
-        ? 'Graduate Development Program'
-        : 'برنامج تأهيل حديـثـي التخـرج';
+    const description = this.en === 'en' ? 'Graduate Development Program' : 'برنامج تأهيل حديـثـي التخـرج';
+    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     this.titleService.setTitle(title);
 
     this.metaService.updateTag({
       name: 'keywords',
-      content:
-        this.en === 'en'
-          ? 'Tamkeen, Graduate Development Program'
-          : 'تمكين,  برنامج تأهيل حديـثـي التخـرج',
+      content: this.en === 'en' ? 'Tamkeen, Graduate Development Program' : 'تمكين,  برنامج تأهيل حديـثـي التخـرج',
     });
     this.metaService.updateTag({
       name: 'description',
       content: description,
     });
 
-    // Add Open Graph and Twitter Card meta tags
-    this.metaService.updateTag({ property: 'og:title', content: title });
-    this.metaService.updateTag({
-      property: 'og:description',
-      content: description,
-    });
+    // Set Open Graph meta tags
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
     this.metaService.updateTag({ name: 'twitter:card', content: 'summary' });
+    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'twitter:title', content: title });
-    this.metaService.updateTag({
-      name: 'twitter:description',
-      content: description,
-    });
+    this.metaService.updateTag({ name: 'twitter:description', content: description });
+    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
   }
 
   checkScreenSize(): void {
     if (this.isBrowser) {
       const width = window.innerWidth;
       const height = window.innerHeight;
-      this.isScreenSizeMatch = width === 1024 && height === 1366;
-      this.isSmallScreen = width === 390 || width === 375;
+      this.isScreenSizeMatch = (width === 1024 && height === 1366);
+      this.isSmallScreen = (width === 390 || width === 375);
     }
   }
 
@@ -280,12 +261,15 @@ export class TamkeenComponent implements OnInit {
     }
   }
 
-  mainTitle: string =
+ mainTitle: string =
     this.en == 'en'
       ? 'Graduate Development Program'
       : 'برنامج تأهيل حديـثـي التخـرج';
 
-  subTitle: string = this.en == 'en' ? 'Tamkeen 2024' : 'تمكين لعام 2024م';
+  subTitle: string = 
+  this.en == 'en'
+  ? 'Tamkeen 2024'
+  : 'تمكين لعام 2024م';
 
   @Input() applyButton: string = this.en == 'en' ? 'Apply Now' : 'تقدم الآن';
 
@@ -357,7 +341,7 @@ export class TamkeenComponent implements OnInit {
       : 'استمرارية الأعمال وإدارة المخاطر',
     this.en == 'en' ? 'Financial Management' : 'الإدارة المالية',
     this.en == 'en' ? 'Supply Chains' : 'سلاسل الإمداد',
-    this.en == 'en' ? 'Creative Design' : 'التصميم الإبداعي',
+    this.en == 'en' ? 'Creative Design' : 'التصميم الإبداعي'
   ];
 
   @Input() programBenefitsTitle: string =
@@ -447,4 +431,8 @@ export class TamkeenComponent implements OnInit {
 
   isScreenSizeMatch: boolean = false;
   isSmallScreen: boolean = false;
+
+
+
+  
 }

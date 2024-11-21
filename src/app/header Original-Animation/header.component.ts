@@ -1,12 +1,13 @@
 import { Component, OnInit, HostListener, ElementRef, Inject, PLATFORM_ID, InjectionToken, Optional } from '@angular/core';
 import { trigger, state, style, transition, animate } from '@angular/animations'; // Import Angular animation functions
-import { DropdownService } from 'src/services/dropdown.service';
-import { environment } from 'src/environments/environment';
+import { DropdownService } from '../../../src/services/dropdown.service';
+import { environment } from '../../../src/environments/environment';
 import { Subscription, filter } from 'rxjs';
-import { fadeInOutAnimation } from 'src/animations/animations';
-import { NavigationEnd, Router } from '@angular/router';
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { SharedService } from 'src/services/shared.service';
+import { fadeInOutAnimation } from '../../../src/animations/animations';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { SharedService } from '../../../src/services/shared.service';
+import { FormsModule } from '@angular/forms';
 export const FULL_URL = new InjectionToken<string>('fullUrl');
 
 
@@ -14,7 +15,9 @@ export const FULL_URL = new InjectionToken<string>('fullUrl');
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  animations: [fadeInOutAnimation]
+  animations: [fadeInOutAnimation],
+  standalone: true,
+  imports: [CommonModule, RouterModule, FormsModule]
 })
 export class Header2Component implements OnInit {
   currentLang: string = 'ar';

@@ -1,0 +1,313 @@
+<div *ngIf="showLogo" [@fadeAnimation]
+  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div>
+<!--   [Title]="
+    en == 'en'
+      ? service.serviceTitle 
+      : service.serviceTitleAr 
+  " -->
+<app-video-banner [isBrowser]="isBrowser" [isSmallScreen]="isSmallScreen"
+  [videoSrcLarge]="'https://swcc-cdn.swcc.gov.sa/1920X1080.mp4'"
+  [videoSrcSmall]="'https://swcc-cdn.swcc.gov.sa/1080X1920.mp4'" [Title]="title"
+  [breadcrumbName]="en === 'en' ? 'Electronic Services' : 'الخدمات الإلكترونية'"
+  [breadcrumbLink]="'/services'"></app-video-banner>
+
+<!-- Main -->
+<div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-10 relative">
+  <!-- Table List -->
+  <div class="pt-0 py-7 sm:px-4 lg:px-0 relative -mt-20">
+    <div
+      class="w-full max-w-[1350px] mx-auto bg-white flex flex-col lg:flex-row justify-between items-center px-3 py-2 rounded-lg shadow-md">
+      <!-- Service Details -->
+      <div class="mx-auto max-w-2xl px-4 lg:py-10 sm:px-6 py-6 lg:max-w-6xl lg:px-8">
+        <section aria-labelledby="details-heading">
+          <div class="mt-3 grid lg:grid-cols-12 sm:grid-cols-1 gap-y-3 lg:gap-x-8">
+            <div class="lg:col-span-8 sm:col-span-12 ms-3 order-1">
+              <div *ngIf="service.category" class="mb-8 pe-5">
+                <div class="">
+                  <div class="mb-3">
+                    <div class="flex flex-row items-center">
+                      <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                      <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">{{ en === "ar" ? "نوع النشاط" : "License Type" }}</span>
+                    </div>
+                  </div>
+
+                  <select (change)="onCategoryChange($event)"
+                    class="text-sm font-semibold text-[--paragraph] mt-1 ms-4 block py-1.5 pl-3 pr-10 w-full md:w-auto border-gray-300 focus:outline-none focus:ring-colors-blue-main focus:border-colors-blue-main sm:text-sm rounded-md custom-select"
+                    [value]="service.slug">
+                    <option *ngFor="let licenseCategory of filterdService" [value]="licenseCategory.slug">
+                      {{
+                      en === "en"
+                      ? licenseCategory.serviceTitle
+                      : licenseCategory.serviceTitleAr
+                      }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-8">
+                <div class="flex flex-row items-center">
+                  <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                  <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">{{
+                    en === "ar" ? "وصف الخدمة" : "Service Description"
+                    }}</span>
+                </div>
+                <p class="text-base text-[--paragraph] mt-3 ps-6">
+                  {{
+                  en === "ar"
+                  ? service.serviceDescriptionAr
+                  : service.serviceDescription
+                  }}
+
+                  <!-- <a  class="block text-blue-600 hover:text-blue-800 font-semibold underline" [routerLink]="['/', 'sla']">
+                     {{en === "en" ? "Service Level Agreement" : "اتفاقية مستوى الخدمات"}} <i class="fas fa-link"></i>
+                  </a> -->
+                </p>
+              </div>
+
+              <div *ngIf="service.serviceTitle == 'Escalating Complaints Request'" class="mb-8">
+                <div class="flex flex-row items-center">
+                  <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                  <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">{{
+                    en === "en" ? "What happens after submitting the request"
+                    : "ماذا يتم بعد إتمام الطلب"
+                    }}</span>
+                </div>
+                <p class="text-base text-[--paragraph] mt-3 ps-6">
+                  {{
+                  en === "en"
+                  ? "The request will be reviewed by the system, either accepted or rejected. If accepted, it will be"+
+                  "forwarded to the service provider for further review and to ensure that the recommended procedures for"+
+                  "handling complaints are followed. If necessary, the matter will be escalated to the system's"+
+                  "complaints committee. The beneficiary will then be notified of the final decision."
+                  : "يتم دراسة الطلب من قبل الهيئة إما بالقبول أو بالرفض، وفي حال القبول سيتم تحويلها إلى مقدم الخدمة"+
+                 " لإعادة الدراسة والتأكد من تطبيق الإجراءات الوصى بها لدراسة الشكاوى، وفي حال استدعى الأمر سيتم تصعيدها"+
+                 " إلى لجنة الشكاوى بالهيئة، وبعدها سيتم إشعار المستفيد بالقرار النهائي."
+                  }}
+                </p>
+              </div>
+
+              <!--
+              <div class="mb-8">
+                <div class="flex flex-row items-center">
+                  <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                  <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">{{ en === 'ar' ? 'طريقة التقديم' : 'Service Application Method' }}</span>
+                </div>
+                <p class="text-base text-gray-900 mt-3 ps-6">{{ en === 'en' ? service.applicationMethod : service.applicationMethodAr }}</p>
+              </div>
+              -->
+
+              <div class="mb-8">
+                <div class="flex flex-row items-center">
+                  <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                  <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">
+                    {{
+                    en === "ar"
+                    ? "المتطلبات والضوابط"
+                    : "Service Requirements and Rules"
+                    }}
+                  </span>
+                </div>
+                <ol class="py-2 list-decimal text-base text-[--paragraph] mt-3 ps-6">
+                  <li *ngFor="let item of service.requirements; let i = index" class="mb-6">
+                    <span [innerHTML]="en === 'ar' ? item.requirementAr : item.requirement"></span>
+                  </li>
+                </ol>
+              </div>
+
+              <div
+                *ngIf="service.serviceTitle == 'Escalating Complaints Request' || service.serviceTitleAr == 'خدمة تصعيد الشكاوى' "
+                class="mb-8">
+                <div class="flex flex-row items-center">
+                  <div class="h-[3rem] w-1 bg-[var(--LIGHT-BLUE)] mt-2"></div>
+                  <span class="ms-5 font-bold text-[var(--DARK-BLUE)] text-xl lg:text-2xl">
+                    {{
+                    en === "ar"
+                    ? "سياسة التعامل مع الشكاوى"
+                    : "Complaints Handling Policy"
+                    }}
+                  </span>
+                </div>
+                <ol class="py-2 list-decimal text-base text-[--paragraph] mt-3 ps-6">
+                  <li *ngFor="let item of service.policies; let i = index" class="mb-6">
+                    <span [innerHTML]="en === 'en' ? item.policy : item.policyAr"></span>
+                  </li>
+                </ol>
+              </div>
+
+            </div>
+
+            <div class="lg:col-span-4 sm:col-span-12 order-2">
+              <div class="bg-[#F9F9FA] shadow-md p-5 md:p-10 mx-2 md:mx-8 lg:mx-0 rounded-[10px]">
+                <div class="flex items-center">
+                  <svg class="ring-1 rounded-full p-2 w-10 h-10" fill="#0074FF" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve">
+                    <g>
+                      <g>
+                        <g>
+                          <path
+                            d="M369.179,177.853c25.26,0,45.81-20.55,45.81-45.811s-20.55-45.811-45.81-45.811c-25.26,0-45.811,20.55-45.811,45.811S343.918,177.853,369.179,177.853z M369.179,102.4c16.344,0,29.642,13.298,29.642,29.642s-13.298,29.642-29.642,29.642s-29.642-13.298-29.642-29.642S352.835,102.4,369.179,102.4z" />
+                          <path
+                            d="M460.8,296.421h-18.863v-31.327c0-40.119-32.639-72.758-72.758-72.758c-7.275,0-14.432,1.069-21.321,3.182c-17.353-29.43-49.379-49.221-85.946-49.221h-11.823c-37.255,0-69.799,20.544-86.912,50.894c-0.464-0.28-0.96-0.517-1.491-0.705c-7.781-2.754-15.941-4.151-24.255-4.151c-40.119,0-72.758,32.639-72.758,72.758v31.328H51.2c-28.231,0-51.2,22.969-51.2,51.2s22.969,51.2,51.2,51.2h94.892c18.256,39.034,56.704,66.803,101.823,69.787v35.307c0,4.466,3.619,8.084,8.084,8.084c4.466,0,8.084-3.618,8.084-8.084v-35.307c45.12-2.985,83.566-30.753,101.823-69.787H460.8c28.231,0,51.2-22.969,51.2-51.2S489.031,296.421,460.8,296.421z M166.554,246.003c-0.001-46.062,37.472-83.536,83.535-83.536h11.823c46.062,0,83.536,37.475,83.536,83.537v19.829c-20.483-22.383-49.233-37.072-81.363-39.198v-35.309c0-4.466-3.619-8.084-8.084-8.084c-4.466,0-8.084,3.618-8.084,8.084v35.308c-32.131,2.126-60.881,16.816-81.363,39.198V246.003z M360.786,339.536h-21.647v0.001c-3.823-39.62-35.434-71.231-75.055-75.055v-21.648C315.602,246.771,356.85,288.018,360.786,339.536z M247.916,242.835v21.648c-39.62,3.823-71.231,35.434-75.055,75.055h-21.647v-0.001C155.151,288.019,196.398,246.771,247.916,242.835z M51.2,382.653c-19.317,0-35.032-15.715-35.032-35.032c0-19.317,15.715-35.032,35.032-35.032h13.474v26.947H53.895c-4.466,0-8.084,3.618-8.084,8.084c0,4.466,3.618,8.084,8.084,8.084h81.118c0.615,9.305,2.284,18.327,4.89,26.947H51.2z M150.384,288.099c-8.704,15.383-14.141,32.845-15.372,51.439h-54.17v-74.443c0-31.203,25.387-56.589,56.589-56.589c6.471,0,12.816,1.085,18.861,3.224c0.048,0.017,0.097,0.027,0.146,0.043c-3.916,10.68-6.055,22.21-6.055,34.231V288.099z M247.917,452.409c-51.519-3.938-92.766-45.185-96.703-96.703h21.648c3.823,39.62,35.434,71.231,75.055,75.055V452.409z M256,398.821c-4.466,0-8.084,3.618-8.084,8.084v7.582c-30.694-3.69-55.092-28.088-58.782-58.782h4.887c4.466,0,8.084-3.618,8.084-8.084c0-4.466-3.619-8.084-8.084-8.084h-4.887c3.69-30.694,28.088-55.092,58.782-58.782v7.582c0,4.466,3.619,8.084,8.084,8.084c4.466,0,8.084-3.619,8.084-8.084v-7.582c30.694,3.69,55.092,28.088,58.782,58.782h-4.887c-4.466,0-8.084,3.618-8.084,8.084c0,4.466,3.619,8.084,8.084,8.084h4.887c-3.69,30.694-28.088,55.092-58.782,58.782v-7.582C264.084,402.44,260.466,398.821,256,398.821z M264.084,452.407v-21.648c39.62-3.823,71.231-35.434,75.055-75.055h21.648C356.85,407.223,315.602,448.471,264.084,452.407z M361.615,288.098v-42.095c0-12.576-2.347-24.612-6.614-35.703c4.608-1.19,9.358-1.794,14.178-1.794c31.203,0,56.589,25.387,56.589,56.589v74.442h-48.781C375.757,320.942,370.319,303.481,361.615,288.098z M460.8,382.653h-88.703c2.606-8.62,4.275-17.642,4.89-26.947h81.118c4.466,0,8.084-3.618,8.084-8.084c0-4.466-3.618-8.084-8.084-8.084h-16.168v-26.947H460.8c19.317,0,35.032,15.715,35.032,35.032C495.832,366.938,480.117,382.653,460.8,382.653z" />
+                          <path
+                            d="M256,129.955c35.828,0,64.978-29.15,64.978-64.978S291.828,0,256,0c-35.828,0-64.978,29.15-64.978,64.978S220.172,129.955,256,129.955z M256,16.168c26.914,0,48.809,21.895,48.809,48.809S282.914,113.787,256,113.787c-26.914,0-48.809-21.895-48.809-48.809S229.086,16.168,256,16.168z" />
+                          <path
+                            d="M285.642,347.621c0-16.344-13.298-29.642-29.642-29.642s-29.642,13.298-29.642,29.642s13.298,29.642,29.642,29.642S285.642,363.965,285.642,347.621z M256,361.095c-7.43,0-13.474-6.044-13.474-13.474s6.044-13.474,13.474-13.474c7.43,0,13.474,6.044,13.474,13.474S263.43,361.095,256,361.095z" />
+                          <path
+                            d="M137.432,177.853c25.26,0,45.811-20.55,45.811-45.811s-20.55-45.811-45.811-45.811c-25.26,0-45.81,20.55-45.81,45.811S112.171,177.853,137.432,177.853z M137.432,102.4c16.344,0,29.642,13.298,29.642,29.642s-13.298,29.642-29.642,29.642s-29.642-13.298-29.642-29.642S121.087,102.4,137.432,102.4z" />
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                  <div class="grid">
+                    <p class="ms-3 text-[var(--BLUE-2)] text-base">
+                      {{
+                      en === "ar" ? "الجمهور المستهدف:" : "Targeted audience:"
+                      }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{
+                      en === "ar"
+                      ? service.concernedPartiesAr
+                      : service.concernedParties
+                      }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center mt-6">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45" fill="none">
+                    <rect x="0.5" y="0.5" width="44" height="44" rx="22" stroke="#0B608E" stroke-opacity="0.28" />
+                    <g clip-path="url(#clip0_754_2147)">
+                      <path
+                        d="M22.5 11.5C16.4347 11.5 11.5 16.4347 11.5 22.5C11.5 28.5653 16.4347 33.5 22.5 33.5C28.5653 33.5 33.5 28.5653 33.5 22.5C33.5 16.4347 28.5653 11.5 22.5 11.5ZM22.5 32.125C17.1927 32.125 12.875 27.8073 12.875 22.5C12.875 17.1927 17.1927 12.875 22.5 12.875C27.8073 12.875 32.125 17.1927 32.125 22.5C32.125 27.8073 27.8073 32.125 22.5 32.125Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0496285" />
+                      <path d="M23.1875 15.625H21.8125V22.7847L26.1389 27.1111L27.1111 26.1389L23.1875 22.2153V15.625Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0496285" />
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_754_2147">
+                        <rect width="22" height="22" fill="white" transform="translate(11.5 11.5)" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  <div>
+                    <p class="ms-3 text-[var(--BLUE-2)] text-base">
+                      {{ en === "ar" ? "المدة الزمنية: " : "Time: " }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{ en === "ar" ? service.durationAr : service.duration }}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center mt-6">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45" fill="none">
+                    <rect x="0.5" y="0.5" width="44" height="44" rx="22" stroke="#0B608E" stroke-opacity="0.28" />
+                    <g clip-path="url(#clip0_754_2164)">
+                      <path
+                        d="M23.5 27C23.7761 27 24 26.7761 24 26.5C24 26.2239 23.7761 26 23.5 26C23.2239 26 23 26.2239 23 26.5C23 26.7761 23.2239 27 23.5 27Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0429688" />
+                      <path
+                        d="M15 30C15.2761 30 15.5 29.7761 15.5 29.5C15.5 29.2239 15.2761 29 15 29C14.7239 29 14.5 29.2239 14.5 29.5C14.5 29.7761 14.7239 30 15 30Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0429688" />
+                      <path
+                        d="M32 13.5H15C14.15 13.5 13.5 14.15 13.5 15V20C13.5 20.3 13.7 20.5 14 20.5C14.2999 20.5 14.5 20.3 14.5 20V15C14.5 14.7 14.7 14.5001 15 14.5001H31.9999C32.2999 14.5001 32.4999 14.7001 32.4999 15V27C32.4999 27.3001 32.2999 27.5 31.9999 27.5H20C19.7 27.5 19.5 27.7001 19.5 28C19.5 28.3 19.7 28.5 20 28.5H21V30C21 30.3 20.8 30.5 20.5 30.5H20C19.7 30.5 19.5 30.7 19.5 31C19.5 31.2999 19.7 31.5 20 31.5H27C27.3 31.5 27.5 31.2999 27.5 31C27.5 30.7 27.3 30.5 27 30.5H26.5C26.2 30.5 26 30.3 26 30V28.5H32C32.85 28.5 33.5 27.85 33.5 27V15C33.5 14.15 32.85 13.5 32 13.5ZM21.9 30.5C21.95 30.35 21.9999 30.2 21.9999 30V28.5H24.9999V30C24.9999 30.2001 25.05 30.35 25.0999 30.5H21.9Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0429688" />
+                      <path
+                        d="M31 24.5H20C19.7 24.5 19.5 24.7 19.5 25C19.5 25.2999 19.7 25.5 20 25.5H31C31.3 25.5 31.5 25.2999 31.5 25C31.5 24.7 31.3 24.5 31 24.5Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0429688" />
+                      <path
+                        d="M17 21.5H13C12.15 21.5 11.5 22.15 11.5 23V30C11.5 30.85 12.15 31.5 13 31.5H17C17.85 31.5 18.5 30.85 18.5 30V23C18.5 22.15 17.85 21.5 17 21.5ZM17.5 30C17.5 30.3 17.3 30.5 17 30.5H13C12.7 30.5 12.5 30.3 12.5 30V23C12.5 22.7 12.7 22.5 13 22.5H17C17.3 22.5 17.5 22.7 17.5 23V30Z"
+                        fill="#0074FF" stroke="#0074FF" stroke-width="0.0429688" />
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_754_2164">
+                        <rect width="22" height="22" fill="white" transform="translate(11.5 11.5)" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  <div>
+                    <p class="ms-3 text-[var(--BLUE-2)] text-base">
+                      {{
+                      en === "ar"
+                      ? "قنوات تقديم الخدمة:"
+                      : "Service delivery channels:"
+                      }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{ en === "ar" ? "بوابة الخدمات" : "Services protal" }}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center mt-6">
+                  <svg class="ring-1 rounded-full p-2 w-10 h-10" fill="#0074FF" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 50 50" width="50px" height="50px">
+                    <path
+                      d="M 22.205078 2 A 1.0001 1.0001 0 0 0 21.21875 2.8378906 L 20.246094 8.7929688 C 19.076509 9.1331971 17.961243 9.5922728 16.910156 10.164062 L 11.996094 6.6542969 A 1.0001 1.0001 0 0 0 10.708984 6.7597656 L 6.8183594 10.646484 A 1.0001 1.0001 0 0 0 6.7070312 11.927734 L 10.164062 16.873047 C 9.583454 17.930271 9.1142098 19.051824 8.765625 20.232422 L 2.8359375 21.21875 A 1.0001 1.0001 0 0 0 2.0019531 22.205078 L 2.0019531 27.705078 A 1.0001 1.0001 0 0 0 2.8261719 28.691406 L 8.7597656 29.742188 C 9.1064607 30.920739 9.5727226 32.043065 10.154297 33.101562 L 6.6542969 37.998047 A 1.0001 1.0001 0 0 0 6.7597656 39.285156 L 10.648438 43.175781 A 1.0001 1.0001 0 0 0 11.927734 43.289062 L 16.882812 39.820312 C 17.936999 40.39548 19.054994 40.857928 20.228516 41.201172 L 21.21875 47.164062 A 1.0001 1.0001 0 0 0 22.205078 48 L 27.705078 48 A 1.0001 1.0001 0 0 0 28.691406 47.173828 L 29.751953 41.1875 C 30.920633 40.838997 32.033372 40.369697 33.082031 39.791016 L 38.070312 43.291016 A 1.0001 1.0001 0 0 0 39.351562 43.179688 L 43.240234 39.287109 A 1.0001 1.0001 0 0 0 43.34375 37.996094 L 39.787109 33.058594 C 40.355783 32.014958 40.813915 30.908875 41.154297 29.748047 L 47.171875 28.693359 A 1.0001 1.0001 0 0 0 47.998047 27.707031 L 47.998047 22.207031 A 1.0001 1.0001 0 0 0 47.160156 21.220703 L 41.152344 20.238281 C 40.80968 19.078827 40.350281 17.974723 39.78125 16.931641 L 43.289062 11.933594 A 1.0001 1.0001 0 0 0 43.177734 10.652344 L 39.287109 6.7636719 A 1.0001 1.0001 0 0 0 37.996094 6.6601562 L 33.072266 10.201172 C 32.023186 9.6248101 30.909713 9.1579916 29.738281 8.8125 L 28.691406 2.828125 A 1.0001 1.0001 0 0 0 27.705078 2 L 22.205078 2 z M 23.056641 4 L 26.865234 4 L 27.861328 9.6855469 A 1.0001 1.0001 0 0 0 28.603516 10.484375 C 30.066026 10.848832 31.439607 11.426549 32.693359 12.185547 A 1.0001 1.0001 0 0 0 33.794922 12.142578 L 38.474609 8.7792969 L 41.167969 11.472656 L 37.835938 16.220703 A 1.0001 1.0001 0 0 0 37.796875 17.310547 C 38.548366 18.561471 39.118333 19.926379 39.482422 21.380859 A 1.0001 1.0001 0 0 0 40.291016 22.125 L 45.998047 23.058594 L 45.998047 26.867188 L 40.279297 27.871094 A 1.0001 1.0001 0 0 0 39.482422 28.617188 C 39.122545 30.069817 38.552234 31.434687 37.800781 32.685547 A 1.0001 1.0001 0 0 0 37.845703 33.785156 L 41.224609 38.474609 L 38.53125 41.169922 L 33.791016 37.84375 A 1.0001 1.0001 0 0 0 32.697266 37.808594 C 31.44975 38.567585 30.074755 39.148028 28.617188 39.517578 A 1.0001 1.0001 0 0 0 27.876953 40.3125 L 26.867188 46 L 23.052734 46 L 22.111328 40.337891 A 1.0001 1.0001 0 0 0 21.365234 39.53125 C 19.90185 39.170557 18.522094 38.59371 17.259766 37.835938 A 1.0001 1.0001 0 0 0 16.171875 37.875 L 11.46875 41.169922 L 8.7734375 38.470703 L 12.097656 33.824219 A 1.0001 1.0001 0 0 0 12.138672 32.724609 C 11.372652 31.458855 10.793319 30.079213 10.427734 28.609375 A 1.0001 1.0001 0 0 0 9.6328125 27.867188 L 4.0019531 26.867188 L 4.0019531 23.052734 L 9.6289062 22.117188 A 1.0001 1.0001 0 0 0 10.435547 21.373047 C 10.804273 19.898143 11.383325 18.518729 12.146484 17.255859 A 1.0001 1.0001 0 0 0 12.111328 16.164062 L 8.8261719 11.46875 L 11.523438 8.7734375 L 16.185547 12.105469 A 1.0001 1.0001 0 0 0 17.28125 12.148438 C 18.536908 11.394293 19.919867 10.822081 21.384766 10.462891 A 1.0001 1.0001 0 0 0 22.132812 9.6523438 L 23.056641 4 z M 25 17 C 20.593567 17 17 20.593567 17 25 C 17 29.406433 20.593567 33 25 33 C 29.406433 33 33 29.406433 33 25 C 33 20.593567 29.406433 17 25 17 z M 25 19 C 28.325553 19 31 21.674447 31 25 C 31 28.325553 28.325553 31 25 31 C 21.674447 31 19 28.325553 19 25 C 19 21.674447 21.674447 19 25 19 z" />
+                  </svg>
+                  <div>
+                    <p class="ms-3 text-[var(--BLUE-2)] text-base">
+                      {{ en === "ar" ? "نوع الخدمة" : "Service type: " }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{
+                      en === "en"
+                      ? service.serviceType
+                      : service.serviceTypeAr
+                      }}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center mt-6">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45" fill="none">
+                    <rect x="0.5" y="0.5" width="44" height="44" rx="22" stroke="#0B608E" stroke-opacity="0.28" />
+                    <path
+                      d="M22.5 12.5C16.986 12.5 12.5 16.986 12.5 22.5V26.643C12.5 27.667 13.397 28.5 14.5 28.5H15.5C15.7652 28.5 16.0196 28.3946 16.2071 28.2071C16.3946 28.0196 16.5 27.7652 16.5 27.5V22.357C16.5 22.0918 16.3946 21.8374 16.2071 21.6499C16.0196 21.4624 15.7652 21.357 15.5 21.357H14.592C15.148 17.487 18.478 14.5 22.5 14.5C26.522 14.5 29.852 17.487 30.408 21.357H29.5C29.2348 21.357 28.9804 21.4624 28.7929 21.6499C28.6054 21.8374 28.5 22.0918 28.5 22.357V28.5C28.5 29.603 27.603 30.5 26.5 30.5H24.5V29.5H20.5V32.5H26.5C28.706 32.5 30.5 30.706 30.5 28.5C31.603 28.5 32.5 27.667 32.5 26.643V22.5C32.5 16.986 28.014 12.5 22.5 12.5Z"
+                      fill="#0074FF" />
+                  </svg>
+                  <div>
+                    <p class="ms-3 text-[var(--BLUE-2)] text-base">
+                      {{
+                      en === "ar" ? "الدعم الفني: " : "Technical support: "
+                      }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{
+                      en === "en"
+                      ? service.contactEmail
+                      : service.contactEmail
+                      }}
+                    </p>
+                    <p class="ms-3 text-[--title] text-base">
+                      {{
+                      en === "en"
+                      ? service.contactNumber
+                      : service.contactNumber
+                      }}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center mt-6">
+                  <a *ngIf="!service.serviceLink" [routerLink]="['/services/visit-eservice/visit-president/']"
+                    class="w-full text-sm bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white rounded-[6px] whitespace-nowrap overflow-hidden text-ellipsis text-center transition-all ease-in-out font-medium border-[1px] hover:shadow-md min-w-[120px] lg:min-w-[160px] lg:px-5 py-2 lg:text-lg">
+                    {{ en === "en" ? "Start The Service" : "إبدأ الخدمة" }}
+                  </a>
+                  <!-- <a *ngIf="service.serviceLink" href="{{service.serviceLink}}"
+                    class="w-full text-sm bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white rounded-[6px] whitespace-nowrap overflow-hidden text-ellipsis text-center transition-all ease-in-out font-medium border-[1px] hover:shadow-md min-w-[120px] lg:min-w-[160px] lg:px-5 py-2 lg:text-lg">
+                    {{ en === "en" ? "Start The Service" : "إبدأ الخدمة" }}
+                  </a> -->
+                  <a *ngIf="service.serviceLink" href="{{service.serviceLink}}"
+                    class="w-full text-sm bg-[#38A7DE] border-[--DEEP-SKY-BLU] text-white rounded-[6px] whitespace-nowrap overflow-hidden text-ellipsis text-center transition-all ease-in-out font-medium border-[1px] hover:shadow-md min-w-[120px] lg:min-w-[160px] lg:px-5 py-2 lg:text-lg">
+                    {{ en === "en" ? "Start The Service" : "إبدأ الخدمة" }}
+                   </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

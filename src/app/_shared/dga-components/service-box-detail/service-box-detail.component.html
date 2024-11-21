@@ -1,0 +1,111 @@
+<div class="p-6">
+  <div class="mb-6">
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/user.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language == "ar" ? "الجمهور المستهدف" : "Concerned Party" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{
+          language == "ar"
+          ? service.concernedPartiesAr
+          : service.concernedParties
+          }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/elements.svg" alt="element icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Service Duration" : "مدة الخدمة" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? service.duration : service.durationAr }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/Services-protal.svg" alt="Services protal icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{
+          language === "en" ? "Service delivery channels" : "قنوات الخدمة"
+          }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? "Services protal" : "بوابة الخدمات" }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/cost.svg" alt="cost icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Service cost" : "تكلفة الخدمة" }}
+        </p>
+        <p *ngIf="service.category == 'License'" class="text-[--dga-black-text-color] font-bold">
+          {{ language == "en" ? "Based on the size of the activity" : "بناءًا على حجم النشاط" }}
+        </p>
+        <p *ngIf="service?.category == undefined || service?.category == null "
+          class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? "Free" : "مجانا" }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="mt-6">
+    <div class="flex gap-2 items-start mb-6">
+      <div>
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{
+          language === "en"
+          ? "Frequently Asked Questions"
+          : "الاسئلة الشائعة"
+          }}
+        </p>
+        <a [routerLink]="['/faq']" class="text-[var(--dga-green-text-color)] font-normal mt-1">{{
+          language === "en"
+          ? "Click to go to Frequently Asked Questions"
+          : "اضغط للانتقال الى الاسئلة الشائعة"
+          }}</a>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/phone.svg" alt="phone icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Phone" : "الهاتف" }}
+        </p>
+        <p class="text-[var(--dga-green-text-color)] font-normal mt-1">
+          {{ service.contactNumber }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/mail.svg" alt="email icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
+        </p>
+        <p class="text-[var(--dga-green-text-color)] font-normal mt-1">
+          {{ service.contactEmail }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

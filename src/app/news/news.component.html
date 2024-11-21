@@ -1,38 +1,39 @@
-<div *ngIf="newsItem" class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mt-20 lg:mb-10 ">
-
-    <!-- <div
+<div *ngIf="newsItem" class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mt-20 lg:mb-10">
+  <!-- <div
         class="absolute lg:hidden top-[00px] lg:top-[100px] -end-[100px] lg:end-20 w-[full] lg:w-[60%] -rotate-[80deg] -z-10">
         <img loading="lazy" src="../../assets/images/logo-abstract-background.svg" alt="logo abstract background">
 
     </div> -->
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 ">
-        <div class="h-12 lg:h-9 bg-blue-500 w-[5px] mt-0.5 bg-[--MEDIUM-AQUAMARINE]"></div>
-        <h1 class="text-[var(--MIDNIGHT-BLUE)] font-bold text-lg lg:text-3xl "
-            [innerHTML]="en == 'ar' ? newsItem.titleAr : newsItem.title"></h1>
-    </div>
+  <div class="flex gap-3 items-center mb-8 lg:mb-14">
+    <div class="h-12 lg:h-9 bg-blue-500 w-[5px] mt-0.5 bg-[--MEDIUM-AQUAMARINE]"></div>
+    <h1 class="text-[var(--MIDNIGHT-BLUE)] font-bold text-lg lg:text-3xl"
+      [innerHTML]="en == 'ar' ? newsItem.titleAr : newsItem.title"></h1>
+  </div>
 
-    <div class="w-full mb-10">
-        <img (load)="onImageLoad()" [src]="newsItem.contentImageUrl" alt="News" [class]="showImage ? 'opacity-100' : ''"
-            class="opacity-0  w-full h-full object-cover max-h-[586px] rounded-lg">
-    </div>
+  <div class="w-full mb-10">
+    <!-- <img
+      (load)="onImageLoad()"
+      [src]="newsItem.contentImageUrl"
+      alt="News"
+      [class]="showImage ? 'opacity-100' : ''"
+      class="opacity-0 w-full h-full object-cover max-h-[586px] rounded-lg"
+    /> -->
+    <img (load)="onImageLoad()" [src]="sanitizeUrl(newsItem.contentImageUrl)" alt="News"
+      [class]="showImage ? 'opacity-100' : ''" class="opacity-0 w-full h-full object-cover max-h-[586px] rounded-lg" />
+  </div>
 
-    <div
-        class=" max-[400px]:text-[10px] text-[11px] lg:text-base flex  lg:gap-5 mb-10 border-y-[1px] py-2 justify-between lg:justify-start">
-        
-        
-        
-        <p>{{ newsItem.location }}</p>
-        <p>.</p>
-        <p>{{ newsItem.date }}</p>
-    </div>
+  <div
+    class="max-[400px]:text-[10px] text-[11px] lg:text-base flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
+    <p>{{ newsItem.location }}</p>
+    <p>.</p>
+    <p>{{ newsItem.date }}</p>
+  </div>
 
-    <div [innerHTML]="en == 'ar' ? newsItem.contentAr : newsItem.content"
-        class="text-[var(--title)] text-base lg:text-lg leading-9 text-justify">
-    </div>
+  <div [innerHTML]="en == 'ar' ? newsItem.contentAr : newsItem.content"
+    class="text-[var(--title)] text-base lg:text-lg leading-9 text-justify"></div>
 </div>
-
 
 <!-- News Section -->
 <div class="max-w-7xl sm:px-4 lg:px-20 m-auto">
-    <app-latest-news-section (click)="hideImage()"></app-latest-news-section>
+  <app-latest-news-section (click)="hideImage()"></app-latest-news-section>
 </div>

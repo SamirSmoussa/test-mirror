@@ -32,10 +32,7 @@
             <!-- Added 2 version both ltr because animation for some reason not smooth in rtl, both encapsulated in div to hide based on ltr or rtl container -->
             <!-- Arabic -->
             <div class="ltr:hidden hidden ">
-                <div dir="ltr" [ngClass]="{ 
-                        'translate-x-3  end-3 lg:end-0' : (isHomeScrolled || openDesktopMenu),
-                        'start-1/2 -translate-x-1/2' : !isHomeScrolled && isHomePage && !openDesktopMenu,
-                        'transition-all ease-in-out duration-[400ms]' : isLoaded || isHomePage ,
+                <div dir="ltr" [ngClass]="{ 'translate-x-3  end-3 lg:end-0' : (isHomeScrolled || openDesktopMenu),'start-1/2 -translate-x-1/2' : !isHomeScrolled && isHomePage && !openDesktopMenu,'transition-all ease-in-out duration-[400ms]' : isLoaded || isHomePage ,
                         }"
                     class="px-0 over  absolute  start-1/2  -translate-x-1/2   items-center top-1/2 transform -translate-y-1/2  ">
                     <a (click)="scrollToSection('home')" (click)="closeMobileMenu()">
@@ -196,7 +193,7 @@
                     <div [class]="isHomeScrolled || openDesktopMenu ? 'border-[--DEEP-SKY-BLU]  text-[--DEEP-SKY-BLU]  ' : 'translate-x-[100px]'"
                         [ngClass]="{'text-white translate-x-0  transition-transform ease-in-out duration-[300ms]': openDesktopMenu && !isHomeScrolled && isHomePage , 'border-[--DEEP-SKY-BLU] text-[--DEEP-SKY-BLU]' : isHomeScrolled || !isHomePage }"
                         class="bg-transparent font-medium border-none  rounded-full whitespace-nowrap  overflow-hidden text-ellipsis text-center ">
-                        <p i18n="@@BetaVersion">Beta Version</p>
+                        <!-- <p i18n="@@BetaVersion">Beta Version</p> -->
                     </div>
                 </div>
             </div>
@@ -429,7 +426,7 @@
 
             <div
                 class=" border-none font-semibold text-base px-3 py-4 rounded-full whitespace-nowrap min-w-full bg-transparent text-[--Grey-Color]  overflow-hidden text-ellipsis text-center transition-all ease-in-out">
-                <p i18n="@@BetaVersion">Beta Version</p>
+                <!-- <p i18n="@@BetaVersion">Beta Version</p> -->
             </div>
 
             <div class="absolute top-48 -left-48 lg:-left-36 w-full -z-10 ">

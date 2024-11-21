@@ -22,7 +22,6 @@ export class CheckboxInputComponent implements ControlValueAccessor, OnInit {
   @Input() tooltip: string | null = null;
 
   @Input() labelHtml: string = '';
-  @Input() isRequired = false;
 
   en = $localize`:@@en:en`;
   value: boolean = false;

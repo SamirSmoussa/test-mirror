@@ -1,0 +1,60 @@
+<!-- Header Section -->
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+  <div class="px-4 md:px-12">
+    <!-- tabs  -->
+    <div class=" w-full overflow-x-auto mb-12">
+      <div
+        class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+        <div
+          class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px] ">
+          <!-- Loop through tabs -->
+          <button *ngFor="let tab of Tabs; let i = index" (click)="selectTab(tab , i)"
+            [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'" class="text-sm font-semibold relative pb-2">
+            {{ language === 'ar' ? tab.ar : tab.en }}
+            <span *ngIf="tab.isActive"
+              class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- content Section-->
+    <div class="flex flex-col xl:flex-row gap-4  h-full">
+
+      <!-- img -->
+      <img loading="lazy" class="xl:w-1/2 w-full  object-cover rounded-xl" [src]="content.img"
+        [alt]="en == 'ar' ? selectTabs.ar : selectTabs.en" />
+
+      <!-- content -->
+      <div class="xl:w-1/2 w-full p-1 h-full" data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+
+        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-6">
+          {{ en === "ar" ? selectTabs.ar : selectTabs.en }}
+        </h2>
+
+        <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify"
+          [innerHTML]="en === 'ar' ? content.descAr : content.descEn">
+        </p>
+
+        <div>
+          <h4 class="text-[var(--dga-green-text-color)] dga-text-24 mb-4 mt-7">
+            {{ en === "ar" ? "مجالات البحث" : "Research Fields" }}
+          </h4>
+          <ul class="ps-8 text-start">
+            <ng-container *ngFor="let field of content.Areas; let i = index">
+              <li class="list-disc dga-text-title-desc">
+                {{ en === "ar" ? field.ar : field.en }}
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+</app-dga-page-container>

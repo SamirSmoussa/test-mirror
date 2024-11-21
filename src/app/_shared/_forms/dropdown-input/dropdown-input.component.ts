@@ -5,6 +5,7 @@ import {
   HostListener,
   ElementRef,
   ViewChild,
+  SimpleChange,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -20,6 +21,7 @@ import {
   selector: 'app-dropdown-input',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  styleUrls: ['./dropdown-input.component.scss'],
   template: `
     <div class="relative">
       <label
@@ -40,14 +42,16 @@ import {
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
-          'text-gray-500': !selectedOption,
-          'text-black': selectedOption,
+          'text-gray-400': !selectedOption,
+          'text-[#161616]': selectedOption,
           'bg-gray-50': disabled,
           'cursor-default': disabled,
           'cursor-pointer': !disabled
         }"
-        class="w-full py-[7px] px-3   text-[15px] font-normal   border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] focus:border-transparent transition-colors duration-200 flex justify-between items-center"
+        class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal  bg-white  disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
       >
+        <span class="border_dga" [ngClass]="isOpen ? 'active_dga' : ''"></span>
+
         <span>{{ selectedOption ? selectedOption.label : placeholder }}</span>
         <svg
           class="w-4 h-4 ms-2 transition-all duration-200 ease-in-out"
@@ -75,17 +79,17 @@ import {
           [(ngModel)]="searchTerm"
           (input)="onSearch()"
           (keydown)="onInputKeyDown($event)"
-          class="w-full p-2 border-b border-gray-300"
+          class="w-full px-3 py-2 text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-[#161616]  transition-colors duration-200  focus:ring-0 focus:border-[#161616]"
           [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
         />
-        <ul class="max-h-60 overflow-auto">
+        <ul class="max-h-60 overflow-auto text-[#161616]">
           <li
             *ngFor="let option of filteredOptions; let i = index"
             (click)="selectOption(option)"
             (mouseover)="highlightedIndex = i"
             class="p-2 cursor-pointer"
             [ngClass]="{
-              'bg-blue-100': option.value === selectedOption?.value,
+              'bg-gray-300': option.value === selectedOption?.value,
               'bg-gray-100':
                 i === highlightedIndex && option.value !== selectedOption?.value
             }"
@@ -110,6 +114,7 @@ export class DropdownInputComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() options: any[] = [];
   @Input() isRequired = false;
+  @Input() isDisabled = false;
   en = $localize`:@@en:en`;
 
   isOpen = false;

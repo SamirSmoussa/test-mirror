@@ -1,10 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { NewsItem, NewsService } from 'src/services/news.service';
+import { NewsItem, NewsService } from '../../../../src/services/news.service';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-news-home-section',
   templateUrl: './news-home-section.component.html',
-  styleUrls: ['./news-home-section.component.scss']
+  styleUrls: ['./news-home-section.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule]
 })
 export class NewsHomeSectionComponent implements OnInit {
   latestNews: NewsItem[] = [];

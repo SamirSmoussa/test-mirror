@@ -1,0 +1,37 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <section class="bg-[#FAFAFA]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 relative">
+      <!-- questions accordion container-->
+      <div class="space-y-4">
+        <!-- questions -->
+        <ng-container *ngFor="let faq of faqs; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
+            data-aos-offset="-50" class="rounded-lg shadow-md bg-white border-s-8" [ngClass]="{
+              'animate-border-in': selectedId == i,
+              'animate-border-out': selectedId != i
+            }">
+            <h2>
+              <button type="button" class="flex items-center justify-between w-full p-5 font-normal md:font-medium text-lg lg:text-xl rtl:text-right  rounded-lg  focus:text-[--dga-green-text-color] hover:text-[var(--dga-green-text-color)] gap-3  {{
+                  selectedId == i
+                    ? 'text-[var(--dga-green-text-color)]'
+                    : 'text-gray-500'
+                }} " (click)="toggleAccordion(i)">
+                <span>{{ faq.question[language] }}</span>
+                <svg class="w-3 h-3 {{
+                    selectedId != i ? 'rotate-180 transition-all duration-300 ' : 'transition-all duration-300'
+                  }} shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5 5 1 1 5" />
+                </svg>
+              </button>
+            </h2>
+            <div [@accordion]="selectedId == i ? 'open' : 'closed'">
+              <div class="px-4 pb-5 text-gray-500 text-base md:text-lg font-normal" [innerHTML]="faq.answer[language]">
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

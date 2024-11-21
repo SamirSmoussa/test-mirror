@@ -1,0 +1,55 @@
+<div
+  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white hover:border-[#161b26] border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
+
+  <!-- icon -->
+  <!-- <div *ngIf="icon"
+    class="w-12 h-12 p-4 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+    <i class="fa-solid fa-circle-check text-[var(--dga-green-text-color)] text-[24px]"></i>
+  </div> -->
+
+  <div class="flex justify-between items-center  gap-2">
+    <div *ngIf="icon"
+      class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+      <img loading="lazy" class="w-6 h-6" [src]="data.icon" alt="icon">
+    </div>
+    <div *ngIf="tags" class="flex flex-wrap gap-2 ">
+
+      <div *ngFor="let beneficiary of en == 'en'? data.beneficiaries: data.beneficiariesAr  ; let i = index"
+        class="flex items-center justify-center px-2 py-1 border rounded"
+        [ngClass]="data.beneficiaries[i] == 'Public sector and private sector' ? 'bg-[#1849A9]/10 text-[#1849A9] border-[#1849A9]/50 ' : 'bg-[#93370D]/10 text-[#93370D] border-[#93370D]/50'">
+        <span class="text-xs text-brown-700">{{beneficiary}}</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- content -->
+  <div class="text-[#161b26] flex-grow my-4">
+    <h2 class="text-[18px] font-bold">
+      {{ en == "en" ? data?.serviceTitle : data?.serviceTitleAr }}
+
+    </h2>
+
+    <p class="text-sm mt-4">
+      {{ en == "ar" ? data?.serviceDescriptionAr : data?.serviceDescription }}
+    </p>
+  </div>
+
+
+
+
+
+
+
+
+  <!-- Button section -->
+  <div class="mt-auto  w-fit">
+    <a [routerLink]="[
+    link == null ? url : link]">
+      <app-dga-button [title]="en == 'en' ? 'Go To Service' : 'اذهب للخدمة'"
+        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+    </a>
+
+  </div>
+</div>
