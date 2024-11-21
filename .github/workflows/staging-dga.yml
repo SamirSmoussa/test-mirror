@@ -1,13 +1,9 @@
-#Action Runner in C://Windows/system32/actions-runner
-#Run the run.cmd
-
 name: Deploy to IIS Staging
 
 on:
   push:
     branches:
       - staging-dga
-    # This workflow runs on every push to the 'dev' branch.
 
 jobs:
   build:
