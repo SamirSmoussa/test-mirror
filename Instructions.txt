@@ -1,6 +1,3 @@
-# Generate Locales (Languages)
-ng extract-i18n
-
 # Build Production
 ng build      
 ng build --configuration=production
