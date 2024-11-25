@@ -4,17 +4,17 @@ export const environment = {
   production: false,
   staging: true,
   apiUrl: 'https://e-services-swa-api.atit.sa',
-  // url: 'https://tst.swa.gov.sa',
-  url: 'https://swa-dga.atit.sa',
+  url: 'https://tst.swa.gov.sa',
+  // url: 'https://swa-dga.atit.sa',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   //Search
-  // indexUrl: 'https://tst.swa.gov.sa',
-  // searchUrl: 'https://tst.swa.gov.sa',
+  indexUrl: 'https://tst.swa.gov.sa',
+  searchUrl: 'https://tst.swa.gov.sa',
   // indexUrl: 'https://swa.atit.sa',
   // searchUrl: 'https://swa.atit.sa',
-  indexUrl: 'https://swa-dga.atit.sa',
-  searchUrl: 'https://swa-dga.atit.sa',
+  // indexUrl: 'https://swa-dga.atit.sa',
+  // searchUrl: 'https://swa-dga.atit.sa',
   // indexUrl: 'http://localhost:4200',
   // searchUrl: 'http://localhost:4200',
 

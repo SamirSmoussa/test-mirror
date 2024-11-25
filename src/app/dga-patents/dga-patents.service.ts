@@ -8,6 +8,7 @@ export class PatentsService {
 
   private patentsSubject: BehaviorSubject<any[]> = new BehaviorSubject<any[]>([]);
   public patents$: Observable<any[]> = this.patentsSubject.asObservable();
+  private patentsData!: any[];
 
   constructor() {
     // Initialize with some data if needed
@@ -271,8 +272,12 @@ export class PatentsService {
         url: 'https://patentcenter.uspto.gov/applications/18545457'
       }
     ];; // Replace with actual data fetching logic
+    this.patentsData = initialData;
     this.patentsSubject.next(initialData);
   }
 
+  getPatentsData(): any[] {
+    return this.patentsData;
+  }
 
 }

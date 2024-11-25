@@ -2575,6 +2575,201 @@ The Saudi Water Authority has stressed that all entities involved in water servi
             <p>يأتي هذا الإنجاز امتداداً للحلول الهندسية التي ابتكرتها منظومة المياه بكوادر وطنية مؤهلة؛ لتنفيذ وتشغيل وصيانة هذه المنظومات، وتقديم أفضل الحلول والممارسات التشغيلية التي تُسهم في رفع الكفاءة والارتقاء بالخدمات المقدمة في كامل سلسلة الإمداد، وفق الاستراتيجية الوطنية للمياه، وخطط العرض والطلب، وضمان توافر المياه على مدار الساعة للمستفيدين في كل أنحاء المملكة.</p>
             `,
     },
+    {
+      id: 41,
+      shortTitle: 'Environmental Cooperation Agreement',
+      shortTitleAr: 'اتفاقية التعاون البيئي',
+      title: 'SWA and NCEC Sign Environmental Cooperation Pathways Agreement',
+      titleAr: 'الهيئة السعودية للمياه والمركز الوطني للرقابة على الالتزام البيئي يوقعان اتفاقية تعزيز مسارات التعاون البيئي',
+      imageUrl: '../../assets/images/news/news-41.jpeg',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'November 20, 2024',
+      date: this.en == 'ar' ? '20 نوفمبر 2024' : 'November 20, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-41.jpeg',
+      content: `
+        <p>
+          As part of ongoing efforts to promote environmental sustainability and preserve natural resources, the Saudi Water Authority (SWA) and the National Center for Environmental Compliance (NCEC) have signed the Environmental Cooperation Pathways Agreement, aimed at enhancing environmental compliance within the water sector. This initiative comes as part of ongoing efforts to promote environmental sustainability and preserve natural resources.
+        </p>
+        </br>
+        <p>
+          The agreement includes provisions for joint collaboration in supporting environmental monitoring initiatives, strengthening environmental compliance, and exchanging expertise to address environmental challenges. Additionally, the agreement designates the Saudi Water Academy, the training arm of the Authority, as an accredited body in the environmental field. This recognition is based on the academy’s distinguished expertise, advanced programs, and partnerships with leading global universities, coupled with its commitment to delivering high-quality specialized training programs to enhance skills and develop talent.
+        </p>
+        </br>
+        <p>
+          Furthermore, the agreement supports the implementation of community activities aimed at environmental conservation and resource protection, while ensuring the provision of necessary enablers for environmental work and delivering high-quality, flexible services in coordination with various sectors.
+        </p>
+        </br>
+        <p>
+          This step aligns with the goals of Saudi Vision 2030 to foster collaboration among government entities and encourage contributions toward building a sustainable, green future.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          وقّعت الهيئة السعودية للمياه والمركز الوطني للرقابة على الالتزام البيئي اتفاقية مسارات التعاون البيئية والتي تهدف لرفع مستوى الالتزام البيئي في قطاع المياه، وذلك في إطار الجهود المستمرة لتعزيز الاستدامة البيئية والمحافظة على الموارد الطبيعية.
+        </p>
+        </br>
+        <p>
+          شملت بنود الاتفاقية التعاون المشترك في دعم مبادرات الرقابة البيئية، وتعزيز الالتزام البيئي، وتبادل الخبرات لمواجهة التحديات البيئية. كما تم الاتفاق على اعتماد أكاديمية المياه، الذراع التدريبي للهيئة، كجهة تدريب معتمدة في المجال البيئي، استناداً إلى خبرتها المميزة وبرامجها المتطورة وشراكاتها مع أرقى الجامعات العالمية الرائدة، مع الالتزام بتقديم برامج تدريبية تخصصية عالية الجودة لتنمية القدرات وتطوير الكفاءات.
+        </p>
+        </br>
+        <p>
+          بالإضافة إلى ذلك، تعزز اتفاقية مسارات التعاون البيئية إلى تنفيذ أنشطة مجتمعية تهدف إلى المحافظة على البيئة وتعزيز مواردها، وتوفير الممكنات اللازمة للعمل البيئي، وتقديم خدمات ذات جودة ومرونة عالية بالتكامل مع مختلف القطاعات.
+        </p>
+        </br>
+        <p>
+          تأتي هذه الخطوة تماشياً مع مستهدفات رؤية المملكة 2030 في تفعيل التعاون بين الجهات الحكومية، وتشجيع الإسهام في بناء مستقبل أخضر مستدام.
+        </p>
+      `,
+    },
+    {
+      id: 42,
+      shortTitle: 'Global Prize Winners Announced',
+      shortTitleAr: 'الإعلان عن الفائزين بالجائزة العالمية',
+      title: 'Winners of Global Prize for Innovation in Desalination Announced, “MiyahThon” Launched. In Presence of Deputy Governor of Makkah: 3rd "Innovation-Driven Water Sustainability" Conference Kicks Off Tomorrow in Jeddah',
+      titleAr: `الإعلان عن الفائزين بـ “جائزة الابتكار العالمية في تحلية المياه” وتدشين “مياهثون”
+      بحضور نائب أمير مكة المكرمة:
+      انطلاق النسخة الثالثة من “مؤتمر الابتكار في استدامة المياه” غداً في جدة.`,
+
+      imageUrl: '../../assets/images/news/news-42.webp',
+      location:
+        this.en == 'ar'
+          ? 'جدة - المملكة العربية السعودية'
+          : 'Jeddah - Saudi Arabia',
+      dateEn: 'November 24, 2024',
+      date: this.en == 'ar' ? '24 نوفمبر 2024' : 'November 24, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-42.webp',
+      content: `
+    <p>
+      Under the patronage of His Royal Highness Prince Saud bin Mishal bin Abdulaziz Al Saud, Deputy Governor of Makkah Region, and His Excellency the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen AlFadley, the 3rd Innovation-Driven Water Sustainability Conference will commence tomorrow (Monday) in Jeddah. Organized by the Saudi Water Authority, the event brings together over 480 experts and speakers from more than 20 countries and more than 40 leading organizations in the water sector, including renowned universities and institutions.
+    </p>
+    </br>
+    <p>
+      Over the course of three days, the conference will feature the discussion of more than 180 research papers, shedding light on the latest innovations and sustainable solutions for water resource management. The opening ceremony will also include the announcement of the winners of the second edition of the Global Prize for Innovation in Desalination, honoring winning projects, sponsoring companies, and innovators in the water sector for their contributions to economic, social, or technological advancements that enhance quality of life and promote sustainability.
+    </p>
+    </br>
+    <p>
+      The conference will also host the launch of an accompanying exhibition showcasing innovative projects and the latest technologies in water desalination, treatment, and recycling. For the first time, the event will feature the launch of MiyahThon, a water innovation hackathon organized by the Saudi Water Innovation Center, under the sponsorship of the Saudi Water Authority and its research arm, the Water Technologies Innovation Institute and Research Advancements, in collaboration with several representatives from the public and private sectors in Saudi Arabia.
+    </p>
+    </br>
+    <p>
+      The conference is expected to produce recommendations that promote innovation in water resource management, address sustainability challenges, and reaffirm Saudi Arabia’s leading position in the global water sector. This aligns with the goals of Saudi Vision 2030. Through this conference, the Saudi Water Authority aims to highlight the transformative impact of innovation in driving sustainable growth and to underscore the Kingdom’s commitment to sustainability as a fundamental pillar of its vision across all sectors.
+    </p>
+  `,
+      contentAr: `
+    <p>
+      بحضور صاحب السمو الملكي الأمير سعود بن مشعل بن عبدالعزيز آل سعود، نائب أمير منطقة مكة المكرمة، ومعالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، تنطلق غداً (الاثنين) في جدة أعمال النسخة الثالثة من مؤتمر الابتكار في استدامة المياه، الذي تنظمه الهيئة السعودية للمياه بمشاركة أكثر من 480 خبيراً ومتحدثاً من أكثر من 20 دولة، وأكثر من 40 جهة رائدة في قطاع المياه بينها منظمات وجامعات مرموقة.
+    </p>
+    </br>
+    <p>
+      يناقش المؤتمر على مدار ثلاثة أيام أكثر من 180 ورقة علمية تسلط الضوء على أحدث الابتكارات والحلول المستدامة لإدارة الموارد المائية، كما يشهد حفل الافتتاح الإعلان عن الفائزين بجائزة الابتكار العالمية في تحلية المياه بنسختها الثانية، التي تقدم لها أكثر من 540 مشاركً من 140جامعة ومركز مثلوا 56 دولة، يتنافسون في 6 مسارات، كما سيتم تكريم أصحاب المشاريع الفائزة والشركات الراعية للجائزة، بالإضافة إلى مجموعة من المبتكرين العاملين في قطاع المياه تقديراً لجهودهم وأدوارهم في تحقيق قيمة مضافة اقتصاديًا أو اجتماعيًا أو تقنيًا، تساهم في تحسين جودة الحياة وتعزيز الاستدامة.
+    </p>
+    </br>
+    <p>
+      ويواكب المؤتمر تدشين المعرض المصاحب الذي يعرض المشاريع المبتكرة وأحدث التقنيات في مجالات تحلية المياه، معالجة المياه، وإعادة تدويرها، وسيشهد ولأول مرة إطلاق هاكاثون المياه “مياهثون”، الذي ينظمه مركز الابتكار السعودي لتقنيات المياه، برعاية الهيئة السعودية للمياه وذراعها البحثي معهد ابتكار تقنيات المياه والأبحاث المتقدمة، بالشراكة مع عدد من ممثلي القطاعين الحكومي والخاص في المملكة.
+    </p>
+    </br>
+    <p>
+      ويتوقع أن يخرج المؤتمر بتوصيات تعزز الابتكار في إدارة الموارد المائية، وتساهم في مواجهة تحديات الاستدامة، وتؤكد مكانة المملكة العربية السعودية الرائدة في قطاع المياه عالمياً، بما ينسجم مع رؤية السعودية 2030، حيث تتطلع الهيئة السعودية للمياه، من خلال تنظيمها لهذا المؤتمر، إلى مشاركة الأثر الذي يصنعه الابتكار في تعزيز النمو المستدام، وإبراز التزام المملكة بتحقيق الاستدامة وأهميتها كركيزة أساسية لرؤيتها في القطاعات كافة.
+    </p>
+  `,
+    },
+    {
+      id: 43,
+      shortTitle: 'In Presence of Deputy Governor of Makkah..  Innovation-Driven Water Sustainability Conference Kicks Off: Winners of the Global Innovation Prize Announced and “MiyahThon” Launched',
+      shortTitleAr: 'بحضور نائب أمير مكة المكرمة.. انطلاق مؤتمر الابتكار في استدامة المياه بجدة وإعلان الفائزين بـ “جائزة الابتكار” وتدشين هاكاثون المياه “مياهثون”',
+      title: "In Presence of Deputy Governor of Makkah.. Innovation- Driven Water Sustainability Conference Kicks Off: Winners of Global Prize for Innovation in Desalination Announced and “MiyahThon” Launched",
+      titleAr: `بحضور نائب أمير مكة المكرمة..
+    انطلاق مؤتمر الابتكار في استدامة المياه بجدة وإعلان الفائزين بـ “جائزة الابتكار” وتدشين هاكاثون المياه “مياهثون”`,
+      imageUrl: '../../assets/images/news/news-43.jpeg',
+      location:
+        this.en == 'ar'
+          ? 'جدة - المملكة العربية السعودية'
+          : 'Jeddah - Saudi Arabia',
+      dateEn: 'November 25, 2024',
+      date: this.en == 'ar' ? '25 نوفمبر 2024' : 'November 25, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-43.jpeg',
+      content: `
+    <p>
+      With the attendance of His Royal Highness Prince Saud bin Mishal bin Abdulaziz, Deputy Governor of Makkah Region, and His Excellency the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen AlFadley, the 3rd Innovation-Driven Water Sustainability Conference will commence tomorrow (Monday) in Jeddah. Organized by the Saudi Water Authority, the conference features over 480 experts and speakers, including leading scientists and innovators from 20 countries.
+    </p>
+    </br>
+    <p>
+      The opening ceremony celebrated the announcement of winners in the second edition of the “Global Prize for Innovation in Desalination”, recognizing groundbreaking projects and ideas that emerged from a competition of over 540 submissions. These included entries from prestigious institutions such as Oxford University and the Massachusetts Institute of Technology (MIT), underscoring the award’s high scientific caliber and its significance in fostering innovation within the water sector.
+    </p>
+    </br>
+    <p>
+      The grand prize was awarded to Lee Nuang Sim from Nanyang Technological University in Singapore for the project “Unveiling the Power of Centrifugal Reverse Osmosis” and to Sue Mecham from NALA Membranes, USA, for the project “New Sulfonated Polysulfone Thin Film Composite Membranes for Desalination and Wastewater Reuse.”
+    </p>
+    </br>
+    <p>
+      On the sidelines of the conference, the “MiyahThon” water hackathon was inaugurated for the first time. Organized by the Saudi Water Innovation Center in partnership with public and private sectors, this initiative aims to foster creative competition and develop practical, innovative solutions to water-related challenges.
+    </p>
+    </br>
+    <p>
+      In his opening remarks, H.E. Eng. Abdullah bin Ibrahim Al-Abdulkareem, President of the Saudi Water Authority, emphasized that the conference serves as a specialized scientific platform highlighting the latest developments and innovations in water resource management. H.E. noted that the event reflects Saudi Arabia’s commitment to advancing scientific and research-driven innovation as a foundation for achieving water sustainability and reaffirming the Kingdom’s position as a global reference for innovative water management solutions and sustainable water security.
+    </p>
+    </br>
+    <p>
+      “Innovation is the key to redesigning water management systems to meet future needs,” H.E. stated.
+    </p>
+    </br>
+    <p>
+      H.E. Eng. Abdulkareem also highlighted that the conference adopts numerous initiatives each year to enhance sustainability and deliver innovative solutions in the water sector. H.E. Eng. Abdulkareem added, “Our goal is for this conference to become a global event that attracts experts and innovators from around the world. Each year, we introduce initiatives that contribute to developmental goals and water sustainability, aligning with the Saudi Vision 2030. Under the guidance of our leadership, which places sustainability at the core of all developmental projects, HRH the Crown Prince’s initiative to establish the Global Water Organization to achieve global water security stands out as a pivotal move to promote sustainability, quality of life, and international collaboration in this field.”
+    </p>
+    </br>
+    <p>
+      During the ceremony, H.E. also announced a rebranding of the Global Prize, which will now be known as the “Global Prize for Innovation in Water” to reflect its expanded goals, a stronger focus on developing sustainable solutions, and greater engagement with young minds in innovation.
+    </p>
+    </br>
+    <p>
+      The conference, running until November 27, 2024, will feature discussions on over 180 research papers, as well as workshops and panel discussions. These sessions will bring together academics, experts, and innovators to tackle global water challenges and chart a sustainable future for the sector.
+    </p>
+  `,
+      contentAr: `
+        <p>
+          بحضور صاحب السمو الملكي الأمير سعود بن مشعل بن عبدالعزيز، نائب أمير منطقة مكة المكرمة، ومعالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، انطلقت اليوم (الإثنين) في جدة أعمال النسخة الثالثة من "مؤتمر الابتكار في استدامة المياه"، الذي تنظمه الهيئة السعودية للمياه بمشاركة أكثر من 480 خبيراً ومتحدثاً يمثلون نخبة من العلماء والمبتكرين من 20 دولة.
+        </p>
+        </br>
+        <p>
+          وشهد الحفل الإعلان عن أسماء المشاريع الفائزة في النسخة الثانية من “جائزة الابتكار العالمية في تحلية المياه”، حيث كُرِّم أصحاب المراكز الأولى الذين تفوقوا بأفكارهم ومشاريعهم الابتكارية ضمن منافسة شارك فيها أكثر من 540 مشروعاً، بينهم مشاركون من جامعات عالمية مرموقة، مثل جامعة أوكسفورد ومعهد ماساتشوستس للتكنولوجيا (MIT)، مما يعكس المستوى العلمي العالي للجائزة وأهميتها في دعم الابتكار في قطاع المياه.
+        </p>
+        </br>
+        <p>
+          وحصد الجائزة الكُبرى المبتكر "لي نوانغ سيم" من جامعة نانيانغ التكنولوجية بسنغافورة عن مشروعه "كشف قوة التناضح العكسي بالطرد المركزي"، و المبتكرة سو ميشام من شركة NALA Membranes من الولايات المتحدة الأمريكية عن مشروعها "أغشية مركبة رقيقة من مادة البولي سلفون الجديدة لتحلية المياه وإعادة استخدام مياه الصرف".
+        </p>
+        </br>
+        <p>
+          كما دُشّن على هامش المؤتمر ولأول مرة هاكاثون المياه “مياهثون”، الذي ينظمه مركز الابتكار السعودي لتقنيات المياه بالشراكة مع القطاعين الحكومي والخاص. ويهدف  إلى تعزيز التنافسية الإبداعية عبر تطوير حلول عملية ومبتكرة للتحديات المائية.
+        </p>
+        </br>
+        <p>
+          وفي كلمته، أكد معالي رئيس الهيئة السعودية للمياه، المهندس عبدالله بن إبراهيم العبدالكريم، أن المؤتمر يمثل منصة علمية متخصصة تسلط الضوء على أحدث التطورات والابتكارات في إدارة الموارد المائية، ويعكس التزام المملكة بتعزيز الابتكار العلمي والبحثي كركيزة لتحقيق استدامة الموارد المائية وتأكيد مكانتها كمرجع عالمي في تطوير حلول مبتكرة لإدارة المياه وتحقيق الأمن المائي المستدام.
+        </p>
+        </br>
+        <p>
+          أشار إلى أن الابتكار هو الوسيلة لإعادة تصميم نظم إدارة المياه، بما ينسجم مع احتياجات المستقبل،
+        </p>
+        </br>
+        <p>
+          وأضاف معاليه " المؤتمر، في كل عام، يتبنى العديد من المبادرات التي تعزز الاستدامة وتقديم حلول مبتكرة في قطاع المياه، وأن الهدف هو أن يصبح هذا المؤتمر حدثاً عالمياً يجذب الخبراء والمبتكرين من جميع أنحاء العالم، وفي كل عام لدينا مبادرات تسهم في تحقيق الأهداف التنموية والاستدامة المائية بما يواكب رؤية المملكة 2030، نعمل تحت توجه قيادتنا الرشيدة التي تضع الاستدامة في صلب كل مشاريعنا التنموية، وتأتي مبادرة سمو ولي العهد -يحفظه الله- بإعلان تأسيس المنظمة العالمية للمياه لتحقيق الأمن المائي العالمي على رأس المبادرات التي تعزز أهداف الاستدامة وجودة الحياة والتعاون الدولي في هذا المجال".
+        </p>
+        </br>
+        <p>
+          كما أعلن معاليه خلال الحفل عن الهوية الجديدة لجائزة الابتكار العالمية، التي ستصبح تحت اسم “الجائزة العالمية للابتكار في المياه”، بما يتماشى مع توسع أهداف الجائزة وتعزيز دورها في تطوير حلول مستدامة وإشراك العقول الشابة في الابتكار.
+        </p>
+        </br>
+        <p>
+          يذكر أن المؤتمر يستمر حتى 27 نوفمبر، يناقش هذا العام أكثر من 180 ورقة علمية، بالإضافة إلى ورش العمل والجلسات الحوارية التي تجمع بين الأكاديميين والخبراء والمبتكرين لمواجهة التحديات المائية العالمية.
+        </p>
+      `,
+    }
+
 
     // Add other news items as needed
   ];
@@ -2622,5 +2817,9 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     // Create a copy of the newsItems array, sort by date
     const sortedNews = [...this.newsItems].sort(this.compareDates);
     return of(sortedNews);
+  }
+
+  getAllNewsData(): NewsItem[] {
+    return this.newsItems;
   }
 }

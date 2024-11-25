@@ -41,8 +41,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
   };
   visionArticle: ILocalizedItem = {
 
-    en: 'A globally distinguished model for sustainable water services management and innovation empowerment.',
-    ar: 'نموذج عالمي للإدارة المستدامة لخدمات المياه وتمكين الابتكار.',
+    en: 'A globally distinguished model for sustainable management of water services and enabling innovation.',
+    ar: 'نموذج عالمي متميز للإدارة المستدامة لخدمات المياه وتمكين الابتكار.',
 
   };
   message: ILocalizedItem = {
@@ -50,8 +50,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     ar: 'الرسالة',
   };
   messageArticle: ILocalizedItem = {
-    en: 'To achieve excellence in the water sector through regulatory oversight and supervision, sustainable water management, improved service quality, enhanced capabilities and economic growth, fostering innovation and technology, and protecting the environment, while maintaining our commitment to transitional responsibilities during the transformation process.',
-    ar: 'تحقيق التميز في منظومة قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال مرحلة التحول.',
+    en: 'Drive excellence in the water ecosystem through regulatory oversight and stewardship, sustainable water management, improved service quality, capability and economic enhancement, fostering innovation and technology, protecting the environment while maintaining our commitment to the phased responsibilities during the transformation process.',
+    ar: 'تحقيق التميز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال أعمال التحول.',
   };
   // Section 2 sata
 

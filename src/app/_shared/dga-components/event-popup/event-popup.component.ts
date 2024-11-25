@@ -29,8 +29,10 @@ export class EventPopupComponent {
 
   ngOnInit() {
     if (this.isBrowser) {
-      const popupState = localStorage.getItem('showEventPopup');
-      this.showEventPopup = popupState ? popupState === 'true' : false;
+      setTimeout(() => {
+        const popupState = localStorage.getItem('showEventPopup');
+        this.showEventPopup = popupState ? popupState === 'true' : false;
+      }, 10000);
     }
   }
 

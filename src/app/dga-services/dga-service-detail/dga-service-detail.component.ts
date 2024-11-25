@@ -108,7 +108,7 @@ export class DgaServiceDetailComponent implements OnInit {
 
   ];
 
-  steps = [
+  stepsLicense = [
     {
       ar: "تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).",
       en: "Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment)."
@@ -138,6 +138,15 @@ export class DgaServiceDetailComponent implements OnInit {
       en: "Receive the license and comply with the specified conditions."
     },
 
+  ];
+
+  steepNotLicense = [
+    { en: 'Access the official website of the Saudi Water Authority', ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه' },
+    { en: 'Select the "Escalate Complaint" service', ar: 'اختيار خدمة "طلب تصعيد الشكوى"' },
+    { en: 'Enter the details of the original complaint and reason for escalation', ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد' },
+    { en: 'Attach any supporting documents if needed', ar: 'إرفاق المستندات الداعمة إذا لزم الأمر' },
+    { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
+    { en: 'Follow up on the escalation request through the provided channels', ar: 'متابعة طلب التصعيد عبر القنوات المتاحة' }
   ];
 
 
@@ -214,6 +223,7 @@ export class DgaServiceDetailComponent implements OnInit {
 
   loadInitialDataLicense() {
     this.eService.getEservice().subscribe((data: any) => {
+      // console.log(data);
       this.serviceData = data;
       this.filterServiceData();
       // this.makeRealHttpCall(); // Make the fake HTTP call
@@ -223,6 +233,8 @@ export class DgaServiceDetailComponent implements OnInit {
 
   updateServiceData(data: any) {
     this.service = data;
+    // console.log(this.service.category);
+    // console.log(this.service);
     this.service.serviceLink = this.transformServiceLink(
       this.service.serviceLink
     );
@@ -373,18 +385,40 @@ export class DgaServiceDetailComponent implements OnInit {
     return routeMap[slug] || ['/', 'services', slug];
   }
 
-  tabs = [
+  tabsLicense = [
     { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
     // { titleAr: 'الأهلية', titleEn: 'Eligibility', isActive: false, value: "eligibility" },
     { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: false, value: "required-information" },
+  ];
+
+  tabsNotLicense = [
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    {
+      titleAr: 'سياسة التعامل مع الشكوى',
+      titleEn: 'Complaint handling policy',
+      isActive: false,
+      value: 'policy',
+    },
+    {
+      titleAr: 'المتطلبات والضوابط',
+      titleEn: 'Required Information',
+      isActive: false,
+      value: 'required-information',
+    },
+  ];
+
+  tabsNotLicenseId22 = [
+
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+
   ];
 
 
   // Method to handle tab change
   currentTab = 0;
   // Method to handle tab change
-  changeTab(index: number) {
-    this.tabs.forEach((tab, i) => {
+  changeTab(index: number, tabs: any) {
+    tabs.forEach((tab: any, i: number) => {
       tab.isActive = i === index; // Set active tab
       this.currentTab = index;
     });

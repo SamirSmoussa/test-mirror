@@ -169,7 +169,7 @@ export class DgaServicesComponent implements OnInit {
         service.beneficiariesAr.includes(type)
       );
     });
-    console.log(this.filterdService);
+    // console.log(this.filterdService);
 
     // Sort the filtered results
   }
