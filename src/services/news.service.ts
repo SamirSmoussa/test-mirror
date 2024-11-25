@@ -2677,6 +2677,97 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       ويتوقع أن يخرج المؤتمر بتوصيات تعزز الابتكار في إدارة الموارد المائية، وتساهم في مواجهة تحديات الاستدامة، وتؤكد مكانة المملكة العربية السعودية الرائدة في قطاع المياه عالمياً، بما ينسجم مع رؤية السعودية 2030، حيث تتطلع الهيئة السعودية للمياه، من خلال تنظيمها لهذا المؤتمر، إلى مشاركة الأثر الذي يصنعه الابتكار في تعزيز النمو المستدام، وإبراز التزام المملكة بتحقيق الاستدامة وأهميتها كركيزة أساسية لرؤيتها في القطاعات كافة.
     </p>
   `,
+    },
+    {
+      id: 43,
+      shortTitle: 'In Presence of Deputy Governor of Makkah..  Innovation-Driven Water Sustainability Conference Kicks Off: Winners of the Global Innovation Prize Announced and “MiyahThon” Launched',
+      shortTitleAr: 'بحضور نائب أمير مكة المكرمة.. انطلاق مؤتمر الابتكار في استدامة المياه بجدة وإعلان الفائزين بـ “جائزة الابتكار” وتدشين هاكاثون المياه “مياهثون”',
+      title: "In Presence of Deputy Governor of Makkah.. Innovation- Driven Water Sustainability Conference Kicks Off: Winners of Global Prize for Innovation in Desalination Announced and “MiyahThon” Launched",
+      titleAr: `بحضور نائب أمير مكة المكرمة..
+    انطلاق مؤتمر الابتكار في استدامة المياه بجدة وإعلان الفائزين بـ “جائزة الابتكار” وتدشين هاكاثون المياه “مياهثون”`,
+      imageUrl: '../../assets/images/news/news-43.webp',
+      location:
+        this.en == 'ar'
+          ? 'جدة - المملكة العربية السعودية'
+          : 'Jeddah - Saudi Arabia',
+      dateEn: 'November 25, 2024',
+      date: this.en == 'ar' ? '25 نوفمبر 2024' : 'November 25, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-43.webp',
+      content: `
+    <p>
+      With the attendance of His Royal Highness Prince Saud bin Mishal bin Abdulaziz, Deputy Governor of Makkah Region, and His Excellency the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen AlFadley, the 3rd Innovation-Driven Water Sustainability Conference will commence tomorrow (Monday) in Jeddah. Organized by the Saudi Water Authority, the conference features over 480 experts and speakers, including leading scientists and innovators from 20 countries.
+    </p>
+    </br>
+    <p>
+      The opening ceremony celebrated the announcement of winners in the second edition of the “Global Prize for Innovation in Desalination”, recognizing groundbreaking projects and ideas that emerged from a competition of over 540 submissions. These included entries from prestigious institutions such as Oxford University and the Massachusetts Institute of Technology (MIT), underscoring the award’s high scientific caliber and its significance in fostering innovation within the water sector.
+    </p>
+    </br>
+    <p>
+      The grand prize was awarded to Lee Nuang Sim from Nanyang Technological University in Singapore for the project “Unveiling the Power of Centrifugal Reverse Osmosis” and to Sue Mecham from NALA Membranes, USA, for the project “New Sulfonated Polysulfone Thin Film Composite Membranes for Desalination and Wastewater Reuse.”
+    </p>
+    </br>
+    <p>
+      On the sidelines of the conference, the “MiyahThon” water hackathon was inaugurated for the first time. Organized by the Saudi Water Innovation Center in partnership with public and private sectors, this initiative aims to foster creative competition and develop practical, innovative solutions to water-related challenges.
+    </p>
+    </br>
+    <p>
+      In his opening remarks, H.E. Eng. Abdullah bin Ibrahim Al-Abdulkareem, President of the Saudi Water Authority, emphasized that the conference serves as a specialized scientific platform highlighting the latest developments and innovations in water resource management. H.E. noted that the event reflects Saudi Arabia’s commitment to advancing scientific and research-driven innovation as a foundation for achieving water sustainability and reaffirming the Kingdom’s position as a global reference for innovative water management solutions and sustainable water security.
+    </p>
+    </br>
+    <p>
+      “Innovation is the key to redesigning water management systems to meet future needs,” H.E. stated.
+    </p>
+    </br>
+    <p>
+      H.E. Eng. Abdulkareem also highlighted that the conference adopts numerous initiatives each year to enhance sustainability and deliver innovative solutions in the water sector. H.E. Eng. Abdulkareem added, “Our goal is for this conference to become a global event that attracts experts and innovators from around the world. Each year, we introduce initiatives that contribute to developmental goals and water sustainability, aligning with the Saudi Vision 2030. Under the guidance of our leadership, which places sustainability at the core of all developmental projects, HRH the Crown Prince’s initiative to establish the Global Water Organization to achieve global water security stands out as a pivotal move to promote sustainability, quality of life, and international collaboration in this field.”
+    </p>
+    </br>
+    <p>
+      During the ceremony, H.E. also announced a rebranding of the Global Prize, which will now be known as the “Global Prize for Innovation in Water” to reflect its expanded goals, a stronger focus on developing sustainable solutions, and greater engagement with young minds in innovation.
+    </p>
+    </br>
+    <p>
+      The conference, running until November 27, 2024, will feature discussions on over 180 research papers, as well as workshops and panel discussions. These sessions will bring together academics, experts, and innovators to tackle global water challenges and chart a sustainable future for the sector.
+    </p>
+  `,
+      contentAr: `
+        <p>
+          بحضور صاحب السمو الملكي الأمير سعود بن مشعل بن عبدالعزيز، نائب أمير منطقة مكة المكرمة، ومعالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، انطلقت اليوم (الإثنين) في جدة أعمال النسخة الثالثة من "مؤتمر الابتكار في استدامة المياه"، الذي تنظمه الهيئة السعودية للمياه بمشاركة أكثر من 480 خبيراً ومتحدثاً يمثلون نخبة من العلماء والمبتكرين من 20 دولة.
+        </p>
+        </br>
+        <p>
+          وشهد الحفل الإعلان عن أسماء المشاريع الفائزة في النسخة الثانية من “جائزة الابتكار العالمية في تحلية المياه”، حيث كُرِّم أصحاب المراكز الأولى الذين تفوقوا بأفكارهم ومشاريعهم الابتكارية ضمن منافسة شارك فيها أكثر من 540 مشروعاً، بينهم مشاركون من جامعات عالمية مرموقة، مثل جامعة أوكسفورد ومعهد ماساتشوستس للتكنولوجيا (MIT)، مما يعكس المستوى العلمي العالي للجائزة وأهميتها في دعم الابتكار في قطاع المياه.
+        </p>
+        </br>
+        <p>
+          وحصد الجائزة الكُبرى المبتكر "لي نوانغ سيم" من جامعة نانيانغ التكنولوجية بسنغافورة عن مشروعه "كشف قوة التناضح العكسي بالطرد المركزي"، و المبتكرة سو ميشام من شركة NALA Membranes من الولايات المتحدة الأمريكية عن مشروعها "أغشية مركبة رقيقة من مادة البولي سلفون الجديدة لتحلية المياه وإعادة استخدام مياه الصرف".
+        </p>
+        </br>
+        <p>
+          كما دُشّن على هامش المؤتمر ولأول مرة هاكاثون المياه “مياهثون”، الذي ينظمه مركز الابتكار السعودي لتقنيات المياه بالشراكة مع القطاعين الحكومي والخاص. ويهدف  إلى تعزيز التنافسية الإبداعية عبر تطوير حلول عملية ومبتكرة للتحديات المائية.
+        </p>
+        </br>
+        <p>
+          وفي كلمته، أكد معالي رئيس الهيئة السعودية للمياه، المهندس عبدالله بن إبراهيم العبدالكريم، أن المؤتمر يمثل منصة علمية متخصصة تسلط الضوء على أحدث التطورات والابتكارات في إدارة الموارد المائية، ويعكس التزام المملكة بتعزيز الابتكار العلمي والبحثي كركيزة لتحقيق استدامة الموارد المائية وتأكيد مكانتها كمرجع عالمي في تطوير حلول مبتكرة لإدارة المياه وتحقيق الأمن المائي المستدام.
+        </p>
+        </br>
+        <p>
+          أشار إلى أن الابتكار هو الوسيلة لإعادة تصميم نظم إدارة المياه، بما ينسجم مع احتياجات المستقبل،
+        </p>
+        </br>
+        <p>
+          وأضاف معاليه " المؤتمر، في كل عام، يتبنى العديد من المبادرات التي تعزز الاستدامة وتقديم حلول مبتكرة في قطاع المياه، وأن الهدف هو أن يصبح هذا المؤتمر حدثاً عالمياً يجذب الخبراء والمبتكرين من جميع أنحاء العالم، وفي كل عام لدينا مبادرات تسهم في تحقيق الأهداف التنموية والاستدامة المائية بما يواكب رؤية المملكة 2030، نعمل تحت توجه قيادتنا الرشيدة التي تضع الاستدامة في صلب كل مشاريعنا التنموية، وتأتي مبادرة سمو ولي العهد -يحفظه الله- بإعلان تأسيس المنظمة العالمية للمياه لتحقيق الأمن المائي العالمي على رأس المبادرات التي تعزز أهداف الاستدامة وجودة الحياة والتعاون الدولي في هذا المجال".
+        </p>
+        </br>
+        <p>
+          كما أعلن معاليه خلال الحفل عن الهوية الجديدة لجائزة الابتكار العالمية، التي ستصبح تحت اسم “الجائزة العالمية للابتكار في المياه”، بما يتماشى مع توسع أهداف الجائزة وتعزيز دورها في تطوير حلول مستدامة وإشراك العقول الشابة في الابتكار.
+        </p>
+        </br>
+        <p>
+          يذكر أن المؤتمر يستمر حتى 27 نوفمبر، يناقش هذا العام أكثر من 180 ورقة علمية، بالإضافة إلى ورش العمل والجلسات الحوارية التي تجمع بين الأكاديميين والخبراء والمبتكرين لمواجهة التحديات المائية العالمية.
+        </p>
+      `,
     }
 
 
