@@ -9,10 +9,10 @@ export const environment = {
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   //Search
-  // indexUrl: 'https://swaprd.atit.sa', // Update with local URL in the future
-  // searchUrl: 'https://www.swa.gov.sa',
-  indexUrl: 'http://localhost:4200',
-  searchUrl:'http://localhost:4200',
+  indexUrl: 'https://swaprd.atit.sa', // Update with local URL in the future
+  searchUrl: 'https://www.swa.gov.sa',
+  // indexUrl: 'http://localhost:4200',
+  // searchUrl:'http://localhost:4200',
 
     //Botpress chatbot (Production - swa.gov.sa)
     clientId: 'e29327c5-f5f9-4882-bf23-1e8e90f6a31a',
