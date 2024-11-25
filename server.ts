@@ -21,6 +21,22 @@ import * as path from 'path';
 import * as puppeteer from 'puppeteer';
 import { environment } from './src/environments/environment';
 
+import { PatentsService } from './src/app/dga-patents/dga-patents.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { NewsService } from './src/services/news.service';
+
+const sanitizer: DomSanitizer = {
+  bypassSecurityTrustHtml: (value: string) => value,
+  bypassSecurityTrustStyle: (value: string) => value,
+  bypassSecurityTrustScript: (value: string) => value,
+  bypassSecurityTrustUrl: (value: string) => value,
+  bypassSecurityTrustResourceUrl: (value: string) => value,
+  sanitize: (context: any, value: any) => value,
+};
+
+let newsService = new NewsService(sanitizer);
+let patentService = new PatentsService();
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -298,8 +314,39 @@ export function app(lang: string): express.Express {
   });
 
   server.get('/api/server/search-index/status', async (req, res) => {
+    
     return res.json(searchFlag);
   });
+
+  server.get('/api/server/get-news', (req, res) => {
+    try {
+      return res.json(newsService.getAllNewsData());
+    } catch (error) {
+      console.error('Error during search indexing:', error);
+      return res.status(500).json({ error: 'Failed to retrieve news data' });
+    }
+  });
+
+  server.get('/api/server/get-reports', (req, res) => {
+    // const reportData = ReportService.getReportData();
+    // const reportData = reportServiceInstance.getReportsData();
+    try {
+      return res.json(reportData);
+    } catch (error) {
+      console.error('Error during search indexing:', error);
+      return res.status(500).json({ error: 'Failed to retrieve news data' });
+    }
+  });
+
+  server.get('/api/server/get-patents', (req, res) => {
+    try {
+      return res.json(patentService.getPatentsData());
+    } catch (error) {
+      console.error('Error during search indexing:', error);
+      return res.status(500).json({ error: 'Failed to retrieve news data' });
+    }
+  });
+
 
   //Used to return the results for searched term
   server.get('/api/search', (req, res) => {
@@ -307,6 +354,8 @@ export function app(lang: string): express.Express {
     if (!term) {
       return res.status(400).json({ error: 'Search term is required' });
     }
+
+    
 
     // console.log(req.originalUrl);
 

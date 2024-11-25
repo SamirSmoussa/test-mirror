@@ -223,7 +223,7 @@ export class DgaServiceDetailComponent implements OnInit {
 
   loadInitialDataLicense() {
     this.eService.getEservice().subscribe((data: any) => {
-      console.log(data);
+      // console.log(data);
       this.serviceData = data;
       this.filterServiceData();
       // this.makeRealHttpCall(); // Make the fake HTTP call
@@ -233,8 +233,8 @@ export class DgaServiceDetailComponent implements OnInit {
 
   updateServiceData(data: any) {
     this.service = data;
-    console.log(this.service.category);
-    console.log(this.service);
+    // console.log(this.service.category);
+    // console.log(this.service);
     this.service.serviceLink = this.transformServiceLink(
       this.service.serviceLink
     );

@@ -2624,6 +2624,59 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           تأتي هذه الخطوة تماشياً مع مستهدفات رؤية المملكة 2030 في تفعيل التعاون بين الجهات الحكومية، وتشجيع الإسهام في بناء مستقبل أخضر مستدام.
         </p>
       `,
+    },
+    {
+      id: 42,
+      shortTitle: 'Global Prize Winners Announced',
+      shortTitleAr: 'الإعلان عن الفائزين بالجائزة العالمية',
+      title: 'Winners of Global Prize for Innovation in Desalination Announced, “MiyahThon” Launched. In Presence of Deputy Governor of Makkah: 3rd "Innovation-Driven Water Sustainability" Conference Kicks Off Tomorrow in Jeddah',
+      titleAr: `الإعلان عن الفائزين بـ “جائزة الابتكار العالمية في تحلية المياه” وتدشين “مياهثون”
+      بحضور نائب أمير مكة المكرمة:
+      انطلاق النسخة الثالثة من “مؤتمر الابتكار في استدامة المياه” غداً في جدة.`,
+
+      imageUrl: '../../assets/images/news/news-42.webp',
+      location:
+        this.en == 'ar'
+          ? 'جدة - المملكة العربية السعودية'
+          : 'Jeddah - Saudi Arabia',
+      dateEn: 'November 24, 2024',
+      date: this.en == 'ar' ? '24 نوفمبر 2024' : 'November 24, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-42.webp',
+      content: `
+    <p>
+      Under the patronage of His Royal Highness Prince Saud bin Mishal bin Abdulaziz Al Saud, Deputy Governor of Makkah Region, and His Excellency the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen AlFadley, the 3rd Innovation-Driven Water Sustainability Conference will commence tomorrow (Monday) in Jeddah. Organized by the Saudi Water Authority, the event brings together over 480 experts and speakers from more than 20 countries and more than 40 leading organizations in the water sector, including renowned universities and institutions.
+    </p>
+    </br>
+    <p>
+      Over the course of three days, the conference will feature the discussion of more than 180 research papers, shedding light on the latest innovations and sustainable solutions for water resource management. The opening ceremony will also include the announcement of the winners of the second edition of the Global Prize for Innovation in Desalination, honoring winning projects, sponsoring companies, and innovators in the water sector for their contributions to economic, social, or technological advancements that enhance quality of life and promote sustainability.
+    </p>
+    </br>
+    <p>
+      The conference will also host the launch of an accompanying exhibition showcasing innovative projects and the latest technologies in water desalination, treatment, and recycling. For the first time, the event will feature the launch of MiyahThon, a water innovation hackathon organized by the Saudi Water Innovation Center, under the sponsorship of the Saudi Water Authority and its research arm, the Water Technologies Innovation Institute and Research Advancements, in collaboration with several representatives from the public and private sectors in Saudi Arabia.
+    </p>
+    </br>
+    <p>
+      The conference is expected to produce recommendations that promote innovation in water resource management, address sustainability challenges, and reaffirm Saudi Arabia’s leading position in the global water sector. This aligns with the goals of Saudi Vision 2030. Through this conference, the Saudi Water Authority aims to highlight the transformative impact of innovation in driving sustainable growth and to underscore the Kingdom’s commitment to sustainability as a fundamental pillar of its vision across all sectors.
+    </p>
+  `,
+      contentAr: `
+    <p>
+      بحضور صاحب السمو الملكي الأمير سعود بن مشعل بن عبدالعزيز آل سعود، نائب أمير منطقة مكة المكرمة، ومعالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، تنطلق غداً (الاثنين) في جدة أعمال النسخة الثالثة من مؤتمر الابتكار في استدامة المياه، الذي تنظمه الهيئة السعودية للمياه بمشاركة أكثر من 480 خبيراً ومتحدثاً من أكثر من 20 دولة، وأكثر من 40 جهة رائدة في قطاع المياه بينها منظمات وجامعات مرموقة.
+    </p>
+    </br>
+    <p>
+      يناقش المؤتمر على مدار ثلاثة أيام أكثر من 180 ورقة علمية تسلط الضوء على أحدث الابتكارات والحلول المستدامة لإدارة الموارد المائية، كما يشهد حفل الافتتاح الإعلان عن الفائزين بجائزة الابتكار العالمية في تحلية المياه بنسختها الثانية، التي تقدم لها أكثر من 540 مشاركً من 140جامعة ومركز مثلوا 56 دولة، يتنافسون في 6 مسارات، كما سيتم تكريم أصحاب المشاريع الفائزة والشركات الراعية للجائزة، بالإضافة إلى مجموعة من المبتكرين العاملين في قطاع المياه تقديراً لجهودهم وأدوارهم في تحقيق قيمة مضافة اقتصاديًا أو اجتماعيًا أو تقنيًا، تساهم في تحسين جودة الحياة وتعزيز الاستدامة.
+    </p>
+    </br>
+    <p>
+      ويواكب المؤتمر تدشين المعرض المصاحب الذي يعرض المشاريع المبتكرة وأحدث التقنيات في مجالات تحلية المياه، معالجة المياه، وإعادة تدويرها، وسيشهد ولأول مرة إطلاق هاكاثون المياه “مياهثون”، الذي ينظمه مركز الابتكار السعودي لتقنيات المياه، برعاية الهيئة السعودية للمياه وذراعها البحثي معهد ابتكار تقنيات المياه والأبحاث المتقدمة، بالشراكة مع عدد من ممثلي القطاعين الحكومي والخاص في المملكة.
+    </p>
+    </br>
+    <p>
+      ويتوقع أن يخرج المؤتمر بتوصيات تعزز الابتكار في إدارة الموارد المائية، وتساهم في مواجهة تحديات الاستدامة، وتؤكد مكانة المملكة العربية السعودية الرائدة في قطاع المياه عالمياً، بما ينسجم مع رؤية السعودية 2030، حيث تتطلع الهيئة السعودية للمياه، من خلال تنظيمها لهذا المؤتمر، إلى مشاركة الأثر الذي يصنعه الابتكار في تعزيز النمو المستدام، وإبراز التزام المملكة بتحقيق الاستدامة وأهميتها كركيزة أساسية لرؤيتها في القطاعات كافة.
+    </p>
+  `,
     }
 
 
@@ -2673,5 +2726,9 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     // Create a copy of the newsItems array, sort by date
     const sortedNews = [...this.newsItems].sort(this.compareDates);
     return of(sortedNews);
+  }
+
+  getAllNewsData(): NewsItem[] {
+    return this.newsItems;
   }
 }
