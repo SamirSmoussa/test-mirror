@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: SWA-PRODUCTION
+    runs-on: SWA-V18-PRODUCTION
 
     env:
       DEST_DIR: "C:\\SWA PRD"
