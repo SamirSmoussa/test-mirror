@@ -2685,7 +2685,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       title: "In Presence of Deputy Governor of Makkah.. Innovation- Driven Water Sustainability Conference Kicks Off: Winners of Global Prize for Innovation in Desalination Announced and “MiyahThon” Launched",
       titleAr: `بحضور نائب أمير مكة المكرمة..
     انطلاق مؤتمر الابتكار في استدامة المياه بجدة وإعلان الفائزين بـ “جائزة الابتكار” وتدشين هاكاثون المياه “مياهثون”`,
-      imageUrl: '../../assets/images/news/news-43.webp',
+      imageUrl: '../../assets/images/news/news-43.jpeg',
       location:
         this.en == 'ar'
           ? 'جدة - المملكة العربية السعودية'
@@ -2693,7 +2693,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       dateEn: 'November 25, 2024',
       date: this.en == 'ar' ? '25 نوفمبر 2024' : 'November 25, 2024',
       readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
-      contentImageUrl: '../../assets/images/news/news-43.webp',
+      contentImageUrl: '../../assets/images/news/news-43.jpeg',
       content: `
     <p>
       With the attendance of His Royal Highness Prince Saud bin Mishal bin Abdulaziz, Deputy Governor of Makkah Region, and His Excellency the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen AlFadley, the 3rd Innovation-Driven Water Sustainability Conference will commence tomorrow (Monday) in Jeddah. Organized by the Saudi Water Authority, the conference features over 480 experts and speakers, including leading scientists and innovators from 20 countries.
