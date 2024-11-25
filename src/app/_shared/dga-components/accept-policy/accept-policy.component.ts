@@ -19,7 +19,9 @@ export class AcceptPolicyComponent {
 
   ngOnInit() {
     if (this.isBrowser) {
-      this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
+      setTimeout(() => {
+        this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
+      }, 10000);
     }
   }
 
