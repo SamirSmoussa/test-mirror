@@ -41,6 +41,7 @@ import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
 import { TamkeenComponent } from './tamkeen/tamkeen.component';
+import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -49,6 +50,8 @@ export const routes: Routes = [
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },
   { path: 'news', component: DgaAllNewsComponent },
+  { path: 'all-news', component: DgaAllNewsWithoutPaginationComponent },
+
   // { path: 'login', component: LoginComponent },
   // { path: 'regulations', component: RegulationsComponent },
   // { path: 'licenses', component: LicensesComponent },
