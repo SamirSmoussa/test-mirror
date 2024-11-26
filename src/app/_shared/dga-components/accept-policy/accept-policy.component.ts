@@ -21,7 +21,7 @@ export class AcceptPolicyComponent {
     if (this.isBrowser) {
       setTimeout(() => {
         this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
-      }, 3000);
+      }, 5000);
     }
   }
 
