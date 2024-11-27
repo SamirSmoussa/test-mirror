@@ -42,6 +42,10 @@ import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event
 import { SearchResultsComponent } from './search-results/search-results.component';
 import { TamkeenComponent } from './tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pagination/dga-all-news-without-pagination.component';
+import { ComponentsListComponent } from './components-list/components-list.component';
+import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
+import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
+import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -92,15 +96,12 @@ export const routes: Routes = [
     path: 'inquiry-complaints',
     component: DgaComplaintComponent,
   },
-  // // { path: 'verify-license/:id', component: LicenseVerificationComponent },
-  // { path: 'licensed-entities', component: LicensedEntitiesComponent },
-  // // { path: 'licensed-entities/:id', component: EntityDetailsComponent },
-  // { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
+  { path: 'licensed-entities', component: LicensedEntitiesComponent },
+  // { path: 'licensed-entities/:id', component: EntityDetailsComponent },
+  { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
 
-  // { path: 'components', component: ComponentsListComponent },
-  // { path: 'services/licenses/request', component: LicenseRequestFormComponent },
-  // { path: 'board-of-directors', component: BoardOfDirectorsComponent },
-  // { path: 'board-of-directors', component: BoardOfDirectorsV2Component },
+  { path: 'components', component: ComponentsListComponent },
+  { path: 'services/licenses/request', component: LicenseRequestFormComponent },
   { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
   // { path: 'faq', component: FAQComponent },
