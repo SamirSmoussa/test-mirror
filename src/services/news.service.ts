@@ -2863,7 +2863,87 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وتتواصل غداً أعمال المؤتمر بجلسات علمية وأوراق عمل، تتناول الطاقة المتجددة، ومسرعات الابتكار، ونقل وتخزين المياه، بمشاركة نخبة أخرى من الخبراء والباحثين.
         </p>
       `
+    },
+    {
+      id: 45,
+      shortTitle: 'Innovation-Driven Water Sustainability Conference Concludes in Jeddah, Highlighting Global Expertise and Collaboration',
+      shortTitleAr: 'مؤتمر الابتكار في استدامة المياه يختتم أعماله في جدة وسط حضور بارز ومشاركات دولية',
+      title: 'Innovation-Driven Water Sustainability Conference Concludes in Jeddah, Highlighting Global Expertise and Collaboration',
+      titleAr: 'مؤتمر الابتكار في استدامة المياه يختتم أعماله في جدة وسط حضور بارز ومشاركات دولية',
+      imageUrl: '../../assets/images/news/news-45.webp', // Update with actual image URL
+      location: this.en == 'ar' ? 'جدة - المملكة العربية السعودية' : 'Jeddah - Saudi Arabia',
+      dateEn: 'November 27, 2024',
+      date: this.en == 'ar' ? '27 نوفمبر 2024' : 'November 27, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-45.webp', // Update with actual image URL
+      content: `
+        <p>
+          The 3rd Innovation-Driven Water Sustainability Conference concluded today (Wednesday) in Jeddah after three days of intensive discussions and panel sessions. The conference focused on fostering innovation to address water challenges, enabling sustainability, and exploring the future of the water industry amid the Fourth Industrial Revolution. The event brought together over 480 experts and speakers from 20 countries.
+        </p>
+        </br>
+        <p>
+          The final day featured four main sessions covering diverse topics. The first session, titled “CEO Insights on Sustainable Reuse and Resource Management,” included participants sharing their achievements and best practices in promoting sustainable water management.
+        </p>
+        </br>
+        <p>
+          The second session focused on emerging innovations to reduce contaminants threatening water quality, such as microplastics and industrial chemicals. Participants presented innovative solutions for monitoring and addressing these challenges.
+        </p>
+        </br>
+        <p>
+          The third session, titled “Innovation Accelerating Water Innovation: Venturing Models for Growth and Impact in Saudi Arabia,” brought together researchers, inventors, and government officials to discuss transforming ideas into practical solutions.
+        </p>
+        </br>
+        <p>
+          The final session discussed the latest innovations in improving water transportation efficiency and storage technologies. Titled “Adapting to Change: Next-Gen Infrastructure Solutions for Water's Unpredictable Future,” it featured experts presenting new technologies and strategies to address challenges like fluctuating demand, declining water quality during storage, and water loss during transportation.
+        </p>
+        </br>
+        <p>
+          The closing day also included two keynote speeches. Dr. Ibrahim Al-Harbi, a consultant in pediatrics, hematology, and oncology, highlighted the close relationship between water quality and public health. Meanwhile, Adel AbouJaoude, Global Director at Jacobs Water Conveyance and Storage, explored how innovation is transforming water transport and storage systems, emphasizing strategies that ensure sustainable water management.
+        </p>
+        </br>
+        <p>
+          The third and final day of the conference also featured four research papers offering scientific and practical recommendations. These were presented by Dr. Wenhai Chu, Mr. Troy Yu Tao, Eng. Youngwook, and Dr. Abdulrahman Magdy.
+        </p>
+        </br>
+        <p>
+          The conference concluded with an awards ceremony honoring distinguished individuals in the water sector, as well as recognizing participating sponsors and the winning teams of “MiyahThon.”
+        </p>
+      `,
+      contentAr: `
+        <p>
+          اختتم مؤتمر الابتكار في استدامة المياه أعمال نسخته الثالثة في جدة اليوم (الأربعاء)، بعد ثلاثة أيام من النقاشات المكثفة والجلسات الحوارية التي ركزت على تعزيز الابتكار وتعزيز ممكنات الاستدامة واستشراف مستقبل صناعة المياه في ظل الثورة الصناعية الرابعة، وذلك بمشاركة أكثر من 480 خبيرًا ومتحدثًا من 20 دولة.
+        </p>
+        </br>
+        <p>
+          شهد اليوم الأخير 4 جلسات رئيسية تمحورت حول عدة موضوعات منوعة، ناقشت الأولى “رؤية الرؤساء التنفيذيين حول إعادة استخدام المياه وإدارة الموارد المائية بطرق مستدامة.” وعرض المشاركون خلالها تجاربهم الناجحة لدعم الإدارة المستدامة للموارد المائية.
+        </p>
+        </br>
+        <p>
+          بينما استعرضت الجلسة الثانية "الابتكارات الناشئة للحد من الملوثات التي تهدد جودة المياه"، مثل المواد البلاستيكية الدقيقة والكيماويات الصناعية. قدّم المشاركون حلولًا مبتكرة لرصد ومعالجة هذه التحديات.
+        </p>
+        </br>
+        <p>
+          فيما جمعت الجلسة الثالثة، والتي جاءت بعنوان “مسرعات الابتكار في قطاع المياه: نمو الابتكارات وأثرها في المملكة العربية السعودية”، باحثين ومخترعين ومسؤولين حكوميين لمناقشة تحويل الأفكار إلى حلول عملية.
+        </p>
+        </br>
+        <p>
+          واختتمت الجلسات بمناقشة أحدث الابتكارات في تحسين كفاءة نقل المياه وتقنيات التخزين، في جلسة "التكيف مع التغيير: الحلول المستقبلية للبنية التحتية لنقل وتخزين المياه" ، استعرض فيها خبراء التقنيات والاستراتيجيات الجديدة للتحديات المتمثلة في الطلب المتغير ونقص جودة المياه عند التخزين وكمية المياه المفقودة أثناء النقل.
+        </p>
+        </br>
+        <p>
+          وتخلل اليوم الختامي كلمتان رئيسيتان؛ حيث ألقى استشاري طب الأطفال وطب أمراض الدم والأورام الدكتور إبراهيم الحربي الضوء على العلاقة الوثيقة بين جودة المياه والصحة العامة، فيما سلط المدير الإقليمي في شركة نقل وتخزين المياه “جاكوس”، عادل أبو جودة، الضوء على كيفية قيام الابتكار بتحويل أنظمة نقل وتخزين المياه، مع التركيز على الاستراتيجيات التي تضمن إدارة المياه المستدامة.
+        </p>
+        </br>
+        <p>
+          شهد المؤتمر في يومه الثالث والأخير 4 أوراق عمل تضمنت توصيات علمية وعملية، قدمها كل من الدكتور وينهاي تشو، والسيد تروي يوتاو، والمهندس يونغ ووك، والدكتور عبدالرحمن مجدي.
+        </p>
+        </br>
+        <p>
+          وجري في ختام المؤتمر تكريم عدد من المتميزين في قطاع المياه، إضافة إلى تكريم الرعاة المشاركين في رعاية المؤتمر، والفرق الفائزة في (مياهثون).
+        </p>
+      `
     }
+
 
 
 
