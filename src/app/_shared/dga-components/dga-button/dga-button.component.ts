@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   standalone: true,
-  imports: [CommonModule,
-  ],
+  imports: [CommonModule, FormsModule],
   selector: 'app-dga-button',
   templateUrl: './dga-button.component.html',
   styleUrls: ['./dga-button.component.scss']
