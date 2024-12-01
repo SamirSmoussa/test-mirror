@@ -116,6 +116,12 @@ export const menuItems: MenuItem[] = [
             url: 'https://www.swcc.gov.sa/ar',
             external: true,
           },
+          {
+            title: 'الجهات المرخصة',
+            titleEn: 'Licensed Entities',
+            url: '/licensed-entities',
+            external: false,
+          },
         ],
       },
     ],

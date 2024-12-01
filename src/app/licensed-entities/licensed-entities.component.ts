@@ -7,10 +7,12 @@ import { environment } from '../../../src/environments/environment';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { CommonModule } from '@angular/common';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { SaudiCitiesService } from '../_shared/_services/saudi-cities.service';
+import { map } from 'rxjs';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent,],
   selector: 'app-licensed-entities',
   template: `
     <app-dga-page-container
@@ -54,7 +56,7 @@ import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-co
               {{ language == 'en' ? '#' : 'رقم' }}
             </div>
             <div class="p-2 md:p-3 w-[25%] min-w-[120px]">
-              {{ language == 'en' ? 'Entity Name' : 'اسم المنشأة' }}
+              {{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}
             </div>
             <!-- <div class="p-2 md:p-3 w-[10%] min-w-[80px]">
               {{ language == 'en' ? 'Entity No.' : 'رقم المنشأة' }}
@@ -132,7 +134,12 @@ import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-co
               </div>
             </div>
             <div class="p-2 md:p-3 w-[15%] min-w-[60px] my-auto">
-              {{ entity.headOfficeAddress || 'N/A' }}
+            {{
+                    language == 'ar'
+                      ? entity.headOfficeAddress ||'غير محدد'
+                      : entity.headOfficeAddressEn || 'N/A'
+                  }}
+
             </div>
             <div dir="ltr" class=" p-2 md:p-3  min-w-[60px] my-auto">
               <a
@@ -169,18 +176,20 @@ export class LicensedEntitiesComponent implements OnInit {
   language: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Home', ar: 'الرئيسية' }, link: { path: '/home' } },
-  ];
-  pageName: ILocalizedItem = { en: 'Licensed Entities', ar: 'المنشآت المرخصة' };
+    { title: { en: 'Affiliated Entities', ar: 'الجهات التابعة' } }];
+
+  pageName: ILocalizedItem = { en: 'Licensed Entities', ar: 'الجهات المرخصة' };
   keywords: ILocalizedItem = {
     en: 'Licensed Entities, Saudi Water Authority, SWA, Water Licensing',
-    ar: 'المنشآت المرخصة, الهيئة السعودية للمياه, SWA, تراخيص المياه',
+    ar: 'الجهات المرخصة, الهيئة السعودية للمياه, SWA, تراخيص المياه',
   };
   description: ILocalizedItem = {
     en: 'Explore licensed entities managed by the Saudi Water Authority. Access detailed information about water licensing and regulations.',
-    ar: 'استكشف المنشآت المرخصة التي تديرها الهيئة السعودية للمياه. احصل على معلومات تفصيلية حول تراخيص المياه والتنظيمات.',
+    ar: 'استكشف الجهات المرخصة التي تديرها الهيئة السعودية للمياه. احصل على معلومات تفصيلية حول تراخيص المياه والتنظيمات.',
   };
 
-  constructor(private http: HttpClient, private router: Router, private metaService: MetaTagsService,
+  city = this.SaudiCities.getAllCities();
+  constructor(private http: HttpClient, private router: Router, private metaService: MetaTagsService, private SaudiCities: SaudiCitiesService
   ) { }
 
   ngOnInit(): void {
@@ -191,25 +200,40 @@ export class LicensedEntitiesComponent implements OnInit {
       this.keywords,
       this.language
     );
+    console.log(this.city);
   }
 
   fetchEntities(): void {
-    let apiUrl = environment.apiUrl;
+    const apiUrl = environment.apiUrl;
     this.loading = true;
-    this.http.get<any[]>(`${apiUrl}/api/companies/public`).subscribe(
+
+    this.http.get<any[]>(`${apiUrl}/api/companies/public`).pipe(
+      map((data) => {
+        return data.map((item) => {
+          const matchingCity = this.city.find((city) => item.headOfficeAddress.includes(city.nameAr));
+          if (matchingCity) {
+            return { ...item, headOfficeAddressEn: matchingCity.nameEn };
+          }
+          if (item.headOfficeAddress == 'غير محدد') {
+            return { ...item, headOfficeAddressEn: 'N/A' };
+          }
+          return item;
+        });
+      })
+    ).subscribe(
       (data) => {
-        this.entities = data;
-        this.loading = false;
+        this.entities = data; // Assign the transformed data
+        console.log(this.entities); // Debugging output
+        this.loading = false; // Stop loading
       },
       (error) => {
-        this.error =
-          this.language == 'en'
-            ? 'Failed to load entities. Please try again later.'
-            : 'فشل في تحميل المنشآت. يرجى المحاولة مرة أخرى لاحقًا.';
-        this.loading = false;
+        this.error = error.message; // Capture the error message
+        console.error('Error fetching entities:', error); // Log the error
+        this.loading = false; // Stop loading
       }
     );
   }
+
 
   getArabicStatus(status: string): string {
     const statusMap: { [key: string]: string } = {
