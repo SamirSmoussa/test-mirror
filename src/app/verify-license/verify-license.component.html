@@ -103,8 +103,7 @@
       </div>
     </div>
 
-    <div *ngIf="companyDetails?.licenses?.length > 0 && companyDetails?.productionPlants.length > 0"
-      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md ">
+    <div *ngIf=" companyDetails?.productionPlants.length > 0" class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md ">
 
 
       <h2
@@ -256,7 +255,6 @@
 
     <!-- عرض محطات المعالجة -->
     <div *ngIf="
-        companyDetails?.licenses?.length > 0 &&
         companyDetails?.treatmentPlants?.length > 0
       " class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto">
 
@@ -336,7 +334,7 @@
 
     <!-- عرض توزيع المياه المعالجة -->
     <div *ngIf="
-        companyDetails?.licenses?.length > 0 &&
+
         companyDetails?.distributionNetworks?.length > 0
       " class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto">
 

@@ -41,23 +41,23 @@ export class EventSectionComponent implements OnInit, OnDestroy {
   deadline = new Date('2024-11-25T12:30:00+03:00'); // 25 November 2024, Saudi time (UTC+3)
 
   event = [
-    {
-      title: 'Innovation in Water Sustainability Conference',
-      description:
-        'We are pleased to invite you to attend the Innovation in Water Sustainability Conference with wide international participation of academics and innovators.',
-      titleAr: 'مؤتمر الابتكار في استدامة المياه',
-      descriptionAr:
-        'يسعدنا دعوتكم لحضور مؤتمر الابتكار في استدامة المياه بحضور دولي واسع للأكاديميين والمبتكرين.',
-      img: '',
-      date: '25-27 November 2024',
-      dateAr: '25-27 نوفمبر 2024',
-      location: 'Jeddah - The Ritz-Carlton',
-      locationAr: 'جدة - الريتز كارلتون',
-      link: 'https://idwsc.com',
-      internal: false,
-      theme: 'bg-[#104631]',
-      btn: 'bg-white/20 hover:bg-white hover:text-[#104631] transition-all ease-in-out duration-300',
-    },
+    // {
+    //   title: 'Innovation in Water Sustainability Conference',
+    //   description:
+    //     'We are pleased to invite you to attend the Innovation in Water Sustainability Conference with wide international participation of academics and innovators.',
+    //   titleAr: 'مؤتمر الابتكار في استدامة المياه',
+    //   descriptionAr:
+    //     'يسعدنا دعوتكم لحضور مؤتمر الابتكار في استدامة المياه بحضور دولي واسع للأكاديميين والمبتكرين.',
+    //   img: '',
+    //   date: '25-27 November 2024',
+    //   dateAr: '25-27 نوفمبر 2024',
+    //   location: 'Jeddah - The Ritz-Carlton',
+    //   locationAr: 'جدة - الريتز كارلتون',
+    //   link: 'https://idwsc.com',
+    //   internal: false,
+    //   theme: 'bg-[#104631]',
+    //   btn: 'bg-white/20 hover:bg-white hover:text-[#104631] transition-all ease-in-out duration-300',
+    // },
     {
       title: 'Water Research Community Event',
       description:

@@ -23,7 +23,8 @@
     <form
       [formGroup]="inquiryForm"
       (ngSubmit)="inquiryComplaint()"
-      class="flex flex-row justify-between items-end w-full px-4"
+      class="flex flex-row justify-between w-full px-4 gap-2" 
+      [ngClass]="(inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched) ? 'items-center' : 'items-end'"
     >
       <div class="flex flex-row gap-3">
         <app-text-input-modern-2
@@ -46,15 +47,15 @@
         >
         </app-text-input-modern-2>
       </div>
-      <button>
-        <app-dga-button
+      <!-- <button> -->
+        <app-dga-button [type]="'submit'"
           [disabled]="inquiryForm.invalid || isSending"
           [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
           [color]="
             'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
           "
-        ></app-dga-button>
-      </button>
+          ></app-dga-button>
+      <!-- </button> -->
     </form>
   </section>
   <section
