@@ -24,6 +24,7 @@ export class DgaSingleNewsComponent {
   en = $localize`:@@en:en`;
   isBrowser: boolean;
   urlWithoutLang = '';
+  imageUrl: SafeUrl | null = null;
 
 
   previousRoutes: IPreviousRoutes[] = [
@@ -52,14 +53,20 @@ export class DgaSingleNewsComponent {
   }
 
   ngOnInit() {
+    if(this.isBrowser){
     this.route.paramMap.subscribe((params) => {
       this.newsId = params.get('id');
       if (this.newsId) {
         const id = parseInt(this.newsId, 10);
         this.newsService.getNewsById(id).subscribe({
           next: (item) => {
+            // console.log(true);
+            // console.log(this.newsItem);
             this.showImage = true;
             this.newsItem = item;
+            if (item?.contentImageUrl) {
+              this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
+            }
             this.setMetaTagsNews();
             if (item) {
               this.pageName = { en: item.title, ar: item.titleAr };
@@ -72,6 +79,7 @@ export class DgaSingleNewsComponent {
         });
       }
     });
+  }
   }
 
   onImageLoad() {
