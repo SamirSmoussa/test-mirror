@@ -2946,9 +2946,9 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     {
       id: 46, // Incremented ID
       shortTitle: 'Saudi Water Sector Participates in COP16 to Showcase Efforts in Sustainability',
-      shortTitleAr: 'منظومة المياه تشارك في مؤتمر "COP16" لتعزيز استدامة الموارد الطبيعية',
+      shortTitleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
       title: 'Saudi Water Sector Participates in COP16 to Showcase the Kingdom’s Efforts in Sustainability and Combating Desertification',
-      titleAr: 'منظومة المياه تشارك في مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر "COP16"',
+      titleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
       imageUrl: '../../assets/images/news/news-46.webp', // Update with actual image URL
       location: this.en == 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
       dateEn: 'December 2, 2024',
