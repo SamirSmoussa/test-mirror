@@ -78,7 +78,7 @@
       crossorigin="anonymous"
     /> -->
     
-    <link
+    <!-- <link
     rel="preload"
     href="assets/fonts/IBMPlexSansArabic-Medium.ttf"
     as="font"
@@ -112,7 +112,7 @@ crossorigin="anonymous"
       as="font"
       type="font/ttf"
       crossorigin="anonymous"
-    />
+    /> -->
 
   <!-- Needed for Hero Text -->
   <link rel="preload" href="assets/fonts/IBMPlexSansArabic-SemiBold.ttf" as="font" type="font/ttf"
@@ -133,9 +133,28 @@ crossorigin="anonymous"
     /> -->
 
   <!-- Font Awesome styles -->
-  <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css" />
+  <!-- <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css" />
   <link rel="stylesheet" href="assets/fontawesome/css/brands.min.css" />
-  <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css" />
+  <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css" /> -->
+  <link
+  rel="stylesheet"
+  href="assets/fontawesome/css/fontawesome.min.css"
+  media="print" 
+  onload="this.media='all'"
+   />
+  <link 
+  rel="stylesheet" 
+  href="assets/fontawesome/css/brands.min.css" 
+  media="print" 
+  onload="this.media='all'"
+  />
+  <link 
+  rel="stylesheet" 
+  href="assets/fontawesome/css/solid.min.css" 
+  media="print" 
+  onload="this.media='all'"
+  />
+
 
   <!-- <meta name="description" content="الهيئة السعودية للمياه" /> -->
 
@@ -146,8 +165,8 @@ crossorigin="anonymous"
 
     @font-face {
       font-family: "IBM-Plex-Sans-Arabic";
-      src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
-      font-weight: 400;
+      src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+      font-weight: 600;
       font-style: normal;
       font-display: swap;
     }
@@ -156,6 +175,14 @@ crossorigin="anonymous"
       font-family: "IBM-Plex-Sans-Arabic";
       src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");
       font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "IBM-Plex-Sans-Arabic";
+      src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+      font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
@@ -184,13 +211,6 @@ crossorigin="anonymous"
       font-display: swap;
     }
 
-    @font-face {
-      font-family: "IBM-Plex-Sans-Arabic";
-      src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
 
     @font-face {
       font-family: "IBM-Plex-Sans-Arabic";
@@ -201,7 +221,7 @@ crossorigin="anonymous"
     }
 
     body {
-      font-family: "IBM-Plex-Sans-Arabic", sans-serif;
+      font-family: 'IBM-Plex-Sans-Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Scheherazade', 'Al Bayan', 'Geeza Pro', sans-serif;
     }
   </style>
 </head>
@@ -210,13 +230,14 @@ crossorigin="anonymous"
 <body>
   <app-root></app-root>
 
-  <script src="https://cdn.botpress.cloud/webchat/v2.1/inject.js"></script>
 
   <style>
     body .uwy {
       position: relative !important;
     }
   </style>
+
+<script src="https://cdn.botpress.cloud/webchat/v2.1/inject.js" defer></script>
 </body>
 
 </html>
