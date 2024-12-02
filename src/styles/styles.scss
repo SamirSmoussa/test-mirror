@@ -15,6 +15,13 @@
     letter-spacing: -0.02em !important;
   }
 
+  .dga-text-xl-title {
+    font-size: 57px !important;
+    font-weight: 600 !important;
+    line-height: 72px !important;
+    letter-spacing: -0.02em !important;
+  }
+
   .dga-text-xl-mobile {
     font-size: 36px !important;
     line-height: 48px !important;
@@ -187,7 +194,7 @@ html {
 
 body {
   color: var(--dga-black-btn-color);
-  font-family: "IBM-Plex-Sans-Arabic" !important;
+  font-family: 'IBM-Plex-Sans-Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Scheherazade', 'Al Bayan', 'Geeza Pro', sans-serif !important;
   overflow-x: hidden !important;
   // letter-spacing: -0.2px;
   p {

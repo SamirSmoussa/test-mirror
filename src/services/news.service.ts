@@ -2942,7 +2942,63 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وجري في ختام المؤتمر تكريم عدد من المتميزين في قطاع المياه، إضافة إلى تكريم الرعاة المشاركين في رعاية المؤتمر، والفرق الفائزة في (مياهثون).
         </p>
       `
+    },
+    {
+      id: 46, // Incremented ID
+      shortTitle: 'Saudi Water Sector Participates in COP16 to Showcase Efforts in Sustainability',
+      shortTitleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
+      title: 'Saudi Water Sector Participates in COP16 to Showcase the Kingdom’s Efforts in Sustainability and Combating Desertification',
+      titleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
+      imageUrl: '../../assets/images/news/news-46.webp', // Update with actual image URL
+      location: this.en == 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 2, 2024',
+      date: this.en == 'ar' ? '2 ديسمبر 2024' : 'December 2, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-46.webp', // Update with actual image URL
+      content: `
+        <p>
+          The Saudi Water Sector is participating in the sixteenth session of the Conference of the Parties (COP16) of the United Nations Convention to Combat Desertification (UNCCD), hosted in Riyadh from December 2 to 13, 2024. This participation reflects the Kingdom’s commitment to enhancing the sustainability of natural resources and supporting the goals of Saudi Vision 2030 in achieving water security and environmental preservation.
+        </p>
+        </br>
+        <p>
+          Throughout the conference and its accompanying exhibition, the Saudi Water Sector will highlight its groundbreaking initiatives to tackle water scarcity and mitigate the effects of desertification. These initiatives include cutting-edge innovations in integrated water resource management, advanced water treatment technologies, enhancements in water supply chains, and creative strategies to minimize water wastage. Additionally, the sector will feature programs focused on modern irrigation techniques, water treatment, and reuse, emphasizing its commitment to environmental sustainability and ensuring food security.
+        </p>
+        </br>
+        <p>
+          The participation of the Saudi Water Sector in COP16 underscores its pivotal role in supporting national efforts to address climate and environmental challenges. This aligns with the directives of the Saudi government to unify national and international efforts in tackling global environmental challenges while presenting a leading model in preserving and ensuring the sustainability of natural resources for future generations.
+        </p>
+        </br>
+        <p>
+          By sharing studies and success stories on sustainable water use, applying circular economy principles, transitioning to clean energy, and launching innovative initiatives to combat water scarcity and mitigate desertification impacts, the Saudi Water Sector aims to highlight its leadership and commitment.
+        </p>
+        </br>
+        <p>
+          It is worth noting that COP16 serves as a unique global platform for Saudi Arabia to reaffirm its leadership in addressing environmental challenges. As the first event of its kind in the Middle East and North Africa region, it brings together leaders and experts from 197 countries, solidifying the Kingdom’s position as a global pioneer in environmental sustainability.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          تشارك منظومة المياه في المملكة العربية السعودية في مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر "COP16"، الذي تستضيفه الرياض في الفترة من 2 إلى 13 ديسمبر 2024م، حيث تأتي هذه المشاركة في إطار التزام المملكة بتعزيز استدامة الموارد الطبيعية، ودعم أهداف رؤية السعودية 2030 في تحقيق الأمن المائي والمحافظة على البيئة.
+        </p>
+        </br>
+        <p>
+          وتستعرض الجهات في منظومة المياه، خلال المؤتمر والمعرض المصاحب، جهودها الرائدة في مواجهة تحديات شح المياه وتأثيرات التصحر، من خلال الابتكار وتقنيات الإدارة المتكاملة للموارد المائية، كما تسلط الضوء على مشاريعها المتقدمة، مثل تطوير تقنيات معالجة المياه، وتحسين سلاسل الإمداد المائي، وتنفيذ استراتيجيات مبتكرة لخفض الهدر المائي، كما تستعرض برامجها في تقنيات الري الحديثة ومعالجة المياه، وإعادة استخدامها، بما يعزز الاستدامة البيئية ويحقق الأمن الغذائي.
+        </p>
+        </br>
+        <p>
+          وتأتي مشاركة منظومة المياه في “COP16” تأكيدًا للدور المحوري الذي تضطلع به قطاعاتها كافة، لدعم الجهود الوطنية لمواجهة التحديات المناخية والبيئية، امتثالًا لتوجيهات حكومة المملكة العربية السعودية بتوحيد الجهود الوطنية والدولية للتصدي للتحديات البيئية العالمية، وتقديم نموذج رائد ومتميز يُحتذى به في الحفاظ على الموارد الطبيعية وضمان استدامتها للأجيال القادمة.
+        </p>
+        </br>
+        <p>
+          عبر تقديم دراسات وقصص نجاح حول الاستخدام المستدام للمياه، وتطبيق مفهوم الاقتصاد الدائري، والتحول إلى الطاقة النظيفة، وإطلاق مبادرات مبتكرة لمواجهة شح المياه والحد من تأثيرات التصحر.
+        </p>
+        </br>
+        <p>
+          يذكر أن مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر (كوب16) في نسخته الحالية، يعدُّ منصة عالمية فريدة للمملكة العربية السعودية لتأكيد ريادتها في مواجهة التحديات البيئية. والأول من نوعه في منطقة الشرق الأوسط وشمال إفريقيا، حيث يجمع قادة وخبراء من 197 دولة.
+        </p>
+      `
     }
+
 
 
 
