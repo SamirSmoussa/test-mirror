@@ -197,6 +197,41 @@
 </section>
 
 
+
+
+
+<!-- agenda -->
+
+<section class="relative bg-white w-full">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-16" data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+
+    <h2
+      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+      {{en == 'en' ?
+      'Agenda': 'الاجندة'}}
+    </h2>
+
+    <p class="w-full md:w-[70%] mb-7 dga-text-title-desc text-[var(--dga-black-text-color)]">
+      {{ en == 'en'
+      ? 'Dive into the detailed agenda for the Water Research Community Event, featuring groundbreaking discussions,
+      innovative sessions, and collaborative opportunities aimed at addressing global water challenges.'
+      : 'اطلع على جدول مجتمع أبحاث المياه، الذي يتضمن مناقشات رائدة، جلسات مبتكرة، وفرصًا للتعاون لمعالجة
+      التحديات المائية العالمية.' }}
+    </p>
+
+
+    <!-- Image Section -->
+    <div class="flex justify-center items-center">
+      <img [src]="'../../assets/images/event/agenda-' + (en === 'en' ? 'en' : 'ar') + '.png'" alt="Agenda"
+        class="rounded-lg shadow-lg w-full" />
+
+    </div>
+  </div>
+</section>
+
+
+
 <section class="relative bg-[var(--gray-bg-color)] w-full">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
     data-aos-easing="ease-in-out">
