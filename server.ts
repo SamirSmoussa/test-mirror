@@ -533,7 +533,7 @@ export function app(lang: string): express.Express {
     commonEngine
       .render({
         bootstrap,
-        inlineCriticalCss: false, // Disable inline critical CSS  50% -> Unmatched selector: %
+        // inlineCriticalCss: false, // Disable inline critical CSS  50% -> Unmatched selector: %
         documentFilePath: indexHtml,
         // url: fullUrl,
         url: req.url,
