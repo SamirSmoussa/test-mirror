@@ -1,5 +1,5 @@
 <div
-  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white hover:border-[#161b26] border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
+  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
 
   <!-- icon -->
   <!-- <div *ngIf="icon"
@@ -16,8 +16,8 @@
 
       <div *ngFor="let beneficiary of en == 'en'? data.beneficiaries: data.beneficiariesAr  ; let i = index"
         class="flex items-center justify-center px-2 py-1 border rounded"
-        [ngClass]="data.beneficiaries[i] == 'Public sector and private sector' ? 'bg-[#1849A9]/10 text-[#1849A9] border-[#1849A9]/50 ' : 'bg-[#93370D]/10 text-[#93370D] border-[#93370D]/50'">
-        <span class="text-xs text-brown-700">{{beneficiary}}</span>
+        [ngClass]="data.beneficiaries[i] == 'Public sector and private sector' ? 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF] ' : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
+        <span class="text-xs font-medium ">{{beneficiary}}</span>
       </div>
 
     </div>

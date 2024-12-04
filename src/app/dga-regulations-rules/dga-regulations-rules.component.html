@@ -36,7 +36,7 @@
             <!-- Mobile View -->
             <div class="block h-auto md:hidden">
               <div *ngFor="let rule of paginatedRules; let i = index"
-                class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white hover:border-[#161b26] dga-shadow-sm  p-4">
+                class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm  p-4">
                 <div class="mb-4">
                   <p class="">
                     {{ language == "en" ? rule.TitleEn : rule.TitleAr }}
@@ -45,7 +45,7 @@
                 <div class="mb-4">
 
                   <span class="border py-1 px-2 rounded text-sm relative"
-                    [ngClass]="rule.categoryAr == 'القرارات' ? 'text-[var(--dga-green-text-color-darker)] bg-[var(--dga-green-light-bg-color)] border-[#ABEFC6]' : 'text-[#4D5761] bg-[#F3F4F6] border-[#E5E7EB]'">
+                    [ngClass]="rule.categoryAr == 'القرارات' ? 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]' : 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]'">
                     {{ language == "en" ? rule.categoryEn : rule.categoryAr }}
                   </span>
                 </div>
@@ -83,7 +83,7 @@
                     </td>
                     <td class="px-4 py-2">
                       <span class="border py-1 px-2 rounded text-sm relative"
-                        [ngClass]="rule.categoryAr == 'القرارات' ? 'text-[var(--dga-green-text-color-darker)] bg-[var(--dga-green-light-bg-color)] border-[#ABEFC6]' : 'text-[#4D5761] bg-[#F3F4F6] border-[#E5E7EB]'">
+                        [ngClass]="rule.categoryAr == 'القرارات' ? 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]' : 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]'">
                         {{ language == "en" ? rule.categoryEn : rule.categoryAr }}
                       </span>
                     </td>

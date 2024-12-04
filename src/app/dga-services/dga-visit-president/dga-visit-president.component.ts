@@ -80,7 +80,7 @@ export class DgaVisitComponent implements OnInit {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     { title: { en: 'Contact Us', ar: ' تواصل معنا' } },
-    { title: { en: 'Contact the President', ar: 'تواصل مع معالي الرئيس' } },
+    { title: { en: 'Contact the President', ar: 'تواصل مع معالي الرئيس' }, link: { path: '/request-visit' } },
   ];
 
   pageName: ILocalizedItem = {
