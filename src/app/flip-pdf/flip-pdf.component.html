@@ -1,0 +1,18 @@
+<div class="flip-book-container">
+    <div class="controls">
+      <button (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+    
+    <div class="book-viewport">
+      <div class="container" #container>
+        <div class="page left" *ngIf="currentPage > 1">
+          <canvas #leftCanvas></canvas>
+        </div>
+        <div class="page right">
+          <canvas #rightCanvas></canvas>
+        </div>
+      </div>
+    </div>
+  </div>

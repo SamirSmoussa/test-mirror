@@ -32,6 +32,7 @@ import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluat
 import { DgaNavbarComponent } from "./_shared/dga-components/dga-navbar/dga-navbar.component";
 import { DgaFooterComponent } from "./_shared/dga-components/dga-footer/dga-footer.component";
 import { AcceptPolicyComponent } from "./_shared/dga-components/accept-policy/accept-policy.component";
+import { FlipPdfComponent } from "./flip-pdf/flip-pdf.component";
 
 interface botpressEvent {
   type: string;
@@ -40,7 +41,7 @@ interface botpressEvent {
 }
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaNavbarComponent, SearchOverlayComponent, DgaEvaluationPageComponent, DgaFooterComponent, AcceptPolicyComponent],
+  imports: [CommonModule, RouterModule, DgaNavbarComponent, SearchOverlayComponent, DgaEvaluationPageComponent, DgaFooterComponent, AcceptPolicyComponent, FlipPdfComponent],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
