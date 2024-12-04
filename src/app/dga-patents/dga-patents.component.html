@@ -80,10 +80,10 @@
                     rule.typeEn : rule.typeAr }}</span>
                 </td>
                 <td class="px-4 py-2">
-                  <span class="border py-1 px-2 rounded-full text-sm relative ps-6"
-                    [ngClass]="rule.statusAr == 'ممنوحة' ? 'text-[var(--dga-green-text-color-darker)] bg-[var(--dga-green-light-bg-color)]' : 'text-[#4D5761] bg-[#F3F4F6]'">
+                  <span class=" py-1 px-2 rounded-full text-sm relative ps-6"
+                    [ngClass]="rule.statusAr == 'ممنوحة' ? 'text-[var(--dga-green-text-color-darker)] bg-[#dff5e6]' : 'text-[#1848a8] bg-[#f0f8ff]'">
                     <span class="absolute top-1/2 translate-y-[-50%] start-2 w-[10px] h-[10px] rounded-full"
-                      [ngClass]="rule.statusAr == 'ممنوحة' ? 'bg-[var(--dga-green-text-color-darker)]' : 'bg-[#4D5761]'"></span>
+                      [ngClass]="rule.statusAr == 'ممنوحة' ? 'bg-[var(--dga-green-text-color-darker)]' : 'bg-[#1848a8]'"></span>
                     {{ language == "en" ? rule.statusEn : rule.statusAr }}
                   </span>
                 </td>
@@ -102,7 +102,7 @@
         <!-- Mobile Table View -->
         <div class="block md:hidden  h-auto">
           <div *ngFor="let rule of paginatedRules; let i = index"
-            class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white hover:border-[#161b26] dga-shadow-sm  p-4">
+            class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white  dga-shadow-sm  p-4">
             <div class="mb-4">
               <p class="">{{ language == "en" ? rule.TitleEn : rule.TitleAr }}</p>
             </div>

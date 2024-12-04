@@ -16,7 +16,8 @@ import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
   templateUrl: './dga-navbar.component.html',
   styleUrls: ['./dga-navbar.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective]
+  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective],
+
 })
 export class DgaNavbarComponent implements OnInit {
 
@@ -40,6 +41,7 @@ export class DgaNavbarComponent implements OnInit {
   isLargeScreen = false;
   isLoaded = false;
   imageSource2: string = '../../assets/images/swa logo.png';
+  currentUrl: string;
 
   get authoritySection() {
     return this.sharedService.getAuthoritySection();
@@ -153,6 +155,9 @@ export class DgaNavbarComponent implements OnInit {
       // Reset State
       this.toggleDropdown(0);
     });
+
+    this.currentUrl = this.router.url; // Capture the current route URL
+
   }
 
   ngOnInit(): void {
@@ -402,4 +407,30 @@ export class DgaNavbarComponent implements OnInit {
       this.searchButton = d
     });
   }
+
+  isActiveRoute(route: string): boolean {
+
+    return this.router.url === route;
+  }
+
+
+  isActiveMenuItem(menuItem: any): boolean {
+    // Check if the current route matches the parent URL exactly or starts with it
+    if (menuItem.url && this.router.url.startsWith(menuItem.url)) {
+      return true;
+    }
+
+    if (menuItem.url === 'services/escalate-complaints-request') {
+
+      return false
+    }
+
+    // Recursively check child items
+    if (menuItem.children) {
+      return menuItem.children.some((child: any) => this.isActiveMenuItem(child));
+    }
+
+    return false; // Not active if no match found
+  }
+
 }

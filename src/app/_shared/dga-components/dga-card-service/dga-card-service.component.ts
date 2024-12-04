@@ -28,7 +28,7 @@ export class DgaCardServiceComponent {
     this.url = this.data.slug === 'request-license'
       ? 'desalinated-water-eservice'
       : this.data.slug == 'water-bill-calculator-details'
-        ? '../water-bill-calculator'
+        ? '../services/service-calculator/water-bill-calculator'
         : this.data.slug
   }
 
