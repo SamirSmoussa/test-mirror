@@ -112,10 +112,10 @@
                   rule.typeEn : rule.typeAr }}</span>
               </div>
               <div class="">
-                <span class="border py-1 px-2 rounded-full text-sm relative ps-6"
-                  [ngClass]="rule.statusAr == 'ممنوحة' ? 'text-[var(--dga-green-text-color-darker)] bg-[var(--dga-green-light-bg-color)]' : 'text-[#4D5761] bg-[#F3F4F6]'">
+                <span class=" py-1 px-2 rounded-full text-sm relative ps-6"
+                  [ngClass]="rule.statusAr == 'ممنوحة' ? 'text-[var(--dga-green-text-color-darker)] bg-[#dff5e6]' : 'text-[#1848a8] bg-[#f0f8ff]'">
                   <span class="absolute top-1/2 translate-y-[-50%] start-2 w-[10px] h-[10px] rounded-full"
-                    [ngClass]="rule.statusAr == 'ممنوحة' ? 'bg-[var(--dga-green-text-color-darker)]' : 'bg-[#4D5761]'"></span>
+                    [ngClass]="rule.statusAr == 'ممنوحة' ? 'bg-[var(--dga-green-text-color-darker)]' : 'bg-[#1848a8]'"></span>
                   {{ language == "en" ? rule.statusEn : rule.statusAr }}
                 </span>
               </div>
