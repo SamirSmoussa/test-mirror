@@ -170,7 +170,7 @@ export class DgaServiceDetailComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
+    // if (this.isBrowser) {
       this.updatePreviousRoutes();
 
       this.route.paramMap.subscribe((params) => {
@@ -181,7 +181,7 @@ export class DgaServiceDetailComponent implements OnInit {
       setTimeout(() => {
         this.showLogo = false;
       }, 2000);
-    }
+    // }
   }
 
   private updatePreviousRoutes() {
