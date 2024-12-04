@@ -91,8 +91,10 @@ export class DropdownDGADirective {
       // this.renderer.removeClass(toggleElement, 'hover:text-white');
 
       // this.renderer.addClass(toggleElement, 'hover:text-[var(--dga-black-text-color)]');
-      this.renderer.removeClass(list_border, 'block');
+      // this.renderer.removeClass(list_border, 'block');
       this.renderer.removeClass(list_border, 'border-active');
+      this.renderer.addClass(list_border, 'group-hover:bg-gray-400');
+
       // this.renderer.addClass(list_border, 'group-hover:bg-gray-400');
       // this.renderer.addClass(list_border, 'hidden');
     }, 150); // Slightly longer than the animation duration to ensure smooth transition

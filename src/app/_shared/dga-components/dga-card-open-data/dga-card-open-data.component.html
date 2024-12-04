@@ -7,8 +7,8 @@
 
 
     <div class="flex items-center justify-center px-2 py-1 border rounded" [ngClass]="{
-      'text-[#1849A9]  border-[#1849A9]/50 bg-[#1849A9]/10': data.format === 'CSV',
-      'text-[#085D3A]  border-[#085D3A]/50 bg-[#085D3A]/10': data.format === 'XLSX'
+      'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF] ': data.format === 'CSV',
+      'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]': data.format === 'XLSX'
     }">
       <span class="text-xs font-bold">{{data.format}}</span>
     </div>
