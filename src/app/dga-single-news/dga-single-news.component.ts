@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../../src/services/news.service';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { UrlService } from '../../../src/services/url.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
@@ -23,6 +23,7 @@ export class DgaSingleNewsComponent {
   showImage = false;
   en = $localize`:@@en:en`;
   isBrowser: boolean;
+  isServer: boolean;
   urlWithoutLang = '';
   imageUrl: SafeUrl | null = null;
 
@@ -49,11 +50,12 @@ export class DgaSingleNewsComponent {
     private sanitizer: DomSanitizer
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
+    this.isServer = isPlatformServer(this.platformId);
     this.urlWithoutLang = urlService.urlWithoutLang;
   }
 
   ngOnInit() {
-    if(this.isBrowser){
+    // if(this.isBrowser){
     this.route.paramMap.subscribe((params) => {
       this.newsId = params.get('id');
       if (this.newsId) {
@@ -79,7 +81,7 @@ export class DgaSingleNewsComponent {
         });
       }
     });
-  }
+  // }
   }
 
   onImageLoad() {
@@ -125,6 +127,7 @@ export class DgaSingleNewsComponent {
 
     const description =
       this.en === 'en' ? this.newsItem!.title : this.newsItem!.titleAr;
+      // console.log(description);
 
     this.titleService.setTitle(title);
 
@@ -175,6 +178,14 @@ export class DgaSingleNewsComponent {
       name: 'twitter:image',
       content: imageUrl.toString(),
     });
+
+    //The Meta Tag init function should never be restricted to run in the server.
+    //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
+    if(this.isServer){
+    this.newsItem!.contentAr="";
+    this.newsItem!.content="";
+    }
   }
+
 }
 
