@@ -1,16 +1,19 @@
-<div class=" text-[16px]   font-bold" [ngClass]="textColor" *ngIf="previousRoutes && previousRoutes.length > 0">
+<div class=" text-[14px] " [ngClass]="textColor" *ngIf="previousRoutes && previousRoutes.length > 0">
   <ng-container *ngFor="let route of previousRoutes">
-    <span *ngIf="route.link; else routeWithoutLink" class="font-bold cursor-pointer" (click)="navigateTo(route.link)">
+    <a *ngIf="route.link; else routeWithoutLink" class="hover:underline cursor-pointer" [routerLink]="route.link.path">
       {{ route.title[language] }}
-    </span>
+    </a>
     <ng-template #routeWithoutLink>
-      <span class="text-[14px] font-normal">
+      <span class="text-[14px] ">
         {{ route.title[language] }}
       </span>
     </ng-template>
 
-    <span class="mx-2 text-[#9DA4AE]">></span>
+    <span class="mx-2 text-[#c0c3c7] font-light text-[12px]">
+      <i *ngIf="language == 'ar'" class="fa-regular fa-angle-left"></i>
+      <i *ngIf="language == 'en'" class="fa-regular fa-angle-right"></i>
+    </span>
   </ng-container>
 
-  <span class="text-[14px] font-normal">{{ pageName[language] }} </span>
+  <span class="text-[14px]">{{ pageName[language] }} </span>
 </div>

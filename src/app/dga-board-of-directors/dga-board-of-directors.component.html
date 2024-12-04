@@ -43,7 +43,7 @@
       <div class="grid gap-8 xl:gap-10 w-full mx-auto grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
         <ng-container *ngFor="let member of boardMembers; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
-            class="p-5 rounded-2xl dga-shadow-sm flex flex-col justify-start items-center gap-4  border-2 border-transparent bg-white hover:border-[#161b26] transition-all ease-linear duration-300">
+            class="p-5 rounded-2xl dga-shadow-sm flex flex-col justify-start items-center gap-4  border-2 border-transparent bg-white transition-all ease-linear duration-300">
             <!-- member image -->
             <img class="w-[200px] h-[200px] rounded-full object-cover" [src]="member.image"
               [alt]="member.name[language]" />

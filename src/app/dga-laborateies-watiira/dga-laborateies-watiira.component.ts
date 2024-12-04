@@ -38,7 +38,7 @@ export class DgaLaborateiesWatiiraComponent {
       title: {
         en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
       },
-      link: { path: '/watiira' }
+      link: { path: '/wtiira' }
 
     },
 

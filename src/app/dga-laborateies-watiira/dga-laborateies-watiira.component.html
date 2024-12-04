@@ -112,7 +112,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[16px]">
       <div *ngFor="let certificate of certificates; let i = index"
-        class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)] hover:border-[#161b26] transition-all ease-linear duration-300 bg-white hover:scale-[1.01]  h-full object-cover">
+        class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)] transition-all ease-linear duration-300 bg-white hover:scale-[1.01]  h-full object-cover">
 
         <div>
           <img [src]="certificate.image" [alt]="certificate.title" loading="lazy"
@@ -181,20 +181,19 @@
         <div class=" w-full overflow-x-auto mb-12">
           <div
             class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
-            <div
-              class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px] ">
+            <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px] ">
               <!-- Loop through tabs -->
               <button *ngFor="let tab of Tabs; let i = index" (click)="selectTab(tab , i)"
-                [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'"
-                class="text-sm font-semibold relative pb-2">
+                [ngClass]="!tab.isActive ? 'font-normal' : 'font-semibold hover:bg-white'"
+                class="text-sm group   relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md">
                 {{ language === 'ar' ? tab.ar : tab.en }}
-                <span *ngIf="tab.isActive"
-                  class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+                <span
+                  [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+                  class="absolute  bottom-[-3px] left-0 right-0 mx-auto  h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
               </button>
             </div>
           </div>
         </div>
-
 
 
         <div class="flex flex-col xl:flex-row gap-4  h-full">

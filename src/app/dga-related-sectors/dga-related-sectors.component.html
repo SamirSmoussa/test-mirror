@@ -6,15 +6,15 @@
   <div class=" w-full overflow-x-auto mb-12 px-7 ">
     <div
       class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
-      <div
-        class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px] ">
+      <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px] ">
         <!-- Loop through tabs -->
         <button *ngFor="let tab of tabs; let i = index" (click)="selectAndChangeTab(tab.slug , i)"
-          [ngClass]="tab.en === currentSector?.type?.title ? 'text-gray-800' : 'text-gray-500'"
-          class="text-sm font-semibold relative pb-2">
+          [ngClass]="tab.en !== currentSector?.type?.title ? 'font-normal' : 'font-semibold hover:bg-white'"
+          class="text-sm group  relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md">
           {{ language === 'ar' ? tab.ar : tab.en }}
-          <span *ngIf="tab.en === currentSector?.type?.title"
-            class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+          <span
+            [ngClass]="tab.en === currentSector?.type?.title ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden' "
+            class="absolute   bottom-[-3px] left-0 right-0 mx-auto  h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block "></span>
         </button>
       </div>
     </div>

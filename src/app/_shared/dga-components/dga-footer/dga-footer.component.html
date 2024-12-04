@@ -7,7 +7,7 @@
   </div> -->
   <!-- <div class="bg-[#3FBFFF] h-1"></div> -->
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="text-base mx-auto max-w-7xl px-6 lg:px-8 pt-[40px] pb-[5px]">
+  <div class="text-[14px] mx-auto max-w-7xl px-6 lg:px-8 pt-[40px] pb-[5px]">
 
 
 
@@ -16,7 +16,7 @@
 
       <!-- First list goes here -->
       <div class="md:col-span-1">
-        <h3 class="font-bold leading-6 text-white text-sm">
+        <h3 class=" leading-6 text-white text-base font-medium">
           {{ en === "ar" ? "تصفح" : "Browse" }}
         </h3>
 
@@ -24,13 +24,13 @@
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
             <a [routerLink]="['/', 'terms-and-policies']"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "الأحكام والسياسات" : "Terms and policies" }}
             </a>
           </li>
           <li>
             <a [routerLink]="['/', 'use-and-disclaimer']"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{
               en === "ar"
               ? "الاستخدام وإخلاء المسؤولية"
@@ -40,13 +40,13 @@
           </li>
           <li>
             <a [routerLink]="['/', 'privacy-policy']"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "سياسة الخصوصية" : "Privacy policy" }}
             </a>
           </li>
           <li>
             <a [routerLink]="['/', 'intellectual-property-rights']"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{
               en === "ar"
               ? "حقوق الملكية الفكرية"
@@ -58,7 +58,7 @@
 
           <li>
             <a [routerLink]="['/', 'site-map']"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
             </a>
           </li>
@@ -67,7 +67,7 @@
 
       <!-- Second list goes here -->
       <div class="md:col-span-1">
-        <h3 class="font-bold leading-6 text-white text-sm">
+        <h3 class="leading-6 text-white text-base font-medium">
           {{ en === "ar" ? "تواصل" : "Contact" }}
         </h3>
 
@@ -93,7 +93,7 @@
 
       <!-- Third list goes here -->
       <div class="md:col-span-1">
-        <h3 class="font-bold leading-6 text-white text-sm">
+        <h3 class="leading-6 text-white text-base font-medium">
           {{ en === "ar" ? "روابط ذات صلة" : "Related links" }}
         </h3>
 
@@ -101,19 +101,20 @@
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
             <a href="https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "بوابة التوظيف " : "Employment portal" }}
             </a>
           </li>
           <li>
-            <a href="/tamkeen" class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+            <a href="/tamkeen"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "برنامج تمكين" : "Tamkeen Program" }}
             </a>
           </li>
           <li>
             <a target="_blank"
               href="https://sts.swcc.gov.sa/adfs/ls/?SAMLRequest=hZLRbtsgFEB%2FxaLPBozd1EFOpGxR1UjtFjXZHvaGgSRI9iXl4nj9%2B9G0U%2FrS9hF0ru45gmYxxAM82qfBYswWiDZE5%2BG7Bxx6GzY2nJy2vx7vZ%2BQQ4xElY0ofjDl1%2BEyV1n6AiNSDsb0CQ7XvGaq%2BE8yZYyLxK5pk6%2BCj17775sA42M%2FIEEB6hQ4lqN6ijFpuFg%2F3UlAu21cI5d12u87XPzdbki2TuQP1on2RxLQHR63p3p8oKqbMDlmHjGSr5Yxs6roV%2FEbzvCjLSV7V0zJXrW7zNp2FmE7Ktr5OKOJgV4BRQZwRwUWV82nOq21RyLKW1TWd8Js%2FJPttA563J0WS%2Fe07wM8zjm%2FNb7AEFJ8PqP8Pc5moXmNT6ziOdCypD3smOC8Yr1iCLOirC11%2BQHPGpy%2B0Qbe%2FIvMmmchzdph%2F8XINe8c2P5Lyarn2ndPP2a0PvYofFxW0ON84k%2B%2FOqBwAj1a7nbOGsHnD3v%2FK%2BT8%3D&RelayState=__HOST-arcacfe1c&SigAlg=http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256&Signature=RsWQh2bt%2By7ih8WWkUApZM7sLRUFZh4pXZX7nbGtY2FsG2Zjs6HWHualMwcJJ%2FeEHkzjgQ%2BjIF%2FTgZxh8aYg%2BO%2BgWrWOPEY2h6RQXcRSeXomYTetL8nOVOimTT8aWHTixFxcnk%2BOX8acJBRhH535pGn9sXf1wdK96VnFmUDKGjO6CsM7tv85cSyDZCoaqCxo%2F96vXd3QpJOXddr3h%2BoHqLBRQqL62SHbWOzTzU18kzMyegNuvpuUaAZe9rqj2TrbSQ2PpQ2iIpdITe8w8USUH3MCY9PjPGUWUKXeFK8DrRHHDWZ0Uxk7TTPb8OufqPSjvQz57hoWo6slB6VaVgCLxw%3D%3D"
-              class="cursor-pointer text-sm text-white hover:text-gray-300 font-normal">
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "بوابة الموظفين" : "Employee portal" }}
             </a>
           </li>
@@ -122,7 +123,7 @@
 
       <!-- Social Icons list goes here -->
       <div class="md:col-span-1">
-        <h3 class="font-bold leading-6 text-white text-sm">
+        <h3 class="leading-6 text-white text-base font-medium">
           {{ en === "ar" ? "تابعنا" : "Follow us" }}
         </h3>
 
@@ -132,41 +133,47 @@
           <div class="flex flex-wrap gap-4 justify-start lg:order-2 z-20">
             <!-- Facebook -->
             <a href="https://www.facebook.com/people/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87/61557153702553/"
-              target="_blank" class="text-white hover:opacity-90">
+              target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Facebook</span>
               <img src="../../../../assets/images/dga-icons/facebook-transperent.svg" alt="Facebook icon" width="30"
                 height="30">
             </a>
 
             <!-- Twitter -->
-            <a href="https://twitter.com/swa_gov" target="_blank" class="text-white hover:opacity-90">
+            <a href="https://twitter.com/swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">X</span>
               <img src="../../../../assets/images/dga-icons/x-transperent.svg" alt="X icon" width="30" height="30">
             </a>
 
             <!-- Snapchat -->
-            <a href="https://www.snapchat.com/add/swa_gov" target="_blank" class="text-white hover:opacity-90">
+            <a href="https://www.snapchat.com/add/swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Snapchat</span>
               <img src="../../../../assets/images/dga-icons/snap-transperent.svg" alt="Snapchat icon" width="30"
                 height="30">
             </a>
 
             <!-- Instagram -->
-            <a href="https://www.instagram.com/swa_gov/" target="_blank" class="text-white hover:opacity-90">
+            <a href="https://www.instagram.com/swa_gov/" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Instagram</span>
               <img src="../../../../assets/images/dga-icons/insta-transperent.svg" alt="Instagram icon" width="30"
                 height="30">
             </a>
 
             <!-- YouTube -->
-            <a href="https://www.youtube.com/@swa_gov" target="_blank" class="text-white hover:opacity-90">
+            <a href="https://www.youtube.com/@swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">YouTube</span>
               <img src="../../../../assets/images/dga-icons/tiktok-transperent.svg" alt="YouTube icon" width="30"
                 height="30">
             </a>
 
             <!-- TikTok -->
-            <a href="https://www.tiktok.com/@swa_gov" target="_blank" class="text-white hover:opacity-90">
+            <a href="https://www.tiktok.com/@swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">TikTok</span>
               <img src="../../../../assets/images/dga-icons/linkedin-transperent.svg" alt="TikTok icon" width="30"
                 height="30">
@@ -174,7 +181,7 @@
 
             <!-- LinkedIn -->
             <a href="https://www.linkedin.com/company/saudi-water-authority/?_l=en_US" target="_blank"
-              class="text-white hover:opacity-90">
+              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">LinkedIn</span>
               <img src="../../../../assets/images/dga-icons/linkenin-transperent2.svg" alt="LinkedIn icon" width="30"
                 height="30">
