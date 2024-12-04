@@ -2997,7 +2997,79 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           يذكر أن مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر (كوب16) في نسخته الحالية، يعدُّ منصة عالمية فريدة للمملكة العربية السعودية لتأكيد ريادتها في مواجهة التحديات البيئية. والأول من نوعه في منطقة الشرق الأوسط وشمال إفريقيا، حيث يجمع قادة وخبراء من 197 دولة.
         </p>
       `
+    },
+    {
+      id: 47, // Incremented ID
+      shortTitle: 'Saudi Water Authority Launches Six Strategic Directions at COP16',
+      shortTitleAr: 'الهيئة السعودية للمياه تكشف عن 6 توجهات نوعية على هامش مؤتمر COP16',
+      title: 'Saudi Water Authority Launches Six Strategic Directions at COP16',
+      titleAr: 'الهيئة السعودية للمياه تكشف عن 6 توجهات نوعية على هامش مؤتمر COP16',
+      imageUrl: '../../assets/images/news/news-47.webp', // Update with actual image URL
+      location: this.en == 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 3, 2024',
+      date: this.en == 'ar' ? '3 ديسمبر 2024' : 'December 3, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-47.webp', // Update with actual image URL
+      content: `
+        <p>
+          The Saudi Water Authority has announced the launch of six strategic directions during its participation in the sixteenth session of the Conference of the Parties (COP16) of the United Nations Convention to Combat Desertification (UNCCD), hosted in Riyadh from December 2 to 13, 2024. This step reflects the Kingdom of Saudi Arabia’s commitment to environmental sustainability, addressing climate change challenges, and achieving the goals of Saudi Vision 2030 in protecting the environment and conserving natural resources.
+        </p>
+        </br>
+        <p>
+          The first direction, “Implementing the Concept of Environmental, Social, and Governance (ESG) Sustainability in the Water Sector,” focuses on embedding ESG standards into water sector policies, improving environmental and social performance, and enhancing transparency in resource management. The second direction, “Enhancing Environmental Compliance in the Water Sector,” ensures full adherence to environmental standards through infrastructure upgrades, adopting advanced technologies to reduce the environmental impact of water operations, and promoting the use of renewable energy.
+        </p>
+        </br>
+        <p>
+          The third direction, “Planting 50 Million Trees in the Water Sector Using Renewable Water Resources,” aligns with the Saudi Green Initiative, which aims to plant 10 billion trees, supporting efforts to expand vegetation cover, combat desertification, and improve air quality.
+        </p>
+        </br>
+        <p>
+          Through the fourth direction, “Reducing Carbon Emissions in the Water Sector,” the Authority aims to significantly lower carbon emissions from water production and desalination processes. This includes adopting environmentally friendly technologies, such as reverse osmosis, which has reduced energy consumption to a record 2.271 kWh per cubic meter of desalinated water. The initiative supports the Kingdom’s efforts to cut greenhouse gas emissions, targeting a reduction of 278 million tons of CO₂ equivalent annually by 2030.
+        </p>
+        </br>
+        <p>
+          The fifth direction, “Applying the Circular Economy Concept,” emphasizes reusing treated water, minimizing waste, and transforming byproducts of desalination into economic resources, thereby reducing environmental impact and improving resource efficiency.
+        </p>
+        </br>
+        <p>
+          Lastly, the sixth direction, “Developing Capabilities in the Water Sector,” focuses on building advanced human and technical expertise through intensive training programs, as well as promoting research and innovation in water technologies.
+        </p>
+        </br>
+        <p>
+          These strategic directions are expected to drive a transformative shift in the Kingdom’s water sector by reducing carbon emissions, enhancing compliance with global environmental standards, and mitigating environmental impacts. They also align with Saudi Arabia’s active role in addressing global environmental challenges.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          كشفت الهيئة السعودية للمياه عن ست توجهات استراتيجية على هامش مشاركتها في مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر “COP16”، الذي تستضيفه الرياض في الفترة من 2 إلى 13 ديسمبر 2024، في خطوة تعكس مواكبتها لالتزام المملكة العربية السعودية بدورها الريادي في تحقيق الاستدامة البيئية ومواجهة تحديات التغير المناخي، وجهودها لتحقيق أهداف رؤية 2030 في حماية البيئة والمحافظة على الموارد الطبيعية.
+        </p>
+        </br>
+        <p>
+          إذ تعزز من خلال توجه “تطبيق مفهوم الاستدامة البيئية والاجتماعية والحوكمة في قطاع المياه”، دمج معايير الاستدامة البيئية والاجتماعية والحوكمة في سياسات قطاع المياه، مع التركيز على تحسين الأداء البيئي والاجتماعي وتعزيز الشفافية في إدارة الموارد، فيما تتبنى من خلال توجه “تعزيز الالتزام البيئي في قطاع المياه” ضمان الامتثال الكامل للمعايير البيئية، بما يشمل تحديث البنية التحتية، وتبني تقنيات حديثة للحد من التأثيرات البيئية لعمليات المياه، وتعزيز استخدام الطاقة المتجددة.
+        </p>
+        </br>
+        <p>
+          وتواكب من خلال توجه "زراعة 50 مليون شجرة في قطاع المياه باستخدام المياه المتجددة" مبادرة السعودية الخضراء لزراعة 10 مليارات شجرة، لدعم جهود تنمية الغطاء النباتي ومكافحة التصحر وتحسين جودة الهواء.
+        </p>
+        </br>
+        <p>
+          وتستهدف عبر توجه "خفض الانبعاثات الكربونية في قطاع المياه” الوصول إلى مستويات كبيرة في خفض الانبعاثات الكربونية الناتجة عن عمليات إنتاج وتحلية المياه، من خلال استخدام تقنيات صديقة للبيئة مثل التناضح العكسي، التي ساهمت في تقليل استهلاك الطاقة بشكل قياسي إلى 2.271 كيلوواط/ساعة لكل متر مكعب من المياه المحلاة، وتسعى لدعم جهود خفض انبعاثات الغازات الدفيئة ضمن رؤية السعودية التي تستهدف خفض 278 مليون طن من مكافئ ثاني أكسيد الكربون سنويًا بحلول عام 2030.
+        </p>
+        </br>
+        <p>
+          كما كشفت الهيئة عن توجه “تطبيق مفهوم الاقتصاد الدائري” الذي يركز على إعادة استخدام المياه المعالجة، وتقليل الفاقد والهدر، وتحويل النفايات الناتجة عن عمليات التحلية إلى موارد اقتصادية، بما يسهم في تقليل التأثير البيئي وتحسين كفاءة الموارد.
+        </p>
+        </br>
+        <p>
+          وصولاً إلى توجه “تطوير قدرات قطاع المياه” بهدف بناء قدرات بشرية وفنية متقدمة من خلال برامج تدريبية مكثفة، وتعزيز البحث العلمي والابتكار في تقنيات المياه.
+        </p>
+        </br>
+        <p>
+          ومن المتوقع أن تسهم هذه التوجهات في تحقيق نقلة نوعية في قطاع المياه بالمملكة بخفض الانبعاثات الكربونية وتعزيز الامتثال بالمعايير البيئية العالمية وتقليل التأثيرات السلبية على البيئة، ومواكبة التزام المملكة بدورها الفعّال في معالجة القضايا البيئية العالمية.
+        </p>
+      `
     }
+
 
 
 
