@@ -26,15 +26,6 @@ export class DropdownDGADirective {
     if (this.isOpen) {
       this.renderer.removeClass(dropdown, 'hidden');
       this.renderer.addClass(dropdown, 'block');
-      this.renderer.addClass(caret, 'rotate-180');
-      this.renderer.addClass(toggleElement, 'text-white');
-      this.renderer.addClass(toggleElement, 'bg-[var(--navbar-bg-color)]');
-      this.renderer.removeClass(list_border, 'hidden');
-      this.renderer.removeClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
-      this.renderer.removeClass(list_border, 'group-hover:bg-gray-400');
-      this.renderer.removeClass(toggleElement, 'hover:text-[var(--dga-black-text-color)]');
-      this.renderer.addClass(toggleElement, 'hover:text-white');
-      this.renderer.addClass(list_border, 'block');
       this.renderer.setStyle(
         dropdown,
         'animation',
@@ -42,6 +33,17 @@ export class DropdownDGADirective {
           ? this.megaIN
           : 'navDropDownFadeIn 0.3s ease-out'
       );
+      this.renderer.addClass(caret, 'rotate-180');
+      this.renderer.addClass(toggleElement, 'text-white');
+      this.renderer.addClass(toggleElement, 'bg-[var(--navbar-bg-color)]');
+      this.renderer.removeClass(list_border, 'hidden');
+      // this.renderer.removeClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
+      this.renderer.removeClass(list_border, 'group-hover:bg-gray-400');
+      // this.renderer.removeClass(toggleElement, 'hover:text-[var(--dga-black-text-color)]');
+      // this.renderer.addClass(toggleElement, 'hover:text-white');
+      this.renderer.addClass(list_border, 'block');
+      this.renderer.addClass(list_border, 'border-active');
+
     } else {
       this.closeDropdown(dropdown, caret, toggleElement, isMegaMenu, list_border);
     }
@@ -81,15 +83,18 @@ export class DropdownDGADirective {
     setTimeout(() => {
       this.renderer.removeClass(dropdown, 'block');
       this.renderer.addClass(dropdown, 'hidden');
-      this.renderer.addClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
-      this.renderer.removeClass(list_border, 'block');
-      this.renderer.addClass(list_border, 'group-hover:bg-gray-400');
       this.renderer.removeClass(caret, 'rotate-180');
-      this.renderer.removeClass(toggleElement, 'text-white');
+      // this.renderer.addClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
       this.renderer.removeClass(toggleElement, 'bg-[var(--navbar-bg-color)]');
-      this.renderer.addClass(toggleElement, 'hover:text-[var(--dga-black-text-color)]');
-      this.renderer.removeClass(toggleElement, 'hover:text-white');
-      this.renderer.addClass(list_border, 'hidden');
+      this.renderer.removeClass(toggleElement, 'text-white');
+      // this.renderer.addClass(toggleElement, ' text-[var(--dga-black-text-color)] ');
+      // this.renderer.removeClass(toggleElement, 'hover:text-white');
+
+      // this.renderer.addClass(toggleElement, 'hover:text-[var(--dga-black-text-color)]');
+      this.renderer.removeClass(list_border, 'block');
+      this.renderer.removeClass(list_border, 'border-active');
+      // this.renderer.addClass(list_border, 'group-hover:bg-gray-400');
+      // this.renderer.addClass(list_border, 'hidden');
     }, 150); // Slightly longer than the animation duration to ensure smooth transition
   }
 }

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ILocalizedItem } from '../../_models/ILocalizedItem.interface';
 import { ILink, IPreviousRoutes } from '../dga-page-container/IPreviousRoutes.interface';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './dga-breadcrumb.component.html',
   styleUrls: ['./dga-breadcrumb.component.scss'],
   standalone: true,
-  imports: [CommonModule]
+  imports: [CommonModule, RouterModule]
 })
 export class DgaBreadcrumbComponent {
   @Input() previousRoutes: IPreviousRoutes[] = [];

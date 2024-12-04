@@ -21,7 +21,7 @@
           </h2>
 
 
-          <a [routerLink]="['/', 'visit-president']">
+          <a routerLink="visit-president">
             <app-dga-button [type]="'submit'" [title]=" language === 'ar' ? 'طلب الخدمة' : 'Request service' "
               [color]="'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
           </a>
@@ -55,16 +55,22 @@
 
 
     <div class="max-w-5xl mx-auto py-1 ">
+
+
       <div
-        class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px] ">
+        class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
         <!-- Loop through tabs -->
         <button *ngFor="let tab of tabs; let i = index" (click)="changeTab(i)"
-          [ngClass]="tab.isActive ? 'text-gray-800' : 'text-gray-500'" class="text-sm font-semibold relative pb-2">
-          {{ language === 'ar' ? tab.titleAr : tab.titleEn }}
-          <span *ngIf="tab.isActive"
-            class="absolute bottom-[-3px] left-0 right-0 block h-[3px] rounded-full bg-[var(--dga-primary-btn-color)]"></span>
+          [ngClass]="!tab.isActive ? 'font-normal' : 'font-semibold hover:bg-white'"
+          class="text-sm group relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md">
+          {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+          <span
+            [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+            class="absolute bottom-[-3px] left-0 right-0 mx-auto  h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
         </button>
       </div>
+
+
     </div>
 
     <!-- requirements -->

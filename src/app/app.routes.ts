@@ -50,7 +50,7 @@ import { VerifyLicenseComponent } from './verify-license/verify-license.componen
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
   // { path: '/', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', component: DgaHomeComponent },
+  { path: 'home', redirectTo: '', pathMatch: 'full' },
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },
   { path: 'news', component: DgaAllNewsComponent },
@@ -85,17 +85,33 @@ export const routes: Routes = [
   //   component: VisitComponent,
   // },
   {
-    path: 'visit-president',
+    path: 'request-visit/visit-president',
     component: DgaVisitComponent,
   },
+
+  // تصعيد الشكوى
   {
     path: 'escalate-complaints',
-    component: DgaComplaintComponent,
+    redirectTo: '/services/request-service/escalate-complaints',
+    pathMatch: 'full' // Ensure exact match before redirection
   },
   {
-    path: 'inquiry-complaints',
+    path: 'services/request-service/escalate-complaints',
     component: DgaComplaintComponent,
   },
+
+  // استعلام عن الشكوى
+  {
+    path: 'inquiry-complaints',
+    redirectTo: '/services/request-service/inquiry-complaints',
+    pathMatch: 'full' // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/inquiry-complaints',
+    component: DgaComplaintComponent,
+  },
+
+
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
   // { path: 'licensed-entities/:id', component: EntityDetailsComponent },
   { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
@@ -161,64 +177,62 @@ export const routes: Routes = [
   //   component: WatiiraLayoutComponent,
   // },
   {
-    path: 'watiira',
+    path: 'wtiira',
     component: DgaWatiiraLayoutComponent,
   },
   {
     path: 'about-institute',
+    redirectTo: 'wtiira/about-institute',
+  },
+  {
+    path: 'wtiira/about-institute',
     component: DgaWatiiraComponent,
   },
-  // {
-  //   path: 'laborateis-watiira',
-  //   component: LaborateiesWatiiraComponent,
-  // },
+
   {
     path: 'laborateis-watiira',
+    redirectTo: 'wtiira/laborateis-watiira',
+  },
+  {
+    path: 'wtiira/laborateis-watiira',
     component: DgaLaborateiesWatiiraComponent,
   },
-  // {
-  //   path: 'patents',
-  //   component: PatentsComponent,
-  // },
   {
     path: 'patents',
+    redirectTo: 'wtiira/patents',
+  },
+  {
+    path: 'wtiira/patents',
     component: DgaPatentsComponent,
   },
-  // {
-  //   path: 'research-areas',
-  //   component: ResearchAreasComponent,
-  // },
   {
     path: 'research-areas',
+    redirectTo: 'wtiira/research-areas',
+  }
+  ,
+  {
+    path: 'wtiira/research-areas',
     component: DgaResearchAreasComponent,
   },
-  // {
-  //   path: 'pilot-plant',
-  //   component: PilotPlantComponent,
-  // },
   {
     path: 'pilot-plant',
+    redirectTo: 'wtiira/pilot-plant',
+  },
+  {
+    path: 'wtiira/pilot-plant',
     component: DgaPilotPlantComponent,
   },
-  // {
-  //   path: 'kb/reports',
-  //   component: ReportComponent,
-  // },
-  // {
-  //   path: 'water-bill-calculator',
-  //   component: BillCalculatorComponent,
-  // },
-  // {
-  //   path: 'services/water-bill-calculator-details/water-bill-calculator',
-  //   component: BillCalculatorComponent,
-  // },
+
+  // حاسبة الفاتورة
   {
-    path: 'water-bill-calculator',
+    path: 'services/service-calculator/water-bill-calculator',
     component: DgaBillCalculatorComponent,
   },
+
+  // طلب الشكوى
   {
     path: 'escalate-complaints-request',
-    component: DgaEscalateComplaintsComponent,
+    redirectTo: '/services/escalate-complaints-request',
   },
   {
     path: 'request-visit',

@@ -152,7 +152,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'ابتكار تقنيات المياه والأبحاث',
             titleEn: 'Water Technology Innovation and Research',
-            url: '/watiira',
+            url: '/wtiira',
           },
         ],
       },
@@ -277,7 +277,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'طلب تصعيد الشكاوى',
             titleEn: 'Request to escalate complaints',
-            url: '/services/escalate-complaints-request',
+            url: '/escalate-complaints-request',
           },
         ],
       },

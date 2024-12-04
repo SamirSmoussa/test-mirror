@@ -22,8 +22,8 @@ $font-family-body-Arabic: "Tajawal", sans-serif;
 $font-size-base: 16px;
 
 // Colors
-$primary-color: #1B8C78;
-$primary-color-light: #0D5548;
+$primary-color: #1b8c78;
+$primary-color-light: #0d5548;
 $black-color: #0b1423;
 $bg-color: #191d23;
 $bg-color-light: #21272f;
@@ -70,6 +70,11 @@ $btn-padding: 10px 20px;
   --gray-bg-color: #f9fafb;
 
   --navbar-bg-color: #074d31;
+  --navbar-bg-color-active: #1b8254;
+  --navbar-bg-color-hover: #166b46;
+
+  --bg-gray-card-hover: #f2f3f5;
+  --bg-gray-card-active: #e4e6eb;
 }
 
 // .dga-text-xl {
