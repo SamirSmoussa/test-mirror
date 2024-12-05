@@ -285,33 +285,37 @@ export class DgaHomeComponent implements OnInit {
   ]
 
   ngAfterViewInit(): void {
-    // Initialize Swiper instances
-    this.initializeSwipers();
+    if (this.isBrowser) {
 
-    // Select the section to observe
-    const section = document.querySelector('#swiper-partner');
 
-    // Create an IntersectionObserver to detect when the section is in view
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Section is in view, start Swiper autoplay
-            this.startSwiperAutoplay();
-          } else {
-            // Section is out of view, stop Swiper autoplay
-            this.stopSwiperAutoplay();
-          }
-        });
-      },
-      {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+      // Initialize Swiper instances
+      this.initializeSwipers();
+
+      // Select the section to observe
+      const section = document.querySelector('#swiper-partner');
+
+      // Create an IntersectionObserver to detect when the section is in view
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Section is in view, start Swiper autoplay
+              this.startSwiperAutoplay();
+            } else {
+              // Section is out of view, stop Swiper autoplay
+              this.stopSwiperAutoplay();
+            }
+          });
+        },
+        {
+          threshold: 0.5 // Start autoplay when 50% of the section is visible
+        }
+      );
+
+      // Observe the Swiper section
+      if (section) {
+        observer.observe(section);
       }
-    );
-
-    // Observe the Swiper section
-    if (section) {
-      observer.observe(section);
     }
   }
 
