@@ -10,10 +10,26 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { from } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { register } from 'swiper/element/bundle';
 
 register();
+export interface EventDetails {
+  title?: string | null; // The English title of the event
+  description?: string | null; // The English description of the event
+  titleAr?: string | null; // The Arabic title of the event
+  descriptionAr?: string | null; // The Arabic description of the event
+  img?: string | null; // Image URL (can be null if not provided)
+  date?: string | null; // The date of the event in English
+  dateAr?: string | null; // The date of the event in Arabic
+  location?: string | null; // The event location in English
+  locationAr?: string | null; // The event location in Arabic
+  link?: string | null; // URL for more information or registration
+  internal?: boolean | null; // Indicates whether the link is internal or external
+  theme?: string | null; // CSS class or inline style for theme colors
+  btn?: string | null; // CSS class for the button styling
+}
+
 
 @Component({
   selector: 'app-event-section',
@@ -40,7 +56,7 @@ export class EventSectionComponent implements OnInit, OnDestroy {
   intervalId: any;
   deadline = new Date('2024-11-25T12:30:00+03:00'); // 25 November 2024, Saudi time (UTC+3)
 
-  event = [
+  event: EventDetails[] = [
     // {
     //   title: 'Innovation in Water Sustainability Conference',
     //   description:
@@ -58,30 +74,32 @@ export class EventSectionComponent implements OnInit, OnDestroy {
     //   theme: 'bg-[#104631]',
     //   btn: 'bg-white/20 hover:bg-white hover:text-[#104631] transition-all ease-in-out duration-300',
     // },
-    {
-      title: 'Water Research Community Event',
-      description:
-        'We are pleased to announce the return of the fourth edition of the Water Research Community Event. Join us at this unique gathering that brings together researchers aiming to develop sustainable solutions in the field of water.',
-      titleAr: 'فعالية مجتمع أبحاث المياه',
-      descriptionAr:
-        'يسرنا الإعلان عن عودة النسخة الرابعة من فعالية مجتمع أبحاث المياه. انضموا إلينا في هذا الحدث المتميز الذي يجمع نخبة الباحثين نحو تطوير حلول مستدامة في مجال المياه.',
-      img: '', // You can add an image URL here if needed
-      date: '4 December 2024',
-      dateAr: '4 ديسمبر 2024',
-      location: 'Abu Dhabi - Conrad Etihad Towers',
-      locationAr: 'مدينة أبوظبي - فندق كونراد أبراج الاتحاد',
-      link: '/event/water-research-community',
-      internal: true,
-      theme: 'bg-[#000721]',
-      btn: 'bg-white/20 hover:bg-white hover:text-[#000721] transition-all ease-in-out duration-300',
-    },
+    // {
+    //   title: 'Water Research Community Event',
+    //   description:
+    //     'We are pleased to announce the return of the fourth edition of the Water Research Community Event. Join us at this unique gathering that brings together researchers aiming to develop sustainable solutions in the field of water.',
+    //   titleAr: 'فعالية مجتمع أبحاث المياه',
+    //   descriptionAr:
+    //     'يسرنا الإعلان عن عودة النسخة الرابعة من فعالية مجتمع أبحاث المياه. انضموا إلينا في هذا الحدث المتميز الذي يجمع نخبة الباحثين نحو تطوير حلول مستدامة في مجال المياه.',
+    //   img: '', // You can add an image URL here if needed
+    //   date: '4 December 2024',
+    //   dateAr: '4 ديسمبر 2024',
+    //   location: 'Abu Dhabi - Conrad Etihad Towers',
+    //   locationAr: 'مدينة أبوظبي - فندق كونراد أبراج الاتحاد',
+    //   link: '/event/water-research-community',
+    //   internal: true,
+    //   theme: 'bg-[#000721]',
+    //   btn: 'bg-white/20 hover:bg-white hover:text-[#000721] transition-all ease-in-out duration-300',
+    // },
   ];
+  event$ = new BehaviorSubject(this.event);
   @ViewChild('swiperRef') swiper!: any;
   @ViewChild('swiperRef2') swiper2!: any;
   ngOnInit() {
     if (this.isBrowser) {
       this.startCountdown();
     }
+
   }
 
   ngOnDestroy() {
