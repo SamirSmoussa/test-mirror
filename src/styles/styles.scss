@@ -194,8 +194,11 @@ html {
 
 body {
   color: var(--dga-black-btn-color);
-  font-family: 'IBM-Plex-Sans-Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Scheherazade', 'Al Bayan', 'Geeza Pro', sans-serif !important;
+  font-family: "IBM-Plex-Sans-Arabic", "Traditional Arabic", "Simplified Arabic",
+    "Scheherazade", "Al Bayan", "Geeza Pro", sans-serif !important;
   overflow-x: hidden !important;
+  scroll-behavior: smooth !important;
+
   // letter-spacing: -0.2px;
   p {
     letter-spacing: 0px;
