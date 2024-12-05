@@ -140,10 +140,7 @@ export class DgaEvaluationPageComponent implements OnInit {
   }
 
   reset(): void {
-    if (this.isBrowser) {
-      this.fullUrl = window.location.href;
-
-    }
+    this.fullUrl = window.location.href;
     this.showHavePreviouslyProvidedFeedbackMsg = false;
     this.showSubQuestions = false;
     this.showSuccessMessage = false;

@@ -40,12 +40,12 @@ export class DgaSlideServicesComponent {
   selctedType = 'All';
 
   ngOnInit(): void {
-    if (this.isBrowser) {
-      this.eService.getEservice().subscribe((data: any) => {
-        this.serviceData = data.filter((item: any) => item.id !== '20').slice(0, 6);
+    if(this.isBrowser){
+    this.eService.getEservice().subscribe((data: any) => {
+      this.serviceData = data.filter((item: any) => item.id !== '20').slice(0, 6);
 
-      });
-    }
+    });
+  }
   }
 
 
@@ -53,35 +53,32 @@ export class DgaSlideServicesComponent {
 
     // Initialize Swiper instances
 
+    this.initializeSwipers();
 
-    if (this.isBrowser) {
-      this.initializeSwipers();
+    // Select the section to observe
+    const section = document.querySelector('#swiper-news');
 
-      // Select the section to observe
-      const section = document.querySelector('#swiper-news');
-
-      // Create an IntersectionObserver to detect when the section is in view
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              // Section is in view, start Swiper autoplay
-              this.startSwiperAutoplay();
-            } else {
-              // Section is out of view, stop Swiper autoplay
-              this.stopSwiperAutoplay();
-            }
-          });
-        },
-        {
-          threshold: 0.5 // Start autoplay when 50% of the section is visible
-        }
-      );
-
-      // Observe the Swiper section
-      if (section) {
-        observer.observe(section);
+    // Create an IntersectionObserver to detect when the section is in view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Section is in view, start Swiper autoplay
+            this.startSwiperAutoplay();
+          } else {
+            // Section is out of view, stop Swiper autoplay
+            this.stopSwiperAutoplay();
+          }
+        });
+      },
+      {
+        threshold: 0.5 // Start autoplay when 50% of the section is visible
       }
+    );
+
+    // Observe the Swiper section
+    if (section) {
+      observer.observe(section);
     }
   }
 
@@ -109,7 +106,7 @@ export class DgaSlideServicesComponent {
 
   constructor(private eService: EServicesService, @Inject(PLATFORM_ID) private platformID: Object
   ) {
-    this.isBrowser = isPlatformBrowser(platformID);
+    this.isBrowser=isPlatformBrowser(platformID);
   }
 
 
