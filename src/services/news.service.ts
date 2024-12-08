@@ -3068,6 +3068,53 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           ومن المتوقع أن تسهم هذه التوجهات في تحقيق نقلة نوعية في قطاع المياه بالمملكة بخفض الانبعاثات الكربونية وتعزيز الامتثال بالمعايير البيئية العالمية وتقليل التأثيرات السلبية على البيئة، ومواكبة التزام المملكة بدورها الفعّال في معالجة القضايا البيئية العالمية.
         </p>
       `
+    },
+    {
+      id: 48, // Incremented ID
+      shortTitle: 'Saudi Water Authority Wins Diamond Award for Accrual Accounting with 100% Compliance',
+      shortTitleAr: 'الهيئة السعودية للمياه تحقق الجائزة الماسية للاستحقاق المحاسبي بنسبة التزام 100%',
+      title: 'Saudi Water Authority Wins Diamond Award for Accrual Accounting with 100% Compliance',
+      titleAr: 'الهيئة السعودية للمياه تحقق الجائزة الماسية للاستحقاق المحاسبي بنسبة التزام 100%',
+      imageUrl: '../../assets/images/news/news-48.webp', // Replace with the actual image URL
+      contentImageUrl: '../../assets/images/news/news-48.webp', // Replace with the actual image URL
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 8, 2024',
+      date: this.en === 'ar' ? '8 ديسمبر 2024' : 'December 8, 2024',
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      content: `
+        <p>
+          The Saudi Water Authority has been awarded the Diamond Award in the "Accrual Accounting Pioneers" Program, organized by the Accrual Accounting Center, in the category of Sustainability and Excellence. Competing with 250 government entities, the Authority’s achievement reaffirms its leadership in implementing the highest standards of sustainability and financial transparency.
+        </p>
+        </br>
+        <p>
+          The Authority excelled by achieving 100% compliance in submitting its 2023 financial statements, which were externally audited in accordance with international accounting standards. This milestone included launching initiatives to modernize financial policies in line with national regulations, implementing advanced technologies to improve financial resource management, budget planning, and enhancing governance and financial sustainability.
+        </p>
+        </br>
+        <p>
+          Through integrated strategic efforts, the Authority has improved the efficiency of financial data management and applied standards of transparency and accountability, contributing to outstanding financial performance. These accomplishments have also supported the transition from a cash basis to an accrual accounting system, aligning with the goals of Saudi Vision 2030 to enhance data quality and improve the Kingdom’s credit rating.
+        </p>
+        </br>
+        <p>
+          This award crowns the Saudi Water Authority’s commitment to adopting global best practices in accounting, reinforcing transparency and financial governance, and supporting national development and sustainability goals.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          حصلت الهيئة السعودية للمياه على الجائزة الماسية ضمن برنامج رواد الاستحقاق المحاسبي، الذي نظمه مركز الاستحقاق المحاسبي، وذلك عن فئة الاستدامة والتميز، التي حظيت بمشاركة 250 جهة حكومية متنافسة، تأكيدًا لريادتها في تطبيق أعلى معايير الاستدامة والشفافية المالية.
+        </p>
+        </br>
+        <p>
+          وتميزت الهيئة بتحقيق نسبة التزام بلغت 100% في تقديم القوائم المالية لعام 2023م، والتي خضعت للمراجعة الخارجية وفق معايير المحاسبة الدولية، حيث شملت إطلاق مبادرات لتحديث السياسات المالية بما يتوافق مع الأنظمة الوطنية، وتفعيل تقنيات متقدمة لتحسين إدارة الموارد المالية، والتخطيط للميزانيات، وتعزيز الحوكمة والاستدامة المالية.
+        </p>
+        </br>
+        <p>
+          وتمكنت الهيئة عبر جهود استراتيجية متكاملة من تعزيز كفاءة إدارة البيانات المالية وتطبيق معايير الشفافية والمساءلة، ما أسهم في تحقيق أعلى مستويات الأداء المالي. كما أسهمت هذه الإنجازات في دعم التحول من الأساس النقدي إلى أساس الاستحقاق المحاسبي، بما يواكب مستهدفات رؤية السعودية 2030 لتحسين جودة البيانات وتعزيز التصنيف الائتماني للمملكة.
+        </p>
+        </br>
+        <p>
+          وتتوج هذه الجائزة التزام الهيئة السعودية للمياه بتطبيق أفضل الممارسات المحاسبية العالمية، ودورها في تعزيز الشفافية والحوكمة المالية، ضمن مساعيها لتحقيق الاستدامة ودعم التنمية الوطنية.
+        </p>
+      `
     }
 
 
