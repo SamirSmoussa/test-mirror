@@ -5,6 +5,9 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../services/url.service';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 
 @Component({
   selector: 'app-dga-watiira-layout',
@@ -14,6 +17,20 @@ import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-but
   imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaButtonComponent]
 })
 export class DgaWatiiraLayoutComponent {
+
+  title: ILocalizedItem = {
+    en: 'Water Technology Innovation and Research Institute',
+    ar: 'ابتكار تقنيات المياه والأبحاث',
+  };
+  description: ILocalizedItem = {
+    en: 'Water Technology Innovation and Research Institute',
+    ar: ' ابتكار تقنيات المياه والأبحاث',
+  };
+  keywords: ILocalizedItem = {
+    en: 'Saudi Water Authority, SWA, Vision, 2030',
+    ar: 'الهيئة السعودية للمياه, SWA, الرؤية, 2030',
+  };
+
   pages = [
     {
       ar: 'نبذة عن المعهد',
@@ -61,5 +78,19 @@ export class DgaWatiiraLayoutComponent {
 
   ];
   pageName: ILocalizedItem = { en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث' };
+
+  ngOnInit(){
+    this.metaService.setMetaTags(
+      this.title,
+      this.description,
+      this.keywords,
+      this.language
+    );
+  }
+
+  constructor(
+    private metaService: MetaTagsService,
+  ){
+  }
 
 }
