@@ -10,7 +10,7 @@
   "
   class="text-base sm:text-sm top-0 w-full z-50 border-b border-[var(--dga-gray-border-color)] transition-all ease-linear duration-100">
   <!-- Desktop Version .-->
-  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20">
+  <div class="mx-auto max-w-[1500px] px-4 xl:px-12">
     <div class="items-center justify-between text-center relative h-[72px] transition-all ease-in-out duration-300">
       <!-- Desktop Logo -->
       <div class="hidden px-0 xl:block absolute p-1">
@@ -38,18 +38,19 @@
       </div>
 
       <!-- Desktop Menu -->
-      <div class="hidden  xl:flex start-[50px] opacity-100 xl:px-0 absolute items-center    h-full w-auto  select-none">
+      <div class="hidden  xl:flex start-[40px] opacity-100 xl:px-0 absolute items-center    h-full w-auto  select-none">
         <div class="xl:flex xl:ms-16 ltr:text-xs rtl:xl:gap-0 ltr:xl:gap-0 items-center  h-full justify-center ">
 
           <a (click)="closeOverlay()" [routerLink]="['/']" class="relative list-none xl:flex rounded-[4px] h-full justify-center items-center px-4 group
-             text-sm font-medium transition
+             text-base font-semibold transition
             duration-200 cursor-pointer "
-            [ngClass]="isActiveRoute('/') ? 'text-white bg-[var(--navbar-bg-color-active)] active:bg-[var(--navbar-bg-color)]' : 'hover:text-[var(--dga-black-text-color)] active:text-white hover:bg-[var(--gray-bg-color)] active:bg-[var(--navbar-bg-color)] '">
+            [ngClass]="isActiveRoute('/') ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] '">
 
             {{ en == "en" ? "Home" : "الرئيسية" }}
 
             <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full "
-              [ngClass]="isActiveRoute('/') ? 'block bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400'">
+              [ngClass]="isActiveRoute('/') ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
             </div>
           </a>
 
@@ -61,8 +62,10 @@
             <button type="button" appDropdowndga class="relative cursor-pointer h-full" (click)="closeOverlay()"
               [attr.data-dropdown-type]="i === 0 ? 'mega' : null">
               <a *ngIf="item.url == ''"
-                class="nav-dropdown-toggle relative hover:text-[var(--dga-black-text-color)] cursor-pointer  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
-                [ngClass]="isActiveMenuItem(item) ? 'text-[#fff] bg-[var(--navbar-bg-color-active)] hover:bg-[var(--navbar-bg-color-hover)] active:bg-[var(--navbar-bg-color)] hover:text-white' : 'hover:bg-[var(--gray-bg-color)]  active:bg-[var(--navbar-bg-color)] hover:text-[var(--dga-black-text-color)] active:text-white text-[var(--dga-black-text-color)] '">
+                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] cursor-pointer  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
+                [ngClass]="isActiveMenuItem(item)
+                ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] '">
                 <div class=" flex justify-center items-center mx-2 gap-1 h-full w-full">
                   <p>
                     {{ en == "en" ? item.titleEn : item.title }}
@@ -74,14 +77,15 @@
 
 
                   <div class="absolute bottom-0 list-border left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full"
-                    [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-green-border-color)]'">
+                    [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
                   </div>
                 </div>
               </a>
 
               <a *ngIf="item.url !== ''" [routerLink]="item.url" [href]="item.url"
-                class="nav-dropdown-toggle relative hover:text-[var(--dga-black-text-color)]  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
-                [ngClass]=" isActiveMenuItem(item) ? 'text-[#fff] bg-[var(--navbar-bg-color-active)] hover:bg-[var(--navbar-bg-color-hover)] active:bg-[var(--navbar-bg-color)] hover:text-white' : 'hover:bg-[var(--gray-bg-color)]  active:bg-[var(--navbar-bg-color)] hover:text-[var(--dga-black-text-color)] active:text-white text-[var(--dga-black-text-color)] '">
+                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)]  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
+                [ngClass]=" isActiveMenuItem(item) ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'">
                 <div class=" flex justify-center items-center mx-2 gap-1 h-full w-full">
 
                   <p>
@@ -91,13 +95,13 @@
                   <i *ngIf="item.children"
                     class="fa-solid fa-angle-down ltr:ms-0 rtl:ms-1 transition-transform duration-300"></i>
 
-                  <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full"
-                    [ngClass]="isActiveMenuItem(item) ? 'block bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-green-border-color)]'">
+                  <div class="absolute bottom-0 list-border left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full"
+                    [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
                   </div>
                 </div>
               </a>
               <div *ngIf="item.children"
-                class="dropdown-menu hidden absolute bg-[var(--navbar-bg-color)] shadow-nav-dropdown-md py-2 rounded-md z-50 min-w-[150px] text-start text-base font-medium"
+                class="dropdown-menu hidden absolute  bg-white shadow-nav-dropdown-md py-2 rounded-md z-50 min-w-[150px] text-start "
                 [ngClass]="{
                   'start-0 transform ltr:-translate-x-[150px] rtl:translate-x-[150px] rtl:w-[1100px] ltr:w-[1100px]':
                     i === 0,
@@ -112,23 +116,22 @@
                     'w-[550px] gap-8': i === 2,
                     'grid-cols-1': i === 3 || i === 4 || i === 5,
                     'py-4 px-4': true,
-                    'text-start text-base font-medium text-white': true
+                    'text-start text-base font-semibold text-[var(--dga-black-text-color )] px-2': true
                   }">
                   <ng-container *ngFor="let child of item.children">
                     <div>
                       <ng-container *ngIf="child.hasTitle; else noTitle">
                         <div class="place-content-start md:place-content-center1 flex  ">
-                          <div class="flex-shrink-0 h-[25px] w-[3px] bg-[#B8EACB]"></div>
                           <p
-                            class="ms-[10px] text-white text-lg font-bold rtl:text-nowrap ltr:text-wrap cursor-pointer mb-4">
+                            class=" text-[var(--dga-green-text-color)] text-lg font-bold rtl:text-nowrap ltr:text-wrap cursor-pointer mb-4 px-2">
 
                             {{ en == "en" ? child.titleEn : child.title }}
                           </p>
                         </div>
-                        <ul class="list-disc-small">
+                        <ul class="">
                           <ng-container *ngFor="let subItem of child.children">
                             <li
-                              class="list-none hover:bg-white/20 active:bg-white/40 focus:ring-1 focus:ring-white focus:outline-white rounded-lg px-2 ms-[8px]">
+                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg px-2  ">
                               <a *ngIf="subItem.external" [href]="subItem.external ? subItem.url : null" [attr.target]="
                                   subItem.external ? '_blank' : null
                                 " class="block text-base font-medium py-2 hover:underline -ms-0">
@@ -158,7 +161,7 @@
                         <ul class="list-disc-small">
                           <ng-container *ngFor="let subItem of child.children">
                             <li
-                              class="list-none hover:bg-white/20 active:bg-white/40 focus:ring-1 focus:ring-white focus:outline-white rounded-lg px-2 ms-[8px]">
+                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg">
                               <a *ngIf="subItem.external" [href]="subItem.external ? subItem.url : null" [attr.target]="
                                   subItem.external ? '_blank' : null
                                 " class="block text-base font-medium py-2 hover:underline -ms-0">
@@ -204,22 +207,20 @@
             : ' end-[200px] opacity-0'
         "
         class="hidden xl:flex xl:absolute end-0 h-full items-center justify-between transition-all ease-in-out duration-300">
-        <div class="w-full h-full xl:flex gap-6 text-sm font-medium !text-[var(--dga-black-text-color)]">
+        <div class="w-full h-full xl:flex  text-base font-semibold !text-[var(--dga-black-text-color)]">
           <!-- Searchbar (Desktop Screen) -->
           <button (click)="onOpenOverlay()"
-            class="relative list-none h-full flex rounded-[4px] justify-center items-center px-4 group gap-2 active:bg-[var(--navbar-bg-color)] active:text-white"
+            class="relative list-none h-full flex rounded-[4px] justify-center items-center px-4 group gap-2 active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)]"
             [ngClass]="
               searchButton
-                ? 'bg-[var(--navbar-bg-color-active)] text-white'
-                : 'hover:bg-[var(--gray-bg-color)]'
+                ? 'text-white !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'
             ">
-            <div
-              class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full bg-[var(--dga-green-border-color)] hidden group-hover:block group-active:bg-[var(--dga-green-border-color)]"
-              [ngClass]="{
-                'block group-active:bg-[var(--navbar-bg-color)]': searchButton,
-                'hidden group-hover:bg-gray-400': !searchButton,
 
-              }"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full "
+              [ngClass]="searchButton ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
+            </div>
+
 
             <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="ion:search-outline">
@@ -235,7 +236,7 @@
           </button>
 
           <button
-            class="hover:bg-[var(--gray-bg-color)] active:bg-[var(--navbar-bg-color)] active:text-white rounded group relative">
+            class="hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] rounded group relative">
             <!-- Arabic Link -->
             <a *ngIf="currentLang == 'en'" rel="alternate" hreflang="ar" [href]="changeLang('ar')"
               class="flex w-full h-full px-2 flex-row-reverse gap-2 justify-center items-center transition-all duration-150 ease-in-out">
@@ -255,7 +256,7 @@
 
             <!-- Hover Effect -->
             <div
-              class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full hidden group-hover:block group-hover:bg-gray-400 group-active:bg-[var(--dga-green-border-color)]">
+              class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]">
             </div>
 
           </button>
