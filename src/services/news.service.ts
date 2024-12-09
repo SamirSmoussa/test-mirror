@@ -3115,6 +3115,61 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وتتوج هذه الجائزة التزام الهيئة السعودية للمياه بتطبيق أفضل الممارسات المحاسبية العالمية، ودورها في تعزيز الشفافية والحوكمة المالية، ضمن مساعيها لتحقيق الاستدامة ودعم التنمية الوطنية.
         </p>
       `
+    },
+    {
+      id: 49, // Unique identifier
+      shortTitle: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      shortTitleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      title: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      titleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      imageUrl: '../../assets/images/news/news-49.webp', // Path to the main image
+      contentImageUrl: '../../assets/images/news/news-49.webp', // Path to the content-specific image
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 9, 2024', // English date
+      date: this.en === 'ar' ? '9 ديسمبر 2024' : 'December 9, 2024', // Dynamic date
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time', // Dynamic read time
+      content: `
+        <p>
+          The International Desalination and Reuse Association (IDRA) has announced that Saudi Arabia will host the 2026 IDRA World Congress, following the current session held in Abu Dhabi under the theme “Addressing Water Scarcity.” The event brings together experts and specialists from around the globe, reaffirming Saudi Arabia’s leadership as a key global player in the water sector and a strong advocate for sustainability and water security initiatives.
+        </p>
+        <br/>
+        <p>
+          This selection highlights the Kingdom’s prominent role in addressing water challenges as the world’s largest producer of desalinated water. Saudi Arabia’s extensive record of technological innovations and sustainable initiatives has propelled significant progress in enhancing water security through advanced desalination technologies and innovative reuse practices. The decision aligns with the Saudi Vision 2030, which prioritizes sustainable development and the advancement of strategic sectors, positioning Saudi Arabia as a global hub for innovation in desalination technologies and renewable energy.
+        </p>
+        <br/>
+        <p>
+          The upcoming congress will provide an international platform to address growing water challenges, including water scarcity and the impacts of climate change. Experts and specialists from over 60 countries will gather to showcase the latest technological innovations and sustainable solutions in the water sector. The event will also foster international collaboration and build strategic partnerships aimed at developing innovative, practical solutions to global water issues.
+        </p>
+        <br/>
+        <p>
+          The global trust in Saudi Arabia’s selection to host the next congress underscores its ongoing efforts to promote environmental sustainability and protect natural resources. These efforts include the establishment of a global water organization headquartered in Riyadh to unify international efforts in addressing water challenges comprehensively. The announcement also coincides with Saudi Arabia’s hosting of COP16, further demonstrating the Kingdom’s commitment to adopting innovative solutions to environmental and climate issues. This commitment aligns with its approach to achieving harmony between water sustainability and environmental protection.
+        </p>
+        <br/>
+        <p>
+          Saudi Arabia’s hosting of the 2026 IDRA World Congress marks another strategic step in solidifying its pivotal role in shaping a sustainable water future. It reinforces the Kingdom’s position as a global leader in water innovation, blending technological advancement with strategic vision, and opening the door for global collaboration in addressing increasing water challenges.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          أعلنت المنظمة الدولية لتحلية المياه وإعادة استخدامها (IDRA) اختيار المملكة العربية السعودية لاستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA لعام 2026، خلال انعقاد دورته الحالية التي تستضيفها العاصمة الإماراتية أبوظبي تحت شعار “معالجة ندرة المياه”، بمشاركة نخبة من الخبراء والمختصين من دول العالم كافة، تأكيدًا على مكانة المملكة الريادية؛ بوصفها أحد أهم اللاعبين العالميين في قطاع المياه والداعمين لجهود ومبادرات الاستدامة والأمن المائي.
+        </p>
+        <br/>
+        <p>
+          ويعزز هذا الاختيار موقع المملكة الريادي في مواجهة التحديات المائية، باعتبارها أكبر منتج عالمي للمياه المحلاة، وامتلاكها سجلًا حافلًا من الابتكارات التقنية والمبادرات المستدامة، بعدما استطاعت من خلال مشروعاتها العملاقة تحقيق تقدم بارز ونوعي في تعزيز الأمن المائي، باستخدام تقنيات تحلية المياه المتقدمة وإعادة استخدام مبتكرة، كما تأتي في إطار التزام المملكة برؤية 2030، التي تسعى إلى تحقيق التنمية المستدامة وتطوير قطاعات استراتيجية، يُعد قطاع المياه أحد أبرز محاورها، التي جعلت السعودية مركزًا عالميًا للابتكار في تقنيات تحلية المياه والطاقة المتجددة.
+        </p>
+        <br/>
+        <p>
+          سيوفر المؤتمر في نسخته المنتظرة منصةً دوليةً لمناقشة التحديات المائية المتزايدة، بما في ذلك ندرة المياه وأثر التغير المناخي، وسيجمع نخبة الخبراء والمختصين من أكثر من 60 دولة، لاستعراض أحدث الابتكارات التقنية والحلول المستدامة في مجال المياه. كما سيتيح فرصة لتعزيز التعاون الدولي وبناء شراكات استراتيجية، تهدف إلى إيجاد حلول مبتكرة وعملية لمشكلات المياه على المستوى العالمي.
+        </p>
+        <br/>
+        <p>
+          وتؤكد الثقة العالمية في اختيار المملكة لاستضافة الدورة القادمة جهودها المستمرة لتعزيز الاستدامة البيئية وحماية الموارد الطبيعية، من أبرزها تأسيس منظمة عالمية للمياه مقرها الرياض، لتوحيد الجهود الدولية لمعالجة تحديات المياه بشكل شامل، إلى جانب تزامن الإعلان مع استضافة المملكة لمؤتمر الأطراف (COP16) الذي يعكس التزامها بتبني حلول مبتكرة في قضايا البيئة والمناخ، وهو التزام يدعم توجهاتها نحو تحقيق تكامل بين استدامة المياه وحماية البيئة.
+        </p>
+        <br/>
+        <p>
+          الجدير بالذكر أن استضافة المملكة للمؤتمر العالمي لتحلية المياه 2026 خطوة استراتيجية أخرى تؤكد دورها المحوري في تشكيل مستقبل مائي مستدام، يعزز مكانتها كدولة قائدة في مجال المياه، تجمع بين التطور التقني والرؤية الاستراتيجية، وتفتح الباب أمام العالم للتعاون في مواجهة التحديات المائية المتزايدة.
+        </p>
+      `
     }
 
 
