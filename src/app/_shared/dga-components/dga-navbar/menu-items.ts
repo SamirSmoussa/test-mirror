@@ -21,7 +21,7 @@ export interface MenuItem {
 export const menuItems: MenuItem[] = [
   {
     title: 'عن الهيئة',
-    titleEn: 'About the Authority',
+    titleEn: 'About ',
     url: '',
     children: [
       {
@@ -129,7 +129,7 @@ export const menuItems: MenuItem[] = [
 
   {
     title: 'خدمات الهيئة',
-    titleEn: 'SWA Services',
+    titleEn: 'Services',
     url: '/services',
   },
 

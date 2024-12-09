@@ -34,8 +34,9 @@ export class DropdownDGADirective {
           : 'navDropDownFadeIn 0.3s ease-out'
       );
       this.renderer.addClass(caret, 'rotate-180');
-      this.renderer.addClass(toggleElement, 'text-white');
-      this.renderer.addClass(toggleElement, 'bg-[var(--navbar-bg-color)]');
+      // this.renderer.addClass(toggleElement, 'text-white');
+
+      this.renderer.addClass(toggleElement, 'bg-[var(--bg-gray-card-active)]');
       this.renderer.removeClass(list_border, 'hidden');
       // this.renderer.removeClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
       this.renderer.removeClass(list_border, 'group-hover:bg-gray-400');
@@ -85,7 +86,7 @@ export class DropdownDGADirective {
       this.renderer.addClass(dropdown, 'hidden');
       this.renderer.removeClass(caret, 'rotate-180');
       // this.renderer.addClass(toggleElement, 'hover:bg-[var(--gray-bg-color)]');
-      this.renderer.removeClass(toggleElement, 'bg-[var(--navbar-bg-color)]');
+      this.renderer.removeClass(toggleElement, 'bg-[var(--bg-gray-card-active)]');
       this.renderer.removeClass(toggleElement, 'text-white');
       // this.renderer.addClass(toggleElement, ' text-[var(--dga-black-text-color)] ');
       // this.renderer.removeClass(toggleElement, 'hover:text-white');
