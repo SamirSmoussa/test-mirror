@@ -180,12 +180,12 @@ export class WatiiraComponent {
   clickCount: number = 0;
 
   title: ILocalizedItem = {
-    en: 'Water Technology Innovation and Research Institute',
-    ar: ' ابتكار تقنيات المياه والأبحاث',
+    en: 'Water Technology Innovation and Research Institute | Wtiira',
+    ar: 'Wtiira | ابتكار تقنيات المياه والأبحاث',
   };
   description: ILocalizedItem = {
-    en: 'Water Technology Innovation and Research Institute',
-    ar: ' ابتكار تقنيات المياه والأبحاث',
+    en: 'Water Technology Innovation and Research Institute | Wtiira',
+    ar: 'Wtiira | ابتكار تقنيات المياه والأبحاث',
   };
   keywords: ILocalizedItem = {
     en: 'Saudi Water Authority, SWA, Vision, 2030',
