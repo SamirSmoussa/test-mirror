@@ -142,6 +142,8 @@ export class DgaVisitComponent implements OnInit {
     },
   ];
 
+  minLength: number | null = null;
+  maxLength: number | null = null;
 
 
   constructor(
@@ -743,5 +745,51 @@ export class DgaVisitComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
+  }
+
+  getCustomErrorMsg(minLength: any, maxLength: any): string {
+    return this.en === 'ar'
+      ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
+      : `The number must be between ${minLength} and ${maxLength} digits`;
+  }
+
+  whenChoiceNationalWaterCompany(value: any) {
+    if (value == 1) {
+      console.log('1');
+      this.maxLength = 12;
+      this.minLength = 8;
+    } else if (value == 2) {
+      console.log('2');
+      this.maxLength = 12;
+      this.minLength = 5;
+    } else if (value == 3) {
+      console.log('3');
+      this.maxLength = null;
+      this.minLength = null;
+    }
+
+    const control = this.form.get('complainRelatedAuthorityComplaintNumber');
+    if (control) {
+      const validators = [];
+
+      // Add minLength and maxLength if not null
+      if (this.minLength != null) {
+        validators.push(Validators.minLength(this.minLength));
+      }
+      if (this.maxLength != null) {
+        validators.push(Validators.maxLength(this.maxLength));
+      }
+
+      // Add required only if value != 3
+      if (value != 3) {
+        validators.push(Validators.required);
+      }
+
+      control.setValidators(validators);
+      control.updateValueAndValidity(); // Apply new validators
+    }
+
+    console.log('Min Length:', this.minLength);
+    console.log('Max Length:', this.maxLength);
   }
 }
