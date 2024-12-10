@@ -27,8 +27,8 @@ export class NewsService {
   private newsItems: NewsItem[] = [
     {
       id: 3,
-      shortTitle: 'H.E. Governor of SWA',
-      shortTitleAr: 'معالي رئيس الهيئة',
+      shortTitle: 'H.E. President of SWA Appreciates Kingdom’s Leadership, Highlights Water Sector Progress',
+      shortTitleAr: 'العبدالكريم يشكر القيادة لتحويل التحلية لهيئة المياه',
       title:
         'H.E. President of SWA, Appreciates the Kingdom’s Leadership, Emphasizes a Remarkable Leap for the Future of the Water Sector',
       titleAr:
@@ -489,8 +489,8 @@ export class NewsService {
     },
     {
       id: 7,
-      shortTitle: 'First Water Pump Launched',
-      shortTitleAr: 'تشغيل المضخة الأولى',
+      shortTitle: 'First Water Pump for Mecca Region During Hajj',
+      shortTitleAr: 'تشغيل المضخة الأولى لمكة مع بدء موسم حج 1445',
       title:
         'First Water Pump For Mecca Region Launched To Support Supply During Hajj Season',
       titleAr: 'تشغيل المضخة الأولى لمحافظات منطقة مكة مع بدء موسم حج 1445هـ',
