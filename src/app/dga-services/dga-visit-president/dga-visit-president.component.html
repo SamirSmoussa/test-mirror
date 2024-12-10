@@ -160,15 +160,18 @@
           <!-- Related Authority Name -->
           <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
             [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies"
-            [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'">
+            [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'"
+            (ngModelChange)="whenChoiceNationalWaterCompany($event)">
           </app-dropdown-input>
 
 
           <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
             [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
             [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
-            [placeholder]="en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'" [isRequired]="false">
+            [placeholder]="en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'" [isRequired]="false"
+            [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength">
           </app-text-input-modern-2>
+
 
           <!-- Has Met Relevant Party -->
           <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'">
