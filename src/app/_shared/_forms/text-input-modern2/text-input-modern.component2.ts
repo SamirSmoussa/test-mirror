@@ -48,9 +48,12 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isBirthDate = false;
   @Input() startsWith: string | null = null;
   @Input() exactLength: number | null = null;
+  @Input() maxLength: number | null = null;
+  @Input() minLength: number | null = null;
   @Input() isNumericOnly = false;
   @Input() isArabicOnly = false; // New Input
   @Input() isEnglishOnly = false; // New Input
+  @Input() customErrorMsg: string | null = null;
 
   en = $localize`:@@en:en`;
   today = new Date().toISOString().split('T')[0];
@@ -108,7 +111,6 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
     if (this.type === 'numeric') value = value.replace(/\D/g, '');
     if (this.exactLength) value = value.slice(0, this.exactLength);
-
     input.value = value;
     this.control.setValue(value, { emitEvent: false });
   }
@@ -129,6 +131,8 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
     if (this.exactLength)
       validators.push(exactLengthValidator(this.exactLength));
+    if (this.maxLength) validators.push(this.maxLengthValidator(this.maxLength));
+    if (this.minLength) validators.push(this.minLengthValidator(this.minLength));
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
@@ -139,6 +143,27 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     this.control.setValidators(validators);
     this.control.updateValueAndValidity();
   }
+  maxLengthValidator(maxLength: number): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const value = control.value;
+      if (value && typeof value === 'string' && value.length > maxLength) {
+        return { maxLength: { requiredLength: maxLength, actualLength: value.length } };
+      }
+      return null;
+    };
+  }
+
+  minLengthValidator(minLength: number): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const value = control.value;
+      if (value && typeof value === 'string' && value.length < minLength) {
+        return { minLength: { requiredLength: minLength, actualLength: value.length } };
+      }
+      return null;
+    };
+  }
+
+
 
   getErrorMessage(errorKey: string, errorValue: any): string {
     const errorMessages: { [key: string]: string } = {
@@ -212,7 +237,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   }
 
   // ControlValueAccessor methods
-  writeValue(obj: any): void {}
-  registerOnChange(fn: any): void {}
-  registerOnTouched(fn: any): void {}
+  writeValue(obj: any): void { }
+  registerOnChange(fn: any): void { }
+  registerOnTouched(fn: any): void { }
 }
