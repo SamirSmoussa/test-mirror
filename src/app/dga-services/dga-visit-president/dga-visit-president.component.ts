@@ -748,24 +748,40 @@ export class DgaVisitComponent implements OnInit {
   }
 
   getCustomErrorMsg(minLength: any, maxLength: any): string {
-    return this.en === 'ar'
-      ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
-      : `The number must be between ${minLength} and ${maxLength} digits`;
+    if (this.selectValidation == 1) {
+      return this.en === 'ar'
+        ? ` الرقم يجب ان يكون من ${maxLength}  خانات`
+        : `The number must be ${maxLength} digits`;
+    } else if (this.selectValidation == 2) {
+      return this.en === 'ar'
+        ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
+        : `The number must be between ${minLength} and ${maxLength} digits`;
+    }
+    else {
+      return '';
+    }
   }
+  selectValidation: any = null
+  excaxt: any = null
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
-      console.log('1');
-      this.maxLength = 12;
-      this.minLength = 8;
+      this.maxLength = 10;
+      this.minLength = 10;
+      this.excaxt = 10
+      this.selectValidation = 1
     } else if (value == 2) {
-      console.log('2');
       this.maxLength = 12;
       this.minLength = 5;
+      this.excaxt = null
+
+      this.selectValidation = 2
     } else if (value == 3) {
-      console.log('3');
       this.maxLength = null;
       this.minLength = null;
+      this.selectValidation = 3
+      this.excaxt = null
+
     }
 
     const control = this.form.get('complainRelatedAuthorityComplaintNumber');
@@ -789,7 +805,5 @@ export class DgaVisitComponent implements OnInit {
       control.updateValueAndValidity(); // Apply new validators
     }
 
-    console.log('Min Length:', this.minLength);
-    console.log('Max Length:', this.maxLength);
   }
 }
