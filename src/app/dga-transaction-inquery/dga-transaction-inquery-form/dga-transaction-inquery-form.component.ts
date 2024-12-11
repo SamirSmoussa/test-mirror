@@ -134,8 +134,6 @@ export class DgaTransactionInqueryFormComponent {
   }
 
   ngOnInit(): void {
-    this.submit(); // Comment this and place wherever this submit function is required
-    // to make a call to the proxy server regarding Tarasul document status
     this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
       this.cdr.detectChanges();  // Trigger change detection
     });
@@ -166,6 +164,7 @@ export class DgaTransactionInqueryFormComponent {
           console.log(res)
           console.log('done')
           this.result = res
+          this.submitForm(); //Submits the form and gets the document status after Nafath authentication
         },
         error: () => {
           console.log('err')
@@ -231,19 +230,28 @@ export class DgaTransactionInqueryFormComponent {
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
   }
 
-  submit(){
+  submitForm(){
     const reqBody: TarasulDocumentRequest = {
       cabId: "11603",
       docNo: "534656",
       docYear: "1444",
-      docOrgnSrc: "null",
+      docOrgnSrc: "null", //Optional
       bSysDocNo: true,
-      lang: 1,
+      lang: 1, //0 for arabic and 1 for english
       userId: "name"
   }  // This should be fetched from UI Form
   this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
     next: (response) => {
-      console.log('Response:', response);
+      if(response.ErrorCode==null){
+        console.log('Response:', response);
+      }
+      else{
+      //99 Unknown error or exception from system.
+      //1 Invalid Authorization.
+      //2 Invalid Input Parameters.
+      //3 Document Not Found.
+      //Handle these - Errorcode with ErrorDesc
+      }
     },
     error: (error) => {
       console.error('Error:', error);
