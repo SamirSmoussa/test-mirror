@@ -278,6 +278,10 @@ export const menuItems: MenuItem[] = [
             title: 'طلب تصعيد الشكاوى',
             titleEn: 'Request to escalate complaints',
             url: '/escalate-complaints-request',
+          }, {
+            title: 'استعلام عن المعاملات',
+            titleEn: 'Inquiries about transactions',
+            url: '/request-transaction-inquiry',
           },
         ],
       },

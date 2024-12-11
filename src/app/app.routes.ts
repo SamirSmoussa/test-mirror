@@ -46,6 +46,8 @@ import { ComponentsListComponent } from './components-list/components-list.compo
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
+import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
+import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -277,6 +279,15 @@ export const routes: Routes = [
   // { path: 'board-of-directors', component: BoardOfDirectorsComponent },
 
   // { path: 'services/test', component: LicenseRequestFormComponent },
+
+  // الاستعلام عن معاملة
+  {
+    path: 'request-transaction-inquiry',
+    component: DgaTransactionInqueryComponent,
+  }, {
+    path: 'request-transaction-inquiry/transaction-inquiry',
+    component: DgaTransactionInqueryFormComponent,
+  },
 
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
