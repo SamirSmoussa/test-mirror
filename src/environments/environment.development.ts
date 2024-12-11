@@ -17,7 +17,8 @@ export const environment = {
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   indexUrl: 'http://localhost:4200',
-  searchUrl: 'http://localhost:4200',
+  // searchUrl: 'http://localhost:4200',
+  searchUrl: 'https://tst.swa.gov.sa',
 
 
   // //Botpress chatbot (Staging - tst.swa.gov.sa)

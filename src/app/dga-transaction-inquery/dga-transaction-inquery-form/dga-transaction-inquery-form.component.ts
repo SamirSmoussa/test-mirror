@@ -20,6 +20,8 @@ import { SaudiCitiesService } from '../../_shared/_services/saudi-cities.service
 import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
 import { VisitPresidentService } from '../../_shared/_services/visit-president.service';
 import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/IPreviousRoutes.interface';
+import { TarasulDocumentStatusService } from '../../_shared/_services/tarasul-document-status.service';
+import { TarasulDocumentRequest } from '../../_shared/_models/tarasul-document-request.interface';
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
@@ -124,13 +126,16 @@ export class DgaTransactionInqueryFormComponent {
     private titleService: Title,
     private urlService: UrlService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private tarasulDocumentStatus: TarasulDocumentStatusService
   ) {
     this.initializeForm();
 
   }
 
   ngOnInit(): void {
+    this.submit(); // Comment this and place wherever this submit function is required
+    // to make a call to the proxy server regarding Tarasul document status
     this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
       this.cdr.detectChanges();  // Trigger change detection
     });
@@ -224,6 +229,26 @@ export class DgaTransactionInqueryFormComponent {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
+  }
+
+  submit(){
+    const reqBody: TarasulDocumentRequest = {
+      cabId: "11603",
+      docNo: "534656",
+      docYear: "1444",
+      docOrgnSrc: "null",
+      bSysDocNo: true,
+      lang: 1,
+      userId: "name"
+  }  // This should be fetched from UI Form
+  this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+    next: (response) => {
+      console.log('Response:', response);
+    },
+    error: (error) => {
+      console.error('Error:', error);
+    }
+  });
   }
 
   setMetaTags() {
