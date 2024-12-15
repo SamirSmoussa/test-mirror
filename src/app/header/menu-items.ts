@@ -148,7 +148,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'ابتكار تقنيات المياه والأبحاث',
             titleEn: 'Water Technology Innovation and Research',
-            url: '/watiira',
+            url: '/wtiira',
           },
           // {
           //   title: 'الأبحاث والمشاريع الابتكارية',
