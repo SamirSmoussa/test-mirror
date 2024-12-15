@@ -214,7 +214,7 @@ The group has developed a wide array of technologies, including corrosion inhibi
       title: {
         en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
       },
-      link: { path: '/watiira' }
+      link: { path: '/wtiira' }
 
     },
 

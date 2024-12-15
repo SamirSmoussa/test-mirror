@@ -34,7 +34,7 @@ import { DgaPatentsComponent } from './dga-patents/dga-patents.component';
 import { DgaResearchAreasComponent } from './dga-research-areas/dga-research-areas.component';
 import { DgaPilotPlantComponent } from './dga-pilot-plant/dga-pilot-plant.component';
 import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
-import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
+// import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
 import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calculator.component';
 import { DgaOpenDataRequestComponent } from './dga-open-data-request/dga-open-data-request.component';
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
@@ -168,14 +168,6 @@ export const routes: Routes = [
     path: 'water-sector-governance',
     component: DgaWaterSectorGovernanceComponent,
   },
-  //{
-  //   path: 'water-sector-governance',
-  //   component: WaterSectorGovernanceComponent,
-  // },
-  // {
-  //   path: 'watiira',
-  //   component: WatiiraLayoutComponent,
-  // },
   {
     path: 'wtiira',
     component: DgaWatiiraLayoutComponent,
