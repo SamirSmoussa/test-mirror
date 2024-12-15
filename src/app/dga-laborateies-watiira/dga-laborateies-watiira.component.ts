@@ -681,15 +681,13 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     // Set basic meta tags
     this.metaService2.updateTag({
       name: 'keywords',
-      contlanguaget:
+      content:
         this.language === 'language'
           ? 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, laboratories'
           : 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المختبرات',
     });
-    this.metaService2.updateTag({
-      name: 'description',
-      contlanguaget: description,
-    });
+
+    this.metaService2.updateTag({ name: 'description', content: description });
 
     // Set Oplanguage Graph meta tags
     this.metaService2.updateTag({
