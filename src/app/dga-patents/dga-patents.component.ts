@@ -377,15 +377,13 @@ export class DgaPatentsComponent {
     // Set basic meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      contlanguaget:
+      content:
         this.language === 'language'
           ? 'Saudi Water Authority, SWA, Regulations'
           : 'الهيئة السعودية للمياه, SWA, أنظمة ,لوائح ,قرارات',
     });
-    this.metaService.updateTag({
-      name: 'description',
-      contlanguaget: description,
-    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
 
     // Set Oplanguage Graph meta tags
     this.metaService.updateTag({
