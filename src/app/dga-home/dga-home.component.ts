@@ -42,10 +42,10 @@ export class DgaHomeComponent implements OnInit {
   fullUrlWithoutPath = '';
   showContent = false;
 
-  pageName: ILocalizedItem = { en: 'The Central Home Page', ar: 'الصفحة الرئيسية المركزية' };
+  pageName: ILocalizedItem = { en: 'Main Home Page', ar: 'الصفحة الرئيسية الأساسية' };
   keywords: ILocalizedItem = {
-    en: 'Saudi Water Authority, SWA',
-    ar: 'الهيئة السعودية للمياه, SWA',
+    en: 'Saudi Water Authority, SWA, Main Home Page',
+    ar: 'الهيئة السعودية للمياه, SWA, الصفحة الرئيسية الأساسية',
   };
   description: ILocalizedItem = {
     en: 'Home Page | Saudi Water Authority',
@@ -178,12 +178,29 @@ export class DgaHomeComponent implements OnInit {
   ngOnInit() {
     this.getLatestNews();
 
-    this.metaService.setMetaTags(
-      this.pageName,
-      this.description,
-      this.keywords,
-      this.language
-    );
+    const path = this.router.url; // Get the current path
+    if (path === '/') {
+      this.metaService.setMetaTags(
+        this.pageName,
+        this.description,
+        this.keywords,
+        this.language
+      );
+    } else if (path === '/home') {
+      // Set meta tags for the /home path
+      this.metaService.setMetaTags(
+        { en: 'Main Home Page Portal', ar: 'البوابة الرئيسية للصفحة الرئيسية' },
+        {
+          en: 'Home Page Portal | Saudi Water Authority',
+          ar: 'بوابة الصفحة الرئيسية | الهيئة السعودية للمياه',
+        },
+        {
+          en: 'Saudi Water Authority, SWA, Main Home Page, Main Home Page Portal',
+          ar: 'الهيئة السعودية للمياه, SWA, الصفحة الرئيسية الأساسية, بوابة الصفحة الرئيسية',
+        },
+        this.language
+      );
+    }
 
     if (this.isBrowser) {
       setTimeout(() => {
