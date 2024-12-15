@@ -25,10 +25,13 @@ export class MetaTagsService {
         ? 'SWA | ' + pageName[language]
         : 'الهيئة السعودية للمياه | ' + pageName[language];
 
+
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     this.titleService.setTitle(title);
+
+    // console.log(this.titleService.getTitle());
 
     this.metaService.updateTag({
       name: 'keywords',
