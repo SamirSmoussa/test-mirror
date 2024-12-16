@@ -22,7 +22,7 @@ export class PageNotFoundComponent {
     // const siteUrl = 'https://swa.atit.sa/';
     const siteUrl = 'https://swa.gov.sa/';
     this.titleService.setTitle(
-      this.en === 'en' ? 'SWA' : 'الهيئة السعودية للمياه'
+      this.en === 'en' ? 'SWA | Page Not Found' : 'الصفحة غير موجودة | الهيئة السعودية للمياه'
     );
     this.metaService.updateTag({
       name: 'keywords',
