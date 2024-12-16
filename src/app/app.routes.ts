@@ -113,12 +113,12 @@ export const routes: Routes = [
   },
   // خدمة البلاغات
   {
-    path: 'escalate-report',
-    redirectTo: '/services/request-service/escalate-report',
+    path: 'submit-report',
+    redirectTo: '/services/request-service/submit-report',
     pathMatch: 'full' // Ensure exact match before redirection
   },
   {
-    path: 'services/request-service/escalate-report',
+    path: 'services/request-service/submit-report',
     component: ReportComponent,
   },
 
@@ -252,6 +252,12 @@ export const routes: Routes = [
     path: 'request-visit',
     component: DgaRequestVisitComponent,
   },
+  // تقديم بلاغ
+  {
+    path: 'submit-report-request',
+    redirectTo: '/services/submit-report-request',
+  },
+
   {
     path: 'request-open-data',
     component: DgaOpenDataRequestComponent,
