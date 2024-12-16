@@ -8,7 +8,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UrlService } from '../../../src/services/url.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { ICardWithContent } from '../_shared/_models/ICard.interface';
@@ -143,7 +143,8 @@ export class DgaHomeComponent implements OnInit {
     private metaService: MetaTagsService,
     private router: Router,
     private newsService: NewsService,
-    private el: ElementRef
+    private el: ElementRef,
+    private route: ActivatedRoute,
   ) {
     this.fullUrlWithoutPath = this.urlService.urlWithoutPath;
     let lang =
@@ -178,17 +179,10 @@ export class DgaHomeComponent implements OnInit {
   ngOnInit() {
     this.getLatestNews();
 
-    const path = this.router.url; // Get the current path
-    if (path === '/') {
-      this.metaService.setMetaTags(
-        this.pageName,
-        this.description,
-        this.keywords,
-        this.language
-      );
-    } else if (path === '/home') {
-      // Set meta tags for the /home path
-      this.metaService.setMetaTags(
+
+    const currentPath = this.router.url;
+    if (currentPath.includes('/home')) {
+        this.metaService.setMetaTags(
         { en: 'Main Home Page Portal', ar: 'البوابة الرئيسية للصفحة الرئيسية' },
         {
           en: 'Home Page Portal | Saudi Water Authority',
@@ -200,6 +194,13 @@ export class DgaHomeComponent implements OnInit {
         },
         this.language
       );
+    } else {
+        this.metaService.setMetaTags(
+        this.pageName,
+        this.description,
+        this.keywords,
+        this.language
+        );
     }
 
     if (this.isBrowser) {
