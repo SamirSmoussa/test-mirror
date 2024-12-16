@@ -499,6 +499,17 @@ export class DgaComplaintComponent implements OnInit {
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
   }
 
+  onQueryComplaintIdNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.inquiryForm.get('id')?.setValue(input.value);
+  }
+  onQueryIdNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.inquiryForm.get('beneficiaryId')?.setValue(input.value);
+  }
+
   onAuthenticationSuccess() {
     // Handle successful authentication
     console.log('Authentication successful');
