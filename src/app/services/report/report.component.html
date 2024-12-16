@@ -343,7 +343,7 @@
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
               <app-file-dropzone
-                [control]="$any(form.get('attachment'))"
+                [control]="$any(form.get('attachmentFile'))"
                 [label]="en == 'en' ? 'Leak Image' : ' صورة التسرب'"
                 [maxFileSize]="2 * 1024 * 1024"
                 [allowedExtensions]="['pdf', 'jpg', 'png']"

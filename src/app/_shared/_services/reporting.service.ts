@@ -21,7 +21,7 @@ import {
   providedIn: 'root',
 })
 export class ReportingService {
-  private apiUrl = environment.apiUrl + '/api/reportings';
+  private apiUrl = environment.apiUrl + '/api/report';
   en = $localize`:@@en:en`;
 
   status: any[] = [

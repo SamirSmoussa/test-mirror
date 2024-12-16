@@ -4,15 +4,15 @@ export interface SubmitReportDTO {
   beneficiaryIdentityNumber: string;
   beneficiaryMobileNumber: string;
 
-  longitude?: string;
-  latitude?: string;
+  longitude: string;
+  latitude: string;
   locationDescription?: string;
 
-  type?: number;
-  leakAmount?: number;
+  type: number;
+  leakAmount: number;
 
-  description: string;
-  attachment?: File;
+  description?: string;
+  attachmentFile: File;
 }
 export interface IReport {
   id: number;
@@ -20,13 +20,16 @@ export interface IReport {
   beneficiaryLastName: string;
   beneficiaryIdentityNumber: string;
   beneficiaryMobileNumber: string;
-  beneficiaryRegion?: string;
-  beneficiaryCity?: string;
 
-  relatedAuthorityName?: string;
-  relatedAuthorityComplaintNumber?: string;
-  title?: string;
-  description: string;
+  longitude: string;
+  latitude: string;
+
+  locationDescription?: string;
+
+  type: number;
+  leakAmount: number;
+
+  description?: string;
   status: ReportStatus;
   canReOpen: boolean;
 

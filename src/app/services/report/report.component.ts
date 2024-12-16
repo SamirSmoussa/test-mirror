@@ -15,16 +15,9 @@ import {
 import { Meta, Title } from '@angular/platform-browser';
 import { take, finalize } from 'rxjs';
 import { UrlService } from '../../../services/url.service';
-import {
-  IComplaint,
-  CreateComplaintDTO,
-  ReopenComplaintDto,
-} from '../../_shared/_models/IComplaint.interface';
+
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
-import { CompaniesService } from '../../_shared/_services/companies.service';
-import { ComplaintService } from '../../_shared/_services/complaint.service';
 import { NafathService } from '../../_shared/_services/nafath.service';
-import { SaudiCitiesService } from '../../_shared/_services/saudi-cities.service';
 import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
 import {
   IPreviousRoutes,
@@ -172,7 +165,7 @@ export class ReportComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachment: [undefined],
+      attachmentFile: [undefined],
 
       // address data for ui
       province: [null],
@@ -218,45 +211,47 @@ export class ReportComponent implements OnInit {
   onSubmit() {
     if (this.form.valid) {
       this.isSending = true;
-      const report: CreateComplaintDTO = {
+      const report: SubmitReportDTO = {
         ...this.form.value,
       };      
+      // TODO : check nafath problem 
+      this.submitRequest(report);
       // Nafath verification
-      this.showLogo = true;
-      this.nafathService
-        .startNafathAuthentication(report.beneficiaryIdentityNumber)
-        .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.submitRequest(report);
+      // this.showLogo = true;
+      // this.nafathService
+      //   .startNafathAuthentication(report.beneficiaryIdentityNumber)
+      //   .pipe(take(1))
+      //   .subscribe((status) => {
+      //     switch (status) {
+      //       case 'COMPLETED':
+      //         console.log('Nafath verification completed ---');
+      //         this.submitRequest(report);
 
-              console.log('1 ---');
-              this.showLogo = false;
+      //         console.log('1 ---');
+      //         this.showLogo = false;
 
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
+      //         break;
+      //       case 'CANCELLED':
+      //         this.showLogo = false;
+      //         console.log('2 ---');
+      //         this.onAuthenticationCancelled();
 
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.onAuthenticationFailure(status);
-              console.log('3 ---');
-              break;
+      //         break;
+      //       case 'EXPIRED':
+      //       case 'NOTFOUND':
+      //       case 'ERROR':
+      //         this.showLogo = false;
+      //         this.onAuthenticationFailure(status);
+      //         console.log('3 ---');
+      //         break;
 
-            default:
-              this.showLogo = false;
-              // this.onAuthenticationFailure(status);
-              console.log('4 ---');
-              break;
-          }
-        });
+      //       default:
+      //         this.showLogo = false;
+      //         // this.onAuthenticationFailure(status);
+      //         console.log('4 ---');
+      //         break;
+      //     }
+      //   });
 
       // this.resetForm(); // for testing
 
