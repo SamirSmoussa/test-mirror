@@ -1,5 +1,17 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { FormGroup, FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  Component,
+  Inject,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { take, finalize } from 'rxjs';
 import { UrlService } from '../../../services/url.service';
@@ -18,7 +30,13 @@ import {
   IPreviousRoutes,
   ILink,
 } from '../../_shared/components/page-container/IPreviousRoutes.interface';
-import { trigger, state, style, transition, animate } from '@angular/animations';
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
@@ -27,6 +45,14 @@ import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-d
 import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ReportingService } from '../../_shared/_services/reporting.service';
+import {
+  IReport,
+  SubmitReportDTO,
+} from '../../_shared/_models/IReporting.interface';
+import { ILocation } from '../../_shared/_models/IAddress.interface';
+import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
+import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
 
 @Component({
   selector: 'app-report',
@@ -45,6 +71,8 @@ import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
+    ReplaceCommasWithHyphensPipe,
+    LocationSelectionComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -63,14 +91,13 @@ export class ReportComponent implements OnInit {
   hasMetRelevantParty?: boolean = false;
   presentOfRelevantParty?: boolean = false;
   dataAccuracyChecked: boolean = false;
-  previousProvinceCode?: any;
   onOthers: boolean = false;
 
   showLogo = false;
 
   headerContent: ILocalizedItem = {
-    en: 'This platform allows all beneficiaries to escalate water and sewage complaints to service providers in case of dissatisfaction with the service.',
-    ar: 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.',
+    en: 'This platform allows users to efficiently submit, track, and manage official reports, providing a centralized system for documenting and addressing various issues.',
+    ar: 'تتيح هذه المنصة للمستخدمين تقديم وتتبع البلاغات الرسمية بكفاءة، وتوفر نظامًا مركزيًا لتوثيق ومعالجة مختلف القضايا.',
   };
 
   isBodyOverlapped: boolean = true;
@@ -85,8 +112,8 @@ export class ReportComponent implements OnInit {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Complaint escalation service',
-    ar: 'خدمة تصعيد الشكوى',
+    en: 'Reporting Service',
+    ar: ' خدمة تقديم البلاغات',
   };
 
   serviceData: any[] = [];
@@ -94,9 +121,8 @@ export class ReportComponent implements OnInit {
   visitType: string = 'On-Site';
   form: FormGroup;
   inquiryForm: FormGroup;
-  provinces: { value: string; label: string }[] = [];
-  cities: { value: string; label: string }[] = [];
-  companies: { value: string; label: string }[] = [];
+  types: { value: string; label: string }[] = [];
+  leakAmount: { value: string; label: string }[] = [];
 
   showOnBehalf = false;
 
@@ -108,22 +134,28 @@ export class ReportComponent implements OnInit {
   minutesOfMeeting: string = '';
   statuses: any[] = [];
   isInquiry: boolean = false;
-  complaint: IComplaint | null = null;
+  report: IReport | null = null;
 
   minLength: number | null = null;
   maxLength: number | null = null;
+
+  // map
+  selectedLocation: { lat: number; lng: number } | null = null;
+  locationTouched: boolean = false;
+  locationData: ILocation | null = null;
+
+  @ViewChild(LocationSelectionComponent) map!: LocationSelectionComponent;
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
 
     private fb: FormBuilder,
-    private saudiCitiesService: SaudiCitiesService,
     private sweetAlertService: SweetAlertService,
-    private complaintService: ComplaintService,
     private nafathService: NafathService,
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
-    private companyService: CompaniesService,
+    private reportingService: ReportingService,
     private router: Router
   ) {
     this.form = this.fb.group({
@@ -131,14 +163,23 @@ export class ReportComponent implements OnInit {
       beneficiaryLastName: [''],
       beneficiaryIdentityNumber: [''],
       beneficiaryMobileNumber: [''],
-      beneficiaryRegion: [''],
-      beneficiaryCity: [''],
 
-      relatedAuthorityComplaintNumber: [''],
-      relatedAuthorityName: [''],
+      longitude: [null],
+      latitude: [null],
+      locationDescription: [''],
+
+      type: [''],
+      leakAmount: [''],
+
       description: [''],
-      title: [''],
       attachment: [undefined],
+
+      // address data for ui
+      province: [null],
+      city: [null],
+      suburb: [null],
+      road: [null],
+      postcode: [null],
     });
     this.inquiryForm = this.fb.group({
       id: ['', [Validators.required]],
@@ -147,29 +188,10 @@ export class ReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadLocations();
-    this.loadCompanies();
-    this.setupProvinceChangeListener();
     this.checkInquiry();
-    this.statuses = this.complaintService.status;
-
-    // Listen to changes on relatedAuthorityName field
-    this.form.get('relatedAuthorityName')?.valueChanges.subscribe((value) => {
-      const complaintNumberControl = this.form.get(
-        'relatedAuthorityComplaintNumber'
-      );
-
-      if (value === 3) {
-        // Remove any validators on relatedAuthorityComplaintNumber if value is 3
-        complaintNumberControl?.setValue(12);
-        complaintNumberControl?.clearValidators();
-      } else {
-        // Re-add the required validator otherwise
-        complaintNumberControl?.setValidators(Validators.required);
-      }
-      // Update validation status
-      complaintNumberControl?.updateValueAndValidity();
-    });
+    this.statuses = this.reportingService.status;
+    this.types = this.reportingService.types;
+    this.leakAmount = this.reportingService.leakAmount;
   }
 
   navigateTo(link: ILink) {
@@ -182,47 +204,33 @@ export class ReportComponent implements OnInit {
         ar: 'خدمة الاستعلام عن الشكوى',
         en: 'Complaint inquiry service',
       };
-      this.form.get('beneficiaryRegion')?.disable();
-      this.form.get('beneficiaryCity')?.disable();
-      this.form.get('relatedAuthorityName')?.disable();
     }
     this.setMetaTags();
   }
-  onFileChange(event: any, field: string) {
-    if (event.addedFiles.length > 0) {
-      const file = event.addedFiles[0];
-      this.form.patchValue({
-        [field]: file,
-      });
-      this.form.get(field)?.updateValueAndValidity();
-    }
-  }
+
   printFormDetails(): void {
     Object.keys(this.form.controls).forEach((controlName) => {
       const control = this.form.get(controlName);
       console.log(`Control: ${controlName}, Valid: ${control?.valid}`);
     });
   }
+
   onSubmit() {
     if (this.form.valid) {
       this.isSending = true;
-      const complaint: CreateComplaintDTO = {
+      const report: CreateComplaintDTO = {
         ...this.form.value,
-      };
-      if (this.form.value.relatedAuthorityName == 3) {
-        delete complaint.relatedAuthorityComplaintNumber;
-      }
-      console.log(this.form.value);
+      };      
       // Nafath verification
       this.showLogo = true;
       this.nafathService
-        .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
+        .startNafathAuthentication(report.beneficiaryIdentityNumber)
         .pipe(take(1))
         .subscribe((status) => {
           switch (status) {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
-              this.submitRequest(complaint);
+              this.submitRequest(report);
 
               console.log('1 ---');
               this.showLogo = false;
@@ -255,13 +263,13 @@ export class ReportComponent implements OnInit {
       // this.showLogo = false;
     }
   }
-  inquiryComplaint() {
+  inquiryReport() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
     let query = {
       ...this.inquiryForm.value,
     };
-    this.complaintService
+    this.reportingService
       .getById(query.id, query.beneficiaryId)
       .pipe(
         finalize(() => {
@@ -270,25 +278,25 @@ export class ReportComponent implements OnInit {
       )
       .subscribe({
         next: (res) => {
-          this.complaint = res;
-          this.form.patchValue(this.complaint);
+          this.report = res;
+          this.form.patchValue(this.report);
         },
         error: (err) => {
-          this.complaint = null;
+          this.report = null;
           this.sweetAlertService.error(
             this.en === 'en' ? '' : '',
             this.en === 'en'
-              ? 'There is no complaint request'
-              : 'لا يوجد طلب شكوى',
+              ? 'There is no report'
+              : 'لا يوجد بلاغ ',
 
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         },
       });
   }
-  private submitRequest(complaint: CreateComplaintDTO) {
-    this.complaintService
-      .addComplaint(complaint)
+  private submitRequest(report: SubmitReportDTO) {
+    this.reportingService
+      .submitReport(report)
       .pipe(
         finalize(() => {
           this.isSending = false;
@@ -301,12 +309,12 @@ export class ReportComponent implements OnInit {
               ? 'Request Submitted Successfully'
               : 'تم تقديم الطلب بنجاح',
             this.en == 'en'
-              ? `Your Complaint  # ${res.id} has been received. We will contact you shortly with further details.`
-              : `تم استلام  الشكوى رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
+              ? `Your Report  # ${res.id} has been received. We will contact you shortly with further details.`
+              : `تم استلام  البلاغ رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
           );
 
           this.resetForm();
-          this.router.navigate(['/escalate-complaints-request']);
+          this.router.navigate(['/submit-report-request']);
         },
         error: (err) => {
           this.sweetAlertService.error(
@@ -317,86 +325,86 @@ export class ReportComponent implements OnInit {
         },
       });
   }
-  onReopen() {
-    if (this.form.invalid) return;
-    if (
-      this.complaint?.id &&
-      this.complaint?.beneficiaryIdentityNumber &&
-      this.complaint?.canReOpen
-    ) {
-      this.isSending = true;
-      const dto: ReopenComplaintDto = {
-        id: this.complaint?.id,
-        BeneficiaryId: this.complaint?.beneficiaryIdentityNumber,
-      };
+  // onReopen() {
+  //   if (this.form.invalid) return;
+  //   if (
+  //     this.report?.id &&
+  //     this.report?.beneficiaryIdentityNumber &&
+  //     this.report?.canReOpen
+  //   ) {
+  //     this.isSending = true;
+  //     const dto: ReopenComplaintDto = {
+  //       id: this.report?.id,
+  //       BeneficiaryId: this.report?.beneficiaryIdentityNumber,
+  //     };
 
-      // Nafath verification
-      this.showLogo = true;
-      this.nafathService
-        .startNafathAuthentication(this.complaint.beneficiaryIdentityNumber)
-        .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.reOpenComplaint(dto);
+  //     // Nafath verification
+  //     this.showLogo = true;
+  //     this.nafathService
+  //       .startNafathAuthentication(this.report.beneficiaryIdentityNumber)
+  //       .pipe(take(1))
+  //       .subscribe((status) => {
+  //         switch (status) {
+  //           case 'COMPLETED':
+  //             console.log('Nafath verification completed ---');
+  //             this.reOpenComplaint(dto);
 
-              console.log('1 ---');
-              this.showLogo = false;
+  //             console.log('1 ---');
+  //             this.showLogo = false;
 
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              this.isSending = false;
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
+  //             break;
+  //           case 'CANCELLED':
+  //             this.showLogo = false;
+  //             this.isSending = false;
+  //             console.log('2 ---');
+  //             this.onAuthenticationCancelled();
 
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.isSending = false;
-              this.onAuthenticationFailure(status);
-              console.log('3 ---');
-              break;
+  //             break;
+  //           case 'EXPIRED':
+  //           case 'NOTFOUND':
+  //           case 'ERROR':
+  //             this.showLogo = false;
+  //             this.isSending = false;
+  //             this.onAuthenticationFailure(status);
+  //             console.log('3 ---');
+  //             break;
 
-            default:
-              this.showLogo = false;
-              this.isSending = false;
-              // this.onAuthenticationFailure(status);
-              console.log('4 ---');
-              break;
-          }
-        });
-    }
-  }
-  reOpenComplaint(dto: ReopenComplaintDto) {
-    this.complaintService
-      .reOpenComplaint(dto)
-      .pipe(
-        finalize(() => {
-          this.isSending = false;
-        })
-      )
-      .subscribe({
-        next: () => {
-          this.sweetAlertService.success(
-            this.en === 'en'
-              ? 'Request Reopened Successfully'
-              : 'تم إعادة تقديم الطلب بنجاح',
-            this.en === 'en'
-              ? `Your complaint # ${this.complaint?.id} has been reopened.`
-              : `تم إعادة تقديم الشكوى رقم #${this.complaint?.id} الخاصة بك.`,
-            this.en === 'en' ? 'Ok' : 'موافق'
-          );
-          this.router.navigate(['/escalate-complaints-request']);
-        },
-        error: (err) => {
-          this.onAuthenticationFailure(err);
-        },
-      });
-  }
+  //           default:
+  //             this.showLogo = false;
+  //             this.isSending = false;
+  //             // this.onAuthenticationFailure(status);
+  //             console.log('4 ---');
+  //             break;
+  //         }
+  //       });
+  //   }
+  // }
+  // reOpenComplaint(dto: ReopenComplaintDto) {
+  //   this.complaintService
+  //     .reOpenComplaint(dto)
+  //     .pipe(
+  //       finalize(() => {
+  //         this.isSending = false;
+  //       })
+  //     )
+  //     .subscribe({
+  //       next: () => {
+  //         this.sweetAlertService.success(
+  //           this.en === 'en'
+  //             ? 'Request Reopened Successfully'
+  //             : 'تم إعادة تقديم الطلب بنجاح',
+  //           this.en === 'en'
+  //             ? `Your complaint # ${this.report?.id} has been reopened.`
+  //             : `تم إعادة تقديم الشكوى رقم #${this.report?.id} الخاصة بك.`,
+  //           this.en === 'en' ? 'Ok' : 'موافق'
+  //         );
+  //         this.router.navigate(['/escalate-complaints-request']);
+  //       },
+  //       error: (err) => {
+  //         this.onAuthenticationFailure(err);
+  //       },
+  //     });
+  // }
   private handleError(error: any) {
     if (error.status === 401) {
       this.sweetAlertService.error(
@@ -420,45 +428,6 @@ export class ReportComponent implements OnInit {
 
   resetForm() {
     this.form.reset();
-  }
-
-  loadLocations() {
-    const allProvinces = this.saudiCitiesService.getProvinces();
-    this.provinces = allProvinces.map((province) => ({
-      value: province.code,
-      label: this.en === 'en' ? province.nameEn : province.nameAr,
-    }));
-
-    const allCities = this.saudiCitiesService.getAllCities();
-    this.cities = allCities.map((city) => ({
-      value: city.code,
-      label: this.en === 'en' ? city.nameEn : city.nameAr,
-    }));
-  }
-  loadCompanies() {
-    this.companies = this.companyService.getCompaniesOptions(
-      this.en == 'en' ? 'en' : 'ar'
-    );
-  }
-  setupProvinceChangeListener() {
-    this.form
-      .get('beneficiaryRegion')
-      ?.valueChanges.subscribe((provinceCode) => {
-        if (provinceCode !== this.previousProvinceCode) {
-          this.updateCities(provinceCode);
-          this.previousProvinceCode = provinceCode;
-        }
-      });
-  }
-
-  updateCities(provinceCode: string) {
-    this.form.get('beneficiaryCity')?.setValue('');
-    const citiesInProvince =
-      this.saudiCitiesService.getCitiesByProvince(provinceCode);
-    this.cities = citiesInProvince.map((city) => ({
-      value: city.code,
-      label: this.en === 'en' ? city.nameEn : city.nameAr,
-    }));
   }
 
   markAsTouched() {
@@ -530,16 +499,40 @@ export class ReportComponent implements OnInit {
     this.onOthers = true;
     return complainRelatedAuthorityName != 3;
   }
+  openMapModal() {
+    this.map.openMapModal();
+  }
+  onLocationChange(locationData: ILocation) {
+    this.locationData = locationData;
+    this.selectedLocation = {
+      lat: locationData.latitude,
+      lng: locationData.longitude,
+    };
+    this.form.patchValue({
+      latitude: locationData.latitude,
+      longitude: locationData.longitude,
+      province:
+        locationData?.address.state || locationData?.address.province || ' - ',
+      city:
+        locationData?.address.city || locationData?.address.province || ' - ',
+      suburb:
+        locationData?.address.neighbourhood ||
+        locationData?.address.suburb ||
+        locationData?.address.municipality ||
+        ' - ',
+      road: locationData?.address.road || ' - ',
+      postcode: locationData?.address.postcode || ' - ',
+    });
 
+    this.form.markAsDirty();
+  }
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Request to escalate complaints'
-        : 'الهيئة السعودية للمياه | طلب تصعيد الشكاوى';
+        ? 'SWA | Request to submit report'
+        : 'الهيئة السعودية للمياه | طلب تقديم بلاغ';
     const description =
-      this.en === 'en'
-        ? 'This platform allows all beneficiaries to escalate water and sanitation complaints against service providers in the event of dissatisfaction with the service.'
-        : 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.';
+      this.en == 'en' ? this.headerContent.en : this.headerContent.ar;
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
@@ -557,8 +550,8 @@ export class ReportComponent implements OnInit {
       name: 'keywords',
       content:
         this.en === 'en'
-          ? 'Saudi Water Authority, SWA, Escalate ,complaints'
-          : 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم',
+          ? 'Saudi Water Authority, SWA, Submit ,reports'
+          : 'الهيئة السعودية للمياه, SWA, بلاغ ,تقديم',
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
@@ -594,62 +587,5 @@ export class ReportComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
-  }
-
-  getCustomErrorMsg(minLength: any, maxLength: any): string {
-    if (this.selectValidation == 1) {
-      return this.en === 'ar'
-        ? ` الرقم يجب ان يكون من ${maxLength}  خانات`
-        : `The number must be ${maxLength} digits`;
-    } else if (this.selectValidation == 2) {
-      return this.en === 'ar'
-        ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
-        : `The number must be between ${minLength} and ${maxLength} digits`;
-    } else {
-      return '';
-    }
-  }
-  selectValidation: any = null;
-  excaxt: any = null;
-
-  whenChoiceNationalWaterCompany(value: any) {
-    if (value == 1) {
-      this.maxLength = 10;
-      this.minLength = 10;
-      this.excaxt = 10;
-      this.selectValidation = 1;
-    } else if (value == 2) {
-      this.maxLength = 12;
-      this.minLength = 5;
-      this.excaxt = null;
-
-      this.selectValidation = 2;
-    } else if (value == 3) {
-      this.maxLength = null;
-      this.minLength = null;
-      this.selectValidation = 3;
-      this.excaxt = null;
-    }
-
-    const control = this.form.get('relatedAuthorityComplaintNumber');
-    if (control) {
-      const validators = [];
-
-      // Add minLength and maxLength if not null
-      if (this.minLength != null) {
-        validators.push(Validators.minLength(this.minLength));
-      }
-      if (this.maxLength != null) {
-        validators.push(Validators.maxLength(this.maxLength));
-      }
-
-      // Add required only if value != 3
-      if (value != 3) {
-        validators.push(Validators.required);
-      }
-
-      control.setValidators(validators);
-      control.updateValueAndValidity(); // Apply new validators
-    }
   }
 }
