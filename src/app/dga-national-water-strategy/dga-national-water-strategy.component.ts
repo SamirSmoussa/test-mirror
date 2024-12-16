@@ -5,6 +5,7 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
 import { register } from 'swiper/element/bundle';
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
 
 // Register Swiper custom elements
 register();
@@ -14,7 +15,7 @@ register();
   templateUrl: './dga-national-water-strategy.component.html',
   styleUrls: ['./dga-national-water-strategy.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaNationalWaterStrategyComponent implements OnInit {

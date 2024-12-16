@@ -2,26 +2,28 @@ import { Component, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { ContentComponent } from "../components-list/content/content.component";
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../services/url.service';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dga-laborateies-watiira',
   templateUrl: './dga-laborateies-watiira.component.html',
   styleUrls: ['./dga-laborateies-watiira.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, FormsModule]
 })
 export class DgaLaborateiesWatiiraComponent {
   @ViewChild('swiperRef') swiper!: any;
 
   currentLang: string = 'ar';
   isBrowser: boolean;
-  en = $localize`:@@en:en`;
+  en: string = $localize`:@@en:en`;
   swiperId: number = 1;
   totalSlides: number = 0;
   isMoreNext: boolean = true;
@@ -573,22 +575,34 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
   ngAfterViewInit(): void {
     this.swiper?.nativeElement?.initialize();
   }
+  screenWidth=0;
 
   ngOnInit(): void {
+    this.setMetaTags();
+    if(this.isBrowser){
+  this.screenWidth = window.innerWidth;
+    }
     // this.metaService.setMetaTags(
-    //   this.title,
-    //   this.description,
-    //   this.keywords,
+    //   {
+    //     en: 'Laboratories of the Water Technology Innovation and Research Institute',
+    //     ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث'
+    //   },
+    //   {
+    //     en: 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.',
+    //     ar: 'استكشف مختبرات معهد ابتكار تقنيات المياه والأبحاث، حيث يتم تطوير أحدث التقنيات في معالجة المياه وتحلية المياه.'
+    //   },
+    //   {
+    //     en: 'Saudi Water Authority, SWA, Laboratories of the Water Technology Innovation and Research Institute',
+    //     ar: 'الهيئة السعودية للمياه, SWA, مختبرات  ابتكار تقنيات المياه والأبحاث' ,
+    //   },
     //   this.language
     // );
 
     this.totalSlides = this.certificates.length;
 
     this.updateProgressBar();
-    this.setMetaTags();
-    console.log(
-      "Meta"
-    )
+
+
   }
 
   scrollLeft() {
@@ -632,7 +646,6 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     // progressBar.style.width = `${progressPercentage}%`;
     //rogressBar.style.width = 100 / this.totalSlides + '%';
   }
-  screenWidth = window.innerWidth;
   getColumn() {
     if (this.screenWidth >= 768) {
       return 3;
@@ -668,15 +681,13 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     // Set basic meta tags
     this.metaService2.updateTag({
       name: 'keywords',
-      contlanguaget:
+      content:
         this.language === 'language'
           ? 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, laboratories'
           : 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المختبرات',
     });
-    this.metaService2.updateTag({
-      name: 'description',
-      contlanguaget: description,
-    });
+
+    this.metaService2.updateTag({ name: 'description', content: description });
 
     // Set Oplanguage Graph meta tags
     this.metaService2.updateTag({
