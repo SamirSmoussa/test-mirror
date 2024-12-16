@@ -51,7 +51,7 @@ import { ReportComponent } from './services/report/report.component';
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
   // { path: '/', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', redirectTo: '', pathMatch: 'full' },
+  { path: 'home', component: DgaHomeComponent , pathMatch: 'full' },
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },
   { path: 'news', component: DgaAllNewsComponent },

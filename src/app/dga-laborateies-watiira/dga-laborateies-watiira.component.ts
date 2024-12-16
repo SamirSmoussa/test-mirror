@@ -667,7 +667,7 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     const title =
       this.language === 'en'
         ? 'Laboratories of the Water Technology Innovation and Research Institute'
-        : 'مختبرات  ابتكار تقنيات المياه والأبحاث';
+        : 'مختبرات  ابتكار تقنيات المياه والأبحاث | مختبرات';
     const description =
       this.language === 'en'
         ? 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.'
