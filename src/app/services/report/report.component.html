@@ -1,0 +1,302 @@
+<!--Loading-->
+<div
+  *ngIf="showLogo"
+  [@fadeAnimation]
+  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center"
+>
+  <img
+    src="../assets/images/logos/swa-logo-plain.svg"
+    alt="logo"
+    class="w-32 animate-pulse"
+  />
+</div>
+
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [language]="language"
+  [isBodyOverlapped]="true"
+  [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
+>
+  <!-- overlapped page -->
+  <section *ngIf="isInquiry" class="my-8">
+    <form
+      [formGroup]="inquiryForm"
+      (ngSubmit)="inquiryComplaint()"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+      [ngClass]="
+        inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('id'))"
+          [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+          [placeholder]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+          [isRequired]="true"
+          [isNumericOnly]="true"
+          (input)="onQueryComplaintIdNumberInput($event)"
+        >
+        </app-text-input-modern-2>
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('beneficiaryId'))"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
+          [isRequired]="true"
+          [exactLength]="10"
+          [isNumericOnly]="true"
+          (input)="onQueryIdNumberInput($event)"
+        >
+        </app-text-input-modern-2>
+      </div>
+      <!-- <button> -->
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
+          [disabled]="inquiryForm.invalid || isSending"
+          [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "
+        ></app-dga-button>
+      </div>
+      <!-- </button> -->
+    </form>
+  </section>
+  <section *ngIf="complaint" class="px-12 py-4 bg-gray-50 rounded-lg shadow-md">
+    <div class="flex items-center justify-start gap-2">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Status" : "الحالة" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p
+        class="text-lg font-medium"
+        [ngClass]="{
+          'text-[var(--dga-primary-btn-color)]':
+            complaint.status !== 3 && complaint.status !== 4,
+          'text-red-600': complaint.status === 3 || complaint.status === 4
+        }"
+      >
+        {{ statuses[complaint.status!]?.title[en] }}
+      </p>
+    </div>
+    <!-- If not under progress  -->
+
+    <div
+      *ngIf="complaint.status !== 0 && complaint.comment"
+      class="flex items-center justify-start gap-2"
+    >
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Comment" : "التعليق" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium">
+        {{ complaint.comment }}
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <!-- Main -->
+    <div class="">
+      <ng-container *ngIf="!isInquiry || (isInquiry && complaint)">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+            <!-- First Name -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryFirstName'))"
+              [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+              [placeholder]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+              [isRequired]="true"
+              (input)="onInputChange($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Last Name -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryLastName'))"
+              [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+              [placeholder]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+              [isRequired]="true"
+              (input)="onLastNameInputChange($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- National ID/Iqama -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+              [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
+              [isRequired]="true"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onIdNumberInput($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Phone Number -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryMobileNumber'))"
+              [type]="'tel'"
+              [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+              [placeholder]="en == 'en' ? '05********' : '05********'"
+              [isRequired]="true"
+              [startsWith]="'05'"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onNumberInput($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Province -->
+            <app-dropdown-input
+              [isDisabled]="isInquiry"
+              formControlName="beneficiaryRegion"
+              [label]="en == 'en' ? 'Region' : 'المنطقة '"
+              [options]="provinces"
+              [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة '"
+              [isRequired]="true"
+            >
+            </app-dropdown-input>
+
+            <!-- City -->
+            <app-dropdown-input
+              [isDisabled]="isInquiry"
+              formControlName="beneficiaryCity"
+              [label]="en == 'en' ? 'City' : 'المدينة'"
+              [options]="cities"
+              [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'"
+              [isRequired]="true"
+            >
+            </app-dropdown-input>
+          </div>
+          <hr class="lg:col-span-2" />
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+            <!-- Related Authority Name -->
+            <app-dropdown-input
+              formControlName="relatedAuthorityName"
+              [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'"
+              [options]="companies"
+              [placeholder]="
+                en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'
+              "
+              [isRequired]="true"
+              (ngModelChange)="whenChoiceNationalWaterCompany($event)"
+            >
+            </app-dropdown-input>
+
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [type]="'numeric'"
+              *ngIf="form.get('relatedAuthorityName')?.value != '3'"
+              [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))"
+              [isNumericOnly]="true"
+              [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+              [placeholder]="
+                en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
+              "
+              [isRequired]="true"
+              [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)"
+              [maxLength]="maxLength"
+              [minLength]="minLength"
+              [exactLength]="excaxt"
+            >
+            </app-text-input-modern-2>
+            <!-- Complaint Subject -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              class="lg:col-span-2"
+              [formControl]="$any(form.get('title'))"
+              [label]="en == 'en' ? 'Complaint Subject' : 'عنوان الشكوى'"
+              [placeholder]="en == 'en' ? 'Subject' : 'العنوان'"
+              [isRequired]="true"
+            ></app-text-input-modern-2>
+
+            <!-- Complaint Message -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('description'))"
+              [type]="'textarea'"
+              [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
+              [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع الشكوى...'"
+              [description]="
+                isInquiry
+                  ? ''
+                  : en == 'en'
+                  ? 'Please provide a brief description of the interview subject'
+                  : 'يرجى تقديم وصف موجز لموضوع الشكوى'
+              "
+              [isRequired]="true"
+              [rows]="6"
+            ></app-text-input-modern-2>
+            <ng-container *ngIf="!isInquiry">
+              <!-- Upload File -->
+              <app-file-dropzone
+                [control]="$any(form.get('attachment'))"
+                [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'"
+                [maxFileSize]="2 * 1024 * 1024"
+                [allowedExtensions]="['pdf']"
+                [description]="
+                  en == 'en'
+                    ? 'Combine all your files in 1 PDF document.'
+                    : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
+                "
+                [isRequired]="false"
+              ></app-file-dropzone>
+            </ng-container>
+          </div>
+          <ng-container *ngIf="!isInquiry">
+            <hr class="lg:col-span-2" />
+
+            <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+              <!-- Agreement and Certification -->
+              <div class="flex flex-col gap-5 lg:col-span-2">
+                <app-checkbox-input
+                  class="lg:col-span-2"
+                  [(ngModel)]="dataAccuracyChecked"
+                  [ngModelOptions]="{ standalone: true }"
+                  [label]="
+                    en == 'en'
+                      ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                      : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+                  "
+                  [isRequiredTrue]="false"
+                  [customErrorMessage]="
+                    en == 'en'
+                      ? 'You must confirm that all data is accurate'
+                      : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+                  "
+                ></app-checkbox-input>
+              </div>
+              <button
+                type="submit"
+                [disabled]="form.invalid || !dataAccuracyChecked"
+                class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
+              >
+                {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
+              </button>
+            </div>
+          </ng-container>
+        </form>
+      </ng-container>
+      <ng-container *ngIf="isInquiry && complaint && complaint.canReOpen">
+        <div class="grid grid-cols-1 px-5 md:px-12 my-6">
+          <button
+            [disabled]="isSending"
+            (click)="onReopen()"
+            class="w-full text-white btn bg-black btn-md isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
+          >
+            {{ en == "en" ? "Reopen the complaint" : "إعادة فتح الشكوى" }}
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</app-dga-page-container>

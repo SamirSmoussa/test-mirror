@@ -46,6 +46,7 @@ import { ComponentsListComponent } from './components-list/components-list.compo
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
+import { ReportComponent } from './services/report/report.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -109,6 +110,27 @@ export const routes: Routes = [
   {
     path: 'services/request-service/inquiry-complaints',
     component: DgaComplaintComponent,
+  },
+  // خدمة البلاغات
+  {
+    path: 'escalate-report',
+    redirectTo: '/services/request-service/escalate-report',
+    pathMatch: 'full' // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/escalate-report',
+    component: ReportComponent,
+  },
+
+  // استعلام عن بلاغ
+  {
+    path: 'inquiry-report',
+    redirectTo: '/services/request-service/inquiry-report',
+    pathMatch: 'full' // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/inquiry-report',
+    component: ReportComponent,
   },
 
 
