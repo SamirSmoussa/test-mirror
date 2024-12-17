@@ -11,7 +11,7 @@
 @import "./forms";
 
 
-// @import "leaflet/dist/leaflet.css";
+@import "leaflet/dist/leaflet.css";
 
 @import 'swiper/css';
 @import 'swiper/css/navigation';
@@ -118,16 +118,16 @@ html {
 
 /** Leaflet Map **/
 
-// @layer components {
-//   .leaflet-popup-content-wrapper {
-//     @apply bg-white bg-opacity-90 rounded-lg shadow-lg;
-//   }
+@layer components {
+  .leaflet-popup-content-wrapper {
+    @apply bg-white bg-opacity-90 rounded-lg shadow-lg;
+  }
 
-//   .leaflet-popup-content {
-//     @apply m-3 leading-relaxed;
-//   }
+  .leaflet-popup-content {
+    @apply m-3 leading-relaxed;
+  }
 
-//   .leaflet-popup-tip {
-//     @apply bg-white bg-opacity-90;
-//   }
+  .leaflet-popup-tip {
+    @apply bg-white bg-opacity-90;
+  }
 }
