@@ -16,7 +16,13 @@ import {
   PLATFORM_ID,
   Renderer2,
 } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { finalize, take } from 'rxjs';
@@ -38,12 +44,12 @@ import {
   IComplaint,
   ReopenComplaintDto,
 } from '../../../../src/app/_shared/_models/IComplaint.interface';
-import { DgaPageContainerComponent } from "../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
-import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
-import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
-import { DgaButtonComponent } from "../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
@@ -52,7 +58,19 @@ import { exactLengthValidator } from '../../_shared/_forms/custom-validation/pho
   templateUrl: './dga-complaint.component.html',
   styleUrls: ['./dga-complaint.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule, DgaButtonComponent, DropdownInputComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    TextInputModernComponent2,
+    DropdownInputComponent,
+    FileDropzoneComponent,
+    CheckboxInputComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    DgaButtonComponent,
+    DropdownInputComponent,
+  ],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -134,17 +152,17 @@ export class DgaComplaintComponent implements OnInit {
     private router: Router
   ) {
     this.form = this.fb.group({
-      beneficiaryFirstName: [''],
-      beneficiaryLastName: [''],
-      beneficiaryIdentityNumber: [''],
-      beneficiaryMobileNumber: [''],
+      beneficiaryFirstName: ['test'],
+      beneficiaryLastName: ['test'],
+      beneficiaryIdentityNumber: ['1097405326'],
+      beneficiaryMobileNumber: ['0595399393'],
       beneficiaryRegion: [''],
       beneficiaryCity: [''],
 
-      relatedAuthorityComplaintNumber: [''],
+      relatedAuthorityComplaintNumber: ['1234567890'],
       relatedAuthorityName: [''],
-      description: [''],
-      title: [''],
+      description: ['test'],
+      title: ['test'],
       attachment: [undefined],
     });
     this.inquiryForm = this.fb.group({
@@ -210,7 +228,7 @@ export class DgaComplaintComponent implements OnInit {
       console.log(`Control: ${controlName}, Valid: ${control?.valid}`);
     });
   }
-  onSubmit() {
+  async onSubmit() {
     if (this.form.valid) {
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
@@ -219,44 +237,137 @@ export class DgaComplaintComponent implements OnInit {
       if (this.form.value.relatedAuthorityName == 3) {
         delete complaint.relatedAuthorityComplaintNumber;
       }
-      console.log(this.form.value);
-      // Nafath verification
-      this.showLogo = true;
-      this.nafathService
-        .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
-        .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.submitRequest(complaint);
+      // console.log(this.form.value);
 
-              console.log('1 ---');
+      try {
+        // First validate the complaint
+
+        // Nafath verification
+        this.showLogo = true;
+        // Replace the validation section in onSubmit with this:
+        this.complaintService
+          .validateComplaint(
+            complaint.relatedAuthorityComplaintNumber!,
+            complaint.beneficiaryIdentityNumber
+          )
+          .pipe(
+            finalize(() => {
+              this.isSending = false;
+            })
+          )
+          .subscribe({
+            next: (validationResponse) => {
+              // If all validations pass, proceed with Nafath
+              this.showLogo = true;
+              this.nafathService
+                // .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
+                .startNafathAuthentication('1097405326')
+                .pipe(take(1))
+                .subscribe({
+                  next: (status) => {
+                    switch (status) {
+                      case 'COMPLETED':
+                        this.submitRequest(complaint);
+                        break;
+                      case 'CANCELLED':
+                        this.showLogo = false;
+                        this.onAuthenticationCancelled();
+                        break;
+                      case 'EXPIRED':
+                      case 'NOTFOUND':
+                      case 'ERROR':
+                        this.showLogo = false;
+                        this.onAuthenticationFailure(status);
+                        break;
+                      default:
+                        this.showLogo = false;
+                        break;
+                    }
+                  },
+                  error: (error) => {
+                    this.showLogo = false;
+                    this.handleError(error);
+                  },
+                });
+            },
+            error: (error) => {
               this.showLogo = false;
+              console.log('Validation error:', error);
 
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
+              // Access error details from the error response
+              const errorResponse = error.error;
 
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.onAuthenticationFailure(status);
-              console.log('3 ---');
-              break;
+              // Check if we have a proper error response with title and detail
+              if (errorResponse && errorResponse.title) {
+                // Handle specific error cases based on error.title or error.detail
+                switch (errorResponse.title) {
+                  case 'Ineligible Complaint':
+                    this.sweetAlertService.error(
+                      this.en === 'en' ? 'Invalid Complaint' : 'شكوى غير صالحة',
+                      this.en === 'en'
+                        ? 'The complaint type is not eligible for escalation'
+                        : 'نوع الشكوى غير مؤهل للتصعيد',
+                      this.en === 'en' ? 'OK' : 'موافق'
+                    );
+                    break;
 
-            default:
-              this.showLogo = false;
-              // this.onAuthenticationFailure(status);
-              console.log('4 ---');
-              break;
-          }
-        });
+                  case 'Invalid Data':
+                    this.sweetAlertService.error(
+                      this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
+                      this.en === 'en'
+                        ? errorResponse.detail ||
+                            'Complaint number or National ID is invalid'
+                        : 'رقم الشكوى أو رقم الهوية غير صحيح',
+                      this.en === 'en' ? 'OK' : 'موافق'
+                    );
+                    break;
 
+                  case 'Timeframe Exceeded':
+                    this.sweetAlertService.error(
+                      this.en === 'en'
+                        ? 'Time Limit Exceeded'
+                        : 'تجاوز المدة المسموحة',
+                      this.en === 'en'
+                        ? 'The complaint is outside the allowed 30-day window'
+                        : 'تجاوزت الشكوى المدة المسموحة (30 يوم)',
+                      this.en === 'en' ? 'OK' : 'موافق'
+                    );
+                    break;
+
+                  default:
+                    // Handle any other error cases with title and detail
+                    this.sweetAlertService.error(
+                      this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
+                      this.en === 'en'
+                        ? errorResponse.detail ||
+                            'An error occurred while validating the complaint'
+                        : 'حدث خطأ أثناء التحقق من الشكوى',
+                      this.en === 'en' ? 'OK' : 'موافق'
+                    );
+                }
+              } else {
+                // Handle cases where we don't get a proper error response structure
+                this.sweetAlertService.error(
+                  this.en === 'en' ? 'Error' : 'خطأ',
+                  this.en === 'en'
+                    ? 'An error occurred while validating the complaint'
+                    : 'حدث خطأ أثناء التحقق من الشكوى',
+                  this.en === 'en' ? 'OK' : 'موافق'
+                );
+              }
+            },
+          });
+      } catch (error: any) {
+        this.showLogo = false;
+        this.isSending = false;
+        this.sweetAlertService.error(
+          this.en === 'en' ? 'Error' : 'خطأ',
+          this.en === 'en'
+            ? 'An error occurred while processing your request'
+            : 'حدث خطأ أثناء معالجة طلبك',
+          this.en === 'en' ? 'OK' : 'موافق'
+        );
+      }
       // this.resetForm(); // for testing
 
       // this.showLogo = false;
@@ -612,32 +723,30 @@ export class DgaComplaintComponent implements OnInit {
       return this.en === 'ar'
         ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
         : `The number must be between ${minLength} and ${maxLength} digits`;
-    }
-    else {
+    } else {
       return '';
     }
   }
-  selectValidation: any = null
-  excaxt: any = null
+  selectValidation: any = null;
+  excaxt: any = null;
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
       this.maxLength = 10;
       this.minLength = 10;
-      this.excaxt = 10
-      this.selectValidation = 1
+      this.excaxt = 10;
+      this.selectValidation = 1;
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
-      this.excaxt = null
+      this.excaxt = null;
 
-      this.selectValidation = 2
+      this.selectValidation = 2;
     } else if (value == 3) {
       this.maxLength = null;
       this.minLength = null;
-      this.selectValidation = 3
-      this.excaxt = null
-
+      this.selectValidation = 3;
+      this.excaxt = null;
     }
 
     const control = this.form.get('relatedAuthorityComplaintNumber');
@@ -660,10 +769,5 @@ export class DgaComplaintComponent implements OnInit {
       control.setValidators(validators);
       control.updateValueAndValidity(); // Apply new validators
     }
-
-
   }
-
-
-
 }
