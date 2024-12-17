@@ -28,7 +28,10 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { finalize, take } from 'rxjs';
 import { validators } from 'sitemap';
 import { VisitPresidentRequest } from '../../../../src/app/_shared/_models/visit-president-request';
-import { CompaniesService } from '../../../../src/app/_shared/_services/companies.service';
+import {
+  CompaniesService,
+  CompanyName,
+} from '../../../../src/app/_shared/_services/companies.service';
 import { NafathService } from '../../../../src/app/_shared/_services/nafath.service';
 import { SaudiCitiesService } from '../../../../src/app/_shared/_services/saudi-cities.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
@@ -152,17 +155,17 @@ export class DgaComplaintComponent implements OnInit {
     private router: Router
   ) {
     this.form = this.fb.group({
-      beneficiaryFirstName: ['test'],
-      beneficiaryLastName: ['test'],
-      beneficiaryIdentityNumber: ['1097405326'],
-      beneficiaryMobileNumber: ['0595399393'],
+      beneficiaryFirstName: [''],
+      beneficiaryLastName: [''],
+      beneficiaryIdentityNumber: [''],
+      beneficiaryMobileNumber: [''],
       beneficiaryRegion: [''],
       beneficiaryCity: [''],
 
-      relatedAuthorityComplaintNumber: ['1234567890'],
+      relatedAuthorityComplaintNumber: [''],
       relatedAuthorityName: [''],
-      description: ['test'],
-      title: ['test'],
+      description: [''],
+      title: [''],
       attachment: [undefined],
     });
     this.inquiryForm = this.fb.group({
@@ -228,135 +231,52 @@ export class DgaComplaintComponent implements OnInit {
       console.log(`Control: ${controlName}, Valid: ${control?.valid}`);
     });
   }
+
+  // In onSubmit method, update the validation section:
   async onSubmit() {
     if (this.form.valid) {
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
       };
-      if (this.form.value.relatedAuthorityName == 3) {
+
+      // Convert string to number for comparison
+      const authorityId = Number(complaint.relatedAuthorityName);
+
+      if (authorityId === CompanyName.Others) {
         delete complaint.relatedAuthorityComplaintNumber;
       }
-      // console.log(this.form.value);
 
       try {
-        // First validate the complaint
-
-        // Nafath verification
-        this.showLogo = true;
-        // Replace the validation section in onSubmit with this:
-        this.complaintService
-          .validateComplaint(
-            complaint.relatedAuthorityComplaintNumber!,
-            complaint.beneficiaryIdentityNumber
-          )
-          .pipe(
-            finalize(() => {
-              this.isSending = false;
-            })
-          )
-          .subscribe({
-            next: (validationResponse) => {
-              // If all validations pass, proceed with Nafath
-              this.showLogo = true;
-              this.nafathService
-                // .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
-                .startNafathAuthentication('1097405326')
-                .pipe(take(1))
-                .subscribe({
-                  next: (status) => {
-                    switch (status) {
-                      case 'COMPLETED':
-                        this.submitRequest(complaint);
-                        break;
-                      case 'CANCELLED':
-                        this.showLogo = false;
-                        this.onAuthenticationCancelled();
-                        break;
-                      case 'EXPIRED':
-                      case 'NOTFOUND':
-                      case 'ERROR':
-                        this.showLogo = false;
-                        this.onAuthenticationFailure(status);
-                        break;
-                      default:
-                        this.showLogo = false;
-                        break;
-                    }
-                  },
-                  error: (error) => {
-                    this.showLogo = false;
-                    this.handleError(error);
-                  },
-                });
-            },
-            error: (error) => {
-              this.showLogo = false;
-              console.log('Validation error:', error);
-
-              // Access error details from the error response
-              const errorResponse = error.error;
-
-              // Check if we have a proper error response with title and detail
-              if (errorResponse && errorResponse.title) {
-                // Handle specific error cases based on error.title or error.detail
-                switch (errorResponse.title) {
-                  case 'Ineligible Complaint':
-                    this.sweetAlertService.error(
-                      this.en === 'en' ? 'Invalid Complaint' : 'شكوى غير صالحة',
-                      this.en === 'en'
-                        ? 'The complaint type is not eligible for escalation'
-                        : 'نوع الشكوى غير مؤهل للتصعيد',
-                      this.en === 'en' ? 'OK' : 'موافق'
-                    );
-                    break;
-
-                  case 'Invalid Data':
-                    this.sweetAlertService.error(
-                      this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
-                      this.en === 'en'
-                        ? errorResponse.detail ||
-                            'Complaint number or National ID is invalid'
-                        : 'رقم الشكوى أو رقم الهوية غير صحيح',
-                      this.en === 'en' ? 'OK' : 'موافق'
-                    );
-                    break;
-
-                  case 'Timeframe Exceeded':
-                    this.sweetAlertService.error(
-                      this.en === 'en'
-                        ? 'Time Limit Exceeded'
-                        : 'تجاوز المدة المسموحة',
-                      this.en === 'en'
-                        ? 'The complaint is outside the allowed 30-day window'
-                        : 'تجاوزت الشكوى المدة المسموحة (30 يوم)',
-                      this.en === 'en' ? 'OK' : 'موافق'
-                    );
-                    break;
-
-                  default:
-                    // Handle any other error cases with title and detail
-                    this.sweetAlertService.error(
-                      this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
-                      this.en === 'en'
-                        ? errorResponse.detail ||
-                            'An error occurred while validating the complaint'
-                        : 'حدث خطأ أثناء التحقق من الشكوى',
-                      this.en === 'en' ? 'OK' : 'موافق'
-                    );
-                }
-              } else {
-                // Handle cases where we don't get a proper error response structure
-                this.sweetAlertService.error(
-                  this.en === 'en' ? 'Error' : 'خطأ',
-                  this.en === 'en'
-                    ? 'An error occurred while validating the complaint'
-                    : 'حدث خطأ أثناء التحقق من الشكوى',
-                  this.en === 'en' ? 'OK' : 'موافق'
-                );
-              }
-            },
-          });
+        // Check if it's National Water Company (comparing numbers now)
+        if (authorityId === CompanyName.NWC) {
+          // Complaint validation
+          this.showLogo = true;
+          this.complaintService
+            .validateComplaint(
+              complaint.relatedAuthorityComplaintNumber!,
+              complaint.beneficiaryIdentityNumber
+            )
+            .pipe(
+              finalize(() => {
+                this.isSending = false;
+              })
+            )
+            .subscribe({
+              next: (validationResponse) => {
+                // Proceed with Nafath authentication after successful validation
+                this.proceedWithNafathAuthentication(complaint);
+              },
+              error: (error) => {
+                this.showLogo = false;
+                console.log('Validation error:', error);
+                this.handleValidationError(error);
+              },
+            });
+        } else {
+          // Skip validation for other companies and proceed directly with Nafath
+          this.proceedWithNafathAuthentication(complaint);
+        }
       } catch (error: any) {
         this.showLogo = false;
         this.isSending = false;
@@ -368,11 +288,100 @@ export class DgaComplaintComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       }
-      // this.resetForm(); // for testing
-
-      // this.showLogo = false;
     }
   }
+
+  // Add these helper methods
+  private proceedWithNafathAuthentication(complaint: CreateComplaintDTO) {
+    this.showLogo = true;
+    this.nafathService
+      .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
+      .pipe(take(1))
+      .subscribe({
+        next: (status) => {
+          switch (status) {
+            case 'COMPLETED':
+              this.submitRequest(complaint);
+              break;
+            case 'CANCELLED':
+              this.showLogo = false;
+              this.onAuthenticationCancelled();
+              break;
+            case 'EXPIRED':
+            case 'NOTFOUND':
+            case 'ERROR':
+              this.showLogo = false;
+              this.onAuthenticationFailure(status);
+              break;
+            default:
+              this.showLogo = false;
+              break;
+          }
+        },
+        error: (error) => {
+          this.showLogo = false;
+          this.handleError(error);
+        },
+      });
+  }
+
+  private handleValidationError(error: any) {
+    const errorResponse = error.error;
+
+    if (errorResponse && errorResponse.title) {
+      switch (errorResponse.title) {
+        case 'Ineligible Complaint':
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Invalid Complaint' : 'شكوى غير صالحة',
+            this.en === 'en'
+              ? 'The complaint type is not eligible for escalation'
+              : 'نوع الشكوى غير مؤهل للتصعيد',
+            this.en === 'en' ? 'OK' : 'موافق'
+          );
+          break;
+
+        case 'Invalid Data':
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
+            this.en === 'en'
+              ? errorResponse.detail ||
+                  'Complaint number or National ID is invalid'
+              : 'رقم الشكوى أو رقم الهوية غير صحيح',
+            this.en === 'en' ? 'OK' : 'موافق'
+          );
+          break;
+
+        case 'Timeframe Exceeded':
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Time Limit Exceeded' : 'تجاوز المدة المسموحة',
+            this.en === 'en'
+              ? 'The complaint is outside the allowed 30-day window'
+              : 'تجاوزت الشكوى المدة المسموحة (30 يوم)',
+            this.en === 'en' ? 'OK' : 'موافق'
+          );
+          break;
+
+        default:
+          this.sweetAlertService.error(
+            this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
+            this.en === 'en'
+              ? errorResponse.detail ||
+                  'An error occurred while validating the complaint'
+              : 'حدث خطأ أثناء التحقق من الشكوى',
+            this.en === 'en' ? 'OK' : 'موافق'
+          );
+      }
+    } else {
+      this.sweetAlertService.error(
+        this.en === 'en' ? 'Error' : 'خطأ',
+        this.en === 'en'
+          ? 'An error occurred while validating the complaint'
+          : 'حدث خطأ أثناء التحقق من الشكوى',
+        this.en === 'en' ? 'OK' : 'موافق'
+      );
+    }
+  }
+
   inquiryComplaint() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
