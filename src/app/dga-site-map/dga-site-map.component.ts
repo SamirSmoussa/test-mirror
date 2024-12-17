@@ -49,7 +49,6 @@ export class DgaSiteMapComponent implements OnInit {
         hasTitle: true,
         children: [
           { title: 'الأحكام والسياسات', titleEn: 'Terms and Policies', url: '/terms-and-policies' },
-          { title: 'الأحكام والسياسات', titleEn: 'Terms and Policies', url: '/terms-and-policies' },
           { title: 'الاستخدام وإخلاء المسؤولية', titleEn: 'Usage and Disclaimer', url: '/use-and-disclaimer' },
           { title: 'سياسة الخصوصية', titleEn: 'Privacy Policy', url: '/privacy-policy' },
           { title: 'حقوق الملكية الفكرية', titleEn: 'Intellectual Property Rights', url: '/intellectual-property-rights' },
