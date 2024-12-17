@@ -220,47 +220,47 @@ export class ReportComponent implements OnInit {
         ...this.form.value,
       };
       // TODO : check nafath problem
-      this.submitRequest(report);
+      // this.submitRequest(report);
       // Nafath verification
-      // this.showLogo = true;
-      // this.nafathService
-      //   .startNafathAuthentication(report.beneficiaryIdentityNumber)
-      //   .pipe(take(1))
-      //   .subscribe((status) => {
-      //     switch (status) {
-      //       case 'COMPLETED':
-      //         console.log('Nafath verification completed ---');
-      //         this.submitRequest(report);
+      this.showLogo = true;
+      this.nafathService
+        .startNafathAuthentication(report.beneficiaryIdentityNumber)
+        .pipe(take(1))
+        .subscribe((status) => {
+          switch (status) {
+            case 'COMPLETED':
+              console.log('Nafath verification completed ---');
+              this.submitRequest(report);
 
-      //         console.log('1 ---');
-      //         this.showLogo = false;
+              console.log('1 ---');
+              this.showLogo = false;
 
-      //         break;
-      //       case 'CANCELLED':
-      //         this.showLogo = false;
-      //         console.log('2 ---');
-      //         this.onAuthenticationCancelled();
+              break;
+            case 'CANCELLED':
+              this.showLogo = false;
+              console.log('2 ---');
+              this.onAuthenticationCancelled();
 
-      //         break;
-      //       case 'EXPIRED':
-      //       case 'NOTFOUND':
-      //       case 'ERROR':
-      //         this.showLogo = false;
-      //         this.onAuthenticationFailure(status);
-      //         console.log('3 ---');
-      //         break;
+              break;
+            case 'EXPIRED':
+            case 'NOTFOUND':
+            case 'ERROR':
+              this.showLogo = false;
+              this.onAuthenticationFailure(status);
+              console.log('3 ---');
+              break;
 
-      //       default:
-      //         this.showLogo = false;
-      //         // this.onAuthenticationFailure(status);
-      //         console.log('4 ---');
-      //         break;
-      //     }
-      //   });
+            default:
+              this.showLogo = false;
+              // this.onAuthenticationFailure(status);
+              console.log('4 ---');
+              break;
+          }
+        });
 
-      // this.resetForm(); // for testing
+      this.resetForm(); // for testing
 
-      // this.showLogo = false;
+      this.showLogo = false;
     }
   }
   inquiryReport() {
