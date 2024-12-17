@@ -302,8 +302,8 @@ export class ReportComponent implements OnInit {
         next: (res) => {
           this.sweetAlertService.successWithRating(
             this.en == 'en'
-              ? 'Request Submitted Successfully'
-              : 'تم تقديم الطلب بنجاح',
+              ? 'Report Submitted Successfully'
+              : 'تم تقديم البلاغ بنجاح',
             this.en == 'en'
               ? `Your Report  # ${res.id} has been received. We will contact you shortly with further details.`
               : `تم استلام  البلاغ رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
@@ -326,8 +326,8 @@ export class ReportComponent implements OnInit {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Unauthorized' : 'غير مصرح',
         this.en == 'en'
-          ? `A new request cannot be submitted within 30 days of the previous request, except in certain cases.`
-          : `لا يمكنك تقديم طلب جديد، يمكنك تقديم طلب مرة أخرى بعد مضي 30 يوم من الطلب السابق.`,
+          ? `A new report cannot be submitted within 30 days of the previous report, except in certain cases.`
+          : `لا يمكنك تقديم بلاغ جديد، يمكنك تقديم بلاغ مرة أخرى بعد مضي 30 يوم من البلاغ السابق.`,
         this.en == 'en' ? `OK` : `موافق`
       );
     } else {
@@ -335,8 +335,8 @@ export class ReportComponent implements OnInit {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Error' : 'خطأ',
         this.en == 'en'
-          ? `An error occurred while submitting your request. Please try again later.`
-          : `حدث خطأ أثناء تقديم طلبك. يرجى المحاولة مرة أخرى لاحقًا.`,
+          ? `An error occurred while submitting your Report. Please try again later.`
+          : `حدث خطأ أثناء تقديم بلاغك. يرجى المحاولة مرة أخرى لاحقًا.`,
         this.en == 'en' ? `OK` : `موافق`
       );
     }
