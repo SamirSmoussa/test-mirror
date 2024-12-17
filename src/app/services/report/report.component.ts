@@ -260,7 +260,6 @@ export class ReportComponent implements OnInit {
 
       this.resetForm(); // for testing
 
-      this.showLogo = false;
     }
   }
   inquiryReport() {
