@@ -8,17 +8,24 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { ICommunicationChannel } from '../communication-channels/ICommunicationChannel.interface';
 import { EServicesService } from '../_shared/EServices.service';
 import { RouterModule } from '@angular/router';
-import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
-import { ServiceBoxDetailComponent } from "../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { DgaSuggestionsComponent } from "../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { DgaBreadcrumbComponent } from '../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { ServiceBoxDetailComponent } from '../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { DgaSuggestionsComponent } from '../_shared/dga-components/dga-suggestions/dga-suggestions.component';
 
 @Component({
   selector: 'app-dga-escalate-complaints',
   templateUrl: './dga-escalate-complaints.component.html',
   styleUrls: ['./dga-escalate-complaints.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaBreadcrumbComponent,
+    DgaButtonComponent,
+    ServiceBoxDetailComponent,
+    DgaSuggestionsComponent,
+  ],
 })
 export class DgaEscalateComplaintsComponent {
   language: string = $localize`:@@en:en`;
@@ -91,17 +98,29 @@ export class DgaEscalateComplaintsComponent {
 
   serviceData: any;
 
-
   steps = [
-    { en: 'Access the official website of the Saudi Water Authority', ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه' },
-    { en: 'Select the "Escalate Complaint" service', ar: 'اختيار خدمة "طلب تصعيد الشكوى"' },
-    { en: 'Enter the details of the original complaint and reason for escalation', ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد' },
-    { en: 'Attach any supporting documents if needed', ar: 'إرفاق المستندات الداعمة إذا لزم الأمر' },
+    {
+      en: 'Access the official website of the Saudi Water Authority',
+      ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه',
+    },
+    {
+      en: 'Select the "Escalate Complaint" service',
+      ar: 'اختيار خدمة "طلب تصعيد الشكوى"',
+    },
+    {
+      en: 'Enter the details of the original complaint and reason for escalation',
+      ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد',
+    },
+    {
+      en: 'Attach any supporting documents if needed',
+      ar: 'إرفاق المستندات الداعمة إذا لزم الأمر',
+    },
     { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
-    { en: 'Follow up on the escalation request through the provided channels', ar: 'متابعة طلب التصعيد عبر القنوات المتاحة' }
+    {
+      en: 'Follow up on the escalation request through the provided channels',
+      ar: 'متابعة طلب التصعيد عبر القنوات المتاحة',
+    },
   ];
-
-
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -123,9 +142,7 @@ export class DgaEscalateComplaintsComponent {
 
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
-
       this.serviceData = data.filter((service: any) => service.id === '18')[0];
-
 
       this.showLogo = false;
     });
@@ -155,7 +172,7 @@ export class DgaEscalateComplaintsComponent {
   }
 
   tabs = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'سياسة التعامل مع الشكوى',
       titleEn: 'Complaint handling policy',

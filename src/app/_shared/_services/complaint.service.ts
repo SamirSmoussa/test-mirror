@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   HttpClient,
   HttpErrorResponse,
+  HttpHeaders,
   HttpParams,
 } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
@@ -21,6 +22,7 @@ import {
 })
 export class ComplaintService {
   private apiUrl = environment.apiUrl + '/api/complaints';
+  private apiNwcServiceUrl = environment.apiUrl + '/api/NWC';
 
   status: any[] = [
     {
@@ -88,6 +90,24 @@ export class ComplaintService {
     }
     console.error(errorMessage);
     return throwError(() => new Error(errorMessage));
+  }
+
+  // Add validation method
+  validateComplaint(complaintId: string, nationalId: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const body = {
+      complaintId: complaintId,
+      nationalId: nationalId,
+    };
+
+    return this.http.post(
+      `${this.apiNwcServiceUrl}/GetComplaintDetails`,
+      body,
+      { headers: headers }
+    );
   }
 
   private createFormData(request: any): FormData {
