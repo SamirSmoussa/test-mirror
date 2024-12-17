@@ -20,13 +20,14 @@ import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dg
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
 import { EventSectionComponent } from "../_shared/dga-components/event-section/event-section.component";
 import { DgaSlideServicesComponent } from "../_shared/dga-components/dga-slide-services/dga-slide-services.component";
+import { FadeInDirective, FancyFadeInDirective } from '../../animations/animation_v2';
 
 @Component({
   selector: 'app-dga-home',
   templateUrl: './dga-home.component.html',
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent]
+  imports: [CommonModule, RouterModule, FadeInDirective, FancyFadeInDirective, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent]
 })
 export class DgaHomeComponent implements OnInit {
   currentLang: string;
@@ -182,7 +183,7 @@ export class DgaHomeComponent implements OnInit {
 
     const currentPath = this.router.url;
     if (currentPath.includes('/home')) {
-        this.metaService.setMetaTags(
+      this.metaService.setMetaTags(
         { en: 'Main Home Page Portal', ar: 'البوابة الرئيسية للصفحة الرئيسية' },
         {
           en: 'Home Page Portal | Saudi Water Authority',
@@ -195,12 +196,12 @@ export class DgaHomeComponent implements OnInit {
         this.language
       );
     } else {
-        this.metaService.setMetaTags(
+      this.metaService.setMetaTags(
         this.pageName,
         this.description,
         this.keywords,
         this.language
-        );
+      );
     }
 
     if (this.isBrowser) {
