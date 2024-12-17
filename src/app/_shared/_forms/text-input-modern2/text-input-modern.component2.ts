@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Self, TemplateRef } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, Self, SimpleChanges, TemplateRef } from '@angular/core';
 import {
   ControlValueAccessor,
   NgControl,
@@ -59,8 +59,19 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   today = new Date().toISOString().split('T')[0];
   isPasswordVisible = false;
 
-  constructor(@Self() public ngControl: NgControl) {
+  constructor(@Self() public ngControl: NgControl, private cdr: ChangeDetectorRef) {
     this.ngControl.valueAccessor = this;
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['isRequired'] || changes['maxValue'] || changes['minValue']) {
+      this.updateValidators();
+    }
+  }
+
+  ngOnInit(): void {
+    if (this.isDisabled) this.control.disable();
+    this.updateValidators();
   }
 
   // Tooltip related
@@ -77,10 +88,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
   @Input() tooltip: string | TemplateRef<any> | null = null;
 
-  ngOnInit(): void {
-    if (this.isDisabled) this.control.disable();
-    this.setValidators();
-  }
+
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
@@ -122,10 +130,13 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     };
   }
 
-  private setValidators(): void {
-    const validators: ValidatorFn[] = [];
+  private updateValidators(): void {
+    const validators = this.control.validator ? [this.control.validator] : [];
 
-    if (this.isRequired) validators.push(Validators.required);
+    if (this.isRequired == true) {
+      validators.push(this.noOnlyWhitespaceValidator());
+      validators.push(Validators.required);
+    }
     if (this.type === 'email') validators.push(Validators.email);
     if (this.type === 'password') validators.push(passwordValidator());
     if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
@@ -137,12 +148,14 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
 
-    // Add the noWhitespaceValidator to disallow spaces
-    validators.push(this.noOnlyWhitespaceValidator());
+
+
 
     this.control.setValidators(validators);
-    this.control.updateValueAndValidity();
+    this.control.updateValueAndValidity({ emitEvent: false });
+    this.cdr.detectChanges(); // Force change detection
   }
+
   maxLengthValidator(maxLength: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const value = control.value;

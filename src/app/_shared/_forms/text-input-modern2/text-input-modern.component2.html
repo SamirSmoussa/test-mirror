@@ -73,7 +73,7 @@
 
   <div class="w-full flex gap-1 flex-wrap">
     <!-- Error messages section -->
-    <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+    <div *ngIf="control.touched && control.invalid " class="text-error-main text-sm mt-1">
       <div class="error-message">
         <!-- {{ getErrorMessage(error.key, error.value) }} -->
         {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
