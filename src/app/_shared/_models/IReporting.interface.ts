@@ -4,8 +4,8 @@ export interface SubmitReportDTO {
   beneficiaryIdentityNumber: string;
   beneficiaryMobileNumber: string;
 
-  longitude: string;
-  latitude: string;
+  longitude: number;
+  latitude: number;
   locationDescription?: string;
 
   type: number;
@@ -21,8 +21,8 @@ export interface IReport {
   beneficiaryIdentityNumber: string;
   beneficiaryMobileNumber: string;
 
-  longitude: string;
-  latitude: string;
+  longitude: number;
+  latitude: number;
 
   locationDescription?: string;
 
