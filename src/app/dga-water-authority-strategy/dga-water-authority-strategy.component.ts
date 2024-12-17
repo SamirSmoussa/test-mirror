@@ -8,6 +8,7 @@ import { TroubleshootingPageComponent } from '../troubleshooting-page/troublesho
 import { RouterModule } from '@angular/router';
 import { register } from 'swiper/element/bundle';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaCardInfoComponent } from '../_shared/dga-components/dga-card-info/dga-card-info.component';
 
 // Register Swiper custom elements
 register();
@@ -17,7 +18,7 @@ register();
   templateUrl: './dga-water-authority-strategy.component.html',
   styleUrls: ['./dga-water-authority-strategy.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaCardInfoComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaWaterAuthorityStrategyComponent implements OnInit {
