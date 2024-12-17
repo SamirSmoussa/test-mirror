@@ -428,7 +428,7 @@
               </div>
               <button
                 type="submit"
-                [disabled]="form.invalid || !dataAccuracyChecked"
+                [disabled]="form.invalid || !dataAccuracyChecked ||!locationData "
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >
                 {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}

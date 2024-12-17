@@ -219,8 +219,6 @@ export class ReportComponent implements OnInit {
       const report: SubmitReportDTO = {
         ...this.form.value,
       };
-      // TODO : check nafath problem
-      // this.submitRequest(report);
       // Nafath verification
       this.showLogo = true;
       this.nafathService
@@ -257,8 +255,6 @@ export class ReportComponent implements OnInit {
               break;
           }
         });
-
-      this.resetForm(); // for testing
 
     }
   }
@@ -446,6 +442,7 @@ export class ReportComponent implements OnInit {
     this.isInquiry && (this.isLoading = false);
     this.form.markAsDirty();
   }
+  
   setMetaTags() {
     const title =
       this.en === 'en'
