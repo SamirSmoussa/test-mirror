@@ -79,6 +79,7 @@ import { LocationSelectionComponent } from '../../_shared/components/location-se
 export class ReportComponent implements OnInit {
   en = $localize`:@@en:en`;
   isSending: boolean = false;
+  isLoading: boolean = false;
   isSmallScreen = false;
   isBrowser?: boolean;
   hasMetRelevantParty?: boolean = false;
@@ -193,10 +194,14 @@ export class ReportComponent implements OnInit {
   checkInquiry() {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
+      this.isLoading = true;
       this.pageName = {
-        ar: 'خدمة الاستعلام عن الشكوى',
-        en: 'Complaint inquiry service',
+        ar: 'خدمة الاستعلام عن بلاغ',
+        en: 'Report inquiry service',
       };
+      this.form.disable();
+      this.form.get('type')?.disable();
+      this.form.get('leakAmount')?.disable();
     }
     this.setMetaTags();
   }
@@ -213,8 +218,8 @@ export class ReportComponent implements OnInit {
       this.isSending = true;
       const report: SubmitReportDTO = {
         ...this.form.value,
-      };      
-      // TODO : check nafath problem 
+      };
+      // TODO : check nafath problem
       this.submitRequest(report);
       // Nafath verification
       // this.showLogo = true;
@@ -266,23 +271,24 @@ export class ReportComponent implements OnInit {
     };
     this.reportingService
       .getById(query.id, query.beneficiaryId)
-      .pipe(
-        finalize(() => {
-          this.isSending = false;
-        })
-      )
+      .pipe(finalize(() => {this.isSending = false;}))
       .subscribe({
         next: (res) => {
           this.report = res;
           this.form.patchValue(this.report);
+          if (this.report.latitude && this.report.longitude) {
+            // update map
+            this.selectedLocation = {
+              lat: this.report.latitude,
+              lng: this.report.longitude,
+            };
+          }
         },
         error: (err) => {
           this.report = null;
           this.sweetAlertService.error(
             this.en === 'en' ? '' : '',
-            this.en === 'en'
-              ? 'There is no report'
-              : 'لا يوجد بلاغ ',
+            this.en === 'en' ? 'There is no report' : 'لا يوجد بلاغ ',
 
             this.en === 'en' ? 'Ok' : 'موافق'
           );
@@ -320,87 +326,7 @@ export class ReportComponent implements OnInit {
         },
       });
   }
-  // onReopen() {
-  //   if (this.form.invalid) return;
-  //   if (
-  //     this.report?.id &&
-  //     this.report?.beneficiaryIdentityNumber &&
-  //     this.report?.canReOpen
-  //   ) {
-  //     this.isSending = true;
-  //     const dto: ReopenComplaintDto = {
-  //       id: this.report?.id,
-  //       BeneficiaryId: this.report?.beneficiaryIdentityNumber,
-  //     };
-
-  //     // Nafath verification
-  //     this.showLogo = true;
-  //     this.nafathService
-  //       .startNafathAuthentication(this.report.beneficiaryIdentityNumber)
-  //       .pipe(take(1))
-  //       .subscribe((status) => {
-  //         switch (status) {
-  //           case 'COMPLETED':
-  //             console.log('Nafath verification completed ---');
-  //             this.reOpenComplaint(dto);
-
-  //             console.log('1 ---');
-  //             this.showLogo = false;
-
-  //             break;
-  //           case 'CANCELLED':
-  //             this.showLogo = false;
-  //             this.isSending = false;
-  //             console.log('2 ---');
-  //             this.onAuthenticationCancelled();
-
-  //             break;
-  //           case 'EXPIRED':
-  //           case 'NOTFOUND':
-  //           case 'ERROR':
-  //             this.showLogo = false;
-  //             this.isSending = false;
-  //             this.onAuthenticationFailure(status);
-  //             console.log('3 ---');
-  //             break;
-
-  //           default:
-  //             this.showLogo = false;
-  //             this.isSending = false;
-  //             // this.onAuthenticationFailure(status);
-  //             console.log('4 ---');
-  //             break;
-  //         }
-  //       });
-  //   }
-  // }
-  // reOpenComplaint(dto: ReopenComplaintDto) {
-  //   this.complaintService
-  //     .reOpenComplaint(dto)
-  //     .pipe(
-  //       finalize(() => {
-  //         this.isSending = false;
-  //       })
-  //     )
-  //     .subscribe({
-  //       next: () => {
-  //         this.sweetAlertService.success(
-  //           this.en === 'en'
-  //             ? 'Request Reopened Successfully'
-  //             : 'تم إعادة تقديم الطلب بنجاح',
-  //           this.en === 'en'
-  //             ? `Your complaint # ${this.report?.id} has been reopened.`
-  //             : `تم إعادة تقديم الشكوى رقم #${this.report?.id} الخاصة بك.`,
-  //           this.en === 'en' ? 'Ok' : 'موافق'
-  //         );
-  //         this.router.navigate(['/escalate-complaints-request']);
-  //       },
-  //       error: (err) => {
-  //         this.onAuthenticationFailure(err);
-  //       },
-  //     });
-  // }
-  private handleError(error: any) {
+    private handleError(error: any) {
     if (error.status === 401) {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Unauthorized' : 'غير مصرح',
@@ -518,7 +444,7 @@ export class ReportComponent implements OnInit {
       road: locationData?.address.road || ' - ',
       postcode: locationData?.address.postcode || ' - ',
     });
-
+    this.isInquiry && (this.isLoading = false);
     this.form.markAsDirty();
   }
   setMetaTags() {
