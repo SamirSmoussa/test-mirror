@@ -33,6 +33,7 @@
             "allowedCommonJsDependencies": [
               "cookie-parser",
               "compression",
+              "leaflet",
               "swiper",
               "aos"
             ],
@@ -48,12 +49,23 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/leaflet/dist/images/",
+                "output": "./assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/leaflet/dist/images/",
+                "output": "./assets/"
               }
             ],
             "styles": [
               "src/styles/styles.scss",
               "node_modules/ngx-toastr/toastr.css",
               "node_modules/ngx-spinner/animations/ball-circus.css",
+              "node_modules/leaflet/dist/leaflet.css",
               "src/assets/swiper/swiper-bundle.min.css",
               "node_modules/aos/dist/aos.css"
             ],
@@ -173,6 +185,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/leaflet/dist/images/",
+                "output": "./assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/leaflet/dist/images/",
+                "output": "./assets/"
               }
             ],
             "styles": ["src/styles/styles.scss", "node_modules/aos/dist/aos.css"],
