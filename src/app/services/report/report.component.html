@@ -1,0 +1,461 @@
+<!--Loading-->
+<div
+  *ngIf="showLogo"
+  [@fadeAnimation]
+  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center"
+>
+  <img
+    src="../assets/images/logos/swa-logo-plain.svg"
+    alt="logo"
+    class="w-32 animate-pulse"
+  />
+</div>
+
+
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [language]="language"
+  [isBodyOverlapped]="true"
+  [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
+>
+  <!-- overlapped page -->
+  <section *ngIf="isInquiry" class="my-8">
+    <form
+      [formGroup]="inquiryForm"
+      (ngSubmit)="inquiryReport()"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+      [ngClass]="
+        inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('id'))"
+          [label]="en == 'en' ? 'Report Number' : 'رقم البلاغ'"
+          [placeholder]="en == 'en' ? 'Report Number' : 'رقم البلاغ'"
+          [isRequired]="true"
+          [isNumericOnly]="true"
+          (input)="onQueryComplaintIdNumberInput($event)"
+        >
+        </app-text-input-modern-2>
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('beneficiaryId'))"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
+          [isRequired]="true"
+          [exactLength]="10"
+          [isNumericOnly]="true"
+          (input)="onQueryIdNumberInput($event)"
+        >
+        </app-text-input-modern-2>
+      </div>
+      <!-- <button> -->
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
+          [disabled]="inquiryForm.invalid || isSending"
+          [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "
+        ></app-dga-button>
+      </div>
+      <!-- </button> -->
+    </form>
+  </section>
+  @if(isInquiry ? !isLoading : true) {
+
+  <section *ngIf="report" class="px-12 py-4 bg-gray-50 rounded-lg shadow-md">
+    <div class="flex items-center justify-start gap-2">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Status" : "الحالة" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p
+        class="text-lg font-medium"
+        [ngClass]="{
+          'text-[var(--dga-primary-btn-color)]':
+            report.status !== 3 && report.status !== 4,
+          'text-red-600': report.status === 3 || report.status === 4
+        }"
+      >
+        {{ statuses[report.status!]?.title[en] }}
+      </p>
+    </div>
+    <!-- If not under progress  -->
+
+    <div
+      *ngIf="report.status !== 0 && report.comment"
+      class="flex items-center justify-start gap-2"
+    >
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Comment" : "التعليق" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium">
+        {{ report.comment }}
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <!-- Main -->
+    <div class="">
+      <ng-container *ngIf="!isInquiry || (isInquiry && report)">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+            <!-- First Name -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryFirstName'))"
+              [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+              [placeholder]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+              [isRequired]="true"
+              (input)="onInputChange($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Last Name -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryLastName'))"
+              [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+              [placeholder]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+              [isRequired]="true"
+              (input)="onLastNameInputChange($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- National ID/Iqama -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+              [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
+              [isRequired]="true"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onIdNumberInput($event)"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Phone Number -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('beneficiaryMobileNumber'))"
+              [type]="'tel'"
+              [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+              [placeholder]="en == 'en' ? '05********' : '05********'"
+              [isRequired]="true"
+              [startsWith]="'05'"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onNumberInput($event)"
+            >
+            </app-text-input-modern-2>
+          </div>
+
+          <!-- location selection  -->
+          <div class="grid grid-cols-1 gap-6 px-5 md:px-12 my-4">
+            <div>
+              <label
+                class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-2 mt-2 flex items-center"
+              >
+                {{ en == "en" ? "Location " : "الموقع " }}
+
+                <span class="text-error-main opacity-50 ps-1">*</span>
+              </label>
+              <div
+                class="w-full px-[14px] py-[10px] rounded-[6px] border text-[15px] font-normal disabled:bg-gray-50 text-start transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300 placeholder:text-gray-400 leading-none {{
+                  locationTouched && !locationData
+                    ? 'border-error-main'
+                    : 'border-[#2F2B3D38] '
+                }}  "
+              >
+                @if (!locationData){
+                <button
+                  type="button"
+                  class="flex flex-row gap-3 justify-center items-center justify-self-center w-full"
+                  (click)="openMapModal()"
+                >
+                  <svg
+                    width="25"
+                    height="24"
+                    viewBox="0 0 25 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <g id="Outline / Map &#38; Location / GPS">
+                      <path
+                        id="Vector"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M12.5 1.25C12.9142 1.25 13.25 1.58579 13.25 2V3.28169C17.4842 3.64113 20.8589 7.01581 21.2183 11.25H22.5C22.9142 11.25 23.25 11.5858 23.25 12C23.25 12.4142 22.9142 12.75 22.5 12.75H21.2183C20.8589 16.9842 17.4842 20.3589 13.25 20.7183V22C13.25 22.4142 12.9142 22.75 12.5 22.75C12.0858 22.75 11.75 22.4142 11.75 22V20.7183C7.51581 20.3589 4.14113 16.9842 3.78169 12.75H2.5C2.08579 12.75 1.75 12.4142 1.75 12C1.75 11.5858 2.08579 11.25 2.5 11.25H3.78169C4.14113 7.01581 7.51581 3.64113 11.75 3.28169V2C11.75 1.58579 12.0858 1.25 12.5 1.25ZM12.5 4.75C8.49594 4.75 5.25 7.99594 5.25 12C5.25 16.0041 8.49594 19.25 12.5 19.25C16.5041 19.25 19.75 16.0041 19.75 12C19.75 7.99594 16.5041 4.75 12.5 4.75ZM12.5 9.75C11.2574 9.75 10.25 10.7574 10.25 12C10.25 13.2426 11.2574 14.25 12.5 14.25C13.7426 14.25 14.75 13.2426 14.75 12C14.75 10.7574 13.7426 9.75 12.5 9.75ZM8.75 12C8.75 9.92893 10.4289 8.25 12.5 8.25C14.5711 8.25 16.25 9.92893 16.25 12C16.25 14.0711 14.5711 15.75 12.5 15.75C10.4289 15.75 8.75 14.0711 8.75 12Z"
+                        fill="#161616"
+                      />
+                    </g>
+                  </svg>
+                  <span
+                    *ngIf="!isInquiry"
+                    class="text-[#2F2B3DE5] font-medium text-sm"
+                  >
+                    {{
+                      en == "en"
+                        ? "Locate address from map"
+                        : "حدد الموقع من الخريطة"
+                    }}
+                  </span>
+                </button>
+                } @else {
+                <div class="flex flex-row justify-between items-center">
+                  <p>
+                    {{
+                      locationData.locationDisplayName
+                        | replaceCommasWithHyphens
+                    }}
+                  </p>
+                  <button
+                    type="button"
+                    class="flex -flex-row gap-3 justify-center items-center text-[#384250] text-base font-medium"
+                    (click)="openMapModal()"
+                  >
+                    @if(isInquiry){
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="12" cy="12" r="2.5" stroke="currentColor" />
+                      <path
+                        d="M18.2265 11.3805C18.3552 11.634 18.4195 11.7607 18.4195 12C18.4195 12.2393 18.3552 12.366 18.2265 12.6195C17.6001 13.8533 15.812 16.5 12 16.5C8.18799 16.5 6.39992 13.8533 5.77348 12.6195C5.64481 12.366 5.58048 12.2393 5.58048 12C5.58048 11.7607 5.64481 11.634 5.77348 11.3805C6.39992 10.1467 8.18799 7.5 12 7.5C15.812 7.5 17.6001 10.1467 18.2265 11.3805Z"
+                        stroke="currentColor"
+                      />
+                      <path
+                        d="M17.5 3.5H17.7C19.4913 3.5 20.387 3.5 20.9435 4.0565C21.5 4.61299 21.5 5.50866 21.5 7.3V7.5"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M17.5 20.5H17.7C19.4913 20.5 20.387 20.5 20.9435 19.9435C21.5 19.387 21.5 18.4913 21.5 16.7V16.5"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M6.5 3.5H6.3C4.50866 3.5 3.61299 3.5 3.0565 4.0565C2.5 4.61299 2.5 5.50866 2.5 7.3V7.5"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M6.5 20.5H6.3C4.50866 20.5 3.61299 20.5 3.0565 19.9435C2.5 19.387 2.5 18.4913 2.5 16.7V16.5"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    {{ en == "en" ? "Preview" : "عرض" }}
+                    }@else {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 17 17"
+                      fill="none"
+                    >
+                      <g clip-path="url(#clip0_416_42332)">
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M10.4527 1.8567C11.748 0.56144 13.848 0.56144 15.1432 1.8567C16.4385 3.15195 16.4385 5.25198 15.1432 6.54724L8.42448 13.266C8.04062 13.6499 7.81466 13.8759 7.56327 14.0719C7.26698 14.303 6.94639 14.5012 6.60717 14.6628C6.31938 14.8 6.0162 14.901 5.50116 15.0727L3.14162 15.8592L2.57348 16.0486C2.11266 16.2022 1.60461 16.0823 1.26114 15.7388C0.917671 15.3953 0.797737 14.8873 0.951342 14.4265L1.92723 11.4988C2.09889 10.9837 2.19994 10.6806 2.3371 10.3928C2.49876 10.0535 2.6969 9.73295 2.928 9.43666C3.12408 9.18527 3.35006 8.9593 3.73397 8.57543L10.4527 1.8567ZM3.11711 14.7474L5.12985 14.0765C5.69023 13.8897 5.92832 13.8094 6.15007 13.7037C6.41962 13.5752 6.67437 13.4178 6.90982 13.2341C7.10351 13.0831 7.28184 12.906 7.69952 12.4884L13.0612 7.12664C12.5026 6.92961 11.7829 6.56441 11.1092 5.8907C10.4355 5.21698 10.0703 4.49732 9.87329 3.9387L4.51158 9.30042C4.0939 9.71809 3.91687 9.89642 3.76579 10.0901C3.58215 10.3256 3.42471 10.5803 3.29624 10.8499C3.19056 11.0716 3.11023 11.3097 2.92344 11.8701L2.25253 13.8828L3.11711 14.7474ZM10.7351 3.07687C10.7593 3.2008 10.8003 3.36927 10.8686 3.56621C11.0224 4.00959 11.313 4.59188 11.8605 5.13939C12.4081 5.68691 12.9903 5.97749 13.4337 6.13131C13.6307 6.19964 13.7991 6.24058 13.9231 6.26481L14.3919 5.79593C15.2723 4.91561 15.2723 3.48832 14.3919 2.608C13.5116 1.72767 12.0843 1.72767 11.204 2.608L10.7351 3.07687Z"
+                          fill="#384250"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_416_42332">
+                          <rect width="17" height="17" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    {{ en == "en" ? "Edit" : "تعديل" }}
+                    }
+                  </button>
+                </div>
+                }
+              </div>
+              <div
+                *ngIf="locationTouched && !locationData"
+                class="text-error-main text-sm mt-1"
+              >
+                {{ en == "en" ? "Location is required" : "العنوان مطلوب" }}
+              </div>
+              <div
+                *ngIf="locationData"
+                class="w-full mt-4 rounded-[6px] border border-[#2F2B3D38] px-[14px] py-[10px] grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1 lg:grid-cols-2"
+              >
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('province'))"
+                  [isDisabled]="true"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'Province' : 'المنطقة'"
+                ></app-text-input-modern-2>
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('city'))"
+                  [isDisabled]="true"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'City' : 'المدينة'"
+                ></app-text-input-modern-2>
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('suburb'))"
+                  [isDisabled]="true"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'Neighborhood' : 'الحي'"
+                ></app-text-input-modern-2>
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('road'))"
+                  [isDisabled]="true"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'Road' : 'الشارع'"
+                ></app-text-input-modern-2>
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('postcode'))"
+                  [isDisabled]="true"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'Post Code' : 'الرمز البريدي '"
+                ></app-text-input-modern-2>
+                <app-text-input-modern-2
+                  [formControl]="$any(form.get('locationDescription'))"
+                  class="border-0 p-0"
+                  [label]="en == 'en' ? 'Location Description' : 'وصف العنوان'"
+                  [placeholder]="
+                    en == 'en'
+                      ? 'Enter Location Description'
+                      : 'أدخل وصف العنوان'
+                  "
+                  [isRequired]="false"
+                  [isDisabled]="isInquiry"
+                ></app-text-input-modern-2>
+              </div>
+            </div>
+          </div>
+
+          <hr class="lg:col-span-2" />
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+            <!-- Type  -->
+            <app-dropdown-input
+              formControlName="type"
+              [label]="en == 'en' ? 'Type ' : 'النوع'"
+              [options]="types"
+              [placeholder]="en == 'en' ? 'Select Type' : 'اختر النوع '"
+              [isRequired]="true"
+              [isDisabled]="isInquiry"
+            >
+            </app-dropdown-input>
+
+            <!-- LeakAmount -->
+            <app-dropdown-input
+              formControlName="leakAmount"
+              [label]="en == 'en' ? 'Leak Amount ' : 'كمية التسرب'"
+              [options]="leakAmount"
+              [placeholder]="
+                en == 'en' ? 'Select Leak Amount' : 'اختر كمية التسرب '
+              "
+              [isRequired]="true"
+              [isDisabled]="isInquiry"
+            >
+            </app-dropdown-input>
+
+            <!-- Complaint Message -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('description'))"
+              [type]="'textarea'"
+              [label]="
+                en == 'en' ? 'Description (if exists)' : 'الوصف (إن وجد)'
+              "
+              [placeholder]="en == 'en' ? 'description...' : ' الوصف...'"
+              [description]="
+                isInquiry
+                  ? ''
+                  : en == 'en'
+                  ? 'Please provide a brief description if exists'
+                  : 'يرجى تقديم وصف موجز للبلاغ إن وجد'
+              "
+              [rows]="7"
+            ></app-text-input-modern-2>
+            <ng-container *ngIf="!isInquiry">
+              <!-- Upload File -->
+              <app-file-dropzone
+                [control]="$any(form.get('attachmentFile'))"
+                [label]="en == 'en' ? 'Leak Image' : ' صورة التسرب'"
+                [maxFileSize]="2 * 1024 * 1024"
+                [allowedExtensions]="['pdf', 'jpg', 'png']"
+                [description]="
+                  en == 'en'
+                    ? 'If Combine all your files in 1 PDF document.'
+                    : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
+                "
+                [isRequired]="true"
+                
+              ></app-file-dropzone>
+            </ng-container>
+          </div>
+          <ng-container *ngIf="!isInquiry">
+            <hr class="lg:col-span-2" />
+
+            <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+              <!-- Agreement and Certification -->
+              <div class="flex flex-col gap-5 lg:col-span-2">
+                <app-checkbox-input
+                  class="lg:col-span-2"
+                  [(ngModel)]="dataAccuracyChecked"
+                  [ngModelOptions]="{ standalone: true }"
+                  [label]="
+                    en == 'en'
+                      ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                      : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+                  "
+                  [isRequiredTrue]="false"
+                  [customErrorMessage]="
+                    en == 'en'
+                      ? 'You must confirm that all data is accurate'
+                      : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+                  "
+                ></app-checkbox-input>
+              </div>
+              <button
+                type="submit"
+                [disabled]="form.invalid || !dataAccuracyChecked ||!locationData "
+                class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
+              >
+                {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
+              </button>
+            </div>
+          </ng-container>
+        </form>
+      </ng-container>
+      <!-- <ng-container *ngIf="isInquiry && report && report.canReOpen">
+        <div class="grid grid-cols-1 px-5 md:px-12 my-6">
+          <button
+            [disabled]="isSending"
+            (click)="onReopen()"
+            class="w-full text-white btn bg-black btn-md isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
+          >
+            {{ en == "en" ? "Reopen the report" : "إعادة فتح الشكوى" }}
+          </button>
+        </div>
+      </ng-container> -->
+    </div>
+  </section>
+  }
+</app-dga-page-container>
+
+<!-- Map Modal -->
+<app-location-selection
+  [isEditable]="!isInquiry"
+  [selectedLocation]="selectedLocation"
+  (selectedLocationChange)="onLocationChange($event)"
+></app-location-selection>
