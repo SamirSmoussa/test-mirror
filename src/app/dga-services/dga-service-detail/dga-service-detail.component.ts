@@ -32,18 +32,26 @@ import {
 } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
 import { FormBuilder } from '@angular/forms';
-import { SkeletonComponent } from "../../skeleton/skeleton.component";
-import { DgaBreadcrumbComponent } from "../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { DgaButtonComponent } from "../../_shared/dga-components/dga-button/dga-button.component";
-import { ServiceBoxDetailComponent } from "../../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { DgaSuggestionsComponent } from "../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { SkeletonComponent } from '../../skeleton/skeleton.component';
+import { DgaBreadcrumbComponent } from '../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
+import { ServiceBoxDetailComponent } from '../../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { DgaSuggestionsComponent } from '../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
 
 @Component({
   selector: 'app-dga-service-detail',
   templateUrl: './dga-service-detail.component.html',
   styleUrls: ['./dga-service-detail.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    SkeletonComponent,
+    DgaBreadcrumbComponent,
+    DgaButtonComponent,
+    ServiceBoxDetailComponent,
+    DgaSuggestionsComponent,
+  ],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -66,7 +74,6 @@ export class DgaServiceDetailComponent implements OnInit {
   isBodyOverlapped: boolean = true;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-
   ];
 
   headerContent = {
@@ -100,56 +107,69 @@ export class DgaServiceDetailComponent implements OnInit {
 
   form = this.fb.group({
     serviceType: ['desalinated-water-eservice'],
-
   });
   selectType = '';
 
-  serviceType: { value: string; label: string }[] = [
-
-  ];
+  serviceType: { value: string; label: string }[] = [];
 
   stepsLicense = [
     {
-      ar: "تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).",
-      en: "Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment)."
+      ar: 'تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).',
+      en: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
     },
     {
-      ar: "التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.",
-      en: "Verify the requirements by reviewing the responsible authority's conditions."
+      ar: 'التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.',
+      en: "Verify the requirements by reviewing the responsible authority's conditions.",
     },
     {
-      ar: "تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).",
-      en: "Prepare the documents, such as applicant data, project details, and environmental studies (if applicable)."
+      ar: 'تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).',
+      en: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
     },
     {
-      ar: "تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.",
-      en: "Submit the application through the official website or designated offices."
+      ar: 'تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.',
+      en: 'Submit the application through the official website or designated offices.',
     },
     {
-      ar: "دفع الرسوم إن وُجدت.",
-      en: "Pay the fees, if applicable."
+      ar: 'دفع الرسوم إن وُجدت.',
+      en: 'Pay the fees, if applicable.',
     },
     {
-      ar: "متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.",
-      en: "Follow up on the application with the relevant authority to ensure all requirements are met."
+      ar: 'متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.',
+      en: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
     },
     {
-      ar: "استلام الترخيص والالتزام بالشروط المحددة.",
-      en: "Receive the license and comply with the specified conditions."
+      ar: 'استلام الترخيص والالتزام بالشروط المحددة.',
+      en: 'Receive the license and comply with the specified conditions.',
     },
-
   ];
 
   steepNotLicense = [
-    { en: 'Access the official website of the Saudi Water Authority', ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه' },
-    { en: 'Select the "Escalate Complaint" service', ar: 'اختيار خدمة "طلب تصعيد الشكوى"' },
-    { en: 'Enter the details of the original complaint and reason for escalation', ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد' },
-    { en: 'Attach any supporting documents if needed', ar: 'إرفاق المستندات الداعمة إذا لزم الأمر' },
+    {
+      en: 'Access the official website of the Saudi Water Authority',
+      ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه',
+    },
+    {
+      en: 'Select the "Escalate Complaint" service',
+      ar: 'اختيار خدمة "طلب تصعيد الشكوى"',
+    },
+    {
+      en: 'Enter the details of the original complaint and reason for escalation',
+      ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد',
+    },
+    {
+      en: 'Enter the complaint number that is not closed for more than 30 days',
+      ar: 'إدخال رقم الشكوى غير المغلقة لأكثر من 30 يوماً',
+    },
+    {
+      en: 'Attach any supporting documents if needed',
+      ar: 'إرفاق المستندات الداعمة إذا لزم الأمر',
+    },
     { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
-    { en: 'Follow up on the escalation request through the provided channels', ar: 'متابعة طلب التصعيد عبر القنوات المتاحة' }
+    {
+      en: 'Follow up on the escalation request through the provided channels',
+      ar: 'متابعة طلب التصعيد عبر القنوات المتاحة',
+    },
   ];
-
-
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -171,16 +191,16 @@ export class DgaServiceDetailComponent implements OnInit {
 
   ngOnInit() {
     // if (this.isBrowser) {
-      this.updatePreviousRoutes();
+    this.updatePreviousRoutes();
 
-      this.route.paramMap.subscribe((params) => {
-        const slug = params.get('slug');
-        this.loadInitialData(slug);
-      });
-      this.loadInitialDataLicense();
-      setTimeout(() => {
-        this.showLogo = false;
-      }, 2000);
+    this.route.paramMap.subscribe((params) => {
+      const slug = params.get('slug');
+      this.loadInitialData(slug);
+    });
+    this.loadInitialDataLicense();
+    setTimeout(() => {
+      this.showLogo = false;
+    }, 2000);
     // }
   }
 
@@ -202,13 +222,9 @@ export class DgaServiceDetailComponent implements OnInit {
     this.isSmallScreen = width < 768;
   }
 
-  ngAfterContentInit() {
+  ngAfterContentInit() {}
 
-  }
-
-  ngOnDestroy() {
-
-  }
+  ngOnDestroy() {}
   loadInitialData(slug: string | null) {
     if (slug && slug !== 'null') {
       this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
@@ -230,7 +246,6 @@ export class DgaServiceDetailComponent implements OnInit {
     });
   }
 
-
   updateServiceData(data: any) {
     this.service = data;
     // console.log(this.service.category);
@@ -241,23 +256,22 @@ export class DgaServiceDetailComponent implements OnInit {
     this.title = {
       en: `${this.service.serviceTitle}`,
       ar: `${this.service.serviceTitleAr}`,
-    }
+    };
 
     this.pageName = {
       en: `${this.service.serviceTitle}`,
       ar: `${this.service.serviceTitleAr}`,
-    }
+    };
     this.setMetaTags();
   }
-
 
   onCategoryChange(event: any) {
     if (this.selectType !== this.form?.value?.serviceType) {
       this.selectType = this.form?.value?.serviceType || '';
       const selectedSlug = this.form?.value?.serviceType || '';
       if (selectedSlug == '') {
-        this.showLogo = false
-        return
+        this.showLogo = false;
+        return;
       }
       if (this.router.url.includes('services/desalinated-water-eservice')) {
         this.updateServiceDataWithoutRouting(selectedSlug);
@@ -265,7 +279,6 @@ export class DgaServiceDetailComponent implements OnInit {
         this.router.navigate(['/services/', selectedSlug]);
       }
     }
-
   }
 
   updateServiceDataWithoutRouting(slug: string) {
@@ -284,10 +297,8 @@ export class DgaServiceDetailComponent implements OnInit {
     this.serviceType = this.filteredService.map((catgory) => ({
       value: catgory.slug,
       label: this.en === 'en' ? catgory.serviceTitle : catgory.serviceTitleAr,
-    }))
+    }));
   }
-
-
 
   toAbsoluteUrl(relativePath: string): string {
     try {
@@ -386,13 +397,18 @@ export class DgaServiceDetailComponent implements OnInit {
   }
 
   tabsLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     // { titleAr: 'الأهلية', titleEn: 'Eligibility', isActive: false, value: "eligibility" },
-    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: false, value: "required-information" },
+    {
+      titleAr: 'المعلومات المطلوبة',
+      titleEn: 'Required Information',
+      isActive: false,
+      value: 'required-information',
+    },
   ];
 
   tabsNotLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'سياسة التعامل مع الشكوى',
       titleEn: 'Complaint handling policy',
@@ -408,11 +424,8 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicenseId22 = [
-
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-
+    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
   ];
-
 
   // Method to handle tab change
   currentTab = 0;
@@ -423,5 +436,4 @@ export class DgaServiceDetailComponent implements OnInit {
       this.currentTab = index;
     });
   }
-
 }
