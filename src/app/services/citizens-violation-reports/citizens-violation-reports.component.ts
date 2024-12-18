@@ -220,45 +220,44 @@ export class CitizensViolationReportsComponent implements OnInit {
       const report: SubmitReportDTO = {
         ...this.form.value,
       };
-      this.submitRequest(report);
       // Nafath verification
-      // this.nafathService
-      //   .startNafathAuthentication(report.beneficiaryIdentityNumber)
-      //   .pipe(take(1))
-      //   .subscribe((status) => {
-      //     switch (status) {
-      //       case 'COMPLETED':
-      //         console.log('Nafath verification completed ---');
-      //         this.submitRequest(report);
+      this.nafathService
+        .startNafathAuthentication(report.beneficiaryIdentityNumber)
+        .pipe(take(1))
+        .subscribe((status) => {
+          switch (status) {
+            case 'COMPLETED':
+              console.log('Nafath verification completed ---');
+              this.submitRequest(report);
 
-      //         console.log('1 ---');
-      //         this.showLogo = false;
+              console.log('1 ---');
+              this.showLogo = false;
 
-      //         break;
-      //       case 'CANCELLED':
-      //         this.showLogo = false;
-      //         this.isSending = false;
-      //         console.log('2 ---');
-      //         this.onAuthenticationCancelled();
+              break;
+            case 'CANCELLED':
+              this.showLogo = false;
+              this.isSending = false;
+              console.log('2 ---');
+              this.onAuthenticationCancelled();
 
-      //         break;
-      //       case 'EXPIRED':
-      //       case 'NOTFOUND':
-      //       case 'ERROR':
-      //         this.showLogo = false;
-      //         this.isSending = false;
-      //         this.onAuthenticationFailure(status);
-      //         console.log('3 ---');
-      //         break;
+              break;
+            case 'EXPIRED':
+            case 'NOTFOUND':
+            case 'ERROR':
+              this.showLogo = false;
+              this.isSending = false;
+              this.onAuthenticationFailure(status);
+              console.log('3 ---');
+              break;
 
-      //       default:
-      //         this.showLogo = false;
-      //         this.isSending = false;
-      //         // this.onAuthenticationFailure(status);
-      //         console.log('4 ---');
-      //         break;
-      //     }
-      //   });
+            default:
+              this.showLogo = false;
+              this.isSending = false;
+              // this.onAuthenticationFailure(status);
+              console.log('4 ---');
+              break;
+          }
+        });
     }
   }
   inquiryReport() {
