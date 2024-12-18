@@ -11,7 +11,6 @@
   />
 </div>
 
-
 <app-dga-page-container
   [previousRoutes]="previousRoutes"
   [pageName]="pageName"
@@ -88,7 +87,7 @@
     <!-- If not under progress  -->
 
     <div
-      *ngIf="report.status !== 0 && report.comment"
+      *ngIf="report.status !== 0 && report.status !== 1 && report.comment"
       class="flex items-center justify-start gap-2"
     >
       <p class="font-semibold text-gray-700">
@@ -325,6 +324,9 @@
                   class="border-0 p-0"
                   [label]="en == 'en' ? 'Post Code' : 'الرمز البريدي '"
                 ></app-text-input-modern-2>
+                @if(isInquiry ? form.get('locationDescription')?.value != null :
+                true){
+
                 <app-text-input-modern-2
                   [formControl]="$any(form.get('locationDescription'))"
                   class="border-0 p-0"
@@ -337,6 +339,7 @@
                   [isRequired]="false"
                   [isDisabled]="isInquiry"
                 ></app-text-input-modern-2>
+                }
               </div>
             </div>
           </div>
@@ -367,6 +370,8 @@
               [isDisabled]="isInquiry"
             >
             </app-dropdown-input>
+            @if(isInquiry ? form.get('description')?.value != null :
+            true){
 
             <!-- Complaint Message -->
             <app-text-input-modern-2
@@ -386,20 +391,20 @@
               "
               [rows]="7"
             ></app-text-input-modern-2>
+            }
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
               <app-file-dropzone
                 [control]="$any(form.get('attachmentFile'))"
                 [label]="en == 'en' ? 'Leak Image' : ' صورة التسرب'"
                 [maxFileSize]="2 * 1024 * 1024"
-                [allowedExtensions]="['pdf', 'jpg', 'png','HEIC']"
+                [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']"
                 [description]="
                   en == 'en'
                     ? 'If Combine all your files in 1 PDF document.'
                     : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
                 "
                 [isRequired]="false"
-                
               ></app-file-dropzone>
             </ng-container>
           </div>
@@ -428,7 +433,9 @@
               </div>
               <button
                 type="submit"
-                [disabled]="form.invalid || !dataAccuracyChecked ||!locationData "
+                [disabled]="
+                  form.invalid || !dataAccuracyChecked || !locationData
+                "
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >
                 {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}

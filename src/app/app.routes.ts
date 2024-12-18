@@ -112,26 +112,26 @@ export const routes: Routes = [
     component: DgaComplaintComponent,
   },
   // خدمة البلاغات
-  // {
-  //   path: 'submit-report',
-  //   redirectTo: '/services/request-service/submit-report',
-  //   pathMatch: 'full' // Ensure exact match before redirection
-  // },
-  // {
-  //   path: 'services/request-service/submit-report',
-  //   component: ReportComponent,
-  // },
+  {
+    path: 'submit-report',
+    redirectTo: '/services/request-service/submit-report',
+    pathMatch: 'full' // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/submit-report',
+    component: ReportComponent,
+  },
 
-  // // استعلام عن بلاغ
-  // {
-  //   path: 'inquiry-report',
-  //   redirectTo: '/services/request-service/inquiry-report',
-  //   pathMatch: 'full' // Ensure exact match before redirection
-  // },
-  // {
-  //   path: 'services/request-service/inquiry-report',
-  //   component: ReportComponent,
-  // },
+  // استعلام عن بلاغ
+  {
+    path: 'inquiry-report',
+    redirectTo: '/services/request-service/inquiry-report',
+    pathMatch: 'full' // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/inquiry-report',
+    component: ReportComponent,
+  },
 
 
   { path: 'licensed-entities', component: LicensedEntitiesComponent },

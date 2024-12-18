@@ -14,48 +14,44 @@ import {
   ReportedWaterType,
   SubmitReportDTO,
   SubmitReportResponse,
-  ReportStatus,
+  CitizensViolationStatus,
 } from '../_models/IReporting.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ReportingService {
-  private apiUrl = environment.apiUrl + '/api/report';
+  private apiUrl = environment.apiUrl + '/api/citizensViolation';
   en = $localize`:@@en:en`;
 
   status: any[] = [
     {
-      id: ReportStatus.InProgress,
+      id: CitizensViolationStatus.New,
+      title: { en: 'New', ar: 'جديد' },
+      class: 'new',
+    },
+    {
+      id: CitizensViolationStatus.InProgress,
       title: { en: 'In Progress', ar: 'قيد المراجعة' },
       class: 'under-committee-review',
     },
     {
-      id: ReportStatus.Resolved,
-      title: { en: 'Resolved', ar: 'تمت المعالجة' },
+      id: CitizensViolationStatus.Rejected,
+      title: { en: 'Rejected', ar: 'مرفوض' },
       class: 'under-user-review',
     },
     {
-      id: ReportStatus.Accepted,
-      title: { en: 'Accepted', ar: 'مقبول' },
-      class: 'new',
-    },
-    {
-      id: ReportStatus.NotCompletedRejected,
-      title: { en: 'Not Completed Rejected', ar: 'مرفوض لعدم الاكتمال' },
-      class: 'pending',
-    },
-    {
-      id: ReportStatus.NotRelatedRejected,
+      id: CitizensViolationStatus.NotRelatedRejected,
       title: { en: 'Not Related Rejected', ar: 'مرفوض لعدم الاختصاص' },
       class: 'pending',
     },
     {
-      id: ReportStatus.Closed,
-      title: { en: 'Completed', ar: 'مكتمل  ' },
+      id: CitizensViolationStatus.Completed,
+      title: { en: 'Completed', ar: 'مكتمل' },
       class: 'completed',
     },
   ];
+  
   types: any[] = [
     {
       value: ReportedWaterType.Water,

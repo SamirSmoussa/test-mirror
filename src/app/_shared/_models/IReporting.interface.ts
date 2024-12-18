@@ -30,19 +30,18 @@ export interface IReport {
   leakAmount: number;
 
   description?: string;
-  status: ReportStatus;
+  status: CitizensViolationStatus;
   canReOpen: boolean;
 
   comment: string;
 }
 
-export enum ReportStatus {
+export enum CitizensViolationStatus {
+  New,
   InProgress,
-  Resolved,
-  Accepted,
-  NotCompletedRejected,
+  Rejected,
   NotRelatedRejected,
-  Closed,
+  Completed,
 }
 export enum ReportedWaterType {
   Water,
