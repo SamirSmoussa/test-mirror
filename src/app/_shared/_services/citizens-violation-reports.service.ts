@@ -1,26 +1,21 @@
 import { Injectable } from '@angular/core';
-import {
-  HttpClient,
-  HttpErrorResponse,
-  HttpParams,
-} from '@angular/common/http';
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 import {
-  IReport,
+  ICitizensViolationReport,
   LeakAmount,
   ReportedWaterType,
   SubmitReportDTO,
   SubmitReportResponse,
   CitizensViolationStatus,
-} from '../_models/IReporting.interface';
+} from '../_models/ICitizensViolationReport.interface';
 
 @Injectable({
   providedIn: 'root',
 })
-export class ReportingService {
+export class CitizensViolationReportsService {
   private apiUrl = environment.apiUrl + '/api/citizensViolation';
   en = $localize`:@@en:en`;
 
@@ -51,7 +46,7 @@ export class ReportingService {
       class: 'completed',
     },
   ];
-  
+
   types: any[] = [
     {
       value: ReportedWaterType.Water,
@@ -69,10 +64,9 @@ export class ReportingService {
     },
     {
       value: LeakAmount.WaterFlow,
-      label: this.en == 'en' ? 'Water flow': ' سريان مياه',
+      label: this.en == 'en' ? 'Water flow' : ' سريان مياه',
     },
   ];
-
 
   constructor(private http: HttpClient) {}
 
@@ -80,8 +74,13 @@ export class ReportingService {
     const formData = this.createFormData(report);
     return this.http.post<SubmitReportResponse>(this.apiUrl, formData);
   }
-  getById(id: number, beneficiaryId: number): Observable<IReport> {
-    return this.http.get<IReport>(`${this.apiUrl}/id/${id}/${beneficiaryId}`);
+  getById(
+    id: number,
+    beneficiaryId: number
+  ): Observable<ICitizensViolationReport> {
+    return this.http.get<ICitizensViolationReport>(
+      `${this.apiUrl}/id/${id}/${beneficiaryId}`
+    );
   }
   // reOpenComplaint(dto: ReopenComplaintDto): Observable<any> {
   //   return this.http.put<any>(`${this.apiUrl}/reOpen`, dto);

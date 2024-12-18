@@ -46,7 +46,7 @@ import { ComponentsListComponent } from './components-list/components-list.compo
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
-import { ReportComponent } from './services/report/report.component';
+import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
 
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -113,24 +113,24 @@ export const routes: Routes = [
   },
   // خدمة البلاغات
   {
-    path: 'submit-report',
-    redirectTo: '/services/request-service/submit-report',
+    path: 'submit-citizens-violation-report',
+    redirectTo: '/services/request-service/submit-citizens-violation-report',
     pathMatch: 'full' // Ensure exact match before redirection
   },
   {
-    path: 'services/request-service/submit-report',
-    component: ReportComponent,
+    path: 'services/request-service/submit-citizens-violation-report',
+    component: CitizensViolationReportsComponent,
   },
 
   // استعلام عن بلاغ
   {
-    path: 'inquiry-report',
-    redirectTo: '/services/request-service/inquiry-report',
+    path: 'inquiry-citizens-violation-report',
+    redirectTo: '/services/request-service/inquiry-citizens-violation-report',
     pathMatch: 'full' // Ensure exact match before redirection
   },
   {
-    path: 'services/request-service/inquiry-report',
-    component: ReportComponent,
+    path: 'services/request-service/inquiry-citizens-violation-report',
+    component: CitizensViolationReportsComponent,
   },
 
 
@@ -252,12 +252,6 @@ export const routes: Routes = [
     path: 'request-visit',
     component: DgaRequestVisitComponent,
   },
-  // تقديم بلاغ
-  {
-    path: 'submit-report-request',
-    redirectTo: '/services/submit-report-request',
-  },
-
   {
     path: 'request-open-data',
     component: DgaOpenDataRequestComponent,

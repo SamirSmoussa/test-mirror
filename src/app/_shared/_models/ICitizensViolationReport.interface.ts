@@ -14,7 +14,7 @@ export interface SubmitReportDTO {
   description?: string;
   attachmentFile: File;
 }
-export interface IReport {
+export interface ICitizensViolationReport {
   id: number;
   beneficiaryFirstName: string;
   beneficiaryLastName: string;

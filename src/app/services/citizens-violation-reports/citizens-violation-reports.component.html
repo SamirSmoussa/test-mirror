@@ -370,8 +370,7 @@
               [isDisabled]="isInquiry"
             >
             </app-dropdown-input>
-            @if(isInquiry ? form.get('description')?.value != null :
-            true){
+            @if(isInquiry ? form.get('description')?.value != null : true){
 
             <!-- Complaint Message -->
             <app-text-input-modern-2
@@ -434,7 +433,10 @@
               <button
                 type="submit"
                 [disabled]="
-                  form.invalid || !dataAccuracyChecked || !locationData
+                  form.invalid ||
+                  !dataAccuracyChecked ||
+                  !locationData ||
+                  isSending
                 "
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >
