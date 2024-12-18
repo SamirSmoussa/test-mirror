@@ -90,7 +90,7 @@ export class CitizensViolationReportsComponent implements OnInit {
   showLogo = false;
 
   headerContent: ILocalizedItem = {
-    en: 'This platform allows users to efficiently submit, track, and manage official reports, providing a centralized system for documenting and addressing various issues.',
+    en: 'This platform allows users to efficiently submit, track, and manage Citizens Violation reports, providing a centralized system for documenting and addressing various issues.',
     ar: 'تتيح هذه المنصة للمستخدمين تقديم وتتبع البلاغات الرسمية بكفاءة، وتوفر نظامًا مركزيًا لتوثيق ومعالجة مختلف القضايا.',
   };
 
@@ -308,10 +308,10 @@ export class CitizensViolationReportsComponent implements OnInit {
         next: (res) => {
           this.sweetAlertService.successWithRating(
             this.en == 'en'
-              ? 'Report Submitted Successfully'
+              ? 'Violation Report Submitted Successfully'
               : 'تم تقديم البلاغ بنجاح',
             this.en == 'en'
-              ? `Your Report  # ${res.id} has been received. We will contact you shortly with further details.`
+              ? `Your Violation Report  # ${res.id} has been received. We will contact you shortly with further details.`
               : `تم استلام  البلاغ رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
           );
 
@@ -452,7 +452,7 @@ export class CitizensViolationReportsComponent implements OnInit {
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Request to submit report'
+        ? 'SWA | Request to submit Violation report'
         : 'الهيئة السعودية للمياه | طلب تقديم بلاغ';
     const description =
       this.en == 'en' ? this.headerContent.en : this.headerContent.ar;
@@ -473,7 +473,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       name: 'keywords',
       content:
         this.en === 'en'
-          ? 'Saudi Water Authority, SWA, Submit ,reports'
+          ? 'Saudi Water Authority, SWA, Submit ,Violation reports'
           : 'الهيئة السعودية للمياه, SWA, بلاغ ,تقديم',
     });
 
