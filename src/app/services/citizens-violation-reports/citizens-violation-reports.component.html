@@ -77,8 +77,8 @@
         class="text-lg font-medium"
         [ngClass]="{
           'text-[var(--dga-primary-btn-color)]':
-            report.status !== 3 && report.status !== 4,
-          'text-red-600': report.status === 3 || report.status === 4
+            report.status !== 2 && report.status !== 3,
+          'text-red-600': report.status === 2 || report.status === 3
         }"
       >
         {{ statuses[report.status!]?.title[en] }}
