@@ -166,7 +166,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachmentFile: [undefined],
+      attachmentFile: [undefined,[Validators.required]],
 
       // address data for ui
       province: [null],
