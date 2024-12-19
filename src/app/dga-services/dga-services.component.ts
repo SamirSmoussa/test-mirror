@@ -27,18 +27,28 @@ import {
   animate,
 } from '@angular/animations';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
-import { SkeletonCardComponent } from "../skeleton-card/skeleton-card.component";
-import { DgaCardServiceComponent } from "../_shared/dga-components/dga-card-service/dga-card-service.component";
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
+import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
+import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-service/dga-card-service.component';
 
 @Component({
   selector: 'app-dga-services',
   templateUrl: './dga-services.component.html',
   styleUrls: ['./dga-services.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, SearchInputComponent, FormsModule, ReactiveFormsModule, SkeletonCardComponent, DgaCardServiceComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    DgaToggleButtonGroupComponent,
+    SearchInputComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    SkeletonCardComponent,
+    DgaCardServiceComponent,
+  ],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -125,7 +135,7 @@ export class DgaServicesComponent implements OnInit {
   }
 
   loadInitialData() {
-    this.eService.getEservice().subscribe((data: any) => {      
+    this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
           item.category == 'License' || ['18', '21', '22','23','24'].includes(item.id)

@@ -51,7 +51,7 @@ import { CitizensViolationReportsComponent } from './services/citizens-violation
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
   // { path: '/', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', component: DgaHomeComponent , pathMatch: 'full' },
+  { path: 'home', component: DgaHomeComponent, pathMatch: 'full' },
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },
   { path: 'news', component: DgaAllNewsComponent },
@@ -94,7 +94,7 @@ export const routes: Routes = [
   {
     path: 'escalate-complaints',
     redirectTo: '/services/request-service/escalate-complaints',
-    pathMatch: 'full' // Ensure exact match before redirection
+    pathMatch: 'full', // Ensure exact match before redirection
   },
   {
     path: 'services/request-service/escalate-complaints',
@@ -105,7 +105,7 @@ export const routes: Routes = [
   {
     path: 'inquiry-complaints',
     redirectTo: '/services/request-service/inquiry-complaints',
-    pathMatch: 'full' // Ensure exact match before redirection
+    pathMatch: 'full', // Ensure exact match before redirection
   },
   {
     path: 'services/request-service/inquiry-complaints',
@@ -132,8 +132,6 @@ export const routes: Routes = [
     path: 'services/request-service/inquiry-citizens-violation-report',
     component: CitizensViolationReportsComponent,
   },
-
-
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
   // { path: 'licensed-entities/:id', component: EntityDetailsComponent },
   { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
@@ -222,8 +220,7 @@ export const routes: Routes = [
   {
     path: 'research-areas',
     redirectTo: 'wtiira/research-areas',
-  }
-  ,
+  },
   {
     path: 'wtiira/research-areas',
     component: DgaResearchAreasComponent,
