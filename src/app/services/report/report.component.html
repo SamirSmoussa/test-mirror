@@ -11,7 +11,6 @@
   />
 </div>
 
-
 <app-dga-page-container
   [previousRoutes]="previousRoutes"
   [pageName]="pageName"
@@ -392,14 +391,13 @@
                 [control]="$any(form.get('attachmentFile'))"
                 [label]="en == 'en' ? 'Leak Image' : ' صورة التسرب'"
                 [maxFileSize]="2 * 1024 * 1024"
-                [allowedExtensions]="['pdf', 'jpg', 'png','HEIC']"
+                [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']"
                 [description]="
                   en == 'en'
                     ? 'If Combine all your files in 1 PDF document.'
                     : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
                 "
-                [isRequired]="false"
-                
+                [isRequired]="true"
               ></app-file-dropzone>
             </ng-container>
           </div>
@@ -428,7 +426,9 @@
               </div>
               <button
                 type="submit"
-                [disabled]="form.invalid || !dataAccuracyChecked ||!locationData "
+                [disabled]="
+                  form.invalid || !dataAccuracyChecked || !locationData
+                "
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >
                 {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
