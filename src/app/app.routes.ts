@@ -51,7 +51,7 @@ import { ReportComponent } from './services/report/report.component';
 export const routes: Routes = [
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
   // { path: '/', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', component: DgaHomeComponent , pathMatch: 'full' },
+  { path: 'home', component: DgaHomeComponent, pathMatch: 'full' },
   { path: 'news/:id', component: DgaSingleNewsComponent },
   // { path: 'news', component: NewsAllComponent },
   { path: 'news', component: DgaAllNewsComponent },
@@ -94,7 +94,7 @@ export const routes: Routes = [
   {
     path: 'escalate-complaints',
     redirectTo: '/services/request-service/escalate-complaints',
-    pathMatch: 'full' // Ensure exact match before redirection
+    pathMatch: 'full', // Ensure exact match before redirection
   },
   {
     path: 'services/request-service/escalate-complaints',
@@ -105,34 +105,33 @@ export const routes: Routes = [
   {
     path: 'inquiry-complaints',
     redirectTo: '/services/request-service/inquiry-complaints',
-    pathMatch: 'full' // Ensure exact match before redirection
+    pathMatch: 'full', // Ensure exact match before redirection
   },
   {
     path: 'services/request-service/inquiry-complaints',
     component: DgaComplaintComponent,
   },
   // خدمة البلاغات
-  // {
-  //   path: 'submit-report',
-  //   redirectTo: '/services/request-service/submit-report',
-  //   pathMatch: 'full' // Ensure exact match before redirection
-  // },
-  // {
-  //   path: 'services/request-service/submit-report',
-  //   component: ReportComponent,
-  // },
+  {
+    path: 'submit-report',
+    redirectTo: '/services/request-service/submit-report',
+    pathMatch: 'full', // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/submit-report',
+    component: ReportComponent,
+  },
 
-  // // استعلام عن بلاغ
-  // {
-  //   path: 'inquiry-report',
-  //   redirectTo: '/services/request-service/inquiry-report',
-  //   pathMatch: 'full' // Ensure exact match before redirection
-  // },
-  // {
-  //   path: 'services/request-service/inquiry-report',
-  //   component: ReportComponent,
-  // },
-
+  // استعلام عن بلاغ
+  {
+    path: 'inquiry-report',
+    redirectTo: '/services/request-service/inquiry-report',
+    pathMatch: 'full', // Ensure exact match before redirection
+  },
+  {
+    path: 'services/request-service/inquiry-report',
+    component: ReportComponent,
+  },
 
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
   // { path: 'licensed-entities/:id', component: EntityDetailsComponent },
@@ -222,8 +221,7 @@ export const routes: Routes = [
   {
     path: 'research-areas',
     redirectTo: 'wtiira/research-areas',
-  }
-  ,
+  },
   {
     path: 'wtiira/research-areas',
     component: DgaResearchAreasComponent,

@@ -95,7 +95,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             const navigationExtras: NavigationExtras = {
               state: { error: error.error },
             };
-            router.navigateByUrl('/server-error', navigationExtras);
+            // router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
             const defaultTitle = error.error.title || 'Error';
