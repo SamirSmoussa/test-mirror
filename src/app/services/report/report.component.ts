@@ -166,7 +166,7 @@ export class ReportComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachmentFile: [undefined],
+      attachmentFile: [null, [Validators.required]],
 
       // address data for ui
       province: [null],
