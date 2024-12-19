@@ -77,8 +77,8 @@
         class="text-lg font-medium"
         [ngClass]="{
           'text-[var(--dga-primary-btn-color)]':
-            report.status !== 3 && report.status !== 4,
-          'text-red-600': report.status === 3 || report.status === 4
+            report.status !== 2 && report.status !== 3,
+          'text-red-600': report.status === 2 || report.status === 3
         }"
       >
         {{ statuses[report.status!]?.title[en] }}
@@ -87,7 +87,7 @@
     <!-- If not under progress  -->
 
     <div
-      *ngIf="report.status !== 0 && report.comment"
+      *ngIf="report.status !== 0 && report.status !== 1 && report.comment"
       class="flex items-center justify-start gap-2"
     >
       <p class="font-semibold text-gray-700">
@@ -324,6 +324,9 @@
                   class="border-0 p-0"
                   [label]="en == 'en' ? 'Post Code' : 'الرمز البريدي '"
                 ></app-text-input-modern-2>
+                @if(isInquiry ? form.get('locationDescription')?.value != null :
+                true){
+
                 <app-text-input-modern-2
                   [formControl]="$any(form.get('locationDescription'))"
                   class="border-0 p-0"
@@ -336,6 +339,7 @@
                   [isRequired]="false"
                   [isDisabled]="isInquiry"
                 ></app-text-input-modern-2>
+                }
               </div>
             </div>
           </div>
@@ -366,6 +370,7 @@
               [isDisabled]="isInquiry"
             >
             </app-dropdown-input>
+            @if(isInquiry ? form.get('description')?.value != null : true){
 
             <!-- Complaint Message -->
             <app-text-input-modern-2
@@ -385,6 +390,7 @@
               "
               [rows]="7"
             ></app-text-input-modern-2>
+            }
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
               <app-file-dropzone
@@ -427,7 +433,10 @@
               <button
                 type="submit"
                 [disabled]="
-                  form.invalid || !dataAccuracyChecked || !locationData
+                  form.invalid ||
+                  !dataAccuracyChecked ||
+                  !locationData ||
+                  isSending
                 "
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >

@@ -14,7 +14,7 @@ export interface SubmitReportDTO {
   description?: string;
   attachmentFile: File;
 }
-export interface IReport {
+export interface ICitizensViolationReport {
   id: number;
   beneficiaryFirstName: string;
   beneficiaryLastName: string;
@@ -30,19 +30,18 @@ export interface IReport {
   leakAmount: number;
 
   description?: string;
-  status: ReportStatus;
+  status: CitizensViolationStatus;
   canReOpen: boolean;
 
   comment: string;
 }
 
-export enum ReportStatus {
+export enum CitizensViolationStatus {
+  New,
   InProgress,
-  Resolved,
-  Accepted,
-  NotCompletedRejected,
+  Rejected,
   NotRelatedRejected,
-  Closed,
+  Completed,
 }
 export enum ReportedWaterType {
   Water,
