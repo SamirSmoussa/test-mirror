@@ -38,20 +38,20 @@ import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-d
 import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ReportingService } from '../../_shared/_services/reporting.service';
+import { CitizensViolationReportsService } from '../../_shared/_services/citizens-violation-reports.service';
 import {
-  IReport,
+  ICitizensViolationReport,
   SubmitReportDTO,
-} from '../../_shared/_models/IReporting.interface';
+} from '../../_shared/_models/ICitizensViolationReport.interface';
 import { ILocation } from '../../_shared/_models/IAddress.interface';
 import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
 
 @Component({
-  selector: 'app-report',
+  selector: 'app-citizens-violation-reports',
   standalone: true,
-  templateUrl: './report.component.html',
-  styleUrl: './report.component.scss',
+  templateUrl: './citizens-violation-reports.component.html',
+  styleUrl: './citizens-violation-reports.component.scss',
   imports: [
     CommonModule,
     RouterModule,
@@ -76,7 +76,7 @@ import { LocationSelectionComponent } from '../../_shared/components/location-se
     ]),
   ],
 })
-export class ReportComponent implements OnInit {
+export class CitizensViolationReportsComponent implements OnInit {
   en = $localize`:@@en:en`;
   isSending: boolean = false;
   isLoading: boolean = false;
@@ -90,7 +90,7 @@ export class ReportComponent implements OnInit {
   showLogo = false;
 
   headerContent: ILocalizedItem = {
-    en: 'This platform allows users to efficiently submit, track, and manage official reports, providing a centralized system for documenting and addressing various issues.',
+    en: 'This platform allows users to efficiently submit, track, and manage Citizens Violation reports, providing a centralized system for documenting and addressing various issues.',
     ar: 'تتيح هذه المنصة للمستخدمين تقديم وتتبع البلاغات الرسمية بكفاءة، وتوفر نظامًا مركزيًا لتوثيق ومعالجة مختلف القضايا.',
   };
 
@@ -128,7 +128,7 @@ export class ReportComponent implements OnInit {
   minutesOfMeeting: string = '';
   statuses: any[] = [];
   isInquiry: boolean = false;
-  report: IReport | null = null;
+  report: ICitizensViolationReport | null = null;
 
   minLength: number | null = null;
   maxLength: number | null = null;
@@ -149,7 +149,7 @@ export class ReportComponent implements OnInit {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
-    private reportingService: ReportingService,
+    private citizensViolationReportsService: CitizensViolationReportsService,
     private router: Router
   ) {
     this.form = this.fb.group({
@@ -166,7 +166,7 @@ export class ReportComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachmentFile: [null, [Validators.required]],
+      attachmentFile: [undefined,[Validators.required]],
 
       // address data for ui
       province: [null],
@@ -183,9 +183,9 @@ export class ReportComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkInquiry();
-    this.statuses = this.reportingService.status;
-    this.types = this.reportingService.types;
-    this.leakAmount = this.reportingService.leakAmount;
+    this.statuses = this.citizensViolationReportsService.status;
+    this.types = this.citizensViolationReportsService.types;
+    this.leakAmount = this.citizensViolationReportsService.leakAmount;
   }
 
   navigateTo(link: ILink) {
@@ -215,12 +215,12 @@ export class ReportComponent implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
+      this.showLogo = true;
       this.isSending = true;
       const report: SubmitReportDTO = {
         ...this.form.value,
       };
       // Nafath verification
-      this.showLogo = true;
       this.nafathService
         .startNafathAuthentication(report.beneficiaryIdentityNumber)
         .pipe(take(1))
@@ -236,6 +236,7 @@ export class ReportComponent implements OnInit {
               break;
             case 'CANCELLED':
               this.showLogo = false;
+              this.isSending = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
 
@@ -244,12 +245,14 @@ export class ReportComponent implements OnInit {
             case 'NOTFOUND':
             case 'ERROR':
               this.showLogo = false;
+              this.isSending = false;
               this.onAuthenticationFailure(status);
               console.log('3 ---');
               break;
 
             default:
               this.showLogo = false;
+              this.isSending = false;
               // this.onAuthenticationFailure(status);
               console.log('4 ---');
               break;
@@ -263,7 +266,7 @@ export class ReportComponent implements OnInit {
     let query = {
       ...this.inquiryForm.value,
     };
-    this.reportingService
+    this.citizensViolationReportsService
       .getById(query.id, query.beneficiaryId)
       .pipe(
         finalize(() => {
@@ -294,7 +297,7 @@ export class ReportComponent implements OnInit {
       });
   }
   private submitRequest(report: SubmitReportDTO) {
-    this.reportingService
+    this.citizensViolationReportsService
       .submitReport(report)
       .pipe(
         finalize(() => {
@@ -305,15 +308,15 @@ export class ReportComponent implements OnInit {
         next: (res) => {
           this.sweetAlertService.successWithRating(
             this.en == 'en'
-              ? 'Report Submitted Successfully'
+              ? 'Violation Report Submitted Successfully'
               : 'تم تقديم البلاغ بنجاح',
             this.en == 'en'
-              ? `Your Report  # ${res.id} has been received. We will contact you shortly with further details.`
+              ? `Your Violation Report  # ${res.id} has been received. We will contact you shortly with further details.`
               : `تم استلام  البلاغ رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
           );
 
           this.resetForm();
-          this.router.navigate(['/submit-report-request']);
+          this.router.navigate(['/services/submit-citizens-violation-report']);
         },
         error: (err) => {
           this.sweetAlertService.error(
@@ -449,7 +452,7 @@ export class ReportComponent implements OnInit {
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Request to submit report'
+        ? 'SWA | Request to submit Violation report'
         : 'الهيئة السعودية للمياه | طلب تقديم بلاغ';
     const description =
       this.en == 'en' ? this.headerContent.en : this.headerContent.ar;
@@ -470,7 +473,7 @@ export class ReportComponent implements OnInit {
       name: 'keywords',
       content:
         this.en === 'en'
-          ? 'Saudi Water Authority, SWA, Submit ,reports'
+          ? 'Saudi Water Authority, SWA, Submit ,Violation reports'
           : 'الهيئة السعودية للمياه, SWA, بلاغ ,تقديم',
     });
 

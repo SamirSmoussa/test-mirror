@@ -1,61 +1,52 @@
 import { Injectable } from '@angular/core';
-import {
-  HttpClient,
-  HttpErrorResponse,
-  HttpParams,
-} from '@angular/common/http';
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 import {
-  IReport,
+  ICitizensViolationReport,
   LeakAmount,
   ReportedWaterType,
   SubmitReportDTO,
   SubmitReportResponse,
-  ReportStatus,
-} from '../_models/IReporting.interface';
+  CitizensViolationStatus,
+} from '../_models/ICitizensViolationReport.interface';
 
 @Injectable({
   providedIn: 'root',
 })
-export class ReportingService {
-  private apiUrl = environment.apiUrl + '/api/report';
+export class CitizensViolationReportsService {
+  private apiUrl = environment.apiUrl + '/api/citizensViolation';
   en = $localize`:@@en:en`;
 
   status: any[] = [
     {
-      id: ReportStatus.InProgress,
+      id: CitizensViolationStatus.New,
+      title: { en: 'New', ar: 'جديد' },
+      class: 'new',
+    },
+    {
+      id: CitizensViolationStatus.InProgress,
       title: { en: 'In Progress', ar: 'قيد المراجعة' },
       class: 'under-committee-review',
     },
     {
-      id: ReportStatus.Resolved,
-      title: { en: 'Resolved', ar: 'تمت المعالجة' },
+      id: CitizensViolationStatus.Rejected,
+      title: { en: 'Rejected', ar: 'مرفوض' },
       class: 'under-user-review',
     },
     {
-      id: ReportStatus.Accepted,
-      title: { en: 'Accepted', ar: 'مقبول' },
-      class: 'new',
-    },
-    {
-      id: ReportStatus.NotCompletedRejected,
-      title: { en: 'Not Completed Rejected', ar: 'مرفوض لعدم الاكتمال' },
-      class: 'pending',
-    },
-    {
-      id: ReportStatus.NotRelatedRejected,
+      id: CitizensViolationStatus.NotRelatedRejected,
       title: { en: 'Not Related Rejected', ar: 'مرفوض لعدم الاختصاص' },
       class: 'pending',
     },
     {
-      id: ReportStatus.Closed,
-      title: { en: 'Completed', ar: 'مكتمل  ' },
+      id: CitizensViolationStatus.Completed,
+      title: { en: 'Completed', ar: 'مكتمل' },
       class: 'completed',
     },
   ];
+
   types: any[] = [
     {
       value: ReportedWaterType.Water,
@@ -73,10 +64,9 @@ export class ReportingService {
     },
     {
       value: LeakAmount.WaterFlow,
-      label: this.en == 'en' ? 'Water flow': ' سريان مياه',
+      label: this.en == 'en' ? 'Water flow' : ' سريان مياه',
     },
   ];
-
 
   constructor(private http: HttpClient) {}
 
@@ -84,8 +74,13 @@ export class ReportingService {
     const formData = this.createFormData(report);
     return this.http.post<SubmitReportResponse>(this.apiUrl, formData);
   }
-  getById(id: number, beneficiaryId: number): Observable<IReport> {
-    return this.http.get<IReport>(`${this.apiUrl}/id/${id}/${beneficiaryId}`);
+  getById(
+    id: number,
+    beneficiaryId: number
+  ): Observable<ICitizensViolationReport> {
+    return this.http.get<ICitizensViolationReport>(
+      `${this.apiUrl}/id/${id}/${beneficiaryId}`
+    );
   }
   // reOpenComplaint(dto: ReopenComplaintDto): Observable<any> {
   //   return this.http.put<any>(`${this.apiUrl}/reOpen`, dto);
