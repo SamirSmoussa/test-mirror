@@ -255,7 +255,6 @@ export class ReportComponent implements OnInit {
               break;
           }
         });
-
     }
   }
   inquiryReport() {
@@ -266,7 +265,11 @@ export class ReportComponent implements OnInit {
     };
     this.reportingService
       .getById(query.id, query.beneficiaryId)
-      .pipe(finalize(() => {this.isSending = false;}))
+      .pipe(
+        finalize(() => {
+          this.isSending = false;
+        })
+      )
       .subscribe({
         next: (res) => {
           this.report = res;
@@ -321,7 +324,7 @@ export class ReportComponent implements OnInit {
         },
       });
   }
-    private handleError(error: any) {
+  private handleError(error: any) {
     if (error.status === 401) {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Unauthorized' : 'غير مصرح',
@@ -442,7 +445,7 @@ export class ReportComponent implements OnInit {
     this.isInquiry && (this.isLoading = false);
     this.form.markAsDirty();
   }
-  
+
   setMetaTags() {
     const title =
       this.en === 'en'
