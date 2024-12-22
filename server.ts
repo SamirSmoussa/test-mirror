@@ -544,7 +544,8 @@ export function app(lang: string): express.Express {
           { provide: LOCALE_ID, useValue: lang },
           // { provide: FULL_SWITCH_URL, useValue: switchFullUrl },
           // { provide: FULL_URL, useValue: fullUrl },
-          { provide: 'language', useValue: lang }, // Added for consistency with Angular 16 version
+          { provide: 'language', useValue: lang },
+          { provide: 'ORIGIN_URL', useValue: `${req.protocol}://${req.get('host')}` } 
         ],
       })
       .then(html => {
