@@ -3170,7 +3170,57 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           الجدير بالذكر أن استضافة المملكة للمؤتمر العالمي لتحلية المياه 2026 خطوة استراتيجية أخرى تؤكد دورها المحوري في تشكيل مستقبل مائي مستدام، يعزز مكانتها كدولة قائدة في مجال المياه، تجمع بين التطور التقني والرؤية الاستراتيجية، وتفتح الباب أمام العالم للتعاون في مواجهة التحديات المائية المتزايدة.
         </p>
       `
+    },
+    {
+      id: 50,
+      shortTitle: "SWA and MBSC Conclude High-Potential Development Program",
+      shortTitleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات",
+      title: "Saudi Water Authority, Prince Mohammed Bin Salman College Conclude High-Potential Development Program",
+      titleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات للقيادات الواعدة",
+      imageUrl: "../../assets/images/news/news-50.webp",
+      contentImageUrl: "../../assets/images/news/news-50.webp",
+      location: this.en === 'ar' ? 'مدينة الملك عبدالله الاقتصادية - المملكة العربية السعودية' : 'King Abdullah Economic City, Saudi Arabia',
+      dateEn: "December 19, 2024",
+      date: this.en === 'ar' ? '19 ديسمبر 2024' : 'December 19, 2024',
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      content: `
+        <p>
+          Under the patronage of His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority (SWA), and Prof. Zeger Degraeve, Dean of Prince Mohammed Bin Salman College (MBSC) of Business & Entrepreneurship, the High-Potential Development Program concluded today (Thursday) at King Abdullah Economic City.
+        </p>
+        <br/>
+        <p>
+          The program saw the participation of 70 trainees from the Authority’s staff and was organized as part of a strategic Memorandum of Understanding between the Authority and the College. The agreement includes collaboration in leadership development, digital transformation support, women’s empowerment, and national workforce development.
+        </p>
+        <br/>
+        <p>
+          The program aims to prepare a new generation of leaders to achieve excellence in the water sector and other critical industries in the Kingdom. It focuses on enabling participants to enhance self-awareness, identify strengths, and develop advanced leadership skills aligned with institutional success requirements.
+        </p>
+        <br/>
+        <p>
+          Additionally, the program emphasizes fostering a culture of innovation and transformative thinking to create sustainable impact and build effective professional partnerships that promote collaboration and knowledge exchange.
+        </p>
+        <br/>
+        <p>
+          This partnership reflects the Saudi Water Authority’s commitment to supporting sustainable development and investing in leadership capacity building, enhancing operational efficiency, and solidifying its role as a key contributor to achieving the objectives of Saudi Vision 2030.
+        </p>
+        <br/>
+        <p>
+          It also aligns with the mission of Prince Mohammed Bin Salman College to prepare entrepreneurial leaders equipped with strategic thinking and innovation skills.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، وعميد كلية الأمير محمد بن سلمان للإدارة وريادة الأعمال البروفيسور زيجر ديجريف، اختتم في مدينة الملك عبدالله الاقتصادية، برنامج تطوير القدرات للقيادات الواعدة بمشاركة 70 متدرب ومتدربة من منسوبي الهيئة واللذي نُظَّمَ بالشراكة بين الهيئة والكلية كجزء من مذكرة التفاهم الاستراتيجية التي تتضمن التعاون في تطوير القيادات، ودعم التحول الرقمي، وتمكين المرأة، وتنمية الكوادر الوطنية. مستهدفاً إعداد جيل جديد من القادة لتحقيق التميز في قطاع المياه والقطاعات الحيوية في المملكة، والتركيز على تمكين المشاركين من تعزيز الوعي الذاتي واكتشاف نقاط القوة، وتطوير مهارات قيادية متقدمة تتماشى مع متطلبات النجاح المؤسسي، إلى جانب ترسيخ ثقافة الابتكار والتفكير التحولي لتحقيق أثر مستدام، وبناء شراكات مهنية فعّالة تعزز التعاون وتبادل الخبرات.
+        </p>
+        <br/>
+        <p>
+          وتعكس هذه الشراكة، التزام الهيئة السعودية للمياه بدعم مسيرة التنمية المستدامة والاستثمار في بناء القدرات القيادية، تعزيزًا لكفاءتها التشغيلية وترسيخًا لدورها كمحرك مساهم في تحقيق أهداف رؤية المملكة 2030، كما تتماشى مع رسالة كلية الأمير محمد بن سلمان في إعداد قادة رياديين يمتلكون مهارات التفكير الاستراتيجي والابتكار.
+        </p>
+      `
     }
+
+
+
 
 
 
