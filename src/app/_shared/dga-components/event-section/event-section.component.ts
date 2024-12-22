@@ -138,6 +138,7 @@ export class EventSectionComponent implements OnInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if(this.isBrowser){
     // Initialize Swiper instances
 
     this.initializeSwipers();
@@ -167,6 +168,7 @@ export class EventSectionComponent implements OnInit, OnDestroy {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances

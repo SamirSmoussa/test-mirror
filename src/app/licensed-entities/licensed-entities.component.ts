@@ -200,7 +200,7 @@ export class LicensedEntitiesComponent implements OnInit {
       this.keywords,
       this.language
     );
-    console.log(this.city);
+    // console.log(this.city);
   }
 
   fetchEntities(): void {
@@ -223,7 +223,7 @@ export class LicensedEntitiesComponent implements OnInit {
     ).subscribe(
       (data) => {
         this.entities = data; // Assign the transformed data
-        console.log(this.entities); // Debugging output
+        // console.log(this.entities); // Debugging output
         this.loading = false; // Stop loading
       },
       (error) => {
