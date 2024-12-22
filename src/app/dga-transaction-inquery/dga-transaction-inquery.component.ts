@@ -29,13 +29,14 @@ export class DgaTransactionInqueryComponent {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'This page provides information on how to contact His Excellency the Chairman of the Saudi Water Authority. It allows users to escalate their concerns or requests directly to the Chairman for effective communication and resolution.',
-    ar: 'توفر هذه الصفحة معلومات حول كيفية التواصل مع معالي رئيس الهيئة السعودية للمياه. تتيح للمستخدمين تصعيد شكاويهم أو طلباتهم مباشرة إلى رئيس الهيئة لضمان التواصل الفعّال وحل المشكلات.',
+    en: 'he Transaction Inquiry Service in the Water Sector allows individuals and organizations to track the status of their transactions easily and transparently, including details about the stages they have gone through and additional information to enhance response efficiency and effectiveness.',
+    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
   keywords: ILocalizedItem = {
-    en: 'contact chairman, Saudi Water Authority, escalate concerns, communication, issue resolution, direct contact',
-    ar: 'تواصل مع الرئيس، هيئة المياه السعودية، تصعيد الشكاوى، التواصل، حل المشكلات، الاتصال المباشر',
+    en: 'Track transactions, monitor water sector processes, follow up on service requests, transparency in transaction stages, improve response efficiency',
+    ar: 'متابعة المعاملات، مراقبة عمليات قطاع المياه، تتبع طلبات الخدمة، شفافية في مراحل المعاملات، تحسين كفاءة الاستجابة'
   };
+
   // End Meta Data
 
 
@@ -50,12 +51,20 @@ export class DgaTransactionInqueryComponent {
   };
 
 
-  steeps = [
+  required = [
 
-    { en: 'Fill out the required form with your personal information and request message', ar: 'تعبئة النموذج المطلوب بالمعلومات الشخصية ورسالة الطلب' },
-    { en: 'Attach any relevant documents (if applicable)', ar: 'إرفاق المستندات (إن وجدت)' },
-    { en: 'Submit the request electronically', ar: 'إرسال الطلب إلكترونيًا' },
-    { en: 'Follow up on the request through the provided channels', ar: 'متابعة الطلب عبر القنوات المخصصة' }
+    {
+      en: 'Enter your National ID or Iqama number (10 digits) and verify through Nafath',
+      ar: 'أدخل رقم الهوية الوطنية أو الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
+    },
+    {
+      en: 'Enter the Transaction Number',
+      ar: 'أدخل رقم المعاملة'
+    },
+    {
+      en: 'Provide the Transaction Date (e.g., 2023 or 1445)',
+      ar: 'قم بإدخال تاريخ المعاملة (مثل: 2023 أو 1445)'
+    }
   ];
 
   constructor(
@@ -91,9 +100,8 @@ export class DgaTransactionInqueryComponent {
 
 
   tabs = [
-    // { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: false, value: "required-information" },
+
+    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: true, value: "required-information" },
   ];
 
 

@@ -22,6 +22,7 @@ import { VisitPresidentService } from '../../_shared/_services/visit-president.s
 import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/IPreviousRoutes.interface';
 import { TarasulDocumentStatusService } from '../../_shared/_services/tarasul-document-status.service';
 import { TarasulDocumentRequest } from '../../_shared/_models/tarasul-document-request.interface';
+import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
@@ -52,14 +53,26 @@ export class DgaTransactionInqueryFormComponent {
   onOthers: boolean = false;
   title: string =
     this.en === 'en'
-      ? 'Request an Appointment with the President of the Saudi Water Authority'
-      : 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه';
+      ? 'Request Inquiries about transactions'
+      : 'طلب الاستعلام عن المعاملات';
   showLogo = false;
 
+
   headerContent: ILocalizedItem = {
-    en: 'Contact the President',
-    ar: 'التواصل هو ركيزة أعمالنا، ونسعى دائمًا إلى الارتقاء بجودة آليات التواصل مع المستفيدين في قطاع المياه، ولتعزيز التواصل، تم إتاحة خدمة مقابلة معالي رئيس الهيئة السعودية للمياه، حرصًا على تلقي استفساراتكم واقتراحاتكم بشكل مباشر.',
+    en: 'he Transaction Inquiry Service in the Water Sector allows individuals and organizations to track the status of their transactions easily and transparently, including details about the stages they have gone through and additional information to enhance response efficiency and effectiveness.',
+    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
+
+  description: ILocalizedItem = {
+    en: 'he Transaction Inquiry Service in the Water Sector allows individuals and organizations to track the status of their transactions easily and transparently, including details about the stages they have gone through and additional information to enhance response efficiency and effectiveness.',
+    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
+  };
+  keywords: ILocalizedItem = {
+    en: 'Track transactions, monitor water sector processes, follow up on service requests, transparency in transaction stages, improve response efficiency',
+    ar: 'متابعة المعاملات، مراقبة عمليات قطاع المياه، تتبع طلبات الخدمة، شفافية في مراحل المعاملات، تحسين كفاءة الاستجابة'
+  };
+
+
 
   isBodyOverlapped: boolean = true;
   language: string = $localize`:@@en:en`;
@@ -89,13 +102,14 @@ export class DgaTransactionInqueryFormComponent {
           ? 'Transaction of an establishment with the Authority'
           : 'معاملة منشأة بالهيئة',
     },
-    {
-      value: 'received',
-      label:
-        this.en === 'en' ? 'Treatment received by the Authority' : 'معاملة واردة للهيئة',
-    },
+    // {
+    //   value: 'received',
+    //   label:
+    //     this.en === 'en' ? 'Treatment received by the Authority' : 'معاملة واردة للهيئة',
+    // },
   ];
   result: any = null
+  noResult: any = null
 
   select = [
     {
@@ -122,7 +136,7 @@ export class DgaTransactionInqueryFormComponent {
     private companyService: CompaniesService,
     private visitPresidentService: VisitPresidentService,
     private nafathService: NafathService,
-    private metaService: Meta,
+    private metaService: MetaTagsService,
     private titleService: Title,
     private urlService: UrlService,
     private router: Router,
@@ -139,7 +153,12 @@ export class DgaTransactionInqueryFormComponent {
     });
 
     this.requestType = 'created';
-    this.setMetaTags();
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.language
+    );
   }
 
   navigateTo(link: ILink) {
@@ -158,13 +177,12 @@ export class DgaTransactionInqueryFormComponent {
 
   onSubmit() {
     if (this.form.valid) {
-      console.log(this.form.value);
+
       this.nafathService.startNafathAuthentication(this.form.get('id')?.value).subscribe({
         next: (res) => {
-          console.log(res)
-          console.log('done')
-          this.result = res
-          this.submitForm(); //Submits the form and gets the document status after Nafath authentication
+          if (res === 'COMPLETED') {
+            this.submitForm(); //Submits the form and gets the document status after Nafath authentication
+          }
         },
         error: () => {
           console.log('err')
@@ -230,97 +248,55 @@ export class DgaTransactionInqueryFormComponent {
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
   }
 
-  submitForm(){
+  submitForm() {
+    this.noResult = null
+    this.result = null
+    this.showLogo = true
+    const date = this.form.get('transition_date')?.value
+    const docNo = this.form.get('transition_number')?.value
     const reqBody: TarasulDocumentRequest = {
       cabId: "11603",
-      docNo: "534656",
-      docYear: "1444",
+      docNo: docNo, //534656
+      docYear: date, //1444
       docOrgnSrc: "null", //Optional
       bSysDocNo: true,
-      lang: 1, //0 for arabic and 1 for english
+      lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
       userId: "name"
-  }  // This should be fetched from UI Form
-  this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
-    next: (response) => {
-      if(response.ErrorCode==null){
-        console.log('Response:', response);
+    }  // This should be fetched from UI Form
+    this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+      next: (response) => {
+        if (response.ErrorCode == null) {
+          console.log('Response:', response);
+          this.result = response;
+          console.log('Result:', this.result);
+        }
+        else {
+
+          if (response.ErrorCode == '1') {
+            this.noResult = this.en === 'en' ? 'Invalid Authorization' : 'المصادقة غير صحيحة'
+          } else if (response.ErrorCode == '2') {
+            this.noResult = this.en === 'en' ? 'Invalid Input Parameters' : 'خطاء في الادخال'
+          } else if (response.ErrorCode == '3') {
+            this.noResult = this.en === 'en' ? 'Document Not Found' : 'المعاملة غير موجودة'
+          }
+          else {
+            this.noResult = this.en === 'en' ? 'Unknown error or exception from system.' : 'خطاء غير معروف من النظام'
+          }
+        }
+
+
+        //99 Unknown error or exception from system.
+        //1 Invalid Authorization.
+        //2 Invalid Input Parameters.
+        //3 Document Not Found.
+        //Handle these - Errorcode with ErrorDesc
+
+        this.showLogo = false
+      },
+      error: (error) => {
+        console.error('Error:', error);
       }
-      else{
-      //99 Unknown error or exception from system.
-      //1 Invalid Authorization.
-      //2 Invalid Input Parameters.
-      //3 Document Not Found.
-      //Handle these - Errorcode with ErrorDesc
-      }
-    },
-    error: (error) => {
-      console.error('Error:', error);
-    }
-  });
+    });
   }
 
-  setMetaTags() {
-    const title =
-      this.en === 'en'
-        ? 'SWA | Request an Appointment with the President of SWA'
-        : 'الهيئة السعودية للمياه | طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه';
-    const description =
-      this.en === 'en'
-        ? 'Request an Appointment with the President of the Saudi Water Authority'
-        : 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه';
-    const defaultImage =
-      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
-
-    // Set the page title
-    this.titleService.setTitle(title);
-
-    // Update the canonical URL
-    this.metaService.updateTag({
-      rel: 'canonical',
-      href: this.urlService.fullUrl,
-    });
-
-    // Set keywords meta tags
-    this.metaService.updateTag({
-      name: 'keywords',
-      content:
-        this.en === 'en'
-          ? 'Saudi Water Authority, SWA, Appointment with the President of the Saudi Water Authority'
-          : 'الهيئة السعودية للمياه, SWA, مقابلة معالي رئيس الهيئة السعودية للمياه',
-    });
-
-    this.metaService.updateTag({ name: 'description', content: description });
-
-    // Set Open Graph meta tags
-    this.metaService.updateTag({ property: 'og:type', content: 'website' });
-    this.metaService.updateTag({
-      property: 'og:url',
-      content: this.urlService.fullUrl,
-    });
-    this.metaService.updateTag({ property: 'og:title', content: title });
-    this.metaService.updateTag({
-      property: 'og:description',
-      content: description,
-    });
-    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
-
-    // Set Twitter card meta tags
-    this.metaService.updateTag({
-      name: 'twitter:card',
-      content: 'summary_large_image',
-    });
-    this.metaService.updateTag({
-      name: 'twitter:url',
-      content: this.urlService.fullUrl,
-    });
-    this.metaService.updateTag({ name: 'twitter:title', content: description });
-    this.metaService.updateTag({
-      name: 'twitter:description',
-      content: description,
-    });
-    this.metaService.updateTag({
-      name: 'twitter:image',
-      content: defaultImage,
-    });
-  }
 }

@@ -85,11 +85,11 @@
       </ol>
     </div>
 
-    <!-- steeps -->
+    <!-- required -->
     <div class="text-justify" *ngIf="currentTab == 0">
       <ol class="mt-4 list-decimal list-inside">
         <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color] "
-          *ngFor="let item of steeps; let i = index" [innerHTML]="language === 'ar' ? item.ar : item.en">
+          *ngFor="let item of required; let i = index" [innerHTML]="language === 'ar' ? item.ar : item.en">
         </li>
       </ol>
     </div>

@@ -14,7 +14,7 @@
 
 
     <!-- form -->
-    <div *ngIf="result == null" class="">
+    <div class="">
 
       <!-- Request Type -->
       <div class="flex justify-center w-full my-6 p-4 ">
@@ -43,7 +43,8 @@
               (input)="onNumberInput($event)">
             </app-text-input-modern-2>
 
-            <app-text-input-modern-2 [formControl]="$any(form.get('transition_date'))" [type]="'date'"
+            <app-text-input-modern-2 [formControl]="$any(form.get('transition_date'))" [type]="'numeric'"
+              [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 2023' : ' مثال :1445'"
               [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
             </app-text-input-modern-2>
 
@@ -51,209 +52,252 @@
 
 
           <!-- type2 -->
-          <div *ngIf="requestType == 'received'" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6 ">
-            <!-- National ID/Iqama -->
-            <app-text-input-modern-2 [formControl]="$any(form.get('id'))"
+          <!-- <div *ngIf="requestType == 'received'" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6 "> -->
+          <!-- National ID/Iqama -->
+          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('id'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
               [isNumericOnly]="true" (input)="onIdNumberInput($event)">
-            </app-text-input-modern-2>
+            </app-text-input-modern-2> -->
 
-            <!-- transaction Number -->
-            <app-text-input-modern-2 [formControl]="$any(form.get('received_ID'))" [type]="'tel'"
+          <!-- transaction Number -->
+          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_ID'))" [type]="'tel'"
               [label]="en == 'en' ? 'The export number of the entity from which the transaction was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
               [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
               (input)="onNumberInput($event)">
-            </app-text-input-modern-2>
+            </app-text-input-modern-2> -->
 
 
-            <app-text-input-modern-2 [formControl]="$any(form.get('received_date'))" [type]="'date'"
+          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_date'))" [type]="'date'"
               [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-2> -->
 
-            <!-- transaction Number -->
+          <!-- transaction Number -->
 
-            <app-dropdown-input formControlName="received_company"
+          <!-- <app-dropdown-input formControlName="received_company"
               [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="select"
               [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'">
-            </app-dropdown-input>
+            </app-dropdown-input> -->
 
 
 
-          </div>
+          <!-- </div> -->
 
 
 
         </div>
-        <hr class="lg:col-span-2" />
         <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
 
           <!-- Agreement and Certification -->
           <div class="flex flex-col gap-5 lg:col-span-2">
 
 
-            <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
+            <!-- <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
               [ngModelOptions]="{ standalone: true }" [label]="
-          en == 'en'
-            ? 'I confirm all data are accurate'
-            : 'أؤكد أن جميع البيانات دقيقة'
-        " [isRequiredTrue]="false" [customErrorMessage]="
+              en == 'en'
+                ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+             " [isRequiredTrue]=" false" [customErrorMessage]="
           en == 'en'
             ? 'You must confirm that all data is accurate'
             : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
-        "></app-checkbox-input>
+        "></app-checkbox-input> -->
           </div>
-          <button type="submit" [disabled]="form.invalid || agreementChecked || !dataAccuracyChecked"
-            class="  text-white btn bg-black btn-md w-full">
-            {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
+          <button type="submit" [disabled]="form.invalid" class="  text-white btn bg-black btn-md w-full">
+            {{ en == "en" ? "Inquiry" : "استعلام" }}
           </button>
         </div>
 
       </form>
+
     </div>
 
 
     <!-- result 1 -->
-    <div *ngIf="result !== null && requestType == 'created'">
-      <div class="mx-auto w-full px-4">
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+    <div *ngIf="result != null && noResult == null && requestType == 'created' " class="px-5 md:px-12 my-6">
+      <div class="mx-auto w-full mb-6 ">
+        <h2
           class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
           {{ requestTypeOptions[0].label}}
         </h2>
       </div>
 
-      <div class="mx-auto w-full overflow-x-auto px-4">
+      <div class="mx-auto w-full ">
 
-        <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
-          <!-- Desktop Table Wrapper -->
-          <div class="hidden md:block min-w-[600px] h-[600px] overflow-auto border border-[#D2D6DB] rounded-xl">
-            <table class="w-full text-wrap">
-              <!-- Table Header -->
-              <thead class="bg-[#F3F4F6] sticky top-0 z-10">
-                <tr class="text-md font-bold border-b border-[#D2D6DB]">
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "" : "رقم المعاملة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "رقم الوارد للهيئة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "حالة المعاملة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "تاريخ المعاملة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "الادارة المحال اليها" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "رقم الصادر" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "تاريخ الصادر" }}
-                  </th>
-                  <th class="px-4 py-2">
-                    {{ language == "en" ? "Title" : "الجهة الصادر اليها المعاملة" }}
-                  </th>
-                </tr>
-              </thead>
-              <!-- Table Body -->
-              <tbody>
-                <tr *ngFor="let rule of [1,1,1,1,1,1,1,1,1,2,2,2,2,2]; let i = index" [ngClass]="[
-                    [1,1,1,1,1,1,1,1,1].length - 1 == i ? '' : 'border-b-2 border-[#EDEDED]',
-                    i % 2 === 0 ? 'bg-gray-100' : 'bg-white'
-                  ]" class="text-sm">
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">
-                    <span class="bg-green-100 border border-green-500 text-green-500 py-1 px-2 rounded-md text-sm">
-                      مقبولة
-                    </span>
-                  </td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2024</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  </td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2002</td>
-                  <td class="px-4 py-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</td>
-                </tr>
-              </tbody>
-            </table>
+        <div>
+          <div class="mx-auto w-full">
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 border border-[#D2D6DB] hover:border-[#161b26] transition-all ease-linear duration-300 rounded-xl p-6 bg-white">
+
+              <!-- Transaction Number -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Transaction Number" : "رقم المعاملة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.DocNo" disabled />
+              </div>
+
+              <!-- Received Number -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Incoming Document Number" : "رقم الوارد للهيئة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.InDocNo" disabled />
+              </div>
+
+              <!-- Status -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Transaction Status" : "حالة المعاملة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.StatusDesc" disabled />
+              </div>
+
+              <!-- Transaction Date -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Transaction Date" : "تاريخ المعاملة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.DocDate" disabled />
+              </div>
+
+              <!-- Referred Department -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Referred Department" : "الإدارة المحال اليها" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.AssignToDeptDesc" disabled />
+              </div>
+
+              <!-- Issued Number -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Number" : "رقم الصادر" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.ExtDocNo" disabled />
+              </div>
+
+              <!-- Issued Date -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Date" : "تاريخ الصادر" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.OutDocDate" disabled />
+              </div>
+
+              <!-- Issued To -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Entity" : "الجهة الصادر اليها" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.SelDesc" disabled />
+              </div>
+
+            </div>
+
           </div>
 
         </div>
+      </div>
+    </div>
+
+    <!-- error message -->
+    <div *ngIf="noResult != null && requestType == 'created' " class="px-5 md:px-12 my-6 ">
+      <div class="mx-auto w-full mb-6 ">
+        <h2
+          class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+          {{ requestTypeOptions[0].label}}
+        </h2>
+      </div>
+      <div class="flex items-center justify-center mx-auto w-full px-4">
+        <h3 class="text-sm text-[var(--dga-black-text-color)]">{{ noResult }}</h3>
       </div>
     </div>
 
 
     <!-- result 2 -->
-    <div *ngIf="result !== null && requestType !== 'created' ">
-      <div class="mx-auto w-full px-4">
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-          {{ requestTypeOptions[1].label}}
-        </h2>
-      </div>
-      <div class="mx-auto w-full overflow-x-auto px-4">
+    <!-- <div *ngIf="result !== null && requestType !== 'created' "> -->
+    <!-- <div class="mx-auto w-full px-4">
+      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{ requestTypeOptions[1].label}}
+      </h2>
+    </div> -->
+    <!-- <div class="mx-auto w-full overflow-x-auto px-4"> -->
 
-        <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
-          <!-- Desktop Table Wrapper -->
-          <div class="hidden md:block min-w-[600px] h-[600px] overflow-auto border border-[#D2D6DB] rounded-xl">
-            <table class="w-full text-wrap">
-              <!-- Table Header -->
-              <thead class="bg-[#F3F4F6] sticky top-0 z-10">
-                <tr class="text-md font-bold border-b border-[#D2D6DB]">
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "" : "رقم الوارد" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "حالة المعاملة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "تاريخ المعاملة" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "الادارة المحال اليها" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "رقم الصادر" }}
-                  </th>
-                  <th class="px-4 py-2 border-l border-[#D2D6DB]">
-                    {{ language == "en" ? "Title" : "تاريخ الصادر" }}
-                  </th>
-                  <th class="px-4 py-2">
-                    {{ language == "en" ? "Title" : "الجهة الصادر اليها المعاملة" }}
-                  </th>
-                </tr>
-              </thead>
-              <!-- Table Body -->
-              <tbody>
-                <tr *ngFor="let rule of [1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2]; let i = index" [ngClass]="[
+    <!-- <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"> -->
+    <!-- Desktop Table Wrapper -->
+    <!-- <div class="hidden md:block min-w-[600px] h-[600px] overflow-auto border border-[#D2D6DB] rounded-xl">
+          <table class="w-full text-wrap"> -->
+    <!-- Table Header -->
+    <!-- <thead class="bg-[#F3F4F6] sticky top-0 z-10">
+              <tr class="text-md font-bold border-b border-[#D2D6DB]">
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "" : "رقم الوارد" }}
+                </th>
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "Title" : "حالة المعاملة" }}
+                </th>
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "Title" : "تاريخ المعاملة" }}
+                </th>
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "Title" : "الادارة المحال اليها" }}
+                </th>
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "Title" : "رقم الصادر" }}
+                </th>
+                <th class="px-4 py-2 border-l border-[#D2D6DB]">
+                  {{ language == "en" ? "Title" : "تاريخ الصادر" }}
+                </th>
+                <th class="px-4 py-2">
+                  {{ language == "en" ? "Title" : "الجهة الصادر اليها المعاملة" }}
+                </th>
+              </tr>
+            </thead> -->
+    <!-- Table Body -->
+    <!-- <tbody>
+              <tr *ngFor="let rule of [1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2]; let i = index" [ngClass]="[
                     [1,1,1,1,1,1,1,1,1].length - 1 == i ? '' : 'border-b-2 border-[#EDEDED]',
                     i % 2 === 0 ? 'bg-gray-100' : 'bg-white'
                   ]" class="text-sm">
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">
-                    <span class="bg-green-100 border border-green-500 text-green-500 py-1 px-2 rounded-md text-sm">
-                      مقبولة
-                    </span>
-                  </td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2024</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  </td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
-                  <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2002</td>
-                  <td class="px-4 py-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">
+                  <span class="bg-green-100 border border-green-500 text-green-500 py-1 px-2 rounded-md text-sm">
+                    مقبولة
+                  </span>
+                </td>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2024</td>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </td>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">21212121212</td>
+                <td class="px-4 py-2 border-e border-[#D2D6DB]">11/2/2002</td>
+                <td class="px-4 py-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</td>
+              </tr>
+            </tbody> -->
+    <!-- </table>
+        </div> -->
 
-        </div>
-      </div>
-    </div>
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- </div> -->
   </section>
 
 </app-dga-page-container>
