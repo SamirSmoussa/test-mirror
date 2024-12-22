@@ -1,5 +1,5 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, OnInit, Optional, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { CheckboxInputComponent } from '../../_forms/checkbox-input/checkbox-input.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EvaluationPageService } from '../../_services/evaluation-page.service';
@@ -22,6 +22,7 @@ export class DgaEvaluationPageComponent implements OnInit {
   showReasons: any[] = [];
   en = $localize`:@@en:en`;
   isBrowser: boolean | undefined;
+  isServer: boolean;
   selectedReasons: any[] = [];
   fullUrl: string = '';
   lastUpdate!: Date;
@@ -31,10 +32,11 @@ export class DgaEvaluationPageComponent implements OnInit {
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
 
   constructor(private readonly evaluationPageService: EvaluationPageService,
-    private readonly ipAddressService: IpAddressService, @Inject(PLATFORM_ID) private platformId: Object
+    private readonly ipAddressService: IpAddressService, @Inject(PLATFORM_ID) private platformId: Object,
+     @Optional() @Inject('ORIGIN_URL') private originUrl:any
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
-
+    this.isServer = isPlatformServer(this.platformId);
   }
 
 
@@ -140,9 +142,17 @@ export class DgaEvaluationPageComponent implements OnInit {
   }
 
   reset(): void {
+    if(this.isBrowser){
     this.fullUrl = window.location.href;
     this.showHavePreviouslyProvidedFeedbackMsg = false;
     this.showSubQuestions = false;
     this.showSuccessMessage = false;
+    }
+    if(this.isServer){
+      this.fullUrl =this.originUrl;
+      this.showHavePreviouslyProvidedFeedbackMsg = false;
+      this.showSubQuestions = false;
+      this.showSuccessMessage = false;
+    }
   }
 }

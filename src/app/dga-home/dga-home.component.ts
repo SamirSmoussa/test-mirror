@@ -304,6 +304,7 @@ export class DgaHomeComponent implements OnInit {
 
   ngAfterViewInit(): void {
     // Initialize Swiper instances
+    if(this.isBrowser){
     this.initializeSwipers();
 
     // Select the section to observe
@@ -331,6 +332,7 @@ export class DgaHomeComponent implements OnInit {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances
