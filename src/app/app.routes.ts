@@ -80,6 +80,7 @@ export const routes: Routes = [
   { path: 'swa-strategy', component: DgaWaterAuthorityStrategyComponent },
   { path: 'communication-channels', component: CommunicationChannelsComponent },
   { path: 'water-sector-governance', component: DgaWaterSectorGovernanceComponent },
+  { path: 'wtiira', component: DgaWatiiraLayoutComponent },
   { path: 'about-institute', redirectTo: 'wtiira/about-institute' },
   { path: 'wtiira/about-institute', component: DgaWatiiraComponent },
   { path: 'laborateis-watiira', redirectTo: 'wtiira/laborateis-watiira' },
