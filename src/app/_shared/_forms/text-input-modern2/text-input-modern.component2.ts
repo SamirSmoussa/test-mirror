@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Self, TemplateRef } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, Self, SimpleChanges, TemplateRef } from '@angular/core';
 import {
   ControlValueAccessor,
   NgControl,
@@ -48,16 +48,30 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isBirthDate = false;
   @Input() startsWith: string | null = null;
   @Input() exactLength: number | null = null;
+  @Input() maxLength: number | null = null;
+  @Input() minLength: number | null = null;
   @Input() isNumericOnly = false;
   @Input() isArabicOnly = false; // New Input
   @Input() isEnglishOnly = false; // New Input
+  @Input() customErrorMsg: string | null = null;
 
   en = $localize`:@@en:en`;
   today = new Date().toISOString().split('T')[0];
   isPasswordVisible = false;
 
-  constructor(@Self() public ngControl: NgControl) {
+  constructor(@Self() public ngControl: NgControl, private cdr: ChangeDetectorRef) {
     this.ngControl.valueAccessor = this;
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['isRequired'] || changes['maxValue'] || changes['minValue']) {
+      this.updateValidators();
+    }
+  }
+
+  ngOnInit(): void {
+    if (this.isDisabled) this.control.disable();
+    this.updateValidators();
   }
 
   // Tooltip related
@@ -74,10 +88,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
   @Input() tooltip: string | TemplateRef<any> | null = null;
 
-  ngOnInit(): void {
-    if (this.isDisabled) this.control.disable();
-    this.setValidators();
-  }
+
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
@@ -108,7 +119,6 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
 
     if (this.type === 'numeric') value = value.replace(/\D/g, '');
     if (this.exactLength) value = value.slice(0, this.exactLength);
-
     input.value = value;
     this.control.setValue(value, { emitEvent: false });
   }
@@ -120,25 +130,53 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     };
   }
 
-  private setValidators(): void {
-    const validators: ValidatorFn[] = [];
+  private updateValidators(): void {
+    const validators = this.control.validator ? [this.control.validator] : [];
 
-    if (this.isRequired) validators.push(Validators.required);
+    if (this.isRequired == true) {
+      validators.push(this.noOnlyWhitespaceValidator());
+      validators.push(Validators.required);
+    }
     if (this.type === 'email') validators.push(Validators.email);
     if (this.type === 'password') validators.push(passwordValidator());
     if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
     if (this.exactLength)
       validators.push(exactLengthValidator(this.exactLength));
+    if (this.maxLength) validators.push(this.maxLengthValidator(this.maxLength));
+    if (this.minLength) validators.push(this.minLengthValidator(this.minLength));
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
 
-    // Add the noWhitespaceValidator to disallow spaces
-    validators.push(this.noOnlyWhitespaceValidator());
+
+
 
     this.control.setValidators(validators);
-    this.control.updateValueAndValidity();
+    this.control.updateValueAndValidity({ emitEvent: false });
+    this.cdr.detectChanges(); // Force change detection
   }
+
+  maxLengthValidator(maxLength: number): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const value = control.value;
+      if (value && typeof value === 'string' && value.length > maxLength) {
+        return { maxLength: { requiredLength: maxLength, actualLength: value.length } };
+      }
+      return null;
+    };
+  }
+
+  minLengthValidator(minLength: number): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const value = control.value;
+      if (value && typeof value === 'string' && value.length < minLength) {
+        return { minLength: { requiredLength: minLength, actualLength: value.length } };
+      }
+      return null;
+    };
+  }
+
+
 
   getErrorMessage(errorKey: string, errorValue: any): string {
     const errorMessages: { [key: string]: string } = {
@@ -212,7 +250,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   }
 
   // ControlValueAccessor methods
-  writeValue(obj: any): void {}
-  registerOnChange(fn: any): void {}
-  registerOnTouched(fn: any): void {}
+  writeValue(obj: any): void { }
+  registerOnChange(fn: any): void { }
+  registerOnTouched(fn: any): void { }
 }

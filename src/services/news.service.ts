@@ -27,8 +27,8 @@ export class NewsService {
   private newsItems: NewsItem[] = [
     {
       id: 3,
-      shortTitle: 'H.E. Governor of SWA',
-      shortTitleAr: 'معالي رئيس الهيئة',
+      shortTitle: 'H.E. President of SWA Appreciates Kingdom’s Leadership, Highlights Water Sector Progress',
+      shortTitleAr: 'العبدالكريم يشكر القيادة لتحويل التحلية لهيئة المياه',
       title:
         'H.E. President of SWA, Appreciates the Kingdom’s Leadership, Emphasizes a Remarkable Leap for the Future of the Water Sector',
       titleAr:
@@ -489,8 +489,8 @@ export class NewsService {
     },
     {
       id: 7,
-      shortTitle: 'First Water Pump Launched',
-      shortTitleAr: 'تشغيل المضخة الأولى',
+      shortTitle: 'First Water Pump for Mecca Region During Hajj',
+      shortTitleAr: 'تشغيل المضخة الأولى لمكة مع بدء موسم حج 1445',
       title:
         'First Water Pump For Mecca Region Launched To Support Supply During Hajj Season',
       titleAr: 'تشغيل المضخة الأولى لمحافظات منطقة مكة مع بدء موسم حج 1445هـ',
@@ -2945,7 +2945,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     },
     {
       id: 46, // Incremented ID
-      shortTitle: 'Saudi Water Sector Participates in COP16 to Showcase Efforts in Sustainability',
+      shortTitle: 'COP16 | Saudi Water Sector Participates in COP16 to Showcase Efforts in Sustainability',
       shortTitleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
       title: 'Saudi Water Sector Participates in COP16 to Showcase the Kingdom’s Efforts in Sustainability and Combating Desertification',
       titleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
@@ -3115,7 +3115,112 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وتتوج هذه الجائزة التزام الهيئة السعودية للمياه بتطبيق أفضل الممارسات المحاسبية العالمية، ودورها في تعزيز الشفافية والحوكمة المالية، ضمن مساعيها لتحقيق الاستدامة ودعم التنمية الوطنية.
         </p>
       `
+    },
+    {
+      id: 49, // Unique identifier
+      shortTitle: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      shortTitleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      title: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      titleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      imageUrl: '../../assets/images/news/news-49.webp', // Path to the main image
+      contentImageUrl: '../../assets/images/news/news-49.webp', // Path to the content-specific image
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 9, 2024', // English date
+      date: this.en === 'ar' ? '9 ديسمبر 2024' : 'December 9, 2024', // Dynamic date
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time', // Dynamic read time
+      content: `
+        <p>
+          The International Desalination and Reuse Association (IDRA) has announced that Saudi Arabia will host the 2026 IDRA World Congress, following the current session held in Abu Dhabi under the theme “Addressing Water Scarcity.” The event brings together experts and specialists from around the globe, reaffirming Saudi Arabia’s leadership as a key global player in the water sector and a strong advocate for sustainability and water security initiatives.
+        </p>
+        <br/>
+        <p>
+          This selection highlights the Kingdom’s prominent role in addressing water challenges as the world’s largest producer of desalinated water. Saudi Arabia’s extensive record of technological innovations and sustainable initiatives has propelled significant progress in enhancing water security through advanced desalination technologies and innovative reuse practices. The decision aligns with the Saudi Vision 2030, which prioritizes sustainable development and the advancement of strategic sectors, positioning Saudi Arabia as a global hub for innovation in desalination technologies and renewable energy.
+        </p>
+        <br/>
+        <p>
+          The upcoming congress will provide an international platform to address growing water challenges, including water scarcity and the impacts of climate change. Experts and specialists from over 60 countries will gather to showcase the latest technological innovations and sustainable solutions in the water sector. The event will also foster international collaboration and build strategic partnerships aimed at developing innovative, practical solutions to global water issues.
+        </p>
+        <br/>
+        <p>
+          The global trust in Saudi Arabia’s selection to host the next congress underscores its ongoing efforts to promote environmental sustainability and protect natural resources. These efforts include the establishment of a global water organization headquartered in Riyadh to unify international efforts in addressing water challenges comprehensively. The announcement also coincides with Saudi Arabia’s hosting of COP16, further demonstrating the Kingdom’s commitment to adopting innovative solutions to environmental and climate issues. This commitment aligns with its approach to achieving harmony between water sustainability and environmental protection.
+        </p>
+        <br/>
+        <p>
+          Saudi Arabia’s hosting of the 2026 IDRA World Congress marks another strategic step in solidifying its pivotal role in shaping a sustainable water future. It reinforces the Kingdom’s position as a global leader in water innovation, blending technological advancement with strategic vision, and opening the door for global collaboration in addressing increasing water challenges.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          أعلنت المنظمة الدولية لتحلية المياه وإعادة استخدامها (IDRA) اختيار المملكة العربية السعودية لاستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA لعام 2026، خلال انعقاد دورته الحالية التي تستضيفها العاصمة الإماراتية أبوظبي تحت شعار “معالجة ندرة المياه”، بمشاركة نخبة من الخبراء والمختصين من دول العالم كافة، تأكيدًا على مكانة المملكة الريادية؛ بوصفها أحد أهم اللاعبين العالميين في قطاع المياه والداعمين لجهود ومبادرات الاستدامة والأمن المائي.
+        </p>
+        <br/>
+        <p>
+          ويعزز هذا الاختيار موقع المملكة الريادي في مواجهة التحديات المائية، باعتبارها أكبر منتج عالمي للمياه المحلاة، وامتلاكها سجلًا حافلًا من الابتكارات التقنية والمبادرات المستدامة، بعدما استطاعت من خلال مشروعاتها العملاقة تحقيق تقدم بارز ونوعي في تعزيز الأمن المائي، باستخدام تقنيات تحلية المياه المتقدمة وإعادة استخدام مبتكرة، كما تأتي في إطار التزام المملكة برؤية 2030، التي تسعى إلى تحقيق التنمية المستدامة وتطوير قطاعات استراتيجية، يُعد قطاع المياه أحد أبرز محاورها، التي جعلت السعودية مركزًا عالميًا للابتكار في تقنيات تحلية المياه والطاقة المتجددة.
+        </p>
+        <br/>
+        <p>
+          سيوفر المؤتمر في نسخته المنتظرة منصةً دوليةً لمناقشة التحديات المائية المتزايدة، بما في ذلك ندرة المياه وأثر التغير المناخي، وسيجمع نخبة الخبراء والمختصين من أكثر من 60 دولة، لاستعراض أحدث الابتكارات التقنية والحلول المستدامة في مجال المياه. كما سيتيح فرصة لتعزيز التعاون الدولي وبناء شراكات استراتيجية، تهدف إلى إيجاد حلول مبتكرة وعملية لمشكلات المياه على المستوى العالمي.
+        </p>
+        <br/>
+        <p>
+          وتؤكد الثقة العالمية في اختيار المملكة لاستضافة الدورة القادمة جهودها المستمرة لتعزيز الاستدامة البيئية وحماية الموارد الطبيعية، من أبرزها تأسيس منظمة عالمية للمياه مقرها الرياض، لتوحيد الجهود الدولية لمعالجة تحديات المياه بشكل شامل، إلى جانب تزامن الإعلان مع استضافة المملكة لمؤتمر الأطراف (COP16) الذي يعكس التزامها بتبني حلول مبتكرة في قضايا البيئة والمناخ، وهو التزام يدعم توجهاتها نحو تحقيق تكامل بين استدامة المياه وحماية البيئة.
+        </p>
+        <br/>
+        <p>
+          الجدير بالذكر أن استضافة المملكة للمؤتمر العالمي لتحلية المياه 2026 خطوة استراتيجية أخرى تؤكد دورها المحوري في تشكيل مستقبل مائي مستدام، يعزز مكانتها كدولة قائدة في مجال المياه، تجمع بين التطور التقني والرؤية الاستراتيجية، وتفتح الباب أمام العالم للتعاون في مواجهة التحديات المائية المتزايدة.
+        </p>
+      `
+    },
+    {
+      id: 50,
+      shortTitle: "SWA and MBSC Conclude High-Potential Development Program",
+      shortTitleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات",
+      title: "Saudi Water Authority, Prince Mohammed Bin Salman College Conclude High-Potential Development Program",
+      titleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات للقيادات الواعدة",
+      imageUrl: "../../assets/images/news/news-50.webp",
+      contentImageUrl: "../../assets/images/news/news-50.webp",
+      location: this.en === 'ar' ? 'مدينة الملك عبدالله الاقتصادية - المملكة العربية السعودية' : 'King Abdullah Economic City, Saudi Arabia',
+      dateEn: "December 19, 2024",
+      date: this.en === 'ar' ? '19 ديسمبر 2024' : 'December 19, 2024',
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      content: `
+        <p>
+          Under the patronage of His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority (SWA), and Prof. Zeger Degraeve, Dean of Prince Mohammed Bin Salman College (MBSC) of Business & Entrepreneurship, the High-Potential Development Program concluded today (Thursday) at King Abdullah Economic City.
+        </p>
+        <br/>
+        <p>
+          The program saw the participation of 70 trainees from the Authority’s staff and was organized as part of a strategic Memorandum of Understanding between the Authority and the College. The agreement includes collaboration in leadership development, digital transformation support, women’s empowerment, and national workforce development.
+        </p>
+        <br/>
+        <p>
+          The program aims to prepare a new generation of leaders to achieve excellence in the water sector and other critical industries in the Kingdom. It focuses on enabling participants to enhance self-awareness, identify strengths, and develop advanced leadership skills aligned with institutional success requirements.
+        </p>
+        <br/>
+        <p>
+          Additionally, the program emphasizes fostering a culture of innovation and transformative thinking to create sustainable impact and build effective professional partnerships that promote collaboration and knowledge exchange.
+        </p>
+        <br/>
+        <p>
+          This partnership reflects the Saudi Water Authority’s commitment to supporting sustainable development and investing in leadership capacity building, enhancing operational efficiency, and solidifying its role as a key contributor to achieving the objectives of Saudi Vision 2030.
+        </p>
+        <br/>
+        <p>
+          It also aligns with the mission of Prince Mohammed Bin Salman College to prepare entrepreneurial leaders equipped with strategic thinking and innovation skills.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، وعميد كلية الأمير محمد بن سلمان للإدارة وريادة الأعمال البروفيسور زيجر ديجريف، اختتم في مدينة الملك عبدالله الاقتصادية، برنامج تطوير القدرات للقيادات الواعدة بمشاركة 70 متدرب ومتدربة من منسوبي الهيئة واللذي نُظَّمَ بالشراكة بين الهيئة والكلية كجزء من مذكرة التفاهم الاستراتيجية التي تتضمن التعاون في تطوير القيادات، ودعم التحول الرقمي، وتمكين المرأة، وتنمية الكوادر الوطنية. مستهدفاً إعداد جيل جديد من القادة لتحقيق التميز في قطاع المياه والقطاعات الحيوية في المملكة، والتركيز على تمكين المشاركين من تعزيز الوعي الذاتي واكتشاف نقاط القوة، وتطوير مهارات قيادية متقدمة تتماشى مع متطلبات النجاح المؤسسي، إلى جانب ترسيخ ثقافة الابتكار والتفكير التحولي لتحقيق أثر مستدام، وبناء شراكات مهنية فعّالة تعزز التعاون وتبادل الخبرات.
+        </p>
+        <br/>
+        <p>
+          وتعكس هذه الشراكة، التزام الهيئة السعودية للمياه بدعم مسيرة التنمية المستدامة والاستثمار في بناء القدرات القيادية، تعزيزًا لكفاءتها التشغيلية وترسيخًا لدورها كمحرك مساهم في تحقيق أهداف رؤية المملكة 2030، كما تتماشى مع رسالة كلية الأمير محمد بن سلمان في إعداد قادة رياديين يمتلكون مهارات التفكير الاستراتيجي والابتكار.
+        </p>
+      `
     }
+
+
+
 
 
 

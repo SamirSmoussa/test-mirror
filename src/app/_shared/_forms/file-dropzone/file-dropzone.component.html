@@ -1,8 +1,7 @@
 <div>
   <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-    <span *ngIf="isRequired" class="text-error-main  pe-1">*</span>
-
     {{ label }}
+    <span *ngIf="isRequired" class="text-error-main opacity-50 ps-1">*</span>
   </label>
 
   <ngx-dropzone *ngIf="isEditMode" class="border-0 h-auto mt-2 relative custom-dropzone"

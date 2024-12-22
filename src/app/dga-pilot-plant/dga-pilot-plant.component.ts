@@ -245,7 +245,7 @@ export class DgaPilotPlantComponent {
 
 
   title: ILocalizedItem = {
-    en: 'Laboratories and Experimental Station of the Water Technology Innovation and Research Institute',
+    en: 'Pilot Plant | Water Technology Innovation and Research Institute',
     ar: 'مختبرات ومحطة معهد ابتكار تقنيات المياه والأبحاث',
   };
 

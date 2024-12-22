@@ -142,6 +142,8 @@ export class DgaVisitComponent implements OnInit {
     },
   ];
 
+  minLength: number | null = null;
+  maxLength: number | null = null;
 
 
   constructor(
@@ -743,5 +745,65 @@ export class DgaVisitComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
+  }
+
+  getCustomErrorMsg(minLength: any, maxLength: any): string {
+    if (this.selectValidation == 1) {
+      return this.en === 'ar'
+        ? ` الرقم يجب ان يكون من ${maxLength}  خانات`
+        : `The number must be ${maxLength} digits`;
+    } else if (this.selectValidation == 2) {
+      return this.en === 'ar'
+        ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
+        : `The number must be between ${minLength} and ${maxLength} digits`;
+    }
+    else {
+      return '';
+    }
+  }
+  selectValidation: any = null
+  excaxt: any = null
+
+  whenChoiceNationalWaterCompany(value: any) {
+    if (value == 1) {
+      this.maxLength = 10;
+      this.minLength = 10;
+      this.excaxt = 10
+      this.selectValidation = 1
+    } else if (value == 2) {
+      this.maxLength = 12;
+      this.minLength = 5;
+      this.excaxt = null
+
+      this.selectValidation = 2
+    } else if (value == 3) {
+      this.maxLength = null;
+      this.minLength = null;
+      this.selectValidation = 3
+      this.excaxt = null
+
+    }
+
+    const control = this.form.get('complainRelatedAuthorityComplaintNumber');
+    if (control) {
+      const validators = [];
+
+      // Add minLength and maxLength if not null
+      if (this.minLength != null) {
+        validators.push(Validators.minLength(this.minLength));
+      }
+      if (this.maxLength != null) {
+        validators.push(Validators.maxLength(this.maxLength));
+      }
+
+      // Add required only if value != 3
+      if (value != 3) {
+        validators.push(Validators.required);
+      }
+
+      control.setValidators(validators);
+      control.updateValueAndValidity(); // Apply new validators
+    }
+
   }
 }

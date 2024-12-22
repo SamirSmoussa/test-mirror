@@ -101,8 +101,8 @@ export class DgaAllNewsWithoutPaginationComponent {
 
   setMetaTags() {
     const title =
-      this.en === 'en' ? 'SWA | News' : 'الهيئة السعودية للمياه | أخبار';
-    const description = this.en === 'en' ? 'News Feed' : 'تغذية الأخبار';
+      this.en === 'en' ? 'SWA | News Digest' : 'الهيئة السعودية للمياه | ملخص الأخبار';
+    const description = this.en === 'en' ? 'News Updates' : 'تحديثات الأخبار';
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
@@ -120,8 +120,8 @@ export class DgaAllNewsWithoutPaginationComponent {
       name: 'keywords',
       content:
         this.en === 'en'
-          ? 'Saudi Water Authority, SWA, News Feed'
-          : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار',
+          ? 'Saudi Water Authority, SWA, News Feed, News Digest, News Updates'
+          : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار, ملخص الأخبار, تحديثات الأخبار',
     });
 
     this.metaService.updateTag({ name: 'description', content: description });

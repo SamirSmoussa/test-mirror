@@ -41,9 +41,11 @@ jobs:
         # This step sets up the required Node.js version for the project.
 
       - name: Cache node modules
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
-          path: node_modules
+          path: |
+            node_modules
+            !node_modules/leaflet
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-node-modules-

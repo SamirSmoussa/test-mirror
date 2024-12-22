@@ -2,24 +2,28 @@ import { Component, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { ContentComponent } from "../components-list/content/content.component";
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../services/url.service';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dga-laborateies-watiira',
   templateUrl: './dga-laborateies-watiira.component.html',
   styleUrls: ['./dga-laborateies-watiira.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, FormsModule]
 })
 export class DgaLaborateiesWatiiraComponent {
   @ViewChild('swiperRef') swiper!: any;
 
   currentLang: string = 'ar';
   isBrowser: boolean;
-  en = $localize`:@@en:en`;
+  en: string = $localize`:@@en:en`;
   swiperId: number = 1;
   totalSlides: number = 0;
   isMoreNext: boolean = true;
@@ -222,20 +226,20 @@ export class DgaLaborateiesWatiiraComponent {
 
   clickCount: number = 0;
 
-  title: ILocalizedItem = {
-    en: 'Laboratories of the Water Technology Innovation and Research Institute',
-    ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث',
-  };
+  // title: ILocalizedItem = {
+  //   en: 'Laboratories of the Water Technology Innovation and Research Institute',
+  //   ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث',
+  // };
 
-  description: ILocalizedItem = {
-    en: 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.',
-    ar: 'استكشف مختبرات معهد ابتكار تقنيات المياه والأبحاث، حيث يتم تطوير أحدث التقنيات في معالجة المياه وتحلية المياه.',
-  };
+  // description: ILocalizedItem = {
+  //   en: 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.',
+  //   ar: 'استكشف مختبرات معهد ابتكار تقنيات المياه والأبحاث، حيث يتم تطوير أحدث التقنيات في معالجة المياه وتحلية المياه.',
+  // };
 
-  keywords: ILocalizedItem = {
-    en: 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, laboratories',
-    ar: 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المختبرات',
-  };
+  // keywords: ILocalizedItem = {
+  //   en: 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, laboratories',
+  //   ar: 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المختبرات',
+  // };
   Tabs = [
     {
       en: 'Chemistry and Quality Lab',
@@ -560,7 +564,10 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
   selectTabs = this.Tabs[0];
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private metaService: MetaTagsService
+    private metaService: MetaTagsService,
+    private metaService2: Meta,
+    private titleService: Title,
+    private urlService: UrlService,
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -568,18 +575,34 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
   ngAfterViewInit(): void {
     this.swiper?.nativeElement?.initialize();
   }
+  screenWidth=0;
 
   ngOnInit(): void {
-    this.metaService.setMetaTags(
-      this.title,
-      this.description,
-      this.keywords,
-      this.language
-    );
+    this.setMetaTags();
+    if(this.isBrowser){
+  this.screenWidth = window.innerWidth;
+    }
+    // this.metaService.setMetaTags(
+    //   {
+    //     en: 'Laboratories of the Water Technology Innovation and Research Institute',
+    //     ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث'
+    //   },
+    //   {
+    //     en: 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.',
+    //     ar: 'استكشف مختبرات معهد ابتكار تقنيات المياه والأبحاث، حيث يتم تطوير أحدث التقنيات في معالجة المياه وتحلية المياه.'
+    //   },
+    //   {
+    //     en: 'Saudi Water Authority, SWA, Laboratories of the Water Technology Innovation and Research Institute',
+    //     ar: 'الهيئة السعودية للمياه, SWA, مختبرات  ابتكار تقنيات المياه والأبحاث' ,
+    //   },
+    //   this.language
+    // );
 
     this.totalSlides = this.certificates.length;
 
     this.updateProgressBar();
+
+
   }
 
   scrollLeft() {
@@ -623,7 +646,6 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     // progressBar.style.width = `${progressPercentage}%`;
     //rogressBar.style.width = 100 / this.totalSlides + '%';
   }
-  screenWidth = window.innerWidth;
   getColumn() {
     if (this.screenWidth >= 768) {
       return 3;
@@ -640,4 +662,70 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     });
     this.content = this.tabData[index];
   }
+
+  setMetaTags() {
+    const title =
+      this.language === 'en'
+        ? 'Laboratories of the Water Technology Innovation and Research Institute'
+        : 'مختبرات  ابتكار تقنيات المياه والأبحاث | مختبرات';
+    const description =
+      this.language === 'en'
+        ? 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.'
+        : 'استكشف مختبرات معهد ابتكار تقنيات المياه والأبحاث، حيث يتم تطوير أحدث التقنيات في معالجة المياه وتحلية المياه.';
+    const defaultImage =
+      this.urlService.urlWithoutLang +
+      'assets/images/default_patents_image.png';
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Set basic meta tags
+    this.metaService2.updateTag({
+      name: 'keywords',
+      content:
+        this.language === 'language'
+          ? 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, laboratories'
+          : 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المختبرات',
+    });
+
+    this.metaService2.updateTag({ name: 'description', content: description });
+
+    // Set Oplanguage Graph meta tags
+    this.metaService2.updateTag({
+      property: 'og:type',
+      contlanguaget: 'website',
+    });
+    this.metaService2.updateTag({
+      property: 'og:url',
+      contlanguaget: this.urlService.fullUrl,
+    });
+    this.metaService2.updateTag({ property: 'og:title', contlanguaget: title });
+    this.metaService2.updateTag({
+      property: 'og:description',
+      contlanguaget: description,
+    });
+    // this.metaService2.updateTag({
+    //   property: 'og:image',
+    //   contlanguaget: defaultImage,
+    // });
+
+    // Set Twitter card meta tags
+    // this.metaService2.updateTag({
+    //   name: 'twitter:card',
+    //   contlanguaget: 'summary_large_image',
+    // });
+    // this.metaService2.updateTag({
+    //   name: 'twitter:url',
+    //   contlanguaget: this.urlService.fullUrl,
+    // });
+    this.metaService2.updateTag({ name: 'twitter:title', contlanguaget: title });
+    this.metaService2.updateTag({
+      name: 'twitter:description',
+      contlanguaget: description,
+    });
+    // this.metaService2.updateTag({
+    //   name: 'twitter:image',
+    //   contlanguaget: defaultImage,
+    // });
+  }
+
 }

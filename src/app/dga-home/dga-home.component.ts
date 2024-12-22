@@ -8,7 +8,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UrlService } from '../../../src/services/url.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { ICardWithContent } from '../_shared/_models/ICard.interface';
@@ -42,10 +42,10 @@ export class DgaHomeComponent implements OnInit {
   fullUrlWithoutPath = '';
   showContent = false;
 
-  pageName: ILocalizedItem = { en: 'Home', ar: ' الرئيسية' };
+  pageName: ILocalizedItem = { en: 'Main Home Page', ar: 'الصفحة الرئيسية الأساسية' };
   keywords: ILocalizedItem = {
-    en: 'Saudi Water Authority, SWA',
-    ar: 'الهيئة السعودية للمياه, SWA',
+    en: 'Saudi Water Authority, SWA, Main Home Page',
+    ar: 'الهيئة السعودية للمياه, SWA, الصفحة الرئيسية الأساسية',
   };
   description: ILocalizedItem = {
     en: 'Home Page | Saudi Water Authority',
@@ -143,7 +143,8 @@ export class DgaHomeComponent implements OnInit {
     private metaService: MetaTagsService,
     private router: Router,
     private newsService: NewsService,
-    private el: ElementRef
+    private el: ElementRef,
+    private route: ActivatedRoute,
   ) {
     this.fullUrlWithoutPath = this.urlService.urlWithoutPath;
     let lang =
@@ -178,12 +179,29 @@ export class DgaHomeComponent implements OnInit {
   ngOnInit() {
     this.getLatestNews();
 
-    this.metaService.setMetaTags(
-      this.pageName,
-      this.description,
-      this.keywords,
-      this.language
-    );
+
+    const currentPath = this.router.url;
+    if (currentPath.includes('/home')) {
+        this.metaService.setMetaTags(
+        { en: 'Main Home Page Portal', ar: 'البوابة الرئيسية للصفحة الرئيسية' },
+        {
+          en: 'Home Page Portal | Saudi Water Authority',
+          ar: 'بوابة الصفحة الرئيسية | الهيئة السعودية للمياه',
+        },
+        {
+          en: 'Saudi Water Authority, SWA, Main Home Page, Main Home Page Portal',
+          ar: 'الهيئة السعودية للمياه, SWA, الصفحة الرئيسية الأساسية, بوابة الصفحة الرئيسية',
+        },
+        this.language
+      );
+    } else {
+        this.metaService.setMetaTags(
+        this.pageName,
+        this.description,
+        this.keywords,
+        this.language
+        );
+    }
 
     if (this.isBrowser) {
       setTimeout(() => {
@@ -286,6 +304,7 @@ export class DgaHomeComponent implements OnInit {
 
   ngAfterViewInit(): void {
     // Initialize Swiper instances
+    if(this.isBrowser){
     this.initializeSwipers();
 
     // Select the section to observe
@@ -313,6 +332,7 @@ export class DgaHomeComponent implements OnInit {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances

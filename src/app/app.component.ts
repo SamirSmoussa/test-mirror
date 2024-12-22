@@ -23,7 +23,6 @@ import {
   animate,
 } from '@angular/animations';
 import { UserwayService } from './_shared/_services/userway.service';
-import { EvaluationPageComponent } from './_shared/components/evaluation-page/evaluation-page.component';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';

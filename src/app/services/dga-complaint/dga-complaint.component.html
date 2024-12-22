@@ -23,17 +23,21 @@
     <form
       [formGroup]="inquiryForm"
       (ngSubmit)="inquiryComplaint()"
-      class="flex flex-row justify-between w-full px-4 gap-2" 
-      [ngClass]="(inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched) ? 'items-center' : 'items-end'"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+      [ngClass]="
+        inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
     >
-      <div class="flex flex-row gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <app-text-input-modern-2
           [formControl]="$any(inquiryForm.get('id'))"
           [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
           [placeholder]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
           [isRequired]="true"
           [isNumericOnly]="true"
-          (input)="onIdNumberInput($event)"
+          (input)="onQueryComplaintIdNumberInput($event)"
         >
         </app-text-input-modern-2>
         <app-text-input-modern-2
@@ -43,32 +47,55 @@
           [isRequired]="true"
           [exactLength]="10"
           [isNumericOnly]="true"
-          (input)="onIdNumberInput($event)"
+          (input)="onQueryIdNumberInput($event)"
         >
         </app-text-input-modern-2>
       </div>
       <!-- <button> -->
-        <app-dga-button [type]="'submit'"
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
           [disabled]="inquiryForm.invalid || isSending"
           [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
           [color]="
             'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
           "
-          ></app-dga-button>
+        ></app-dga-button>
+      </div>
       <!-- </button> -->
     </form>
   </section>
-  <section
-    *ngIf="complaint"
-    class="flex items-center justify-start gap-2 px-12 py-4 bg-gray-50 rounded-lg shadow-md"
-  >
-    <p class="font-semibold text-gray-700">
-      {{ en === "en" ? "Status" : "الحالة" }}
-    </p>
-    <span class="text-gray-500">:</span>
-    <p class="text-lg font-medium text-[var(--dga-primary-btn-color)]">
-      {{ statuses[complaint.status!]?.title[en] }}
-    </p>
+  <section *ngIf="complaint" class="px-12 py-4 bg-gray-50 rounded-lg shadow-md">
+    <div class="flex items-center justify-start gap-2">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Status" : "الحالة" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p
+        class="text-lg font-medium"
+        [ngClass]="{
+          'text-[var(--dga-primary-btn-color)]':
+            complaint.status !== 3 && complaint.status !== 4,
+          'text-red-600': complaint.status === 3 || complaint.status === 4
+        }"
+      >
+        {{ statuses[complaint.status!]?.title[en] }}
+      </p>
+    </div>
+    <!-- If not under progress  -->
+
+    <div
+      *ngIf="complaint.status !== 0 && complaint.comment"
+      class="flex items-center justify-start gap-2"
+    >
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Comment" : "التعليق" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium">
+        {{ complaint.comment }}
+      </p>
+    </div>
   </section>
 
   <section>
@@ -160,6 +187,8 @@
               [placeholder]="
                 en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'
               "
+              [isRequired]="true"
+              (ngModelChange)="whenChoiceNationalWaterCompany($event)"
             >
             </app-dropdown-input>
 
@@ -173,7 +202,11 @@
               [placeholder]="
                 en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
               "
-              [isRequired]="false"
+              [isRequired]="true"
+              [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)"
+              [maxLength]="maxLength"
+              [minLength]="minLength"
+              [exactLength]="excaxt"
             >
             </app-text-input-modern-2>
             <!-- Complaint Subject -->
@@ -194,7 +227,9 @@
               [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
               [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع الشكوى...'"
               [description]="
-                en == 'en'
+                isInquiry
+                  ? ''
+                  : en == 'en'
                   ? 'Please provide a brief description of the interview subject'
                   : 'يرجى تقديم وصف موجز لموضوع الشكوى'
               "
@@ -213,6 +248,7 @@
                     ? 'Combine all your files in 1 PDF document.'
                     : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
                 "
+                [isRequired]="false"
               ></app-file-dropzone>
             </ng-container>
           </div>
@@ -241,7 +277,7 @@
               </div>
               <button
                 type="submit"
-                [disabled]="form.invalid || isSending || !dataAccuracyChecked"
+                [disabled]="form.invalid || !dataAccuracyChecked"
                 class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
               >
                 {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
@@ -251,11 +287,11 @@
         </form>
       </ng-container>
       <ng-container *ngIf="isInquiry && complaint && complaint.canReOpen">
-        <div class="flex flex-row justify-center items-center text-center">
+        <div class="grid grid-cols-1 px-5 md:px-12 my-6">
           <button
             [disabled]="isSending"
             (click)="onReopen()"
-            class="w-[75%] text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
+            class="w-full text-white btn bg-black btn-md isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]"
           >
             {{ en == "en" ? "Reopen the complaint" : "إعادة فتح الشكوى" }}
           </button>

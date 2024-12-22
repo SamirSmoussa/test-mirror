@@ -35,13 +35,19 @@ export const errorInterceptor: HttpInterceptorFn = (
 
             if (error.error.remainingSeconds) {
               // toastr.error(error.error.detail, error.error.title);
-              localStorage.setItem('remainingSeconds', error.error.remainingSeconds);
+              localStorage.setItem(
+                'remainingSeconds',
+                error.error.remainingSeconds
+              );
               return throwError(() => error);
             }
 
             if (error.error.errors) {
               const modelStateErrors = Object.values(error.error.errors).flat();
               toastr.error(modelStateErrors.join(', '), error.error.title);
+            } else if (error.error.title && error.error.detail) {
+              // Pass through the error object with title and detail intact
+              return throwError(() => error);
             } else {
               const title = error.error.title || 'Bad Request';
               const detail = error.error.detail || 'A bad request occurred';
@@ -51,7 +57,9 @@ export const errorInterceptor: HttpInterceptorFn = (
           case 401:
             // toastr.error('Unauthorized', error.status.toString());
             title = error.error.title || 'Unauthorized';
-            detail = error.error.detail || 'You don not have permission to access this resource';
+            detail =
+              error.error.detail ||
+              'You don not have permission to access this resource';
 
             toastr.error(detail, title);
             return throwError(() => error);
@@ -68,7 +76,8 @@ export const errorInterceptor: HttpInterceptorFn = (
 
             // Use the title and detail from the error response
             title = error.error.title || 'Not Found';
-            detail = error.error.detail || 'The requested resource was not found';
+            detail =
+              error.error.detail || 'The requested resource was not found';
 
             // Use toastr to show the error message
             toastr.error(detail, title);
@@ -83,12 +92,15 @@ export const errorInterceptor: HttpInterceptorFn = (
             // console.log(error.error.status);
             // console.log(error.error.stackTrace);
 
-            const navigationExtras: NavigationExtras = { state: { error: error.error } };
-            router.navigateByUrl('/server-error', navigationExtras);
+            const navigationExtras: NavigationExtras = {
+              state: { error: error.error },
+            };
+            // router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
             const defaultTitle = error.error.title || 'Error';
-            const defaultDetail = error.error.detail || 'Something unexpected went wrong';
+            const defaultDetail =
+              error.error.detail || 'Something unexpected went wrong';
             toastr.error(defaultDetail, defaultTitle);
             console.error(error);
             break;
