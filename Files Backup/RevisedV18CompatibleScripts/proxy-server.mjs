@@ -6,6 +6,7 @@ import compression from "compression";
 import { fileURLToPath, pathToFileURL } from "url";
 import axios from 'axios';
 import { startScheduler } from './jobs/jobs.mjs';
+import cors from 'cors';
 
 let SitemapCrawler;
 let environment;
@@ -24,7 +25,7 @@ try {
   const environmentPath = pathToFileURL(path.join(__dirname, 'environment.mjs')).href;
   const environmentModule = await import(environmentPath);
   environment = environmentModule.default;
-  console.log('Environment loaded successfully:', environment);
+  console.log('Environment loaded successfully:', environment.url);
 } catch (err) {
   console.error('Error loading environment.mjs:', err);
   environment = null; // Set to null if not found or error occurs
@@ -149,6 +150,13 @@ const run = async () => {
   const appEn = await getTranslatedServer("en");
   const server = express();
 
+ server.use(express.json());
+ server.use(cors({
+  origin: ['http://localhost:4200', 'https://swaprd.atit.sa', 'https://swa.atit.sa'],
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+ }));
   server.use(compression());
   server.use(cookieParser());
 
@@ -339,6 +347,36 @@ const run = async () => {
         }
       
     
+    }
+  });
+
+  server.post('/api/GetDocumentStatus', async (req, res) => {
+    const thirdPartyUrl = environment.tarasulUrl;
+    try {
+      const response = await axios({
+        method: 'get',
+        url: thirdPartyUrl,
+        data: req.body,
+        headers: {
+          Authorization: environment.tarasulKey,
+          'Content-Type': 'application/json',
+        },
+        transformRequest: [(data, headers) => {
+          headers['Content-Length'] = JSON.stringify(data).length;
+          return JSON.stringify(data);
+        }],
+      });
+      res.status(200).send(response.data);
+    } catch (error) {
+      if (error.response) {
+        res.status(error.response.status).send({
+          error: error.response.data || 'Error from third-party API',
+        });
+      } else if (error.request) {
+        res.status(500).send({ error: 'No response from third-party API', details: error.message });
+      } else {
+        res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+      }
     }
   });
 
