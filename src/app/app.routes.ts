@@ -47,6 +47,8 @@ import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
+import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
+import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
 
 export const routes: Routes = [
 
@@ -137,6 +139,10 @@ export const routes: Routes = [
   { path: 'escalate-complaints-request', redirectTo: '/services/escalate-complaints-request' },
   { path: 'request-visit', component: DgaRequestVisitComponent },
   { path: 'request-open-data', component: DgaOpenDataRequestComponent },
+
+  // الاستعلام عن معاملة
+  { path: 'request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
+  { path: 'request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
 
 
 
