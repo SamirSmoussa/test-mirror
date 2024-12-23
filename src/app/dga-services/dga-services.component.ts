@@ -138,7 +138,7 @@ export class DgaServicesComponent implements OnInit {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
-          item.category == 'License' || ['18', '21', '22','23','24'].includes(item.id)
+          item.category == 'License' || ['18', '21', '22', '23', '24'].includes(item.id)
         //18 --> Escalating Complaints Request
         //21 --> Water Bill Calculator
         //22 --> Complaints Inquiry
@@ -167,6 +167,20 @@ export class DgaServicesComponent implements OnInit {
           service.icon = '../../assets/images/dga-icons/water-energy.svg';
         }
       });
+      // add new service
+      this.filterdService.push({
+
+        id: '25',
+        serviceTitle: 'Inquiries about transactions',
+        serviceTitleAr: 'الاستعلام عن المعاملات',
+        serviceDescription: 'The Transaction Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+        serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+        beneficiariesAr: ['الأفراد'],
+        beneficiaries: ['Individual'],
+        icon: '../../assets/images/dga-icons/droplet.svg',
+        slug: 'request-transaction-inquiry',
+      })
+      console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call
     });

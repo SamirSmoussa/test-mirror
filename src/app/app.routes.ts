@@ -141,8 +141,9 @@ export const routes: Routes = [
   { path: 'request-open-data', component: DgaOpenDataRequestComponent },
 
   // الاستعلام عن معاملة
-  { path: 'request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
-  { path: 'request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
+  { path: 'request-transaction-inquiry', redirectTo: '/services/request-service/request-transaction-inquiry' },
+  { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
+  { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
 
 
 
