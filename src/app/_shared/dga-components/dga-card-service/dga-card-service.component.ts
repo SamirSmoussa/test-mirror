@@ -29,7 +29,9 @@ export class DgaCardServiceComponent {
       ? 'desalinated-water-eservice'
       : this.data.slug == 'water-bill-calculator-details'
         ? '../services/service-calculator/water-bill-calculator'
-        : this.data.slug
+        : this.data.slug == 'request-transaction-inquiry'
+          ? '../services/request-service/request-transaction-inquiry'
+          : this.data.slug
   }
 
 }
