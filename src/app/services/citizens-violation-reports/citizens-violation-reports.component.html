@@ -14,7 +14,7 @@
 <app-dga-page-container
   [previousRoutes]="previousRoutes"
   [pageName]="pageName"
-  [language]="language"
+  [language]="en"
   [isBodyOverlapped]="true"
   [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
 >
@@ -56,7 +56,7 @@
         <app-dga-button
           [type]="'submit'"
           [disabled]="inquiryForm.invalid || isSending"
-          [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [title]="en === 'ar' ? 'الاستعلام' : 'Inquiry'"
           [color]="
             'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
           "
