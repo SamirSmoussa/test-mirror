@@ -6,17 +6,31 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { environment } from '../../../src/environments/environment';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { CommonModule } from '@angular/common';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { CityByCodePipe } from '../_shared/pipes/CityByCode';
+
+enum DocumentCategory {
+  License,
+  ProductionPlant,
+  Network,
+  TreatmentPlant,
+  Storage,
+}
 @Component({
   selector: 'app-verify-license',
   templateUrl: './verify-license.component.html',
   styleUrls: ['./verify-license.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, CityByCodePipe]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    CityByCodePipe,
+  ],
 })
 export class VerifyLicenseComponent implements OnInit {
-  private readonly baseUrl = `${environment.apiUrl}`;
+  private readonly baseUrl = `${environment.apiUrl}/api/`;
+  DocumentCategory = DocumentCategory;
   commercialRegisterNumber: string = '';
   companyDetails: any = null;
   language: string = $localize`:@@en:en`;
@@ -41,8 +55,11 @@ export class VerifyLicenseComponent implements OnInit {
     ar: 'تعرف على المنشآت المرخصة تحت إشراف الهيئة السعودية للمياه. اكتشف المزيد حول إدارة المياه والتراخيص والممارسات المستدامة.',
   };
 
-
-  constructor(private route: ActivatedRoute, private http: HttpClient, private metaService: MetaTagsService) { }
+  constructor(
+    private route: ActivatedRoute,
+    private http: HttpClient,
+    private metaService: MetaTagsService
+  ) {}
 
   ngOnInit(): void {
     this.commercialRegisterNumber = this.route.snapshot.paramMap.get('id')!;
@@ -55,9 +72,27 @@ export class VerifyLicenseComponent implements OnInit {
     );
   }
 
-  viewPdf(licenseId: string): void {
+  viewPdf(category: DocumentCategory, id: string): void {
+    let url = '';
+    switch (category) {
+      case DocumentCategory.License:
+        url = `${this.baseUrl}license/generate-public/${id}/true`;
+        break;
+      case DocumentCategory.ProductionPlant:
+        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}/true`;
+        break;
+      case DocumentCategory.Network:
+        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}/true`;
+        break;
+      case DocumentCategory.TreatmentPlant:
+        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}/true`;
+        break;
+      case DocumentCategory.Storage:
+        url = `${this.baseUrl}StorageUnit/generate-assets/${id}/true`;
+        break;
+    }
     this.http
-      .get(`${this.baseUrl}/api/license/generate-public/${licenseId}/true`, {
+      .get(url, {
         responseType: 'blob',
       })
       .subscribe(
@@ -67,14 +102,32 @@ export class VerifyLicenseComponent implements OnInit {
         },
         (error) => {
           console.error('Error viewing PDF:', error);
-          alert('حدث خطأ أثناء عرض ملف الرخصة.');
+          alert('حدث خطأ أثناء عرض الملف .');
         }
       );
   }
 
-  downloadPdf(licenseId: string): void {
+  downloadPdf(category: DocumentCategory, id: string): void {
+    let url = '';
+    switch (category) {
+      case DocumentCategory.License:
+        url = `${this.baseUrl}license/generate-public/${id}/false`;
+        break;
+      case DocumentCategory.ProductionPlant:
+        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}/false`;
+        break;
+      case DocumentCategory.Network:
+        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}/false`;
+        break;
+      case DocumentCategory.TreatmentPlant:
+        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}/false`;
+        break;
+      case DocumentCategory.Storage:
+        url = `${this.baseUrl}StorageUnit/generate-assets/${id}/false`;
+        break;
+    }
     this.http
-      .get(`${this.baseUrl}/api/license/generate-public/${licenseId}/true`, {
+      .get(url, {
         responseType: 'blob',
       })
       .subscribe(
@@ -83,13 +136,13 @@ export class VerifyLicenseComponent implements OnInit {
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `License_${licenseId}.pdf`;
+          a.download = `Document_${id}.pdf`;
           a.click();
           window.URL.revokeObjectURL(url);
         },
         (error) => {
           console.error('Error downloading PDF:', error);
-          alert('حدث خطأ أثناء تحميل ملف الرخصة.');
+          alert('حدث خطأ أثناء تحميل الملف .');
         }
       );
   }
@@ -97,10 +150,12 @@ export class VerifyLicenseComponent implements OnInit {
   fetchCompanyDetailsByLicense(): void {
     this.http
       .get<any>(
-        `${this.baseUrl}/api/companies/public/${this.commercialRegisterNumber}`
+        `${this.baseUrl}companies/public/${this.commercialRegisterNumber}`
       )
       .subscribe(
         (data) => {
+          console.log(data);
+
           this.companyDetails = data; // يعرض جميع الرخص الخاصة بالشركة
         },
         (error) => {

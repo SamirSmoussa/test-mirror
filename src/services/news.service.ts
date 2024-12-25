@@ -27,8 +27,8 @@ export class NewsService {
   private newsItems: NewsItem[] = [
     {
       id: 3,
-      shortTitle: 'H.E. Governor of SWA',
-      shortTitleAr: 'معالي رئيس الهيئة',
+      shortTitle: 'H.E. President of SWA Appreciates Kingdom’s Leadership, Highlights Water Sector Progress',
+      shortTitleAr: 'العبدالكريم يشكر القيادة لتحويل التحلية لهيئة المياه',
       title:
         'H.E. President of SWA, Appreciates the Kingdom’s Leadership, Emphasizes a Remarkable Leap for the Future of the Water Sector',
       titleAr:
@@ -489,8 +489,8 @@ export class NewsService {
     },
     {
       id: 7,
-      shortTitle: 'First Water Pump Launched',
-      shortTitleAr: 'تشغيل المضخة الأولى',
+      shortTitle: 'First Water Pump for Mecca Region During Hajj',
+      shortTitleAr: 'تشغيل المضخة الأولى لمكة مع بدء موسم حج 1445',
       title:
         'First Water Pump For Mecca Region Launched To Support Supply During Hajj Season',
       titleAr: 'تشغيل المضخة الأولى لمحافظات منطقة مكة مع بدء موسم حج 1445هـ',
@@ -2942,7 +2942,287 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وجري في ختام المؤتمر تكريم عدد من المتميزين في قطاع المياه، إضافة إلى تكريم الرعاة المشاركين في رعاية المؤتمر، والفرق الفائزة في (مياهثون).
         </p>
       `
+    },
+    {
+      id: 46, // Incremented ID
+      shortTitle: 'COP16 | Saudi Water Sector Participates in COP16 to Showcase Efforts in Sustainability',
+      shortTitleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
+      title: 'Saudi Water Sector Participates in COP16 to Showcase the Kingdom’s Efforts in Sustainability and Combating Desertification',
+      titleAr: '(منظومة المياه) تشارك في مؤتمر "COP16" لاستعراض جهود المملكة في تعزيز استدامة الموارد الطبيعية ومكافحة التصحر',
+      imageUrl: '../../assets/images/news/news-46.webp', // Update with actual image URL
+      location: this.en == 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 2, 2024',
+      date: this.en == 'ar' ? '2 ديسمبر 2024' : 'December 2, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-46.webp', // Update with actual image URL
+      content: `
+        <p>
+          The Saudi Water Sector is participating in the sixteenth session of the Conference of the Parties (COP16) of the United Nations Convention to Combat Desertification (UNCCD), hosted in Riyadh from December 2 to 13, 2024. This participation reflects the Kingdom’s commitment to enhancing the sustainability of natural resources and supporting the goals of Saudi Vision 2030 in achieving water security and environmental preservation.
+        </p>
+        </br>
+        <p>
+          Throughout the conference and its accompanying exhibition, the Saudi Water Sector will highlight its groundbreaking initiatives to tackle water scarcity and mitigate the effects of desertification. These initiatives include cutting-edge innovations in integrated water resource management, advanced water treatment technologies, enhancements in water supply chains, and creative strategies to minimize water wastage. Additionally, the sector will feature programs focused on modern irrigation techniques, water treatment, and reuse, emphasizing its commitment to environmental sustainability and ensuring food security.
+        </p>
+        </br>
+        <p>
+          The participation of the Saudi Water Sector in COP16 underscores its pivotal role in supporting national efforts to address climate and environmental challenges. This aligns with the directives of the Saudi government to unify national and international efforts in tackling global environmental challenges while presenting a leading model in preserving and ensuring the sustainability of natural resources for future generations.
+        </p>
+        </br>
+        <p>
+          By sharing studies and success stories on sustainable water use, applying circular economy principles, transitioning to clean energy, and launching innovative initiatives to combat water scarcity and mitigate desertification impacts, the Saudi Water Sector aims to highlight its leadership and commitment.
+        </p>
+        </br>
+        <p>
+          It is worth noting that COP16 serves as a unique global platform for Saudi Arabia to reaffirm its leadership in addressing environmental challenges. As the first event of its kind in the Middle East and North Africa region, it brings together leaders and experts from 197 countries, solidifying the Kingdom’s position as a global pioneer in environmental sustainability.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          تشارك منظومة المياه في المملكة العربية السعودية في مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر "COP16"، الذي تستضيفه الرياض في الفترة من 2 إلى 13 ديسمبر 2024م، حيث تأتي هذه المشاركة في إطار التزام المملكة بتعزيز استدامة الموارد الطبيعية، ودعم أهداف رؤية السعودية 2030 في تحقيق الأمن المائي والمحافظة على البيئة.
+        </p>
+        </br>
+        <p>
+          وتستعرض الجهات في منظومة المياه، خلال المؤتمر والمعرض المصاحب، جهودها الرائدة في مواجهة تحديات شح المياه وتأثيرات التصحر، من خلال الابتكار وتقنيات الإدارة المتكاملة للموارد المائية، كما تسلط الضوء على مشاريعها المتقدمة، مثل تطوير تقنيات معالجة المياه، وتحسين سلاسل الإمداد المائي، وتنفيذ استراتيجيات مبتكرة لخفض الهدر المائي، كما تستعرض برامجها في تقنيات الري الحديثة ومعالجة المياه، وإعادة استخدامها، بما يعزز الاستدامة البيئية ويحقق الأمن الغذائي.
+        </p>
+        </br>
+        <p>
+          وتأتي مشاركة منظومة المياه في “COP16” تأكيدًا للدور المحوري الذي تضطلع به قطاعاتها كافة، لدعم الجهود الوطنية لمواجهة التحديات المناخية والبيئية، امتثالًا لتوجيهات حكومة المملكة العربية السعودية بتوحيد الجهود الوطنية والدولية للتصدي للتحديات البيئية العالمية، وتقديم نموذج رائد ومتميز يُحتذى به في الحفاظ على الموارد الطبيعية وضمان استدامتها للأجيال القادمة.
+        </p>
+        </br>
+        <p>
+          عبر تقديم دراسات وقصص نجاح حول الاستخدام المستدام للمياه، وتطبيق مفهوم الاقتصاد الدائري، والتحول إلى الطاقة النظيفة، وإطلاق مبادرات مبتكرة لمواجهة شح المياه والحد من تأثيرات التصحر.
+        </p>
+        </br>
+        <p>
+          يذكر أن مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر (كوب16) في نسخته الحالية، يعدُّ منصة عالمية فريدة للمملكة العربية السعودية لتأكيد ريادتها في مواجهة التحديات البيئية. والأول من نوعه في منطقة الشرق الأوسط وشمال إفريقيا، حيث يجمع قادة وخبراء من 197 دولة.
+        </p>
+      `
+    },
+    {
+      id: 47, // Incremented ID
+      shortTitle: 'Saudi Water Authority Launches Six Strategic Directions at COP16',
+      shortTitleAr: 'الهيئة السعودية للمياه تكشف عن 6 توجهات نوعية على هامش مؤتمر COP16',
+      title: 'Saudi Water Authority Launches Six Strategic Directions at COP16',
+      titleAr: 'الهيئة السعودية للمياه تكشف عن 6 توجهات نوعية على هامش مؤتمر COP16',
+      imageUrl: '../../assets/images/news/news-47.webp', // Update with actual image URL
+      location: this.en == 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 3, 2024',
+      date: this.en == 'ar' ? '3 ديسمبر 2024' : 'December 3, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-47.webp', // Update with actual image URL
+      content: `
+        <p>
+          The Saudi Water Authority has announced the launch of six strategic directions during its participation in the sixteenth session of the Conference of the Parties (COP16) of the United Nations Convention to Combat Desertification (UNCCD), hosted in Riyadh from December 2 to 13, 2024. This step reflects the Kingdom of Saudi Arabia’s commitment to environmental sustainability, addressing climate change challenges, and achieving the goals of Saudi Vision 2030 in protecting the environment and conserving natural resources.
+        </p>
+        </br>
+        <p>
+          The first direction, “Implementing the Concept of Environmental, Social, and Governance (ESG) Sustainability in the Water Sector,” focuses on embedding ESG standards into water sector policies, improving environmental and social performance, and enhancing transparency in resource management. The second direction, “Enhancing Environmental Compliance in the Water Sector,” ensures full adherence to environmental standards through infrastructure upgrades, adopting advanced technologies to reduce the environmental impact of water operations, and promoting the use of renewable energy.
+        </p>
+        </br>
+        <p>
+          The third direction, “Planting 50 Million Trees in the Water Sector Using Renewable Water Resources,” aligns with the Saudi Green Initiative, which aims to plant 10 billion trees, supporting efforts to expand vegetation cover, combat desertification, and improve air quality.
+        </p>
+        </br>
+        <p>
+          Through the fourth direction, “Reducing Carbon Emissions in the Water Sector,” the Authority aims to significantly lower carbon emissions from water production and desalination processes. This includes adopting environmentally friendly technologies, such as reverse osmosis, which has reduced energy consumption to a record 2.271 kWh per cubic meter of desalinated water. The initiative supports the Kingdom’s efforts to cut greenhouse gas emissions, targeting a reduction of 278 million tons of CO₂ equivalent annually by 2030.
+        </p>
+        </br>
+        <p>
+          The fifth direction, “Applying the Circular Economy Concept,” emphasizes reusing treated water, minimizing waste, and transforming byproducts of desalination into economic resources, thereby reducing environmental impact and improving resource efficiency.
+        </p>
+        </br>
+        <p>
+          Lastly, the sixth direction, “Developing Capabilities in the Water Sector,” focuses on building advanced human and technical expertise through intensive training programs, as well as promoting research and innovation in water technologies.
+        </p>
+        </br>
+        <p>
+          These strategic directions are expected to drive a transformative shift in the Kingdom’s water sector by reducing carbon emissions, enhancing compliance with global environmental standards, and mitigating environmental impacts. They also align with Saudi Arabia’s active role in addressing global environmental challenges.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          كشفت الهيئة السعودية للمياه عن ست توجهات استراتيجية على هامش مشاركتها في مؤتمر الأطراف السادس عشر لاتفاقية الأمم المتحدة لمكافحة التصحر “COP16”، الذي تستضيفه الرياض في الفترة من 2 إلى 13 ديسمبر 2024، في خطوة تعكس مواكبتها لالتزام المملكة العربية السعودية بدورها الريادي في تحقيق الاستدامة البيئية ومواجهة تحديات التغير المناخي، وجهودها لتحقيق أهداف رؤية 2030 في حماية البيئة والمحافظة على الموارد الطبيعية.
+        </p>
+        </br>
+        <p>
+          إذ تعزز من خلال توجه “تطبيق مفهوم الاستدامة البيئية والاجتماعية والحوكمة في قطاع المياه”، دمج معايير الاستدامة البيئية والاجتماعية والحوكمة في سياسات قطاع المياه، مع التركيز على تحسين الأداء البيئي والاجتماعي وتعزيز الشفافية في إدارة الموارد، فيما تتبنى من خلال توجه “تعزيز الالتزام البيئي في قطاع المياه” ضمان الامتثال الكامل للمعايير البيئية، بما يشمل تحديث البنية التحتية، وتبني تقنيات حديثة للحد من التأثيرات البيئية لعمليات المياه، وتعزيز استخدام الطاقة المتجددة.
+        </p>
+        </br>
+        <p>
+          وتواكب من خلال توجه "زراعة 50 مليون شجرة في قطاع المياه باستخدام المياه المتجددة" مبادرة السعودية الخضراء لزراعة 10 مليارات شجرة، لدعم جهود تنمية الغطاء النباتي ومكافحة التصحر وتحسين جودة الهواء.
+        </p>
+        </br>
+        <p>
+          وتستهدف عبر توجه "خفض الانبعاثات الكربونية في قطاع المياه” الوصول إلى مستويات كبيرة في خفض الانبعاثات الكربونية الناتجة عن عمليات إنتاج وتحلية المياه، من خلال استخدام تقنيات صديقة للبيئة مثل التناضح العكسي، التي ساهمت في تقليل استهلاك الطاقة بشكل قياسي إلى 2.271 كيلوواط/ساعة لكل متر مكعب من المياه المحلاة، وتسعى لدعم جهود خفض انبعاثات الغازات الدفيئة ضمن رؤية السعودية التي تستهدف خفض 278 مليون طن من مكافئ ثاني أكسيد الكربون سنويًا بحلول عام 2030.
+        </p>
+        </br>
+        <p>
+          كما كشفت الهيئة عن توجه “تطبيق مفهوم الاقتصاد الدائري” الذي يركز على إعادة استخدام المياه المعالجة، وتقليل الفاقد والهدر، وتحويل النفايات الناتجة عن عمليات التحلية إلى موارد اقتصادية، بما يسهم في تقليل التأثير البيئي وتحسين كفاءة الموارد.
+        </p>
+        </br>
+        <p>
+          وصولاً إلى توجه “تطوير قدرات قطاع المياه” بهدف بناء قدرات بشرية وفنية متقدمة من خلال برامج تدريبية مكثفة، وتعزيز البحث العلمي والابتكار في تقنيات المياه.
+        </p>
+        </br>
+        <p>
+          ومن المتوقع أن تسهم هذه التوجهات في تحقيق نقلة نوعية في قطاع المياه بالمملكة بخفض الانبعاثات الكربونية وتعزيز الامتثال بالمعايير البيئية العالمية وتقليل التأثيرات السلبية على البيئة، ومواكبة التزام المملكة بدورها الفعّال في معالجة القضايا البيئية العالمية.
+        </p>
+      `
+    },
+    {
+      id: 48, // Incremented ID
+      shortTitle: 'Saudi Water Authority Wins Diamond Award for Accrual Accounting with 100% Compliance',
+      shortTitleAr: 'الهيئة السعودية للمياه تحقق الجائزة الماسية للاستحقاق المحاسبي بنسبة التزام 100%',
+      title: 'Saudi Water Authority Wins Diamond Award for Accrual Accounting with 100% Compliance',
+      titleAr: 'الهيئة السعودية للمياه تحقق الجائزة الماسية للاستحقاق المحاسبي بنسبة التزام 100%',
+      imageUrl: '../../assets/images/news/news-48.webp', // Replace with the actual image URL
+      contentImageUrl: '../../assets/images/news/news-48.webp', // Replace with the actual image URL
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 8, 2024',
+      date: this.en === 'ar' ? '8 ديسمبر 2024' : 'December 8, 2024',
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      content: `
+        <p>
+          The Saudi Water Authority has been awarded the Diamond Award in the "Accrual Accounting Pioneers" Program, organized by the Accrual Accounting Center, in the category of Sustainability and Excellence. Competing with 250 government entities, the Authority’s achievement reaffirms its leadership in implementing the highest standards of sustainability and financial transparency.
+        </p>
+        </br>
+        <p>
+          The Authority excelled by achieving 100% compliance in submitting its 2023 financial statements, which were externally audited in accordance with international accounting standards. This milestone included launching initiatives to modernize financial policies in line with national regulations, implementing advanced technologies to improve financial resource management, budget planning, and enhancing governance and financial sustainability.
+        </p>
+        </br>
+        <p>
+          Through integrated strategic efforts, the Authority has improved the efficiency of financial data management and applied standards of transparency and accountability, contributing to outstanding financial performance. These accomplishments have also supported the transition from a cash basis to an accrual accounting system, aligning with the goals of Saudi Vision 2030 to enhance data quality and improve the Kingdom’s credit rating.
+        </p>
+        </br>
+        <p>
+          This award crowns the Saudi Water Authority’s commitment to adopting global best practices in accounting, reinforcing transparency and financial governance, and supporting national development and sustainability goals.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          حصلت الهيئة السعودية للمياه على الجائزة الماسية ضمن برنامج رواد الاستحقاق المحاسبي، الذي نظمه مركز الاستحقاق المحاسبي، وذلك عن فئة الاستدامة والتميز، التي حظيت بمشاركة 250 جهة حكومية متنافسة، تأكيدًا لريادتها في تطبيق أعلى معايير الاستدامة والشفافية المالية.
+        </p>
+        </br>
+        <p>
+          وتميزت الهيئة بتحقيق نسبة التزام بلغت 100% في تقديم القوائم المالية لعام 2023م، والتي خضعت للمراجعة الخارجية وفق معايير المحاسبة الدولية، حيث شملت إطلاق مبادرات لتحديث السياسات المالية بما يتوافق مع الأنظمة الوطنية، وتفعيل تقنيات متقدمة لتحسين إدارة الموارد المالية، والتخطيط للميزانيات، وتعزيز الحوكمة والاستدامة المالية.
+        </p>
+        </br>
+        <p>
+          وتمكنت الهيئة عبر جهود استراتيجية متكاملة من تعزيز كفاءة إدارة البيانات المالية وتطبيق معايير الشفافية والمساءلة، ما أسهم في تحقيق أعلى مستويات الأداء المالي. كما أسهمت هذه الإنجازات في دعم التحول من الأساس النقدي إلى أساس الاستحقاق المحاسبي، بما يواكب مستهدفات رؤية السعودية 2030 لتحسين جودة البيانات وتعزيز التصنيف الائتماني للمملكة.
+        </p>
+        </br>
+        <p>
+          وتتوج هذه الجائزة التزام الهيئة السعودية للمياه بتطبيق أفضل الممارسات المحاسبية العالمية، ودورها في تعزيز الشفافية والحوكمة المالية، ضمن مساعيها لتحقيق الاستدامة ودعم التنمية الوطنية.
+        </p>
+      `
+    },
+    {
+      id: 49, // Unique identifier
+      shortTitle: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      shortTitleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      title: 'Saudi Arabia to Host 2026 IDRA World Congress',
+      titleAr: 'المملكة تفوز باستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA 2026',
+      imageUrl: '../../assets/images/news/news-49.webp', // Path to the main image
+      contentImageUrl: '../../assets/images/news/news-49.webp', // Path to the content-specific image
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh - Saudi Arabia',
+      dateEn: 'December 9, 2024', // English date
+      date: this.en === 'ar' ? '9 ديسمبر 2024' : 'December 9, 2024', // Dynamic date
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time', // Dynamic read time
+      content: `
+        <p>
+          The International Desalination and Reuse Association (IDRA) has announced that Saudi Arabia will host the 2026 IDRA World Congress, following the current session held in Abu Dhabi under the theme “Addressing Water Scarcity.” The event brings together experts and specialists from around the globe, reaffirming Saudi Arabia’s leadership as a key global player in the water sector and a strong advocate for sustainability and water security initiatives.
+        </p>
+        <br/>
+        <p>
+          This selection highlights the Kingdom’s prominent role in addressing water challenges as the world’s largest producer of desalinated water. Saudi Arabia’s extensive record of technological innovations and sustainable initiatives has propelled significant progress in enhancing water security through advanced desalination technologies and innovative reuse practices. The decision aligns with the Saudi Vision 2030, which prioritizes sustainable development and the advancement of strategic sectors, positioning Saudi Arabia as a global hub for innovation in desalination technologies and renewable energy.
+        </p>
+        <br/>
+        <p>
+          The upcoming congress will provide an international platform to address growing water challenges, including water scarcity and the impacts of climate change. Experts and specialists from over 60 countries will gather to showcase the latest technological innovations and sustainable solutions in the water sector. The event will also foster international collaboration and build strategic partnerships aimed at developing innovative, practical solutions to global water issues.
+        </p>
+        <br/>
+        <p>
+          The global trust in Saudi Arabia’s selection to host the next congress underscores its ongoing efforts to promote environmental sustainability and protect natural resources. These efforts include the establishment of a global water organization headquartered in Riyadh to unify international efforts in addressing water challenges comprehensively. The announcement also coincides with Saudi Arabia’s hosting of COP16, further demonstrating the Kingdom’s commitment to adopting innovative solutions to environmental and climate issues. This commitment aligns with its approach to achieving harmony between water sustainability and environmental protection.
+        </p>
+        <br/>
+        <p>
+          Saudi Arabia’s hosting of the 2026 IDRA World Congress marks another strategic step in solidifying its pivotal role in shaping a sustainable water future. It reinforces the Kingdom’s position as a global leader in water innovation, blending technological advancement with strategic vision, and opening the door for global collaboration in addressing increasing water challenges.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          أعلنت المنظمة الدولية لتحلية المياه وإعادة استخدامها (IDRA) اختيار المملكة العربية السعودية لاستضافة المؤتمر العالمي لتحلية المياه وإعادة استخدامها IDRA لعام 2026، خلال انعقاد دورته الحالية التي تستضيفها العاصمة الإماراتية أبوظبي تحت شعار “معالجة ندرة المياه”، بمشاركة نخبة من الخبراء والمختصين من دول العالم كافة، تأكيدًا على مكانة المملكة الريادية؛ بوصفها أحد أهم اللاعبين العالميين في قطاع المياه والداعمين لجهود ومبادرات الاستدامة والأمن المائي.
+        </p>
+        <br/>
+        <p>
+          ويعزز هذا الاختيار موقع المملكة الريادي في مواجهة التحديات المائية، باعتبارها أكبر منتج عالمي للمياه المحلاة، وامتلاكها سجلًا حافلًا من الابتكارات التقنية والمبادرات المستدامة، بعدما استطاعت من خلال مشروعاتها العملاقة تحقيق تقدم بارز ونوعي في تعزيز الأمن المائي، باستخدام تقنيات تحلية المياه المتقدمة وإعادة استخدام مبتكرة، كما تأتي في إطار التزام المملكة برؤية 2030، التي تسعى إلى تحقيق التنمية المستدامة وتطوير قطاعات استراتيجية، يُعد قطاع المياه أحد أبرز محاورها، التي جعلت السعودية مركزًا عالميًا للابتكار في تقنيات تحلية المياه والطاقة المتجددة.
+        </p>
+        <br/>
+        <p>
+          سيوفر المؤتمر في نسخته المنتظرة منصةً دوليةً لمناقشة التحديات المائية المتزايدة، بما في ذلك ندرة المياه وأثر التغير المناخي، وسيجمع نخبة الخبراء والمختصين من أكثر من 60 دولة، لاستعراض أحدث الابتكارات التقنية والحلول المستدامة في مجال المياه. كما سيتيح فرصة لتعزيز التعاون الدولي وبناء شراكات استراتيجية، تهدف إلى إيجاد حلول مبتكرة وعملية لمشكلات المياه على المستوى العالمي.
+        </p>
+        <br/>
+        <p>
+          وتؤكد الثقة العالمية في اختيار المملكة لاستضافة الدورة القادمة جهودها المستمرة لتعزيز الاستدامة البيئية وحماية الموارد الطبيعية، من أبرزها تأسيس منظمة عالمية للمياه مقرها الرياض، لتوحيد الجهود الدولية لمعالجة تحديات المياه بشكل شامل، إلى جانب تزامن الإعلان مع استضافة المملكة لمؤتمر الأطراف (COP16) الذي يعكس التزامها بتبني حلول مبتكرة في قضايا البيئة والمناخ، وهو التزام يدعم توجهاتها نحو تحقيق تكامل بين استدامة المياه وحماية البيئة.
+        </p>
+        <br/>
+        <p>
+          الجدير بالذكر أن استضافة المملكة للمؤتمر العالمي لتحلية المياه 2026 خطوة استراتيجية أخرى تؤكد دورها المحوري في تشكيل مستقبل مائي مستدام، يعزز مكانتها كدولة قائدة في مجال المياه، تجمع بين التطور التقني والرؤية الاستراتيجية، وتفتح الباب أمام العالم للتعاون في مواجهة التحديات المائية المتزايدة.
+        </p>
+      `
+    },
+    {
+      id: 50,
+      shortTitle: "SWA and MBSC Conclude High-Potential Development Program",
+      shortTitleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات",
+      title: "Saudi Water Authority, Prince Mohammed Bin Salman College Conclude High-Potential Development Program",
+      titleAr: "الهيئة السعودية للمياه وكلية الأمير محمد بن سلمان تختتمان برنامج تطوير القدرات للقيادات الواعدة",
+      imageUrl: "../../assets/images/news/news-50.webp",
+      contentImageUrl: "../../assets/images/news/news-50.webp",
+      location: this.en === 'ar' ? 'مدينة الملك عبدالله الاقتصادية - المملكة العربية السعودية' : 'King Abdullah Economic City, Saudi Arabia',
+      dateEn: "December 19, 2024",
+      date: this.en === 'ar' ? '19 ديسمبر 2024' : 'December 19, 2024',
+      readTime: this.en === 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      content: `
+        <p>
+          Under the patronage of His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority (SWA), and Prof. Zeger Degraeve, Dean of Prince Mohammed Bin Salman College (MBSC) of Business & Entrepreneurship, the High-Potential Development Program concluded today (Thursday) at King Abdullah Economic City.
+        </p>
+        <br/>
+        <p>
+          The program saw the participation of 70 trainees from the Authority’s staff and was organized as part of a strategic Memorandum of Understanding between the Authority and the College. The agreement includes collaboration in leadership development, digital transformation support, women’s empowerment, and national workforce development.
+        </p>
+        <br/>
+        <p>
+          The program aims to prepare a new generation of leaders to achieve excellence in the water sector and other critical industries in the Kingdom. It focuses on enabling participants to enhance self-awareness, identify strengths, and develop advanced leadership skills aligned with institutional success requirements.
+        </p>
+        <br/>
+        <p>
+          Additionally, the program emphasizes fostering a culture of innovation and transformative thinking to create sustainable impact and build effective professional partnerships that promote collaboration and knowledge exchange.
+        </p>
+        <br/>
+        <p>
+          This partnership reflects the Saudi Water Authority’s commitment to supporting sustainable development and investing in leadership capacity building, enhancing operational efficiency, and solidifying its role as a key contributor to achieving the objectives of Saudi Vision 2030.
+        </p>
+        <br/>
+        <p>
+          It also aligns with the mission of Prince Mohammed Bin Salman College to prepare entrepreneurial leaders equipped with strategic thinking and innovation skills.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، وعميد كلية الأمير محمد بن سلمان للإدارة وريادة الأعمال البروفيسور زيجر ديجريف، اختتم في مدينة الملك عبدالله الاقتصادية، برنامج تطوير القدرات للقيادات الواعدة بمشاركة 70 متدرب ومتدربة من منسوبي الهيئة واللذي نُظَّمَ بالشراكة بين الهيئة والكلية كجزء من مذكرة التفاهم الاستراتيجية التي تتضمن التعاون في تطوير القيادات، ودعم التحول الرقمي، وتمكين المرأة، وتنمية الكوادر الوطنية. مستهدفاً إعداد جيل جديد من القادة لتحقيق التميز في قطاع المياه والقطاعات الحيوية في المملكة، والتركيز على تمكين المشاركين من تعزيز الوعي الذاتي واكتشاف نقاط القوة، وتطوير مهارات قيادية متقدمة تتماشى مع متطلبات النجاح المؤسسي، إلى جانب ترسيخ ثقافة الابتكار والتفكير التحولي لتحقيق أثر مستدام، وبناء شراكات مهنية فعّالة تعزز التعاون وتبادل الخبرات.
+        </p>
+        <br/>
+        <p>
+          وتعكس هذه الشراكة، التزام الهيئة السعودية للمياه بدعم مسيرة التنمية المستدامة والاستثمار في بناء القدرات القيادية، تعزيزًا لكفاءتها التشغيلية وترسيخًا لدورها كمحرك مساهم في تحقيق أهداف رؤية المملكة 2030، كما تتماشى مع رسالة كلية الأمير محمد بن سلمان في إعداد قادة رياديين يمتلكون مهارات التفكير الاستراتيجي والابتكار.
+        </p>
+      `
     }
+
+
+
+
+
 
 
 

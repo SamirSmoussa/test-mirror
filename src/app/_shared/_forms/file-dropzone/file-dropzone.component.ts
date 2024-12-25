@@ -38,7 +38,7 @@ export class FileDropzoneComponent {
 
       // Check file extension
       const fileExtension = file.name.split('.').pop().toLowerCase();
-      if (!this.allowedExtensions.includes(fileExtension)) {
+      if (!this.allowedExtensions.map(extension => extension.toLowerCase()).includes(fileExtension)) {
         this.showError(
           this.en == 'en'
             ? `File type not allowed. Allowed types: ${this.allowedExtensions

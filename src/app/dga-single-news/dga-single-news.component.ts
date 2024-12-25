@@ -1,13 +1,14 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../../src/services/news.service';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { UrlService } from '../../../src/services/url.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-dga-single-news',
@@ -23,7 +24,9 @@ export class DgaSingleNewsComponent {
   showImage = false;
   en = $localize`:@@en:en`;
   isBrowser: boolean;
+  isServer: boolean;
   urlWithoutLang = '';
+  imageUrl: SafeUrl | null = null;
 
 
   previousRoutes: IPreviousRoutes[] = [
@@ -48,18 +51,25 @@ export class DgaSingleNewsComponent {
     private sanitizer: DomSanitizer
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
+    this.isServer = isPlatformServer(this.platformId);
     this.urlWithoutLang = urlService.urlWithoutLang;
   }
 
   ngOnInit() {
+    // if(this.isBrowser){
     this.route.paramMap.subscribe((params) => {
       this.newsId = params.get('id');
       if (this.newsId) {
         const id = parseInt(this.newsId, 10);
         this.newsService.getNewsById(id).subscribe({
           next: (item) => {
+            // console.log(true);
+            // console.log(this.newsItem);
             this.showImage = true;
             this.newsItem = item;
+            if (item?.contentImageUrl) {
+              this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
+            }
             this.setMetaTagsNews();
             if (item) {
               this.pageName = { en: item.title, ar: item.titleAr };
@@ -72,6 +82,7 @@ export class DgaSingleNewsComponent {
         });
       }
     });
+  // }
   }
 
   onImageLoad() {
@@ -97,6 +108,25 @@ export class DgaSingleNewsComponent {
     }
   }
 
+  getImageUrl(): string {
+    const domain = environment.url
+    
+    try {
+      if (this.newsItem?.contentImageUrl) {
+        // Remove the relative path segments (../../) if present
+        const cleanPath = this.newsItem.contentImageUrl.replace(/^\.\.\/\.\.\//g, '');
+        return `${domain}/${cleanPath}`;
+      } else {
+        // Return default image path if no contentImageUrl
+        return `${domain}/assets/images/default_meta_image.png`;
+      }
+    } catch (error) {
+      console.error('Failed to construct URL:', error);
+      // Return default image path in case of error
+      return `${domain}/assets/images/default_meta_image.png`;
+    }
+  }
+
   setMetaTagsNews() {
     const truncateString = (value: string, limit: number = 30): string => {
       if (!value) return '';
@@ -115,8 +145,10 @@ export class DgaSingleNewsComponent {
         this.urlWithoutLang + 'assets/images/default_meta_image.png'
       );
 
+
     const description =
       this.en === 'en' ? this.newsItem!.title : this.newsItem!.titleAr;
+      // console.log(description);
 
     this.titleService.setTitle(title);
 
@@ -147,7 +179,7 @@ export class DgaSingleNewsComponent {
     });
     this.metaService.updateTag({
       property: 'og:image',
-      content: imageUrl.toString(),
+      content: this.getImageUrl()
     });
 
     this.metaService.updateTag({
@@ -165,8 +197,16 @@ export class DgaSingleNewsComponent {
     });
     this.metaService.updateTag({
       name: 'twitter:image',
-      content: imageUrl.toString(),
+      content: this.getImageUrl()
     });
+
+    //The Meta Tag init function should never be restricted to run in the server.
+    //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
+    if(this.isServer){
+    this.newsItem!.contentAr="";
+    this.newsItem!.content="";
+    }
   }
+
 }
 

@@ -8,7 +8,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { NewsItem, NewsService } from '../../../src/services/news.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DgaNewsCardComponent } from "../_shared/dga-components/dga-news-card/dga-news-card.component";
 import { register } from 'swiper/element/bundle';
@@ -39,15 +39,20 @@ export class DgaLatestNewsComponent {
   clickCount: number = 0;
 
   news: NewsItem[] = [];
+  isBrowser: boolean;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private newsService: NewsService
-  ) { }
+  ) {
+    this.isBrowser=isPlatformBrowser(platformId);
+   }
 
   ngAfterViewInit(): void {
     // Initialize Swiper instances
+    if(this.isBrowser){
     this.initializeSwipers();
+    
 
     // Select the section to observe
     const section = document.querySelector('#home_news');
@@ -74,6 +79,7 @@ export class DgaLatestNewsComponent {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances

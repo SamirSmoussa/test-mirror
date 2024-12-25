@@ -16,8 +16,11 @@
 
   <div class="w-full mb-10">
 
-    <img (load)="onImageLoad()" [src]="sanitizeUrl(newsItem.contentImageUrl)" alt="News"
-      [class]="showImage ? 'opacity-100' : ''" class="opacity-0 w-full h-full object-cover rounded-lg" />
+    <!-- <img (load)="onImageLoad()" [src]="sanitizeUrl(newsItem.contentImageUrl)" alt="News"
+      [class]="showImage ? 'opacity-100' : ''" class="opacity-0 w-full h-full object-cover rounded-lg" /> -->
+      <img [src]="imageUrl" (load)="onImageLoad()" alt="News Image"
+      [class]="showImage ? 'opacity-100' : ''" class="opacity-0 w-full h-full object-cover rounded-lg"
+      />
   </div>
 
   <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">

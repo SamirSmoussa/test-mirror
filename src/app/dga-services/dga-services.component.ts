@@ -27,18 +27,28 @@ import {
   animate,
 } from '@angular/animations';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
-import { SkeletonCardComponent } from "../skeleton-card/skeleton-card.component";
-import { DgaCardServiceComponent } from "../_shared/dga-components/dga-card-service/dga-card-service.component";
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
+import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
+import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-service/dga-card-service.component';
 
 @Component({
   selector: 'app-dga-services',
   templateUrl: './dga-services.component.html',
   styleUrls: ['./dga-services.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, SearchInputComponent, FormsModule, ReactiveFormsModule, SkeletonCardComponent, DgaCardServiceComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    DgaToggleButtonGroupComponent,
+    SearchInputComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    SkeletonCardComponent,
+    DgaCardServiceComponent,
+  ],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -128,10 +138,12 @@ export class DgaServicesComponent implements OnInit {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
-          item.category == 'License' || ['18', '21', '22'].includes(item.id)
+          item.category == 'License' || ['18', '21', '22', '23', '24'].includes(item.id)
         //18 --> Escalating Complaints Request
         //21 --> Water Bill Calculator
         //22 --> Complaints Inquiry
+        //23 --> submit Reports
+        //24 --> Reports Inquiry
       );
 
       // this.filterServiceData('All');
@@ -155,6 +167,20 @@ export class DgaServicesComponent implements OnInit {
           service.icon = '../../assets/images/dga-icons/water-energy.svg';
         }
       });
+      // add new service
+      this.filterdService.push({
+
+        id: '25',
+        serviceTitle: 'Inquiries about transactions',
+        serviceTitleAr: 'الاستعلام عن المعاملات',
+        serviceDescription: 'The Transaction Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+        serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+        beneficiariesAr: ['الأفراد'],
+        beneficiaries: ['Individual'],
+        icon: '../../assets/images/dga-icons/droplet.svg',
+        slug: 'request-transaction-inquiry',
+      })
+      console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call
     });

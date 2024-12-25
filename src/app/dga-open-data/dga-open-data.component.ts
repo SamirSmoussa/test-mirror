@@ -29,6 +29,7 @@ import {
   transition,
   animate,
 } from '@angular/animations';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -96,14 +97,35 @@ export class DgaOpenDataComponent implements OnInit {
     dataType: [''],
   });
   dataType: any = [];
+
+  title: ILocalizedItem = {
+    en: 'Saudi Water Authority | Open Data',
+    ar: 'SWA | البيانات المفتوحة',
+  };
+  description: ILocalizedItem = {
+    en: 'Open data means that which any individual can use freely, without technical, financial or legal restrictions, as well as reuse and publish it, taking into account the requirements of the legal license under which this data was published through the National Open Data Portal',
+    ar: 'يُقصد بالبيانات المفتوحة تلك التي يُمكن لأي فرد استخدامها بحرية، ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها، مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال البوابة الوطنية للبيانات المفتوحة',
+  };
+  keywords: ILocalizedItem = {
+    en: 'Saudi Water Authority, SWA, Vision, 2030, Open data', 
+    ar: 'البيانات المفتوحة ,الهيئة السعودية للمياه, SWA, الرؤية, '
+  };
+
   constructor(
     private readonly opendataservice: OpenDataService,
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private metaService: MetaTagsService,
   ) { }
 
   ngOnInit(): void {
     this.getOrganization();
+    this.metaService.setMetaTags(
+      this.title,
+      this.description,
+      this.keywords,
+      this.language
+    );
   }
 
   navigateTo(link: ILink) {

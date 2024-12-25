@@ -39,7 +39,7 @@ export class DgaWatiiraComponent {
       title: {
         en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
       },
-      link: { path: '/watiira' },
+      link: { path: '/wtiira' },
     },
 
   ];
@@ -178,12 +178,12 @@ export class DgaWatiiraComponent {
   clickCount: number = 0;
 
   title: ILocalizedItem = {
-    en: 'Water Technology Innovation and Research Institute',
-    ar: ' ابتكار تقنيات المياه والأبحاث',
+    en: 'About | Water Technology Innovation and Research Institute',
+    ar: 'حول | معهد ابتكار تقنيات المياه والأبحاث',
   };
   description: ILocalizedItem = {
-    en: 'Water Technology Innovation and Research Institute',
-    ar: ' ابتكار تقنيات المياه والأبحاث',
+    en: 'About Water Technology Innovation and Research Institute',
+    ar: 'حول معهد تقنيات المياه والأبحاث',
   };
   keywords: ILocalizedItem = {
     en: 'Saudi Water Authority, SWA, Vision, 2030',

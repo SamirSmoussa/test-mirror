@@ -4,21 +4,21 @@ export const environment = {
   production: false,
   staging: false,
   serve: true,
-    // apiUrl: 'https://e-services-api.swa.gov.sa',
+  // apiUrl: 'https://e-services-api.swa.gov.sa',
   // apiUrl: 'https://e-services-swaprd-api.atit.sa',
 
   // apiUrl: 'https://e-services-swa-api.atit.sa',
   // apiUrl: 'https://localhost:5000', // https
-  // apiUrl: 'http://localhost:5000', // http
+  apiUrl: 'http://localhost:5000', // http
   // url: 'http://localhost:4200',
-  apiUrl:  'https://e-services-api.swa.gov.sa',
+  // apiUrl:  'https://e-services-api.swa.gov.sa',
   // apiUrl: 'http://localhost:5000',
   url: 'http://localhost:4000',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   indexUrl: 'http://localhost:4200',
-  searchUrl: 'http://localhost:4200',
-
+  // searchUrl: 'http://localhost:4200',
+  searchUrl: 'https://tst.swa.gov.sa',
 
   // //Botpress chatbot (Staging - tst.swa.gov.sa)
   clientId: '7d0670e0-7e5a-4188-9108-149675297565',
@@ -31,5 +31,4 @@ export const environment = {
   //Botpress chatbot (Personal - TestAccount)
   // clientId: 'df450ddb-1e58-44ad-8f1b-c609b7ce9fc1',
   // botId: '0ac2def5-744a-46b1-b50d-0bc42b188410',
-
 };

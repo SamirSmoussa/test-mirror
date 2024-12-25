@@ -1,0 +1,9 @@
+.border-active {
+  background-color: var(--dga-black-text-color);
+}
+a:hover .border-active {
+  background-color: #98a2b3;
+}
+a:active .border-active {
+  background-color: var(--dga-black-text-color);
+}

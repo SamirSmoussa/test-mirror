@@ -51,6 +51,7 @@ export class DgaSlideServicesComponent {
 
   ngAfterViewInit(): void {
 
+    if(this.isBrowser){
     // Initialize Swiper instances
 
     this.initializeSwipers();
@@ -80,6 +81,7 @@ export class DgaSlideServicesComponent {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances

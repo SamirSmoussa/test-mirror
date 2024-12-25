@@ -46,7 +46,11 @@ class SitemapCrawler {
       const $ = cheerio.load(response.data);
       // Add the current URL to sitemap if it is a clean URL (no fragments, no media)
       if (!url.hash && !this.isMediaUrl(url.href)) {
-        this.addToSitemap(url.href);
+        if (url.pathname.includes('/en/') || url.pathname.includes('/ar/')) {
+          this.addToSitemap(url.href);
+          // console.log("proxy-mjs");
+          // console.log(url.href);
+        }
         this.addUniquePath(url.pathname);
       }
 

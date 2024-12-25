@@ -21,7 +21,7 @@ export interface MenuItem {
 export const menuItems: MenuItem[] = [
   {
     title: 'عن الهيئة',
-    titleEn: 'About the Authority',
+    titleEn: 'About ',
     url: '',
     children: [
       {
@@ -116,6 +116,12 @@ export const menuItems: MenuItem[] = [
             url: 'https://www.swcc.gov.sa/ar',
             external: true,
           },
+          {
+            title: 'الجهات المرخصة',
+            titleEn: 'Licensed Entities',
+            url: '/licensed-entities',
+            external: false,
+          },
         ],
       },
     ],
@@ -123,7 +129,7 @@ export const menuItems: MenuItem[] = [
 
   {
     title: 'خدمات الهيئة',
-    titleEn: 'SWA Services',
+    titleEn: 'Services',
     url: '/services',
   },
 
@@ -146,7 +152,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'ابتكار تقنيات المياه والأبحاث',
             titleEn: 'Water Technology Innovation and Research',
-            url: '/watiira',
+            url: '/wtiira',
           },
         ],
       },
@@ -271,7 +277,12 @@ export const menuItems: MenuItem[] = [
           {
             title: 'طلب تصعيد الشكاوى',
             titleEn: 'Request to escalate complaints',
-            url: '/services/escalate-complaints-request',
+            url: 'services/escalate-complaints-request',
+          },
+          {
+            title: 'استعلام عن المعاملات',
+            titleEn: 'Inquiries about transactions',
+            url: '/request-transaction-inquiry',
           },
         ],
       },

@@ -1,52 +1,90 @@
-<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+<app-dga-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
   <!-- <div class="container mx-auto p-4 sm:p-6 bg-[#FCFCFC] shadow-lg rounded-lg"> -->
-  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-10 relative">
+  <div
+    class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-10 relative"
+  >
     <!-- عرض تفاصيل الشركة -->
-    <div *ngIf="companyDetails" class="bg-white p-6 mb-7 rounded-lg mt-6 shadow-md">
+    <div
+      *ngIf="companyDetails"
+      class="bg-white p-6 mb-7 rounded-lg mt-6 shadow-md"
+    >
       <h2
-        class="text-[var(--dga-black-text-color)] text-2xl font-bold mb-6 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        class="text-[var(--dga-black-text-color)] text-2xl font-bold mb-6 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
         {{ language == "en" ? "Company Details" : "تفاصيل الشركة" }}
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-lg text-[#161616]">
         <div class="flex flex-col">
-          <span class="font-semibold">{{ language == "en" ? "Company Name:" : "اسم الشركة:" }}</span>
+          <span class="font-semibold">{{
+            language == "en" ? "Company Name:" : "اسم الشركة:"
+          }}</span>
           <span class="mt-1">
-            {{ language == "en" ? companyDetails.companyNameEnglish : companyDetails.companyName }}
+            {{
+              language == "en"
+                ? companyDetails.companyNameEnglish
+                : companyDetails.companyName
+            }}
           </span>
         </div>
         <div class="flex flex-col">
-          <span class="font-semibold">{{ language == "en" ? "Commercial Register:" : "السجل التجاري:" }}</span>
+          <span class="font-semibold">{{
+            language == "en" ? "Commercial Register:" : "السجل التجاري:"
+          }}</span>
           <span class="mt-1">
             {{ companyDetails.commercialRegisterNumber }}
           </span>
         </div>
         <div class="flex flex-col">
-          <span class="font-semibold">{{ language == "en" ? "Registration Date:" : "تاريخ التسجيل:" }}</span>
+          <span class="font-semibold">{{
+            language == "en" ? "Registration Date:" : "تاريخ التسجيل:"
+          }}</span>
           <span class="mt-1">
-            {{ companyDetails.commercialRegisterEntryDate | date : "dd/MM/yyyy" }}
+            {{
+              companyDetails.commercialRegisterEntryDate | date : "dd/MM/yyyy"
+            }}
           </span>
         </div>
         <div class="flex flex-col">
-          <span class="font-semibold">{{ language == "en" ? "Status:" : "الحالة:" }}</span>
-          <span class="mt-1 font-bold" [ngClass]="{
+          <span class="font-semibold">{{
+            language == "en" ? "Status:" : "الحالة:"
+          }}</span>
+          <span
+            class="mt-1 font-bold"
+            [ngClass]="{
               'text-green-600': companyDetails.status === 1,
               'text-red-600': companyDetails.status !== 1
-            }">
-            {{ language == "en"
-            ? (companyDetails.status === 1 ? "Active" : "Inactive")
-            : (companyDetails.status === 1 ? "نشط" : "غير نشط") }}
+            }"
+          >
+            {{
+              language == "en"
+                ? companyDetails.status === 1
+                  ? "Active"
+                  : "Inactive"
+                : companyDetails.status === 1
+                ? "نشط"
+                : "غير نشط"
+            }}
           </span>
         </div>
       </div>
     </div>
 
-
     <!-- عرض الرخص المرتبطة بالشركة -->
-    <div *ngIf="companyDetails?.licenses?.length > 0" class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md ">
+    <div
+      *ngIf="companyDetails?.licenses?.length > 0"
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-        {{ language == "en" ? "Associated Licenses" : "الرخص المرتبطة بالشركة" }}
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en" ? "Associated Licenses" : "الرخص المرتبطة بالشركة"
+        }}
       </h2>
 
       <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
@@ -71,28 +109,52 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let license of companyDetails.licenses" class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                {{ language == "en" ? license.licenseNumberEnglish || "N/A" : license.licenseNumber || "غير متوفر" }}
-              </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                {{ language == "en" ? license.licenseServiceName || "N/A" : license.licenseServiceNameAr || "غير متوفر"
+            <tr
+              *ngFor="let license of companyDetails.licenses"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{
+                  language == "en"
+                    ? license.licenseNumberEnglish || "N/A"
+                    : license.licenseNumber || "غير متوفر"
                 }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{
+                  language == "en"
+                    ? license.licenseServiceName || "N/A"
+                    : license.licenseServiceNameAr || "غير متوفر"
+                }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ license.licenseStartDate }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ license.expiryDate }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 <div class="flex flex-wrap items-center gap-2">
-                  <button (click)="viewPdf(license.id)"
-                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all">
+                  <button
+                    (click)="viewPdf(DocumentCategory.License, license.id)"
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
                     {{ language == "en" ? "View" : "عرض" }}
                   </button>
-                  <button (click)="downloadPdf(license.id)"
-                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all">
+                  <button
+                    (click)="downloadPdf(DocumentCategory.License, license.id)"
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
                     {{ language == "en" ? "Download" : "تحميل" }}
                   </button>
                 </div>
@@ -103,12 +165,18 @@
       </div>
     </div>
 
-    <div *ngIf=" companyDetails?.productionPlants.length > 0" class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md ">
-
-
+    <div
+      *ngIf="companyDetails?.purifiedProductionPlants.length > 0"
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-        {{ language == "en" ? "Production Plant" : "محطات الإنتاج" }}
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Purified Water Production Plants"
+            : "محطات انتاج المياة المنقاة"
+        }}
       </h2>
 
       <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
@@ -128,52 +196,487 @@
                 {{ language == "en" ? "Design Capacity" : "السعة التصميمية" }}
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{ language == "en" ? "Commercial Operation Date" : "تاريخ التشغيل التجاري" }}
+                {{
+                  language == "en"
+                    ? "Commercial Operation Date"
+                    : "تاريخ التشغيل التجاري"
+                }}
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{ language == "en" ? "Purified Water Status" : "حالة نشاط إنتاج المياه المنقاة" }}
+                {{ language == "en" ? "Status" : "الحالة " }}
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{ language == "en" ? "Potable Desalinated Water Status" : "حالة نشاط إنتاج المياه المنقاة - مناهل
-                المياه الصالحة للشرب" }}
+                {{ language == "en" ? "Document" : "المستند" }}
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let plant of companyDetails.productionPlants" class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ plant.name }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+            <tr
+              *ngFor="let plant of companyDetails.purifiedProductionPlants"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ plant.location | cityByCode : language }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{
-                language == "en"
-                ? plant.technologyType == 0
-                ? "Reverse Osmosis Technology"
-                : "Other Technology"
-                : plant.technologyType == 0
-                ? "تقنية التناضح العكسي"
-                : "تقنية أخرى"
+                  language == "en"
+                    ? plant.technologyType == 0
+                      ? "Reverse Osmosis Technology"
+                      : "Other Technology"
+                    : plant.technologyType == 0
+                    ? "تقنية التناضح العكسي"
+                    : "تقنية أخرى"
                 }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ plant.designCapacity }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ plant.commercialOperationDate }}
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.designCapacity }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                <span *ngIf="plant.purifiedWaterStatus == '1'" class="text-green-600">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.commercialOperationDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="plant.purifiedWaterStatus == '1'"
+                  class="text-green-600"
+                >
                   {{ language == "en" ? "Licensed" : "مرخص" }}
                 </span>
-                <span *ngIf="plant.purifiedWaterStatus == '0'" class="text-red-600">
+                <span
+                  *ngIf="plant.purifiedWaterStatus == '0'"
+                  class="text-red-600"
+                >
                   {{ language == "en" ? "Unlicensed" : "غير مرخص" }}
                 </span>
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                <span *ngIf="plant.potableDesalinatedWaterStatus == '1'" class="text-green-600">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="plant.purifiedWaterStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="
+                      viewPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      *ngIf="companyDetails?.desalinatedProductionPlants.length > 0"
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Desalinated Water Production Plants"
+            : "محطات انتاج المياة المحلاة"
+        }}
+      </h2>
+
+      <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
+        <table class="w-full border-collapse min-w-[700px]">
+          <thead class="bg-gray-100 text-[#161616]">
+            <tr>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Plant Name" : "اسم المحطة" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Location" : "الموقع" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Technology Type" : "نوع التقنية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Design Capacity" : "السعة التصميمية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{
+                  language == "en"
+                    ? "Commercial Operation Date"
+                    : "تاريخ التشغيل التجاري"
+                }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Status" : "الحالة " }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let plant of companyDetails.desalinatedProductionPlants"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.location | cityByCode : language }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{
+                  language == "en"
+                    ? plant.technologyType == 0
+                      ? "Reverse Osmosis Technology"
+                      : "Other Technology"
+                    : plant.technologyType == 0
+                    ? "تقنية التناضح العكسي"
+                    : "تقنية أخرى"
+                }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.designCapacity }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.commercialOperationDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="plant.desalinatedWaterStatus == '1'"
+                  class="text-green-600"
+                >
                   {{ language == "en" ? "Licensed" : "مرخص" }}
                 </span>
-                <span *ngIf="plant.potableDesalinatedWaterStatus == '0'" class="text-red-600">
+                <span
+                  *ngIf="plant.desalinatedWaterStatus == '0'"
+                  class="text-red-600"
+                >
                   {{ language == "en" ? "Unlicensed" : "غير مرخص" }}
                 </span>
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="plant.desalinatedWaterStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="
+                      viewPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      *ngIf="companyDetails?.miniPurifiedProductionPlants.length > 0"
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Purified Water Mini Production Plants"
+            : "محطات انتاج المياة المنقاة من المحطات المصغرة"
+        }}
+      </h2>
+
+      <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
+        <table class="w-full border-collapse min-w-[700px]">
+          <thead class="bg-gray-100 text-[#161616]">
+            <tr>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Plant Name" : "اسم المحطة" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Location" : "الموقع" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Technology Type" : "نوع التقنية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Design Capacity" : "السعة التصميمية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{
+                  language == "en"
+                    ? "Commercial Operation Date"
+                    : "تاريخ التشغيل التجاري"
+                }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Status" : "الحالة " }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let plant of companyDetails.miniPurifiedProductionPlants"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.location | cityByCode : language }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{
+                  language == "en"
+                    ? plant.technologyType == 0
+                      ? "Reverse Osmosis Technology"
+                      : "Other Technology"
+                    : plant.technologyType == 0
+                    ? "تقنية التناضح العكسي"
+                    : "تقنية أخرى"
+                }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.designCapacity }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.commercialOperationDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="plant.miniPurifiedWaterStatus == '1'"
+                  class="text-green-600"
+                >
+                  {{ language == "en" ? "Licensed" : "مرخص" }}
+                </span>
+                <span
+                  *ngIf="plant.miniPurifiedWaterStatus == '0'"
+                  class="text-red-600"
+                >
+                  {{ language == "en" ? "Unlicensed" : "غير مرخص" }}
+                </span>
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="plant.miniPurifiedWaterStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="
+                      viewPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      *ngIf="companyDetails?.miniDesalinatedProductionPlants.length > 0"
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Desalinated Water Mini Production Plants"
+            : "محطات انتاج المياة المحلاة من المحطات المصغرة"
+        }}
+      </h2>
+
+      <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
+        <table class="w-full border-collapse min-w-[700px]">
+          <thead class="bg-gray-100 text-[#161616]">
+            <tr>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Plant Name" : "اسم المحطة" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Location" : "الموقع" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Technology Type" : "نوع التقنية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Design Capacity" : "السعة التصميمية" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{
+                  language == "en"
+                    ? "Commercial Operation Date"
+                    : "تاريخ التشغيل التجاري"
+                }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Status" : "الحالة " }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="
+                let plant of companyDetails.miniDesalinatedProductionPlants
+              "
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.location | cityByCode : language }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{
+                  language == "en"
+                    ? plant.technologyType == 0
+                      ? "Reverse Osmosis Technology"
+                      : "Other Technology"
+                    : plant.technologyType == 0
+                    ? "تقنية التناضح العكسي"
+                    : "تقنية أخرى"
+                }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.designCapacity }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.commercialOperationDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="plant.miniDesalinatedWaterStatus == '1'"
+                  class="text-green-600"
+                >
+                  {{ language == "en" ? "Licensed" : "مرخص" }}
+                </span>
+                <span
+                  *ngIf="plant.miniDesalinatedWaterStatus == '0'"
+                  class="text-red-600"
+                >
+                  {{ language == "en" ? "Unlicensed" : "غير مرخص" }}
+                </span>
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="plant.miniDesalinatedWaterStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="
+                      viewPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.ProductionPlant, plant.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -181,14 +684,17 @@
       </div>
     </div>
 
-
     <!-- عرض وحدات التخزين -->
-    <div *ngIf="
+    <div
+      *ngIf="
         companyDetails?.licenses?.length > 0 &&
-        companyDetails?.storageUnits?.length > 0" class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md ">
-
+        companyDetails?.storageUnits?.length > 0
+      "
+      class="p-4 sm:p-6 rounded-lg mt-6 bg-white shadow-md"
+    >
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
         {{ language == "en" ? "Storage Units" : "وحدات التخزين" }}
       </h2>
 
@@ -217,49 +723,99 @@
               <th class="px-4 py-3 text-start border-b border-gray-200">
                 {{ language == "en" ? "Status" : "الحالة" }}
               </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
+              </th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let unit of companyDetails.storageUnits" class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ unit.name }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ unit.manufacturer }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+            <tr
+              *ngFor="let unit of companyDetails.storageUnits"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ unit.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ unit.manufacturer }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ unit.location | cityByCode : language }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> <span *ngIf="unit.tankType == 0">{{
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span *ngIf="unit.tankType == 0">{{
                   language == "en" ? "Concrete" : "خرسانة"
-                  }}</span>
+                }}</span>
                 <span *ngIf="unit.tankType == 1">{{
                   language == "en" ? "Steel" : "حديد"
-                  }}</span>
+                }}</span>
                 <span *ngIf="unit.tankType != 0 && unit.tankType != 1">{{
                   language == "en" ? "Other" : "أخرى"
-                  }}</span>
+                }}</span>
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ unit.designCapacity }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ unit.createdDate }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> <span *ngIf="unit.status == '1'"
-                  class="text-green-600">{{
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ unit.designCapacity }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ unit.createdDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span *ngIf="unit.status == '1'" class="text-green-600">{{
                   language == "en" ? "Licensed" : "مرخص"
-                  }}</span>
+                }}</span>
                 <span *ngIf="unit.status == '0'" class="text-red-600">{{
                   language == "en" ? "Unlicensed" : "غير مرخص"
-                  }}</span>
+                }}</span>
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="unit.status == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="viewPdf(DocumentCategory.Storage, unit.id)"
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="downloadPdf(DocumentCategory.Storage, unit.id)"
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-
     </div>
 
     <!-- عرض محطات المعالجة -->
-    <div *ngIf="
-        companyDetails?.treatmentPlants?.length > 0
-      " class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto">
-
+    <div
+      *ngIf="companyDetails?.treatmentPlants?.length > 0"
+      class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto"
+    >
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
         {{ language == "en" ? "Treatment Plants" : "محطات المعالجة" }}
       </h2>
 
@@ -281,66 +837,114 @@
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
                 {{
-                language == "en"
-                ? "Commercial Operation Date"
-                : "تاريخ
-                التشغيل التجاري"
+                  language == "en"
+                    ? "Commercial Operation Date"
+                    : "تاريخ  التشغيل التجاري"
                 }}
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{
-                language == "en"
-                ? "Wastewater Treatment Status"
-                : "حالة
-                معالجة مياه الصرف"
-                }}
+                {{ language == "en" ? "Status" : "الحالة " }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let plant of companyDetails.treatmentPlants" class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ plant.name }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> {{ plant.location | cityByCode :
-                language }}
+            <tr
+              *ngFor="let plant of companyDetails.treatmentPlants"
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.name }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> <span
-                  *ngIf="plant.treatmentType == 0">{{
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.location | cityByCode : language }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span *ngIf="plant.treatmentType == 0">{{
                   language == "en" ? "Secondary" : "ثنائي"
-                  }}</span>
+                }}</span>
                 <span *ngIf="plant.treatmentType == 1">{{
                   language == "en" ? "Tertiary" : "ثلاثي"
-                  }}</span>
-                <span *ngIf="plant.treatmentType != 0 && plant.treatmentType != 1">{{ language == "en" ? "Other" :
-                  "أخرى"
-                  }}</span>
+                }}</span>
+                <span
+                  *ngIf="plant.treatmentType != 0 && plant.treatmentType != 1"
+                  >{{ language == "en" ? "Other" : "أخرى" }}</span
+                >
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ plant.designCapacity }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> {{ plant.commercialOperationDate }}
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.designCapacity }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"> <span
-                  *ngIf="plant.wastewaterTreatmentStatus == '1'" class="text-green-600">{{ language == "en" ?
-                  "Licensed" : "مرخص" }}</span>
-                <span *ngIf="plant.wastewaterTreatmentStatus == '0'" class="text-red-600">{{ language == "en" ?
-                  "Unlicensed" : "غير مرخص" }}</span>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ plant.commercialOperationDate }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="plant.wastewaterTreatmentStatus == '1'"
+                  class="text-green-600"
+                  >{{ language == "en" ? "Licensed" : "مرخص" }}</span
+                >
+                <span
+                  *ngIf="plant.wastewaterTreatmentStatus == '0'"
+                  class="text-red-600"
+                  >{{ language == "en" ? "Unlicensed" : "غير مرخص" }}</span
+                >
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="plant.wastewaterTreatmentStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="viewPdf(DocumentCategory.TreatmentPlant, plant.id)"
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.TreatmentPlant, plant.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
         </table>
-
       </div>
-
-
     </div>
 
     <!-- عرض توزيع المياه المعالجة -->
-    <div *ngIf="
-
-        companyDetails?.distributionNetworks?.length > 0
-      " class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto">
-
+    <div
+      *ngIf="companyDetails?.drinkingWaterDistributionNetworks?.length > 0"
+      class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto"
+    >
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-        {{ language == "en" ? "Distribution Networks" : "شبكات التوزيع" }}
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Desalinated and purified water distribution networks"
+            : "شبكات توزيع المياة المحلاة والمنقاة"
+        }}
       </h2>
 
       <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
@@ -364,64 +968,103 @@
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
                 {{
-                language == "en"
-                ? "Average Water Distributed"
-                : "متوسط
-                المياه الموزعة"
+                  language == "en"
+                    ? "Average Water Distributed"
+                    : "متوسط  المياه الموزعة"
                 }}
               </th>
+
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{
-                language == "en"
-                ? "Status of treated water transportation and
-                distribution"
-                : "حالة نقل وتوزيع المياه المعالجة "
-                }}
+                {{ language == "en" ? "Status" : "الحالة " }}
               </th>
               <th class="px-4 py-3 text-start border-b border-gray-200">
-                {{
-                language == "en"
-                ? "Status of distribution of desalinated and
-                purified water"
-                : "حالة توزيع المياه المحلاة والمنقاة"
-                }}
+                {{ language == "en" ? "Document" : "المستند" }}
               </th>
             </tr>
           </thead>
 
           <tbody>
-            <tr *ngFor="let distribution of companyDetails.distributionNetworks"
-              class="hover:bg-gray-50 transition-colors">
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ distribution.name }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+            <tr
+              *ngFor="
+                let distribution of companyDetails.drinkingWaterDistributionNetworks
+              "
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ distribution.location | cityByCode : language }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">{{ distribution.region }}</td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.region }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ distribution.connectionPoint }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ distribution.networkLength }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
                 {{ distribution.averageWaterDistributed }}
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                <span *ngIf="distribution.treatedWaterDistributionStatus == '1'" class="text-green-600">{{ language ==
-                  "en" ? "Licensed" : "مرخص" }}</span>
-                <span *ngIf="distribution.treatedWaterDistributionStatus == '0'" class="text-red-600">{{ language ==
-                  "en"
-                  ? "Unlicensed" : "غير مرخص" }}</span>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="
+                    distribution.purifiedAndDesalinatedWaterDistributionStatus ==
+                    '1'
+                  "
+                  class="text-green-600"
+                  >{{ language == "en" ? "Licensed" : "مرخص" }}</span
+                >
+                <span
+                  *ngIf="
+                    distribution.purifiedAndDesalinatedWaterDistributionStatus ==
+                    '0'
+                  "
+                  class="text-red-600"
+                  >{{ language == "en" ? "Unlicensed" : "غير مرخص" }}</span
+                >
               </td>
-              <td class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200">
-                <span *ngIf="
-                distribution.purifiedAndDesalinatedWaterDistributionStatus ==
-                '1'
-              " class="text-green-600">{{ language == "en" ? "Licensed" : "مرخص" }}</span>
-                <span *ngIf="
-                distribution.purifiedAndDesalinatedWaterDistributionStatus ==
-                '0'
-              " class="text-red-600">{{ language == "en" ? "Unlicensed" : "غير مرخص" }}</span>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="
+                    distribution.purifiedAndDesalinatedWaterDistributionStatus ==
+                    '1'
+                  "
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="viewPdf(DocumentCategory.Network, distribution.id)"
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.Network, distribution.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -429,5 +1072,133 @@
       </div>
     </div>
 
+    <div
+      *ngIf="companyDetails?.treatedWaterDistributionNetworks?.length > 0"
+      class="bg-white p-4 sm:p-6 rounded-lg mt-6 overflow-x-auto"
+    >
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{
+          language == "en"
+            ? "Treated water distribution networks"
+            : "شبكات نقل وتوز یع المیاه المعالجة "
+        }}
+      </h2>
+
+      <div class="overflow-x-auto rounded-lg text-nowrap md:text-normal mt-6">
+        <table class="w-full border-collapse min-w-[700px]">
+          <thead class="bg-gray-100 text-[#161616]">
+            <tr>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Name" : "الاسم" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Location" : "الموقع" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Region" : "المنطقة" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Connection Point" : "نقطة الاتصال" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Network Length" : "طول الشبكة" }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{
+                  language == "en"
+                    ? "Average Water Distributed"
+                    : "متوسط  المياه الموزعة"
+                }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Status" : "الحالة " }}
+              </th>
+              <th class="px-4 py-3 text-start border-b border-gray-200">
+                {{ language == "en" ? "Document" : "المستند" }}
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr
+              *ngFor="
+                let distribution of companyDetails.treatedWaterDistributionNetworks
+              "
+              class="hover:bg-gray-50 transition-colors"
+            >
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.name }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.location | cityByCode : language }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.region }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.connectionPoint }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.networkLength }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                {{ distribution.averageWaterDistributed }}
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <span
+                  *ngIf="distribution.treatedWaterDistributionStatus == '1'"
+                  class="text-green-600"
+                  >{{ language == "en" ? "Licensed" : "مرخص" }}</span
+                >
+                <span
+                  *ngIf="distribution.treatedWaterDistributionStatus == '0'"
+                  class="text-red-600"
+                  >{{ language == "en" ? "Unlicensed" : "غير مرخص" }}</span
+                >
+              </td>
+              <td
+                class="px-4 py-3 text-sm text-gray-700 border-b border-gray-200"
+              >
+                <div
+                  *ngIf="distribution.treatedWaterDistributionStatus == '1'"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    (click)="viewPdf(DocumentCategory.Network, distribution.id)"
+                    class="bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "View" : "عرض" }}
+                  </button>
+                  <button
+                    (click)="
+                      downloadPdf(DocumentCategory.Network, distribution.id)
+                    "
+                    class="bg-[#161616] hover:bg-[#000] text-white px-4 py-2 rounded-md shadow-md transition-all"
+                  >
+                    {{ language == "en" ? "Download" : "تحميل" }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </app-dga-page-container>

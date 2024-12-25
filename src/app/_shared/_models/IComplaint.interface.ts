@@ -27,6 +27,8 @@ export interface IComplaint {
   description: string;
   status: ComplaintStatus;
   canReOpen: boolean;
+
+  comment: string;
 }
 
 export enum ComplaintStatus {
