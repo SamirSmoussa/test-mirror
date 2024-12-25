@@ -85,7 +85,6 @@ export class CitizensViolationReportsComponent implements OnInit {
   hasMetRelevantParty?: boolean = false;
   presentOfRelevantParty?: boolean = false;
   dataAccuracyChecked: boolean = false;
-  onOthers: boolean = false;
 
   showLogo = false;
 
@@ -95,7 +94,6 @@ export class CitizensViolationReportsComponent implements OnInit {
   };
 
   isBodyOverlapped: boolean = true;
-  language: string = $localize`:@@en:en`;
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -110,28 +108,16 @@ export class CitizensViolationReportsComponent implements OnInit {
     ar: ' خدمة تقديم البلاغات',
   };
 
-  serviceData: any[] = [];
-  filterdService: any[] = [];
-  visitType: string = 'On-Site';
   form: FormGroup;
   inquiryForm: FormGroup;
   types: { value: string; label: string }[] = [];
   leakAmount: { value: string; label: string }[] = [];
 
-  showOnBehalf = false;
 
-  requestFilePath: string = '';
-  requestFile?: File;
 
-  meetingAddress: string = '';
-  // meetingAddressAr: string = '';
-  minutesOfMeeting: string = '';
   statuses: any[] = [];
   isInquiry: boolean = false;
   report: ICitizensViolationReport | null = null;
-
-  minLength: number | null = null;
-  maxLength: number | null = null;
 
   // map
   selectedLocation: { lat: number; lng: number } | null = null;
@@ -414,13 +400,7 @@ export class CitizensViolationReportsComponent implements OnInit {
     // You can emit an event or call a parent component method here
   }
 
-  shouldShowComplaintNumber(): boolean {
-    const complainRelatedAuthorityName = this.form.get(
-      'complainRelatedAuthorityName'
-    )?.value;
-    this.onOthers = true;
-    return complainRelatedAuthorityName != 3;
-  }
+
   openMapModal() {
     this.map.openMapModal();
   }
