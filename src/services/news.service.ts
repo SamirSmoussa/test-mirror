@@ -3217,7 +3217,71 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           وتعكس هذه الشراكة، التزام الهيئة السعودية للمياه بدعم مسيرة التنمية المستدامة والاستثمار في بناء القدرات القيادية، تعزيزًا لكفاءتها التشغيلية وترسيخًا لدورها كمحرك مساهم في تحقيق أهداف رؤية المملكة 2030، كما تتماشى مع رسالة كلية الأمير محمد بن سلمان في إعداد قادة رياديين يمتلكون مهارات التفكير الاستراتيجي والابتكار.
         </p>
       `
+    },
+    {
+      id: 51,
+      shortTitle: "In Meeting Chaired by Deputy Governor of Makkah Region, Water Sector Reviews Strategy and Water Service Projects",
+      shortTitleAr: "في اجتماع ترأسه نائب أمير منطقة مكة المكرمة.. منظومة المياه تستعرض استراتيجيها ومشاريع المياه المتعلقة بخدمات المياه في المنطقة ",
+      title: "In Meeting Chaired by Deputy Governor of Makkah Region, Water Sector Reviews Strategy and Water Service Projects",
+      titleAr: "في اجتماع ترأسه نائب أمير منطقة مكة المكرمة.. منظومة المياه تستعرض استراتيجيها ومشاريع المياه المتعلقة بخدمات المياه في المنطقة ",
+      imageUrl: "../../assets/images/news/news-51.webp",
+      contentImageUrl: "../../assets/images/news/news-51.webp",
+      location: this.en === 'ar' ? 'جدة - المملكة العربية السعودية' : 'Jeddah, Saudi Arabia',
+      dateEn: "December 25, 2024",
+      date: this.en === 'ar' ? '25 ديسمبر 2024 ' : 'December 25, 2024',
+      readTime: this.en === 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      content: `
+        <p>
+          The water sector reviewed the latest developments in water projects within the Makkah Region during a meeting chaired by His Royal Highness Prince Saud bin Mishaal bin Abdulaziz, Deputy Governor of Makkah Region, at the Makkah Region Emirate headquarters in Jeddah. The meeting was attended by several princes, His Excellency Eng. Abdullah Al-Abdulkarim, President of the Saudi Water Authority, and leaders from the water sector.
+        </p>
+        <br/>
+        <p>
+          During the meeting, HRH was briefed on the strategy, ongoing development projects related to water services in the region, and future projects aimed at enhancing the quality of services provided.
+        </p>
+        <br/>
+        <p>
+          The region currently has 432 approved water distribution projects, with a total budget exceeding SAR 44 billion. These include 265 water projects, 129 sanitation projects, and 38 projects for design, supervision, and consultancy.
+        </p>
+        <br/>
+        <p>
+          The meeting featured a detailed explanation of the plans and initiatives implemented by the Saudi Water Authority in collaboration with its partners to improve water and environmental services in the region. Discussions addressed challenges facing the team and proposed solutions to achieve goals and enhance the water system. The efforts include utilizing natural water resources such as the region’s 71 dams, which have a total capacity of 863 million cubic meters, as well as development projects aimed at improving citizen services, achieving well-being, and enhancing quality of life in line with the aspirations of the Kingdom’s leadership.
+        </p>
+        <br/>
+        <p>
+          During the meeting, the sector also presented key initiatives, including the Government, Schools, and Mosques Water Efficiency Program and the Government Consumption Reduction Initiative, which is being implemented across nine governorates in the region.
+        </p>
+        <br/>
+        <p>
+          Additionally, the meeting highlighted development opportunities to improve infrastructure, execute a range of projects, and sign operational and supervisory contracts that adhere to approved specifications and standards. These efforts translate plans into tangible service projects that play a significant role in enhancing operational efficiency, improving performance, and expanding water network coverage across the governorates of the Makkah Region.
+        </p>
+      `,
+      contentAr: `
+      <p>
+        استعرضت منظومة المياه آخر التطورات المتعلقة بتنفيذ المشاريع المائية في منطقة مكة المكرمة، جاء ذلك في اجتماع ترأسه صاحب السمو الملكي الأمير سعود بن مشعل بن عبدالعزيز نائب أمير منطقة مكة المكرمة، في مقر الإمارة بجدة، بحضور عدد من أصحاب السمو الأمراء، ومعالي رئيس الهيئة السعودية للمياه المهندس عبدالله العبدالكريم وقيادات منظومة المياه.
+      </p>
+      <br/>
+      <p>
+        واطلع سموه خلال الاجتماع على استراتيجية الأعمال والمشاريع التطويرية المتعلقة بخدمات المياه في المنطقة وآلية سير العمل فيها، والمشاريع المستقبلية؛ بهدف الارتقاء بمستوى الخدمات المقدمة.
+      </p>
+      <br/>
+      <p>
+        وقد بلغ عدد مشاريع توزيع المياه المعتمدة في المنطقة 432 مشروعًا بتكلفة مالية تجاوزت 44 مليار ريال، منها 265 مشروعًا للمياه، و129 مشروعًا للصرف الصحي، و38 مشروعًا للتصاميم والإشراف والاستشاريين.
+      </p>
+      <br/>
+      <p>
+        تخلل الاجتماع شرح تفصيلي عن الخطط والأعمال التي تنفذها الهيئة السعودية للمياه مع شركائها من الجهات، لتطوير خدماتها المقدمة بالقطاع المائي والبيئي في المنطقة، ومناقشة التحديات التي تواجه الفريق وطرق تجاوزها؛ بوضع الحلول اللازمة لتحقيق الأهداف، وتعزيز منظومة المياه من خلال الموارد المائية الطبيعية المتاحة، التي يأتي من ضمنها السدود في المنطقة البالغ عددها 71 سدًا، بسعة إجمالية تبلغ 863 مليون م3، إلى جانب المشاريع التطويرية، التي ترتقي بخدمة المواطن، وتحقق الرفاهية والوصول إلى جودة الحياة، وفقًا لتطلعات القيادة الرشيدة.
+      </p>
+      <br/>
+      <p>
+        واستعرضت المنظومة لسموه خلال الاجتماع، أبرز مبادرات الهيئة، ومن أهمها مبادرة مشروع الترشيد الحكومي والمدارس والمساجد، ومبادرة خفض الاستهلاك في الجهات الحكومية، المنفذة في 9 محافظات بالمنطقة.
+      </p>
+      <br/>
+      <p>
+        وتم خلال الاجتماع التطرق إلى الفرص التطويرية التي من خلالها سيتم الإسهام في تحسين البنية التحتية، بالإضافة إلى تنفيذ حزمة من المشاريع وإبرام العقود التشغيلية والإشرافية طبقًا للمواصفات والمعايير المعتمدة، التي تترجم الخطط على أرض الواقع بمشاريع خدمية ملموسة، تؤدي دورًا كبيرًا في رفع الكفاءة التشغيلية، وتحسين الأداء، وزيادة نسبة التغطية بشبكات المياه في محافظات منطقة مكة المكرمة.
+      </p>
+    `
     }
+
 
 
 
