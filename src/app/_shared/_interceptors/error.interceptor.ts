@@ -10,6 +10,7 @@ import { inject } from '@angular/core';
 import { NavigationExtras, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, Observable, throwError } from 'rxjs';
+import { DgaToasterService } from '../_dga-toaster/services/dga-toaster.service';
 
 // This interceptor is used to catch errors from the API and display them to the user.
 export const errorInterceptor: HttpInterceptorFn = (
@@ -18,6 +19,8 @@ export const errorInterceptor: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const router = inject(Router);
   const toastr = inject(ToastrService);
+
+  const dga_toastr = inject(DgaToasterService);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -101,7 +104,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             const defaultTitle = error.error.title || 'Error';
             const defaultDetail =
               error.error.detail || 'Something unexpected went wrong';
-            toastr.error(defaultDetail, defaultTitle);
+            dga_toastr.error(defaultDetail, defaultTitle);
             console.error(error);
             break;
         }
