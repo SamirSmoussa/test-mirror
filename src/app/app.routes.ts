@@ -47,6 +47,7 @@ import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
+import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
 
 export const routes: Routes = [
 
@@ -70,7 +71,7 @@ export const routes: Routes = [
   { path: 'reports', component: DgaReportsComponent },
   { path: 'vision', component: DgaVisionComponent },
   { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
-  { path: 'open-data', component: DgaOpenDataComponent },
+  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
