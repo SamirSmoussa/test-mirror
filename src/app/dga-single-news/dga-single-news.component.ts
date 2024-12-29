@@ -127,7 +127,7 @@ export class DgaSingleNewsComponent {
       return `${domain}/assets/images/default_meta_image.png`;
     }
   }
-  
+
   setMetaTagsNews() {
     const truncateString = (value: string, limit: number = 30): string => {
       if (!value) return '';
@@ -145,6 +145,7 @@ export class DgaSingleNewsComponent {
       : this.sanitizeUrl(
         this.urlWithoutLang + 'assets/images/default_meta_image.png'
       );
+
 
     const description =
       this.en === 'en' ? this.newsItem!.title : this.newsItem!.titleAr;

@@ -161,7 +161,7 @@
                         <ul class="list-disc-small">
                           <ng-container *ngFor="let subItem of child.children">
                             <li
-                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg">
+                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg px-2">
                               <a *ngIf="subItem.external" [href]="subItem.external ? subItem.url : null" [attr.target]="
                                   subItem.external ? '_blank' : null
                                 " class="block text-base font-medium py-2 hover:underline -ms-0">

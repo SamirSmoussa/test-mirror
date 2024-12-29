@@ -105,8 +105,8 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: [
           {
-            title: 'الأكاديمية السعودية للمياه',
-            titleEn: 'Saudi Water Academy',
+            title: 'أكاديمية المياه',
+            titleEn: 'Water Academy',
             url: 'https://www.swacademy.com/ar',
             external: true,
           },
@@ -279,6 +279,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Request to escalate complaints',
             url: 'services/escalate-complaints-request',
           },
+          // {
+          //   title: 'استعلام عن المعاملات',
+          //   titleEn: 'Inquiries about transactions',
+          //   url: '/request-transaction-inquiry',
+          // },
         ],
       },
       // {
