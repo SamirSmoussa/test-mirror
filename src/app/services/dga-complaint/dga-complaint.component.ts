@@ -306,12 +306,13 @@ export class DgaComplaintComponent implements OnInit {
             case 'CANCELLED':
               this.showLogo = false;
               this.onAuthenticationCancelled();
+              this.nafathService.showAuthenticationError(status);
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
               this.showLogo = false;
-              this.onAuthenticationFailure(status);
+              this.nafathService.showAuthenticationError(status);
               break;
             default:
               this.showLogo = false;
@@ -477,6 +478,7 @@ export class DgaComplaintComponent implements OnInit {
               this.isSending = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
+              this.nafathService.showAuthenticationError(status);
 
               break;
             case 'EXPIRED':
@@ -484,14 +486,13 @@ export class DgaComplaintComponent implements OnInit {
             case 'ERROR':
               this.showLogo = false;
               this.isSending = false;
-              this.onAuthenticationFailure(status);
+              this.nafathService.showAuthenticationError(status);
               console.log('3 ---');
               break;
 
             default:
               this.showLogo = false;
               this.isSending = false;
-              // this.onAuthenticationFailure(status);
               console.log('4 ---');
               break;
           }
@@ -520,7 +521,7 @@ export class DgaComplaintComponent implements OnInit {
           this.router.navigate(['/escalate-complaints-request']);
         },
         error: (err) => {
-          this.onAuthenticationFailure(err);
+          this.handleError(err);
         },
       });
   }
