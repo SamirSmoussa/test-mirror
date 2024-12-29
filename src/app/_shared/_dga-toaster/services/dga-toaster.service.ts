@@ -26,9 +26,9 @@ export class DgaToasterService {
       .rootNodes[0] as HTMLElement;
     document.body.appendChild(domElement);
 
-    setTimeout(() => {
-      this.dismiss();
-    }, duration);
+    // setTimeout(() => {
+    //   this.dismiss();
+    // }, duration);
   }
 
   success(title: string, desc: string, duration: number = 3000) {
@@ -48,6 +48,7 @@ export class DgaToasterService {
   }
 
   dismiss() {
+    this.toastComponentRef.instance.close();
     this.appRef.detachView(this.toastComponentRef.hostView);
     this.toastComponentRef.destroy();
   }

@@ -6,19 +6,31 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="toast w-[98%] md:max-w-[420px] md:min-w-[320px] fixed top-10 right-1 md:right-5 p-5 rounded-lg border-s-[8px] shadow-lg  bg-white flex gap-4 items-start space-x-4"
-         [ngClass]="toastStyles[type].border">
-      <div class="flex items-center justify-center">
-        <div class="text-2xl p-2 rounded-full flex items-center justify-center" [ngClass]="toastStyles[type].bg" [innerHTML]="icons[type]"></div>
-      </div>
-      <div class="flex flex-col">
-        <strong class="text-[16px] focus-within:">{{ title }}</strong>
-        <p class="text-sm opacity-90 mt-1">{{ message }}</p>
-      </div>
-      <button class="ml-4 focus:outline-none" (click)="close()">
-        <i class="fa-solid fa-x text-[#6B6B6B] cursor-pointer text-[12px]"></i>
-      </button>
+    <div #toast class="toast fixed top-5 right-2 md:right-5 w-[95%] md:max-w-[420px] min-w-[320px]
+     p-5 rounded-lg border-s-[6px] shadow-xl bg-white flex gap-4 items-start"
+     [ngClass]="toastStyles[type].border">
+
+  <!-- Icon Section -->
+  <div class="flex items-center justify-center">
+    <div class="text-2xl w-10 h-10 p-2 rounded-full flex items-center justify-center"
+         [ngClass]="toastStyles[type].bg"
+         [innerHTML]="icons[type]">
     </div>
+  </div>
+
+  <!-- Text Section -->
+  <div class="flex flex-col w-full">
+    <strong class="text-lg text-gray-800">{{ title }}</strong>
+    <p class="text-sm text-gray-600 opacity-90 mt-1 leading-relaxed">{{ message }}</p>
+  </div>
+
+  <!-- Close Button -->
+  <button class="ml-4 focus:outline-none hover:scale-110 transition-all ease-in-out"
+          (click)="close()">
+    <i class="fa-solid fa-x text-gray-500 cursor-pointer text-[14px]"></i>
+  </button>
+</div>
+
   `,
   styles: [
     `
@@ -64,10 +76,10 @@ export class DgaToasterComponent implements OnInit {
   };
 
   icons = {
-    success: `<img src="../../assets/images/toast-icon/success.png" class="w-4 h-4">`,
-    error: `<img src="../../assets/images/toast-icon/error.png" class="w-4 h-4">`,
-    info: `<img src="../../assets/images/toast-icon/info.png" class="w-4 h-4">`,
-    warning: `<img src="../../assets/images/toast-icon/warning.png" class="w-4 h-4">`,
+    success: `<img src="../../assets/images/toast-icon/success.svg" class="w-6 h-6 md:w-8 md:h-8">`,
+    error: `<img src="../../assets/images/toast-icon/error.svg" class="w-6 h-6 md:w-8 md:h-8">`,
+    info: `<img src="../../assets/images/toast-icon/info.png" class="w-6 h-6 md:w-8 md:h-8">`,
+    warning: `<img src="../../assets/images/toast-icon/warning.png" class="w-6 h-6 md:w-8 md:h-8">`,
   };
 
 
@@ -79,8 +91,20 @@ export class DgaToasterComponent implements OnInit {
   }
 
   close() {
-    if (this.viewRef) {
-      this.appRef.detachView(this.viewRef);
+    const toastElement = document.querySelector('.toast') as HTMLElement;
+    if (toastElement) {
+      // Apply smooth fade-out and slide animation
+      toastElement.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+      toastElement.style.transform = 'translateX(150%)';
+      toastElement.style.opacity = '0';
+
+      // Wait for animation to complete before removing the element
+      setTimeout(() => {
+        this.appRef.detachView(this.viewRef);
+        this.viewRef.destroy();
+      }, 400); // Match the transition duration
     }
   }
+
+
 }
