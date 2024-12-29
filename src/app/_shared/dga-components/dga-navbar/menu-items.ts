@@ -279,11 +279,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Request to escalate complaints',
             url: 'services/escalate-complaints-request',
           },
-          {
-            title: 'استعلام عن المعاملات',
-            titleEn: 'Inquiries about transactions',
-            url: '/request-transaction-inquiry',
-          },
+          // {
+          //   title: 'استعلام عن المعاملات',
+          //   titleEn: 'Inquiries about transactions',
+          //   url: '/request-transaction-inquiry',
+          // },
         ],
       },
       // {
