@@ -72,7 +72,7 @@ export const routes: Routes = [
   { path: 'reports', component: DgaReportsComponent },
   { path: 'vision', component: DgaVisionComponent },
   { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
-  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], }, //Doesn't prerender this path
+  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
