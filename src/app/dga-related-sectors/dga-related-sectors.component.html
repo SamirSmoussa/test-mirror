@@ -58,7 +58,7 @@
 
 
 
-        <p class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 ">
+        <p *ngIf="currentSector.slug != 'swpc'" class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 ">
 
           {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
         </p>
@@ -71,7 +71,7 @@
         </p>
 
         <!-- button  -->
-        <div class="mt-auto">
+        <div class="">
           <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
             <app-dga-button
               [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
