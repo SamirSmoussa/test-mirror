@@ -415,7 +415,7 @@ export class TamkeenComponent implements OnInit {
   @Input() programAdmissionReq_07: string =
     this.en == 'en'
       ? 'Must agree to participate in the 3-month training program for engineering track candidates at the Saudi Water Academy in Jubail.'
-      : 'الموافقة على دخول البرنامج التدريبي لمدة 3 أشهر لمرشحي المسارات الهندسية وذلك في الأكاديمية السعودية للمياه بالجبيل';
+      : 'الموافقة على دخول البرنامج التدريبي لمدة 3 أشهر لمرشحي المسارات الهندسية وذلك في أكاديمية المياه بالجبيل';
 
   @Input() programAdmissionStg_01: string =
     this.en == 'en' ? 'Submission: July 7' : 'التقديم – شهر يوليو (7 July)';

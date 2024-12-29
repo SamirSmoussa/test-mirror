@@ -148,7 +148,7 @@ export class DgaSiteMapComponent implements OnInit {
   //       },
   //       {
   //         content: {
-  //           ar: 'الأكاديمية السعودية للمياه',
+  //           ar: 'أكاديمية المياه',
   //           en: 'Saudi Water Academy',
   //         },
   //         link: '/site-map',
