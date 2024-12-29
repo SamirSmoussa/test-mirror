@@ -4,6 +4,7 @@ import { Observable, Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import Swal from 'sweetalert2';
 import { SweetAlertService } from './sweet-alert.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +20,8 @@ export class NafathService {
   constructor(
     private http: HttpClient,
     private ngZone: NgZone,
-    private sweetAlertService: SweetAlertService
+    private sweetAlertService: SweetAlertService,
+    private toastrService: ToastrService
   ) {}
 
   sendRequest(nationalId: string): Observable<any> {
@@ -301,5 +303,50 @@ export class NafathService {
       message,
       this.en === 'en' ? 'Dismiss' : 'إلغاء'
     );
+  }
+
+  public showAuthenticationError(status: string): void {
+    let title = this.en === 'en' ? 'Error' : 'خطأ';
+    let message = '';
+    const confirmButtonText = this.en === 'en' ? 'OK' : 'موافق';
+
+    switch (status) {
+      case 'CANCELLED':
+        message =
+          this.en === 'en'
+            ? 'Authentication through Nafath was cancelled by the user.'
+            : 'تم إلغاء عملية التحقق عبر نفاذ بواسطة المستخدم.';
+
+            title = this.en === 'en' ? 'Info' : 'معلومات';
+        break;
+      case 'EXPIRED':
+        message =
+          this.en === 'en'
+            ? 'The authentication process through Nafath has expired.'
+            : 'انتهت صلاحية عملية التحقق عبر نفاذ.';
+        break;
+      case 'NOTFOUND':
+        message =
+          this.en === 'en'
+            ? 'The authentication process through Nafath was not found.'
+            : 'عملية التحقق عبر نفاذ غير موجودة.';
+        break;
+      case 'ERROR':
+        message =
+          this.en === 'en'
+            ? 'An error occurred during the authentication process through Nafath.'
+            : 'حدث خطأ أثناء عملية التحقق عبر نفاذ.';
+        break;
+      default:
+        message =
+          this.en === 'en'
+            ? 'Unknown status during authentication through Nafath.'
+            : 'حالة غير معروفة أثناء عملية التحقق عبر نفاذ.';
+        break;
+    }
+
+    status == 'CANCELLED'
+      ? this.toastrService.info(message, title)
+      : this.toastrService.error(message, title);
   }
 }
