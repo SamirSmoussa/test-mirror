@@ -83,7 +83,7 @@ import { map } from 'rxjs';
               class="p-2 md:p-3 w-[25%] min-w-[120px] overflow-hidden text-ellipsis my-auto"
             >
               <!-- Check if id is 1001 or grater then this company did not come from database, instead it was added as static information from api -->
-              <ng-container *ngIf="entity.id >= 1001; else dbEntity">
+              <ng-container >
                 <span class="text-gray-900">
                   {{
                     language == 'en'
@@ -92,21 +92,7 @@ import { map } from 'rxjs';
                   }}
                 </span>
               </ng-container>
-              <ng-template #dbEntity>
-                <a
-                  [routerLink]="[
-                    '/licensed-entities',
-                    entity.commercialRegisterNumber
-                  ]"
-                  class="text-blue-600 hover:text-blue-800 hover:underline"
-                >
-                  {{
-                    language == 'en'
-                      ? entity.companyNameEnglish
-                      : entity.companyName
-                  }}
-                </a>
-              </ng-template>
+    
             </div>
             <!-- <div
               class="p-2 md:p-3 w-[10%] min-w-[80px] overflow-hidden text-ellipsis my-auto"
