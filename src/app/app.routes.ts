@@ -45,7 +45,6 @@ import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pag
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
 import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
-import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
 import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
@@ -73,7 +72,7 @@ export const routes: Routes = [
   { path: 'reports', component: DgaReportsComponent },
   { path: 'vision', component: DgaVisionComponent },
   { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
-  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], }, //Doesn't prerender this path
+  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
@@ -95,9 +94,6 @@ export const routes: Routes = [
   { path: 'pilot-plant', redirectTo: 'wtiira/pilot-plant' },
   { path: 'wtiira/pilot-plant', component: DgaPilotPlantComponent },
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
-  { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
-
-
 
   // --------------------------------------------------------------------------------------------------------------
 
