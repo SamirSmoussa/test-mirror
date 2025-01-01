@@ -180,16 +180,19 @@ export class DgaTransactionInqueryFormComponent {
 
   onSubmit() {
     if (this.form.valid) {
-
+      this.showLogo = true
       this.nafathService.startNafathAuthentication(this.form.get('id')?.value).subscribe({
         next: (res) => {
           if (res === 'COMPLETED') {
             this.submitForm(); //Submits the form and gets the document status after Nafath authentication
           }
+          this.showLogo = false
         },
         error: () => {
           console.log('err')
+          this.showLogo = false
         }
+
       })
     }
   }
@@ -254,7 +257,7 @@ export class DgaTransactionInqueryFormComponent {
   submitForm() {
     this.noResult = null
     this.result = null
-    this.showLogo = true
+    // this.showLogo = true
     const date = this.form.get('transition_date')?.value
     const docNo = this.form.get('transition_number')?.value
     const reqBody: TarasulDocumentRequest = {
@@ -294,7 +297,7 @@ export class DgaTransactionInqueryFormComponent {
         //3 Document Not Found.
         //Handle these - Errorcode with ErrorDesc
 
-        this.showLogo = false
+        // this.showLogo = false
       },
       error: (error) => {
         console.error('Error:', error);
