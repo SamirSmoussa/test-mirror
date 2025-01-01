@@ -53,18 +53,18 @@ export class DgaTransactionInqueryFormComponent {
   onOthers: boolean = false;
   title: string =
     this.en === 'en'
-      ? 'Request Inquiries about transactions'
+      ? 'Request document status Inquiry'
       : 'طلب الاستعلام عن المعاملات';
   showLogo = false;
 
 
   headerContent: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The document status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
 
   description: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The document status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
   keywords: ILocalizedItem = {
@@ -85,14 +85,14 @@ export class DgaTransactionInqueryFormComponent {
     },
     {
       title: {
-        en: 'Inquiries about transactions',
+        en: 'document status Inquiry',
         ar: 'الاستعلام عن المعاملات',
       }, link: { path: '/request-transaction-inquiry' }
     },
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Request Inquiries about transactions',
+    en: 'Request document status Inquiry',
     ar: 'طلب الاستعلام عن المعاملات'
   };
   form!: FormGroup;
@@ -102,7 +102,7 @@ export class DgaTransactionInqueryFormComponent {
       value: 'created',
       label:
         this.en === 'en'
-          ? 'Transaction of an establishment with the Authority'
+          ? 'Document of an establishment with the Authority'
           : 'معاملة منشأة بالهيئة',
     },
     // {
