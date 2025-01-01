@@ -21,14 +21,14 @@
 
           <a *ngIf="service.category === 'License'" [href]="service.serviceLink" target="_blank">
 
-            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request service'" [color]="
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request Service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
               "></app-dga-button>
           </a>
 
           <a *ngIf="service.category !== 'License'" [routerLink]="service.serviceLink">
 
-            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request service'" [color]="
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request Service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
               "></app-dga-button>
           </a>
@@ -108,7 +108,8 @@
     </div>
 
 
-    <div *ngIf="service.category !== 'License' && service.id.toString() !== '22' && service.id.toString() !== '23' && service.id.toString() !== '24'">
+    <div
+      *ngIf="service.category !== 'License' && service.id.toString() !== '22' && service.id.toString() !== '23' && service.id.toString() !== '24'">
 
       <div class="max-w-5xl mx-auto py-1">
 
@@ -166,7 +167,8 @@
     </div>
 
 
-    <div *ngIf="service.category !== 'License' && (service.id.toString() == '22' || service.id.toString() == '23' || service.id.toString() == '24')">
+    <div
+      *ngIf="service.category !== 'License' && (service.id.toString() == '22' || service.id.toString() == '23' || service.id.toString() == '24')">
 
       <div class="max-w-5xl mx-auto py-1">
 
