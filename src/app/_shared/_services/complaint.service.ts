@@ -114,6 +114,10 @@ export class ComplaintService {
     return this.http.get<boolean>(`${this.apiUrl}/exists/${complaintNumber}`);
   }
 
+  getUserComplaintsOptions(identityNumber: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/user-complaints/${identityNumber}`);
+  }
+
   private createFormData(request: any): FormData {
     const formData = new FormData();
     Object.keys(request).forEach((key) => {
