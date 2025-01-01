@@ -788,6 +788,7 @@ export class DgaComplaintComponent implements OnInit {
   }
   selectValidation: any = null;
   excaxt: any = null;
+  isNWC: boolean = false;
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
@@ -795,6 +796,7 @@ export class DgaComplaintComponent implements OnInit {
       this.minLength = 10;
       this.excaxt = 10;
       this.selectValidation = 1;
+      this.isNWC = true;
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
