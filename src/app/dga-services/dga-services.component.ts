@@ -171,9 +171,9 @@ export class DgaServicesComponent implements OnInit {
       this.filterdService.push({
 
         id: '25',
-        serviceTitle: 'Inquiries about transactions',
+        serviceTitle: 'Document Status Inquiry',
         serviceTitleAr: 'الاستعلام عن المعاملات',
-        serviceDescription: 'The Transaction Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+        serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
         serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
         beneficiariesAr: ['الأفراد'],
         beneficiaries: ['Individual'],
