@@ -110,6 +110,10 @@ export class ComplaintService {
     );
   }
 
+  checkComplaintExists(complaintNumber: string): Observable<boolean> {
+    return this.http.get<boolean>(`${this.apiUrl}/exists/${complaintNumber}`);
+  }
+
   private createFormData(request: any): FormData {
     const formData = new FormData();
     Object.keys(request).forEach((key) => {
