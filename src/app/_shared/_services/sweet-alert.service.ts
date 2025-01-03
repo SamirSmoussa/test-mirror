@@ -13,7 +13,7 @@ import { OTPComponent } from '../components/otp/otp.component';
   providedIn: 'root',
 })
 export class SweetAlertService {
-  brandColor = '#0A84FF';
+  brandColor = '#1B8354';
   dangerColor = '#FF4C51';
 
   constructor(
@@ -22,8 +22,8 @@ export class SweetAlertService {
   ) {
     // Set global options
     Swal.mixin({
-      confirmButtonColor: '#0A84FF',
-      cancelButtonColor: '#0A84FF',
+      confirmButtonColor: '#1B8354',
+      cancelButtonColor: '#1B8354',
       // Add any other global styles you want
     });
   }

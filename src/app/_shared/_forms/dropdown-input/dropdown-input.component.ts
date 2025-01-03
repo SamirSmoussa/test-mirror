@@ -83,19 +83,26 @@ import {
           [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
-          <li
-            *ngFor="let option of filteredOptions; let i = index"
-            (click)="selectOption(option)"
-            (mouseover)="highlightedIndex = i"
-            class="p-2 cursor-pointer"
-            [ngClass]="{
-              'bg-gray-300': option.value === selectedOption?.value,
-              'bg-gray-100':
-                i === highlightedIndex && option.value !== selectedOption?.value
-            }"
-          >
-            {{ option.label }}
-          </li>
+          <ng-container *ngIf="filteredOptions.length > 0; else noData">
+            <li
+              *ngFor="let option of filteredOptions; let i = index"
+              (click)="selectOption(option)"
+              (mouseover)="highlightedIndex = i"
+              class="p-2 cursor-pointer"
+              [ngClass]="{
+                'bg-gray-300': option.value === selectedOption?.value,
+                'bg-gray-100':
+                  i === highlightedIndex && option.value !== selectedOption?.value
+              }"
+            >
+              {{ option.label }}
+            </li>
+          </ng-container>
+          <ng-template #noData>
+            <li class="p-4 text-center text-gray-500">
+              {{ en == 'en' ? 'No data available' : 'لا توجد بيانات' }}
+            </li>
+          </ng-template>
         </ul>
       </div>
       <div
