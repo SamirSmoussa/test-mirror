@@ -39,4 +39,6 @@ export interface VisitPresidentRequest {
   minutesOfMeeting?: string;
   meetingInvitations?: string;
   meetingLink?: string;
+
+  complaintId?: number;
 }

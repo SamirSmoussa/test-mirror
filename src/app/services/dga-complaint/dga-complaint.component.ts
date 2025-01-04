@@ -242,40 +242,58 @@ export class DgaComplaintComponent implements OnInit {
 
       // Convert string to number for comparison
       const authorityId = Number(complaint.relatedAuthorityName);
-
+      
       if (authorityId === CompanyName.Others) {
         delete complaint.relatedAuthorityComplaintNumber;
       }
-
+      
       try {
-        // Check if it's National Water Company (comparing numbers now)
-        if (authorityId === CompanyName.NWC) {
-          // Complaint validation
-          this.showLogo = true;
+        // First check if complaint exists (for all authorities)
+        if (complaint.relatedAuthorityComplaintNumber) {
           this.complaintService
-            .validateComplaint(
-              complaint.relatedAuthorityComplaintNumber!,
-              complaint.beneficiaryIdentityNumber
-            )
+            .checkComplaintExists(complaint.relatedAuthorityComplaintNumber)
             .pipe(
               finalize(() => {
                 this.isSending = false;
               })
             )
             .subscribe({
-              next: (validationResponse) => {
-                // Proceed with Nafath authentication after successful validation
-                this.proceedWithNafathAuthentication(complaint);
+              next: (exists) => {
+                if (exists) {
+                  this.sweetAlertService.warning(
+                    this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+                    this.en === 'en'
+                      ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated.`
+                      : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
+                    this.en === 'en' ? 'OK' : 'موافق'
+                  );
+                  // this.sweetAlertService.warning(
+                  //   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+                  //   this.en === 'en'
+                  //     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated. Please check your existing complaints or contact support if you need assistance.`
+                  //     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً. يرجى مراجعة الشكاوى المقدمة أو التواصل مع الدعم إذا كنت بحاجة إلى مساعدة.`,
+                  //   this.en === 'en' ? 'OK' : 'موافق'
+                  // );
+                  return;
+                }
+                // Complaint doesn't exist, proceed with normal flow
+                this.proceedWithValidationAndAuth(complaint, authorityId);
               },
               error: (error) => {
                 this.showLogo = false;
-                console.log('Validation error:', error);
-                this.handleValidationError(error);
-              },
+                this.isSending = false;
+                this.sweetAlertService.error(
+                  this.en === 'en' ? 'Error' : 'خطأ',
+                  this.en === 'en'
+                    ? 'An error occurred while checking the complaint'
+                    : 'حدث خطأ أثناء التحقق من الشكوى',
+                  this.en === 'en' ? 'OK' : 'موافق'
+                );
+              }
             });
         } else {
-          // Skip validation for other companies and proceed directly with Nafath
-          this.proceedWithNafathAuthentication(complaint);
+          // No complaint number to check, proceed with normal flow
+          this.proceedWithValidationAndAuth(complaint, authorityId);
         }
       } catch (error: any) {
         this.showLogo = false;
@@ -288,6 +306,37 @@ export class DgaComplaintComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       }
+    }
+  }
+  
+  private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
+    // Check if it's National Water Company
+    if (authorityId === CompanyName.NWC) {
+      this.showLogo = true;
+      this.complaintService
+        .validateComplaint(
+          complaint.relatedAuthorityComplaintNumber!,
+          complaint.beneficiaryIdentityNumber
+        )
+        .pipe(
+          finalize(() => {
+            this.isSending = false;
+          })
+        )
+        .subscribe({
+          next: (validationResponse) => {
+            // Proceed with Nafath authentication after successful validation
+            this.proceedWithNafathAuthentication(complaint);
+          },
+          error: (error) => {
+            this.showLogo = false;
+            console.log('Validation error:', error);
+            this.handleValidationError(error);
+          },
+        });
+    } else {
+      // Skip validation for other companies and proceed directly with Nafath
+      this.proceedWithNafathAuthentication(complaint);
     }
   }
 
@@ -739,6 +788,7 @@ export class DgaComplaintComponent implements OnInit {
   }
   selectValidation: any = null;
   excaxt: any = null;
+  isNWC: boolean = false;
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
@@ -746,6 +796,7 @@ export class DgaComplaintComponent implements OnInit {
       this.minLength = 10;
       this.excaxt = 10;
       this.selectValidation = 1;
+      this.isNWC = true;
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
