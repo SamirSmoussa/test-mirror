@@ -168,6 +168,7 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      if(environment.staging){ // Active only in staging
       this.filterdService.push({
 
         id: '25',
@@ -180,6 +181,7 @@ export class DgaServicesComponent implements OnInit {
         icon: '../../assets/images/dga-icons/droplet.svg',
         slug: 'request-transaction-inquiry',
       })
+    }
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call
