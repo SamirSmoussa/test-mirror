@@ -29,7 +29,7 @@ export class DgaTransactionInqueryComponent {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
   keywords: ILocalizedItem = {
@@ -49,7 +49,7 @@ export class DgaTransactionInqueryComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Inquiries about transactions',
+    en: 'Document Status Inquiry',
     ar: 'الاستعلام عن المعاملات',
   };
 
@@ -61,11 +61,11 @@ export class DgaTransactionInqueryComponent {
       ar: 'أدخل رقم الهوية الوطنية أو الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
     },
     {
-      en: 'Enter the Transaction Number',
+      en: 'Enter the document number',
       ar: 'أدخل رقم المعاملة'
     },
     {
-      en: 'Provide the Transaction Date (e.g., 2023 or 1445)',
+      en: 'Provide the document created year (e.g., 2023 or 1445)',
       ar: 'قم بإدخال تاريخ المعاملة (مثل: 2023 أو 1445)'
     }
   ];
@@ -95,7 +95,7 @@ export class DgaTransactionInqueryComponent {
       this.serviceData.durationAr = 'حساب فوري'
       this.serviceData.duration = 'Instant'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
-      this.serviceData.serviceDescription = 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
+      this.serviceData.serviceDescription = 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
       console.log(this.serviceData);
       this.showLogo = false
     });

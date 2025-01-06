@@ -57,6 +57,9 @@ export class DgaReportsComponent implements OnInit {
     {
       value: this.en === 'en' ? 'Research Papers' : 'الأوراق البحثية',
       label: this.en === 'en' ? 'Research Papers' : 'الأوراق البحثية',
+    }, {
+      value: this.en === 'en' ? 'Guides' : 'الإرشادات',
+      label: this.en === 'en' ? 'Guides' : 'الإرشادات',
     },
   ];
 
@@ -470,6 +473,16 @@ export class DgaReportsComponent implements OnInit {
       color: '#80519F'
 
     },
+    {
+      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
+      description: this.en === 'ar'
+        ? 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه'
+        : 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
+      fileUrl: 'https://swa-cdn.swa.gov.sa/Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
+      date: '2024',
+      img: '/assets/images/reports/Sustainability.webp',
+      color: '#1848a8'
+    }
   ];
 
   constructor(

@@ -36,16 +36,15 @@
               [isNumericOnly]="true" (input)="onIdNumberInput($event)">
             </app-text-input-modern-2>
 
-            <!-- transaction Number -->
+            <!-- Document Number -->
             <app-text-input-modern-2 [formControl]="$any(form.get('transition_number'))" [type]="'tel'"
-              [label]="en == 'en' ? 'Transaction Number' : 'رقم المعاملة'"
-              [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
-              (input)="onNumberInput($event)">
+              [label]="en == 'en' ? 'Document Number' : 'رقم المعاملة'" [placeholder]="en == 'en' ? '123456' : '123456'"
+              [isRequired]="true" [isNumericOnly]="true" (input)="onNumberInput($event)">
             </app-text-input-modern-2>
 
             <app-text-input-modern-2 [formControl]="$any(form.get('transition_date'))" [type]="'numeric'"
               [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 2023' : ' مثال :1445'"
-              [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
+              [label]="en == 'en' ? 'Document Created Year' : 'تاريخ المعاملة'" [isRequired]="true">
             </app-text-input-modern-2>
 
           </div>
@@ -60,19 +59,19 @@
               [isNumericOnly]="true" (input)="onIdNumberInput($event)">
             </app-text-input-modern-2> -->
 
-          <!-- transaction Number -->
+          <!-- Document Number -->
           <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_ID'))" [type]="'tel'"
-              [label]="en == 'en' ? 'The export number of the entity from which the transaction was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
+              [label]="en == 'en' ? 'The export number of the entity from which the Document was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
               [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
               (input)="onNumberInput($event)">
             </app-text-input-modern-2> -->
 
 
           <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_date'))" [type]="'date'"
-              [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
+              [label]="en == 'en' ? 'Document Date' : 'تاريخ المعاملة'" [isRequired]="true">
             </app-text-input-modern-2> -->
 
-          <!-- transaction Number -->
+          <!-- Document Number -->
 
           <!-- <app-dropdown-input formControlName="received_company"
               [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="select"
@@ -129,10 +128,10 @@
             <div
               class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 border border-[#D2D6DB] hover:border-[#161b26] transition-all ease-linear duration-300 rounded-xl p-6 bg-white">
 
-              <!-- Transaction Number -->
+              <!-- Document Number -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Number" : "رقم المعاملة" }}
+                  {{ language == "en" ? "Document Number" : "رقم المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
@@ -152,17 +151,17 @@
               <!-- Status -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Status" : "حالة المعاملة" }}
+                  {{ language == "en" ? "Document Status" : "حالة المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
                   [value]="result?.StatusDesc" disabled />
               </div>
 
-              <!-- Transaction Date -->
+              <!-- Document Date -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Date" : "تاريخ المعاملة" }}
+                  {{ language == "en" ? "Document created year" : "تاريخ المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
