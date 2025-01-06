@@ -1,0 +1,85 @@
+<div>
+  <label class="block text-[13px] font-semibold leading-6 text-[#2F2B3D] opacity-90">
+    {{ label }}
+    <span *ngIf="isRequired()" class="text-error-main opacity-50">*</span>
+  </label>
+
+  <ngx-dropzone class="border-0 h-auto mt-2 relative custom-dropzone" (change)="addFile($event)"
+    [multiple]="isMultiFiles" (dragover)="isDragging = true" (dragleave)="isDragging = false"
+    (drop)="isDragging = false">
+    <div
+      class="absolute  inset-0 flex flex-col items-center justify-center p-6 border-dashed border-2 transition-all duration-300 rounded"
+      [ngClass]="isDragging ? 'border-green-600 bg-green-50' : 'border-gray-300 bg-gray-25 hover:bg-gray-50'">
+      @if(isImages) {
+      <svg class="w-8 h-8 mb-3" [ngClass]="isDragging ? 'text-green-500' : 'text-gray-400'"
+        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 22">
+        <path fill-rule="evenodd" clip-rule="evenodd" [attr.fill]="isDragging ? '#22C55E' : '#384250'"
+          d="M6.74755 4.62256C6.97455 3.50818 7.96621 2.71973 9.10234 2.71973H11.882C13.0181 2.71973 14.0098 3.50818 14.2368 4.62256C14.2892 4.87981 14.5223 5.06851 14.7646 5.06851H14.7786L14.7925 5.06912C15.9865 5.12133 16.9035 5.26785 17.6692 5.77014C18.1516 6.08661 18.5666 6.49378 18.8899 6.96889C19.2922 7.56002 19.4696 8.23847 19.5546 9.05902C19.6377 9.86071 19.6377 10.8656 19.6377 12.1384V12.2108C19.6377 13.4836 19.6377 14.4885 19.5546 15.2902C19.4696 16.1108 19.2922 16.7892 18.8899 17.3803C18.5666 17.8554 18.1516 18.2626 17.6692 18.5791C17.0707 18.9717 16.3846 19.1448 15.5524 19.2279C14.7377 19.3093 13.7157 19.3093 12.4178 19.3093H8.56656C7.26868 19.3093 6.24666 19.3093 5.4319 19.2279C4.59973 19.1448 3.91362 18.9717 3.31515 18.5791C2.83275 18.2626 2.41778 17.8554 2.09445 17.3803C1.69215 16.7892 1.51472 16.1108 1.4297 15.2902C1.34664 14.4885 1.34664 13.4836 1.34665 12.2108V12.1384C1.34664 10.8656 1.34664 9.86071 1.4297 9.05902C1.51472 8.23847 1.69215 7.56002 2.09445 6.96889C2.41778 6.49378 2.83275 6.08661 3.31515 5.77014C4.0808 5.26785 4.99788 5.12133 6.19185 5.06912L6.20578 5.06851H6.21972C6.46208 5.06851 6.69515 4.87981 6.74755 4.62256Z" />
+      </svg>
+      } @else {
+      <svg class="w-8 h-8 mb-3" [ngClass]="isDragging ? 'text-green-500' : 'text-gray-400'"
+        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+        <path
+          d="M13.3335 13.3332L10.0002 9.9999M10.0002 9.9999L6.66688 13.3332M10.0002 9.9999V17.4999M16.9919 15.3249C17.8047 14.8818 18.4467 14.1806 18.8168 13.3321C19.1868 12.4835 19.2637 11.5359 19.0354 10.6388C18.807 9.7417 18.2865 8.94616 17.5558 8.37778C16.8251 7.80939 15.9259 7.50052 15.0002 7.4999H13.9502C13.698 6.52427 13.2278 5.61852 12.5752 4.85073C11.9225 4.08295 11.1042 3.47311 10.182 3.06708C9.25967 2.66104 8.25734 2.46937 7.25031 2.50647C6.24328 2.54358 5.25777 2.80849 4.36786 3.28129C3.47795 3.7541 2.7068 4.42249 2.1124 5.23622C1.51799 6.04996 1.11579 6.98785 0.936028 7.9794C0.756269 8.97095 0.803632 9.99035 1.07456 10.961C1.34548 11.9316 1.83291 12.8281 2.50021 13.5832"
+          [attr.stroke]="isDragging ? '#22C55E' : '#475467'" fill="none" stroke-width="1.66667" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      }
+
+      <p class="text-[#1F2A37] text-center text-[16px]" [ngClass]="isDragging ? 'text-green-600' : ''">
+        {{
+        en == "en"
+        ? (isDragging ? "Drop files here" : "Click to upload or drag and drop")
+        : (isDragging ? "أفلت الملفات هنا" : "اسحب و أفلت الملفات هنا للرفع")
+        }}
+      </p>
+
+      <p class="text-gray-500 text-center text-[13px] my-2" [ngClass]="isDragging ? 'text-green-600' : ''">
+        {{ en == "en"
+        ? 'The maximum allowed file size is ' + (maxFileSize / 1024 / 1024) + ' MB, and the supported file formats are '
+        + allowedExtensions.join(', ')
+
+        : 'الحد الأقصى لحجم الملف المسموح به هو ' + (maxFileSize / 1024 / 1024) + ' ميجابايت، وتشمل الصيغ المدعومة
+        الملفات من نوع ' +
+        allowedExtensions.join(' , ')
+        }}
+      </p>
+
+      <p
+        class="text-[#1F2A37] text-center text-[16px] bg-gray-200 hover:bg-gray-300 p-2  rounded transition-all duration-300">
+
+        {{en == 'ar' ? "اضغط لتصفح الملفات" : "Click to browse files"}}
+      </p>
+    </div>
+  </ngx-dropzone>
+  <!-- Display files in small boxes when multiple files are selected -->
+  <section class="flex flex-col w-full" *ngIf="allFilesData.oldFiles.length > 0 || allFilesData.newFiles.length > 0">
+    <app-modern-file-display [files]="allFilesData.oldFiles" [canPreview]="canPreview" [canDownload]="canDownload"
+      [isPrivate]="!isPublic" (delete)="removeFile($event, true)" [isEditMode]="true"></app-modern-file-display>
+
+    <ng-container *ngFor="let file of allFilesData.newFiles; let i = index">
+      <app-file-display [fileName]="file.name" [isEditMode]="!readOnly" [canPreview]="canPreview"
+        [canDownload]="canDownload" [displayMode]="'full'" (fileAction)="handleFileAction($event, file)"
+        (delete)="removeFile(i, false)"></app-file-display>
+    </ng-container>
+
+  </section>
+
+  <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+    <ng-container *ngIf="errorMessage; else defaultError">
+      {{ errorMessage }}
+    </ng-container>
+    <ng-template #defaultError>{{ label }} {{ en == 'en' ? 'is required' : 'مطلوب' }}</ng-template>
+  </div>
+</div>
+<style>
+  ngx-dropzone.custom-dropzone {
+    border: 0 !important;
+  }
+
+  ngx-dropzone.mini-dropzone {
+    border: 0 !important;
+    height: unset !important;
+    overflow: hidden !important;
+  }
+</style>
