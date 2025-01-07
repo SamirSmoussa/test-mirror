@@ -1,0 +1,16 @@
+<section class="flex flex-row flex-wrap gap-2 items-center">
+  <ng-container *ngFor="let file of files; let i = index">
+    <div class="{{ files.length == 1 ? 'w-full' : '' }}">
+      <app-file-display
+        [label]="label"
+        [fileName]="file.fileName"
+        [fileSize]="file.fileSize"
+        [isEditMode]="isEditMode"
+        [canPreview]="canPreview"
+        [canDownload]="canDownload"
+        [displayMode]="'full'"
+        (fileAction)="handleFileAction($event, file.objectKey)"
+        (delete)="deleteFile(i)"></app-file-display>
+    </div>
+  </ng-container>
+</section>
