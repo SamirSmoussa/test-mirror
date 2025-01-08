@@ -242,11 +242,11 @@ export class DgaComplaintComponent implements OnInit {
 
       // Convert string to number for comparison
       const authorityId = Number(complaint.relatedAuthorityName);
-      
+
       if (authorityId === CompanyName.Others) {
         delete complaint.relatedAuthorityComplaintNumber;
       }
-      
+
       try {
         // First check if complaint exists (for all authorities)
         if (complaint.relatedAuthorityComplaintNumber) {
@@ -308,7 +308,7 @@ export class DgaComplaintComponent implements OnInit {
       }
     }
   }
-  
+
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
     // Check if it's National Water Company
     if (authorityId === CompanyName.NWC) {
@@ -395,7 +395,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'Complaint number or National ID is invalid'
+              'Complaint number or National ID is invalid'
               : 'رقم الشكوى أو رقم الهوية غير صحيح',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -416,7 +416,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'An error occurred while validating the complaint'
+              'An error occurred while validating the complaint'
               : 'حدث خطأ أثناء التحقق من الشكوى',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -453,7 +453,7 @@ export class DgaComplaintComponent implements OnInit {
         error: (err) => {
           this.complaint = null;
           this.sweetAlertService.error(
-            this.en === 'en' ? '' : '',
+            this.en === 'en' ? 'Error' : 'هنالك خطأ ',
             this.en === 'en'
               ? 'There is no complaint request'
               : 'لا يوجد طلب شكوى',
