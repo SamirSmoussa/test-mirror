@@ -6,9 +6,12 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div #toast class="toast fixed top-5 right-2 md:right-5 w-[95%] md:max-w-[420px] min-w-[320px]
+    <div #toast class=" fixed top-5 start-2 md:right-5 w-[95%] md:max-w-[420px] min-w-[320px]
      p-5 rounded-lg border-s-[6px] shadow-xl bg-white flex gap-4 items-start"
-     [ngClass]="toastStyles[type].border">
+     [ngClass]="[
+       toastStyles[type].border,
+       en === 'ar' ? 'toast' : 'toastEn'
+     ]">
 
   <!-- Icon Section -->
   <div class="flex items-center justify-center">
@@ -39,6 +42,11 @@ import { CommonModule } from '@angular/common';
         animation: slideIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
       }
+      .toastEn {
+        z-index: 99999999999;
+        animation: slideInEn 0.5s ease, fadeOutEn 0.5s ease 4.5s forwards;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
 
       @keyframes slideIn {
         from {
@@ -57,6 +65,24 @@ import { CommonModule } from '@angular/common';
           transform: translateX(150%);
         }
       }
+
+      @keyframes slideInEn {
+        from {
+          transform: translateX(-150%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeOutEn {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-150%);
+        }
+      }
     `,
   ],
 })
@@ -67,6 +93,9 @@ export class DgaToasterComponent implements OnInit {
   @Input() duration: number = 3000;
 
   @Input() viewRef!: ViewRef;
+  en = $localize`:@@en:en`
+
+
 
   toastStyles = {
     success: { border: 'border-[#079455]', bg: 'bg-[#ECFDF3]' },
