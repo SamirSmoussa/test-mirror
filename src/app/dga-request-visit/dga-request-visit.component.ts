@@ -13,13 +13,14 @@ import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb
 import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
 import { ServiceBoxDetailComponent } from "../_shared/dga-components/service-box-detail/service-box-detail.component";
 import { DgaSuggestionsComponent } from "../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-request-visit',
   templateUrl: './dga-request-visit.component.html',
   styleUrls: ['./dga-request-visit.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent]
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent]
 })
 export class DgaRequestVisitComponent {
 

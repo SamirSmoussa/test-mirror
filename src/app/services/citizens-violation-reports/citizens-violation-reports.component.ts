@@ -46,6 +46,7 @@ import {
 import { ILocation } from '../../_shared/_models/IAddress.interface';
 import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-citizens-violation-reports',
@@ -66,6 +67,7 @@ import { LocationSelectionComponent } from '../../_shared/components/location-se
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
     LocationSelectionComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -152,7 +154,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachmentFile: [undefined,[Validators.required]],
+      attachmentFile: [undefined, [Validators.required]],
 
       // address data for ui
       province: [null],
@@ -305,7 +307,7 @@ export class CitizensViolationReportsComponent implements OnInit {
         },
         error: (err) => {
           this.handleError(err);
-        
+
         },
       });
   }

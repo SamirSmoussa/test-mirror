@@ -32,6 +32,7 @@ import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-tog
 import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
 import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
 import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-service/dga-card-service.component';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-services',
@@ -48,6 +49,7 @@ import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-serv
     ReactiveFormsModule,
     SkeletonCardComponent,
     DgaCardServiceComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -168,20 +170,20 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
-      if(environment.staging){ // Active only in staging
-      this.filterdService.push({
+      if (environment.staging) { // Active only in staging
+        this.filterdService.push({
 
-        id: '25',
-        serviceTitle: 'Document Status Inquiry',
-        serviceTitleAr: 'الاستعلام عن المعاملات',
-        serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
-        serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-        beneficiariesAr: ['الأفراد'],
-        beneficiaries: ['Individual'],
-        icon: '../../assets/images/dga-icons/droplet.svg',
-        slug: 'request-transaction-inquiry',
-      })
-    }
+          id: '25',
+          serviceTitle: 'Document Status Inquiry',
+          serviceTitleAr: 'الاستعلام عن المعاملات',
+          serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+          serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'request-transaction-inquiry',
+        })
+      }
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call

@@ -54,6 +54,7 @@ import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-d
 import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
@@ -73,6 +74,7 @@ import { exactLengthValidator } from '../../_shared/_forms/custom-validation/pho
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [

@@ -36,13 +36,14 @@ import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/drop
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
 import { DgaToggleButtonGroupComponent } from "../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-visit-president',
   templateUrl: './dga-visit-president.component.html',
   styleUrls: ['./dga-visit-president.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, DgaToggleButtonGroupComponent, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, DgaToggleButtonGroupComponent, FormsModule, ReactiveFormsModule],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
