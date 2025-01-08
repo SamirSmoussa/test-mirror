@@ -857,3 +857,45 @@ button {
   width: 30px !important;
   height: 30px !important;
 }
+
+/* Custom Radio Button */
+input[type="radio"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid #d1d5db !important; /* Default border color */
+  border-radius: 50% !important;
+  outline: none !important;
+  cursor: pointer !important;
+  position: relative !important;
+  background: white !important;
+}
+
+/* When Radio is checked */
+input[type="radio"]:checked {
+  border-color: #059669 !important; /* Green border when checked */
+}
+
+/* The dot inside */
+input[type="radio"]:checked::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 10px !important;
+  height: 10px !important;
+  background-color: #059669 !important; /* Green dot */
+  border-radius: 50% !important;
+}
+
+/* Hover state */
+input[type="radio"]:hover {
+  border-color: #9ca3af !important;
+}
+
+/* Focus state */
+input[type="radio"]:focus {
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2) !important;
+}
