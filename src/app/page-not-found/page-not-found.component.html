@@ -1,14 +1,21 @@
-<div class="mx-auto px-5  max-w-7xl sm:px-6 lg:px-8 py-24 relative flex flex-col justify-center items-center">
-  <h1 class="text-[--dga-green-text-color] font-semibold text-center text-[160px] lg:text-[200px]">404</h1>
-  <h2 class="text-black font-medium text-center text-4xl lg:text-5xl mb-5" i18n>This Page Does Not Exist!</h2>
-  <p class="text-[AAA9A9] font-medium text-center text-base mb-12" i18n>This page does not exist or has been
-    removed
-    <br>
-    We suggest going back to home page
-  </p>
-  <a [routerLink]="['/']"
-    class="flex items-center justify-center text-center transition-all ease-in-out duration-100  h-14 w-[200px] bg-[--dga-primary-btn-color] hover:bg-[--dga-primary-btn-color-hover] text-white font-bold py-2 px-4 rounded-3xl "
-    i18n>
-    Back to Home
-  </a>
+<div class="min-h-screen flex flex-col justify-center items-center px-5 sm:px-10 lg:px-20 py-24 bg-gray-50">
+  <div class="max-w-lg w-full text-center">
+    <img src="../../assets/images/404.png" alt="404 Error" class="w-full max-w-[400px] mx-auto" />
+
+    <h2 class="text-black font-semibold text-2xl my-6">
+      {{ en == 'en' ? 'Something went wrong' : 'حدث خطأ' }}
+    </h2>
+
+    <p class="text-gray-500 text-lg mb-6 leading-relaxed">
+      {{ en == 'en'
+      ? 'Sorry, we can’t find the page you’re looking for.'
+      : 'عذراً، لم نستطع إيجاد الصفحة التي تبحث عنها'
+      }}
+    </p>
+
+    <a [routerLink]="['/']" class="inline-block bg-[--dga-primary-btn-color] hover:bg-[--dga-primary-btn-color-hover]
+             text-white font-medium text-lg py-3 px-8 rounded-md transition-all duration-200">
+      {{ en == 'en' ? 'Back to Home' : 'العودة إلى الصفحة الرئيسية' }}
+    </a>
+  </div>
 </div>

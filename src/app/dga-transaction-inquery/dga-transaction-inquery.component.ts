@@ -10,11 +10,12 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { EServicesService } from '../_shared/EServices.service';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-transaction-inquery',
   standalone: true,
-  imports: [CommonModule, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
   templateUrl: './dga-transaction-inquery.component.html',
   styleUrl: './dga-transaction-inquery.component.scss'
 })

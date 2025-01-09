@@ -30,6 +30,7 @@ import {
   animate,
 } from '@angular/animations';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -47,6 +48,7 @@ import { MetaTagsService } from '../_shared/_services/meta-tags.service';
     DropdownInputComponent,
     SearchInputComponent,
     ReactiveFormsModule,
+    DgaLoaderComponent
   ],
   templateUrl: './dga-open-data.component.html',
   styleUrls: ['./dga-open-data.component.scss'],
@@ -107,7 +109,7 @@ export class DgaOpenDataComponent implements OnInit {
     ar: 'يُقصد بالبيانات المفتوحة تلك التي يُمكن لأي فرد استخدامها بحرية، ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها، مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال البوابة الوطنية للبيانات المفتوحة',
   };
   keywords: ILocalizedItem = {
-    en: 'Saudi Water Authority, SWA, Vision, 2030, Open data', 
+    en: 'Saudi Water Authority, SWA, Vision, 2030, Open data',
     ar: 'البيانات المفتوحة ,الهيئة السعودية للمياه, SWA, الرؤية, '
   };
 

@@ -31,6 +31,7 @@ export class FileDropzoneComponent {
   @Output() fileRemoved = new EventEmitter<void>();
 
   errorMessage: string = '';
+  isDragging = false;
 
   onFileChange(event: any) {
     if (event.addedFiles.length > 0) {

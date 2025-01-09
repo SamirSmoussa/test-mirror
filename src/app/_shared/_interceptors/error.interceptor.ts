@@ -10,6 +10,7 @@ import { inject } from '@angular/core';
 import { NavigationExtras, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, Observable, throwError } from 'rxjs';
+import { DgaToasterService } from '../_dga-toaster/services/dga-toaster.service';
 
 // This interceptor is used to catch errors from the API and display them to the user.
 export const errorInterceptor: HttpInterceptorFn = (
@@ -18,6 +19,9 @@ export const errorInterceptor: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const router = inject(Router);
   const toastr = inject(ToastrService);
+
+  const dga_toastr = inject(DgaToasterService);
+  const en = $localize`:@@en:en`; // Define en as a constant inside the function body
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -49,24 +53,28 @@ export const errorInterceptor: HttpInterceptorFn = (
               // Pass through the error object with title and detail intact
               return throwError(() => error);
             } else {
-              const title = error.error.title || 'Bad Request';
-              const detail = error.error.detail || 'A bad request occurred';
+              const title = error.error.title || en === 'en' ? 'Bad Request' : 'خطأ في الطلب';
+              const detail = error.error.detail || en === 'en' ? 'A bad request occurred' : 'يبدو أنك قمت بطلب غير صالح';
               toastr.error(detail, title);
             }
             break;
           case 401:
             // toastr.error('Unauthorized', error.status.toString());
-            title = error.error.title || 'Unauthorized';
+            title = error.error.title || en === 'en' ? 'Unauthorized' : 'غير مصرح لك';
             detail =
               error.error.detail ||
-              'You don not have permission to access this resource';
+                en === 'en' ? 'You are not authorized to access this resource' :
+                'لا يمكنك الوصول لهذا المصدر';
 
-            toastr.error(detail, title);
+            // toastr.error(detail, title);
+            dga_toastr.error(detail, title);
+
             return throwError(() => error);
 
             break;
           case 403:
-            toastr.error('Forbidden', error.status.toString());
+            // dga_toastr.error('Forbidden', error.status.toString());
+            // toastr.error('Forbidden', error.status.toString());
             return throwError(() => error);
 
             break;
@@ -75,12 +83,14 @@ export const errorInterceptor: HttpInterceptorFn = (
             console.log(error.error);
 
             // Use the title and detail from the error response
-            title = error.error.title || 'Not Found';
+            title = error.error.title || en === 'en' ? 'Not Found' : 'غير موجود';
             detail =
-              error.error.detail || 'The requested resource was not found';
+              error.error.detail || en === 'en' ? 'The requested resource was not found' : 'لم يتم العثور على المصدر المطلوب';
 
             // Use toastr to show the error message
-            toastr.error(detail, title);
+            // toastr.error(detail, title);
+            dga_toastr.error(detail, title);
+
 
             // Optionally, you can still navigate to a not-found page
             // router.navigateByUrl('/not-found');
@@ -98,12 +108,14 @@ export const errorInterceptor: HttpInterceptorFn = (
             // router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
-            const defaultTitle = error.error.title || 'Error';
+            const defaultTitle = error.error.title || en === 'en' ? 'Error' : 'خطأ في الخادم';
             const defaultDetail =
-              error.error.detail || 'Something unexpected went wrong';
-            toastr.error(defaultDetail, defaultTitle);
-            console.error(error);
-            break;
+              error.error.detail || en === 'en' ? 'Something unexpected went wrong' : 'حدث خطأ غير متوقع';
+            if (error.status != 403) {
+              console.log(error);
+              dga_toastr.error(defaultDetail, defaultTitle);
+            }
+
         }
       }
       return throwError(() => new Error(error.message));
