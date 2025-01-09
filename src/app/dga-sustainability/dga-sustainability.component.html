@@ -183,36 +183,32 @@
 
 
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1  gap-6">
         <ng-container *ngFor="let card of cardsData; let i = index">
+          <div [attr.data-aos]="language == 'en' ? 'fade-left' : 'fade-right'" [attr.data-aos-delay]="i * 100"
+            [attr.data-aos-duration]="800" [attr.data-aos-easing]="'ease-in-out'"
+            class="flex flex-row-reverse justify-between items-start gap-6">
+            <!-- Content Side -->
+            <div class="flex-1">
+              <!-- Title with Number -->
+              <div class="flex items-center gap-2 mb-4">
+                <h2 class="text-xl font-bold border-[var(--dga-green-text-color)] border-s-[6px]  ps-4 ">{{i + 1}}. {{
+                  card.title[language] }}</h2>
+              </div>
 
-
-          <div
-            class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 hover:border-[#161b26] border-[var(--dga-border-color)]  bg-white hover:scale-[1.01]  transition-all ease-linear duration-300 h-full object-cover">
-
-            <!-- img -->
-            <div>
-              <img [src]="card.img" alt="card image" loading="lazy"
-                class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-cover rounded-md border border-[#f3f4f6]" />
+              <!-- List Items -->
+              <ul class="space-y-2">
+                <li *ngFor="let item of card.list" class="flex items-center gap-3 text-sm text-gray-600">
+                  <div class="flex-shrink-0 w-1.5 h-1.5 bg-[var(--dga-black-btn-color)] rounded-full"></div>
+                  <span>{{ item[language] }}</span>
+                </li>
+              </ul>
             </div>
 
-            <!-- title -->
-            <div class="flex flex-col gap-2 text-[#161b26] flex-1">
-              <h4 class="text-md font-bold"> {{ card.title[language] }}
-              </h4>
+            <!-- Image Side -->
+            <div class="w-[300px] h-[200px] flex-shrink-0 overflow-hidden rounded-lg">
+              <img [src]="card.img" [alt]="card.title[language]" class="w-full h-full object-cover" loading="lazy" />
             </div>
-            <ul class="text-base font-normal list-inside">
-              <li *ngFor="let item of card.list">
-                <div class="flex items-center gap-x-3">
-                  <img class="w-[19px] h-[20px] md:w-[24px] md:h-[25px] {{
-                      language == 'en' ? 'rotate-180' : ''
-                    }} " src="../../assets/images/dga-icons/Trailing icon.svg" alt="Trailing" srcset="" />
-                  <p>{{ item[language] }}</p>
-                </div>
-              </li>
-            </ul>
-
-
           </div>
         </ng-container>
       </div>

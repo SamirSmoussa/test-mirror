@@ -38,7 +38,7 @@
         <!-- Mobile Number -->
         <app-text-input-modern-2 formControlName="mobileNumber" [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
           [placeholder]="en == 'en' ? '05********' : '05********'" type="numeric" [startsWith]="'05'" [exactLength]="10"
-          [isRequired]="true">
+          [isRequired]="true" [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
         </app-text-input-modern-2>
 
         <!-- Email -->
@@ -196,7 +196,7 @@
 
       <div class="px-4 md:px-12">
         <button (mouseenter)="check()" type="submit" [disabled]="openDataForm.invalid"
-          class="  text-white btn bg-black btn-md w-full disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] ">
+          class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
           {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
         </button>
       </div>

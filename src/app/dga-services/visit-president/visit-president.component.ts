@@ -34,13 +34,14 @@ import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-moder
 import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-visit-president',
   templateUrl: './visit-president.component.html',
   styleUrls: ['./visit-president.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, ToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -568,7 +569,7 @@ export class VisitComponent implements OnInit {
     });
   }
 
-  
+
 
   updateCities(provinceCode: string) {
     this.form.get('beneficiaryCity')?.setValue('');

@@ -37,6 +37,7 @@ import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/drop
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
 import { ComplaintService } from '../../_shared/_services/complaint.service';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-visit-president',
@@ -54,6 +55,7 @@ import { ComplaintService } from '../../_shared/_services/complaint.service';
     CheckboxInputComponent,
     FormsModule,
     ReactiveFormsModule,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -868,13 +870,13 @@ export class DgaVisitComponent implements OnInit {
     });
   }
 
-  onComplaintSelection(selectedId: number) {    
-    const selectedComplaint = this.userComplaints.find(c => c.complaintId === selectedId);    
+  onComplaintSelection(selectedId: number) {
+    const selectedComplaint = this.userComplaints.find(c => c.complaintId === selectedId);
     if (selectedComplaint) {
-        this.form.patchValue({
-            complainRelatedAuthorityName: selectedComplaint.companyName,
-            complainRelatedAuthorityComplaintNumber: selectedComplaint.complaintNumber
-        });
+      this.form.patchValue({
+        complainRelatedAuthorityName: selectedComplaint.companyName,
+        complainRelatedAuthorityComplaintNumber: selectedComplaint.complaintNumber
+      });
     }
   }
 

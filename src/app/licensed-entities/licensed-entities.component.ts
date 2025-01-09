@@ -44,101 +44,69 @@ import { map } from 'rxjs';
         {{ error }}
       </div>
 
-      <div
-        *ngIf="!loading && !error"
-        class="bg-white shadow-lg rounded-lg overflow-x-auto"
-      >
-        <div class="min-w-max">
-          <div
-            class="bg-gray-200 flex items-center text-xs sm:text-sm md:text-base font-semibold"
-          >
-            <div class="p-2 md:p-3 w-[10%] min-w-[50px] text-center">
-              {{ language == 'en' ? '#' : 'رقم' }}
-            </div>
-            <div class="p-2 md:p-3 w-[25%] min-w-[120px]">
-              {{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}
-            </div>
-            <!-- <div class="p-2 md:p-3 w-[10%] min-w-[80px]">
-              {{ language == 'en' ? 'Entity No.' : 'رقم المنشأة' }}
-            </div> -->
-            <div class="p-2 md:p-3 w-[35%] min-w-[200px]">
-              {{ language == 'en' ? 'Licensed Services' : 'الخدمات المرخصة' }}
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px]">
-              {{ language == 'en' ? 'Location' : 'الموقع' }}
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px]">
-              {{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}
-            </div>
-          </div>
-          <div
-            *ngFor="let entity of entities; let i = index; let even = even"
-            [ngClass]="{ 'bg-gray-100': even }"
-            class="flex items-center text-xs sm:text-sm md:text-base border-b border-gray-200 hover:bg-gray-50"
-          >
-            <div class="p-2 md:p-3 w-[10%] min-w-[50px] text-center my-auto">
-              {{ i + 1 }}
-            </div>
-            <div
-              class="p-2 md:p-3 w-[25%] min-w-[120px] overflow-hidden text-ellipsis my-auto"
-            >
-              <!-- Check if id is 1001 or grater then this company did not come from database, instead it was added as static information from api -->
-              <ng-container >
-                <span class="text-gray-900">
-                  {{
-                    language == 'en'
-                      ? entity.companyNameEnglish
-                      : entity.companyName
-                  }}
-                </span>
-              </ng-container>
-    
-            </div>
-            <!-- <div
-              class="p-2 md:p-3 w-[10%] min-w-[80px] overflow-hidden text-ellipsis my-auto"
-            >
-              {{ entity.commercialRegisterNumber }}
-            </div> -->
-            <div
-              class="p-2 md:p-3 w-[35%] min-w-[200px] flex flex-col justify-center"
-            >
-              <div
-                *ngFor="let license of entity.licenses"
-                class="mb-1 last:mb-0"
-              >
-                <span class="text-gray-700">
-                  {{
-                    language == 'en'
-                      ? license.licenseServiceName || 'N/A'
-                      : license.licenseServiceNameAr || 'غير متوفر'
-                  }}
-                </span>
+      <div *ngIf="!loading && !error" class="bg-white rounded-xl overflow-x-auto border border-gray-200">
+  <!-- Wrapper div with horizontal scroll for small screens -->
+<div class="overflow-x-auto">
+  <table class="w-full border-collapse min-w-[800px]">
+    <!-- Table Header -->
+    <thead>
+      <tr class="bg-[#f2f3f5] border-b border-gray-200">
+        <th class="text-center p-2 sm:p-4 w-[10%] font-medium text-xs sm:text-sm">
+          {{ language == 'en' ? '#' : 'رقم' }}
+        </th>
+        <th class="text-start p-2 sm:p-4 w-[25%] font-medium text-xs sm:text-sm">
+          {{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}
+        </th>
+        <th class="text-start p-2 sm:p-4 w-[35%] font-medium text-xs sm:text-sm">
+          {{ language == 'en' ? 'Licensed Services' : 'الخدمات المرخصة' }}
+        </th>
+        <th class="text-start p-2 sm:p-4 w-[15%] font-medium text-xs sm:text-sm">
+          {{ language == 'en' ? 'Location' : 'الموقع' }}
+        </th>
+        <th class="text-start p-2 sm:p-4 w-[15%] font-medium text-xs sm:text-sm">
+          {{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}
+        </th>
+      </tr>
+    </thead>
 
-                <span class="text-gray-500 text-xs ml-2 text-nowrap">
-                  ({{ license.licenseNumber }})
-                </span>
-              </div>
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px] my-auto">
-            {{
-                    language == 'ar'
-                      ? entity.headOfficeAddress ||'غير محدد'
-                      : entity.headOfficeAddressEn || 'N/A'
-                  }}
-
-            </div>
-            <div dir="ltr" class=" p-2 md:p-3  min-w-[60px] my-auto">
-              <a
-                class="text-blue-600 hover:text-blue-800 hover:underline"
-                *ngIf="entity.mobileNumber"
-                [href]="'tel:' + entity.mobileNumber"
-              >
-                {{ entity.mobileNumber }}
-              </a>
-            </div>
+    <!-- Table Body -->
+    <tbody>
+      <tr *ngFor="let entity of entities; let i = index"
+          class="border-b border-gray-200 hover:bg-gray-50 transition-all duration-200">
+        <td class="text-center p-2 sm:p-4">
+          {{ i + 1 }}
+        </td>
+        <td class="p-2 sm:p-4">
+          <span class="text-xs sm:text-sm">
+            {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}
+          </span>
+        </td>
+        <td class="p-2 sm:p-4">
+          <div *ngFor="let license of entity.licenses" class="mb-1 last:mb-0">
+            <span class="text-xs sm:text-sm text-gray-700">
+              {{ language == 'en' ? license.licenseServiceName || 'N/A' : license.licenseServiceNameAr || 'غير متوفر' }}
+            </span>
+            <span class="text-xs text-gray-500 ml-2">
+              ({{ license.licenseNumber }})
+            </span>
           </div>
-        </div>
-      </div>
+        </td>
+        <td class="p-2 sm:p-4">
+          <span class="text-xs sm:text-sm break-words">
+            {{ language == 'ar' ? entity.headOfficeAddress || 'غير محدد' : entity.headOfficeAddressEn || 'N/A' }}
+          </span>
+        </td>
+        <td class="p-2 sm:p-4">
+          <a [href]="'tel:' + entity.mobileNumber"
+             class="hover:underline text-xs sm:text-sm">
+            {{ entity.mobileNumber ? entity.mobileNumber : language == 'en' ? 'N/A' : 'غير متوفر' }}
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
 
       <div
         *ngIf="!loading && !error && entities.length === 0"

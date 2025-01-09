@@ -194,7 +194,8 @@ html {
 
 body {
   color: var(--dga-black-btn-color);
-  font-family: 'IBM-Plex-Sans-Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Scheherazade', 'Al Bayan', 'Geeza Pro', sans-serif !important;
+  font-family: "IBM-Plex-Sans-Arabic", "Traditional Arabic", "Simplified Arabic",
+    "Scheherazade", "Al Bayan", "Geeza Pro", sans-serif !important;
   overflow-x: hidden !important;
   // letter-spacing: -0.2px;
   p {
@@ -786,4 +787,115 @@ height: 30px;
 a,
 button {
   cursor: pointer !important;
+}
+
+// styles.scss
+// Custom popup styles
+.my-custom-popup {
+  @apply relative rounded-md p-4  text-start;
+}
+
+.swal2-popup .swal2-html-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: start !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #333 !important;
+  font-weight: normal !important;
+}
+.swal2-popup .swal2-title {
+  margin: 10px 0 !important;
+  padding: 0 !important;
+  text-align: start !important;
+  font-size: 18px !important;
+}
+
+// Close button
+.my-custom-close-button {
+  @apply hover:text-gray-900 focus:outline-none text-gray-600;
+}
+
+// Title styles
+.my-custom-title {
+  @apply text-xl font-semibold text-gray-900 mb-4;
+}
+
+// Content/message styles
+.my-custom-content {
+  @apply text-gray-600 text-sm mb-8;
+}
+
+// Buttons container
+.my-custom-actions {
+  @apply flex flex-col md:flex-row gap-1 justify-end items-center w-full;
+}
+
+// Button styles
+.my-custom-confirm-button {
+  border: 1px solid #1d2939;
+  @apply bg-gray-900 w-full md:w-auto text-white border-2 border-gray-800  px-6 py-2 rounded-md hover:bg-gray-800 transition-colors;
+}
+
+.my-custom-cancel-button {
+  border: 1px solid #e5e7eb;
+  @apply bg-white w-full md:w-auto text-gray-700  px-6 py-2 rounded-md border-2 border-gray-300
+  hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-colors;
+}
+
+// Override some default SweetAlert2 style
+
+.swal2-close {
+  @apply static text-2xl;
+}
+.my-custom-icon {
+  @apply w-4 h-4 absolute start-4 top-4;
+}
+.swal2-popup .swal2-image {
+  @apply w-8 h-8 p-1 rounded-full;
+  margin: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* Custom Radio Button */
+input[type="radio"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid #d1d5db !important; /* Default border color */
+  border-radius: 50% !important;
+  outline: none !important;
+  cursor: pointer !important;
+  position: relative !important;
+  background: white !important;
+}
+
+/* When Radio is checked */
+input[type="radio"]:checked {
+  border-color: #059669 !important; /* Green border when checked */
+}
+
+/* The dot inside */
+input[type="radio"]:checked::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 10px !important;
+  height: 10px !important;
+  background-color: #059669 !important; /* Green dot */
+  border-radius: 50% !important;
+}
+
+/* Hover state */
+input[type="radio"]:hover {
+  border-color: #9ca3af !important;
+}
+
+/* Focus state */
+input[type="radio"]:focus {
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2) !important;
 }

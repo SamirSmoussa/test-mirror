@@ -1,5 +1,5 @@
 <!-- Loading Logo -->
-<div
+<!-- <div
   *ngIf="showLogo"
   [@fadeAnimation]
   class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center"
@@ -9,19 +9,19 @@
     alt="logo"
     class="w-32 animate-pulse"
   />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
 </div>
 
-<div
-  class="lg:h-[30vh] h-[30vh] flex items-center bg-gradient-to-tr from-[#14573A] to-[#1B8354]"
->
+<div class="lg:h-[30vh] h-[30vh] flex items-center bg-gradient-to-tr from-[#14573A] to-[#1B8354]">
   <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-0">
     <div class="pe-12 ps-12 py-12 md:py-24 lg:py-[233.5px]">
       <div class="flex flex-col md:flex-row justify-between items-center gap-8">
         <div class="max-w-[742px] items-center">
           <div class="justify-end items-center gap-2 inline-flex">
-            <div
-              class="text-center text-white text-[18px] font-normal leading-normal"
-            >
+            <div class="text-center text-white text-[18px] font-normal leading-normal">
               {{ en === "ar" ? "الرئيسية" : "Home" }}
             </div>
             <div class="text-center text-[14px] font-normal leading-normal">
@@ -37,155 +37,78 @@
           </h1>
         </div>
 
-        <!-- // -->
 
-        <div
-          class="w-[290px] md:w-[350px] lg:w-[400px] h-[50px] bg-white rounded-md flex items-center text-start overflow-hidden"
-        >
-          <div
-            class="grow shrink basis-0 h-full pl-2 pr-4 flex items-center justify-start"
-          >
-            <!-- //Text Color According to Figma  -->
-            <!-- <input id="search" type="text" (keyup.enter)="search()" [(ngModel)]="searchText" [placeholder]="currentLang === 'en' ? 'Enter the search term...' : 'ادخل كلمة البحث...'" class="w-full  text-start text-[#b2b2b2] text-xl font-normal font-['IBM Plex Sans Arabic'] leading-[43.25px] bg-transparent outline-none border-none" /> -->
-            <!-- //Darker Text Color -->
-            <input
-              #searchInput
-              id="search"
-              type="text"
-              (keyup.enter)="search()"
-              [(ngModel)]="searchText"
-              [placeholder]="
-                currentLang === 'en'
-                  ? 'Enter the search term...'
-                  : 'عن ماذا تبحث ؟'
-              "
-              class="w-full text-start text-[#000000] text-sm sm:text-sm md:text-base font-normal font-['IBM Plex Sans Arabic'] leading-[43.25px] bg-transparent outline-none border-none"
-            />
-          </div>
-          <button
-            (click)="search()"
-            class="h-full w-[100px] bg-[#1b8354] hover:bg-[#33a76f] flex items-center justify-center"
-          >
-            <div
-              class="text-[#e8f1fc] text-sm md:text-base font-normal font-['IBM Plex Sans Arabic'] leading-normal"
-            >
-              {{ currentLang === "en" ? "Search" : "بحث" }}
-            </div>
-          </button>
+        <div class="w-full sm:w-auto mb-2">
+          <app-search-input [placeholder]="
+          currentLang === 'en'
+            ? 'Enter the search term...'
+            : 'عن ماذا تبحث ؟'" (keyup.enter)="search()" [(ngModel)]="searchText">
+          </app-search-input>
         </div>
+
       </div>
-      <!-- // -->
     </div>
   </div>
 </div>
 
-<div
-  class="w-full min-h-screen bg-[var(--gray-bg-color)] px-4 sm:px-8 lg:px-[108px] py-10 sm:py-20"
->
+<div class="w-full min-h-screen bg-[var(--gray-bg-color)] px-4 sm:px-8 lg:px-[108px] py-10 sm:py-20">
   <div class="max-w-7xl mx-auto">
-    <div
-      *ngIf="showLogo == false && checkIfResultsFound()"
-      class="mb-8 border-b border-gray-200 pb-4 text-start relative"
-    >
+    <div *ngIf="showLogo == false && checkIfResultsFound()"
+      class="mb-8 border-b border-gray-200 pb-4 text-start relative">
       <h2
-        class="text-right text-xl sm:text-2xl font-normal font-['IBM Plex Sans Arabic'] leading-[30px] text-[#161616] text-start mb-4"
-      >
+        class="text-right text-xl sm:text-2xl font-normal font-['IBM Plex Sans Arabic'] leading-[30px] text-[#161616] text-start mb-4">
         {{
-          en === "ar"
-            ? "أبرز نتائج البحث التي وجدتها من خلال بحثك عن "
-            : "The most prominent search results found through your search for "
+        en === "ar"
+        ? "أبرز نتائج البحث التي وجدتها من خلال بحثك عن "
+        : "The most prominent search results found through your search for "
         }}
         "<span class="text-[var(--dga-green-text-color)]">{{
           en === "ar" ? searchQuery : searchQuery
-        }}</span
-        >"
+          }}</span>"
       </h2>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 100 10"
-        class="absolute bottom-0 w-24 h-2 transform translate-y-1/2 text-start"
-      >
-        <line
-          x1="0"
-          y1="5"
-          x2="100"
-          y2="5"
-          stroke="#33a76f"
-          stroke-width="3"
-          stroke-linecap="round"
-        />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10"
+        class="absolute bottom-0 w-24 h-2 transform translate-y-1/2 text-start">
+        <line x1="0" y1="5" x2="100" y2="5" stroke="#33a76f" stroke-width="3" stroke-linecap="round" />
       </svg>
     </div>
 
-    <div
-      *ngIf="showLogo == false && !checkIfResultsFound()"
-      class="mb-8 border-b border-gray-200 pb-4 text-start relative"
-    >
+    <div *ngIf="showLogo == false && !checkIfResultsFound()"
+      class="mb-8 border-b border-gray-200 pb-4 text-start relative">
       <h2
-        class="text-right text-xl sm:text-2xl font-normal font-['IBM Plex Sans Arabic'] leading-[30px] text-[#161616] text-start mb-4"
-      >
+        class="text-right text-xl sm:text-2xl font-normal font-['IBM Plex Sans Arabic'] leading-[30px] text-[#161616] text-start mb-4">
         {{ en === "ar" ? "لم يتم العثور على نتائج!" : "No Results Found!" }}
       </h2>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 100 10"
-        class="absolute bottom-0 w-24 h-2 transform translate-y-1/2 text-start"
-      >
-        <line
-          x1="0"
-          y1="5"
-          x2="100"
-          y2="5"
-          stroke="#33a76f"
-          stroke-width="3"
-          stroke-linecap="round"
-        />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10"
+        class="absolute bottom-0 w-24 h-2 transform translate-y-1/2 text-start">
+        <line x1="0" y1="5" x2="100" y2="5" stroke="#33a76f" stroke-width="3" stroke-linecap="round" />
       </svg>
     </div>
 
     <div class="space-y-4">
       <ng-container *ngFor="let result of searchResults">
-        <div
-          *ngIf="
+        <div *ngIf="
             result.title &&
             result.title.trim().length > 0 &&
             checkUrlCompatibility(result.route)
-          "
-          class="bg-white rounded-xl shadow p-4 sm:p-6 text-start relative"
-        >
+          " class="bg-white rounded-xl shadow p-4 sm:p-6 text-start relative">
           <span
-            class="inline-block bg-[#1b8354] text-white text-xs font-semibold px-4 py-1 rounded-xl mb-2"
-          >
+            class="inline-block bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6] border rounded text-xs font-semibold px-4 py-1 mb-2">
             {{ extractSubTagFromRoute(result.route) }}
           </span>
           <div class="absolute flex flex-col text-start align-baseline">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="4"
-              height="44"
-              viewBox="0 0 4 44"
-              fill="none"
-            >
-              <path
-                d="M2 2.14844L2 42.1484"
-                stroke="#33a76f"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
+            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="44" viewBox="0 0 4 44" fill="none">
+              <path d="M2 2.14844L2 42.1484" stroke="#33a76f" stroke-width="3" stroke-linecap="round" />
             </svg>
           </div>
-          <div
-            class="flex flex-col sm:flex-row justify-between items-center gap-2 text-start px-2"
-          >
+          <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-start px-2">
             <div class="w-full sm:w-auto order-1 text-start">
               <h3
-                class="flex-col text-start text-xl sm:text-2xl font-medium font-['IBM Plex Sans Arabic'] text-[#161616] order-1 sm:order-2text-2xl font-medium font-['IBM Plex Sans Arabic'] leading-10 inline-flex gap-2 p-2"
-              >
+                class="flex-col text-start text-xl sm:text-2xl font-medium font-['IBM Plex Sans Arabic'] text-[#161616] order-1 sm:order-2text-2xl font-medium font-['IBM Plex Sans Arabic'] leading-10 inline-flex gap-2 p-2">
                 <div>
                   {{
-                    en === "ar"
-                      ? refineTitle(result.title)
-                      : refineTitle(result.title)
+                  en === "ar"
+                  ? refineTitle(result.title)
+                  : refineTitle(result.title)
                   }}
                 </div>
               </h3>
@@ -198,134 +121,76 @@
             <!-- </div> -->
             <div class="sm:w-auto order-2 sm:order-1">
               <ng-container *ngIf="result.route.includes('/open-data/')">
-                <a
-                  *ngIf="result.route.includes('/open-data/')"
-                  [routerLink]="removePostFixFromUrl(result.route)"
-                >
+                <a *ngIf="result.route.includes('/open-data/')" [routerLink]="removePostFixFromUrl(result.route)">
                   <button
-                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-xl text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center"
-                  >
+                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-md text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center">
                     <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="21"
-                      viewBox="0 0 20 21"
-                      fill="none"
-                      class="ltr:rotate-180"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                      class="ltr:rotate-180">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
-                        fill="#FDFDFD"
-                      />
+                        fill="#FDFDFD" />
                     </svg>
                   </button>
                 </a>
               </ng-container>
 
               <ng-container *ngIf="result.route.includes('/Reports')">
-                <a
-                  *ngIf="result.route.includes('/Reports')"
-                  [href]="removePrefixFromUrl(result.route)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a *ngIf="result.route.includes('/Reports')" [href]="removePrefixFromUrl(result.route)" target="_blank"
+                  rel="noopener noreferrer">
                   <button
-                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-xl text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center"
-                  >
+                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-md text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center">
                     <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="21"
-                      viewBox="0 0 20 21"
-                      fill="none"
-                      class="ltr:rotate-180"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                      class="ltr:rotate-180">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
-                        fill="#FDFDFD"
-                      />
+                        fill="#FDFDFD" />
                     </svg>
                   </button>
                 </a>
               </ng-container>
 
-              <ng-container
-                *ngIf="
+              <ng-container *ngIf="
                   result.route.includes('patents.google.com') ||
                   result.route.includes('/patent')
-                "
-              >
-                <a
-                  *ngIf="
+                ">
+                <a *ngIf="
                     result.route.includes('patents.google.com') ||
                     result.route.includes('/patent')
-                  "
-                  [href]="removePrefixFromUrl(result.route)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                  " [href]="removePrefixFromUrl(result.route)" target="_blank" rel="noopener noreferrer">
                   <button
-                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-xl text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center"
-                  >
+                    class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-md text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center">
                     <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="21"
-                      viewBox="0 0 20 21"
-                      fill="none"
-                      class="ltr:rotate-180"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                      class="ltr:rotate-180">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
-                        fill="#FDFDFD"
-                      />
+                        fill="#FDFDFD" />
                     </svg>
                   </button>
                 </a>
               </ng-container>
 
-              <ng-container
-                *ngIf="
+              <ng-container *ngIf="
                   !result.route.includes('/Reports') &&
                   !result.route.includes('/open-data/') &&
                   !result.route.includes('patents.google.com') &&
                   !result.route.includes('/patent')
-                "
-              >
-                <button
-                  *ngIf="
+                ">
+                <button *ngIf="
                     !result.route.includes('/Reports') &&
                     !result.route.includes('/open-data/') &&
                     !result.route.includes('patents.google.com') &&
                     !result.route.includes('/patent')
-                  "
-                  [routerLink]="[removeLanguageSuffix(result.route)]"
-                  class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-xl text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center"
-                >
+                  " [routerLink]="[removeLanguageSuffix(result.route)]"
+                  class="w-full sm:w-auto px-6 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded-md text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-1 justify-center items-center">
                   <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="21"
-                    viewBox="0 0 20 21"
-                    fill="none"
-                    class="ltr:rotate-180"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                    class="ltr:rotate-180">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
                       d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
-                      fill="#FDFDFD"
-                    />
+                      fill="#FDFDFD" />
                   </svg>
                 </button>
               </ng-container>

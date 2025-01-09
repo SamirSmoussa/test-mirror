@@ -23,6 +23,9 @@ import {
 } from '../_shared/_services/search-engine.service';
 import { switchMap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { TextInputModernComponent2 } from '../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
 
 type Translator = {
   [key: string]: string;
@@ -33,7 +36,7 @@ type Translator = {
   selector: 'app-search-results',
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss'],
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent],
 })
 export class SearchResultsComponent implements AfterViewInit {
   @ViewChild('searchInput') searchInput!: ElementRef;

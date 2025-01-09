@@ -89,9 +89,10 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Phone" : "الهاتف" }}
         </p>
-        <p class="text-[var(--dga-green-text-color)] font-normal mt-1">
+        <a href="tel:{{ service.contactNumber }}"
+          class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline block">
           {{ service.contactNumber }}
-        </p>
+        </a>
       </div>
     </div>
 
@@ -102,9 +103,10 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
         </p>
-        <p class="text-[var(--dga-green-text-color)] font-normal mt-1">
+        <a href="mailto:{{ service.contactEmail }}"
+          class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline">
           {{ service.contactEmail }}
-        </p>
+        </a>
       </div>
     </div>
   </div>
