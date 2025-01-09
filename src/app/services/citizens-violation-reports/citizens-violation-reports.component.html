@@ -264,7 +264,7 @@
           <ng-container *ngIf="!isInquiry">
             <hr class="lg:col-span-2" />
 
-            <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+            <div class="px-5 md:px-12 my-2">
               <!-- Agreement and Certification -->
               <div class="flex flex-col gap-5 lg:col-span-2">
                 <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
@@ -283,7 +283,8 @@
                   !dataAccuracyChecked ||
                   !locationData ||
                   isSending
-                " class="text-white btn bg-black btn-md w-full isDisabled:bg-[#e5e7eb] isDisabled:text-[#9da4ae]">
+                "
+                class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
                 {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
               </button>
             </div>
