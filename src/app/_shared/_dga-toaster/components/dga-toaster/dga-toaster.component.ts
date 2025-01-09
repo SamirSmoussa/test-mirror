@@ -120,12 +120,20 @@ export class DgaToasterComponent implements OnInit {
   }
 
   close() {
-    const toastElement = document.querySelector('.toast') as HTMLElement;
+    const toastElement = document.querySelector(this.en === 'ar' ? '.toast' : '.toastEn') as HTMLElement;
     if (toastElement) {
       // Apply smooth fade-out and slide animation
-      toastElement.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
-      toastElement.style.transform = 'translateX(150%)';
-      toastElement.style.opacity = '0';
+      if (this.en === 'ar') {
+        toastElement.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+        toastElement.style.transform = 'translateX(150%)';
+        toastElement.style.opacity = '0';
+      }
+      else {
+        toastElement.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+        toastElement.style.transform = 'translateX(-150%)';
+        toastElement.style.opacity = '0';
+      }
+
 
       // Wait for animation to complete before removing the element
       setTimeout(() => {

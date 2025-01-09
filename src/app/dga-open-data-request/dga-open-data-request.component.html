@@ -38,7 +38,7 @@
         <!-- Mobile Number -->
         <app-text-input-modern-2 formControlName="mobileNumber" [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
           [placeholder]="en == 'en' ? '05********' : '05********'" type="numeric" [startsWith]="'05'" [exactLength]="10"
-          [isRequired]="true">
+          [isRequired]="true" [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
         </app-text-input-modern-2>
 
         <!-- Email -->

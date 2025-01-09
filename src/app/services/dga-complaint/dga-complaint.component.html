@@ -106,7 +106,8 @@
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
               [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)">
+              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
+              [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
             </app-text-input-modern-2>
 
             <!-- Province -->
@@ -116,9 +117,9 @@
             </app-dropdown-input>
 
             <!-- City -->
-            <app-dropdown-input [isDisabled]="isInquiry" formControlName="beneficiaryCity"
-              [label]="en == 'en' ? 'City' : 'المدينة'" [options]="cities"
-              [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
+            <app-dropdown-input [ngClass]="form.get('beneficiaryRegion')?.value ? '' : 'hidden'"
+              [isDisabled]="isInquiry" formControlName="beneficiaryCity" [label]="en == 'en' ? 'City' : 'المدينة'"
+              [options]="cities" [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
             </app-dropdown-input>
           </div>
           <hr class="lg:col-span-2" />
