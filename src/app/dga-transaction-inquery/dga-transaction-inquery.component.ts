@@ -93,8 +93,8 @@ export class DgaTransactionInqueryComponent {
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
-      this.serviceData.durationAr = 'حساب فوري'
-      this.serviceData.duration = 'Instant'
+      this.serviceData.durationAr = 'استعلام فوري'
+      this.serviceData.duration = 'Immediate Inquiry'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
       this.serviceData.serviceDescription = 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
       console.log(this.serviceData);
