@@ -30,13 +30,6 @@ export const errorInterceptor: HttpInterceptorFn = (
       if (error) {
         switch (error.status) {
           case 400:
-            // console.log('error');
-            // console.log(error);
-            // console.log(error.error);
-            // console.log(error.error.errors);
-            // console.log(error.error.remainingSeconds);
-            // console.log('break');
-
             if (error.error.remainingSeconds) {
               // toastr.error(error.error.detail, error.error.title);
               localStorage.setItem(
@@ -48,14 +41,14 @@ export const errorInterceptor: HttpInterceptorFn = (
 
             if (error.error.errors) {
               const modelStateErrors = Object.values(error.error.errors).flat();
-              toastr.error(modelStateErrors.join(', '), error.error.title);
+              dga_toastr.error(modelStateErrors.join(', '), error.error.title);
             } else if (error.error.title && error.error.detail) {
               // Pass through the error object with title and detail intact
               return throwError(() => error);
             } else {
               const title = error.error.title || en === 'en' ? 'Bad Request' : 'خطأ في الطلب';
               const detail = error.error.detail || en === 'en' ? 'A bad request occurred' : 'يبدو أنك قمت بطلب غير صالح';
-              toastr.error(detail, title);
+              dga_toastr.error(detail, title);
             }
             break;
           case 401:

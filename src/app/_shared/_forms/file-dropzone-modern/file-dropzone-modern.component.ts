@@ -17,6 +17,7 @@ import { FileService } from '../../_services/file.service';
 import { IAttachment, IAttachmentNew } from '../../_models/IAttachment.interface';
 import { ModernFileDisplayComponent } from '../modern-file-display/modern-file-display.component';
 import { ToastrService } from 'ngx-toastr';
+import { DgaToasterService } from '../../_dga-toaster/services/dga-toaster.service';
 
 export interface IAllFilesData {
   oldFiles: IAttachmentNew[];
@@ -57,7 +58,7 @@ export class FileDropzoneModernComponent implements OnInit, OnChanges {
 
   allFilesData: IAllFilesData = { newFiles: [], oldFiles: [] };
 
-  constructor(private fileService: FileService, private toastr: ToastrService) { }
+  constructor(private fileService: FileService, private toastr: DgaToasterService) { }
   ngOnChanges(changes: SimpleChanges): void {
     this.control.value && (this.allFilesData = this.control.value);
   }
