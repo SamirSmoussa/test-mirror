@@ -273,57 +273,17 @@
         "
         class="absolute items-center transition-all ease-in-out duration-300 rtl:end-0 top-1/2 transform -translate-y-1/2">
         <!-- Divider element -->
+
         <button aria-label="Menu" [class]="isHomeScrolled ? '' : !isHomeScrolled ? '' : ''"
           class="relative group border-0 xl:hidden" (click)="toggleMenu2()">
-          <div
-            class="scale-110 relative flex overflow-hidden items-center justify-center w-[50px] h-[50px] transform transition-all duration-200"
-            [class.group-hover:ring-0]="mobileMenuOpen" [class.ring-opacity-0]="!mobileMenuOpen">
-            <div
-              class="flex flex-col justify-between w-[30px] h-[20px] transform transition-all duration-300 origin-center overflow-hidden">
-              <div [class]="
-                  mobileMenuOpen
-                    ? '  transform transition-transform duration-300 origin-left translate-y-6 delay-100'
-                    : isHomeScrolled
-                    ? '  transform transition-transform duration-300 origin-left'
-                    : '  transform transition-transform duration-300 origin-left'
-                " class="bg-[#000] h-[2px] w-4"></div>
-              <div [class]="
-                  mobileMenuOpen
-                    ? ' rounded transform transition-transform duration-300 translate-y-6 delay-75'
-                    : isHomeScrolled
-                    ? '  rounded transform transition-transform duration-300'
-                    : '  rounded transform transition-transform duration-300'
-                " class="bg-[#000] h-[2px] w-10"></div>
-              <div [class]="
-                  mobileMenuOpen
-                    ? ' transform transition-transform duration-300 origin-left translate-y-6'
-                    : isHomeScrolled
-                    ? '  -translate-x-[13px] transform transition-transform duration-300 origin-left'
-                    : ' -translate-x-1.5 transform transition-transform duration-300 origin-left'
-                " class="bg-[#000] h-[2px] w-4"></div>
-
-              <div class="absolute top-2.5 -translate-x-10 flex" [class]="
-                  mobileMenuOpen
-                    ? 'items-center justify-between transform transition-all duration-500 translate-x-0 w-12'
-                    : 'items-center justify-between transform transition-all duration-500 w-0'
-                ">
-                <div [class]="
-                    mobileMenuOpen
-                      ? 'absolute   rotate-45 '
-                      : 'absolute   rotate-0 '
-                  " class="bg-[#000] h-[2px] w-7 transform transition-transform duration-500 delay-300"></div>
-                <div [class]="
-                    mobileMenuOpen
-                      ? 'absolute  -rotate-45 '
-                      : 'absolute   rotate-0 '
-                  " class="bg-[#000] h-[2px] w-7 transform transition-transform duration-500 delay-300"></div>
-              </div>
-            </div>
-          </div>
+          <i class="fa fa-solid fa-bars cursor-pointer hover:text-[var(--dga-black-text-color)] text-xl"></i>
         </button>
       </div>
     </div>
   </div>
+
+
+
 
   <!-- Mobile Version -->
   <div *ngIf="mobileMenuOpen && (isMedScreen || isSmallScreen)" class="xl:hidden relative" id="mobile-menu">
