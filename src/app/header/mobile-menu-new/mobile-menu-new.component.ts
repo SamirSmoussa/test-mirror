@@ -105,17 +105,25 @@ interface MenuItem {
 
           <!-- Menu Items -->
           <div class="overflow-y-auto h-[calc(100vh-4rem)]">
-          <div class="flex justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3 transition-all duration-200"
-         [ngClass]="{
-           'bg-white hover:bg-[var(--dga-gray-border-color)]': !isRouteActive('/'),
-           'bg-white': isRouteActive('/')
-         }">
-      <span (click)="onClose()"
-            routerLink="/"
-            class="text-[16px] font-semibold text-[var(--dga-black-text-color)] cursor-pointer">
-        {{ en == 'en' ? 'Home' : 'الرئيسية' }}
-      </span>
-    </div>
+
+          <div  class="flex justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3  transition-all duration-200"
+              [ngClass]="{
+                'bg-white hover:bg-[var(--dga-gray-border-color)]': !isRouteActive('/'),
+                'bg-white': isRouteActive('/')
+              }">
+              <div class="text-[16px] font-semibold text-[var(--dga-black-text-color)]"
+              [ngClass]="{'p-2 rounded-lg w-[90%] hover:bg-[#F8F9FA] transition-all bg-[var(--bg-gray-card-active)]': isRouteActive('/')}">
+              <a [routerLink]="'/'"
+     (click)="onClose()"
+     routerLinkActive="text-[#194F82] font-medium"
+     class="text-[16px] cursor-pointer font-semibold text-[var(--dga-black-text-color)] transition-all duration-300 hover:underline hover:border-s-4 hover:border-[var(--dga-black-text-color)] hover:ps-2 block"
+     [ngClass]="{'font-semibold border-s-4 border-[var(--navbar-bg-color-active)] ps-2 text-[var(--navbar-bg-color-active)]': isRouteActive('/')}">
+     {{ en == 'en' ? 'Home' : 'الرئيسية' }}
+     </a>
+              </div>
+
+</div>
+
             <ng-container *ngFor="let item of menuItems">
               <ng-container *ngTemplateOutlet="menuItemTemplate; context: { item: item, level: 0 }">
               </ng-container>
@@ -138,15 +146,22 @@ interface MenuItem {
               (click)="toggleMenuItem(item)">
 
             <!-- Title -->
-            <div class="flex items-center gap-3">
+            <div class="flex w-full  items-center gap-3">
 
               <span *ngIf="item.url == ''" class="text-[16px] font-semibold text-[var(--dga-black-text-color)]">
                 {{ en == 'en' ? item.titleEn : item.title }}
               </span>
-              <span (click)="onClose()"
-              *ngIf="item.url !== ''" [routerLink]="item.url" class="text-[16px] cursor-pointer font-semibold text-[var(--dga-black-text-color)]">
-                {{ en == 'en' ? item.titleEn : item.title }}
-              </span>
+              <div *ngIf="item.url !== ''" class="text-[16px] font-semibold text-[var(--dga-black-text-color)]"
+              [ngClass]="{'p-2 rounded-lg w-[90%] hover:bg-[#F8F9FA] transition-all bg-[var(--bg-gray-card-active)]': isRouteActive(item.url)}">
+  <a [routerLink]="item.url"
+     (click)="onClose()"
+     routerLinkActive="text-[#194F82] font-medium"
+     class="text-[16px] cursor-pointer font-semibold text-[var(--dga-black-text-color)] transition-all duration-300 hover:underline hover:border-s-4 hover:border-[var(--dga-black-text-color)] hover:ps-2 block"
+     [ngClass]="{'font-semibold border-s-4 border-[var(--navbar-bg-color-active)] ps-2 text-[var(--navbar-bg-color-active)]': isRouteActive(item.url)}">
+    {{ en == 'en' ? item.titleEn : item.title }}
+  </a>
+</div>
+
             </div>
 
             <!-- Arrow -->
@@ -226,13 +241,45 @@ export class MobileMenuComponent implements OnInit {
 
   isRouteActive(url: string): boolean {
     if (!url) return false;
+
+    // For home page, keep exact matching
+    if (url === '/') {
+      return this.router.url === '/';
+    }
+
     return this.router.isActive(url, {
-      paths: 'exact',
-      queryParams: 'exact',
+      paths: 'subset', // This will match parent routes
+      queryParams: 'ignored',
       fragment: 'ignored',
       matrixParams: 'ignored'
     });
   }
+
+  isActiveRoute(route: string): boolean {
+
+    return this.router.url === route;
+  }
+
+
+  // isRouteActive(menuItem: any): boolean {
+  //   console.log(menuItem);
+  //   // Check if the current route matches the parent URL exactly or starts with it
+  //   if (menuItem.url && this.router.url.startsWith(menuItem.url)) {
+  //     return true;
+  //   }
+
+  //   if (menuItem.url === 'services/escalate-complaints-request') {
+
+  //     return false
+  //   }
+
+  //   // Recursively check child items
+  //   if (menuItem.children) {
+  //     return menuItem.children.some((child: any) => this.isRouteActive(child));
+  //   }
+
+  //   return false; // Not active if no match found
+  // }
 
   onClose(): void {
     this.isOpen = false;
