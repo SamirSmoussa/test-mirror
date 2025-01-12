@@ -40,22 +40,50 @@ export class DgaLocalContentComponent {
         en: 'Diversifying investment opportunities in the home economy and not being completely dependent on oil',
         ar: 'تنويع الفرص الاستثمارية في اقتصاد الوطن وعدم الاعتماد الكلي على النفط',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/local-content-icon/icon1.svg'
     },
     {
       title: {
         en: 'Overall development, growth, and economic sustainability.',
         ar: 'التطور والنمو بشكل عام والاستدامة الاقتصادية',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/local-content-icon/icon2.svg'
     },
     {
       title: {
         en: 'Increasing export opportunities and global competitiveness.',
         ar: 'زيادة فرص التصدير للخارج والمنافسة عالمياً',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
-    }
+      img: '../../assets/images/local-content-icon/icon3.svg'
+    },
+    {
+      title: {
+        en: 'Advancing in research, development, and training.',
+        ar: 'التقدم في مجالات الأبحاث والتطوير والتدريب',
+      },
+      img: '../../assets/images/local-content-icon/icon4.svg'
+    },
+    {
+      title: {
+        en: 'Reinvesting in the national economy and increasing local results.',
+        ar: 'إعادة الاستثمار في الاقتصاد الوطني وزيادة الناتج المحلي',
+      },
+      img: '../../assets/images/local-content-icon/icon5.svg'
+    },
+    {
+      title: {
+        en: 'Enhancing job opportunities.',
+        ar: 'زيادة فرص العمل',
+      },
+      img: '../../assets/images/local-content-icon/icon6.svg'
+    },
+    {
+      title: {
+        en: 'Utilizing available raw materials locally in the industry.',
+        ar: 'استغلال الثروات والمواد الأولية المتوفرة محلياً في الصناعة',
+      },
+      img: '../../assets/images/local-content-icon/icon7.svg'
+    },
   ];
 
   waterSectorData = [
