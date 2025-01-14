@@ -79,8 +79,8 @@ export class DgaSustainabilityComponent implements OnInit {
     ar: 'يمكنك التواصل مع قطـاع الاستدامــة عبر الوسائل التالية',
   };
   cardtitle: ILocalizedItem = {
-    en: 'Sustainability Elements',
-    ar: 'عناصر الاستدامة',
+    en: 'Sustainability Pillars',
+    ar: 'محاور الاستدامة',
   };
   // section 4 data
   cardsData: ICardWithList[] = [
