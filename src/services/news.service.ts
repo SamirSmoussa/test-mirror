@@ -3280,7 +3280,46 @@ The Saudi Water Authority has stressed that all entities involved in water servi
         وتم خلال الاجتماع التطرق إلى الفرص التطويرية التي من خلالها سيتم الإسهام في تحسين البنية التحتية، بالإضافة إلى تنفيذ حزمة من المشاريع وإبرام العقود التشغيلية والإشرافية طبقًا للمواصفات والمعايير المعتمدة، التي تترجم الخطط على أرض الواقع بمشاريع خدمية ملموسة، تؤدي دورًا كبيرًا في رفع الكفاءة التشغيلية، وتحسين الأداء، وزيادة نسبة التغطية بشبكات المياه في محافظات منطقة مكة المكرمة.
       </p>
     `
-    }
+  },
+  {
+    id: 52,
+    shortTitle: "Saudi Water Authority Participates in 4th Hajj Conference and Exhibition",
+    shortTitleAr: "الهيئة السعودية للمياه تشارك في النسخة الرابعة من مؤتمر ومعرض الحج",
+    title: "Saudi Water Authority Participates in 4th Hajj Conference and Exhibition to Showcase Innovative Solutions for Pilgrims and Umrah Performers",
+    titleAr: "لاستعراض الحلول المبتكرة في خدمة الحجاج والمعتمرين.. الهيئة السعودية للمياه تشارك في النسخة الرابعة من مؤتمر ومعرض الحج",
+    imageUrl: "../../assets/images/news/news-52.webp",
+    contentImageUrl: "../../assets/images/news/news-52.webp",
+    location: this.en === 'ar' ? 'جدة - المملكة العربية السعودية' : 'Jeddah, Saudi Arabia',
+    dateEn: "January 14, 2025",
+    date: this.en === 'ar' ? '14 يناير 2025' : 'January 14, 2025',
+    readTime: this.en === 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+    content: `
+      <p>
+        The Saudi Water Authority is participating in the 4th Hajj Conference and Exhibition, organized by the Ministry of Hajj and Umrah, running until January 16, 2025, in Jeddah. The participation aims to highlight the efforts of the water sector, foster collaboration with stakeholders involved in Hajj, and exchange best practices and expertise to deliver world-class services that meet the needs of pilgrims and Umrah performers in a sustainable and innovative environment.
+      </p>
+      <br/>
+      <p>
+        Through its participation, the Authority showcases its water management efforts during Hajj and its role in implementing smart technologies to optimize water consumption and enhance efficiency in the holy sites. It also presents its initiatives in innovation, sustainability, and environmentally friendly solutions to ensure the comfort of pilgrims, enabling them to perform their rituals with ease and peace of mind.
+      </p>
+      <br/>
+      <p>
+        Visitors to the Authority's pavilion at the accompanying exhibition will have the opportunity to explore its key future projects and innovative solutions in water resource management, emphasizing its pivotal role in achieving the objectives of Saudi Vision 2030 to enhance the experience of pilgrims and Umrah performers.
+      </p>
+    `,
+    contentAr: `
+      <p>
+        تشارك الهيئة السعودية للمياه في مؤتمر ومعرض الحج بنسخته الرابعة، والذي تنظمه وزارة الحج والعمرة ويستمر حتى 16 يناير 2025م بمدينة جدة، حيث تهدف المشاركة إلى استعراض جهود منظومة المياه وتعزيز التعاون مع الجهات المعنية بالحج وتبادل أفضل الممارسات والخبرات، لتقديم خدمات ذات جودة عالمية تلبي احتياجات الحجاج والمعتمرين في بيئة مستدامة ومبتكرة.
+      </p>
+      <br/>
+      <p>
+        وتستعرض "الهيئة" عبر مشاركتها أعمال منظومة المياه في الحج، ودورها في توفير تقنيات ذكية لإدارة استهلاك المياه وتحسين كفاءتها في المشاعر المقدسة، بالإضافة إلى استعراض مبادراتها المتعلقة بالابتكار والاستدامة والحلول الصديقة للبيئة لراحة ضيوف الرحمن وأداء مناسك الحج والعمرة بكل يسر وطمأنينة.
+      </p>
+      <br/>
+      <p>
+        كما تتيح الهيئة للزوار عبر جناحها في المعرض المصاحب فرصة لاستكشاف أبرز مشاريعها المستقبلية وحلولها المبتكرة في إدارة الموارد المائية، ودورها المحوري في تحقيق مستهدفات رؤية السعودية 2030 لتعزيز تجربة ضيوف الرحمن.
+      </p>
+    `
+  }
 
 
 
