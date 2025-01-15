@@ -483,6 +483,21 @@ export class DgaReportsComponent implements OnInit {
       img: '/assets/images/reports/Sustainability.webp',
       color: '#1848a8'
     }
+    ,
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'تعدين مياه الرجيع الملحي'
+          : 'Seawater Desalination Brine Mining',
+      fileUrl:
+
+        'https://swa-cdn.swa.gov.sa/Reports/Brine_Mining_Report.pdf',
+      date: '2025',
+      img: '/assets/images/reports/SeawaterDesalinationBrineMining.jpg',
+      color: '#1B8354'
+
+    },
   ];
 
   constructor(
