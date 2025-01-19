@@ -3319,6 +3319,69 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           كما تتيح الهيئة للزوار عبر جناحها في المعرض المصاحب فرصة لاستكشاف أبرز مشاريعها المستقبلية وحلولها المبتكرة في إدارة الموارد المائية، ودورها المحوري في تحقيق مستهدفات رؤية السعودية 2030 لتعزيز تجربة ضيوف الرحمن.
         </p>
       `
+    },
+    {
+      id: 53,
+      shortTitle: "Water Sector Concludes Participation in 4th Future Minerals Forum",
+      shortTitleAr: "\"منظومة المياه\" تختتم مشاركتها في مؤتمر التعدين الدولي",
+      title: "Water Sector Concludes Participation in 4th Future Minerals Forum Highlighting Efforts in Sustainable Brine Management and Circular Economy Principles",
+      titleAr: "\"منظومة المياه\" تختتم مشاركتها في مؤتمر التعدين الدولي باستعراض جهودها في تطوير الإدارة المستدامة لمياه الرجيع الملحي وتعزيز مبادئ الاقتصاد الدائري",
+      imageUrl: "../../assets/images/news/news-53.webp",
+      contentImageUrl: "../../assets/images/news/news-53.webp",
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: "January 16, 2025",
+      date: this.en === 'ar' ? '16 يناير 2025' : 'January 16, 2025',
+      readTime: this.en === 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      content: `
+        <p>
+          The water sector, represented by the Saudi Water Authority, concluded its participation as a strategic partner in the 4th Future Minerals Forum under the theme "Creating Impact." The conference, organized by the Ministry of Industry and Mineral Resources, was held at the King Abdulaziz International Conference Center in Riyadh from January 13 to 16, 2025.
+        </p>
+        <br/>
+        <p>
+          This participation aligns with the water sector's efforts to enhance integration between the water and mining sectors and highlight its role in achieving water resource sustainability and supporting industrial operations. It marks a strategic step to emphasize the importance of water as a key resource driving sustainable economic development in line with the aspirations of Saudi Vision 2030.
+        </p>
+        <br/>
+        <p>
+          During the conference and accompanying exhibition, the water sector showcased the vital role of water supplies in supporting the mining sector, highlighting water's importance across all stages of mining operations. Efforts to develop sustainable brine management were presented as an emerging economic opportunity. These efforts include the application of zero-liquid-discharge (ZLD) technology, which aims to minimize water loss and utilize valuable minerals and elements in brine, contributing to resource sustainability and increased economic value.
+        </p>
+        <br/>
+        <p>
+          The water sector participated in a panel discussion titled: "Sustainable Water Management Strategy and Its Positive Impact on the Mining Industry." The discussion explored promising investment opportunities in brine mining, maximizing its potential through ZLD technology, promoting circular economy principles, reusing treated water for the mining sector, and fostering partnerships between the water and mining sectors.
+        </p>
+        <br/>
+        <p>
+          This participation reflects the water sector's commitment to maximizing the benefits of treated water and reusing it to support mining industries, reducing the depletion of natural resources, and achieving greater operational efficiency. It aligns with circular economy principles, minimizing waste, and reusing resources in innovative and sustainable ways. The initiative highlights the Kingdom's commitment to adopting advanced solutions that integrate key sectors, reinforcing Saudi Arabia's position as a global hub for innovation and sustainability.
+        </p>
+        <br/>
+        <p>
+          The water sector places significant emphasis on strategic partnerships with the mining industry to support sustainable development goals and foster technological innovation in water management. It is dedicated to providing innovative solutions that meet the needs of the mining sector, continuously improving environmental impact while promoting integration between various sectors to achieve long-term economic and environmental sustainability.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          اختتمت منظومة المياه، ممثلة بالهيئة السعودية للمياه، مشاركتها في مؤتمر التعدين الدولي بنسخته الرابعة، كشريك استراتيجي، تحت شعار "تحقيق الأثر"، في مدينة الرياض، خلال الفترة من 13 إلى 16 يناير 2025م، بتنظيم وزارة الصناعة والثروة المعدنية بمركز الملك عبدالعزيز الدولي للمؤتمرات.
+        </p>
+        <br/>
+        <p>
+          تأتي هذه المشاركة، ضمن جهود منظومة المياه لتعزيز التكامل بين قطاعي المياه والتعدين، واستعراض دورها في تحقيق استدامة الموارد المائية، ودعم العمليات الصناعية، حيث تُعد هذه المشاركة خطوةً استراتيجيةً لتسليط الضوء على دور المياه كمورد أساسي، يدعم التنمية الاقتصادية المستدامة في المملكة، بما يتماشى مع تطلعات رؤية السعودية 2030.
+        </p>
+        <br/>
+        <p>
+          واستعرضت منظومة المياه خلال المؤتمر والمعرض المصاحب، أهمية إمدادات المياه في دعم قطاع التعدين، باعتبارها عنصرًا حيويًا في جميع مراحل العمليات التعدينية، وجهودها في تطوير الإدارة المستدامة لمياه الرجيع الملحي، التي تمثل فرصةً اقتصاديةً واعدة، وتشمل هذه الجهود تطبيق تقنية "صفر رجيع ملحي"، التي تهدف إلى تقليل الفاقد المائي، واستثمار المعادن والعناصر القيمة الموجودة في المياه المالحة، بما يسهم في تعزيز استدامة الموارد وزيادة القيمة الاقتصادية.
+        </p>
+        <br/>
+        <p>
+          وشاركت منظومة المياه بجلسة حوارية بعنوان: "استراتيجية ادارة المياه المستدامة والاثر الايجابي على صناعة التعدين"، والتي ناقشت فيها الفرص الاستثمارية الواعدة في تعدين مياه الرجيع الملحي، وتعظيم الاستفادة منها، باستخدام تقنية صفر رجيع ملحي، وتعزيز مبادئ الاقتصاد الدائري، بالإضافة إلى إعادة استخدام المياه المعالجة لقطاع التعدين، وشراكات دعم التعدين في قطاع المياه.
+        </p>
+        <br/>
+        <p>
+          وتعكس هذه المشاركة التزام منظومة المياه بتعظيم الاستفادة من المياه المعالجة، وإعادة استخدامها لدعم الصناعات التعدينية، بما يسهم في تقليل استنزاف الموارد الطبيعية، وتحقيق كفاءة أعلى في العمليات، بما يتماشى مع مبادئ الاقتصاد الدائري، وتقليل الهدر، وإعادة استخدام الموارد بشكل مبتكر ومستدام، وتعكس التزام المملكة بتبني حلول متقدمة، تحقق التكامل بين القطاعات الحيوية، وتعزز مكانتها كوجهة عالمية للابتكار والاستدامة.
+        </p>
+        <br/>
+        <p>
+          يذكر أن منظومة المياه، تعطي أهمية بالغة للشراكات الاستراتيجية مع قطاع التعدين؛ لدعم تحقيق أهداف التنمية المستدامة، وتعزيز الابتكار التقني في مجال إدارة المياه، كما تحرص على تقديم حلول مبتكرة، تلبي احتياجات قطاع التعدين، واستمرارية تحسن الأثر البيئي، مع التركيز على التكامل بين القطاعات المختلفة لتحقيق استدامة اقتصادية وبيئية على المدى الطويل.
+        </p>
+      `
     }
 
 
