@@ -455,15 +455,16 @@ export class DgaComplaintComponent implements OnInit {
         error: (err) => {
           this.complaint = null;
           this.sweetAlertService.error(
-            this.en === 'en' ? 'Error' : 'هنالك خطأ ',
+            this.en === 'en' ? 'Complaint Not Found' : 'شكوى غير موجودة',
             this.en === 'en'
-              ? 'There is no complaint request'
-              : 'لا يوجد طلب شكوى',
+              ? 'We couldn\'t find the complaint you\'re looking for. Please verify and try again.'
+              : 'لم نتمكن من العثور على الشكوى التي تبحث عنها. يرجى التحقق والمحاولة مرة أخرى.',
 
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         },
       });
+
   }
   private submitRequest(complaint: CreateComplaintDTO) {
     this.complaintService
