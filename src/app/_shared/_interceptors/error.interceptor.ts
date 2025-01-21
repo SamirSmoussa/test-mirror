@@ -106,7 +106,7 @@ export const errorInterceptor: HttpInterceptorFn = (
               error.error.detail || en === 'en' ? 'Something unexpected went wrong' : 'حدث خطأ غير متوقع';
             if (error.status != 403) {
               console.log(error);
-              dga_toastr.error(defaultDetail, defaultTitle);
+              // dga_toastr.error(defaultDetail, defaultTitle);
             }
 
         }

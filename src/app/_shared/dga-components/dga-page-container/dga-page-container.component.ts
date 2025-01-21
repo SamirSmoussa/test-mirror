@@ -29,6 +29,7 @@ export class DgaPageContainerComponent implements OnInit {
   @Input() headerContent!: ILocalizedItem;
   @Input() buttonContent!: ILocalizedItem;
   @Input() link = '';
+
   constructor(private router: Router) { }
   ngOnInit(): void { }
   en = $localize`:@@en:en`;

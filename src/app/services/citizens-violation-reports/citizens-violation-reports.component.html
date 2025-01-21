@@ -34,7 +34,9 @@
         <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('beneficiaryId'))"
           [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
           [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-          [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)">
+          [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)" [customErrorMsg]="en === 'en' ?
+          'Please enter a valid 10-digit National ID/Iqama number' :
+          'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'">
         </app-text-input-modern-2>
       </div>
       <!-- <button> -->
@@ -102,15 +104,18 @@
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="en === 'en' ?
+              'Please enter a valid 10-digit National ID/Iqama number' :
+              'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'">
             </app-text-input-modern-2>
 
             <!-- Phone Number -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
               [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
-              [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
+              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" [customErrorMsg]="en === 'en' ?
+  'Please enter a valid Saudi mobile number' :
+  'يرجى إدخال رقم جوال سعودي صحيح'">
             </app-text-input-modern-2>
           </div>
 
@@ -118,9 +123,10 @@
           <div class="grid grid-cols-1 gap-6 px-5 md:px-12 my-4">
             <div>
               <label class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-2 mt-2 flex items-center">
+                <span class="text-[#b52218] pe-1">*</span>
+
                 {{ en == "en" ? "Location " : "الموقع " }}
 
-                <span class="text-error-main opacity-50 ps-1">*</span>
               </label>
               <div class="w-full px-[14px] py-[10px] rounded-[6px] border text-[15px] font-normal disabled:bg-gray-50 text-start transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300 placeholder:text-gray-400 leading-none {{
                   locationTouched && !locationData
@@ -194,7 +200,7 @@
                 </div>
                 }
               </div>
-              <div *ngIf="locationTouched && !locationData" class="text-error-main text-sm mt-1">
+              <div *ngIf="locationTouched && !locationData" class="text-[#b52218] text-sm mt-1">
                 {{ en == "en" ? "Location is required" : "العنوان مطلوب" }}
               </div>
               <div *ngIf="locationData"

@@ -36,13 +36,14 @@ interface MenuItem {
   standalone: true,
   imports: [CommonModule, RouterModule],
   animations: [
-    trigger('slideInOut', [
+    trigger('slideMenu', [
       transition(':enter', [
-        style({ height: 0, opacity: 0 }),
-        animate('200ms ease-out', style({ height: '*', opacity: 1 }))
+        style({ transform: 'translateX(100%)' }),
+        animate('300ms ease-out', style({ transform: 'translateX(0)' }))
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({ height: 0, opacity: 0 }))
+        style({ transform: 'translateX(0)' }),
+        animate('300ms ease-in', style({ transform: 'translateX(100%)' }))
       ])
     ])
   ],
@@ -50,17 +51,18 @@ interface MenuItem {
     <nav>
       <!-- Mobile Menu Overlay -->
       <div *ngIf="initialized"
-          class="xl:hidden fixed inset-0 z-[1000] bg-black/40"
-          [ngClass]="{'opacity-100': isOpen, 'opacity-0 pointer-events-none': !isOpen}"
-          (click)="onClose()">
+      class="xl:hidden fixed inset-0 z-[1000] transition-all duration-300 ease-in-out"
+    [ngClass]="{
+      'bg-black/40 opacity-100 pointer-events-auto': isOpen,
+      'bg-black/0 opacity-0 pointer-events-none': !isOpen
+    }"
+    (click)="onClose()">
 
         <!-- Menu Container -->
-        <div class="absolute inset-y-0 start-0 w-[85%] max-w-[400px] bg-white shadow-xl"
-            [ngClass]="{
-              'translate-x-0': isOpen,
-              '-translate-x-full': !isOpen
-            }"
-            (click)="$event.stopPropagation()">
+        <div *ngIf="isOpen"
+        [@slideMenu]
+        class="absolute inset-y-0 start-0 w-[85%] max-w-[400px] bg-white shadow-xl"
+        (click)="$event.stopPropagation()">
 
           <!-- Header -->
           <div class="flex justify-between items-center p-4 border-b border-[var(--dga-gray-border-color)]">
