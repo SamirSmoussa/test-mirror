@@ -248,11 +248,14 @@ export class NafathService {
       this.handleActiveTransaction(response);
       this.authStatusSubject.next('ACTIVE_TRX');
     } else {
-      this.showErrorAlert(
-        `Error: ${response.message ||
-        (this.en === 'en' ? 'Unknown error' : 'خطأ غير معروف')
-        }`
-      );
+      this.sweetAlertService.warning(
+        this.en === 'en' ? 'Error' : 'خطأ',
+        this.en === 'en'
+          ? 'An error occurred during the authentication process through Nafath.'
+          : 'حدث خطأ في عملية التحقق عبر نفاذ.',
+        this.en === 'en' ? 'Ok' : 'حسناً'
+
+      )
       this.authStatusSubject.next('ERROR');
     }
   }
@@ -340,7 +343,7 @@ export class NafathService {
     }
 
     status == 'CANCELLED'
-      ? this.dgaToasterService.info(message, title)
-      : this.dgaToasterService.error(message, title);
+      ? this.dgaToasterService.info(title, message)
+      : this.dgaToasterService.error(title, message);
   }
 }

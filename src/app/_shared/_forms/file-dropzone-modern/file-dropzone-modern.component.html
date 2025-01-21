@@ -1,7 +1,7 @@
 <div>
   <label class="block text-[13px] font-semibold leading-6 text-[#2F2B3D] opacity-90">
+    <span *ngIf="isRequired()" class="text-[#b52218] pe-1">*</span>
     {{ label }}
-    <span *ngIf="isRequired()" class="text-error-main opacity-50">*</span>
   </label>
 
   <ngx-dropzone class="border-0 h-auto mt-2 relative custom-dropzone" (change)="addFile($event)"
@@ -65,7 +65,7 @@
 
   </section>
 
-  <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+  <div *ngIf="control.touched && control.invalid" class="text-[#b52218] text-sm mt-1">
     <ng-container *ngIf="errorMessage; else defaultError">
       {{ errorMessage }}
     </ng-container>

@@ -28,10 +28,10 @@ import {
         [for]="label"
         class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
       >
+      <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
+
         {{ label }}
-        <span *ngIf="isRequired" class="text-error-main opacity-50 ms-1"
-          >*</span
-        >
+
       </label>
       <div
         [attr.tabindex]="disabled ? -1 : 0"
@@ -107,7 +107,7 @@ import {
       </div>
       <div
         *ngIf="control.touched && control.invalid"
-        class="text-error-main text-sm mt-1"
+        class="text-[#b52218] text-sm mt-1"
       >
         <div *ngIf="control.errors?.['required']">
           {{ label }} {{ en == 'en' ? 'is required' : 'مطلوب' }}
@@ -192,8 +192,8 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;

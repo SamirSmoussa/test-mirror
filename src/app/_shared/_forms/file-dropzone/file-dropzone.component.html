@@ -1,7 +1,8 @@
 <div>
   <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+    <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
+
     {{ label }}
-    <span *ngIf="isRequired" class="text-error-main opacity-50 ps-1">*</span>
   </label>
 
   <ngx-dropzone *ngIf="isEditMode" class="border-0 h-auto mt-2 relative custom-dropzone" (change)="onFileChange($event)"
@@ -77,7 +78,7 @@
     </ng-template>
   </div>
 
-  <div *ngIf="control.touched && control.invalid" class="text-error-main text-sm mt-1">
+  <div *ngIf="control.touched && control.invalid" class="text-[#b52218] text-sm mt-1">
     <ng-container *ngIf="errorMessage; else defaultError">
       {{ errorMessage }}
     </ng-container>

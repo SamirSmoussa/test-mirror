@@ -1,67 +1,38 @@
-<app-dga-page-container
-  [previousRoutes]="previousRoutes"
-  [pageName]="pageName"
-  [language]="en"
-  [isBodyOverlapped]="true"
->
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="true">
   <div>
     <form [formGroup]="eventForm" (ngSubmit)="submit()">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 md:px-12 pb-7">
         <!-- fullName -->
-        <app-text-input-modern-2
-          formControlName="fullName"
-          [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
-          [placeholder]="en == 'en' ? 'Enter full Name' : 'ادخل اسمك الكامل'"
-          [isRequired]="true"
-        >
+        <app-text-input-modern-2 formControlName="fullName" [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
+          [placeholder]="en == 'en' ? 'Enter full Name' : 'ادخل اسمك الكامل'" [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- Email -->
-        <app-text-input-modern-2
-          [type]="'email'"
-          formControlName="email"
-          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
-          [placeholder]="
+        <app-text-input-modern-2 [type]="'email'" formControlName="email"
+          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" [placeholder]="
             en == 'en' ? 'example@swa.gov.sa' : 'example@swa.gov.sa'
-          "
-          [isRequired]="true"
-        >
+          " [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- gander -->
         <div class="space-y-4">
-          <label
-            class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center"
-          >
+          <label class="text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
             {{ en == "en" ? "Gender" : "الجنس" }}
-            <span class="text-error-main opacity-50 ps-1">*</span>
+            <span class="text-[#b52218]">*</span>
           </label>
           <div class="flex space-x-20 rtl:space-x-reverse">
             <label class="inline-flex items-center">
-              <input
-                type="radio"
-                formControlName="gender"
-                [value]="1"
-                name="gender"
-                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out"
-              />
-              <span
-                class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center"
-              >
+              <input type="radio" formControlName="gender" [value]="1" name="gender"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
                 {{ en == "en" ? "Male" : "ذكر" }}
               </span>
             </label>
             <label class="inline-flex items-center">
-              <input
-                type="radio"
-                formControlName="gender"
-                [value]="0"
-                name="gender"
-                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out"
-              />
-              <span
-                class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center"
-              >
+              <input type="radio" formControlName="gender" [value]="0" name="gender"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
                 {{ en == "en" ? "Female" : "انثى" }}
               </span>
             </label>
@@ -69,120 +40,75 @@
         </div>
 
         <!-- Mobile Number -->
-        <app-text-input-modern-2
-          formControlName="phoneNumber"
-          [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
-          [placeholder]="en == 'en' ? '05********' : '05********'"
-          type="numeric"
-          [startsWith]="'05'"
-          [exactLength]="10"
-          [isRequired]="true"
-        >
+        <app-text-input-modern-2 formControlName="phoneNumber" [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+          [placeholder]="en == 'en' ? '05********' : '05********'" type="numeric" [startsWith]="'05'" [exactLength]="10"
+          [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- orgnaization -->
-        <app-text-input-modern-2
-          formControlName="organization"
-          [label]="en == 'en' ? 'Orgnaization' : 'الجهة / المؤسسة'"
-          [placeholder]="
+        <app-text-input-modern-2 formControlName="organization"
+          [label]="en == 'en' ? 'Orgnaization' : 'الجهة / المؤسسة'" [placeholder]="
             en == 'en' ? 'Enter Name of Orgnaization' : 'ادخل اسم المؤسسة'
-          "
-          [isRequired]="true"
-        >
+          " [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- jobTitle -->
-        <app-text-input-modern-2
-          formControlName="jobTitle"
-          [label]="en == 'en' ? 'Job' : 'المسمى الوظيفي'"
-          [placeholder]="en == 'en' ? 'Enter job Title' : 'ادخل مسماك الوظيفي'"
-          [isRequired]="true"
-        >
+        <app-text-input-modern-2 formControlName="jobTitle" [label]="en == 'en' ? 'Job' : 'المسمى الوظيفي'"
+          [placeholder]="en == 'en' ? 'Enter job Title' : 'ادخل مسماك الوظيفي'" [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- qualification -->
-        <app-dropdown-input
-          formControlName="qualification"
-          [label]="en == 'en' ? 'Qualification' : 'المؤهلات'"
-          [options]="qualificationsList"
-          [placeholder]="en == 'en' ? 'Select qualification' : 'حدد المؤهل'"
-          [isRequired]="true"
-        >
+        <app-dropdown-input formControlName="qualification" [label]="en == 'en' ? 'Qualification' : 'المؤهلات'"
+          [options]="qualificationsList" [placeholder]="en == 'en' ? 'Select qualification' : 'حدد المؤهل'"
+          [isRequired]="true">
         </app-dropdown-input>
 
         <!-- nationality -->
 
-        <app-dropdown-input
-          formControlName="nationality"
-          [label]="en == 'en' ? 'Nationality' : 'الجنسية'"
-          [options]="countriesList"
-          [placeholder]="en == 'en' ? 'Enter Nationality' : 'ادخل  الجنسية'"
-          [isRequired]="true"
-        >
+        <app-dropdown-input formControlName="nationality" [label]="en == 'en' ? 'Nationality' : 'الجنسية'"
+          [options]="countriesList" [placeholder]="en == 'en' ? 'Enter Nationality' : 'ادخل  الجنسية'"
+          [isRequired]="true">
         </app-dropdown-input>
 
         <!-- interest -->
         <div class="flex flex-col">
-          <label
-            class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
-          >
+          <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
             {{
-              en == "en"
-                ? "Please select your field of interest"
-                : "يرجى اختيار مجال اهتمامك"
+            en == "en"
+            ? "Please select your field of interest"
+            : "يرجى اختيار مجال اهتمامك"
             }}
-            <span class="text-error-main opacity-50 ps-1">*</span>
+            <span class="text-[#b52218]">*</span>
           </label>
 
-          <label
-            *ngFor="let interest of FieldsOfInterest"
-            [for]="en == 'en' ? interest.title.en : interest.title.ar"
-          >
-            <input
-              type="checkbox"
-              name="interestFields"
-              [value]="interest.id"
-              formControlName="interestFields"
-              (change)="toggleInterest(interest.id)"
-              [checked]="selectedInterests.includes(interest.id)"
+          <label *ngFor="let interest of FieldsOfInterest" [for]="en == 'en' ? interest.title.en : interest.title.ar">
+            <input type="checkbox" name="interestFields" [value]="interest.id" formControlName="interestFields"
+              (change)="toggleInterest(interest.id)" [checked]="selectedInterests.includes(interest.id)"
               id="{{ en == 'en' ? interest.title.en : interest.title.ar }}"
-              class="h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out"
-            />
+              class="h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
             <span class="mx-2">{{
               en == "en" ? interest.title.en : interest.title.ar
-            }}</span>
+              }}</span>
           </label>
         </div>
 
         <!-- هل شار كت ف ني مجتمع أبحاث
 المياه السابق؟ -->
         <div class="flex flex-col">
-          <label
-            class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
-          >
+          <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
             {{
-              en == "en"
-                ? "Have you participated in the previous water research community"
-                : "هل شاركت في أي مجتمع سابق لأبحاث المياه؟"
+            en == "en"
+            ? "Have you participated in the previous water research community"
+            : "هل شاركت في أي مجتمع سابق لأبحاث المياه؟"
             }}
-            <span class="text-error-main opacity-50 ps-1">*</span>
+            <span class="text-[#b52218]">*</span>
           </label>
 
           <div class="flex space-x-20 rtl:space-x-reverse">
-            <label
-              class="inline-flex items-center"
-              *ngFor="let item of previousParticipated"
-            >
-              <input
-                type="radio"
-                formControlName="previousParticipated"
-                [value]="item.id"
-                name="previousParticipated"
-                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out"
-              />
-              <span
-                class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center"
-              >
+            <label class="inline-flex items-center" *ngFor="let item of previousParticipated">
+              <input type="radio" formControlName="previousParticipated" [value]="item.id" name="previousParticipated"
+                class="form-radio h-3 w-3 text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] transition duration-50 ease-in-out" />
+              <span class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] l mb-2 flex items-center">
                 {{ en == "en" ? item.title.en : item.title.ar }}
               </span>
             </label>
@@ -190,60 +116,38 @@
         </div>
 
         <!-- Visit Message -->
-        <app-text-input-modern-2
-          [formControl]="$any(eventForm.get('experience'))"
-          [type]="'textarea'"
-          [label]="
+        <app-text-input-modern-2 [formControl]="$any(eventForm.get('experience'))" [type]="'textarea'" [label]="
             en == 'en'
               ? ' Write about your interest'
               : 'يرجى تحديد خبرتك أو اهتمامك في مجال أبحاث المياه'
-          "
-          [placeholder]="
+          " [placeholder]="
             en == 'en'
               ? 'Write about your interest'
               : 'اكتب عن اهتمامك في مجال أبحاث المياه'
-          "
-          [isRequired]="true"
-          [rows]="6"
-        ></app-text-input-modern-2>
+          " [isRequired]="true" [rows]="6"></app-text-input-modern-2>
 
         <!-- Upload File -->
-        <app-file-dropzone
-          [control]="$any(eventForm.get('attachmentFile'))"
-          [isRequired]="false"
-          [label]="
+        <app-file-dropzone [control]="$any(eventForm.get('attachmentFile'))" [isRequired]="false" [label]="
             en == 'en'
               ? 'Please attach your Idea ( optional )'
               : 'يرجى إرفاق المقترح البحثي ( إختياري )'
-          "
-          [maxFileSize]="5 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'word']"
-        ></app-file-dropzone>
+          " [maxFileSize]="5 * 1024 * 1024" [allowedExtensions]="['pdf', 'word']"></app-file-dropzone>
       </div>
 
       <div class="px-4 md:px-12">
-        <app-checkbox-input
-          class="lg:col-span-2"
-          [(ngModel)]="dataAccuracyChecked"
-          [ngModelOptions]="{ standalone: true }"
-          [label]="
+        <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
+          [ngModelOptions]="{ standalone: true }" [label]="
             en == 'en'
               ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
               : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
-          "
-          [isRequiredTrue]="false"
-          [customErrorMessage]="
+          " [isRequiredTrue]="false" [customErrorMessage]="
             en == 'en'
               ? 'You must confirm that all data is accurate'
               : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
-          "
-        ></app-checkbox-input>
+          "></app-checkbox-input>
 
-        <button
-          type="submit"
-          [disabled]="eventForm.invalid || !dataAccuracyChecked || isSending"
-          class="text-white btn mt-4 bg-black btn-md w-full disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]"
-        >
+        <button type="submit" [disabled]="eventForm.invalid || !dataAccuracyChecked || isSending"
+          class="text-white btn mt-4 bg-black btn-md w-full disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
           {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
         </button>
       </div>
