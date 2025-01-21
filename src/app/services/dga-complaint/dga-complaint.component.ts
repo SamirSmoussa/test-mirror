@@ -269,13 +269,6 @@ export class DgaComplaintComponent implements OnInit {
                       : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
                     this.en === 'en' ? 'OK' : 'موافق'
                   );
-                  // this.sweetAlertService.warning(
-                  //   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
-                  //   this.en === 'en'
-                  //     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated. Please check your existing complaints or contact support if you need assistance.`
-                  //     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً. يرجى مراجعة الشكاوى المقدمة أو التواصل مع الدعم إذا كنت بحاجة إلى مساعدة.`,
-                  //   this.en === 'en' ? 'OK' : 'موافق'
-                  // );
                   return;
                 }
                 // Complaint doesn't exist, proceed with normal flow
@@ -375,6 +368,8 @@ export class DgaComplaintComponent implements OnInit {
           this.handleError(error);
         },
       });
+    this.showLogo = false;
+
   }
 
   private handleValidationError(error: any) {
