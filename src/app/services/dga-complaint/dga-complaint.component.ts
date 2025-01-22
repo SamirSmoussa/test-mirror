@@ -236,7 +236,10 @@ export class DgaComplaintComponent implements OnInit {
 
   // In onSubmit method, update the validation section:
   async onSubmit() {
+    this.showLogo = true;
+    console.log("test load")
     if (this.form.valid) {
+
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
@@ -306,8 +309,8 @@ export class DgaComplaintComponent implements OnInit {
 
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
     // Check if it's National Water Company
+    this.showLogo = true;
     if (authorityId === CompanyName.NWC) {
-      this.showLogo = true;
       this.complaintService
         .validateComplaint(
           complaint.relatedAuthorityComplaintNumber!,

@@ -83,7 +83,7 @@ export class DgaToasterComponent implements OnInit, OnDestroy {
   icons = {
     success: `<img src="../../assets/images/toast-icon/success.svg" alt="Success" class="w-6 h-6 md:w-8 md:h-8">`,
     error: `<img src="../../assets/images/toast-icon/error.svg" alt="Error" class="w-6 h-6 md:w-8 md:h-8">`,
-    info: `<img src="../../assets/images/toast-icon/info.png" alt="Info" class="w-6 h-6 md:w-8 md:h-8">`,
+    info: `<img src="../../assets/images/toast-icon/info.svg" alt="Info" class="w-6 h-6 md:w-8 md:h-8">`,
     warning: `<img src="../../assets/images/toast-icon/warning.png" alt="Warning" class="w-6 h-6 md:w-8 md:h-8">`,
   };
 
