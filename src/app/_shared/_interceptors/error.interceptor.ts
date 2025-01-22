@@ -41,14 +41,14 @@ export const errorInterceptor: HttpInterceptorFn = (
 
             if (error.error.errors) {
               const modelStateErrors = Object.values(error.error.errors).flat();
-              dga_toastr.error(modelStateErrors.join(', '), error.error.title);
+              // dga_toastr.error(modelStateErrors.join(', '), error.error.title);
             } else if (error.error.title && error.error.detail) {
               // Pass through the error object with title and detail intact
               return throwError(() => error);
             } else {
               const title = error.error.title || en === 'en' ? 'Bad Request' : 'خطأ في الطلب';
               const detail = error.error.detail || en === 'en' ? 'A bad request occurred' : 'يبدو أنك قمت بطلب غير صالح';
-              dga_toastr.error(detail, title);
+              // dga_toastr.error(detail, title);
             }
             break;
           case 401:
@@ -82,7 +82,7 @@ export const errorInterceptor: HttpInterceptorFn = (
 
             // Use toastr to show the error message
             // toastr.error(detail, title);
-            dga_toastr.error(detail, title);
+            // dga_toastr.error(detail, title);
 
 
             // Optionally, you can still navigate to a not-found page
