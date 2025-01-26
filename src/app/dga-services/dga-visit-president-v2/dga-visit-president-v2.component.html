@@ -97,7 +97,7 @@
             (ngModelChange)="onComplaintSelection($event)">
           </app-dropdown-input>
 
-          <div class="flex col-span-2 items-center gap-2 text-[#b52218]"
+          <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
             *ngIf="(!form.get('beneficiaryMobileNumber')?.value || !form.get('beneficiaryIdentityNumber')?.value) && requestType === 'Complaint'">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -113,7 +113,7 @@
 
           <div
             *ngIf="complaintList.length == 0 && form.get('beneficiaryMobileNumber')?.value && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
-            class="flex flex-col col-span-2 gap-2 text-[#b52218]">
+            class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
             <div class="flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
