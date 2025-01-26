@@ -3388,15 +3388,14 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       shortTitle: 'SWA President Concludes Singapore Visit',
       shortTitleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة سنغافورة',
       title: 'Saudi Water Authority President Concludes Official Visit to Singapore Highlighting Investment Opportunities and Innovative Solutions in the Water Sector',
-      titleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة رسمية إلى سنغافورة باستعـــراض الفرص الاستثمارية والحــــلول المبتـــكرة في قطاع الميـــاه',
+      titleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة رسمية إلى سنغافورة باستعراض الفرص الاستثمارية والحلول المبتكرة في قطاع المياه',
       location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
       dateEn: 'January 26, 2025',
       date: this.en === 'ar' ? 'يناير 26, 2025' : 'January 26, 2025',
       readTime: this.en === 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
       imageUrl: "../../assets/images/news/news-54-3.webp",
       contentImageUrl: "../../assets/images/news/news-54-3.webp", content: `
-        <p><strong>With Participation of Water Sector Leaders</strong></p>
-        </br>
+
         <p>The Saudi Water Authority delegation, led by His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, concluded a two-day official visit to Singapore with the participation of leaders from various water sector entities. The visit aimed to enhance international cooperation in water resource management and included participation in the Saudi-Singapore Water Conference and visits to specialized companies.</p>
         </br>
         <p>During the visit, H.E. Eng. Al-Abdulkarim held a series of high-level meetings, including discussions with Ms. Amy Khor, Senior Minister of State for Sustainability and the Environment in Singapore, and Mr. Tze Chin Ong Chief Executive of Singapore's National Water Agency. The meetings focused on shared issues such as efficient water resource management, strengthening water security, and ensuring sustainability.</p>
@@ -3456,8 +3455,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
                 </div>
       `,
       contentAr: `
-        <p><strong>بمشاركة قيادات منظومة المياه</strong></p>
-        </br>
+
         <p>اختتم وفد منظومة المياه، برئاسة معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، زيارة رسمية إلى جمهورية سنغافورة استمرت يومين، بمشاركة عدد من قيادات قطاعات المنظومة، ضمن جهود تعزيز التعاون الدولي في مجال إدارة الموارد المائية، إضافة إلى المشاركة في أعمال المؤتمر السعودي السنغافوري للمياه وزيارة الشركات المتخصصة.</p>
         </br>
         <p>خلال الزيارة، عقد معالي المهندس عبدالله العبدالكريم سلسلة من الاجتماعات رفيعة المستوى، أبرزها لقاؤه مع السيدة إيمي كور، نائب وزير الاستدامة والبيئة في سنغافورة، والسيد أونغ تزي تشين، الرئيس التنفيذي لوكالة المياه الوطنية السنغافورية.</p>
