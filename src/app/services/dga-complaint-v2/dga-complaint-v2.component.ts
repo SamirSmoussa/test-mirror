@@ -1,3 +1,4 @@
+import { EscalationsService } from './../../_shared/_services/escalations.service';
 import {
   trigger,
   state,
@@ -115,8 +116,8 @@ export class DgaComplaintV2Component implements OnInit {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Complaint escalation service',
-    ar: 'خدمة تصعيد الشكوى',
+    en: 'Complaint escalation service (v2)',
+    ar: '(v2) خدمة تصعيد الشكوى',
   };
 
   serviceData: any[] = [];
@@ -149,6 +150,7 @@ export class DgaComplaintV2Component implements OnInit {
     private saudiCitiesService: SaudiCitiesService,
     private sweetAlertService: SweetAlertService,
     private complaintService: ComplaintService,
+    private escalationsService: EscalationsService,
     private nafathService: NafathService,
     private metaService: Meta,
     private titleService: Title,
@@ -181,7 +183,7 @@ export class DgaComplaintV2Component implements OnInit {
     this.loadCompanies();
     this.setupProvinceChangeListener();
     this.checkInquiry();
-    this.statuses = this.complaintService.status;
+    this.statuses = this.escalationsService.status;
 
     // Listen to changes on relatedAuthorityName field
     this.form.get('relatedAuthorityName')?.valueChanges.subscribe((value) => {
@@ -209,8 +211,8 @@ export class DgaComplaintV2Component implements OnInit {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
       this.pageName = {
-        ar: 'خدمة الاستعلام عن الشكوى',
-        en: 'Complaint inquiry service',
+        ar: 'خدمة الاستعلام عن الشكوى (v2)',
+        en: 'Complaint inquiry service (v2)',
       };
       this.form.get('beneficiaryRegion')?.disable();
       this.form.get('beneficiaryCity')?.disable();
@@ -234,88 +236,119 @@ export class DgaComplaintV2Component implements OnInit {
     });
   }
 
-  // In onSubmit method, update the validation section:
+
   async onSubmit() {
     if (this.form.valid) {
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
       };
-
-      // Convert string to number for comparison
-      const authorityId = Number(complaint.relatedAuthorityName);
-
-      if (authorityId === CompanyName.Others) {
-        delete complaint.relatedAuthorityComplaintNumber;
-      }
-
-      try {
-        // First check if complaint exists (for all authorities)
-        if (complaint.relatedAuthorityComplaintNumber) {
-          this.complaintService
-            .checkComplaintExists(complaint.relatedAuthorityComplaintNumber)
-            .pipe(
-              finalize(() => {
-                this.isSending = false;
-              })
-            )
-            .subscribe({
-              next: (exists) => {
-                if (exists) {
-                  this.sweetAlertService.warning(
-                    this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
-                    this.en === 'en'
-                      ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated.`
-                      : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
-                    this.en === 'en' ? 'OK' : 'موافق'
-                  );
-                  // this.sweetAlertService.warning(
-                  //   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
-                  //   this.en === 'en'
-                  //     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated. Please check your existing complaints or contact support if you need assistance.`
-                  //     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً. يرجى مراجعة الشكاوى المقدمة أو التواصل مع الدعم إذا كنت بحاجة إلى مساعدة.`,
-                  //   this.en === 'en' ? 'OK' : 'موافق'
-                  // );
-                  return;
-                }
-                // Complaint doesn't exist, proceed with normal flow
-                this.proceedWithValidationAndAuth(complaint, authorityId);
-              },
-              error: (error) => {
-                this.showLogo = false;
-                this.isSending = false;
-                this.sweetAlertService.error(
-                  this.en === 'en' ? 'Error' : 'خطأ',
-                  this.en === 'en'
-                    ? 'An error occurred while checking the complaint'
-                    : 'حدث خطأ أثناء التحقق من الشكوى',
-                  this.en === 'en' ? 'OK' : 'موافق'
-                );
-              }
-            });
-        } else {
-          // No complaint number to check, proceed with normal flow
-          this.proceedWithValidationAndAuth(complaint, authorityId);
-        }
-      } catch (error: any) {
-        this.showLogo = false;
-        this.isSending = false;
-        this.sweetAlertService.error(
-          this.en === 'en' ? 'Error' : 'خطأ',
-          this.en === 'en'
-            ? 'An error occurred while processing your request'
-            : 'حدث خطأ أثناء معالجة طلبك',
-          this.en === 'en' ? 'OK' : 'موافق'
-        );
-      }
+      this.escalationsService.addComplaint(complaint).subscribe({
+        next: (response) => {
+          this.isSending = false;
+          this.sweetAlertService.success(
+            this.en === 'en' ? 'Success' : 'نجاح',
+            this.en === 'en'
+              ? 'Your complaint has been sent successfully'
+              : 'تم ارسال شكوىك بنجاح',
+            'success'
+          );
+          this.form.reset();
+        },
+        error: (error) => {
+          this.isSending = false;
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Error' : 'خطأ',
+            this.en === 'en'
+              ? 'An error occurred while sending your complaint'
+              : 'حدث خطأ في ارسال شكوىك',
+            'error'
+          );
+        },
+      })
     }
   }
+  // async onSubmit() {
+  //   if (this.form.valid) {
+  //     this.isSending = true;
+  //     const complaint: CreateComplaintDTO = {
+  //       ...this.form.value,
+  //     };
+
+  //     // Convert string to number for comparison
+  //     const authorityId = Number(complaint.relatedAuthorityName);
+
+  //     if (authorityId === CompanyName.Others) {
+  //       delete complaint.relatedAuthorityComplaintNumber;
+  //     }
+
+  //     try {
+  //       // First check if complaint exists (for all authorities)
+  //       if (complaint.relatedAuthorityComplaintNumber) {
+  //         this.escalationsService
+  //           .checkComplaintExists(complaint.relatedAuthorityComplaintNumber)
+  //           .pipe(
+  //             finalize(() => {
+  //               this.isSending = false;
+  //             })
+  //           )
+  //           .subscribe({
+  //             next: (exists) => {
+  //               if (exists) {
+  //                 this.sweetAlertService.warning(
+  //                   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+  //                   this.en === 'en'
+  //                     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated.`
+  //                     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
+  //                   this.en === 'en' ? 'OK' : 'موافق'
+  //                 );
+  //                 // this.sweetAlertService.warning(
+  //                 //   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+  //                 //   this.en === 'en'
+  //                 //     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated. Please check your existing complaints or contact support if you need assistance.`
+  //                 //     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً. يرجى مراجعة الشكاوى المقدمة أو التواصل مع الدعم إذا كنت بحاجة إلى مساعدة.`,
+  //                 //   this.en === 'en' ? 'OK' : 'موافق'
+  //                 // );
+  //                 return;
+  //               }
+  //               // Complaint doesn't exist, proceed with normal flow
+  //               this.proceedWithValidationAndAuth(complaint, authorityId);
+  //             },
+  //             error: (error) => {
+  //               this.showLogo = false;
+  //               this.isSending = false;
+  //               this.sweetAlertService.error(
+  //                 this.en === 'en' ? 'Error' : 'خطأ',
+  //                 this.en === 'en'
+  //                   ? 'An error occurred while checking the complaint'
+  //                   : 'حدث خطأ أثناء التحقق من الشكوى',
+  //                 this.en === 'en' ? 'OK' : 'موافق'
+  //               );
+  //             }
+  //           });
+  //       } else {
+  //         // No complaint number to check, proceed with normal flow
+  //         this.proceedWithValidationAndAuth(complaint, authorityId);
+  //       }
+  //     } catch (error: any) {
+  //       this.showLogo = false;
+  //       this.isSending = false;
+  //       this.sweetAlertService.error(
+  //         this.en === 'en' ? 'Error' : 'خطأ',
+  //         this.en === 'en'
+  //           ? 'An error occurred while processing your request'
+  //           : 'حدث خطأ أثناء معالجة طلبك',
+  //         this.en === 'en' ? 'OK' : 'موافق'
+  //       );
+  //     }
+  //   }
+  // }
 
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
     // Check if it's National Water Company
     if (authorityId === CompanyName.NWC) {
       this.showLogo = true;
-      this.complaintService
+      this.escalationsService
         .validateComplaint(
           complaint.relatedAuthorityComplaintNumber!,
           complaint.beneficiaryIdentityNumber
@@ -447,37 +480,47 @@ export class DgaComplaintV2Component implements OnInit {
       .pipe(take(1))
       .subscribe({
 
-        next: () => {
-          this.complaintService
-            .getByIdAndPhone(query.mobileNumber, query.beneficiaryId)
-            .pipe(
-              finalize(() => {
-                this.showLogo = false;
-                this.isSending = false;
-              })
-            )
-            .subscribe({
-              next: (res) => {
-                console.log('res', res);
-                this.complaint = res;
-                this.form.patchValue(this.complaint);
-              },
-              error: (err) => {
-                this.isSending = false;
-                this.complaint = null;
-                this.sweetAlertService.error(
-                  this.en === 'en' ? 'Error' : 'هنالك خطأ ',
-                  this.en === 'en'
-                    ? 'There is no complaint request'
-                    : 'لا يوجد طلب شكوى',
 
-                  this.en === 'en' ? 'Ok' : 'موافق'
-                );
-              },
-            });
+
+        next: (res) => {
+          if (res === 'COMPLETED') {
+            this.escalationsService
+              .getByIdAndPhone(query.mobileNumber, query.beneficiaryId)
+              .pipe(
+                finalize(() => {
+                  this.showLogo = false;
+                  this.isSending = false;
+                })
+              )
+              .subscribe({
+                next: (res) => {
+                  this.showLogo = false;
+                  this.complaint = res;
+                  this.form.patchValue(this.complaint);
+                },
+                error: (err) => {
+                  this.showLogo = false;
+                  this.isSending = false;
+                  this.complaint = null;
+                  this.sweetAlertService.error(
+                    this.en === 'en' ? 'Error' : 'هنالك خطأ ',
+                    this.en === 'en'
+                      ? 'There is no complaint request'
+                      : 'لا يوجد طلب شكوى',
+
+                    this.en === 'en' ? 'Ok' : 'موافق'
+                  );
+                },
+              });
+          }
+          this.showLogo = false;
+          this.isSending = false;
+
+
         },
         error: (error) => {
           this.isSending = false;
+          this.showLogo = false;
           this.sweetAlertService.error(
             this.en === 'en' ? 'Error' : 'هنالك خطاء',
             this.en === 'en'
@@ -487,11 +530,14 @@ export class DgaComplaintV2Component implements OnInit {
           );
         }
 
+
       })
 
+
   }
+
   private submitRequest(complaint: CreateComplaintDTO) {
-    this.complaintService
+    this.escalationsService
       .addComplaint(complaint)
       .pipe(
         finalize(() => {
@@ -576,7 +622,7 @@ export class DgaComplaintV2Component implements OnInit {
     }
   }
   reOpenComplaint(dto: ReopenComplaintDto) {
-    this.complaintService
+    this.escalationsService
       .reOpenComplaint(dto)
       .pipe(
         finalize(() => {
@@ -643,6 +689,9 @@ export class DgaComplaintV2Component implements OnInit {
     this.companies = this.companyService.getCompaniesOptions(
       this.en == 'en' ? 'en' : 'ar'
     );
+    this.companies = this.companies.filter(
+      (company) => company.value == '1'
+    )
   }
   setupProvinceChangeListener() {
     this.form
@@ -856,6 +905,50 @@ export class DgaComplaintV2Component implements OnInit {
 
       control.setValidators(validators);
       control.updateValueAndValidity(); // Apply new validators
+    }
+  }
+
+  complaintList: { value: string; label: string, creationDate: string, disabledMsg: string }[] = [];
+
+  checkComplaint() {
+    if (this.form?.get('beneficiaryIdentityNumber')?.value && this.form?.get('beneficiaryMobileNumber')?.value) {
+      console.log('checkComplaint');
+
+      this.escalationsService.getByIdAndPhone(
+        this.form.value.beneficiaryMobileNumber,
+        this.form.value.beneficiaryIdentityNumber,
+      ).subscribe({
+
+        next: (res: any) => {
+          let data = res;
+          this.complaintList = data.data.map((item: any) => {
+            let complaintDate = new Date(item.creationDate);
+            let now = new Date();
+            let timeDiff = Math.abs(now.getTime() - complaintDate.getTime());
+            let diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+            if (diffDays < 30) {
+              item.disabledMsg = this.en === 'en' ? 'This complaint has not exceeded 30 days' : 'هذه الشكوى  لم تتجاوز 30 يوم';
+              item.disabled = true;
+            }
+            else {
+              item.disabledMsg = '';
+              item.disabled = false;
+            }
+
+            return { value: item.id, label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''), creationDate: item.creationDate, disabled: item.disabled, disabledMsg: item.disabledMsg };
+
+          });
+
+          console.log(this.complaintList);
+
+
+        },
+        error: (err) => {
+
+        }
+      });
+
     }
   }
 }

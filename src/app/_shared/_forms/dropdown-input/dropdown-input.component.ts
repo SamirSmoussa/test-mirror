@@ -84,19 +84,26 @@ import {
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
           <ng-container *ngIf="filteredOptions.length > 0; else noData">
-            <li
-              *ngFor="let option of filteredOptions; let i = index"
-              (click)="selectOption(option)"
-              (mouseover)="highlightedIndex = i"
-              class="p-2 cursor-pointer"
-              [ngClass]="{
-                'bg-gray-300': option.value === selectedOption?.value,
-                'bg-gray-100':
-                  i === highlightedIndex && option.value !== selectedOption?.value
-              }"
-            >
-              {{ option.label }}
-            </li>
+          <li
+  *ngFor="let option of filteredOptions; let i = index"
+  (click)="!option.disabled && selectOption(option)"
+  (mouseover)="!option.disabled && (highlightedIndex = i)"
+  class="p-2"
+  [ngClass]="{
+    'cursor-pointer hover:bg-gray-100': !option.disabled,
+    'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
+    'bg-blue-50 text-blue-600': option.value === selectedOption?.value && !option.disabled,
+    'bg-gray-100': i === highlightedIndex && !option.disabled && option.value !== selectedOption?.value
+  }"
+>
+  <div class="flex items-center gap-4">
+    <span>{{ option.label }}</span>
+    <!-- Optional: Add disabled indicator -->
+    <span *ngIf="option.disabled" class="text-xs text-red-600">
+    ( {{ option.disabledMsg }} )
+    </span>
+  </div>
+</li>
           </ng-container>
           <ng-template #noData>
             <li class="p-4 text-center text-gray-500">
@@ -192,8 +199,8 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;

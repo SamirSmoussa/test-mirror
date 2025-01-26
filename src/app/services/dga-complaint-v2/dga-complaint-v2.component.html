@@ -1,16 +1,3 @@
-<!--Loading-->
-<!-- <div
-  *ngIf="showLogo"
-  [@fadeAnimation]
-  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center"
->
-  <img
-    src="../assets/images/logos/swa-logo-plain.svg"
-    alt="logo"
-    class="w-32 animate-pulse"
-  />
-</div> -->
-
 <div *ngIf="showLogo">
   <app-dga-loader> </app-dga-loader>
 </div>
@@ -73,9 +60,12 @@
                 </div>
                 <div class="mb-4">
                   <span class="border py-1 px-2 rounded text-sm relative" [ngClass]="{
-                      'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]': complaint.status !== 3 && complaint.status !== 4,
-                      'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]': complaint.status === 3 || complaint.status === 4
-                    }">
+                    'text-[#5a699b] bg-[#555e921a] border-[#555e9240]': complaint.status === 0,
+                    'text-[#fe9f43] bg-[#fe9f431a] border-[#fe9f4340]': complaint.status === 1,
+                    'text-[#219354] bg-[#29c7701a] border-[#29c77040]': complaint.status === 2 || complaint.status === 5,
+                    'text-[#ff4b51] bg-[#ff4b511a] border-[#ff4b5140]': complaint.status === 3,
+                    'text-[#0a84ff] bg-[#ecf2fc] border-[#0a84ff40]': complaint.status === 4,
+                  }">
                     {{ statuses[complaint.status]?.title[language] }}
                   </span>
                 </div>
@@ -103,9 +93,9 @@
                     <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
                       {{ language === "en" ? "Status" : "الحالة" }}
                     </th>
-                    <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
+                    <!-- <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
                       {{ language === "en" ? "Comment" : "التعليق" }}
-                    </th>
+                    </th> -->
                     <th class="text-start px-4 py-2">
                       {{ language === "en" ? "Creation Date" : "تاريخ الشكوى" }}
                     </th>
@@ -126,12 +116,10 @@
                         {{ statuses[item.status]?.title[language] }}
                       </span>
                     </td>
-                    <td class="px-4 py-2 text-wrap">
+                    <!-- <td class="px-4 py-2 text-wrap">
                       <span *ngIf="item.status !== 0 && item.comment">{{ item.comment }}</span>
-                      <span *ngIf="!item.comment || item.status === 0">Lorem ipsum dolor sit amet consectetur
-                        adipisicing elit. Cumque, doloremque. Temporibus facilis dolore ad repellendus natus error,
-                        earum, at modi quibusdam fuga eveniet sequi ducimus laboriosam, quae nam quam autem.</span>
-                    </td>
+
+                    </td> -->
                     <td class="px-4 py-2">{{ item.creationDate | date:'medium' }}</td>
                   </tr>
                 </tbody>
@@ -150,7 +138,7 @@
   <section>
     <!-- Main -->
     <div class="">
-      <ng-container *ngIf="(!isInquiry && complaint)">
+      <ng-container *ngIf="!isInquiry">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6 ">
             <!-- First Name -->
@@ -172,14 +160,14 @@
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="checkComplaint()">
             </app-text-input-modern-2>
 
             <!-- Phone Number -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
               [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
+              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" (change)="checkComplaint()"
               [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
             </app-text-input-modern-2>
 
@@ -205,17 +193,24 @@
               " [isRequired]="true" (ngModelChange)="whenChoiceNationalWaterCompany($event)">
             </app-dropdown-input>
 
-            <app-text-input-modern-2 [isDisabled]="isInquiry" [type]="'numeric'"
+
+            <app-dropdown-input formControlName="relatedAuthorityComplaintNumber"
+              [label]="en == 'en' ? 'Complaint select' : 'اختر الشكوى'" [placeholder]="
+                en == 'en' ? 'Select complaint number' : 'اختر رقم الشكوى' " [options]="complaintList"
+              [isRequired]="true" (ngModelChange)="whenChoiceNationalWaterCompany($event)">
+            </app-dropdown-input>
+
+            <!-- <app-text-input-modern-2 [isDisabled]="isInquiry" [type]="'numeric'"
               *ngIf="form.get('relatedAuthorityName')?.value != '3'"
               [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
               [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [placeholder]="
                 en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
               " [isRequired]="true" [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength"
               [minLength]="minLength" [exactLength]="excaxt">
-            </app-text-input-modern-2>
+            </app-text-input-modern-2> -->
 
             <!-- Info message for NWC -->
-            <div *ngIf="isNWC"
+            <!-- <div *ngIf="isNWC"
               class="lg:col-span-2 mt-2 p-4 rounded-lg bg-[#1B8354] bg-opacity-5 border border-[#1B8354] hover:border-black transition-colors">
               <div class="flex items-center gap-2 text-[#104631]">
                 <i class="fas fa-info-circle"></i>
@@ -231,7 +226,7 @@
                   </a>
                 </p>
               </div>
-            </div>
+            </div> -->
 
             <!-- <div *ngIf="isNWC" class="lg:col-span-2 hidden mt-2 p-4 bg-white rounded-lg border border-[#1B8354]">
               <div class="flex items-center gap-2 text-[#104631]">
