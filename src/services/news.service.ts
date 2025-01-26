@@ -3382,6 +3382,140 @@ The Saudi Water Authority has stressed that all entities involved in water servi
           يذكر أن منظومة المياه، تعطي أهمية بالغة للشراكات الاستراتيجية مع قطاع التعدين؛ لدعم تحقيق أهداف التنمية المستدامة، وتعزيز الابتكار التقني في مجال إدارة المياه، كما تحرص على تقديم حلول مبتكرة، تلبي احتياجات قطاع التعدين، واستمرارية تحسن الأثر البيئي، مع التركيز على التكامل بين القطاعات المختلفة لتحقيق استدامة اقتصادية وبيئية على المدى الطويل.
         </p>
       `
+    },
+    {
+      id: 54,
+      shortTitle: 'SWA President Concludes Singapore Visit',
+      shortTitleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة سنغافورة',
+      title: 'Saudi Water Authority President Concludes Official Visit to Singapore Highlighting Investment Opportunities and Innovative Solutions in the Water Sector',
+      titleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة رسمية إلى سنغافورة باستعـــراض الفرص الاستثمارية والحــــلول المبتـــكرة في قطاع الميـــاه',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'January 26, 2025',
+      date: this.en === 'ar' ? 'يناير 26, 2025' : 'January 26, 2025',
+      readTime: this.en === 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      imageUrl: "../../assets/images/news/news-54-3.webp",
+      contentImageUrl: "../../assets/images/news/news-54-3.webp", content: `
+        <p><strong>With Participation of Water Sector Leaders</strong></p>
+        </br>
+        <p>The Saudi Water Authority delegation, led by His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, concluded a two-day official visit to Singapore with the participation of leaders from various water sector entities. The visit aimed to enhance international cooperation in water resource management and included participation in the Saudi-Singapore Water Conference and visits to specialized companies.</p>
+        </br>
+        <p>During the visit, H.E. Eng. Al-Abdulkarim held a series of high-level meetings, including discussions with Ms. Amy Khor, Senior Minister of State for Sustainability and the Environment in Singapore, and Mr. Tze Chin Ong Chief Executive of Singapore's National Water Agency. The meetings focused on shared issues such as efficient water resource management, strengthening water security, and ensuring sustainability.</p>
+        </br>
+        <p>The visit also included field tours of several water technology companies to explore the latest research and innovations in water treatment, digitalization technologies, and solutions to improve operational efficiency.</p>
+        </br>
+        <p>His Excellency chaired the opening of the Saudi-Singapore Water Conference, which witnessed broad participation from experts, decision-makers, and entrepreneurs. The conference highlighted investment opportunities and incentives offered by Saudi Arabia for water sector investors, as well as innovations and solutions that support the sector's long-term sustainability. Additionally, H.E. participated in a roundtable meeting that brought together innovators, entrepreneurs, and startups.</p>
+        </br>
+        <p>The conference also saw the signing of four Memorandums of Understanding between the Saudi Water Authority, represented by the Water Academy (the academic arm of the Authority), and the Water Technology Innovation and Research Development Institute (the research arm of the Authority), and several Singaporean companies. These agreements aim to enhance strategic cooperation, implement knowledge exchange programs, develop technical skills, and conduct innovative research for sustainable water solutions.</p>
+        </br>
+        <p>The Saudi Water Authority, along with the National Water Company, the Saudi Water Partnerships Company, the Ministry of Investment, and the Public Investment Fund, delivered presentations during the conference. These presentations focused on showcasing investment opportunities in the water sector, exploring potential strategic partnerships, and highlighting innovations and technological solutions that contribute to enhancing operational efficiency and achieving environmental and developmental goals.</p>
+         <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-1.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-54-1.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-54-2.webp" target="_blank">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-54-4.webp" target="_blank">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+      `,
+      contentAr: `
+        <p><strong>بمشاركة قيادات منظومة المياه</strong></p>
+        </br>
+        <p>اختتم وفد منظومة المياه، برئاسة معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، زيارة رسمية إلى جمهورية سنغافورة استمرت يومين، بمشاركة عدد من قيادات قطاعات المنظومة، ضمن جهود تعزيز التعاون الدولي في مجال إدارة الموارد المائية، إضافة إلى المشاركة في أعمال المؤتمر السعودي السنغافوري للمياه وزيارة الشركات المتخصصة.</p>
+        </br>
+        <p>خلال الزيارة، عقد معالي المهندس عبدالله العبدالكريم سلسلة من الاجتماعات رفيعة المستوى، أبرزها لقاؤه مع السيدة إيمي كور، نائب وزير الاستدامة والبيئة في سنغافورة، والسيد أونغ تزي تشين، الرئيس التنفيذي لوكالة المياه الوطنية السنغافورية.</p>
+        </br>
+        <p>ناقش الجانبان القضايا المشتركة، بما في ذلك إدارة الموارد المائية بكفاءة، وتعزيز الأمن المائي، وضمان استدامته. كما تضمنت الزيارة جولات ميدانية إلى عدد من الشركات في تقنيات المياه، حيث تم الاطلاع على أحدث الأبحاث والابتكارات في مجالات معالجة المياه، وتقنيات الرقمنة، وتطوير الحلول المبتكرة لتحسين الكفاءة التشغيلية.</p>
+        </br>
+        <p>وترأس معالي رئيس الهيئة افتتاح أعمال المؤتمر السعودي السنغافوري للمياه، الذي شهد مشاركة واسعة من الخبراء وصناع القرار ورواد الأعمال، حيث ركز المؤتمر على استعراض الفرص الاستثمارية والحوافز التي تقدمها المملكة للمستثمرين في قطاع المياه، إضافة إلى مناقشة الابتكارات والحلول التي تدعم استدامة القطاع على المدى الطويل. كما شارك معاليه في اجتماع الطاولة المستديرة، الذي جمع المبتكرين ورواد الأعمال والشركات الناشئة.</p>
+        </br>
+        <p>شهد المؤتمر توقيع أربع مذكرات تفاهم بين الهيئة السعودية للمياه ممثلة في أكاديمية المياه الذراع الأكاديمي للهيئة، ومعهد ابتكار تقنيات المياه والأبحاث المتقدمة الذراع البحثي للهيئة وعدد من الشركات السنغافورية، تهدف هذه الاتفاقيات إلى تعزيز التعاون الاستراتيجي، وتنفيذ برامج تبادل المعرفة وتنمية المهارات الفنية، إضافة إلى إجراء أبحاث مبتكرة لتطوير حلول مستدامة في مجال المياه.</p>
+        </br>
+        <p>كما شاركت الهيئة السعودية للمياه، وشركة المياه الوطنية، والشركة السعودية لشراكات المياه، إلى جانب وزارة الاستثمار وصندوق الاستثمارات العامة، بعروض تقديمية خلال المؤتمر. ركزت العروض على استعراض فرص الاستثمار في القطاع، والشراكات الاستراتيجية الممكنة، بالإضافة إلى تسليط الضوء على الابتكارات والحلول التقنية التي تسهم في تحسين كفاءة العمليات وتحقيق الأهداف البيئية والتنموية.</p>
+        <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-1.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-54-1.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-54-2.webp" target="_blank">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-54-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-54-4.webp" target="_blank">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+      `
     }
 
 
