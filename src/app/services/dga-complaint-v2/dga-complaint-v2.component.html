@@ -160,14 +160,14 @@
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="checkComplaint()">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
             </app-text-input-modern-2>
 
             <!-- Phone Number -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
               [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" (change)="checkComplaint()"
+              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
               [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
             </app-text-input-modern-2>
 
@@ -193,24 +193,17 @@
               " [isRequired]="true" (ngModelChange)="whenChoiceNationalWaterCompany($event)">
             </app-dropdown-input>
 
-
-            <app-dropdown-input formControlName="relatedAuthorityComplaintNumber"
-              [label]="en == 'en' ? 'Complaint select' : 'اختر الشكوى'" [placeholder]="
-                en == 'en' ? 'Select complaint number' : 'اختر رقم الشكوى' " [options]="complaintList"
-              [isRequired]="true" (ngModelChange)="whenChoiceNationalWaterCompany($event)">
-            </app-dropdown-input>
-
-            <!-- <app-text-input-modern-2 [isDisabled]="isInquiry" [type]="'numeric'"
+            <app-text-input-modern-2 [isDisabled]="isInquiry" [type]="'numeric'"
               *ngIf="form.get('relatedAuthorityName')?.value != '3'"
               [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
               [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [placeholder]="
                 en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
               " [isRequired]="true" [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength"
               [minLength]="minLength" [exactLength]="excaxt">
-            </app-text-input-modern-2> -->
+            </app-text-input-modern-2>
 
             <!-- Info message for NWC -->
-            <!-- <div *ngIf="isNWC"
+            <div *ngIf="isNWC"
               class="lg:col-span-2 mt-2 p-4 rounded-lg bg-[#1B8354] bg-opacity-5 border border-[#1B8354] hover:border-black transition-colors">
               <div class="flex items-center gap-2 text-[#104631]">
                 <i class="fas fa-info-circle"></i>
@@ -226,7 +219,7 @@
                   </a>
                 </p>
               </div>
-            </div> -->
+            </div>
 
             <!-- <div *ngIf="isNWC" class="lg:col-span-2 hidden mt-2 p-4 bg-white rounded-lg border border-[#1B8354]">
               <div class="flex items-center gap-2 text-[#104631]">
@@ -250,18 +243,18 @@
             <!-- Complaint Subject -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" class="lg:col-span-2"
               [formControl]="$any(form.get('title'))" [label]="en == 'en' ? 'Complaint Subject' : 'عنوان الشكوى'"
-              [placeholder]="en == 'en' ? 'Subject' : 'العنوان'" [isRequired]="true"></app-text-input-modern-2>
+              [placeholder]="en == 'en' ? 'Subject' : 'العنوان'" [isRequired]="true" [minLength]="5" [maxLength]="300"
+              [customErrorMsg]="en == 'en' ? 'Subject must be between 5 and 300 characters' : 'يجب ان يكون العنوان بين 5 و 300 حرف'"></app-text-input-modern-2>
 
             <!-- Complaint Message -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('description'))"
               [type]="'textarea'" [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
-              [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع الشكوى...'" [description]="
-                isInquiry
-                  ? ''
-                  : en == 'en'
-                  ? 'Please provide a brief description of the interview subject'
-                  : 'يرجى تقديم وصف موجز لموضوع الشكوى'
-              " [isRequired]="true" [rows]="6"></app-text-input-modern-2>
+              [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع الشكوى...'"
+              [description]="isInquiry ? '' : (en == 'en' ? 'Please provide a brief description of the interview subject' : 'يرجى تقديم وصف موجز لموضوع الشكوى')"
+              [isRequired]="true" [rows]="6" [customErrorMsg]="en == 'en' ?
+  'Message must be between 20 and 2000 characters' :
+  'يجب أن يكون النص بين 20 و 2000 حرف'" [maxLength]="2000" [minLength]="20">
+            </app-text-input-modern-2>
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
               <app-file-dropzone [control]="$any(form.get('attachment'))"
