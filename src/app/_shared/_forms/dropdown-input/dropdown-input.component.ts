@@ -34,21 +34,20 @@ import {
 
       </label>
       <div
-        [attr.tabindex]="disabled ? -1 : 0"
-        #dropdownTrigger
-        [attr.tabindex]="0"
-        (click)="toggleDropdown()"
-        (keydown)="onKeyDown($event)"
+      [attr.tabindex]="disabled || !options?.length ? -1 : 0"
+  #dropdownTrigger
+  (click)="!disabled && options?.length && toggleDropdown()"
+  (keydown)="onKeyDown($event)"
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
           'text-gray-400': !selectedOption,
           'text-[#161616]': selectedOption,
-          'bg-gray-50': disabled,
-          'cursor-default': disabled,
-          'cursor-pointer': !disabled
+           'bg-gray-50': disabled || !options?.length,
+   'cursor-not-allowed': disabled || !options?.length,
+   'cursor-pointer': !disabled && options?.length
         }"
-        class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal  bg-white  disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
+        class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal disabled:bg-gray-500 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
       >
         <span class="border_dga" [ngClass]="isOpen ? 'active_dga' : ''"></span>
 

@@ -238,6 +238,7 @@ export class DgaComplaintV2Component implements OnInit {
 
 
   async onSubmit() {
+    console.log("this.form.valid", this.form.valid);
     if (this.form.valid) {
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
@@ -258,13 +259,12 @@ export class DgaComplaintV2Component implements OnInit {
         error: (error) => {
           this.isSending = false;
           this.sweetAlertService.error(
-            this.en === 'en' ? 'Error' : 'خطأ',
-            this.en === 'en'
-              ? 'An error occurred while sending your complaint'
-              : 'حدث خطأ في ارسال شكوىك',
-            'error'
+            this.en === 'en' ? 'An error occurred' : 'حدث خطأ',
+            error.error?.message || (this.en === 'en' ? 'Something went wrong' : 'حدث خطأ ما'),
+            this.en === 'en' ? 'Close' : 'اغلاق'
           );
         },
+
       })
     }
   }
