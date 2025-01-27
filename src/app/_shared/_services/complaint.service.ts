@@ -57,7 +57,7 @@ export class ComplaintService {
     },
   ];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   addComplaint(
     complaint: CreateComplaintDTO
@@ -131,5 +131,13 @@ export class ComplaintService {
       }
     });
     return formData;
+  }
+
+
+  ComplaintEscalationUrl = environment.apiUrl + '/api/ComplaintEscalation/user-complaints'
+  getByIdAndPhone(phone: string, nid: string): Observable<IComplaint> {
+    return this.http.get<IComplaint>(
+      `${this.ComplaintEscalationUrl}?mobile=${phone}&nid=${nid}`
+    );
   }
 }
