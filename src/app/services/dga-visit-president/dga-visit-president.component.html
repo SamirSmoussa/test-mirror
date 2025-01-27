@@ -76,9 +76,11 @@
 
           <!-- National ID/Iqama -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
-            [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
-            [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-            [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+            [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الاقامة'"
+            [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الاقامة'" [isRequired]="true"
+            [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)"
+            [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+            [startsWith]="['1', '2']">
           </app-text-input-modern-2>
 
           <!-- Phone Number -->
@@ -115,12 +117,12 @@
           <!-- <app-text-input-modern-2
       *ngIf="form.get('onBehalf')?.value === true"
       [formControl]="$any(form.get('onBehalfIdentityNumber'))"
-      [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية الأساسي'"
+      [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية / الاقامة الأساسي'"
       [isRequired]="form.get('onBehalf')?.value === true"
       [placeholder]="
         en == 'en'
           ? 'Enter primary identity number'
-          : 'أدخل رقم الهوية الأساسي'
+          : 'أدخل رقم الهوية / الاقامة الأساسي'
       "
       [exactLength]="10"
       [isNumericOnly]="true"

@@ -44,6 +44,12 @@ export class OpenDataService {
     { id: "3", nameEn: 'Very Urgent', nameAr: 'عاجل جداً' }
   ];
 
+
+  getAll(): Observable<any> {
+    return this.http
+      .get(`${this.apiUrl}OpenData/all-resources`)
+      .pipe(catchError(this.handleError));
+  }
   getEntityTypeById(id: string): EntityType | undefined {
     return this.entities.find(auth => auth.id === id);
   }

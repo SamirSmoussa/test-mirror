@@ -31,7 +31,7 @@ export class NewsService {
       title:
         'H.E. President of SWA, Appreciates the Kingdom’s Leadership, Emphasizes a Remarkable Leap for the Future of the Water Sector',
       titleAr:
-        'معالي العبدالكريم يشكر القيادة على تحويل "التحلية" الى الهيئة السعودية للمياه',
+        'معالي العبدالكريم يشكر القيادة على تحويل "التحلية" إلى الهيئة السعودية للمياه',
       imageUrl: '../../assets/images/news/Governor.webp',
       location:
         this.en == 'ar'
@@ -317,7 +317,7 @@ export class NewsService {
                 </div>
                 </div>
             </div>
-          
+
             `,
     },
     {

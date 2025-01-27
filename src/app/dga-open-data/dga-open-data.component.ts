@@ -128,6 +128,14 @@ export class DgaOpenDataComponent implements OnInit {
       this.keywords,
       this.language
     );
+    this.opendataservice.getAll().subscribe({
+      next: (res) => {
+        console.log(res)
+      },
+      error: (err) => {
+        console.log(err)
+      }
+    })
   }
 
   navigateTo(link: ILink) {

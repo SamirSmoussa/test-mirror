@@ -153,8 +153,8 @@ export class DgaRequestVisitComponent {
   }
 
   tabs = [
-    // { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    // { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
+    { titleAr: 'الالخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
     { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: false, value: "required-information" },
   ];
 
