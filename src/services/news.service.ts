@@ -3389,8 +3389,8 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       title: 'Saudi Water Authority President Concludes Official Visit to Singapore Highlighting Investment Opportunities and Innovative Solutions in the Water Sector',
       titleAr: 'رئيس الهيئة السعودية للمياه يختتم زيارة رسمية إلى سنغافورة باستعراض الفرص الاستثمارية والحلول المبتكرة في قطاع المياه',
       location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
-      dateEn: 'January 26, 2025',
-      date: this.en === 'ar' ? 'يناير 26, 2025' : 'January 26, 2025',
+      dateEn: 'January 27, 2025',
+      date: this.en === 'ar' ? 'يناير 27, 2025' : 'January 27, 2025',
       readTime: this.en === 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
       imageUrl: "../../assets/images/news/news-54-3.webp",
       contentImageUrl: "../../assets/images/news/news-54-3.webp", content: `
