@@ -51,6 +51,8 @@ import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-tr
 import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
+import { DgaWaterQualityComponent } from './dga-water-quality/dga-water-quality.component';
+import { DgaWaterQualityFormComponent } from './dga-water-quality/dga-water-quality-form/dga-water-quality-form.component';
 
 export const routes: Routes = [
 
@@ -152,6 +154,11 @@ export const routes: Routes = [
   { path: 'request-transaction-inquiry', redirectTo: '/services/request-service/request-transaction-inquiry' },
   { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
   { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
+
+
+  // خدمة حساب جودة المياه
+  { path: 'services/service-calculator/water-quality-calculator', component: DgaWaterQualityComponent },
+  { path: 'services/service-calculator/water-quality-calculator/calculate', component: DgaWaterQualityFormComponent },
 
 
 

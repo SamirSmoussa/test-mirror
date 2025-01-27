@@ -1,0 +1,68 @@
+<!--Loading-->
+<!-- <div *ngIf="showLogo" [@fadeAnimation]
+  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+
+
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
+  [isBodyOverlapped]="true" [headerContent]="headerContent">
+
+  <section class="py-8 max-w-7xl mx-auto">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <!-- Header -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-gray-900">
+            {{ en == 'en' ? 'Water Quality Parameters' : 'معايير جودة المياه' }}
+          </h3>
+          <p class="mt-1 text-sm text-gray-500">
+            {{ en == 'en' ? 'Enter the measured values for water quality assessment' : 'أدخل القيم المقاسة لتقييم جودة
+            المياه' }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ng-container *ngFor="let param of parameters">
+            <app-text-input-modern-2 [formControl]="$any(form.get(getControlName(param.name)))"
+              [label]="en == 'en' ? param.name + (param.unit ? ' (' + param.unit + ')' : '') : param.nameAr + (param.unit ? ' (' + param.unit + ')' : '')"
+              [placeholder]="getParameterPlaceholder(param)" [isRequired]="true"
+              [customErrorMsg]="getErrorMessage(getControlName(param.name))"
+              (input)="onInputChange($event, param.name)">
+            </app-text-input-modern-2>
+          </ng-container>
+        </div>
+
+        <div class="mt-8 flex items-center justify-end gap-4">
+          <button type="button" (click)="resetForm()"
+            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200">
+            {{ en == 'en' ? 'Reset Values' : 'إعادة تعيين' }}
+          </button>
+
+          <button type="submit" [disabled]="!form.valid"
+            class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span>{{ en == 'en' ? 'Calculate Index' : 'حساب المؤشر' }}</span>
+            <svg class="w-4 h-4 ml-2 rtl:mr-2 rtl:ml-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white p-6 rounded-lg shadow-xl">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+        <p class="mt-4 text-center text-sm font-medium text-gray-700">
+          {{ en == 'en' ? 'Calculating...' : 'جاري الحساب...' }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+</app-dga-page-container>

@@ -170,6 +170,19 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      this.filterdService.push({
+
+        id: '26',
+        serviceTitle: 'Water Quality Index Calculator',
+        serviceTitleAr: 'حاسبة مؤشر جودة المياه',
+        serviceDescription: 'The Water Quality Index Calculator helps assess and monitor water quality parameters according to standard measurements, providing accurate evaluations of water quality levels.',
+        serviceDescriptionAr: 'تساعد حاسبة مؤشر جودة المياه في تقييم ومراقبة معايير جودة المياه وفقاً للقياسات المعتمدة، مما يوفر تقييماً دقيقاً لمستويات جودة المياه.',
+        beneficiariesAr: ['الأفراد'],
+        beneficiaries: ['Individual'],
+        icon: '../../assets/images/dga-icons/calc.svg',
+        slug: 'water-quality-calculator'
+
+      })
       if (environment.staging) { // Active only in staging
         this.filterdService.push({
 

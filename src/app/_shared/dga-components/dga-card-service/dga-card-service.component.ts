@@ -31,7 +31,9 @@ export class DgaCardServiceComponent {
         ? '../services/service-calculator/water-bill-calculator'
         : this.data.slug == 'request-transaction-inquiry'
           ? '../services/request-service/request-transaction-inquiry'
-          : this.data.slug
+          : this.data.slug == 'water-quality-calculator'
+            ? '../services/service-calculator/water-quality-calculator'
+            : this.data.slug
   }
 
 }
