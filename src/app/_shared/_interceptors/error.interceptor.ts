@@ -71,6 +71,11 @@ export const errorInterceptor: HttpInterceptorFn = (
             return throwError(() => error);
 
             break;
+          case 429:
+            // dga_toastr.error('Forbidden', error.status.toString());
+            return throwError(() => error);
+
+            break;
           case 404:
             console.log(error);
             console.log(error.error);
