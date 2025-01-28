@@ -90,53 +90,53 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
           <!-- Complaint Number Dropdown -->
 
+          <div class="flex flex-col lg:col-span-2 gap-2">
+            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
+              [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [options]="complaintList"
+              [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'" [isRequired]="true"
+              [isDisabled]="true" (ngModelChange)="onComplaintSelection($event)">
+            </app-dropdown-input>
 
-          <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
-            [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [options]="complaintList"
-            [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'" [isRequired]="true" [isDisabled]="true"
-            (ngModelChange)="onComplaintSelection($event)">
-          </app-dropdown-input>
-
-          <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
-            *ngIf="(!form.get('beneficiaryMobileNumber')?.value || !form.get('beneficiaryIdentityNumber')?.value) && requestType === 'Complaint'">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <p class="text-sm">
-              {{ en === 'en' ?
-              'Please enter National ID and Mobile Number first' :
-              'ادخل رقم الهوية ورقم الجوال اولا'
-              }}
-            </p>
-          </div>
-
-          <div
-            *ngIf="complaintList.length == 0 && form.get('beneficiaryMobileNumber')?.value && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
-            class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
-            <div class="flex items-center gap-2">
+            <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
+              *ngIf="!form.get('beneficiaryIdentityNumber')?.value && requestType === 'Complaint'">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <p class="text-sm">
                 {{ en === 'en' ?
-                'No complaints found for this National ID and Mobile Number' :
-                'لم يتم العثور على شكاوى لرقم الهوية ورقم الجوال المدخل'
+                'Please enter National ID and Mobile Number first' :
+                'ادخل رقم الهوية اولا'
                 }}
               </p>
             </div>
 
+            <div
+              *ngIf="complaintList.length == 0 && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
+              class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="text-sm">
+                  {{ en === 'en' ?
+                  'No complaints found for this National ID and Mobile Number' :
+                  'لم يتم العثور على شكاوى مصعدة لرقم الهوية المدخل'
+                  }}
+                </p>
+              </div>
 
-            <a class="cursor-pointer hover:underline text-sm flex items-center gap-2 transition-all duration-200"
-              [routerLink]="['/services/request-service/escalate-complaints-v2']">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-              {{ en === 'en' ? 'Escalate Complaint' : 'تصعيد شكوى' }}
-            </a>
+
+              <a class="cursor-pointer underline text-sm flex items-center gap-2 transition-all duration-200"
+                [routerLink]="['/services/request-service/escalate-complaints-v2']">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                {{ en === 'en' ? 'Go to Complaint Escalation Service' : 'اذهب لخدمة تصعيد الشكاوى' }} </a>
+            </div>
           </div>
 
 
