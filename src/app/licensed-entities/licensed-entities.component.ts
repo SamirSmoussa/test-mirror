@@ -9,10 +9,11 @@ import { CommonModule } from '@angular/common';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { SaudiCitiesService } from '../_shared/_services/saudi-cities.service';
 import { map } from 'rxjs';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent,],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaButtonComponent],
   selector: 'app-licensed-entities',
   template: `
     <app-dga-page-container
@@ -44,126 +45,96 @@ import { map } from 'rxjs';
         {{ error }}
       </div>
 
-      <div
-        *ngIf="!loading && !error"
-        class="bg-white shadow-lg rounded-lg overflow-x-auto"
-      >
-        <div class="min-w-max">
-          <div
-            class="bg-gray-200 flex items-center text-xs sm:text-sm md:text-base font-semibold"
-          >
-            <div class="p-2 md:p-3 w-[10%] min-w-[50px] text-center">
-              {{ language == 'en' ? '#' : 'رقم' }}
-            </div>
-            <div class="p-2 md:p-3 w-[25%] min-w-[120px]">
-              {{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}
-            </div>
-            <!-- <div class="p-2 md:p-3 w-[10%] min-w-[80px]">
-              {{ language == 'en' ? 'Entity No.' : 'رقم المنشأة' }}
-            </div> -->
-            <div class="p-2 md:p-3 w-[35%] min-w-[200px]">
-              {{ language == 'en' ? 'Licensed Services' : 'الخدمات المرخصة' }}
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px]">
-              {{ language == 'en' ? 'Location' : 'الموقع' }}
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px]">
-              {{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}
-            </div>
-          </div>
-          <div
-            *ngFor="let entity of entities; let i = index; let even = even"
-            [ngClass]="{ 'bg-gray-100': even }"
-            class="flex items-center text-xs sm:text-sm md:text-base border-b border-gray-200 hover:bg-gray-50"
-          >
-            <div class="p-2 md:p-3 w-[10%] min-w-[50px] text-center my-auto">
-              {{ i + 1 }}
-            </div>
-            <div
-              class="p-2 md:p-3 w-[25%] min-w-[120px] overflow-hidden text-ellipsis my-auto"
-            >
-              <!-- Check if id is 1001 or grater then this company did not come from database, instead it was added as static information from api -->
-              <ng-container *ngIf="entity.id >= 1001; else dbEntity">
-                <span class="text-gray-900">
-                  {{
-                    language == 'en'
-                      ? entity.companyNameEnglish
-                      : entity.companyName
-                  }}
+      <!-- licensed-entities.component.html -->
+<div *ngIf="!loading && !error && entities.length > 0" class="mx-auto w-full overflow-x-auto px-4">
+  <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+    <!-- Desktop Table Wrapper -->
+    <div class="hidden md:block min-w-[600px] h-auto overflow-auto no-scrollbar border border-[#D2D6DB] rounded-xl">
+      <table class="w-full text-nowrap overflow-hidden">
+        <!-- Table Header -->
+        <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
+          <tr class="text-md font-bold">
+            <th class="text-start col-span-2 border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? '#' : 'رقم' }}</th>
+            <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}</th>
+            <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Licensed Services' : 'الخدمات المرخصة' }}</th>
+            <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Location' : 'الموقع' }}</th>
+            <th class="text-start px-4 py-2">{{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}</th>
+          </tr>
+        </thead>
+        <!-- Table Body -->
+        <tbody data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+          <tr *ngFor="let entity of entities; let i = index"
+              [ngClass]="entities.length - 1 == i ? '' : 'border-b-2 border-[#EDEDED]'">
+            <td class="col-span-2 px-4 py-2">{{ i + 1 }}</td>
+            <td class="px-4 py-2">
+              <span class=" py-1 px-2 rounded-md text-sm">
+                {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}
+              </span>
+            </td>
+            <td class="px-4 py-2">
+              <div *ngFor="let license of entity.licenses" class="mb-1 last:mb-0">
+                <span class="text-sm">
+                  {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
                 </span>
-              </ng-container>
-              <ng-template #dbEntity>
-                <a
-                  [routerLink]="[
-                    '/licensed-entities',
-                    entity.commercialRegisterNumber
-                  ]"
-                  class="text-blue-600 hover:text-blue-800 hover:underline"
-                >
-                  {{
-                    language == 'en'
-                      ? entity.companyNameEnglish
-                      : entity.companyName
-                  }}
-                </a>
-              </ng-template>
-            </div>
-            <!-- <div
-              class="p-2 md:p-3 w-[10%] min-w-[80px] overflow-hidden text-ellipsis my-auto"
-            >
-              {{ entity.commercialRegisterNumber }}
-            </div> -->
-            <div
-              class="p-2 md:p-3 w-[35%] min-w-[200px] flex flex-col justify-center"
-            >
-              <div
-                *ngFor="let license of entity.licenses"
-                class="mb-1 last:mb-0"
-              >
-                <span class="text-gray-700">
-                  {{
-                    language == 'en'
-                      ? license.licenseServiceName || 'N/A'
-                      : license.licenseServiceNameAr || 'غير متوفر'
-                  }}
-                </span>
-
-                <span class="text-gray-500 text-xs ml-2 text-nowrap">
-                  ({{ license.licenseNumber }})
-                </span>
+                <span class="text-xs text-gray-500 ml-2">({{ license.licenseNumber }})</span>
               </div>
-            </div>
-            <div class="p-2 md:p-3 w-[15%] min-w-[60px] my-auto">
-            {{
-                    language == 'ar'
-                      ? entity.headOfficeAddress ||'غير محدد'
-                      : entity.headOfficeAddressEn || 'N/A'
-                  }}
-
-            </div>
-            <div dir="ltr" class=" p-2 md:p-3  min-w-[60px] my-auto">
-              <a
-                class="text-blue-600 hover:text-blue-800 hover:underline"
-                *ngIf="entity.mobileNumber"
-                [href]="'tel:' + entity.mobileNumber"
-              >
+            </td>
+            <td class="px-4 py-2">
+              {{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}
+            </td>
+            <td  class="px-4 py-2">
+              <a *ngIf="entity.mobileNumber.length > 0 " [href]="'tel:' + entity.mobileNumber" class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline" >
                 {{ entity.mobileNumber }}
               </a>
-            </div>
+
+              <p *ngIf="entity.mobileNumber == '' " class="text-[var(--dga-green-text-color)]  font-normal mt-1" >
+                {{ language == 'en' ? 'N/A' : 'غير متوفر' }}
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Table View -->
+    <div class="block md:hidden h-auto">
+      <div *ngFor="let entity of entities; let i = index"
+        class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm p-4">
+        <div class="mb-4">
+          <p>{{ i + 1 }} - {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}</p>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <div *ngFor="let license of entity.licenses">
+            <span class="bg-[#F3F4F6] border border-[#E5E7EB]  py-1 px-2 rounded-md text-sm">
+              {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+            </span>
+            <span class="text-xs text-nowrap text-gray-500 m-1">({{ license.licenseNumber }})</span>
+          </div>
+        </div>
+
+        <div class="flex mt-14 justify-between items-center">
+          <div class="mb-2">
+          <a *ngIf="entity.mobileNumber.length > 0 " [href]="'tel:' + entity.mobileNumber" class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline" >
+                {{ entity.mobileNumber }}
+              </a>
+
+              <p *ngIf="entity.mobileNumber == '' " class="text-[var(--dga-green-text-color)]  font-normal mt-1" >
+                {{ language == 'en' ? 'N/A' : 'غير متوفر' }}
+              </p>
+          </div>
+          <div>
+            <p class="text-sm">{{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}</p>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
-      <div
-        *ngIf="!loading && !error && entities.length === 0"
-        class="text-center text-gray-600 mt-4"
-      >
-        {{
-          language == 'en'
-            ? 'No licensed entities currently available.'
-            : 'لا توجد منشآت مرخصة حالياً.'
-        }}
-      </div>
+<!-- Empty State -->
+<div *ngIf="!loading && !error && entities.length === 0" class="text-center text-gray-600 mt-4">
+  {{ language == 'en' ? 'No licensed entities currently available.' : 'لا توجد منشآت مرخصة حالياً.' }}
+</div>
     </div>
   `,
   styleUrls: ['./licensed-entities.component.scss'],
@@ -223,7 +194,7 @@ export class LicensedEntitiesComponent implements OnInit {
     ).subscribe(
       (data) => {
         this.entities = data; // Assign the transformed data
-        // console.log(this.entities); // Debugging output
+        console.log(this.entities); // Debugging output
         this.loading = false; // Stop loading
       },
       (error) => {

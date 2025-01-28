@@ -1,3 +1,4 @@
+import { style } from '@angular/animations';
 import {
   ApplicationRef,
   createComponent,
@@ -13,7 +14,7 @@ import { OTPComponent } from '../components/otp/otp.component';
   providedIn: 'root',
 })
 export class SweetAlertService {
-  brandColor = '#0A84FF';
+  brandColor = '#1B8354';
   dangerColor = '#FF4C51';
 
   constructor(
@@ -22,26 +23,89 @@ export class SweetAlertService {
   ) {
     // Set global options
     Swal.mixin({
-      confirmButtonColor: '#0A84FF',
-      cancelButtonColor: '#0A84FF',
-      // Add any other global styles you want
+      confirmButtonColor: '#1B8354',
+      cancelButtonColor: '#1B8354',
+      customClass: {
+        popup: 'my-custom-popup',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+      }
+
+
+
     });
   }
+
 
   confirm(
     title: string,
     text: string,
     confirmButtonText: string,
-    cancelButtonText: string
+    cancelButtonText: string,
   ) {
     return Swal.fire({
       title: title,
       text: text,
-      icon: 'warning',
+      imageUrl: this.icon['error'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-red-50',
+
+
+      },
       showCancelButton: true,
       confirmButtonText: confirmButtonText,
       cancelButtonText: cancelButtonText,
-      confirmButtonColor: this.brandColor,
+    });
+  }
+
+
+  icon = {
+    success: "../../../assets/images/toast-icon/success.svg",
+    error: `../../../assets/images/toast-icon/error.svg`,
+    info: "../../../assets/images/toast-icon/info.png",
+    warning: "../../../assets/images/toast-icon/warning.png",
+  }
+  alert(title: string, message: string, confirmButtonText: string,
+    cancelButtonText: string, type?: string) {
+    return Swal.fire({
+      title,
+      text: message,
+      imageUrl: this.icon[type as keyof typeof this.icon],
+      imageWidth: 40,
+      imageHeight: 40,
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: type === 'success' ? 'bg-green-50' : type === 'error' ? 'bg-red-50' : type === 'info' ? 'bg-blue-50' : 'bg-yellow-50',
+
+
+      },
+      confirmButtonText: confirmButtonText,
+      showCancelButton: true,
+      cancelButtonText: cancelButtonText,
+      showCloseButton: true,
+
+
+
     });
   }
 
@@ -54,7 +118,18 @@ export class SweetAlertService {
     return Swal.fire({
       title: title,
       text: text,
-      icon: 'warning',
+      imageUrl: this.icon['error'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-red-50',
+      },
       showCancelButton: true,
       confirmButtonText: confirmButtonText,
       cancelButtonText: cancelButtonText,
@@ -64,32 +139,73 @@ export class SweetAlertService {
 
   success(title: string, text: string, confirmButtonText: string) {
     return Swal.fire({
-      icon: 'success',
       title: title,
       text: text,
+      imageUrl: this.icon['success'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-green-50',
+
+
+      },
       confirmButtonText: confirmButtonText,
-      confirmButtonColor: this.brandColor,
+      showCloseButton: true,
+
     });
   }
 
   error(title: string, text: string, confirmButtonText: string) {
     return Swal.fire({
-      icon: 'error',
       title: title,
       text: text,
+      imageUrl: this.icon['error'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-red-50',
+
+
+      },
       confirmButtonText: confirmButtonText,
-      confirmButtonColor: this.brandColor,
+      showCloseButton: true,
+
     });
   }
 
   warning(title: string, text: string, confirmButtonText: string) {
     return Swal.fire({
-      icon: 'warning',
       title: title,
       text: text,
+      imageUrl: this.icon['warning'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-yellow-50',
+
+
+      },
       confirmButtonText: confirmButtonText,
-      confirmButtonColor: this.brandColor,
-      cancelButtonColor: this.dangerColor,
+      showCloseButton: true,
+
     });
   }
 
@@ -102,11 +218,25 @@ export class SweetAlertService {
   ) {
     return Swal.fire({
       title: title,
+      imageUrl: this.icon['info'],
+      customClass: {
+        popup: 'my-custom-popup ',
+        title: 'my-custom-title',
+        htmlContainer: 'my-custom-content',
+        confirmButton: 'my-custom-confirm-button',
+        cancelButton: 'my-custom-cancel-button',
+        actions: 'my-custom-actions',
+        closeButton: 'my-custom-close-button',
+        icon: 'my-custom-icon',
+        image: 'bg-blue-50',
+
+
+      },
+      showCloseButton: true,
       html: '<div id="swal-map" style="height: 400px;"></div>',
       showCancelButton: true,
       confirmButtonText: confirmButtonText,
       cancelButtonText: cancelButtonText,
-      confirmButtonColor: this.brandColor,
       didOpen: () => {
         // The map will be initialized in the component
       },
@@ -120,7 +250,20 @@ export class SweetAlertService {
     return new Promise<void>((resolve) => {
       Swal.fire({
         width: '40rem',
-        icon: 'success',
+        customClass: {
+          popup: 'my-custom-popup ',
+          title: 'my-custom-title',
+          htmlContainer: 'my-custom-content',
+          confirmButton: 'my-custom-confirm-button',
+          cancelButton: 'my-custom-cancel-button',
+          actions: 'my-custom-actions',
+          closeButton: 'my-custom-close-button',
+          icon: 'my-custom-icon',
+          image: 'bg-green-50',
+
+
+        },
+        imageUrl: this.icon['success'],
         title: title,
         text: text,
         html: `
@@ -128,7 +271,7 @@ export class SweetAlertService {
         <div id="rating-component-container"></div>
       `,
         showConfirmButton: false,
-        showCancelButton: false,
+        showCloseButton: true,
         didOpen: (modalElement) => {
           const containerElement = modalElement.querySelector(
             '#rating-component-container'

@@ -19,7 +19,7 @@ import {
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { take } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, Subject, take, takeUntil } from 'rxjs';
 import { validators } from 'sitemap';
 import { VisitPresidentRequest } from '../../../../src/app/_shared/_models/visit-president-request';
 import { CompaniesService } from '../../../../src/app/_shared/_services/companies.service';
@@ -36,13 +36,27 @@ import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-moder
 import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { ComplaintService } from '../../_shared/_services/complaint.service';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-visit-president',
   templateUrl: './dga-visit-president.component.html',
   styleUrls: ['./dga-visit-president.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    DgaToggleButtonGroupComponent,
+    TextInputModernComponent2,
+    DropdownInputComponent,
+    FileDropzoneComponent,
+    CheckboxInputComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    DgaLoaderComponent
+  ],
   animations: [
     trigger('fadeAnimation', [
       state('void', style({ opacity: 0 })),
@@ -51,7 +65,6 @@ import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/chec
       transition(':leave', [animate('.5s ease-out', style({ opacity: 0 }))]),
     ]),
   ],
-
 })
 export class DgaVisitComponent implements OnInit {
   en = $localize`:@@en:en`;
@@ -80,12 +93,15 @@ export class DgaVisitComponent implements OnInit {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     { title: { en: 'Contact Us', ar: ' تواصل معنا' } },
-    { title: { en: 'Contact the President', ar: 'تواصل مع معالي الرئيس' }, link: { path: '/request-visit' } },
+    {
+      title: { en: 'Contact the President', ar: 'تواصل مع معالي الرئيس' },
+      link: { path: '/request-visit' },
+    },
   ];
 
   pageName: ILocalizedItem = {
     en: 'Request an Appointment with the President of the Saudi Water Authority',
-    ar: 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه'
+    ar: 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه',
   };
 
   serviceData: any[] = [];
@@ -145,7 +161,6 @@ export class DgaVisitComponent implements OnInit {
   minLength: number | null = null;
   maxLength: number | null = null;
 
-
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
 
@@ -154,6 +169,7 @@ export class DgaVisitComponent implements OnInit {
     private sweetAlertService: SweetAlertService,
     private companyService: CompaniesService,
     private visitPresidentService: VisitPresidentService,
+    private complaintService: ComplaintService,
     private nafathService: NafathService,
     private metaService: Meta,
     private titleService: Title,
@@ -186,6 +202,7 @@ export class DgaVisitComponent implements OnInit {
       onBehalfMobileNumber: [undefined],
 
       onOther: [false],
+      complaintId: [''],
       complainRelatedAuthorityName: [''],
       // complainRelatedAuthorityNameAr: [''],
       complainRelatedAuthorityComplaintNumber: [undefined],
@@ -212,9 +229,12 @@ export class DgaVisitComponent implements OnInit {
     this.setupOnBehalfChangeListener();
     // this.setupOnOtherChangeListener();
 
-    this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
-      this.cdr.detectChanges();  // Trigger change detection
-    });
+    // this.form
+    //   .get('complainRelatedAuthorityName')
+    //   ?.valueChanges.subscribe(() => {
+    //     this.cdr.detectChanges(); // Trigger change detection
+    //   });
+    this.form.get('complainRelatedAuthorityName')?.disable();
 
     // this.requestTypeAr = 'إقتراحات';
     this.requestType = 'Suggestion';
@@ -250,6 +270,7 @@ export class DgaVisitComponent implements OnInit {
     //     // Handle the error, maybe show a message to the user
     //   });
 
+    this.setupIdInputListener();
     this.setMetaTags();
   }
 
@@ -271,48 +292,19 @@ export class DgaVisitComponent implements OnInit {
     if (this.form.valid) {
       if (this.requestType == 'Suggestion') {
         this.form.get('requestType')?.patchValue('Suggestion');
-        // this.form.get('requestTypeAr')?.patchValue('إقتراحات');
       } else if (this.requestType == 'Complaint') {
         this.form.get('requestType')?.patchValue('Complaint');
-        // this.form.get('requestTypeAr')?.patchValue('شكوى');
       }
 
       this.form.get('requestStatus')?.patchValue('Under Review');
-      // this.form.get('requestStatusAr')?.patchValue('قيد المراجعة');
-
-      // this.form.get('requestCreateDate')?.patchValue(new Date());
 
       const phoneNumber = this.form.get('beneficiaryMobileNumber')?.value;
       const IdentityNumber = this.form.get('beneficiaryIdentityNumber')?.value;
-      // console.log('phoneNumber:', phoneNumber);
 
       const cityCode = this.form.get('beneficiaryCity')?.value;
       const city = this.saudiCitiesService.getCityByCode(cityCode);
-      // this.form.get('beneficiaryCity')?.patchValue(city?.nameEn);
-      // this.form.get('beneficiaryCityAr')?.patchValue(city?.nameAr);
-
-      // const tempBeneficiaryCity = this.form.get('beneficiaryCity')?.value;
-      // if (tempBeneficiaryCity) {
-      //   tempBeneficiaryCity === city?.nameEn;
-      // }
-      // const tempBeneficiaryCityAr = this.form.get('beneficiaryCityAr')?.value;
-      // if (tempBeneficiaryCityAr) {
-      //   tempBeneficiaryCityAr === city?.nameAr;
-      // }
-
       const cityProvince = this.form.get('beneficiaryRegion')?.value;
       const province = this.saudiCitiesService.getProvinceByCode(cityProvince);
-      // this.form.get('beneficiaryRegion')?.patchValue(province?.nameEn);
-      // this.form.get('beneficiaryRegionAr')?.patchValue(province?.nameAr);
-
-      // const tempBeneficiaryRegion = this.form.get('beneficiaryRegion')?.value;
-      // if (tempBeneficiaryRegion) {
-      //   tempBeneficiaryRegion === province?.nameEn;
-      // }
-      // const tempBeneficiaryRegionAr = this.form.get('beneficiaryRegionAr')?.value;
-      // if (tempBeneficiaryRegionAr) {
-      //   tempBeneficiaryRegionAr === province?.nameAr;
-      // }
 
       const authorityId = this.form.get('complainRelatedAuthorityName')?.value;
       if (authorityId == '1') {
@@ -330,9 +322,7 @@ export class DgaVisitComponent implements OnInit {
         //   .get('complainRelatedAuthorityNameAr')
         //   ?.patchValue('شركة مرافق');
       } else if (authorityId == '3') {
-        this.form
-          .get('complainRelatedAuthorityName')
-          ?.patchValue('Others');
+        this.form.get('complainRelatedAuthorityName')?.patchValue('Others');
       }
 
       if (this.meetingType == 'In-Person') {
@@ -348,51 +338,10 @@ export class DgaVisitComponent implements OnInit {
         ?.patchValue(
           'Prince Muhammad Ibn Abd Al Aziz street, Al Olaya, Riyadh 12213'
         );
-      // this.form
-      //   .get('meetingAddressAr')
-      //   ?.patchValue('شارع الأمير محمد بن عبد العزيز، العليا، الرياض 12213');
-
       const visitPresidentRequest: VisitPresidentRequest = {
         ...this.form.value,
       };
 
-      // OTP verification
-      // this.sweetAlertService
-      //   .verifyOtp(
-      //     this.en == 'en' ? 'OTP Verification' : 'التحقق من رقم الجوال',
-      //     this.en == 'en'
-      //       ? 'Please enter the OTP sent to your device to complete the submission.'
-      //       : 'الرجاء إدخال الرمز المرسل إلى رقم الجوال الخاص بك لإكمال عملية التقديم.',
-      //     phoneNumber
-      //   )
-      //   .then(() => {
-      //     console.log('OTP verification completed ---');
-      //     this.visitPresidentService
-      //       .addNewRequest(visitPresidentRequest)
-      //       .subscribe(
-      //         (response) => {
-      //           console.log('Request created successfully:', response);
-      //           this.resetForm();
-      //           // If success
-      //           this.sweetAlertService.successWithRating(
-      //             this.en == 'en'
-      //               ? 'Request Submitted Successfully'
-      //               : 'تم تقديم الطلب بنجاح',
-      //             this.en == 'en'
-      //               ? `Your visit request #R${response.requestNumber} has been received. We will contact you shortly with further details.`
-      //               : `تم استلام طلب الزيارة رقم #R${response.requestNumber} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
-      //           );
-      //         },
-      //         (error) => {
-      //           console.error('Error creating request:', error);
-      //           this.handleError(error);
-      //         }
-      //       );
-      //   })
-      //   .catch((error) => {
-      //     console.error('OTP verification failed:', error);
-      //     this.handleError(error);
-      //   });
 
       // Nafath verification
       this.showLogo = true;
@@ -404,23 +353,20 @@ export class DgaVisitComponent implements OnInit {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
               this.submitRequest(visitPresidentRequest); // hide for testing
-
-              console.log('1 ---');
               this.showLogo = false;
 
               break;
             case 'CANCELLED':
-              this.showLogo = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
-
+              this.showLogo = false;
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
-              this.showLogo = false;
+              console.log("kjhgfghjk")
               this.onAuthenticationFailure(status);
-              console.log('3 ---');
+              this.showLogo = false;
               break;
 
             default:
@@ -435,6 +381,8 @@ export class DgaVisitComponent implements OnInit {
 
       // this.showLogo = false;
     }
+    this.showLogo = false;
+
   }
 
   private submitRequest(visitPresidentRequest: VisitPresidentRequest) {
@@ -454,6 +402,8 @@ export class DgaVisitComponent implements OnInit {
       (error) => {
         console.error('Error creating request:', error);
         this.handleError(error);
+        this.showLogo = false;
+
       }
     );
   }
@@ -571,8 +521,6 @@ export class DgaVisitComponent implements OnInit {
     });
   }
 
-
-
   updateCities(provinceCode: string) {
     this.form.get('beneficiaryCity')?.setValue('');
     const citiesInProvince =
@@ -612,6 +560,14 @@ export class DgaVisitComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
+
+    // Only trigger the complaints fetch if it's a valid ID
+    if (input.value.length === 10) {
+      this.idInputSubject.next(input.value);
+    } else {
+      // Clear complaints list if ID is not complete
+      this.userComplaintsOptions = [];
+    }
   }
   onBehalIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
@@ -635,25 +591,6 @@ export class DgaVisitComponent implements OnInit {
 
   // NAFATH
 
-  startAuth() {
-    // this.nafathService
-    //   .startNafathAuthentication(this.nationalId)
-    //   .subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         this.onAuthenticationSuccess();
-    //         break;
-    //       case 'CANCELLED':
-    //         this.onAuthenticationCancelled();
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         this.onAuthenticationFailure(status);
-    //         break;
-    //     }
-    //   });
-  }
 
   onAuthenticationSuccess() {
     // Handle successful authentication
@@ -676,11 +613,12 @@ export class DgaVisitComponent implements OnInit {
   }
 
   shouldShowComplaintNumber(): boolean {
-    const complainRelatedAuthorityName = this.form.get('complainRelatedAuthorityName')?.value;
+    const complainRelatedAuthorityName = this.form.get(
+      'complainRelatedAuthorityName'
+    )?.value;
     this.onOthers = true;
     return complainRelatedAuthorityName != 3;
   }
-
 
   setMetaTags() {
     const title =
@@ -756,32 +694,30 @@ export class DgaVisitComponent implements OnInit {
       return this.en === 'ar'
         ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
         : `The number must be between ${minLength} and ${maxLength} digits`;
-    }
-    else {
+    } else {
       return '';
     }
   }
-  selectValidation: any = null
-  excaxt: any = null
+  selectValidation: any = null;
+  excaxt: any = null;
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
       this.maxLength = 10;
       this.minLength = 10;
-      this.excaxt = 10
-      this.selectValidation = 1
+      this.excaxt = 10;
+      this.selectValidation = 1;
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
-      this.excaxt = null
+      this.excaxt = null;
 
-      this.selectValidation = 2
+      this.selectValidation = 2;
     } else if (value == 3) {
       this.maxLength = null;
       this.minLength = null;
-      this.selectValidation = 3
-      this.excaxt = null
-
+      this.selectValidation = 3;
+      this.excaxt = null;
     }
 
     const control = this.form.get('complainRelatedAuthorityComplaintNumber');
@@ -804,6 +740,60 @@ export class DgaVisitComponent implements OnInit {
       control.setValidators(validators);
       control.updateValueAndValidity(); // Apply new validators
     }
+  }
 
+  //
+  private destroy$ = new Subject<void>();
+  private idInputSubject = new Subject<string>();
+  userComplaintsOptions: any[] = [];
+  userComplaints: any[] = [];
+
+  private setupIdInputListener() {
+    this.idInputSubject
+      .pipe(
+        debounceTime(500), // Wait for 500ms pause in typing
+        distinctUntilChanged(), // Only proceed if the value changed
+        filter((id) => id.length === 10), // Only proceed if ID is complete
+        takeUntil(this.destroy$)
+      )
+      .subscribe((id) => {
+        this.fetchUserComplaints(id);
+      });
+  }
+
+  private fetchUserComplaints(id: string) {
+    this.complaintService.getUserComplaintsOptions(id).subscribe({
+      next: (complaints) => {
+        // Store raw complaints first
+        this.userComplaints = complaints;
+        console.log('Raw complaints:', complaints);
+
+        // Map for dropdown options
+        this.userComplaintsOptions = complaints.map((complaint) => ({
+          value: complaint.complaintId,
+          label: complaint.complaintId,
+        }));
+
+        console.log('Mapped complaint options:', this.userComplaintsOptions);
+      },
+      error: (error) => {
+        console.error('Error fetching complaints:', error);
+      },
+    });
+  }
+
+  onComplaintSelection(selectedId: number) {
+    const selectedComplaint = this.userComplaints.find(c => c.complaintId === selectedId);
+    if (selectedComplaint) {
+      this.form.patchValue({
+        complainRelatedAuthorityName: selectedComplaint.companyName,
+        complainRelatedAuthorityComplaintNumber: selectedComplaint.complaintNumber
+      });
+    }
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

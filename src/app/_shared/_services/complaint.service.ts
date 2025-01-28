@@ -57,7 +57,7 @@ export class ComplaintService {
     },
   ];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   addComplaint(
     complaint: CreateComplaintDTO
@@ -110,6 +110,14 @@ export class ComplaintService {
     );
   }
 
+  checkComplaintExists(complaintNumber: string): Observable<boolean> {
+    return this.http.get<boolean>(`${this.apiUrl}/exists/${complaintNumber}`);
+  }
+
+  getUserComplaintsOptions(identityNumber: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/user-complaints/${identityNumber}`);
+  }
+
   private createFormData(request: any): FormData {
     const formData = new FormData();
     Object.keys(request).forEach((key) => {
@@ -123,5 +131,13 @@ export class ComplaintService {
       }
     });
     return formData;
+  }
+
+
+  ComplaintEscalationUrl = environment.apiUrl + '/api/ComplaintEscalation/user-complaints'
+  getByIdAndPhone(phone: string, nid: string): Observable<IComplaint> {
+    return this.http.get<IComplaint>(
+      `${this.ComplaintEscalationUrl}?mobile=${phone}&nid=${nid}`
+    );
   }
 }

@@ -16,6 +16,7 @@ export class DgaBreadcrumbComponent {
   @Input() pageName!: ILocalizedItem;
   @Input() language: string = $localize`:@@en:en`;
   @Input() textColor = 'text-white';
+  @Input() noLink = "text-[#c0c3c7]";
 
   constructor(private router: Router) { }
 

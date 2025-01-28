@@ -1,21 +1,15 @@
-<footer id="footer" class="bg-[#104631]  overflow-hidden relative" aria-labelledby="footer-heading">
-
-
+<footer id="footer" class="bg-[#104631] overflow-hidden relative" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
   <div class="text-[14px] mx-auto max-w-7xl px-6 lg:px-8 pt-[40px] pb-[5px]">
-
-
-
     <!-- Footer Nav -->
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 lg:gap-8">
-
       <!-- First list goes here -->
       <div class="md:col-span-1">
-        <h3 class=" leading-6 text-white text-base font-medium">
+        <h3 class="leading-6 text-white text-base font-medium">
           {{ en === "ar" ? "تصفح" : "Browse" }}
         </h3>
 
-        <hr class="mt-[16px] border-t-[0.3px] border-slate-50">
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
             <a [routerLink]="['/', 'terms-and-policies']"
@@ -50,7 +44,6 @@
             </a>
           </li>
 
-
           <li>
             <a [routerLink]="['/', 'site-map']"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
@@ -66,22 +59,29 @@
           {{ en === "ar" ? "تواصل" : "Contact" }}
         </h3>
 
-        <hr class="mt-[16px] border-t-[0.3px] border-slate-50">
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
-            <p class="font-normal text-white text-sm">CMP&#64;SWA.GOV.SA</p>
+            <a href="mailto:CMP@SWA.GOV.SA" class="font-normal text-white text-sm hover:underline">
+              CMP&#64;SWA.GOV.SA
+            </a>
           </li>
+
           <li>
-            <p class="font-normal text-white text-sm">00966114631111</p>
+            <a href="tel:00966114631111" class="font-normal text-white text-sm hover:underline">
+              00966114631111
+            </a>
           </li>
+
           <li>
-            <p class="font-normal text-white text-sm">
+            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9+%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87%E2%80%AD/@24.6963745,46.6813238,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2f033a89f198c7:0xe6876a156e62b030!8m2!3d24.6963745!4d46.6813238!16s%2Fg%2F1tgdm0qp?entry=ttu&g_ep=EgoyMDI1MDEwNi4xIKXMDSoASAFQAw%3D%3D"
+              target="_blank" class="font-normal text-white text-sm hover:underline">
               {{
               en === "ar"
               ? "ص.ب: 5968 الرياض 11432 العليا - طريق الأمير محمد بن عبدالعزيز - المملكة العربية السعودية"
               : "P.O. Box: 5968 Riyadh 11432 Olaya - Prince Mohammed Bin Abdulaziz Road - Kingdom of Saudi Arabia"
               }}
-            </p>
+            </a>
           </li>
         </ul>
       </div>
@@ -92,7 +92,7 @@
           {{ en === "ar" ? "روابط ذات صلة" : "Related links" }}
         </h3>
 
-        <hr class="mt-[16px] border-t-[0.3px] border-slate-50">
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
             <a href="https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&"
@@ -122,87 +122,91 @@
           {{ en === "ar" ? "تابعنا" : "Follow us" }}
         </h3>
 
-        <hr class="mt-[16px] border-t-[0.3px] border-slate-50">
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
 
         <div class="mt-[16px] md:flex md:items-center md:justify-between">
           <div class="flex flex-wrap gap-4 justify-start lg:order-2 z-20">
             <!-- Facebook -->
             <a href="https://www.facebook.com/people/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87/61557153702553/"
               target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Facebook</span>
               <img src="../../../../assets/images/dga-icons/facebook-transperent.svg" alt="Facebook icon" width="30"
-                height="30">
+                height="30" />
             </a>
 
             <!-- Twitter -->
             <a href="https://twitter.com/swa_gov" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">X</span>
-              <img src="../../../../assets/images/dga-icons/x-transperent.svg" alt="X icon" width="30" height="30">
+              <img src="../../../../assets/images/dga-icons/x-transperent.svg" alt="X icon" width="30" height="30" />
             </a>
 
             <!-- Snapchat -->
             <a href="https://www.snapchat.com/add/swa_gov" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Snapchat</span>
               <img src="../../../../assets/images/dga-icons/snap-transperent.svg" alt="Snapchat icon" width="30"
-                height="30">
+                height="30" />
             </a>
 
             <!-- Instagram -->
             <a href="https://www.instagram.com/swa_gov/" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">Instagram</span>
               <img src="../../../../assets/images/dga-icons/insta-transperent.svg" alt="Instagram icon" width="30"
-                height="30">
+                height="30" />
             </a>
 
             <!-- YouTube -->
             <a href="https://www.youtube.com/@swa_gov" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">YouTube</span>
               <img src="../../../../assets/images/dga-icons/tiktok-transperent.svg" alt="YouTube icon" width="30"
-                height="30">
+                height="30" />
             </a>
 
             <!-- TikTok -->
             <a href="https://www.tiktok.com/@swa_gov" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">TikTok</span>
               <img src="../../../../assets/images/dga-icons/linkedin-transperent.svg" alt="TikTok icon" width="30"
-                height="30">
+                height="30" />
             </a>
 
             <!-- LinkedIn -->
             <a href="https://www.linkedin.com/company/saudi-water-authority/?_l=en_US" target="_blank"
-              class="text-white rounded-md transition-all ease-in-out duration-300  hover:bg-white/30 active:bg-white/50">
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
               <span class="sr-only">LinkedIn</span>
               <img src="../../../../assets/images/dga-icons/linkenin-transperent2.svg" alt="LinkedIn icon" width="30"
-                height="30">
+                height="30" />
             </a>
           </div>
         </div>
-
       </div>
-
     </div>
 
     <!-- Footer Right Reserved -->
-    <div class="≈ flex flex-col md:flex-row md:justify-between md:items-center  justify-start items-start">
-
+    <div class="≈ flex flex-col md:flex-row md:justify-between md:items-center justify-start items-start">
       <div>
         <p class="mt-8 text-center lg:text-start leading-5 text-white md:order-1 md:mt-0 text-base font-normal">
-          {{ en === "ar" ? "جميع الحقوق محفوظة" : "All rights reserved to the" }}
+          {{
+          en === "ar" ? "جميع الحقوق محفوظة" : "All rights reserved to the"
+          }}
 
           <span class="font-bold">
-            {{ en === "ar" ? "للهيئة السعودية للمياه" : "Saudi Water Authority" }}
+            {{
+            en === "ar" ? "للهيئة السعودية للمياه" : "Saudi Water Authority"
+            }}
           </span>
           © 2024
         </p>
-        <p class="mt-2 text-white  font-light text-sm">
-          {{ en === "ar" ? "تم تطويره وصيانته بواسطة شركة التقنيات العربية " : "Developed and maintained by ATIT
-          Company" }}
+        <p class="mt-2 text-white font-light text-sm">
+          {{
+          en === "ar"
+          ? "تم تطويره وصيانته بواسطة مؤسسة التقنيات العربية "
+          : "Developed and Maintained by Arabic Technologies"
+          }}
         </p>
       </div>
 
@@ -213,13 +217,11 @@
             class="object-cover w-[60px] sm:w-[90px] h-auto" />
         </a>
 
-
         <!-- 2030 Vision Logo -->
         <a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener noreferrer">
           <img loading="lazy" src="../../../../assets/images/dga-image/2030-dga-icon.webp" alt="2030 logo"
             class="object-cover w-[60px] sm:w-[90px] h-auto" />
         </a>
-
 
         <!-- Raqmi Logo with Link -->
         <div>
@@ -231,10 +233,6 @@
           </a>
         </div>
       </div>
-
-
-
     </div>
-
   </div>
 </footer>

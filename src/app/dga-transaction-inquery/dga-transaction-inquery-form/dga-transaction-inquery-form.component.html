@@ -1,7 +1,11 @@
 <!--Loading-->
-<div *ngIf="showLogo" [@fadeAnimation]
+<!-- <div *ngIf="showLogo" [@fadeAnimation]
   class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
 </div>
 
 
@@ -33,19 +37,20 @@
             <app-text-input-modern-2 [formControl]="$any(form.get('id'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="language === 'en' ?
+              'Please enter a valid 10-digit National ID/Iqama number' :
+              'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'">
             </app-text-input-modern-2>
 
-            <!-- transaction Number -->
+            <!-- Document Number -->
             <app-text-input-modern-2 [formControl]="$any(form.get('transition_number'))" [type]="'tel'"
-              [label]="en == 'en' ? 'Transaction Number' : 'رقم المعاملة'"
-              [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
-              (input)="onNumberInput($event)">
+              [label]="en == 'en' ? 'Document Number' : 'رقم المعاملة'" [placeholder]="en == 'en' ? '123456' : '123456'"
+              [isRequired]="true" [isNumericOnly]="true" (input)="onNumberInput($event)">
             </app-text-input-modern-2>
 
             <app-text-input-modern-2 [formControl]="$any(form.get('transition_date'))" [type]="'numeric'"
               [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 2023' : ' مثال :1445'"
-              [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
+              [label]="en == 'en' ? 'Document Created Year' : 'تاريخ المعاملة'" [isRequired]="true">
             </app-text-input-modern-2>
 
           </div>
@@ -60,19 +65,19 @@
               [isNumericOnly]="true" (input)="onIdNumberInput($event)">
             </app-text-input-modern-2> -->
 
-          <!-- transaction Number -->
+          <!-- Document Number -->
           <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_ID'))" [type]="'tel'"
-              [label]="en == 'en' ? 'The export number of the entity from which the transaction was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
+              [label]="en == 'en' ? 'The export number of the entity from which the Document was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
               [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
               (input)="onNumberInput($event)">
             </app-text-input-modern-2> -->
 
 
           <!-- <app-text-input-modern-2 [formControl]="$any(form.get('received_date'))" [type]="'date'"
-              [label]="en == 'en' ? 'Transaction Date' : 'تاريخ المعاملة'" [isRequired]="true">
+              [label]="en == 'en' ? 'Document Date' : 'تاريخ المعاملة'" [isRequired]="true">
             </app-text-input-modern-2> -->
 
-          <!-- transaction Number -->
+          <!-- Document Number -->
 
           <!-- <app-dropdown-input formControlName="received_company"
               [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="select"
@@ -86,7 +91,7 @@
 
 
         </div>
-        <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+        <div class="px-5 md:px-12 mt-4">
 
           <!-- Agreement and Certification -->
           <div class="flex flex-col gap-5 lg:col-span-2">
@@ -103,7 +108,8 @@
             : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
         "></app-checkbox-input> -->
           </div>
-          <button type="submit" [disabled]="form.invalid" class="  text-white btn bg-black btn-md w-full">
+          <button type="submit" [disabled]="form.invalid"
+            class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Inquiry" : "استعلام" }}
           </button>
         </div>
@@ -129,10 +135,10 @@
             <div
               class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 border border-[#D2D6DB] hover:border-[#161b26] transition-all ease-linear duration-300 rounded-xl p-6 bg-white">
 
-              <!-- Transaction Number -->
+              <!-- Document Number -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Number" : "رقم المعاملة" }}
+                  {{ language == "en" ? "Document Number" : "رقم المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
@@ -152,17 +158,17 @@
               <!-- Status -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Status" : "حالة المعاملة" }}
+                  {{ language == "en" ? "Document Status" : "حالة المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
                   [value]="result?.StatusDesc" disabled />
               </div>
 
-              <!-- Transaction Date -->
+              <!-- Document Date -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Transaction Date" : "تاريخ المعاملة" }}
+                  {{ language == "en" ? "Document created year" : "تاريخ المعاملة" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"

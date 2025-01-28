@@ -37,6 +37,7 @@ import { DgaBreadcrumbComponent } from '../../_shared/dga-components/dga-breadcr
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { ServiceBoxDetailComponent } from '../../_shared/dga-components/service-box-detail/service-box-detail.component';
 import { DgaSuggestionsComponent } from '../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-service-detail',
@@ -51,6 +52,7 @@ import { DgaSuggestionsComponent } from '../../_shared/dga-components/dga-sugges
     DgaButtonComponent,
     ServiceBoxDetailComponent,
     DgaSuggestionsComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -222,9 +224,9 @@ export class DgaServiceDetailComponent implements OnInit {
     this.isSmallScreen = width < 768;
   }
 
-  ngAfterContentInit() {}
+  ngAfterContentInit() { }
 
-  ngOnDestroy() {}
+  ngOnDestroy() { }
   loadInitialData(slug: string | null) {
     if (slug && slug !== 'null') {
       this.eService.getEserviceBySlug(slug).subscribe((data: any) => {

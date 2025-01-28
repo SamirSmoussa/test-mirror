@@ -23,11 +23,12 @@ import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/
 import { TarasulDocumentStatusService } from '../../_shared/_services/tarasul-document-status.service';
 import { TarasulDocumentRequest } from '../../_shared/_models/tarasul-document-request.interface';
 import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
   templateUrl: './dga-transaction-inquery-form.component.html',
   styleUrl: './dga-transaction-inquery-form.component.scss',
   animations: [
@@ -53,18 +54,18 @@ export class DgaTransactionInqueryFormComponent {
   onOthers: boolean = false;
   title: string =
     this.en === 'en'
-      ? 'Request Inquiries about transactions'
+      ? 'Request Document Status Inquiry'
       : 'طلب الاستعلام عن المعاملات';
   showLogo = false;
 
 
   headerContent: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
 
   description: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
   keywords: ILocalizedItem = {
@@ -85,14 +86,14 @@ export class DgaTransactionInqueryFormComponent {
     },
     {
       title: {
-        en: 'Inquiries about transactions',
+        en: 'Document Status Inquiry',
         ar: 'الاستعلام عن المعاملات',
       }, link: { path: '/request-transaction-inquiry' }
     },
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Request Inquiries about transactions',
+    en: 'Request Document Status Inquiry',
     ar: 'طلب الاستعلام عن المعاملات'
   };
   form!: FormGroup;
@@ -102,7 +103,7 @@ export class DgaTransactionInqueryFormComponent {
       value: 'created',
       label:
         this.en === 'en'
-          ? 'Transaction of an establishment with the Authority'
+          ? 'Document of an establishment with the Authority'
           : 'معاملة منشأة بالهيئة',
     },
     // {
@@ -180,16 +181,19 @@ export class DgaTransactionInqueryFormComponent {
 
   onSubmit() {
     if (this.form.valid) {
-
+      this.showLogo = true
       this.nafathService.startNafathAuthentication(this.form.get('id')?.value).subscribe({
         next: (res) => {
           if (res === 'COMPLETED') {
             this.submitForm(); //Submits the form and gets the document status after Nafath authentication
           }
+          this.showLogo = false
         },
         error: () => {
           console.log('err')
+          this.showLogo = false
         }
+
       })
     }
   }
@@ -254,7 +258,7 @@ export class DgaTransactionInqueryFormComponent {
   submitForm() {
     this.noResult = null
     this.result = null
-    this.showLogo = true
+    // this.showLogo = true
     const date = this.form.get('transition_date')?.value
     const docNo = this.form.get('transition_number')?.value
     const reqBody: TarasulDocumentRequest = {
@@ -294,7 +298,7 @@ export class DgaTransactionInqueryFormComponent {
         //3 Document Not Found.
         //Handle these - Errorcode with ErrorDesc
 
-        this.showLogo = false
+        // this.showLogo = false
       },
       error: (error) => {
         console.error('Error:', error);

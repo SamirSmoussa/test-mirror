@@ -4,6 +4,8 @@ import { Observable, Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import Swal from 'sweetalert2';
 import { SweetAlertService } from './sweet-alert.service';
+import { ToastrService } from 'ngx-toastr';
+import { DgaToasterService } from '../_dga-toaster/services/dga-toaster.service';
 
 @Injectable({
   providedIn: 'root',
@@ -19,8 +21,11 @@ export class NafathService {
   constructor(
     private http: HttpClient,
     private ngZone: NgZone,
-    private sweetAlertService: SweetAlertService
-  ) {}
+    private sweetAlertService: SweetAlertService,
+    private toastrService: ToastrService,
+    private dgaToasterService: DgaToasterService
+
+  ) { }
 
   sendRequest(nationalId: string): Observable<any> {
     return this.http.get(
@@ -49,10 +54,9 @@ export class NafathService {
       },
       (error) => {
         this.showErrorAlert(
-          `${
-            this.en === 'en'
-              ? 'Error starting authentication:'
-              : 'خطأ في بدء التحقق:'
+          `${this.en === 'en'
+            ? 'Error starting authentication:'
+            : 'خطأ في بدء التحقق:'
           } ` + (error.error?.detail || error.message)
         );
       }
@@ -110,26 +114,21 @@ export class NafathService {
   private getNafathPopupHtml(randomNumber: string): string {
     return `
       <div class="nafath-popup text-center">
-        <h2 class="font-semibold text-3xl mb-6 mt-6">${
-          this.en === 'en' ? 'Identity Verification' : 'التحقق من الهوية'
-        }</h2>
-        <p class="font-normal mb-12">${
-          this.en === 'en'
-            ? 'For Saudi citizens or residents with a Saudi residency'
-            : 'للمواطن السعودي أو المقيم الذي يحمل إقامة سعودية'
-        }</p>
-        <img class="w-1/2 mx-auto mb-12" src="/assets/images/nafath.svg" alt="${
-          this.en === 'en' ? 'Nafath Logo' : 'شعار نفاذ'
-        }" />
-        <p class="mb-6">${
-          this.en === 'en'
-            ? 'To complete the verification process, please log in to the Nafath app and select the code'
-            : 'لإكمال عملية التحقق يرجى الدخول إلى تطبيق نفاذ واختيار الرمز'
-        }</p>
+        <h2 class="font-semibold text-3xl mb-6 mt-6">${this.en === 'en' ? 'Identity Verification' : 'التحقق من الهوية'
+      }</h2>
+        <p class="font-normal mb-12">${this.en === 'en'
+        ? 'For Saudi citizens or residents with a Saudi residency'
+        : 'للمواطن السعودي أو المقيم الذي يحمل إقامة سعودية'
+      }</p>
+        <img class="w-1/2 mx-auto mb-12" src="/assets/images/nafath.svg" alt="${this.en === 'en' ? 'Nafath Logo' : 'شعار نفاذ'
+      }" />
+        <p class="mb-6">${this.en === 'en'
+        ? 'To complete the verification process, please log in to the Nafath app and select the code'
+        : 'لإكمال عملية التحقق يرجى الدخول إلى تطبيق نفاذ واختيار الرمز'
+      }</p>
         <div class="nafath-number font-semibold text-3xl mb-6">${randomNumber}</div>
-        <p id="remaining-time" class="mb-3">${
-          this.en === 'en' ? 'Remaining time: 01:59' : 'الوقت المتبقي: 01:59'
-        }</p>
+        <p id="remaining-time" class="mb-3">${this.en === 'en' ? 'Remaining time: 01:59' : 'الوقت المتبقي: 01:59'
+      }</p>
       </div>
     `;
   }
@@ -218,10 +217,9 @@ export class NafathService {
                 this.stopAllProcesses();
                 Swal.close();
                 this.showErrorAlert(
-                  `${
-                    this.en === 'en'
-                      ? 'Authentication failed:'
-                      : 'فشل المصادقة:'
+                  `${this.en === 'en'
+                    ? 'Authentication failed:'
+                    : 'فشل المصادقة:'
                   } ${response.status}`
                 );
                 this.authStatusSubject.next(response.status);
@@ -233,10 +231,9 @@ export class NafathService {
             this.stopAllProcesses();
             Swal.close();
             this.showErrorAlert(
-              `${
-                this.en === 'en'
-                  ? 'Error checking status:'
-                  : 'خطأ في التحقق من الحالة:'
+              `${this.en === 'en'
+                ? 'Error checking status:'
+                : 'خطأ في التحقق من الحالة:'
               } ` + (error.error?.detail || error.message)
             );
             this.authStatusSubject.next('ERROR');
@@ -251,12 +248,14 @@ export class NafathService {
       this.handleActiveTransaction(response);
       this.authStatusSubject.next('ACTIVE_TRX');
     } else {
-      this.showErrorAlert(
-        `Error: ${
-          response.message ||
-          (this.en === 'en' ? 'Unknown error' : 'خطأ غير معروف')
-        }`
-      );
+      this.sweetAlertService.warning(
+        this.en === 'en' ? 'Error' : 'خطأ',
+        this.en === 'en'
+          ? 'An error occurred during the authentication process through Nafath.'
+          : 'حدث خطأ في عملية التحقق عبر نفاذ.',
+        this.en === 'en' ? 'Ok' : 'حسناً'
+
+      )
       this.authStatusSubject.next('ERROR');
     }
   }
@@ -301,5 +300,50 @@ export class NafathService {
       message,
       this.en === 'en' ? 'Dismiss' : 'إلغاء'
     );
+  }
+
+  public showAuthenticationError(status: string): void {
+    let title = this.en === 'en' ? 'Error' : 'خطأ';
+    let message = '';
+    const confirmButtonText = this.en === 'en' ? 'OK' : 'موافق';
+
+    switch (status) {
+      case 'CANCELLED':
+        message =
+          this.en === 'en'
+            ? 'Authentication through Nafath was cancelled by the user.'
+            : 'تم إلغاء عملية التحقق عبر نفاذ بواسطة المستخدم.';
+
+        title = this.en === 'en' ? 'Info' : 'معلومات';
+        break;
+      case 'EXPIRED':
+        message =
+          this.en === 'en'
+            ? 'The authentication process through Nafath has expired.'
+            : 'انتهت صلاحية عملية التحقق عبر نفاذ.';
+        break;
+      case 'NOTFOUND':
+        message =
+          this.en === 'en'
+            ? 'The authentication process through Nafath was not found.'
+            : 'عملية التحقق عبر نفاذ غير موجودة.';
+        break;
+      case 'ERROR':
+        message =
+          this.en === 'en'
+            ? 'An error occurred during the authentication process through Nafath.'
+            : 'حدث خطأ أثناء عملية التحقق عبر نفاذ.';
+        break;
+      default:
+        message =
+          this.en === 'en'
+            ? 'Unknown status during authentication through Nafath.'
+            : 'حالة غير معروفة أثناء عملية التحقق عبر نفاذ.';
+        break;
+    }
+
+    status == 'CANCELLED'
+      ? this.dgaToasterService.info(title, message)
+      : this.dgaToasterService.error(title, message);
   }
 }

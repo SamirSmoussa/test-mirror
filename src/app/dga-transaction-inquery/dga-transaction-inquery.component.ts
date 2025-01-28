@@ -10,11 +10,12 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { EServicesService } from '../_shared/EServices.service';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-transaction-inquery',
   standalone: true,
-  imports: [CommonModule, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
   templateUrl: './dga-transaction-inquery.component.html',
   styleUrl: './dga-transaction-inquery.component.scss'
 })
@@ -29,7 +30,7 @@ export class DgaTransactionInqueryComponent {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
+    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
     ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
   };
   keywords: ILocalizedItem = {
@@ -49,7 +50,7 @@ export class DgaTransactionInqueryComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Inquiries about transactions',
+    en: 'Document Status Inquiry',
     ar: 'الاستعلام عن المعاملات',
   };
 
@@ -61,11 +62,11 @@ export class DgaTransactionInqueryComponent {
       ar: 'أدخل رقم الهوية الوطنية أو الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
     },
     {
-      en: 'Enter the Transaction Number',
+      en: 'Enter the document number',
       ar: 'أدخل رقم المعاملة'
     },
     {
-      en: 'Provide the Transaction Date (e.g., 2023 or 1445)',
+      en: 'Provide the document created year (e.g., 2023 or 1445)',
       ar: 'قم بإدخال تاريخ المعاملة (مثل: 2023 أو 1445)'
     }
   ];
@@ -92,10 +93,10 @@ export class DgaTransactionInqueryComponent {
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
-      this.serviceData.durationAr = 'حساب فوري'
-      this.serviceData.duration = 'Instant'
+      this.serviceData.durationAr = 'استعلام فوري'
+      this.serviceData.duration = 'Immediate Inquiry'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
-      this.serviceData.serviceDescription = 'The Transaction Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
+      this.serviceData.serviceDescription = 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
       console.log(this.serviceData);
       this.showLogo = false
     });

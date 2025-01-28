@@ -46,6 +46,7 @@ import {
 import { ILocation } from '../../_shared/_models/IAddress.interface';
 import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-citizens-violation-reports',
@@ -66,6 +67,7 @@ import { LocationSelectionComponent } from '../../_shared/components/location-se
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
     LocationSelectionComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -152,7 +154,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       leakAmount: [''],
 
       description: [''],
-      attachmentFile: [undefined,[Validators.required]],
+      attachmentFile: [undefined, [Validators.required]],
 
       // address data for ui
       province: [null],
@@ -225,21 +227,20 @@ export class CitizensViolationReportsComponent implements OnInit {
               this.isSending = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
-
+              this.nafathService.showAuthenticationError(status);
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
               this.showLogo = false;
               this.isSending = false;
-              this.onAuthenticationFailure(status);
+              this.nafathService.showAuthenticationError(status);
               console.log('3 ---');
               break;
 
             default:
               this.showLogo = false;
               this.isSending = false;
-              // this.onAuthenticationFailure(status);
               console.log('4 ---');
               break;
           }
@@ -305,11 +306,8 @@ export class CitizensViolationReportsComponent implements OnInit {
           this.router.navigate(['/services/submit-citizens-violation-report']);
         },
         error: (err) => {
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Alert' : 'تنبيه',
-            this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
-            this.en === 'en' ? 'Ok' : 'موافق'
-          );
+          this.handleError(err);
+
         },
       });
   }

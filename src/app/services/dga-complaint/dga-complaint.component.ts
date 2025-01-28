@@ -54,6 +54,7 @@ import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-d
 import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
@@ -73,6 +74,7 @@ import { exactLengthValidator } from '../../_shared/_forms/custom-validation/pho
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -234,7 +236,10 @@ export class DgaComplaintComponent implements OnInit {
 
   // In onSubmit method, update the validation section:
   async onSubmit() {
+    this.showLogo = true;
+    console.log("test load")
     if (this.form.valid) {
+
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
@@ -248,34 +253,45 @@ export class DgaComplaintComponent implements OnInit {
       }
 
       try {
-        // Check if it's National Water Company (comparing numbers now)
-        if (authorityId === CompanyName.NWC) {
-          // Complaint validation
-          this.showLogo = true;
+        // First check if complaint exists (for all authorities)
+        if (complaint.relatedAuthorityComplaintNumber) {
           this.complaintService
-            .validateComplaint(
-              complaint.relatedAuthorityComplaintNumber!,
-              complaint.beneficiaryIdentityNumber
-            )
+            .checkComplaintExists(complaint.relatedAuthorityComplaintNumber)
             .pipe(
               finalize(() => {
                 this.isSending = false;
               })
             )
             .subscribe({
-              next: (validationResponse) => {
-                // Proceed with Nafath authentication after successful validation
-                this.proceedWithNafathAuthentication(complaint);
+              next: (exists) => {
+                if (exists) {
+                  this.sweetAlertService.warning(
+                    this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+                    this.en === 'en'
+                      ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated.`
+                      : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
+                    this.en === 'en' ? 'OK' : 'موافق'
+                  );
+                  return;
+                }
+                // Complaint doesn't exist, proceed with normal flow
+                this.proceedWithValidationAndAuth(complaint, authorityId);
               },
               error: (error) => {
                 this.showLogo = false;
-                console.log('Validation error:', error);
-                this.handleValidationError(error);
-              },
+                this.isSending = false;
+                this.sweetAlertService.error(
+                  this.en === 'en' ? 'Error' : 'خطأ',
+                  this.en === 'en'
+                    ? 'An error occurred while checking the complaint'
+                    : 'حدث خطأ أثناء التحقق من الشكوى',
+                  this.en === 'en' ? 'OK' : 'موافق'
+                );
+              }
             });
         } else {
-          // Skip validation for other companies and proceed directly with Nafath
-          this.proceedWithNafathAuthentication(complaint);
+          // No complaint number to check, proceed with normal flow
+          this.proceedWithValidationAndAuth(complaint, authorityId);
         }
       } catch (error: any) {
         this.showLogo = false;
@@ -288,6 +304,37 @@ export class DgaComplaintComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       }
+    }
+  }
+
+  private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
+    // Check if it's National Water Company
+    this.showLogo = true;
+    if (authorityId === CompanyName.NWC) {
+      this.complaintService
+        .validateComplaint(
+          complaint.relatedAuthorityComplaintNumber!,
+          complaint.beneficiaryIdentityNumber
+        )
+        .pipe(
+          finalize(() => {
+            this.isSending = false;
+          })
+        )
+        .subscribe({
+          next: (validationResponse) => {
+            // Proceed with Nafath authentication after successful validation
+            this.proceedWithNafathAuthentication(complaint);
+          },
+          error: (error) => {
+            this.showLogo = false;
+            console.log('Validation error:', error);
+            this.handleValidationError(error);
+          },
+        });
+    } else {
+      // Skip validation for other companies and proceed directly with Nafath
+      this.proceedWithNafathAuthentication(complaint);
     }
   }
 
@@ -306,12 +353,13 @@ export class DgaComplaintComponent implements OnInit {
             case 'CANCELLED':
               this.showLogo = false;
               this.onAuthenticationCancelled();
+              this.nafathService.showAuthenticationError(status);
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
               this.showLogo = false;
-              this.onAuthenticationFailure(status);
+              this.nafathService.showAuthenticationError(status);
               break;
             default:
               this.showLogo = false;
@@ -323,6 +371,8 @@ export class DgaComplaintComponent implements OnInit {
           this.handleError(error);
         },
       });
+    this.showLogo = false;
+
   }
 
   private handleValidationError(error: any) {
@@ -345,7 +395,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'Complaint number or National ID is invalid'
+              'Complaint number or National ID is invalid'
               : 'رقم الشكوى أو رقم الهوية غير صحيح',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -366,7 +416,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'An error occurred while validating the complaint'
+              'An error occurred while validating the complaint'
               : 'حدث خطأ أثناء التحقق من الشكوى',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -403,15 +453,16 @@ export class DgaComplaintComponent implements OnInit {
         error: (err) => {
           this.complaint = null;
           this.sweetAlertService.error(
-            this.en === 'en' ? '' : '',
+            this.en === 'en' ? 'Complaint Not Found' : 'شكوى غير موجودة',
             this.en === 'en'
-              ? 'There is no complaint request'
-              : 'لا يوجد طلب شكوى',
+              ? 'We couldn\'t find the complaint you\'re looking for. Please verify and try again.'
+              : 'لم نتمكن من العثور على الشكوى التي تبحث عنها. يرجى التحقق والمحاولة مرة أخرى.',
 
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         },
       });
+
   }
   private submitRequest(complaint: CreateComplaintDTO) {
     this.complaintService
@@ -477,6 +528,7 @@ export class DgaComplaintComponent implements OnInit {
               this.isSending = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
+              this.nafathService.showAuthenticationError(status);
 
               break;
             case 'EXPIRED':
@@ -484,14 +536,13 @@ export class DgaComplaintComponent implements OnInit {
             case 'ERROR':
               this.showLogo = false;
               this.isSending = false;
-              this.onAuthenticationFailure(status);
+              this.nafathService.showAuthenticationError(status);
               console.log('3 ---');
               break;
 
             default:
               this.showLogo = false;
               this.isSending = false;
-              // this.onAuthenticationFailure(status);
               console.log('4 ---');
               break;
           }
@@ -520,7 +571,7 @@ export class DgaComplaintComponent implements OnInit {
           this.router.navigate(['/escalate-complaints-request']);
         },
         error: (err) => {
-          this.onAuthenticationFailure(err);
+          this.handleError(err);
         },
       });
   }
@@ -738,6 +789,7 @@ export class DgaComplaintComponent implements OnInit {
   }
   selectValidation: any = null;
   excaxt: any = null;
+  isNWC: boolean = false;
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {
@@ -745,6 +797,7 @@ export class DgaComplaintComponent implements OnInit {
       this.minLength = 10;
       this.excaxt = 10;
       this.selectValidation = 1;
+      this.isNWC = true;
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
