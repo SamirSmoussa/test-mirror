@@ -56,7 +56,7 @@
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
             [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
             [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" (change)="handleCheck()"
+            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
             [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'" [customErrorMsg]="language === 'en' ?
             'Please enter a valid Saudi mobile number' :
             'يرجى إدخال رقم جوال سعودي صحيح'">

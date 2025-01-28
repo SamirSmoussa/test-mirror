@@ -140,4 +140,9 @@ export class EscalationsService {
       `${this.ComplaintEscalationUrl}?mobile=${phone}&nid=${nid}`
     );
   }
+  getByNID(nid: string): Observable<IComplaint> {
+    return this.http.get<IComplaint>(
+      `${this.ComplaintEscalationUrl}?nid=${nid}`
+    );
+  }
 }
