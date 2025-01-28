@@ -23,11 +23,12 @@ import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/
 import { TarasulDocumentStatusService } from '../../_shared/_services/tarasul-document-status.service';
 import { TarasulDocumentRequest } from '../../_shared/_models/tarasul-document-request.interface';
 import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
   templateUrl: './dga-transaction-inquery-form.component.html',
   styleUrl: './dga-transaction-inquery-form.component.scss',
   animations: [

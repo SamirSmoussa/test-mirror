@@ -79,8 +79,8 @@ export class DgaSustainabilityComponent implements OnInit {
     ar: 'يمكنك التواصل مع قطـاع الاستدامــة عبر الوسائل التالية',
   };
   cardtitle: ILocalizedItem = {
-    en: 'Sustainability Elements',
-    ar: 'عناصر الاستدامة',
+    en: 'Sustainability Pillars',
+    ar: 'محاور الاستدامة',
   };
   // section 4 data
   cardsData: ICardWithList[] = [
@@ -88,40 +88,42 @@ export class DgaSustainabilityComponent implements OnInit {
       title: { en: 'Environment', ar: 'البيئــــة' },
       list: [
         {
-          en: 'Climate Change and Energy Efficiency',
-          ar: 'التغير المناخي وكفاءة الطاقة',
+          en: 'Climate Change & Energy Efficiency.',
+          ar: ' التغير المناخي وكفاءة الطاقة.',
         },
-        { en: 'Protection of Natural Resources', ar: 'حماية الموارد الطبيعية' },
-        { en: 'Circular Economy', ar: 'الاقتصاد الدائري' },
-        { en: 'Biodiversity', ar: 'التنوع البيولوجي' },
-        { en: 'Environmental Commitment', ar: 'الالتزام البيئي' },
+        { en: 'Biodiversity & Land use.', ar: ' التنوع البيولوجي واستخدام الأراضي.' },
+        { en: 'Environmental Compliance.', ar: ' الالتزام البيئي.' },
+        { en: 'Circular Economy.', ar: ' الاقتصاد الدائري.' },
+        { en: 'Water Resources Management.', ar: ' إدارة الموارد المائية.' },
+        { en: 'Water Quality & Safety.', ar: ' جودة وسلامة المياه.' },
+        { en: 'Water Pollution Control & Wastewater Treatment.', ar: ' إدارة التلوث ومعالجة المياه.' },
       ],
       img: '/assets/images/sustainability/card1.webp',
     },
     {
       title: { en: 'Community', ar: 'المجتمــع' },
       list: [
-        { en: 'Capacity Building', ar: 'بناء القدرات' },
-        { en: 'Occupational Health and Safety', ar: 'السلامة والصحة المهنية' },
-        { en: 'Stakeholder Engagement', ar: 'مشاركة أصحاب المصلحة' },
-        { en: 'Social Responsibility', ar: 'المسؤولية الاجتماعية' },
-        { en: 'Diversity and Equal Opportunities', ar: 'التنوع وتكافؤ الفرص' },
+        { en: 'Beneficiary Interests.', ar: ' مصالح المستفيدين.' },
+        { en: 'Occupational Health & Safety.', ar: ' السلامة والصحة المهنية.' },
+        { en: 'Equitable Access to Clean Water & Sanitation.', ar: ' الإمداد العادل للمياه النظيفة والصرف الصحي.' },
+        { en: 'Public Awareness and Capacity Building.', ar: ' التوعية وبناء القدرات.' },
+        { en: 'Social Inclusion and Workforce Empowerment.', ar: ' المساهمة المجتمعية وتمكين القوى العاملة.' },
+        { en: 'Stakeholder Engagement.', ar: ' إشراك أصحاب المصلحة.' },
       ],
       img: '/assets/images/sustainability/المجتمع.jpg',
     },
     {
       title: { en: 'Governance', ar: 'الحوكمـــة' },
       list: [
-        { en: 'Corporate Governance', ar: 'الحوكمة المؤسسية' },
-        {
-          en: 'Sustainability of Research and Innovation',
-          ar: 'استدامة الأبحاث والابتكار',
-        },
-        { en: 'Strategic Partnerships', ar: 'الشراكات الاستراتيجية' },
-        { en: 'Corporate Ethics', ar: 'الأخلاق المؤسسية' },
-        { en: 'Enhancing Transparency', ar: 'رفع مستوى الشفافية' },
+        { en: 'Innovation, Research and Development.', ar: ' البحث والابتكار والتطوير.' },
+        { en: 'Governance & Risk Management.', ar: ' الحوكمة المؤسسية وإدارة المخاطر.' },
+        { en: 'Policy Development and Regulatory Compliance.', ar: ' تطوير السياسات والامتثال التنظيمي.' },
+        { en: 'Public-Private Partnerships.', ar: ' الشراكات بين القطاعين العام والخاص.' },
+        { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
+        { en: 'Transparency and Reporting.', ar: ' الشفافية والإفصاح.' },
+
       ],
-      img: '/assets/images/sustainability/card3.webp',
+      img: '/assets/images/sustainability/card3.JPG',
     },
   ];
 

@@ -37,6 +37,7 @@ import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/drop
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
 import { ComplaintService } from '../../_shared/_services/complaint.service';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-dga-visit-president',
@@ -54,6 +55,7 @@ import { ComplaintService } from '../../_shared/_services/complaint.service';
     CheckboxInputComponent,
     FormsModule,
     ReactiveFormsModule,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -290,48 +292,19 @@ export class DgaVisitComponent implements OnInit {
     if (this.form.valid) {
       if (this.requestType == 'Suggestion') {
         this.form.get('requestType')?.patchValue('Suggestion');
-        // this.form.get('requestTypeAr')?.patchValue('إقتراحات');
       } else if (this.requestType == 'Complaint') {
         this.form.get('requestType')?.patchValue('Complaint');
-        // this.form.get('requestTypeAr')?.patchValue('شكوى');
       }
 
       this.form.get('requestStatus')?.patchValue('Under Review');
-      // this.form.get('requestStatusAr')?.patchValue('قيد المراجعة');
-
-      // this.form.get('requestCreateDate')?.patchValue(new Date());
 
       const phoneNumber = this.form.get('beneficiaryMobileNumber')?.value;
       const IdentityNumber = this.form.get('beneficiaryIdentityNumber')?.value;
-      // console.log('phoneNumber:', phoneNumber);
 
       const cityCode = this.form.get('beneficiaryCity')?.value;
       const city = this.saudiCitiesService.getCityByCode(cityCode);
-      // this.form.get('beneficiaryCity')?.patchValue(city?.nameEn);
-      // this.form.get('beneficiaryCityAr')?.patchValue(city?.nameAr);
-
-      // const tempBeneficiaryCity = this.form.get('beneficiaryCity')?.value;
-      // if (tempBeneficiaryCity) {
-      //   tempBeneficiaryCity === city?.nameEn;
-      // }
-      // const tempBeneficiaryCityAr = this.form.get('beneficiaryCityAr')?.value;
-      // if (tempBeneficiaryCityAr) {
-      //   tempBeneficiaryCityAr === city?.nameAr;
-      // }
-
       const cityProvince = this.form.get('beneficiaryRegion')?.value;
       const province = this.saudiCitiesService.getProvinceByCode(cityProvince);
-      // this.form.get('beneficiaryRegion')?.patchValue(province?.nameEn);
-      // this.form.get('beneficiaryRegionAr')?.patchValue(province?.nameAr);
-
-      // const tempBeneficiaryRegion = this.form.get('beneficiaryRegion')?.value;
-      // if (tempBeneficiaryRegion) {
-      //   tempBeneficiaryRegion === province?.nameEn;
-      // }
-      // const tempBeneficiaryRegionAr = this.form.get('beneficiaryRegionAr')?.value;
-      // if (tempBeneficiaryRegionAr) {
-      //   tempBeneficiaryRegionAr === province?.nameAr;
-      // }
 
       const authorityId = this.form.get('complainRelatedAuthorityName')?.value;
       if (authorityId == '1') {
@@ -365,51 +338,10 @@ export class DgaVisitComponent implements OnInit {
         ?.patchValue(
           'Prince Muhammad Ibn Abd Al Aziz street, Al Olaya, Riyadh 12213'
         );
-      // this.form
-      //   .get('meetingAddressAr')
-      //   ?.patchValue('شارع الأمير محمد بن عبد العزيز، العليا، الرياض 12213');
-
       const visitPresidentRequest: VisitPresidentRequest = {
         ...this.form.value,
       };
 
-      // OTP verification
-      // this.sweetAlertService
-      //   .verifyOtp(
-      //     this.en == 'en' ? 'OTP Verification' : 'التحقق من رقم الجوال',
-      //     this.en == 'en'
-      //       ? 'Please enter the OTP sent to your device to complete the submission.'
-      //       : 'الرجاء إدخال الرمز المرسل إلى رقم الجوال الخاص بك لإكمال عملية التقديم.',
-      //     phoneNumber
-      //   )
-      //   .then(() => {
-      //     console.log('OTP verification completed ---');
-      //     this.visitPresidentService
-      //       .addNewRequest(visitPresidentRequest)
-      //       .subscribe(
-      //         (response) => {
-      //           console.log('Request created successfully:', response);
-      //           this.resetForm();
-      //           // If success
-      //           this.sweetAlertService.successWithRating(
-      //             this.en == 'en'
-      //               ? 'Request Submitted Successfully'
-      //               : 'تم تقديم الطلب بنجاح',
-      //             this.en == 'en'
-      //               ? `Your visit request #R${response.requestNumber} has been received. We will contact you shortly with further details.`
-      //               : `تم استلام طلب الزيارة رقم #R${response.requestNumber} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
-      //           );
-      //         },
-      //         (error) => {
-      //           console.error('Error creating request:', error);
-      //           this.handleError(error);
-      //         }
-      //       );
-      //   })
-      //   .catch((error) => {
-      //     console.error('OTP verification failed:', error);
-      //     this.handleError(error);
-      //   });
 
       // Nafath verification
       this.showLogo = true;
@@ -421,23 +353,20 @@ export class DgaVisitComponent implements OnInit {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
               this.submitRequest(visitPresidentRequest); // hide for testing
-
-              console.log('1 ---');
               this.showLogo = false;
 
               break;
             case 'CANCELLED':
-              this.showLogo = false;
               console.log('2 ---');
               this.onAuthenticationCancelled();
-
+              this.showLogo = false;
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
-              this.showLogo = false;
+              console.log("kjhgfghjk")
               this.onAuthenticationFailure(status);
-              console.log('3 ---');
+              this.showLogo = false;
               break;
 
             default:
@@ -452,6 +381,8 @@ export class DgaVisitComponent implements OnInit {
 
       // this.showLogo = false;
     }
+    this.showLogo = false;
+
   }
 
   private submitRequest(visitPresidentRequest: VisitPresidentRequest) {
@@ -471,6 +402,8 @@ export class DgaVisitComponent implements OnInit {
       (error) => {
         console.error('Error creating request:', error);
         this.handleError(error);
+        this.showLogo = false;
+
       }
     );
   }
@@ -658,25 +591,6 @@ export class DgaVisitComponent implements OnInit {
 
   // NAFATH
 
-  startAuth() {
-    // this.nafathService
-    //   .startNafathAuthentication(this.nationalId)
-    //   .subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         this.onAuthenticationSuccess();
-    //         break;
-    //       case 'CANCELLED':
-    //         this.onAuthenticationCancelled();
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         this.onAuthenticationFailure(status);
-    //         break;
-    //     }
-    //   });
-  }
 
   onAuthenticationSuccess() {
     // Handle successful authentication
@@ -868,13 +782,13 @@ export class DgaVisitComponent implements OnInit {
     });
   }
 
-  onComplaintSelection(selectedId: number) {    
-    const selectedComplaint = this.userComplaints.find(c => c.complaintId === selectedId);    
+  onComplaintSelection(selectedId: number) {
+    const selectedComplaint = this.userComplaints.find(c => c.complaintId === selectedId);
     if (selectedComplaint) {
-        this.form.patchValue({
-            complainRelatedAuthorityName: selectedComplaint.companyName,
-            complainRelatedAuthorityComplaintNumber: selectedComplaint.complaintNumber
-        });
+      this.form.patchValue({
+        complainRelatedAuthorityName: selectedComplaint.companyName,
+        complainRelatedAuthorityComplaintNumber: selectedComplaint.complaintNumber
+      });
     }
   }
 

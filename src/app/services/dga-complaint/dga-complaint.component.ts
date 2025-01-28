@@ -54,6 +54,7 @@ import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-d
 import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
@@ -73,6 +74,7 @@ import { exactLengthValidator } from '../../_shared/_forms/custom-validation/pho
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
+    DgaLoaderComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -234,7 +236,10 @@ export class DgaComplaintComponent implements OnInit {
 
   // In onSubmit method, update the validation section:
   async onSubmit() {
+    this.showLogo = true;
+    console.log("test load")
     if (this.form.valid) {
+
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
@@ -242,11 +247,11 @@ export class DgaComplaintComponent implements OnInit {
 
       // Convert string to number for comparison
       const authorityId = Number(complaint.relatedAuthorityName);
-      
+
       if (authorityId === CompanyName.Others) {
         delete complaint.relatedAuthorityComplaintNumber;
       }
-      
+
       try {
         // First check if complaint exists (for all authorities)
         if (complaint.relatedAuthorityComplaintNumber) {
@@ -267,13 +272,6 @@ export class DgaComplaintComponent implements OnInit {
                       : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً.`,
                     this.en === 'en' ? 'OK' : 'موافق'
                   );
-                  // this.sweetAlertService.warning(
-                  //   this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
-                  //   this.en === 'en'
-                  //     ? `A Complaint with number #${complaint.relatedAuthorityComplaintNumber} has already been escalated. Please check your existing complaints or contact support if you need assistance.`
-                  //     : `تم تصعيد شكوى رقم ${complaint.relatedAuthorityComplaintNumber}# مسبقاً. يرجى مراجعة الشكاوى المقدمة أو التواصل مع الدعم إذا كنت بحاجة إلى مساعدة.`,
-                  //   this.en === 'en' ? 'OK' : 'موافق'
-                  // );
                   return;
                 }
                 // Complaint doesn't exist, proceed with normal flow
@@ -308,11 +306,11 @@ export class DgaComplaintComponent implements OnInit {
       }
     }
   }
-  
+
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
     // Check if it's National Water Company
+    this.showLogo = true;
     if (authorityId === CompanyName.NWC) {
-      this.showLogo = true;
       this.complaintService
         .validateComplaint(
           complaint.relatedAuthorityComplaintNumber!,
@@ -373,6 +371,8 @@ export class DgaComplaintComponent implements OnInit {
           this.handleError(error);
         },
       });
+    this.showLogo = false;
+
   }
 
   private handleValidationError(error: any) {
@@ -395,7 +395,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'Complaint number or National ID is invalid'
+              'Complaint number or National ID is invalid'
               : 'رقم الشكوى أو رقم الهوية غير صحيح',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -416,7 +416,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
             this.en === 'en'
               ? errorResponse.detail ||
-                  'An error occurred while validating the complaint'
+              'An error occurred while validating the complaint'
               : 'حدث خطأ أثناء التحقق من الشكوى',
             this.en === 'en' ? 'OK' : 'موافق'
           );
@@ -453,15 +453,16 @@ export class DgaComplaintComponent implements OnInit {
         error: (err) => {
           this.complaint = null;
           this.sweetAlertService.error(
-            this.en === 'en' ? '' : '',
+            this.en === 'en' ? 'Complaint Not Found' : 'شكوى غير موجودة',
             this.en === 'en'
-              ? 'There is no complaint request'
-              : 'لا يوجد طلب شكوى',
+              ? 'We couldn\'t find the complaint you\'re looking for. Please verify and try again.'
+              : 'لم نتمكن من العثور على الشكوى التي تبحث عنها. يرجى التحقق والمحاولة مرة أخرى.',
 
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         },
       });
+
   }
   private submitRequest(complaint: CreateComplaintDTO) {
     this.complaintService

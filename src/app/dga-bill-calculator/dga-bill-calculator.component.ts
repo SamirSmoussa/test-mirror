@@ -14,6 +14,7 @@ import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-but
 import { ServiceBoxDetailComponent } from "../_shared/dga-components/service-box-detail/service-box-detail.component";
 import { DgaSlideServicesComponent } from "../_shared/dga-components/dga-slide-services/dga-slide-services.component";
 import { DgaSuggestionsComponent } from "../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 interface IBill {
   nameEn: any;
   nameAr: any;
@@ -27,7 +28,7 @@ interface IBill {
   templateUrl: './dga-bill-calculator.component.html',
   styleUrls: ['./dga-bill-calculator.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule,  DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DgaButtonComponent, ServiceBoxDetailComponent, DgaSlideServicesComponent, DgaSuggestionsComponent],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DgaButtonComponent, ServiceBoxDetailComponent, DgaSlideServicesComponent, DgaSuggestionsComponent, DgaLoaderComponent],
   animations: [
     trigger('inOutAnimation', [
       transition(':enter', [

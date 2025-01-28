@@ -28,27 +28,26 @@ import {
         [for]="label"
         class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
       >
+      <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
+
         {{ label }}
-        <span *ngIf="isRequired" class="text-error-main opacity-50 ms-1"
-          >*</span
-        >
+
       </label>
       <div
-        [attr.tabindex]="disabled ? -1 : 0"
-        #dropdownTrigger
-        [attr.tabindex]="0"
-        (click)="toggleDropdown()"
-        (keydown)="onKeyDown($event)"
+      [attr.tabindex]="disabled || !options?.length ? -1 : 0"
+  #dropdownTrigger
+  (click)="!disabled && options?.length && toggleDropdown()"
+  (keydown)="onKeyDown($event)"
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
           'text-gray-400': !selectedOption,
           'text-[#161616]': selectedOption,
-          'bg-gray-50': disabled,
-          'cursor-default': disabled,
-          'cursor-pointer': !disabled
+           'bg-gray-50': disabled || !options?.length,
+   'cursor-not-allowed': disabled || !options?.length,
+   'cursor-pointer': !disabled && options?.length
         }"
-        class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal  bg-white  disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
+        class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal disabled:bg-gray-500 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
       >
         <span class="border_dga" [ngClass]="isOpen ? 'active_dga' : ''"></span>
 
@@ -84,19 +83,26 @@ import {
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
           <ng-container *ngIf="filteredOptions.length > 0; else noData">
-            <li
-              *ngFor="let option of filteredOptions; let i = index"
-              (click)="selectOption(option)"
-              (mouseover)="highlightedIndex = i"
-              class="p-2 cursor-pointer"
-              [ngClass]="{
-                'bg-gray-300': option.value === selectedOption?.value,
-                'bg-gray-100':
-                  i === highlightedIndex && option.value !== selectedOption?.value
-              }"
-            >
-              {{ option.label }}
-            </li>
+          <li
+  *ngFor="let option of filteredOptions; let i = index"
+  (click)="!option.disabled && selectOption(option)"
+  (mouseover)="!option.disabled && (highlightedIndex = i)"
+  class="p-2"
+  [ngClass]="{
+    'cursor-pointer hover:bg-gray-100': !option.disabled,
+    'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
+    'bg-blue-50 text-blue-600': option.value === selectedOption?.value && !option.disabled,
+    'bg-gray-100': i === highlightedIndex && !option.disabled && option.value !== selectedOption?.value
+  }"
+>
+  <div class="flex items-center gap-4">
+    <span>{{ option.label }}</span>
+    <!-- Optional: Add disabled indicator -->
+    <span *ngIf="option.disabled" class="text-xs text-red-600">
+    ( {{ option.disabledMsg }} )
+    </span>
+  </div>
+</li>
           </ng-container>
           <ng-template #noData>
             <li class="p-4 text-center text-gray-500">
@@ -107,7 +113,7 @@ import {
       </div>
       <div
         *ngIf="control.touched && control.invalid"
-        class="text-error-main text-sm mt-1"
+        class="text-[#b52218] text-sm mt-1"
       >
         <div *ngIf="control.errors?.['required']">
           {{ label }} {{ en == 'en' ? 'is required' : 'مطلوب' }}
@@ -192,8 +198,8 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;

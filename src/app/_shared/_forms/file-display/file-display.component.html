@@ -1,0 +1,89 @@
+<div>
+  <ng-container *ngIf="displayMode === 'full'">
+    <label class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-1 flex items-center">
+      {{ label }}
+    </label>
+
+    <div
+      class=" flex flex-row items-center justify-between p-2 border bg-gray-100 hover:bg-gray-200 border-gray-300 rounded mt-2">
+      <div class="flex flex-col justify-start gap-1">
+        <div class="text-gray-600 flex gap-2 justify-center items-center truncate ">
+          <i class="fa-solid fa-circle-check text-[#1b8354] text-[24px]"></i>
+          <p>
+            {{ en == 'ar'
+            ? 'الملف: ' + (fileName | truncate : 18 )
+            : 'File: ' + (fileName | truncate : 18 )
+            }}
+          </p>
+
+          <small *ngIf="fileSize">
+            {{ (fileSize / 1024).toFixed(2) }} KB
+          </small>
+
+        </div>
+
+      </div>
+      <div class="flex flex-row gap-6 ">
+        <!-- <i class="fa-solid fa-eye text-[#161616] cursor-pointer" (click)="onView()"></i>
+        <i class="fa-solid fa-download text-[#161616] cursor-pointer" (click)="onDownload()"></i> -->
+        <i class="fa-solid fa-xmark text-[#161616] cursor-pointer" (click)="onDelete()"></i>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+  <ng-container *ngIf="displayMode === 'compact'">
+    <div class="flex gap-3">
+      <ng-container *ngTemplateOutlet="actionButtons"></ng-container>
+    </div>
+  </ng-container>
+
+  <ng-template #actionButtons>
+    <!-- Action buttons remain unchanged -->
+    <div class="relative group" *ngIf="isEditMode">
+      <svg (click)="onDelete()" width="46" height="46" viewBox="0 0 46 46" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="40" height="40" rx="20" fill="#F2F4F7" />
+        <rect x="3" y="3" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
+        <path d="M17 17L29 29" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
+        <path d="M29 17L17 29" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span
+        class="absolute bottom-full left-1/2 transform -translate-x-1/2 bg-white text-gray-700 text-xs rounded-md py-1 px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 whitespace-nowrap shadow-sm border border-gray-200 pointer-events-none">
+        {{ en === "en" ? "Delete File" : "حذف الملف" }}
+      </span>
+    </div>
+    <div class="relative group" *ngIf="canDownload">
+      <svg width="46" height="47" viewBox="0 0 46 47" fill="none" xmlns="http://www.w3.org/2000/svg"
+        (click)="onDownload()">
+        <rect x="3" y="3.5" width="40" height="40" rx="20" fill="#F2F4F7" />
+        <rect x="3" y="3.5" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
+        <path
+          d="M23.75 16.5C23.75 16.0858 23.4142 15.75 23 15.75C22.5858 15.75 22.25 16.0858 22.25 16.5H23.75ZM22.4697 29.0303C22.7626 29.3232 23.2374 29.3232 23.5303 29.0303L28.3033 24.2574C28.5962 23.9645 28.5962 23.4896 28.3033 23.1967C28.0104 22.9038 27.5355 22.9038 27.2426 23.1967L23 27.4393L18.7574 23.1967C18.4645 22.9038 17.9896 22.9038 17.6967 23.1967C17.4038 23.4896 17.4038 23.9645 17.6967 24.2574L22.4697 29.0303ZM22.25 16.5V28.5H23.75V16.5H22.25Z"
+          fill="#384250" />
+      </svg>
+      <span
+        class="absolute bottom-full left-1/2 transform -translate-x-1/2 bg-white text-gray-700 text-xs rounded-md py-1 px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 whitespace-nowrap shadow-sm border border-gray-200 pointer-events-none">
+        {{ en === "en" ? "Download File" : "تحميل الملف" }}
+      </span>
+    </div>
+    <div class="relative group" *ngIf="isPdfOrImage() && canPreview">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" (click)="onView()">
+        <rect x="3" y="3" width="40" height="40" rx="20" fill="#F2F4F7" />
+        <rect x="3" y="3" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M22.5 18.2188C20.6878 18.2188 19.2188 19.6878 19.2188 21.5C19.2188 23.3122 20.6878 24.7812 22.5 24.7812C24.3122 24.7812 25.7812 23.3122 25.7812 21.5C25.7812 19.6878 24.3122 18.2188 22.5 18.2188ZM20.5312 21.5C20.5312 20.4127 21.4127 19.5312 22.5 19.5312C23.5873 19.5312 24.4688 20.4127 24.4688 21.5C24.4688 22.5873 23.5873 23.4688 22.5 23.4688C21.4127 23.4688 20.5312 22.5873 20.5312 21.5Z"
+          fill="#384250" />
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M22.5 13.8438C18.5501 13.8438 15.8896 16.2099 14.3455 18.216L14.3176 18.2522C13.9684 18.7057 13.6468 19.1234 13.4286 19.6173C13.1949 20.1463 13.0938 20.7227 13.0938 21.5C13.0938 22.2773 13.1949 22.8537 13.4286 23.3827C13.6468 23.8766 13.9684 24.2943 14.3177 24.7478L14.3455 24.784C15.8896 26.7901 18.5501 29.1562 22.5 29.1562C26.4499 29.1562 29.1104 26.7901 30.6545 24.784L30.6823 24.7478C31.0316 24.2943 31.3532 23.8766 31.5714 23.3827C31.8051 22.8537 31.9062 22.2773 31.9062 21.5C31.9062 20.7227 31.8051 20.1463 31.5714 19.6173C31.3532 19.1234 31.0316 18.7057 30.6823 18.2522L30.6545 18.216C29.1104 16.2099 26.4499 13.8438 22.5 13.8438ZM15.3856 19.0166C16.8113 17.1643 19.1316 15.1562 22.5 15.1562C25.8684 15.1562 28.1887 17.1643 29.6144 19.0166C29.9982 19.5151 30.223 19.813 30.3708 20.1477C30.509 20.4605 30.5938 20.8428 30.5938 21.5C30.5938 22.1572 30.509 22.5395 30.3708 22.8523C30.223 23.187 29.9982 23.4849 29.6144 23.9834C28.1887 25.8357 25.8684 27.8438 22.5 27.8438C19.1316 27.8438 16.8113 25.8357 15.3856 23.9834C15.0018 23.4849 14.777 23.187 14.6292 22.8523C14.491 22.5395 14.4062 22.1572 14.4062 21.5C14.4062 20.8428 14.491 20.4605 14.6292 20.1477C14.777 19.8131 15.0018 19.5151 15.3856 19.0166Z"
+          fill="#384250" />
+      </svg>
+      <span
+        class="absolute bottom-full left-1/2 transform -translate-x-1/2 bg-white text-gray-700 text-xs rounded-md py-1 px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 whitespace-nowrap shadow-sm border border-gray-200 pointer-events-none">
+        {{ en === "en" ? "View File" : "عرض الملف" }}
+      </span>
+    </div>
+  </ng-template>
+</div>

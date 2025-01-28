@@ -9,7 +9,8 @@ export const environment = {
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 
   //Search
-  indexUrl: 'https://swaprd.atit.sa', // Update with local URL in the future
+  // indexUrl: 'https://swaprd.atit.sa', // Update with local URL in the future
+  indexUrl: 'https://www.swa.gov.sa',
   searchUrl: 'https://www.swa.gov.sa',
   // indexUrl: 'http://localhost:4200',
   // searchUrl:'http://localhost:4200',

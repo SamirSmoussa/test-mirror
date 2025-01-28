@@ -53,7 +53,7 @@
         <ng-container *ngFor="let value of values; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
             class="bg-white flex gap-6 flex-col items-center justify-center">
-            <img [src]="value.icon" [alt]="value.en" class="w-[43px]">
+            <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
             <h3 class="text-[24px] xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
               {{language === "ar" ? value.ar : value.en}}
             </h3>
@@ -76,7 +76,7 @@
         <ng-container *ngFor="let value of strategicDirections; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
             class="bg-white flex gap-6 flex-col items-center justify-center">
-            <img [src]="value.icon" [alt]="value.en" class="w-[43px]">
+            <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
             <h3 class="text-[24px] xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
               {{language === "ar" ? value.ar : value.en}}
             </h3>

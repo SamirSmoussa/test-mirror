@@ -1,5 +1,9 @@
-<div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
 </div>
 
 
@@ -12,7 +16,7 @@
       </div>
 
       <div *ngIf="!showLogo" class="w-full lg:col-span-8 ">
-        <app-dga-breadcrumb [textColor]="'text-[var(--dga-green-text-color)]'" [previousRoutes]="previousRoutes"
+        <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
           [language]="language" [pageName]="pageName">
         </app-dga-breadcrumb>
         <div class="flex  w-full gap-y-4 justify-between flex-wrap my-7 ">

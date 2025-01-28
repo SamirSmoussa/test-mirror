@@ -4,7 +4,7 @@
       {{ route.title[language] }}
     </a>
     <ng-template #routeWithoutLink>
-      <span class="text-[14px] ">
+      <span class="text-[14px]" [ngClass]="noLink">
         {{ route.title[language] }}
       </span>
     </ng-template>
@@ -15,5 +15,5 @@
     </span>
   </ng-container>
 
-  <span class="text-[14px]">{{ pageName[language] }} </span>
+  <span class="text-[14px]" [ngClass]="noLink">{{ pageName[language] }} </span>
 </div>

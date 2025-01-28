@@ -1,7 +1,11 @@
 <!--Loading-->
-<div *ngIf="showLogo" [@fadeAnimation]
+<!-- <div *ngIf="showLogo" [@fadeAnimation]
   class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
 </div>
 
 
@@ -33,7 +37,9 @@
             <app-text-input-modern-2 [formControl]="$any(form.get('id'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="language === 'en' ?
+              'Please enter a valid 10-digit National ID/Iqama number' :
+              'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'">
             </app-text-input-modern-2>
 
             <!-- Document Number -->
@@ -85,7 +91,7 @@
 
 
         </div>
-        <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+        <div class="px-5 md:px-12 mt-4">
 
           <!-- Agreement and Certification -->
           <div class="flex flex-col gap-5 lg:col-span-2">
@@ -102,7 +108,8 @@
             : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
         "></app-checkbox-input> -->
           </div>
-          <button type="submit" [disabled]="form.invalid" class="  text-white btn bg-black btn-md w-full">
+          <button type="submit" [disabled]="form.invalid"
+            class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Inquiry" : "استعلام" }}
           </button>
         </div>

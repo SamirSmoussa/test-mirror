@@ -1,7 +1,11 @@
 <!--Loading-->
-<div *ngIf="showLogo" [@fadeAnimation]
+<!-- <div *ngIf="showLogo" [@fadeAnimation]
   class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
 </div>
 
 
@@ -15,39 +19,6 @@
 
     <!-- Main -->
     <div class="">
-      <!-- <div class="flex flex-col gap-5 mb-10 px-5 md:px-12">
-        <h5 class="text-[#1B8354] font-bold text-[18px] text-center">
-          {{ en === "en" ? "President's Office" : "مكتب معالي رئيس الهيئة السعودية للمياه" }}
-        </h5>
-        <h1 class="text-gray-900 font-bold text-[30px] text-center">
-          {{ en === "en" ? "Contact Us" : "تواصل معنا" }}
-        </h1>
-        <p class="text-gray-600 font-normal text-[16px] text-center leading-8">
-          {{
-          en === "en"
-          ? "Communication is the cornerstone of our work, and we are constantly striving to improve the quality of our
-          communication channels with water sector beneficiaries. To enhance this communication, the service to request
-          an
-          appointment with the President of the Saudi Water Authority has been made available, ensuring that your
-          inquiries and suggestions are received directly."
-          : "التواصل هو ركيزة أعمالنا، ونسعى دائمًا إلى الارتقاء بجودة آليات التواصل مع المستفيدين في قطاع المياه،
-          ولتعزيز
-          التواصل، تم إتاحة خدمة مقابلة معالي رئيس الهيئة السعودية للمياه، حرصًا على تلقي استفساراتكم واقتراحاتكم بشكل
-          مباشر."
-          }}
-        </p>
-        <p class="text-gray-600 font-normal text-xl text-center leading-8">
-          {{
-          en === "en"
-          ? "To request an appointment with the President, please fill out the form below, and you will be contacted
-          soon."
-          : ""
-          }}
-        </p>
-      </div>
-
-      <hr class="lg:col-span-2" /> -->
-
       <!-- Request Type -->
       <div class="flex justify-center w-full my-6 p-4 ">
         <app-dga-toggle-button-group [options]="requestTypeOptions"
@@ -76,14 +47,19 @@
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
             [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
             [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-            [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+            [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="language === 'en' ?
+            'Please enter a valid 10-digit National ID/Iqama number' :
+            'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'">
           </app-text-input-modern-2>
 
           <!-- Phone Number -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
             [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
             [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)">
+            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
+            [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'" [customErrorMsg]="language === 'en' ?
+            'Please enter a valid Saudi mobile number' :
+            'يرجى إدخال رقم جوال سعودي صحيح'">
           </app-text-input-modern-2>
 
           <!-- Province -->
@@ -92,55 +68,11 @@
           </app-dropdown-input>
 
           <!-- City -->
-          <app-dropdown-input formControlName="beneficiaryCity" [label]="en == 'en' ? 'City' : 'المدينة'"
-            [options]="cities" [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
+          <app-dropdown-input *ngIf="form.get('beneficiaryRegion')?.value" formControlName="beneficiaryCity"
+            [label]="en == 'en' ? 'City' : 'المدينة'" [options]="cities"
+            [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
           </app-dropdown-input>
 
-          <!-- On onBehalf ? -->
-          <!-- <app-checkbox-input
-      class="lg:col-span-2"
-      formControlName="onBehalf"
-      [label]="
-        en == 'en'
-          ? 'Is the request being submitted on behalf of another person?'
-          : 'هل يتم تقديم الطلب نيابة عن شخص آخر؟'
-      "
-      [isRequired]="false"
-    ></app-checkbox-input> -->
-
-          <!-- Primary Identity Number  -->
-          <!-- <app-text-input-modern-2
-      *ngIf="form.get('onBehalf')?.value === true"
-      [formControl]="$any(form.get('onBehalfIdentityNumber'))"
-      [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية الأساسي'"
-      [isRequired]="form.get('onBehalf')?.value === true"
-      [placeholder]="
-        en == 'en'
-          ? 'Enter primary identity number'
-          : 'أدخل رقم الهوية الأساسي'
-      "
-      [exactLength]="10"
-      [isNumericOnly]="true"
-      (input)="onBehalIdNumberInput($event)"
-    >
-    </app-text-input-modern-2> -->
-
-          <!-- Primary Mobile Number  -->
-          <!-- <app-text-input-modern-2
-      *ngIf="form.get('onBehalf')?.value === true"
-      [formControl]="$any(form.get('onBehalfMobileNumber'))"
-      [type]="'tel'"
-      [label]="en == 'en' ? 'Primary Mobile Number' : 'رقم الجوال الأساسي'"
-      [isRequired]="form.get('onBehalf')?.value === true"
-      [placeholder]="
-        en == 'en' ? 'Enter primary mobile number' : 'أدخل رقم الجوال الأساسي'
-      "
-      [startsWith]="'05'"
-      [exactLength]="10"
-      [isNumericOnly]="true"
-      (input)="onBehalNumberInput($event)"
-    >
-    </app-text-input-modern-2> -->
 
 
           <div class=" lg:col-span-2 text-center mt-10">
@@ -157,37 +89,25 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
           <!-- Complaint Number Dropdown -->
-          <app-dropdown-input *ngIf="requestType == 'Complaint'"
-            class="lg:col-span-2 "
-            formControlName="complaintId"
-            [label]="en == 'en' ? 'Select Complaint' : 'اختر الشكوى'"
-            [options]="userComplaintsOptions"
-            [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
-            [isRequired]="true"
+          <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
+            [label]="en == 'en' ? 'Select Complaint' : 'اختر الشكوى'" [options]="userComplaintsOptions"
+            [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'" [isRequired]="true"
             (ngModelChange)="onComplaintSelection($event)">
           </app-dropdown-input>
 
           <!-- Related Authority Name -->
           <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
-            [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" 
-            [options]="companies"
-            [placeholder]="en == 'en' ? 'Related authority' : 'الجهة ذات الصلة'"
-            [isDisabled]="true"
+            [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies"
+            [placeholder]="en == 'en' ? 'Related authority' : 'الجهة ذات الصلة'" [isDisabled]="true"
             (ngModelChange)="whenChoiceNationalWaterCompany($event)">
           </app-dropdown-input>
 
-          <app-text-input-modern-2 
-              *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
-              [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" 
-              [isNumericOnly]="true"
-              [label]="en == 'en' ? 'Complaint Reference Number' : 'الرقم المرجعي للشكوى'"
-              [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'"
-              [isDisabled]="true"
-              [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" 
-              [maxLength]="maxLength" 
-              [minLength]="minLength"
-              [exactLength]="excaxt"
-          >
+          <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
+            [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
+            [label]="en == 'en' ? 'Complaint Reference Number' : 'الرقم المرجعي للشكوى'"
+            [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'" [isDisabled]="true"
+            [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength"
+            [exactLength]="excaxt">
           </app-text-input-modern-2>
 
           <!-- Has Met Relevant Party -->
@@ -281,7 +201,7 @@
 
         <hr class="lg:col-span-2" />
 
-        <div class="px-5 md:px-12 flex flex-col gap-4 mt-4">
+        <div class="px-5 md:px-12 mt-4">
 
           <!-- Agreement and Certification -->
           <div class="flex flex-col gap-5 lg:col-span-2">
@@ -304,10 +224,10 @@
 
             <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
               [ngModelOptions]="{ standalone: true }" [label]="
-          en == 'en'
-            ? 'I confirm all data are accurate'
-            : 'أؤكد أن جميع البيانات دقيقة'
-        " [isRequiredTrue]="false" [customErrorMessage]="
+              en == 'en'
+                      ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                      : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+                      " [isRequiredTrue]="false" [customErrorMessage]="
           en == 'en'
             ? 'You must confirm that all data is accurate'
             : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
@@ -315,7 +235,7 @@
           </div>
           <button (mouseenter)="check()" type="submit"
             [disabled]="form.invalid || agreementChecked || !dataAccuracyChecked"
-            class="  text-white btn bg-black btn-md w-full">
+            class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
           </button>
         </div>
