@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { sharedImports } from '../../shared-imports/shared-imports.component';
 import { TextInputModernComponent2 } from '../../_forms/text-input-modern2/text-input-modern.component2';
 import { IAddressNew } from '../../_models/IAddress.interface';
 
 @Component({
   selector: 'app-address-details',
   standalone: true,
-  imports: [sharedImports, FormsModule, ReactiveFormsModule, TextInputModernComponent2],
+  imports: [FormsModule, ReactiveFormsModule, TextInputModernComponent2],
   templateUrl: './address-details.component.html',
   styleUrl: './address-details.component.scss',
 })
