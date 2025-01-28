@@ -45,6 +45,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isRequired: boolean = false;
 
   @Input() isDisabled = false;
+  @Input() Disabled = false;
   @Input() isBirthDate = false;
   @Input() startsWith: string | string[] | null = null;
   @Input() exactLength: number | null = null;
@@ -66,6 +67,13 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['isRequired'] || changes['maxValue'] || changes['minValue']) {
       this.updateValidators();
+    }
+    if (changes['Disabled']) {
+      if (this.Disabled) {
+        this.control.disable();
+      } else {
+        this.control.enable();
+      }
     }
   }
 
