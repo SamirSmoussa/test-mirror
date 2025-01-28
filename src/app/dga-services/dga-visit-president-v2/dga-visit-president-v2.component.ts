@@ -782,26 +782,6 @@ export class DgaVisitV2Component implements OnInit {
       next: (res: any) => {
         // Store raw complaints first
         let data = res;
-        data.data.push({
-          id: 1,
-          title: "Test Complaint 1",
-          creationDate: new Date(new Date().setDate(new Date().getDate() - 40)).toISOString(), // 40 days ago (enabled)
-        },
-          {
-            id: 2,
-            title: "Test Complaint 2",
-            creationDate: new Date(new Date().setDate(new Date().getDate() - 20)).toISOString(), // 20 days ago (disabled)
-          },
-          {
-            id: 3,
-            title: "Test Complaint 3",
-            creationDate: new Date(new Date().setDate(new Date().getDate() - 31)).toISOString(), // 31 days ago (enabled)
-          },
-          {
-            id: 4,
-            title: "Test Complaint 4",
-            creationDate: new Date(new Date().setDate(new Date().getDate() - 15)).toISOString(), // 15 days ago (disabled)
-          })
         this.complaintList = data.data.map((item: any) => {
           let complaintDate = new Date(item.creationDate);
           let now = new Date();
