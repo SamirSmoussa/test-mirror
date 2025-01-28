@@ -111,6 +111,13 @@ export class CitizensViolationReportsService {
       if (value !== null && value !== undefined) {
         if (value instanceof File) {
           formData.append(key, value);
+        } else if (key == 'violationAddressDetails') {
+          // Handle violator and property objects
+          Object.keys(value).forEach((field) => {
+            if (value[field] !== null && value[field] !== undefined) {
+              formData.append(`${key}.${field}`, value[field]);
+            }
+          });
         } else {
           formData.append(key, value.toString());
         }
