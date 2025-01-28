@@ -19,7 +19,7 @@ import {
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { debounceTime, distinctUntilChanged, filter, map, merge, Subject, take, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, finalize, map, merge, Subject, take, takeUntil } from 'rxjs';
 import { validators } from 'sitemap';
 import { VisitPresidentRequest } from '../../../../src/app/_shared/_models/visit-president-request';
 import { CompaniesService } from '../../../../src/app/_shared/_services/companies.service';
@@ -291,6 +291,7 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   onSubmit() {
+    this.showLogo = true;
     if (this.form.valid) {
       if (this.requestType == 'Suggestion') {
         this.form.get('requestType')?.patchValue('Suggestion');
@@ -343,37 +344,33 @@ export class DgaVisitV2Component implements OnInit {
       const visitPresidentRequest: VisitPresidentRequest = {
         ...this.form.value,
       };
-
-
       // Nafath verification
       this.showLogo = true;
       this.nafathService
         .startNafathAuthentication(IdentityNumber)
-        .pipe(take(1))
-        .subscribe((status) => {
+        .pipe(
+          take(1), // Take only the first emission and then complete
+          finalize(() => {
+            this.showLogo = false;
+          })
+        ).subscribe((status) => {
           switch (status) {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
               this.submitRequest(visitPresidentRequest); // hide for testing
-              this.showLogo = false;
-
               break;
             case 'CANCELLED':
               console.log('2 ---');
               this.onAuthenticationCancelled();
-              this.showLogo = false;
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
               console.log("kjhgfghjk")
               this.onAuthenticationFailure(status);
-              this.showLogo = false;
               break;
 
             default:
-              this.showLogo = false;
-              // this.onAuthenticationFailure(status);
               console.log('4 ---');
               break;
           }
@@ -383,8 +380,6 @@ export class DgaVisitV2Component implements OnInit {
 
       // this.showLogo = false;
     }
-    this.showLogo = false;
-
   }
 
   private submitRequest(visitPresidentRequest: VisitPresidentRequest) {
@@ -773,18 +768,17 @@ export class DgaVisitV2Component implements OnInit {
   complaintList: { value: string; label: string, creationDate: string, disabledMsg: string }[] = [];
 
   handleCheck() {
-    if (this.form.get('beneficiaryIdentityNumber')?.value.length === 10 && this.form.get('beneficiaryMobileNumber')?.value.length === 10) {
+    if (this.form.get('beneficiaryIdentityNumber')?.value.length === 10) {
       this.idInputSubject.next(this.form.get('beneficiaryIdentityNumber')?.value);
-      this.phoneInputSubject.next(this.form.get('beneficiaryMobileNumber')?.value);
-      this.fetchUserComplaints(this.form.get('beneficiaryMobileNumber')?.value, this.form.get('beneficiaryIdentityNumber')?.value);
+      this.fetchUserComplaints(this.form.get('beneficiaryIdentityNumber')?.value);
     } else {
       // Clear complaints list if ID is not complete
       this.complaintList = [];
     }
   }
 
-  private fetchUserComplaints(mobile: any, id: any) {
-    this.escalationsService.getByIdAndPhone(mobile, id).subscribe({
+  private fetchUserComplaints(id: any) {
+    this.escalationsService.getByNID(id).subscribe({
       next: (res: any) => {
         // Store raw complaints first
         let data = res;
@@ -809,6 +803,7 @@ export class DgaVisitV2Component implements OnInit {
       },
       error: (error) => {
         this.complaintList = [];
+
         console.error('Error fetching complaints:', error);
       },
     });
