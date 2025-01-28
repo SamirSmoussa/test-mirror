@@ -10,7 +10,6 @@ cd dist/
 node proxy-server.js
 
 
-
 To Test RTL AR Language add the following to Angular.json
  "architect": {
         "build": {
