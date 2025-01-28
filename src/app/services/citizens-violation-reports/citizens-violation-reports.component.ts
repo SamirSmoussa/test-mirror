@@ -43,7 +43,11 @@ import {
   ICitizensViolationReport,
   SubmitReportDTO,
 } from '../../_shared/_models/ICitizensViolationReport.interface';
-import { IAddressNew, ILocation, ILocationAddress } from '../../_shared/_models/IAddress.interface';
+import {
+  IAddressNew,
+  ILocation,
+  ILocationAddress,
+} from '../../_shared/_models/IAddress.interface';
 import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
@@ -69,7 +73,7 @@ import { AddressDetailsComponent } from '../../_shared/components/address-detail
     ReplaceCommasWithHyphensPipe,
     LocationSelectionComponent,
     DgaLoaderComponent,
-    AddressDetailsComponent
+    AddressDetailsComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -116,8 +120,6 @@ export class CitizensViolationReportsComponent implements OnInit {
   inquiryForm: FormGroup;
   types: { value: string; label: string }[] = [];
   leakAmount: { value: string; label: string }[] = [];
-
-
 
   statuses: any[] = [];
   isInquiry: boolean = false;
@@ -210,6 +212,42 @@ export class CitizensViolationReportsComponent implements OnInit {
       this.isSending = true;
       const report: SubmitReportDTO = {
         ...this.form.value,
+        violationAddressDetails: {
+          iSO3166_2_lvl4: this.locationData?.addressEn.iSO3166_2_lvl4,
+          country_code: this.locationData?.addressEn.country_code,
+          postcode: this.locationData?.addressEn.postcode,
+
+          // English fields
+          cityEn: this.locationData?.addressEn.city,
+          countryEn: this.locationData?.addressEn.country,
+          provinceEn: this.locationData?.addressEn.province,
+          roadEn: this.locationData?.addressEn.road,
+          stateEn: this.locationData?.addressEn.state,
+          suburbEn: this.locationData?.addressEn.suburb,
+          residentialEn: this.locationData?.addressEn.residential,
+          municipalityEn: this.locationData?.addressEn.municipality,
+          industrialEn: this.locationData?.addressEn.industrial,
+          neighbourhoodEn: this.locationData?.addressEn.neighbourhood,
+          fullAddressTextEn: this.locationData?.addressEn.fullAddressText,
+
+          // Arabic fields
+          cityAr: this.locationData?.addressAr.city,
+          countryAr: this.locationData?.addressAr.country,
+          provinceAr: this.locationData?.addressAr.province,
+          roadAr: this.locationData?.addressAr.road,
+          stateAr: this.locationData?.addressAr.state,
+          suburbAr: this.locationData?.addressAr.suburb,
+          residentialAr: this.locationData?.addressAr.residential,
+          municipalityAr: this.locationData?.addressAr.municipality,
+          industrialAr: this.locationData?.addressAr.industrial,
+          neighbourhoodAr: this.locationData?.addressAr.neighbourhood,
+          fullAddressTextAr: this.locationData?.addressAr.fullAddressText,
+
+          // Common fields
+          latitude: this.form.value.latitude,
+          longitude: this.form.value.longitude,
+          locationDescription: this.form.value.locationDescription,
+        },
       };
       // Nafath verification
       this.nafathService
@@ -310,7 +348,6 @@ export class CitizensViolationReportsComponent implements OnInit {
         },
         error: (err) => {
           this.handleError(err);
-
         },
       });
   }
@@ -401,38 +438,41 @@ export class CitizensViolationReportsComponent implements OnInit {
     // You can emit an event or call a parent component method here
   }
 
+  // map
+  openMapModal() {
+    this.map.openMapModal();
+  }
+  getLocationDescription(value: string) {
+    this.form.patchValue({
+      locationDescription: value,
+    });
+  }
+  onLocationChange(locationData: ILocationAddress) {
+    if (!locationData) return;
 
- // map
- openMapModal() {
-  this.map.openMapModal();
-}
- getLocationDescription(value: string) {
-  this.form.patchValue({
-    locationDescription: value,
-  });
-}
-onLocationChange(locationData: ILocationAddress) {
-  if (!locationData) return;
+    this.locationData = locationData;
+    this.selectedLocation = {
+      lat: this.locationData.latitude,
+      lng: this.locationData.longitude,
+    };
 
-  this.locationData = locationData;
-  this.selectedLocation = { lat: this.locationData.latitude, lng: this.locationData.longitude };
+    this.localizedAddress =
+      this.en === 'en' ? locationData.addressEn : locationData.addressAr;
+    this.form.patchValue({
+      latitude: locationData.latitude,
+      longitude: locationData.longitude,
+      country: this.localizedAddress?.country || ' - ',
+      state: this.localizedAddress?.state || ' - ',
+      province: this.localizedAddress?.province || ' - ',
+      city: this.localizedAddress?.city || ' - ',
+      municipality: this.localizedAddress?.municipality || ' - ',
+      neighbourhood: this.localizedAddress?.neighbourhood || ' - ',
+      road: this.localizedAddress?.road || ' - ',
+      postcode: this.localizedAddress?.postcode || ' - ',
+    });
 
-  this.localizedAddress = this.en === 'en' ? locationData.addressEn : locationData.addressAr;
-  this.form.patchValue({
-    latitude: locationData.latitude,
-    longitude: locationData.longitude,
-    country: this.localizedAddress?.country || ' - ',
-    state: this.localizedAddress?.state || ' - ',
-    province: this.localizedAddress?.province || ' - ',
-    city: this.localizedAddress?.city || ' - ',
-    municipality: this.localizedAddress?.municipality || ' - ',
-    neighbourhood: this.localizedAddress?.neighbourhood || ' - ',
-    road: this.localizedAddress?.road || ' - ',
-    postcode: this.localizedAddress?.postcode || ' - ',
-  });
-
-  this.form.markAsDirty();
-}
+    this.form.markAsDirty();
+  }
 
   setMetaTags() {
     const title =
