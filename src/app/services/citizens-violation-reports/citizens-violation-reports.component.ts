@@ -43,10 +43,11 @@ import {
   ICitizensViolationReport,
   SubmitReportDTO,
 } from '../../_shared/_models/ICitizensViolationReport.interface';
-import { ILocation } from '../../_shared/_models/IAddress.interface';
+import { IAddressNew, ILocation, ILocationAddress } from '../../_shared/_models/IAddress.interface';
 import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
+import { AddressDetailsComponent } from '../../_shared/components/address-details/address-details.component';
 
 @Component({
   selector: 'app-citizens-violation-reports',
@@ -67,7 +68,8 @@ import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
     LocationSelectionComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
+    AddressDetailsComponent
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -123,8 +125,9 @@ export class CitizensViolationReportsComponent implements OnInit {
 
   // map
   selectedLocation: { lat: number; lng: number } | null = null;
+  localizedAddress: IAddressNew | null = null;
   locationTouched: boolean = false;
-  locationData: ILocation | null = null;
+  locationData: ILocationAddress | null = null;
 
   @ViewChild(LocationSelectionComponent) map!: LocationSelectionComponent;
 
@@ -399,33 +402,37 @@ export class CitizensViolationReportsComponent implements OnInit {
   }
 
 
-  openMapModal() {
-    this.map.openMapModal();
-  }
-  onLocationChange(locationData: ILocation) {
-    this.locationData = locationData;
-    this.selectedLocation = {
-      lat: locationData.latitude,
-      lng: locationData.longitude,
-    };
-    this.form.patchValue({
-      latitude: locationData.latitude,
-      longitude: locationData.longitude,
-      province:
-        locationData?.address.state || locationData?.address.province || ' - ',
-      city:
-        locationData?.address.city || locationData?.address.province || ' - ',
-      suburb:
-        locationData?.address.neighbourhood ||
-        locationData?.address.suburb ||
-        locationData?.address.municipality ||
-        ' - ',
-      road: locationData?.address.road || ' - ',
-      postcode: locationData?.address.postcode || ' - ',
-    });
-    this.isInquiry && (this.isLoading = false);
-    this.form.markAsDirty();
-  }
+ // map
+ openMapModal() {
+  this.map.openMapModal();
+}
+ getLocationDescription(value: string) {
+  this.form.patchValue({
+    locationDescription: value,
+  });
+}
+onLocationChange(locationData: ILocationAddress) {
+  if (!locationData) return;
+
+  this.locationData = locationData;
+  this.selectedLocation = { lat: this.locationData.latitude, lng: this.locationData.longitude };
+
+  this.localizedAddress = this.en === 'en' ? locationData.addressEn : locationData.addressAr;
+  this.form.patchValue({
+    latitude: locationData.latitude,
+    longitude: locationData.longitude,
+    country: this.localizedAddress?.country || ' - ',
+    state: this.localizedAddress?.state || ' - ',
+    province: this.localizedAddress?.province || ' - ',
+    city: this.localizedAddress?.city || ' - ',
+    municipality: this.localizedAddress?.municipality || ' - ',
+    neighbourhood: this.localizedAddress?.neighbourhood || ' - ',
+    road: this.localizedAddress?.road || ' - ',
+    postcode: this.localizedAddress?.postcode || ' - ',
+  });
+
+  this.form.markAsDirty();
+}
 
   setMetaTags() {
     const title =
