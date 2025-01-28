@@ -47,7 +47,7 @@ export class OpenDataService {
 
   getAll(): Observable<any> {
     return this.http
-      .get(`${this.apiUrl}OpenData/all-resources`)
+      .get(`${this.apiUrl}opendata/all-resources`)
       .pipe(catchError(this.handleError));
   }
   getEntityTypeById(id: string): EntityType | undefined {

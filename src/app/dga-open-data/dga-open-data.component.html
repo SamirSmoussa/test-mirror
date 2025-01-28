@@ -23,7 +23,7 @@
       <!-- Sort Dropdown -->
       <div class="w-full sm:w-auto xl:min-w-[300px] mb-2">
         <app-dropdown-input [formControl]="$any(filter.get('dataType'))" [options]="dataType"
-          (click)="sendDatasetId('ll')" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
+          (selectionChange)="sendDatasetId($event)" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
         </app-dropdown-input>
       </div>
 

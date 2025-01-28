@@ -31,6 +31,7 @@ import {
 } from '@angular/animations';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { finalize, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -112,6 +113,7 @@ export class DgaOpenDataComponent implements OnInit {
     en: 'Saudi Water Authority, SWA, Vision, 2030, Open data',
     ar: 'البيانات المفتوحة ,الهيئة السعودية للمياه, SWA, الرؤية, '
   };
+  private destroy$ = new Subject<void>();
 
   constructor(
     private readonly opendataservice: OpenDataService,
@@ -122,78 +124,118 @@ export class DgaOpenDataComponent implements OnInit {
 
   ngOnInit(): void {
     this.getOrganization();
+
+    // Optional: Listen for filter changes
+    this.filter.get('dataType')?.valueChanges
+      .pipe(
+        takeUntil(this.destroy$)  // Don't forget to implement OnDestroy
+      )
+      .subscribe(value => {
+        if (value) this.sendDatasetId(value);
+      });
     this.metaService.setMetaTags(
       this.title,
       this.description,
       this.keywords,
       this.language
     );
-    this.opendataservice.getAll().subscribe({
-      next: (res) => {
-        console.log(res)
-      },
-      error: (err) => {
-        console.log(err)
-      }
-    })
+
   }
 
   navigateTo(link: ILink) {
     this.router.navigate([link.path], { fragment: link.fragment });
   }
 
+
   calculateTotalPages() {
     const totalItems = this.dataset[0]?.resources.length || 0;
     this.totalPages = Math.ceil(totalItems / this.itemsPerPage);
   }
+
+  allData() {
+    this.showLogo = true
+    this.opendataservice.getAll()
+      .subscribe({
+        next: (res) => {
+          const allData = res.resources.map((data: any) => data.resources);
+          this.filteredList = allData.reduce((acc: any[], curr: any[]) => {
+            if (curr[0]) acc.push(curr[0]);
+            if (curr[1]) acc.push(curr[1]);
+            return acc;
+          }, []);
+
+          this.originalList = [...this.filteredList];
+          this.total = this.filteredList.length;
+          this.showLogo = false
+
+        },
+        error: (err) => {
+          console.error('Error fetching all data:', err);
+          this.showLogo = false
+
+          // Handle error - maybe show a toast
+        }
+      });
+  }
+
   getOrganization() {
     this.showLogo = true;
+    this.opendataservice.getOrganization()
+      .pipe(
+        finalize(() => this.showLogo = false)
+      )
+      .subscribe({
+        next: (response) => {
+          this.organization = response;
 
-    this.opendataservice.getOrganization().subscribe({
-      next: (response) => {
-        this.organization = response;
-        this.showLogo = false;
+          this.dataType = [
+            // Add "All" option
+            { value: '0', label: this.en === 'ar' ? 'الكل' : 'All' },
+            // Map other options
+            ...this.organization.datasets.map((d: any) => ({
+              value: d.id,
+              label: this.en === 'ar' ? d.titleAr : d.titleEn,
+            }))
+          ];
 
-        this.organization.datasets.map((d: any) => {
-          this.dataType.push({
-            value: d.id,
-            label: this.en === 'ar' ? d.titleAr : d.titleEn,
-          });
-        });
-        this.filter = this.fb.group({
-          dataType: [this.organization.datasets[0].id],
-        });
-        this.sendDatasetId(this.organization.datasets[0].id);
-      },
-      error: (error) => {
-        this.showLogo = false;
-      },
-    });
+          // Initialize with first dataset
+          this.filter.patchValue({ dataType: this.dataType[0].value });
+          this.sendDatasetId('0');
+        },
+        error: (error) => {
+          console.error('Error fetching organization:', error);
+          // Handle error - maybe show a toast
+        }
+      });
   }
 
   sendDatasetId(id: any) {
-    const sortOrder = this.filter.value.dataType;
+    console.log(id)
+    if (!id || this.selectedDatasetId === id) return;
 
-    // If selectedOrder is already applied or is null, set selectedOrder
-    if (this.selectedDatasetId === sortOrder) return;
-    this.selectedDatasetId = sortOrder;
+    this.selectedDatasetId = id;
     this.showLogo = true;
 
-    if (
-      this.selectedDatasetId !== null &&
-      this.selectedDatasetId !== undefined
-    ) {
-      this.opendataservice.getDataset(this.selectedDatasetId).subscribe({
-        next: (response) => {
-          this.dataset = response;
-          this.filteredList = response.resources;
-          this.total = this.filteredList.length;
-          this.showLogo = false;
-        },
-        error: (error) => {
-          this.showLogo = false;
-        },
-      });
+    if (id === '0') {
+      this.allData();
+    } else {
+
+      this.opendataservice.getDataset(id)
+        .pipe(
+          finalize(() => this.showLogo = false)
+        )
+        .subscribe({
+          next: (response) => {
+            this.dataset = response;
+            this.filteredList = response.resources;
+            this.originalList = [...this.filteredList];
+            this.total = this.filteredList.length;
+          },
+          error: (error) => {
+            console.error('Error fetching dataset:', error);
+            // Handle error - maybe show a toast
+          }
+        });
     }
   }
 
@@ -202,18 +244,22 @@ export class DgaOpenDataComponent implements OnInit {
     // window.open(downloadUrl, '_blank');
     this.opendataservice.downloadFile(downloadUrl);
   }
-
+  originalList: any[] = []
   search(event: any) {
-    let datasetText = event.target.value;
-    if (!!datasetText) {
-      this.filteredList = this.dataset.resources.filter((w: any) =>
-        this.en == 'en'
-          ? w.descriptionEn.toLowerCase().includes(datasetText)
-          : w.descriptionAr.toLowerCase().includes(datasetText)
-      );
-    } else {
-      this.filteredList = this.dataset.resources;
+    const searchText = event.target.value?.toLowerCase().trim();
+
+    if (!searchText) {
+      this.filteredList = [...this.originalList];
+      return;
     }
+
+    this.filteredList = this.originalList.filter((item: any) => {
+      const description = this.en === 'en'
+        ? item.descriptionEn?.toLowerCase()
+        : item.descriptionAr?.toLowerCase();
+
+      return description?.includes(searchText);
+    });
   }
 
   rate(star: number): void {
