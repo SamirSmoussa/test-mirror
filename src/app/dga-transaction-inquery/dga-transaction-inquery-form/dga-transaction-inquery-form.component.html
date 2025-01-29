@@ -21,7 +21,7 @@
     <div class="">
 
       <!-- Request Type -->
-      <div class="flex justify-center w-full my-6 p-4 ">
+      <div class="flex justify-center w-full my-6 p-4  ">
         <app-dga-toggle-button-group [options]="requestTypeOptions" [(selectedValue)]="requestType"
           (click)="updateFormControls()"></app-dga-toggle-button-group>
       </div>
@@ -47,7 +47,8 @@
 
               <div class=" h-fit flex  items-center py-6">
                 <button type="button" [disabled]="isCheckNafath" class="text-white bg-[#1b8354] hover:bg-[#166a45] active:bg-[#104631] py-2 px-6 rounded-md w-full md:w-auto
-                disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] transition-all duration-200" (click)="checkNafathAuth()">
+                disabled:bg-[#e5e7eb] disabled:cursor-none disabled:text-[#9da4ae] transition-all duration-200"
+                  (click)="checkNafathAuth()">
                   {{ showCountdown ? checkNafathText + " - " + countDown + " " + (en == 'en' ? 'M' : 'د') : (en == 'en'
                   ? 'Check Nafath' : 'التحقق من
                   نفاذ') }}
