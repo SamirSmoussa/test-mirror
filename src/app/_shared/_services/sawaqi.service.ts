@@ -20,13 +20,6 @@ export class SawaqiService {
         return (value >= min && value <= max) ? 1 : 0;
     }
 
-    private calculateVn(value: number, testResult: number, min: number, max: number): number {
-        if (testResult === 0) {
-            return value < min ? min : max;
-        }
-        return 0;
-    }
-
     // services/sawaqi.service.ts
     private calculateA(data: SawaqiData): number {
         const parameters = Object.values(data);
@@ -42,12 +35,30 @@ export class SawaqiService {
     }
 
     private calculateAAD(values: number[], vnValues: number[]): number {
-        const deviations = values.map((v, i) => {
-            const vn = vnValues[i];
-            return vn === 0 ? 0 : Math.abs(v - vn) / vn;
-        });
+        let sumDeviations = 0;
 
-        return deviations.reduce((sum: number, dev) => sum + dev, 0) / values.length;
+        for (let i = 0; i < values.length; i++) {
+            const value = values[i];
+            const vn = vnValues[i];
+
+            // Check if vn is not exactly 0 (using very small epsilon)
+            if (Math.abs(vn) > 1e-10) {  // Check if not zero
+                const deviation = Math.abs(value - vn) / vn;
+                console.log(`Value: ${value}, VN: ${vn}, Deviation: ${deviation}`);
+                sumDeviations += deviation;
+            }
+        }
+
+        const aad = sumDeviations / 31;
+        console.log('Final AAD:', aad);
+        return aad;
+    }
+
+    private calculateVn(value: number, testResult: number, min: number, max: number): number {
+        if (testResult === 0) { // If test failed
+            return value < min ? min : max;
+        }
+        return 0; // If test passed, return 0
     }
 
     private calculateD(data: SawaqiData): number {
@@ -107,9 +118,12 @@ export class SawaqiService {
             },
             tds: {
                 ...this.standardData.tds,
-                value: [107, 105, 118, 105, 116, 1100, 1050, 1120, 120, 116,
+                value: [
+                    107, 105, 118, 105, 116, 1580, 1050, 1120, 116, 116,
                     137, 117.5, 121.6, 130.5, 129, 135, 111.5, 111.5, 114, 122.4,
-                    118.6, 121.1, 118, 112, 103, 107, 107.5, 118.3, 103, 107.1, 105.6]
+                    118.6, 121.1, 118, 112, 103, 107, 107.5, 118.3, 103, 107.1,
+                    105.6
+                ]
             },
             chloride: {
                 ...this.standardData.chloride,
