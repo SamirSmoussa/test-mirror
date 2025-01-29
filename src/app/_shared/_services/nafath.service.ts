@@ -299,7 +299,11 @@ export class NafathService {
       this.en === 'en' ? 'Error' : 'خطأ',
       message,
       this.en === 'en' ? 'Dismiss' : 'إلغاء'
-    );
+    ).then((res) => {
+      if (res.isConfirmed) {
+        window.location.reload();
+      }
+    });
   }
 
   public showAuthenticationError(status: string): void {

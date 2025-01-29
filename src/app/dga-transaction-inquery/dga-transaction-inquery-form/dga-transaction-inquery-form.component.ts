@@ -192,6 +192,7 @@ export class DgaTransactionInqueryFormComponent {
 
     this.nafathService.startNafathAuthentication(idValue).subscribe({
       next: (res) => {
+        console.log(res);
         if (res === 'COMPLETED') {
           this.startCountdown();
           this.isCheckNafath = true;
@@ -203,6 +204,7 @@ export class DgaTransactionInqueryFormComponent {
           );
           this.checkNafath = true;
         } else {
+
           this.toastr.error(
             this.en === 'en' ? 'Verification failed' : 'فشل التحقق',
             this.en === 'en' ? '' : ''
@@ -210,6 +212,8 @@ export class DgaTransactionInqueryFormComponent {
           this.showLogo = false;
           this.checkNafath = false;
         }
+        this.showLogo = false;
+
       },
       error: (error) => {
         console.error('Nafath verification error:', error);
@@ -224,6 +228,7 @@ export class DgaTransactionInqueryFormComponent {
         this.showLogo = false;
       }
     });
+
   }
 
   // Add these properties
@@ -378,6 +383,7 @@ export class DgaTransactionInqueryFormComponent {
 
     }
     this.result = null
+    this.noResult = null
     this.resetCounter()
   }
 
