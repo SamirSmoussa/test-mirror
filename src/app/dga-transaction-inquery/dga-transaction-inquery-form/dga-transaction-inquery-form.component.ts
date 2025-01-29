@@ -196,6 +196,7 @@ export class DgaTransactionInqueryFormComponent {
         if (res === 'COMPLETED') {
           this.startCountdown();
           this.isCheckNafath = true;
+          console.log("isCheckNafath", this.isCheckNafath);
           this.showLogo = false;
           this.checkNafathText = this.en === 'en' ? 'Verified' : 'تم التحقق';
           this.toastr.success(
@@ -232,27 +233,34 @@ export class DgaTransactionInqueryFormComponent {
   }
 
   // Add these properties
-  timeLeft: number = 600; // 10 minutes in seconds
+  TIMER = 600;
+  timeLeft: number = this.TIMER; // 10 minutes in seconds
   countdownInterval: any;
   showCountdown: boolean = false;
 
 
   startCountdown() {
-    console.log(this.isBrowser)
-    if (this.isBrowser) {
+    console.log(this.isBrowser);
 
+    if (this.isBrowser) {
       this.showCountdown = true;
 
+      // Clear any existing countdown interval
       if (this.countdownInterval) {
         clearInterval(this.countdownInterval);
       }
 
+      // Reset timeLeft before starting a new countdown
+      this.timeLeft = this.TIMER;  // or any initial time value you want to set for each countdown
+      this.countDown = this.formatTime(this.timeLeft);  // Ensure the display is updated
+
+      // Start a new countdown
       this.countdownInterval = setInterval(() => {
         if (this.timeLeft > 0) {
           this.timeLeft--;
-          this.countDown = this.formatTime(this.timeLeft);
+          this.countDown = this.formatTime(this.timeLeft);  // Update the countdown display
         } else {
-          this.resetCounter();
+          this.resetCounter();  // Reset when countdown finishes
         }
       }, 1000);
     }
@@ -265,6 +273,9 @@ export class DgaTransactionInqueryFormComponent {
     this.checkNafathText = '';
     this.countDown = '';
     this.isCheckNafath = false;
+    console.log("isCheckNafath", this.isCheckNafath);
+
+    this.resetForm();
 
   }
 
@@ -319,9 +330,14 @@ export class DgaTransactionInqueryFormComponent {
     this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
       next: (response) => {
         if (response.ErrorCode == null) {
-          console.log('Response:', response);
-          this.result = response;
-          console.log('Result:', this.result);
+          const docYear = response.DocDate.split(' ')[0].split('/')[2];
+          if (docYear !== this.form.get('transition_date')?.value) {
+            this.noResult = this.en === 'en' ? 'No transaction found on this date' : 'لا توجد معاملة في هذا التاريخ';
+          }
+          else {
+            this.result = response;
+          }
+
 
         }
         else {
@@ -362,29 +378,29 @@ export class DgaTransactionInqueryFormComponent {
     this.updateFormControls();
   }
   updateFormControls() {
-    if (this.requestType === 'created') {
-      this.form = this.fb.group({
-        id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-        transition_number: [''],
-        transition_date: ['']
+    // if (this.requestType === 'created') {
+    //   this.form = this.fb.group({
+    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+    //     transition_number: [''],
+    //     transition_date: ['']
 
 
-      });
+    //   });
 
-    } else if (this.requestType === 'received') {
-      this.form = this.fb.group({
-        id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-        received_ID: [''],
-        received_date: [''],
-        received_company: ['']
+    // } else if (this.requestType === 'received') {
+    //   this.form = this.fb.group({
+    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+    //     received_ID: [''],
+    //     received_date: [''],
+    //     received_company: ['']
 
 
-      });
+    //   });
 
-    }
-    this.result = null
-    this.noResult = null
-    this.resetCounter()
+    // }
+    // this.result = null
+    // this.noResult = null
+    // this.resetCounter()
   }
 
   resetForm() {
