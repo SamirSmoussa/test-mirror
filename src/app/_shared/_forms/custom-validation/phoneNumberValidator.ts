@@ -36,17 +36,16 @@ export function numericOnly(): ValidatorFn {
   };
 }
 // New Cld
-export function startsWithValidator(prefix: string): ValidatorFn {
+export function startsWithValidator(allowedStartValues: string[]): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
-    const value = control.value;
-    if (value) {
-      const convertedValue = convertToEnglishNumbers(value);
-      const convertedPrefix = convertToEnglishNumbers(prefix);
-      if (!convertedValue.startsWith(convertedPrefix)) {
-        return { startsWith: { requiredPrefix: prefix } };
-      }
-    }
-    return null;
+    if (!control.value) return null;
+
+    const value = control.value.toString();
+    const startsWithAny = allowedStartValues.some(startValue =>
+      value.startsWith(startValue)
+    );
+
+    return startsWithAny ? null : { startsWith: true };
   };
 }
 

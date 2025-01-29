@@ -45,8 +45,9 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isRequired: boolean = false;
 
   @Input() isDisabled = false;
+  @Input() Disabled = false;
   @Input() isBirthDate = false;
-  @Input() startsWith: string | null = null;
+  @Input() startsWith: string | string[] | null = null;
   @Input() exactLength: number | null = null;
   @Input() maxLength: number | null = null;
   @Input() minLength: number | null = null;
@@ -66,6 +67,13 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['isRequired'] || changes['maxValue'] || changes['minValue']) {
       this.updateValidators();
+    }
+    if (changes['Disabled']) {
+      if (this.Disabled) {
+        this.control.disable();
+      } else {
+        this.control.enable();
+      }
     }
   }
 
@@ -139,8 +147,11 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     }
     if (this.type === 'email') validators.push(Validators.email);
     if (this.type === 'password') validators.push(passwordValidator());
-    if (this.startsWith) validators.push(startsWithValidator(this.startsWith));
-    if (this.exactLength)
+    if (this.startsWith) {
+      validators.push(startsWithValidator(
+        Array.isArray(this.startsWith) ? this.startsWith : [this.startsWith]
+      ));
+    } if (this.exactLength)
       validators.push(exactLengthValidator(this.exactLength));
     if (this.maxLength) validators.push(this.maxLengthValidator(this.maxLength));
     if (this.minLength) validators.push(this.minLengthValidator(this.minLength));

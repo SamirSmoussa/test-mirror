@@ -240,6 +240,8 @@ export class DgaBillCalculatorComponent {
       this.result = true;
       setTimeout(() => {
         this.showLogo = false;
+        this.calcForm.reset()
+
       }, 2000);
     }
   }
