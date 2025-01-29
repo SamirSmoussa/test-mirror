@@ -174,7 +174,7 @@ export class DgaEscalateComplaintsComponent {
   }
 
   tabs = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'سياسة التعامل مع الشكوى',
       titleEn: 'Complaint handling policy',

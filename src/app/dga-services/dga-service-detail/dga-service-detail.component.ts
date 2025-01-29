@@ -399,7 +399,7 @@ export class DgaServiceDetailComponent implements OnInit {
   }
 
   tabsLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     // { titleAr: 'الأهلية', titleEn: 'Eligibility', isActive: false, value: "eligibility" },
     {
       titleAr: 'المعلومات المطلوبة',
@@ -410,7 +410,7 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'سياسة التعامل مع الشكوى',
       titleEn: 'Complaint handling policy',
@@ -426,7 +426,7 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicenseId22 = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
   ];
 
   // Method to handle tab change

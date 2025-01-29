@@ -23,7 +23,7 @@
       <!-- Sort Dropdown -->
       <div class="w-full sm:w-auto xl:min-w-[300px] mb-2">
         <app-dropdown-input [formControl]="$any(filter.get('dataType'))" [options]="dataType"
-          (click)="sendDatasetId('ll')" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
+          (selectionChange)="sendDatasetId($event)" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
         </app-dropdown-input>
       </div>
 
@@ -65,7 +65,7 @@
       <div>
         <p class="text-sm text-gray-700">
           {{ en === 'ar' ? 'نعرض' : 'Showing' }}
-          <span class="font-medium">1</span> {{ en === 'ar' ? 'الى' : 'to' }}
+          <span class="font-medium">1</span> {{ en === 'ar' ? 'إلى' : 'to' }}
           <span class="font-medium">10</span> {{ en === 'ar' ? 'من' : 'of' }}
           <span class="font-medium">{{ total }}</span> {{ en === 'ar' ? 'نتيجة' : 'Result' }}
         </p>
