@@ -166,6 +166,10 @@ export class DgaServiceDetailComponent implements OnInit {
       en: 'Attach any supporting documents if needed',
       ar: 'إرفاق المستندات الداعمة إذا لزم الأمر',
     },
+    {
+      en: "Must acknowledge the accuracy of the provided information.",
+      ar: "يجب الإقرار على صحة البيانات."
+    },
     { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
     {
       en: 'Follow up on the escalation request through the provided channels',
