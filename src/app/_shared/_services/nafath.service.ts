@@ -55,9 +55,9 @@ export class NafathService {
       (error) => {
         this.showErrorAlert(
           `${this.en === 'en'
-            ? 'Error starting authentication:'
-            : 'خطأ في بدء التحقق:'
-          } ` + (error.error?.detail || error.message)
+            ? 'Error in Nafath authentication: Please try again later'
+            : 'خطأ في خدمة نفاذ: يرجى المحاولة لاحقاً'
+          }`
         );
       }
     );
