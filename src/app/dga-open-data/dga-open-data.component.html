@@ -23,7 +23,14 @@
       <!-- Sort Dropdown -->
       <div class="w-full sm:w-auto xl:min-w-[300px] mb-2">
         <app-dropdown-input [formControl]="$any(filter.get('dataType'))" [options]="dataType"
-          (selectionChange)="sendDatasetId($event)" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
+          (click)="sendDatasetId(filter.get('dataType')?.value)" [placeholder]="language == 'en' ? 'Order' : 'الترتيب'">
+        </app-dropdown-input>
+      </div>
+      <!-- Sort Dropdown -->
+      <div class="w-full sm:w-auto xl:min-w-[300px] mb-2">
+        <app-dropdown-input [formControl]="$any(filter.get('fileType'))" [options]="fileType"
+          (click)="fileTypeChanged(filter.get('fileType')?.value)"
+          [placeholder]="language == 'en' ? 'File Type' : 'نوع الملف'">
         </app-dropdown-input>
       </div>
 
