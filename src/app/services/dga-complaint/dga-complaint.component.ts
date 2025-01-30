@@ -396,7 +396,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en'
               ? errorResponse.detail ||
               'Complaint number or National ID is invalid'
-              : 'رقم الشكوى أو رقم الهوية / الاقامة غير صحيح',
+              : 'رقم الشكوى أو رقم الهوية / الإقامة غير صحيح',
             this.en === 'en' ? 'OK' : 'موافق'
           );
           break;
