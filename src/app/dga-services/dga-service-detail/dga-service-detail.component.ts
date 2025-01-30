@@ -166,6 +166,10 @@ export class DgaServiceDetailComponent implements OnInit {
       en: 'Attach any supporting documents if needed',
       ar: 'إرفاق المستندات الداعمة إذا لزم الأمر',
     },
+    {
+      en: "Must acknowledge the accuracy of the provided information.",
+      ar: "يجب الإقرار على صحة البيانات."
+    },
     { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
     {
       en: 'Follow up on the escalation request through the provided channels',
@@ -399,7 +403,7 @@ export class DgaServiceDetailComponent implements OnInit {
   }
 
   tabsLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     // { titleAr: 'الأهلية', titleEn: 'Eligibility', isActive: false, value: "eligibility" },
     {
       titleAr: 'المعلومات المطلوبة',
@@ -410,7 +414,7 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicense = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'سياسة التعامل مع الشكوى',
       titleEn: 'Complaint handling policy',
@@ -426,7 +430,7 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicenseId22 = [
-    { titleAr: 'خطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
   ];
 
   // Method to handle tab change

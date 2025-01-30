@@ -245,6 +245,10 @@ export class CitizensViolationReportsComponent implements OnInit {
               break;
           }
         });
+      this.showLogo = false;
+      this.isSending = false;
+
+
     }
   }
   inquiryReport() {
@@ -369,7 +373,10 @@ export class CitizensViolationReportsComponent implements OnInit {
 
   onQueryComplaintIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
-    input.value = input.value.replace(/[^0-9]/g, '');
+    input.value = input.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+    if (input.value.length > 6) {
+      input.value = input.value.slice(0, 6); // Limit the input to 6 digits
+    }
     this.inquiryForm.get('id')?.setValue(input.value);
   }
   onQueryIdNumberInput(event: any) {

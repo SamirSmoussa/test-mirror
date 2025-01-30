@@ -396,7 +396,7 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en'
               ? errorResponse.detail ||
               'Complaint number or National ID is invalid'
-              : 'رقم الشكوى أو رقم الهوية غير صحيح',
+              : 'رقم الشكوى أو رقم الهوية / الإقامة غير صحيح',
             this.en === 'en' ? 'OK' : 'موافق'
           );
           break;
@@ -781,7 +781,7 @@ export class DgaComplaintComponent implements OnInit {
         : `The number must be ${maxLength} digits`;
     } else if (this.selectValidation == 2) {
       return this.en === 'ar'
-        ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
+        ? `الرقم يجب ان يكون من ${minLength} إلى ${maxLength} خانة`
         : `The number must be between ${minLength} and ${maxLength} digits`;
     } else {
       return '';

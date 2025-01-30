@@ -15,16 +15,22 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('beneficiaryId'))"
-          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
           [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-          [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)">
+          [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
+          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+          [startsWith]="['1', '2']">
         </app-text-input-modern-2>
 
         <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('mobileNumber'))"
-          [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
-          [placeholder]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'" [isRequired]="true" [isNumericOnly]="true"
-          [startsWith]="'05'" [exactLength]="10" (input)="onQueryComplaintIdNumberInput($event)">
+          [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'" [placeholder]="en == 'en' ? '05********' : '05********'"
+          [isRequired]="true" [isNumericOnly]="true" [startsWith]="'05'" [exactLength]="10"
+          (input)="onQueryComplaintIdNumberInput($event)" [customErrorMsg]="language === 'en' ?
+          'Please enter a valid Saudi mobile number' :
+          'يرجى إدخال رقم جوال سعودي صحيح'">
         </app-text-input-modern-2>
+
+
       </div>
       <!-- <button> -->
       <div class="grid grid-cols-1 justify-self-end">
@@ -158,17 +164,21 @@
             <!-- National ID/Iqama -->
             <app-text-input-modern-2 [isDisabled]="isInquiry"
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
-              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
+              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
               [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-              [isNumericOnly]="true" (input)="onIdNumberInput($event)">
+              [isNumericOnly]="true" (input)="onIdNumberInput($event)"
+              [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+              [startsWith]="['1', '2']">
             </app-text-input-modern-2>
 
-            <!-- Phone Number -->
+
+
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
               [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
-              [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'">
+              [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" [customErrorMsg]="language === 'en' ?
+              'Please enter a valid Saudi mobile number' :
+              'يرجى إدخال رقم جوال سعودي صحيح'">
             </app-text-input-modern-2>
 
             <!-- Province -->

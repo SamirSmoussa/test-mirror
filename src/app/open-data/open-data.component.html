@@ -118,10 +118,8 @@
           </div>
         </div>
         <!-- request new one  -->
-        <div
-          [routerLink]="['/request-open-data']"
-          class="text-base font-medium leading-[40px!important] text-blue-600 text-right sm:text-left hover:text-blue-400 cursor-pointer w-3/4 lg:w-1/4"
-        >
+        <div [routerLink]="['/request-open-data']"
+          class="text-base font-medium leading-[40px!important] text-blue-600 text-right sm:text-left hover:text-blue-400 cursor-pointer w-3/4 lg:w-1/4">
           <i class="fa-regular fa-hand"></i>
           {{ en === "ar" ? "طلب بيانات أخرى" : "Request Other Data" }}
         </div>
@@ -241,7 +239,7 @@
             <p class="text-sm text-gray-700">
               {{ en === "ar" ? "نعرض" : "Showing" }}
               <span class="font-medium">1</span>
-              {{ en === "ar" ? "الى" : "to" }}
+              {{ en === "ar" ? "إلى" : "to" }}
               <span class="font-medium">10</span>
               {{ en === "ar" ? "من" : "of" }}
               <span class="font-medium">{{ total }}</span>

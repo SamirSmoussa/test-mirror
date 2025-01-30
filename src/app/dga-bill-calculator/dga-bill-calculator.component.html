@@ -151,8 +151,9 @@
 
 
 
-          <app-text-input-modern-2 [label]="language === 'ar' ? 'ادخل استهلاك المياه' : 'Enter water consumption'"
-            [type]="'numeric'" [formControl]="$any(calcForm.get('WaterConsumption'))"
+          <app-text-input-modern-2 (input)="onNumberInput($event)"
+            [label]="language === 'ar' ? 'ادخل استهلاك المياه' : 'Enter water consumption'"
+            [formControl]="$any(calcForm.get('WaterConsumption'))"
             [placeholder]="language === 'ar' ? 'ادخل عدد استهلاك المياه' : 'Enter water consumption'"
             [isRequired]="true">
           </app-text-input-modern-2>
@@ -296,13 +297,13 @@
             <div class="flex gap-2 items-start mb-6">
               <div>
                 <p class="text-[--dga-black-text-color] font-bold">{{language === 'en' ? 'Frequently Asked Questions' :
-                  'الاسئلة الشائعة'}}</p>
+                  'الأسئلة الشائعة'}}</p>
                 <a [routerLink]="['/dga-faq']" class=" text-[var(--dga-green-text-color)] font-normal mt-1">{{language
                   === 'en' ? 'Click to
                   go
                   to
                   Frequently Asked
-                  Questions' : 'اضغط للانتقال الى الاسئلة الشائعة'}}</a>
+                  Questions' : 'اضغط للانتقال إلى الأسئلة الشائعة'}}</a>
               </div>
             </div>
 
@@ -426,9 +427,9 @@
     <div class="flex flex-col gap-1 justify-center items-center">
       <h3 class="text-xl md:text-2xl font-bold text-[var(--dga-green-text-color)] text-start">
         {{ language === 'ar'
-        ? 'استهلاكك للمياه يعادل ' + (calcForm.value.WaterConsumption / 18).toFixed(2) + ' صهريج حيث يعادل الصهريج
+        ? 'استهلاكك للمياه يعادل ' + (WaterConsumption / 18).toFixed(2) + ' صهريج حيث يعادل الصهريج
         الواحد 18 متر مكعب '
-        : 'Your water consumption is equivalent to ' + (calcForm.value.WaterConsumption / 18).toFixed(2) + ' tanks,
+        : 'Your water consumption is equivalent to ' + (WaterConsumption / 18).toFixed(2) + ' tanks,
         where one tank is equivalent to 18 cubic meters'
         }}
       </h3>

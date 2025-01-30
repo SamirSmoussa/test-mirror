@@ -41,7 +41,7 @@ export class DgaPatentsComponent {
   headerContent: ILocalizedItem = {
     en: 'The Institute for Water Technology Innovation and Research Development has made remarkable strides in patenting, both nationally and internationally. WTIIRA has successfully obtained numerous patents recognized globally and locally, with many more patents currently undergoing the registration process.',
 
-    ar: 'لقد حقق معهد ابتكار تقنيات المياه وتطوير الأبحاث خطوات ملحوظة في تسجيل براءات الاختراع، على المستويين الوطني والدولي. نجحت WTIIRA في الحصول على العديد من براءات الاختراع المعترف بها عالميًا ومحليًا، مع وجود العديد من براءات الاختراع الأخرى التي تخضع حاليًا لعملية التسجيل',
+    ar: 'لقد حقق معهد ابتكار تقنيات المياه وتطوير الأبحاث الخطوات ملحوظة في تسجيل براءات الاختراع، على المستويين الوطني والدولي. نجحت WTIIRA في الحصول على العديد من براءات الاختراع المعترف بها عالميًا ومحليًا، مع وجود العديد من براءات الاختراع الأخرى التي تخضع حاليًا لعملية التسجيل',
   };
   pageName: ILocalizedItem = { en: 'List of Patents', ar: 'براءات الاختراع' };
   patentsList: any = []
