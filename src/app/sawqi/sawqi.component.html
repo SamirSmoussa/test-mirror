@@ -1,0 +1,14 @@
+<div class="container">
+      <input type="file" (change)="onFileChange($event)" 
+             accept=".xlsx, .xls" class="form-control mb-3">
+
+      <div *ngIf="parameters.length > 0">
+        <h3>Parameters</h3>
+        <div *ngFor="let param of parameters" class="mb-4">
+          <h4>{{ param.name }}</h4>
+          <p>Max Value: {{ param.max }}</p>
+          <p>Min Value: {{ param.min }}</p>
+          <p>Values: {{ param.values.join(', ') }}</p>
+        </div>
+      </div>
+    </div>

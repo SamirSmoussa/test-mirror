@@ -51,6 +51,7 @@ import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-tr
 import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
+import { SawqiComponent } from './sawqi/sawqi.component';
 
 export const routes: Routes = [
 
@@ -168,5 +169,6 @@ export const routes: Routes = [
 
   { path: 'tamkeen', component: TamkeenComponent },
   { path: '404', component: PageNotFoundComponent },
+  { path: 'sawqi', component: SawqiComponent},
   { path: '**', redirectTo: '/404' },
 ];
