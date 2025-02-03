@@ -37,7 +37,9 @@ export class SawqiComponent {
   constructor() {}
   ngOnInit(): void {}
 
-
+  LSI_MIN=0;
+  LSI_MAX=2;
+  LSI_WEIGHT=4;
 
 
   onFileChange(event: any): void {
@@ -131,13 +133,13 @@ if(lowerCaseHeaders.length<6){
     // data[1].push(2);     // Max value for LSI
     // data[2].push(0);     // Min value for LSI
     data[0][lowerCaseHeaders.length]='LSI';
-    data[1][lowerCaseHeaders.length]=2;
-    data[2][lowerCaseHeaders.length]=0;
+    data[1][lowerCaseHeaders.length]=this.LSI_MAX;
+    data[2][lowerCaseHeaders.length]=this.LSI_MIN;
     // Find the row where 'wi' is written (check the first column)
     const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
     if (wiRowIndex !== -1) {
       // If the 'wi' row exists, set the wi value for LSI to 4 in that row
-      data[wiRowIndex][lowerCaseHeaders.length]=4; // Weight of LSI
+      data[wiRowIndex][lowerCaseHeaders.length]=this.LSI_WEIGHT; // Weight of LSI
     } else {
       console.error("No weight values in the inputs");
     }    
@@ -166,6 +168,10 @@ if(lowerCaseHeaders.length<6){
       
       const maxValue = parseFloat(data[1][colIndex]); //parseFloat - Just to be sure that it's a float value
       const minValue = parseFloat(data[2][colIndex]);
+      if(isNaN(maxValue) || isNaN(minValue)){
+        console.error("Min and Max Values should be a number");
+        return
+      }
     
       let success=0; //Total Successfull test
       let preAAD=0; //preAAD (AAD without /n )
@@ -174,11 +180,18 @@ if(lowerCaseHeaders.length<6){
       const values = data.slice(3).map(row => parseFloat(row[colIndex]))
                         .filter(val => !isNaN(val));  // Remove any invalid values or blank rows
       let wi = values.length > 0 ? values[values.length - 1] : 0; //wi = weight 
+      if(isNaN(wi)){
+        console.error("Weight should be a number");
+        return
+      }
 
       const slicedData = values.slice(0, -1); //Removes the last row (weight or wi)
       // console.log(slicedData);
 
       const processedValues = slicedData.map((value, rowIndex) => {
+        if(isNaN(value)){
+          console.error("Value should be a number");
+        }
         const isOutsideRange = value > maxValue || value < minValue;
         const result =  isOutsideRange ? 0 : 1;// Set result to 1 if value <= maxValue, else 0
         const vn = result === 1 ? 0 : value > maxValue ? maxValue : minValue ; // Set vn to 0 if result is 1, else value - maxValue or minValue
