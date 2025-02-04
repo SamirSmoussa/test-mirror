@@ -322,7 +322,7 @@ export class DgaTransactionInqueryFormComponent {
       docNo: docNo, //534656
       docYear: date, //1444
       docOrgnSrc: "null", //Optional
-      bSysDocNo: true,
+      bSysDocNo: false,
       lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
       userId: "name"
     }
@@ -330,15 +330,8 @@ export class DgaTransactionInqueryFormComponent {
     this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
       next: (response) => {
         if (response.ErrorCode == null) {
-          const docYear = response.DocDate.split(' ')[0].split('/')[2];
-          if (docYear !== this.form.get('transition_date')?.value) {
-            this.noResult = this.en === 'en' ? 'No transaction found on this date' : 'لا توجد معاملة في هذا التاريخ';
-          }
-          else {
-            this.result = response;
-          }
 
-
+          this.result = response;
         }
         else {
 

@@ -96,7 +96,6 @@
     </div>
 
 
-    <!-- result 1 -->
     <div *ngIf="result != null && noResult == null && requestType == 'created'  " class="px-5 md:px-12 my-6">
       <div class="mx-auto w-full mb-6 ">
         <h2
@@ -129,7 +128,7 @@
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
-                  [value]="result?.InDocNo" disabled />
+                  [value]="result?.InDocNo " disabled />
               </div>
 
               <!-- Status -->
@@ -200,7 +199,6 @@
       </div>
     </div>
 
-    <!-- error message -->
     <div *ngIf="noResult != null && requestType == 'created'   " class="px-5 md:px-12 my-6 ">
       <div class="mx-auto w-full mb-6 ">
         <h2
