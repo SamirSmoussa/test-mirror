@@ -6,9 +6,7 @@
         <h3>Parameters</h3>
         <div *ngFor="let param of parameters" class="mb-4">
           <h4>{{ param.name }}</h4>
-          <p>Max Value: {{ param.max }}</p>
-          <p>Min Value: {{ param.min }}</p>
-          <p>Values: {{ param.values.join(', ') }}</p>
         </div>
+        <h4 *ngIf="hasRequiredParams"><b>LSI is Calculated</b></h4>
       </div>
     </div>

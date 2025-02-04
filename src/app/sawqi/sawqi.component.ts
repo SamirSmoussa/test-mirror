@@ -34,11 +34,12 @@ export class SawqiComponent {
   parameters: Parameter[] = [];
   rowLength=0;//Total Parameter Values
   preAAD=0;// Pre AAD Value (AAD without /n)
+  hasRequiredParams!:Boolean;
   constructor() {}
   ngOnInit(): void {}
 
   LSI_MIN=0;
-  LSI_MAX=2;
+  LSI_MAX=0.3;
   LSI_WEIGHT=4;
 
 
@@ -67,7 +68,7 @@ export class SawqiComponent {
 
 
 
- //Function used get the corresponding cell value of a parameter
+ //Function used get the neighbouring cell value of a parameter
   private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {
     const index = lowerCaseHeaders.findIndex(h => h.includes(param));
     return index !== -1 ? parseFloat(row[index + 1]) : NaN; // +1 to skip S.No
@@ -78,9 +79,11 @@ export class SawqiComponent {
 
   //Process Data 
   private processData(data: any[][]): void {
+    try{
     if (data.length < 4) {  // Need at least 4 rows (headers, max, min, and one value)
-      console.error('Invalid data format');
-      return;
+      // console.error('Invalid data format');
+      throw new Error("Invalid data format");
+      // return;
     }
     //Total rows including blank rows, headers and max-min rows
     // console.log(data.length);
@@ -109,25 +112,26 @@ export class SawqiComponent {
   const requiredParams = ['ph', 'temp', 'tds', 'cah', 'alkalinity'];
   const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
 // Check if all required params exist as substrings in any header
-const hasRequiredParams = requiredParams.every(param => 
+ this.hasRequiredParams = requiredParams.every(param => 
   lowerCaseHeaders.some(header => header.includes(param)) // Substring check
 );
 
 if(lowerCaseHeaders.length<6){
-  if(!(hasRequiredParams && lowerCaseHeaders.length==5)){
-    console.error("Insufficient Input Parameters");
+  // if(!(hasRequiredParams && lowerCaseHeaders.length==5)){ //Not required
+  throw new Error("Insufficient Input Parameters");
     return
-  }
-  if(lowerCaseHeaders.length>22){
-    console.error("Excess Input Parameters");
-  }
 }
+else if(lowerCaseHeaders.length>22){
+  throw new Error("Excess Input Parameters");
+  // return
+}
+
 
 // console.log(lowerCaseHeaders);
 // console.log(hasRequiredParams);
 
 //LSI Logic
-  if (hasRequiredParams) {
+  if (this.hasRequiredParams) {
     lowerCaseHeaders.push('LSI');
     // data[0].push('LSI'); // Add LSI to headers
     // data[1].push(2);     // Max value for LSI
@@ -141,7 +145,7 @@ if(lowerCaseHeaders.length<6){
       // If the 'wi' row exists, set the wi value for LSI to 4 in that row
       data[wiRowIndex][lowerCaseHeaders.length]=this.LSI_WEIGHT; // Weight of LSI
     } else {
-      console.error("No weight values in the inputs");
+      throw new Error("No weight values in the inputs");//Will never occur
     }    
     
     // for (let rowIndex = 3; rowIndex < data.length; rowIndex++) {
@@ -161,6 +165,12 @@ if(lowerCaseHeaders.length<6){
 
   console.log(data);
 
+  //AQI Calculation starts
+  const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
+  if (wiRowIndex == -1) {
+    throw new Error("No weight values in the inputs");
+  } 
+
     // Process each parameter
     for (let colIndex = 1; colIndex < lowerCaseHeaders.length+1; colIndex++) {
       const paramName = headers[colIndex - 1];
@@ -169,28 +179,32 @@ if(lowerCaseHeaders.length<6){
       const maxValue = parseFloat(data[1][colIndex]); //parseFloat - Just to be sure that it's a float value
       const minValue = parseFloat(data[2][colIndex]);
       if(isNaN(maxValue) || isNaN(minValue)){
-        console.error("Min and Max Values should be a number");
-        return
+        throw new Error("Min and Max Values should be a number");
+        // return
       }
     
       let success=0; //Total Successfull test
       let preAAD=0; //preAAD (AAD without /n )
       
       // Get all values for this parameter (starting from row 4)
-      const values = data.slice(3).map(row => parseFloat(row[colIndex]))
-                        .filter(val => !isNaN(val));  // Remove any invalid values or blank rows
+      const values = data.slice(3, wiRowIndex+1).map(row => parseFloat(row[colIndex]));
+                        // .filter(val => !isNaN(val));  // Remove any invalid values or blank rows
       let wi = values.length > 0 ? values[values.length - 1] : 0; //wi = weight 
       if(isNaN(wi)){
-        console.error("Weight should be a number");
-        return
+        throw new Error("Weight should be a number");
+        // return
       }
+
+      // console.log(values);
 
       const slicedData = values.slice(0, -1); //Removes the last row (weight or wi)
       // console.log(slicedData);
 
+      // console.log(slicedData);
+
       const processedValues = slicedData.map((value, rowIndex) => {
         if(isNaN(value)){
-          console.error("Value should be a number");
+        throw new Error("Value should be a number");
         }
         const isOutsideRange = value > maxValue || value < minValue;
         const result =  isOutsideRange ? 0 : 1;// Set result to 1 if value <= maxValue, else 0
@@ -231,6 +245,14 @@ if(lowerCaseHeaders.length<6){
       // }
     }
     this.calculateAQI();
+  } catch (error) {
+    console.error('Error processing data:', error);
+    // Clear any partial results
+    this.parameters = [];
+    this.rowLength = 0;
+    this.preAAD = 0;
+    // throw error; // Re-throw to stop execution
+  }
   }
 
 
