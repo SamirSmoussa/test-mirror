@@ -44,20 +44,12 @@
           (input)="onQueryComplaintIdNumberInput($event)"
         >
         </app-text-input-modern-2>
-        <app-text-input-modern-2
-          [formControl]="$any(inquiryForm.get('beneficiaryId'))"
-          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
-          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
-          [isRequired]="true"
-          [exactLength]="10"
-          [isNumericOnly]="true"
-          (input)="onQueryIdNumberInput($event)"
-          [customErrorMsg]="
-            en === 'en'
-              ? 'Please enter a valid 10-digit National ID/Iqama number'
-              : 'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'
-          "
-        >
+        <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('beneficiaryId'))"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
+          [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
+          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+          [startsWith]="['1', '2']">
         </app-text-input-modern-2>
       </div>
       <!-- <button> -->
@@ -140,18 +132,11 @@
             <app-text-input-modern-2
               [isDisabled]="isInquiry"
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
-              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
-              [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'"
-              [isRequired]="true"
-              [exactLength]="10"
-              [isNumericOnly]="true"
-              (input)="onIdNumberInput($event)"
-              [customErrorMsg]="
-                en === 'en'
-                  ? 'Please enter a valid 10-digit National ID/Iqama number'
-                  : 'يرجى إدخال رقم هوية وطنية/إقامة صالح مكون من 10 أرقام'
-              "
-            >
+              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة '"
+              [placeholder]="en == 'en' ? 'enter national id / iqama number' : 'ادخل رقم الهوية / الإقامة '"
+              [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)"
+              [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+              [startsWith]="['1', '2']">
             </app-text-input-modern-2>
 
             <!-- Phone Number -->
@@ -388,23 +373,13 @@
             @if(isInquiry ? form.get('description')?.value != null : true){
 
             <!-- Complaint Message -->
-            <app-text-input-modern-2
-              [isDisabled]="isInquiry"
-              [formControl]="$any(form.get('description'))"
-              [type]="'textarea'"
-              [label]="
-                en == 'en' ? 'Description (if exists)' : 'الوصف (إن وجد)'
-              "
-              [placeholder]="en == 'en' ? 'description...' : ' الوصف...'"
-              [description]="
-                isInquiry
-                  ? ''
-                  : en == 'en'
-                  ? 'Please provide a brief description if exists'
-                  : 'يرجى تقديم وصف موجز للبلاغ إن وجد'
-              "
-              [rows]="7"
-            ></app-text-input-modern-2>
+            <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('description'))"
+              [type]="'textarea'" [label]="en == 'en' ? 'Description (if exists)' : 'الوصف (إن وجد)'"
+              [placeholder]="en == 'en' ? 'description...' : 'الوصف...'"
+              [description]="isInquiry ? '' : en == 'en' ? 'Please provide a brief description if exists' : 'يرجى تقديم وصف موجز للبلاغ إن وجد'"
+              [rows]="7" [minLength]="500" [maxLength]="500"
+              [customErrorMsg]="en == 'en' ? 'Description must be exactly 500 characters long.' : 'يجب أن يكون الوصف مكونًا من 500 حرف بالضبط'">
+            </app-text-input-modern-2>
             }
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->

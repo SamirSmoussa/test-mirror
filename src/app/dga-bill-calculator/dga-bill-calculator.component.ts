@@ -145,6 +145,7 @@ export class DgaBillCalculatorComponent {
   vat = '15%';
   adjustedSlabText = '';
   bills: IBill[] = [];
+  WaterConsumption = 0;
 
 
   // SEO
@@ -237,9 +238,12 @@ export class DgaBillCalculatorComponent {
       this.showLogo = true;
       parseFloat(this.calcForm.value.meterSize);
       this.calculateBill();
+      this.WaterConsumption = this.calcForm.value.WaterConsumption
       this.result = true;
       setTimeout(() => {
         this.showLogo = false;
+        this.calcForm.reset()
+
       }, 2000);
     }
   }
@@ -543,6 +547,20 @@ export class DgaBillCalculatorComponent {
       "en": "Your Water Consumption Amount: This is the user's amount of water consumption in cubic meters (m³) to determine the bill value."
     }
   ];
+
+
+
+  onNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    // Allow only numbers and a single decimal point
+    input.value = input.value.replace(/[^0-9.]/g, '')
+      // Remove extra decimal points after the first one
+      .replace(/(\..*)\./g, '$1')
+      // Limit to 2 decimal places
+      .replace(/(\.\d{2})\d+/g, '$1');
+
+    this.calcForm.get('waterConsumption')?.setValue(input.value);
+  }
 
 
 }

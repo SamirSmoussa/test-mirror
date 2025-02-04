@@ -121,8 +121,8 @@
 
         <!-- National ID/Iqama -->
         <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
-          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية'"
-          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onIdNumberInput($event)">
         </app-text-input-modern-2>
 
@@ -159,12 +159,12 @@
         <!-- <app-text-input-modern-2
         *ngIf="form.get('onBehalf')?.value === true"
         [formControl]="$any(form.get('onBehalfIdentityNumber'))"
-        [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية الأساسي'"
+        [label]="en == 'en' ? 'Primary Identity Number' : 'رقم الهوية / الإقامة الأساسي'"
         [isRequired]="form.get('onBehalf')?.value === true"
         [placeholder]="
           en == 'en'
             ? 'Enter primary identity number'
-            : 'أدخل رقم الهوية الأساسي'
+            : 'أدخل رقم الهوية / الإقامة الأساسي'
         "
         [exactLength]="10"
         [isNumericOnly]="true"
