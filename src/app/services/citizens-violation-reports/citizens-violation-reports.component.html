@@ -102,8 +102,8 @@
             <!-- National ID/Iqama -->
             <app-text-input-modern-2 [isDisabled]="isInquiry"
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
-              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة / الإقامة'"
-              [placeholder]="en == 'en' ? 'enter national id / iqama number' : 'ادخل رقم الهوية / الإقامة / الإقامة'"
+              [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة '"
+              [placeholder]="en == 'en' ? 'enter national id / iqama number' : 'ادخل رقم الهوية / الإقامة '"
               [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)"
               [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
               [startsWith]="['1', '2']">
