@@ -1,0 +1,151 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <section class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+    <div class="container mx-auto p-6 bg-white rounded-xl shadow-lg">
+      <form [formGroup]="analysisForm" (ngSubmit)="onSubmit()">
+        <!-- Parameter Selection -->
+        <div class="mb-8">
+          <!-- Header -->
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h3 class="text-xl font-semibold text-gray-800">Water Parameters</h3>
+              <p class="text-sm text-gray-500">Select minimum 6 parameters</p>
+            </div>
+            <!-- Selection Counter -->
+            <div class="flex items-center gap-2">
+              <span
+                class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-medium text-sm">
+                {{selectedParametersCount}}
+              </span>
+              <span class="text-sm text-gray-500">/6 selected</span>
+            </div>
+          </div>
+
+          <!-- Parameters Grid -->
+          <div formGroupName="parameterSelection"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+            <div *ngFor="let param of parameters" class="group relative">
+              <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer
+                    hover:border-blue-200 hover:shadow-sm transition-all duration-200">
+                <!-- Checkbox -->
+                <div class="relative">
+                  <input type="checkbox" [formControlName]="param.id.toString()" (change)="onParameterChange()"
+                    class="peer hidden">
+                  <div class="w-4 h-4 border-2 rounded
+                      peer-checked:bg-blue-500 peer-checked:border-blue-500
+                      border-gray-300 transition-colors">
+                    <svg class="w-full h-full text-white scale-0 peer-checked:scale-100 transition-transform"
+                      viewBox="0 0 24 24">
+                      <path fill="none" stroke="currentColor" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Parameter Info -->
+                <div class="ml-2 min-w-0">
+                  <div class="text-sm font-medium text-gray-700 truncate group-hover:text-blue-600">
+                    {{param.name}}
+                  </div>
+                  <div class="text-xs text-gray-400">
+                    {{param.unit}}
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mt-4 flex items-center gap-2">
+            <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 transition-all duration-300"
+                [style.width.%]="(selectedParametersCount / 6) * 100">
+              </div>
+            </div>
+            <span class="text-xs text-gray-500">{{selectedParametersCount >= 6 ? 'Complete' : 'Select more'}}</span>
+          </div>
+        </div>
+
+        <!-- Records Table -->
+        <div *ngIf="selectedParametersCount >= 6" class="mt-12">
+          <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <div>
+              <h3 class="text-2xl font-bold text-gray-800">Parameter Values</h3>
+              <p class="text-gray-600 mt-1">Enter measurement values for selected parameters</p>
+            </div>
+            <button type="button" (click)="addRecord()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700
+                           transition-colors duration-200 flex items-center gap-2">
+              <span class="text-xl">+</span>
+              <span>{{
+                en == "en"
+                ? "Add Record"
+                : "إضافة سجل"
+                }}</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl shadow-md">
+            <table class="min-w-full bg-white">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider w-20">
+                    #
+                  </th>
+                  <th *ngFor="let param of selectedParameters"
+                    class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                    <div>{{param.name}}</div>
+                    <div class="text-gray-500 font-normal normal-case">{{param.unit}}</div>
+                  </th>
+                  <th class="w-20"></th>
+                </tr>
+              </thead>
+              <tbody formArrayName="records">
+                <tr *ngFor="let record of records.controls; let i = index" [formGroupName]="i"
+                  class="border-t hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4 whitespace-nowrap text-gray-600 font-medium">
+                    {{i + 1}}
+                  </td>
+                  <td *ngFor="let param of selectedParameters" class="px-6 py-4">
+                    <div class="relative">
+                      <input type="number" [formControlName]="param.id.toString()" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500
+                                    transition-all placeholder-gray-400"
+                        [ngClass]="{'border-red-300 bg-red-50': isFieldInvalid(i, param.id.toString())}"
+                        [placeholder]="'Enter ' + param.name">
+                      <span *ngIf="isFieldInvalid(i, param.id.toString())"
+                        class="absolute -bottom-5 left-0 text-red-500 text-xs">
+                        Required field
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <button type="button" *ngIf="records.length > 1" (click)="removeRecord(i)" class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50
+                                   transition-all">
+                      <span class="sr-only">
+                        {{
+                        en == "en"
+                        ? "Remove"
+                        : "حذف"
+                        }}
+                      </span>
+                      ✕
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-8 flex">
+            <button type="submit" [disabled]="!analysisForm.valid" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700
+                           transition-colors duration-200 text-lg font-medium
+                           disabled:opacity-50 disabled:cursor-not-allowed">
+              {{
+              en == "en"
+              ? "Calculate"
+              : "حساب"
+              }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</app-dga-page-container>
