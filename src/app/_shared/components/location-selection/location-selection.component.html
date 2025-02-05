@@ -1,112 +1,91 @@
 @if (showMap) {
-<div class="fixed inset-0 z-50 overflow-y-auto">
-  <div
-    class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0"
-  >
-    <div class="fixed inset-0 transition-opacity" aria-hidden="true">
-      <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
-    </div>
-
-    <span
-      class="hidden sm:inline-block sm:align-middle sm:h-screen"
-      aria-hidden="true"
-    >
-      &#8203;
-    </span>
-
+  <div class="fixed inset-0 z-50 overflow-y-auto">
     <div
-      class="inline-block w-full md:w-[80%] lg:w-[70%] align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle"
-    >
-      <div
-        class="bg-white flex flex-row justify-between px-4 pt-5 pb-4 sm:p-6 sm:pb-4 h-[61px]"
-      >
-        <h3
-          class="text-lg leading-6 font-medium text-black flex flex-row gap-2 text-center items-center capitalize"
-          id="modal-title"
-        >
-          {{
-            isEditable ?
-            en == "en"
-              ? "Locate your address from the map"
-              : "حدد عنوانك من الخريطة"
-              : en == "en"
-              ? "View your location in the map"
-              : "استعرض عنوانك على الخريطة"
-          }}
-        </h3>
-        <button (click)="onMapClose()">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="30"
-            height="30"
-            viewBox="0 0 30 30"
-            fill="none"
-          >
-            <circle cx="15" cy="15" r="15" fill="#D2D6DB" />
-            <path
-              d="M20.5 10L10 20.5"
-              stroke="#E5191C"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-            <path
-              d="M10 10L20.5 20.5"
-              stroke="#E5191C"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
+      class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
       </div>
-      <div class="mt-2 relative w-full">
-        <app-leaflet-map-choose
-          [mapId]="'storage-unit-map'"
-          [center]="
-            _selectedLocation
-              ? [_selectedLocation.lat, _selectedLocation.lng]
-              : [24.7136, 46.6753]
-          "
-          [zoom]="6"
-          [initialMarker]="_selectedLocation"
-          (markerPositionChange)="onMarkerPositionChange($event)"
-        ></app-leaflet-map-choose>
-        <button
-          *ngIf="isEditable"
-          (click)="getCurrentLocation()"
-          class="absolute top-3 left-3 px-4 py-2 bg-[#C0C0C0] text-[#384250] rounded-md text-[16px] font-normal focus:outline-none flex flex-row gap-2 text-center items-center"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="17"
-            height="17"
-            viewBox="0 0 17 17"
-            fill="none"
-          >
-            <g clip-path="url(#clip0_416_42563)">
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M8.50008 0.885254C8.79348 0.885254 9.03133 1.1231 9.03133 1.4165V2.32437C12.0305 2.57897 14.4209 4.96937 14.6755 7.96859H15.5834C15.8768 7.96859 16.1147 8.20644 16.1147 8.49984C16.1147 8.79324 15.8768 9.03109 15.5834 9.03109H14.6755C14.4209 12.0303 12.0305 14.4207 9.03133 14.6753V15.5832C9.03133 15.8766 8.79348 16.1144 8.50008 16.1144C8.20668 16.1144 7.96883 15.8766 7.96883 15.5832V14.6753C4.96961 14.4207 2.57922 12.0303 2.32461 9.03109H1.41675C1.12335 9.03109 0.885498 8.79324 0.885498 8.49984C0.885498 8.20644 1.12335 7.96859 1.41675 7.96859H2.32461C2.57922 4.96937 4.96961 2.57897 7.96883 2.32437V1.4165C7.96883 1.1231 8.20668 0.885254 8.50008 0.885254ZM8.50008 3.36442C5.66387 3.36442 3.36466 5.66363 3.36466 8.49984C3.36466 11.3361 5.66387 13.6353 8.50008 13.6353C11.3363 13.6353 13.6355 11.3361 13.6355 8.49984C13.6355 5.66363 11.3363 3.36442 8.50008 3.36442ZM8.50008 6.90609C7.61988 6.90609 6.90633 7.61963 6.90633 8.49984C6.90633 9.38004 7.61988 10.0936 8.50008 10.0936C9.38029 10.0936 10.0938 9.38004 10.0938 8.49984C10.0938 7.61963 9.38029 6.90609 8.50008 6.90609ZM5.84383 8.49984C5.84383 7.03283 7.03308 5.84359 8.50008 5.84359C9.96709 5.84359 11.1563 7.03283 11.1563 8.49984C11.1563 9.96684 9.96709 11.1561 8.50008 11.1561C7.03308 11.1561 5.84383 9.96684 5.84383 8.49984Z"
-                fill="#384250"
-              />
-            </g>
-            <defs>
-              <clipPath id="clip0_416_42563">
-                <rect width="17" height="17" fill="white" />
-              </clipPath>
-            </defs>
-          </svg>
-          {{ en == "en" ? "My current location" : "موقعي الحالي" }}
-        </button>
-      </div>
+  
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">
+        &#8203;
+      </span>
+  
       <div
-        *ngIf="isEditable"
-        (click)="onLocationChoose()"
-        class="bg-[#0A84FF] text-[#FFFFFF] w-full h-[55px] flex flex-row justify-center items-center cursor-pointer"
-      >
-        {{ en == "en" ? "Confirm address" : "تأكيد العنوان" }}
+        class="inline-block w-full md:w-[80%] lg:w-[70%] align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle">
+        <div class="bg-white flex flex-row justify-between px-4 pt-5 pb-4 sm:p-6 sm:pb-4 h-[61px]">
+          <h3
+            class="text-lg leading-6 font-medium text-black flex flex-row gap-2 text-center items-center capitalize"
+            id="modal-title">
+            {{ en == 'en' ? 'Locate your address from the map' : 'حدد عنوانك من الخريطة' }}
+          </h3>
+          <button (click)="onMapClose()">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              viewBox="0 0 30 30"
+              fill="none">
+              <circle cx="15" cy="15" r="15" fill="#D2D6DB" />
+              <path d="M20.5 10L10 20.5" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
+              <path d="M10 10L20.5 20.5" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="mt-2 relative w-full">
+          <app-leaflet-map-choose
+            [mapId]="'storage-unit-map'"
+            [center]="
+              _selectedLocation ? [_selectedLocation.lat, _selectedLocation.lng] : [24.7136, 46.6753]
+            "
+            [zoom]="zoomLevel"
+            [initialMarker]="_selectedLocation"
+            (markerPositionChange)="onMarkerPositionChange($event)"></app-leaflet-map-choose>
+          <button
+            (click)="getCurrentLocation()"
+            class="absolute top-3 left-3 px-4 py-2 bg-[#C0C0C0] text-[#384250] rounded-md text-[16px] font-normal focus:outline-none flex flex-row gap-2 text-center items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 17 17"
+              fill="none">
+              <g clip-path="url(#clip0_416_42563)">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M8.50008 0.885254C8.79348 0.885254 9.03133 1.1231 9.03133 1.4165V2.32437C12.0305 2.57897 14.4209 4.96937 14.6755 7.96859H15.5834C15.8768 7.96859 16.1147 8.20644 16.1147 8.49984C16.1147 8.79324 15.8768 9.03109 15.5834 9.03109H14.6755C14.4209 12.0303 12.0305 14.4207 9.03133 14.6753V15.5832C9.03133 15.8766 8.79348 16.1144 8.50008 16.1144C8.20668 16.1144 7.96883 15.8766 7.96883 15.5832V14.6753C4.96961 14.4207 2.57922 12.0303 2.32461 9.03109H1.41675C1.12335 9.03109 0.885498 8.79324 0.885498 8.49984C0.885498 8.20644 1.12335 7.96859 1.41675 7.96859H2.32461C2.57922 4.96937 4.96961 2.57897 7.96883 2.32437V1.4165C7.96883 1.1231 8.20668 0.885254 8.50008 0.885254ZM8.50008 3.36442C5.66387 3.36442 3.36466 5.66363 3.36466 8.49984C3.36466 11.3361 5.66387 13.6353 8.50008 13.6353C11.3363 13.6353 13.6355 11.3361 13.6355 8.49984C13.6355 5.66363 11.3363 3.36442 8.50008 3.36442ZM8.50008 6.90609C7.61988 6.90609 6.90633 7.61963 6.90633 8.49984C6.90633 9.38004 7.61988 10.0936 8.50008 10.0936C9.38029 10.0936 10.0938 9.38004 10.0938 8.49984C10.0938 7.61963 9.38029 6.90609 8.50008 6.90609ZM5.84383 8.49984C5.84383 7.03283 7.03308 5.84359 8.50008 5.84359C9.96709 5.84359 11.1563 7.03283 11.1563 8.49984C11.1563 9.96684 9.96709 11.1561 8.50008 11.1561C7.03308 11.1561 5.84383 9.96684 5.84383 8.49984Z"
+                  fill="#384250" />
+              </g>
+              <defs>
+                <clipPath id="clip0_416_42563">
+                  <rect width="17" height="17" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+            {{ en == 'en' ? 'My current location' : 'موقعي الحالي' }}
+          </button>
+          <div
+            class="absolute flex flex-row gap-5 w-1/4 top-3 right-3 rounded-md text-[16px] font-normal focus:outline-none text-center items-center bg-[#ffffff] text-[#000000]">
+            <app-search-dropdown
+              class="w-full"
+              [placeholder]="en == 'en' ? 'Search' : 'البحث'"
+              [minChars]="3"
+              [debounceTime]="300"
+              [loading]="isLoading"
+              [results]="searchResults"
+              [noResultsMessage]="en == 'en' ? 'No matching items found' : 'لا توجد نتائج'"
+              (search)="searchLocation($event)"
+              (resultSelect)="updateLocation($event)">
+            </app-search-dropdown>
+          </div>
+        </div>
+        <div
+          (click)="onLocationChoose()"
+          class="bg-[#0A84FF] text-[#FFFFFF] w-full h-[55px] flex flex-row justify-center items-center cursor-pointer">
+          {{ en == 'en' ? 'Confirm address' : 'تأكيد العنوان' }}
+        </div>
       </div>
     </div>
   </div>
-</div>
-}
+  }
+  

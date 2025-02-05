@@ -1,0 +1,83 @@
+@if(localizedAddress){
+<div
+  class="w-full mt-4 rounded-[6px] border border-[#2F2B3D38] px-[14px] py-[10px]"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-6">
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('country'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Country' : 'الدولة'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('state'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Region' : 'المنطقة'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('province'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Governorate' : 'المحافظة'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('city'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'City' : 'المدينة'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('municipality'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Municipality' : 'البلدية'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('neighbourhood'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'District' : 'الحي'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('road'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Road' : 'الشارع'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('postcode'))"
+      [isDisabled]="isDisabled"
+      class="w-full"
+      [label]="en == 'en' ? 'Post Code' : 'الرمز البريدي'"
+    >
+    </app-text-input-modern-2>
+
+    <app-text-input-modern-2
+      [formControl]="$any(form.get('locationDescription'))"
+      class="w-full md:col-span-2"
+      [label]="en == 'en' ? 'Location Description' : 'وصف العنوان'"
+      [placeholder]="
+        en == 'en' ? 'Enter Location Description' : 'أدخل وصف العنوان'
+      "
+      [isDisabled]="!isEditable"
+      [isRequired]="false"
+    >
+    </app-text-input-modern-2>
+  </div>
+</div>
+}
