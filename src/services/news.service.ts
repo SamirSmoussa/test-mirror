@@ -3513,6 +3513,68 @@ The Saudi Water Authority has stressed that all entities involved in water servi
                     </div>
                 </div>
       `
+    },
+    {
+      id: 55,
+      shortTitle: "LG Chem and AlKhorayef Group Announce Launch of RO Membrane Production Facility",
+      shortTitleAr: "\"إل جي كيم\" و\"مجموعة الخريّف\" تعلنان البدء في منشأة لإنتاج أغشية التناضح العكسي",
+      title: "In Presence of H.E. SWA President LG Chem and AlKhorayef Group Announce Launch of RO Membrane Production Facility in Saudi Arabia",
+      titleAr: "بحضور معالي رئيس الهيئة السعودية للمياه \"إل جي كيم\" و\"مجموعة الخريّف\" تعلنان البدء في منشأة لإنتاج أغشية التناضح العكسي في المملكة",
+      imageUrl: "../../assets/images/news/news-55.webp",
+      contentImageUrl: "../../assets/images/news/news-55.webp",
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: "February 4, 2025",
+      date: this.en === 'ar' ? '4 فبراير 2025' : 'February 4, 2025',
+      readTime: this.en === 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      content: `
+      <p>
+        His Excellency the President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, witnessed the signing of an agreement to establish a facility that enhances innovation in the production of reverse osmosis (RO) membranes, between LG Chem and AlKhorayef Group. This took place at the headquarters of the Saudi Water Authority in Riyadh, where the partnership was announced and officially launched under the authority's sponsorship. The initiative aims to enhance local content, support sustainability enablers, and localize desalination technologies by providing a regulatory framework and an integrated infrastructure focused on innovation, joint research, and development. It also contributes to the advancement of the vital water treatment sector and supports localization strategies by stimulating investment in local industries and promoting knowledge and technology transfer.
+      </p>
+      <br/>
+      <p>
+        The facility is scheduled to commence operations in early 2026 and will leverage the latest technologies and expertise to produce high-efficiency RO membranes, which are essential components in water desalination and treatment plants across the region.
+      </p>
+      <br/>
+      <p>
+        Commenting on the project's significance, AlKhorayef Group CEO, Mr. Mohammed AlKhorayef, stated:
+      </p>
+      <br/>
+      <p>
+        "This facility represents a major leap in our efforts to deliver high-quality, locally produced water treatment solutions. This initiative will create jobs and provide new opportunities for Saudi nationals within the water sector."
+      </p>
+      <br/>
+      <p>
+        Dr. Hon Hyung, Vice President of LG Chem, emphasized the importance of the partnership, stating: "We appreciate the support of the Saudi Water Authority for this project, which reflects our commitment to providing innovative technologies that contribute to the sustainability of the water industry in the Kingdom. This collaboration strengthens our ability to meet the growing demand for advanced water treatment solutions and aligns with our strategy to enhance localization and technology transfer to Saudi Arabia."
+      </p>
+      <br/>
+      <p>
+        Notably, this partnership will also support research, development, and innovation through collaboration with the Water Technologies Innovation and Research Institute (WTIIRA), the research arm of the Saudi Water Authority. This will facilitate the development of new water treatment solutions while providing specialized training programs for university students, aiming to transfer knowledge and prepare national talent to lead the future of water technologies in the Kingdom. The initiative further reinforces water resource sustainability and enhances technological self-sufficiency in this critical sector.
+      </p>
+    `,
+      contentAr: `
+    <p>
+      شهد معالي رئيس الهيئة السعودية للمياه؛ المهندس عبدالله بن إبراهيم العبدالكريم، توقيع اتفاقية إنشاء منشأة تعزز دور الابتكار لإنتاج أغشية التناضح العكسي (RO) وحلول المياه في مدينة الجبيل، بين شركة "إل جي كيم" و"مجموعة الخريّف"، (يوم أمس الثلاثاء) في مقر الهيئة بمدينة الرياض، حيث تم الإعلان عن هذه الشراكة والبدء في أعمالها برعاية من الهيئة السعودية للمياه، تأكيدًا على تعزيز المحتوى المحلي ودعم لمُمكّنات الاستدامة، وتوطين تقنيات التحلية،  بتوفير بيئة تنظيمية وبنية متكاملة ترتكز على الابتكار ودعم البحث المشترك والتطوير، وتسهم في تطوير القطاع الحيوي لمعالجة المياه، ودعم استراتيجيات التوطين، من خلال تحفيز الاستثمار في الصناعات المحلية، وتعزيز نقل المعرفة والتكنولوجيا.
+    </p>
+    <br/>
+    <p>
+      ومن المقرر أن تبدأ عملياتها التشغيلية في أوائل عام 2026، وستعتمد على أحدث التقنيات والخبرات لإنتاج أغشية تناضح عكسي عالية الكفاءة، تشكل عنصرًا أساسيًا في محطات تحلية المياه وحلول المياه على مستوى المنطقة.
+    </p>
+    <br/>
+    <p>
+      وفي هذا السياق، عبّر الرئيس التنفيذي لمجموعة الخريّف؛ الأستاذ محمد الخريّف، عن أهمية المشروع قائلاً:
+    </p>
+    <br/>
+    <p>
+      "يمثل هذا التعاون خطوة استراتيجية نحو تقديم حلول معالجة مياه متقدمة مصنّعة محليًا، بما يساهم في تعزيز الأمن المائي في المملكة، ودعم الاقتصاد الوطني، كما ستخلق فرص عمل جديدة بما ينسجم مع جهود التوطين".
+    </p>
+    <br/>
+    <p>
+      من جانبه، أكد نائب الرئيس في "إل جي كيم"، الدكتور هون هيونغ، على أهمية هذه الشراكة بقوله: "نثمّن رعاية الهيئة السعودية للمياه لهذا المشروع، الذي يعكس التزامنا بتقديم تقنيات مبتكرة، تدعم استدامة صناعة المياه في المملكة، مشيراً إلى أن هذا التعاون يعزز القدرة على تلبية الاحتياجات المتزايدة من حلول معالجة المياه المتطورة، ويعكس استراتيجية تعزيز التوطين ونقل التكنولوجيا إلى المملكة".
+    </p>
+    <br/>
+    <p>
+      جدير بالذكر أن هذه الشراكة ستسهم في دعم البحث والابتكار، من خلال التعاون مع معهد ابتكار تقنيات المياه والأبحاث المتقدمة (وتيرا) الذراع البحثي للهيئة السعودية للمياه، مما يعزز تطوير حلول جديدة لتقنيات معالجة المياه، كما ستوفر برامج تدريبية متخصصة لطلاب الجامعات ورواد الأعمال؛ بهدف نقل المعرفة، وإعداد كوادر وطنية قادرة على قيادة مستقبل تقنيات المياه في المملكة، بما يعزز استدامة الموارد المائية، وتحقيق الاكتفاء التقني في هذا المجال الحيوي.
+  `
     }
 
 

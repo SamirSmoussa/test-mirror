@@ -1,3 +1,5 @@
+import { LocationAddressDto } from "./IAddress.interface";
+
 export interface SubmitReportDTO {
   beneficiaryFirstName: string;
   beneficiaryLastName: string;
@@ -7,7 +9,7 @@ export interface SubmitReportDTO {
   longitude: number;
   latitude: number;
   locationDescription?: string;
-
+  violationAddressDetails:LocationAddressDto;
   type: number;
   leakAmount: number;
 
@@ -25,6 +27,7 @@ export interface ICitizensViolationReport {
   latitude: number;
 
   locationDescription?: string;
+  violationAddressDetails:LocationAddressDto;
 
   type: number;
   leakAmount: number;
