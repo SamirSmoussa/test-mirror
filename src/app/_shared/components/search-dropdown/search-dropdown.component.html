@@ -1,0 +1,72 @@
+<div class="relative w-full" [class.opacity-50]="disabled">
+    <!-- Search Input -->
+    <div class="relative">
+      <input
+        #searchInput
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onInputChange()"
+        (keydown)="onKeyDown($event)"
+        [placeholder]="placeholder"
+        [disabled]="disabled"
+        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+        [class.pr-10]="searchTerm || loading" />
+  
+      <!-- Loading Spinner or Clear Button -->
+      <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+        <div *ngIf="loading" class="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900"></div>
+        <button
+          *ngIf="!loading && searchTerm"
+          (click)="clearSearch($event)"
+          class="text-gray-400 hover:text-gray-600"
+          aria-label="Clear search">
+          &times;
+        </button>
+      </div>
+    </div>
+  
+    <!-- Results Dropdown -->
+    <div
+      *ngIf="isOpen && (loading || results.length > 0 || searchTerm.length >= minChars)"
+      class="absolute z-50 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-96 overflow-y-auto">
+      
+      <!-- Loading State -->
+      <div *ngIf="loading" class="p-4 text-center text-gray-500">
+       {{ en == 'en' ? 'Searching ...' : 'جاري البحث ..'}}
+      </div>
+  
+      <!-- Results List -->
+      <ng-container *ngIf="!loading">
+        <ul *ngIf="results.length > 0; else noResults">
+          <li
+            *ngFor="let result of results; let i = index"
+            (click)="onResultClick(result)"
+            (mouseover)="highlightedIndex = i"
+            class="p-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3"
+            [class.bg-gray-100]="i === highlightedIndex">
+            
+            <!-- Optional Image -->
+            <img
+              *ngIf="result.imageUrl"
+              [src]="result.imageUrl"
+              [alt]="result.title"
+              class="w-10 h-10 rounded-full object-cover" />
+            
+            <div class="flex-1">
+              <div class="font-medium">{{ result.title }}</div>
+              <div *ngIf="result.subtitle" class="text-sm text-gray-500">
+                {{ result.subtitle }}
+              </div>
+            </div>
+          </li>
+        </ul>
+  
+        <!-- No Results Template -->
+        <ng-template #noResults>
+          <div *ngIf="searchTerm.length >= minChars" class="p-4 text-center text-gray-500">
+            {{ noResultsMessage }}
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+  </div>
