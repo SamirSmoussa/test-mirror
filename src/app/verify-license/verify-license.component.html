@@ -33,7 +33,13 @@
         </div>
         <div class="flex flex-col">
           <span class="font-semibold">{{
-            language == "en" ? "Commercial Register:" : "السجل التجاري:"
+            companyDetails.establishmentType == "Non_Government"
+              ? language == "en"
+                ? "National Unified Number :"
+                : "الرقم الوطني الموحد:"
+              : language == "en"
+              ? "Establishment's Decision Number :"
+              : ": رقم قرار التأسيس"
           }}</span>
           <span class="mt-1">
             {{ companyDetails.commercialRegisterNumber }}
