@@ -51,6 +51,7 @@ import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-tr
 import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
+import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 
 export const routes: Routes = [
 
@@ -97,7 +98,7 @@ export const routes: Routes = [
   { path: 'pilot-plant', redirectTo: 'wtiira/pilot-plant' },
   { path: 'wtiira/pilot-plant', component: DgaPilotPlantComponent },
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
-
+  { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
   // --------------------------------------------------------------------------------------------------------------
 
 
