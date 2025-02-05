@@ -12,7 +12,7 @@
 
   <!-- title -->
   <div class="flex flex-col gap-2 text-[#161b26] flex-1">
-    <h1 class="text-md font-bold">{{en === 'ar' ? news.titleAr : news.title}}</h1>
+    <h1 class="text-md font-bold" [innerHTML]="en == 'ar' ?  news.titleAr : news.title"></h1>
 
     <p *ngIf="description" class="text-sm mt-4">{{en === 'ar' ? news.content.ar : news.content.en}}</p>
   </div>
