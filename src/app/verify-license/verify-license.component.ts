@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
@@ -8,6 +8,7 @@ import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { CommonModule } from '@angular/common';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { CityByCodePipe } from '../_shared/pipes/CityByCode';
+import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
 
 enum DocumentCategory {
   License,
@@ -58,6 +59,8 @@ export class VerifyLicenseComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
+    private router: Router,
+    private toastr: DgaToasterService,
     private metaService: MetaTagsService
   ) {}
 
@@ -102,7 +105,7 @@ export class VerifyLicenseComponent implements OnInit {
         },
         (error) => {
           console.error('Error viewing PDF:', error);
-          alert('حدث خطأ أثناء عرض الملف .');
+          this.toastr.error(error.error.title, 'حدث خطأ أثناء تحميل الملف .');
         }
       );
   }
@@ -142,7 +145,7 @@ export class VerifyLicenseComponent implements OnInit {
         },
         (error) => {
           console.error('Error downloading PDF:', error);
-          alert('حدث خطأ أثناء تحميل الملف .');
+          this.toastr.error(error.error.title, 'حدث خطأ أثناء تحميل الملف .');
         }
       );
   }
@@ -159,7 +162,9 @@ export class VerifyLicenseComponent implements OnInit {
           this.companyDetails = data; // يعرض جميع الرخص الخاصة بالشركة
         },
         (error) => {
-          console.error('Error fetching company details', error);
+          this.toastr.error(error.error.title, error.error.detail);
+
+          this.router.navigateByUrl('/');
         }
       );
   }
