@@ -3545,7 +3545,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       </p>
       <br/>
       <p>
-        Dr. Hon Hyung, Vice President of LG Chem, emphasized the importance of the partnership, stating: "We appreciate the support of the Saudi Water Authority for this project, which reflects our commitment to providing innovative technologies that contribute to the sustainability of the water industry in the Kingdom. This collaboration strengthens our ability to meet the growing demand for advanced water treatment solutions and aligns with our strategy to enhance localization and technology transfer to Saudi Arabia."
+        Dr. Hoon Hyung, Vice President of LG Chem, emphasized the importance of the partnership, stating: "We appreciate the support of the Saudi Water Authority for this project, which reflects our commitment to providing innovative technologies that contribute to the sustainability of the water industry in the Kingdom. This collaboration strengthens our ability to meet the growing demand for advanced water treatment solutions and aligns with our strategy to enhance localization and technology transfer to Saudi Arabia."
       </p>
       <br/>
       <p>
