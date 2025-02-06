@@ -159,30 +159,46 @@ export class SawqiUiComponent implements OnInit {
 
 
   onSubmit(): void {
-    const formData = {
-      param: this.selectedParameters.map(param => param.name),
-      ...this.records.value.reduce((acc: any, record: any, index: number) => {
-        acc[`value${index + 1}`] = this.selectedParameters.map(param => record[param.id]);
-        return acc;
-      }, {}),
-      min: this.selectedParameters.map(param =>
-        this.analysisForm.get(`min_${param.id}`)?.value
-      ),
-      max: this.selectedParameters.map(param =>
-        this.analysisForm.get(`max_${param.id}`)?.value
-      ),
-      wi: this.selectedParameters.map(param =>
-        this.analysisForm.get(`wi_${param.id}`)?.value
-      )
-    };
+    const selectedParamNames = this.selectedParameters.map(param => param.name);
+
+    const formData = [
+      // First row: Parameter names
+      ['S.No', ...selectedParamNames],
+
+      // Second row: Maximum standards
+      ['Stand.max', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value
+      )],
+
+      // Third row: Minimum standards
+      ['min', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value
+      )],
+
+      // Record rows
+      ...this.records.controls.map((record, index) => [
+        index + 1,
+        ...selectedParamNames.map(param =>
+          record.get(this.getParamIdByName(param).toString())?.value
+        )
+      ]),
+
+      // Weights row
+      ['Wi', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value
+      )]
+    ];
 
     console.log('Form Data:', formData);
-    // Add your submission logic here
 
     const calculatedScore = this.calculateScore(formData);
-
     this.showResults(calculatedScore);
+  }
 
+  // Helper method to get parameter ID by name
+  private getParamIdByName(paramName: string): number {
+    const param = this.parameters.find(p => p.name === paramName);
+    return param ? param.id : -1;
   }
 
   calculateScore(formData: any): number {
