@@ -20,27 +20,22 @@ interface Parameter {
     RouterModule,
     DgaPageContainerComponent,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   templateUrl: './sawqi-ui.component.html'
 })
 export class SawqiUiComponent implements OnInit {
-  // Page Container Properties
   language: string = $localize`:@@en:en`;
   en: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
-    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    {
-      title: { en: 'About SWA', ar: 'عن الهيئة' },
-      // link: { path: '/home', fragment: 'aboutSWASection' },
-    },
+    { title: { en: 'Main Page', ar: 'الرئيسية' }, link: { path: '/home' } },
+    { title: { en: 'About SWA', ar: 'عن الهيئة' } }
   ];
   pageName: ILocalizedItem = {
     en: 'National Water Strategy',
-    ar: 'الاستراتيجية الوطنية للمياه',
+    ar: 'الاستراتيجية الوطنية للمياه'
   };
 
-  // Form Properties
   analysisForm!: FormGroup;
   parameters: Parameter[] = [
     { id: 1, name: 'pH', unit: 'pH units' },
@@ -64,7 +59,7 @@ export class SawqiUiComponent implements OnInit {
     { id: 19, name: 'TDS', unit: 'mg/L' },
     { id: 20, name: 'TOC', unit: 'mg/L' },
     { id: 21, name: 'Gross alpha', unit: 'Bq/L' },
-    { id: 22, name: 'Sodium', unit: 'mg/L' }
+    { id: 22, name: 'Sodium', unit: 'mg/L' },
   ];
 
   constructor(private fb: FormBuilder) { }
@@ -74,13 +69,33 @@ export class SawqiUiComponent implements OnInit {
   }
 
   private initForm(): void {
+    // Parameter selection controls
     const parameterControls = this.parameters.reduce((acc, param) => ({
       ...acc,
       [param.id]: [false]
     }), {});
 
+    // Parameter limit controls (min, max, wi)
+    const limitControls = this.parameters.reduce((acc, param) => ({
+      ...acc,
+      [`min_${param.id}`]: ['', [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]],
+      [`max_${param.id}`]: ['', [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]],
+      [`wi_${param.id}`]: ['', [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/),
+        Validators.min(0)
+      ]]
+    }), {});
+
     this.analysisForm = this.fb.group({
       parameterSelection: this.fb.group(parameterControls),
+      ...limitControls,
       records: this.fb.array([])
     });
 
@@ -101,17 +116,28 @@ export class SawqiUiComponent implements OnInit {
     return this.parameters.filter(param => selection[param.id]);
   }
 
+  onlyNumbersAndDecimal(event: any): void {
+    const input = event.target.value;
+    // Regex to allow only numbers and one decimal point
+    event.target.value = input.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+  }
+
   addRecord(): void {
     const recordGroup = this.selectedParameters.reduce((acc, param) => ({
       ...acc,
-      [param.id]: ['', Validators.required]
+      [param.id]: ['', [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]]
     }), {});
 
     this.records.push(this.fb.group(recordGroup));
   }
 
   removeRecord(index: number): void {
-    this.records.removeAt(index);
+    if (this.records.length > 1) {
+      this.records.removeAt(index);
+    }
   }
 
   onParameterChange(): void {
@@ -123,29 +149,54 @@ export class SawqiUiComponent implements OnInit {
     });
   }
 
-  isFieldInvalid(recordIndex: number, fieldName: string): boolean {
-    const record = this.records.at(recordIndex);
-    const field = record?.get(fieldName);
-    return Boolean(field?.invalid && (field?.dirty || field?.touched));
+
+  calculateGrade(score: number): string {
+    if (score >= 90) return 'Grade A';
+    if (score >= 80) return 'Grade B';
+    if (score >= 70) return 'Grade C';
+    return 'Grade D';
   }
 
+
   onSubmit(): void {
-    if (this.analysisForm.valid && this.selectedParametersCount >= 6) {
-      const records = this.records.value;
-
-      // Transform data to group values by parameter
-      const formattedData = this.selectedParameters.reduce((acc: any, param) => {
-        const values = records.map((record: any) => record[param.id]);
-
-        acc[param.name] = {
-          unit: param.unit,
-          values: values
-        };
-
+    const formData = {
+      param: this.selectedParameters.map(param => param.name),
+      ...this.records.value.reduce((acc: any, record: any, index: number) => {
+        acc[`value${index + 1}`] = this.selectedParameters.map(param => record[param.id]);
         return acc;
-      }, {});
+      }, {}),
+      min: this.selectedParameters.map(param =>
+        this.analysisForm.get(`min_${param.id}`)?.value
+      ),
+      max: this.selectedParameters.map(param =>
+        this.analysisForm.get(`max_${param.id}`)?.value
+      ),
+      wi: this.selectedParameters.map(param =>
+        this.analysisForm.get(`wi_${param.id}`)?.value
+      )
+    };
 
-      console.log('Form Data:', formattedData);
-    }
+    console.log('Form Data:', formData);
+    // Add your submission logic here
+
+    const calculatedScore = this.calculateScore(formData);
+
+    this.showResults(calculatedScore);
+
+  }
+
+  calculateScore(formData: any): number {
+    // Implement your specific scoring algorithm here
+    // This is a placeholder example
+    return 70;
+  }
+
+  showResultModal: boolean = false;
+  calculatedScore: number = 0;
+  calculatedGrade: string = '';
+  showResults(score: number) {
+    this.calculatedScore = score;
+    this.calculatedGrade = this.calculateGrade(score);
+    this.showResultModal = true;
   }
 }
