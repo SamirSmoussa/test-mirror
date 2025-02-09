@@ -39,11 +39,11 @@ interface MenuItem {
     trigger('slideMenu', [
       transition(':enter', [
         style({ transform: 'translateX({{ direction }})' }),
-        animate('300ms ease-out', style({ transform: 'translateX(0)' }))
+        animate('300ms linear', style({ transform: 'translateX(0)' }))
       ]),
       transition(':leave', [
         style({ transform: 'translateX(0)' }),
-        animate('300ms ease-in', style({ transform: 'translateX({{ direction }})' }))
+        animate('300ms linear', style({ transform: 'translateX({{ direction }})' }))
       ])
     ])
   ],
