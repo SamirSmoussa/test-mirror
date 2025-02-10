@@ -38,12 +38,12 @@ interface MenuItem {
   animations: [
     trigger('slideMenu', [
       transition(':enter', [
-        style({ transform: 'translateX(100%)' }),
-        animate('300ms ease-out', style({ transform: 'translateX(0)' }))
+        style({ transform: 'translateX({{ direction }})' }),
+        animate('300ms linear', style({ transform: 'translateX(0)' }))
       ]),
       transition(':leave', [
         style({ transform: 'translateX(0)' }),
-        animate('300ms ease-in', style({ transform: 'translateX(100%)' }))
+        animate('300ms linear', style({ transform: 'translateX({{ direction }})' }))
       ])
     ])
   ],
@@ -60,7 +60,7 @@ interface MenuItem {
 
         <!-- Menu Container -->
         <div *ngIf="isOpen"
-        [@slideMenu]
+        [@slideMenu]="getSlideAnimation()"
         class="absolute inset-y-0 start-0 w-[85%] max-w-[400px] bg-white shadow-xl"
         (click)="$event.stopPropagation()">
 
@@ -231,6 +231,8 @@ export class MobileMenuComponent implements OnInit {
   initialized = false;
   en = $localize`:@@en:en`;
 
+  dirAr = 'translateX(100%)'
+
   constructor(private router: Router) { }
 
   ngOnInit() {
@@ -295,5 +297,13 @@ export class MobileMenuComponent implements OnInit {
   onOpenOverlay() {
     this.closeMenu.emit();
     this.openOverlay.emit();
+  }
+
+  getSlideAnimation() {
+    const direction = this.en === 'en' ? '-100%' : '100%';
+    return {
+      value: '',
+      params: { direction }
+    };
   }
 }

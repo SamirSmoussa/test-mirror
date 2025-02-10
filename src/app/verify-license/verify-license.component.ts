@@ -8,7 +8,9 @@ import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { CommonModule } from '@angular/common';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { CityByCodePipe } from '../_shared/pipes/CityByCode';
+import { RegionByCodePipe } from '../_shared/pipes/region-by-code.pipe';
 import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 enum DocumentCategory {
   License,
@@ -27,6 +29,9 @@ enum DocumentCategory {
     RouterModule,
     DgaPageContainerComponent,
     CityByCodePipe,
+    RegionByCodePipe,
+    DgaLoaderComponent
+
   ],
 })
 export class VerifyLicenseComponent implements OnInit {
@@ -62,18 +67,15 @@ export class VerifyLicenseComponent implements OnInit {
     private router: Router,
     private toastr: DgaToasterService,
     private metaService: MetaTagsService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.commercialRegisterNumber = this.route.snapshot.paramMap.get('id')!;
     this.fetchCompanyDetailsByLicense();
-    this.metaService.setMetaTags(
-      this.pageName,
-      this.description,
-      this.keywords,
-      this.language
-    );
+
   }
+
+  showLogo = false;
 
   viewPdf(category: DocumentCategory, id: string): void {
     let url = '';
@@ -94,6 +96,8 @@ export class VerifyLicenseComponent implements OnInit {
         url = `${this.baseUrl}StorageUnit/generate-assets/${id}/true/true`;
         break;
     }
+    this.showLogo = true;
+
     this.http
       .get(url, {
         responseType: 'blob',
@@ -102,15 +106,19 @@ export class VerifyLicenseComponent implements OnInit {
         (data: Blob) => {
           const fileURL = URL.createObjectURL(data);
           window.open(fileURL, '_blank');
+          this.showLogo = false;
         },
         (error) => {
+          this.showLogo = false;
           console.error('Error viewing PDF:', error);
           this.toastr.error(error.error.title, 'حدث خطأ أثناء تحميل الملف .');
         }
       );
   }
 
+  downloadLoading = false;
   downloadPdf(category: DocumentCategory, id: string): void {
+    this.showLogo = true;
     let url = '';
     switch (category) {
       case DocumentCategory.License:
@@ -142,8 +150,10 @@ export class VerifyLicenseComponent implements OnInit {
           a.download = `Document_${id}.pdf`;
           a.click();
           window.URL.revokeObjectURL(url);
+          this.showLogo = false;
         },
         (error) => {
+          this.showLogo = false;
           console.error('Error downloading PDF:', error);
           this.toastr.error(error.error.title, 'حدث خطأ أثناء تحميل الملف .');
         }
@@ -158,6 +168,16 @@ export class VerifyLicenseComponent implements OnInit {
       .subscribe(
         (data) => {
           console.log(data);
+          this.pageName = {
+            ar: data.companyName,
+            en: data.companyNameEnglish,
+          }
+          this.metaService.setMetaTags(
+            this.pageName,
+            this.description,
+            this.keywords,
+            this.language
+          );
 
           this.companyDetails = data; // يعرض جميع الرخص الخاصة بالشركة
         },
