@@ -1,6 +1,6 @@
+import { style } from '@angular/animations';
 import { Component, OnInit, Input, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { EChartsOption } from 'echarts';
 
@@ -9,12 +9,12 @@ import { EChartsOption } from 'echarts';
   standalone: true,
   imports: [CommonModule, NgxEchartsModule],
   template: `
-    <div *ngIf="isBrowser" class="w-full">
+    <div *ngIf="isBrowser" class="w-full flex items-center justify-center">
       <div
         echarts
         [options]="gaugeOption"
         class="demo-chart"
-        style="width: 100%; height: 400px;"
+        style="width: 98%;"
       ></div>
     </div>
   `
@@ -22,15 +22,28 @@ import { EChartsOption } from 'echarts';
 export class SawqiChartComponent implements OnInit {
   @Input() data: number = 0;
 
+  en = $localize`:@@en:en`;
+
   isBrowser = false;
   gaugeOption: EChartsOption = {};
+
+  private readonly QUALITY_COLORS = {
+    high: '#10B981',    // 95-100
+    good: '#3B82F6',    // 85-94
+    medium: '#F59E0B',  // 75-84
+    low: '#EF4444',     // 65-74
+    poor: '#000000'     // 0-64
+  };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
+
   ngOnChanges() {
     if (this.isBrowser) {
-      this.createGaugeChart();
+      setTimeout(() => {
+        this.createGaugeChart();
+      }, 600)
     }
   }
 
@@ -41,88 +54,81 @@ export class SawqiChartComponent implements OnInit {
   }
 
   createGaugeChart() {
+    const normalizedValue = this.data / 100; // Convert input to 0-1 scale
+
     this.gaugeOption = {
+      style: {
+        fontFamily: "IBM-Plex-Sans-Arabic",
+      },
       series: [
         {
           type: 'gauge',
           startAngle: 180,
           endAngle: 0,
-          center: ['50%', '75%'],
-          radius: '90%',
+          center: ['50%', '50%'],
+          radius: '100%',
           min: 0,
           max: 1,
-          splitNumber: 8,
+
           axisLine: {
+
             lineStyle: {
-              width: 6,
+              width: 10,
               color: [
-                [0.25, '#FF6E76'],
-                [0.5, '#FDDD60'],
-                [0.75, '#58D9F9'],
-                [1, '#7CFFB2']
+                [0.64, this.QUALITY_COLORS.poor],    // 0-64
+                [0.74, this.QUALITY_COLORS.low],     // 65-74
+                [0.84, this.QUALITY_COLORS.medium],  // 75-84
+                [0.94, this.QUALITY_COLORS.good],    // 85-94
+                [1.00, this.QUALITY_COLORS.high],    // 95-100
               ]
             }
           },
           pointer: {
-            icon: 'path://M12.8,0.7l12,40.1H0.7L12.8,0.7z',
-            length: '12%',
-            width: 20,
-            offsetCenter: [0, '-60%'],
             itemStyle: {
-              color: 'auto'
+              color: '#000'
             }
           },
           axisTick: {
-            length: 12,
+
+            length: 2,
             lineStyle: {
               color: 'auto',
-              width: 2
-            }
-          },
-          splitLine: {
-            length: 20,
-            lineStyle: {
-              color: 'auto',
-              width: 5
+              width: 1
             }
           },
           axisLabel: {
-            color: '#464646',
-            fontSize: 20,
-            distance: -60,
-            rotate: 'tangential',
+
             formatter: (value: number) => {
-              if (value === 0.875) {
-                return "High Quality";
-              } else if (value === 0.625) {
-                return "Very Good";
-              } else if (value === 0.375) {
-                return "Medium Quality";
-              } else if (value === 0.125) {
-                return "Low Quality";
-              } else {
-                return "Poor";
-              }
-            }
+              const percentage = (value * 100).toFixed(0);
+              const status = this.getQualityStatus(value * 100);
+              if (percentage === "100") return `${percentage}\n${status}`
+              else if (percentage === "0") return `${percentage}\n${status}`;
+              else if (percentage === "70") return `${percentage}\n${status}`;
+              else if (percentage === "80") return `${percentage}\n${status}`;
+              else if (percentage === "90") return `${percentage}\n${status}`;
+              else return ``
+            },
+            color: 'auto',
           },
           title: {
             offsetCenter: [0, '-10%'],
             fontSize: 20
           },
           detail: {
-            fontSize: 30,
-            offsetCenter: [0, '-35%'],
             valueAnimation: true,
             formatter: (value: number) => {
-              let data = this.convertToGaugeValue(value);
-              return data + '';
+              const percentage = (value * 100).toFixed(0);
+              const status = this.getQualityStatus(value * 100);
+              return `${percentage}\n${status}`;
             },
-            color: 'inherit'
+            fontFamily: "IBM-Plex-Sans-Arabic",  // Note the quotes
+            padding: [10, 0, 0, 0],
+            color: 'auto'
           },
           data: [
             {
-              value: this.data,
-              name: this.getQualityStatus(this.data)
+              value: normalizedValue,
+              // name: this.getQualityStatus(this.data)
             }
           ]
         }
@@ -132,30 +138,15 @@ export class SawqiChartComponent implements OnInit {
 
   private getQualityStatus(data: number): string {
     if (data >= 95 && data <= 100) {
-      return "High Quality";
+      return this.en === "en" ? "High Quality" : "عالية الجودة";
     } else if (data >= 85 && data <= 94) {
-      return "Very Good";
+      return this.en === "en" ? "Very Good" : "جيدة جدا";
     } else if (data >= 75 && data <= 84) {
-      return "Medium Quality";
+      return this.en === "en" ? "Medium Quality" : "متوسطة الجودة";
     } else if (data >= 65 && data <= 74) {
-      return "Low Quality";
+      return this.en === "en" ? "Low Quality" : "منخفضة الجودة";
     } else {
-      return "Poor";
-    }
-  }
-
-  // Helper method to convert score to gauge value
-  private convertToGaugeValue(score: number): number {
-    if (score >= 95 && score <= 100) {
-      return 0.875; // High Quality
-    } else if (score >= 85 && score <= 94) {
-      return 0.625; // Very Good
-    } else if (score >= 75 && score <= 84) {
-      return 0.375; // Medium Quality
-    } else if (score >= 65 && score <= 74) {
-      return 0.125; // Low Quality
-    } else {
-      return 0.125; // Poor
+      return this.en === "en" ? "Very Low Quality" : "رديئة";
     }
   }
 }

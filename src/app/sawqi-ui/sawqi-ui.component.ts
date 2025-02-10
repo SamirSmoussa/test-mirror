@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
@@ -7,6 +7,10 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import * as XLSX from 'xlsx';
 import { SawqiChartComponent } from './sawqi-chart/sawqi-chart.component';
+import { FileDropzoneComponent } from '../_shared/_forms/file-dropzone/file-dropzone.component';
+import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 
 interface Parameter {
   id: number;
@@ -40,23 +44,28 @@ interface Values {
     DgaPageContainerComponent,
     FormsModule,
     ReactiveFormsModule,
-    SawqiChartComponent
+    SawqiChartComponent,
+    FileDropzoneComponent,
+    DgaButtonComponent,
+    DgaLoaderComponent
   ],
   templateUrl: './sawqi-ui.component.html'
 })
 export class SawqiUiComponent implements OnInit {
   language: string = $localize`:@@en:en`;
   en: string = $localize`:@@en:en`;
+  showLogo = false;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: 'الرئيسية' }, link: { path: '/home' } },
     { title: { en: 'About SWA', ar: 'عن الهيئة' } }
   ];
   pageName: ILocalizedItem = {
-    en: 'National Water Strategy',
-    ar: 'الاستراتيجية الوطنية للمياه'
+    en: 'Water Quality Analysis',
+    ar: 'موشر جودة المياه '
   };
 
   analysisForm!: FormGroup;
+  xlsx!: FormGroup;
   parameters: Parameter[] = [
     { id: 1, name: 'pH', unit: 'pH units' },
     { id: 2, name: 'Temperature', unit: '°C' },
@@ -82,7 +91,10 @@ export class SawqiUiComponent implements OnInit {
     { id: 22, name: 'Sodium', unit: 'mg/L' },
   ];
 
-  constructor(private fb: FormBuilder) { }
+  isBrowser: boolean = false;
+  constructor(@Inject(PLATFORM_ID) private platformId: Object, private fb: FormBuilder, private toast: DgaToasterService) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   ngOnInit(): void {
     this.initForm();
@@ -105,6 +117,7 @@ export class SawqiUiComponent implements OnInit {
 
 
   onFileChange(event: any): void {
+    console.log(this.xlsx.value)
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.onload = (e: any) => {
@@ -113,6 +126,9 @@ export class SawqiUiComponent implements OnInit {
       // Get the inputs sheet
       const inputsSheet = workbook.Sheets['inputs'];
       if (!inputsSheet) {
+        let title = this.en === "en" ? "Error" : "خطأ";
+        let message = this.en === "en" ? "Inputs sheet not found" : "ارفع ملف يتوافق مع الشروط";
+        this.toast.error(title, message);
         console.error('Inputs sheet not found!');
         return;
       }
@@ -323,6 +339,7 @@ export class SawqiUiComponent implements OnInit {
 
   chartData: any = null
   calculateAQI() {
+    this.showLogo = true
     let A = 0;
     let sum = 0;
     let sumwi = 0;
@@ -356,7 +373,13 @@ export class SawqiUiComponent implements OnInit {
 
     console.log("------------")
     console.log(`AQI : ${A - D}`)
-    this.chartData = A - D
+
+    if (this.isBrowser) {
+      setTimeout(() => {
+        this.chartData = A - D
+        this.showLogo = false
+      }, 500)
+    }
     console.log("------------")
 
     if (A - D >= 95 && A - D <= 100)
@@ -401,6 +424,10 @@ export class SawqiUiComponent implements OnInit {
 
 
   private initForm(): void {
+
+    this.xlsx = this.fb.group({
+      file: ['']
+    })
     // Parameter selection controls
     const parameterControls = this.parameters.reduce((acc, param) => ({
       ...acc,
