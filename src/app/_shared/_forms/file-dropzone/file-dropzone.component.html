@@ -46,27 +46,27 @@
   </ngx-dropzone>
   <ng-container *ngIf="control.value">
     <div
-      class=" flex flex-row items-center justify-between p-2 border bg-gray-100 hover:bg-gray-200 border-gray-300 rounded mt-2">
-      <div class="flex flex-col justify-start gap-1">
-        <div class="text-gray-600 flex gap-2 justify-center items-center truncate ">
-          <i class="fa-solid fa-circle-check text-[#1b8354] text-[24px]"></i>
-          <p>
+      class="relative flex flex-row flex-wrap sm:flex-nowrap items-center p-2 border bg-gray-100 hover:bg-gray-200 border-gray-300 rounded mt-2">
+      <div class="flex flex-col w-full sm:w-auto justify-start gap-1">
+        <div class="text-gray-600 flex gap-2 justify-start items-center flex-wrap sm:flex-nowrap">
+          <i class="fa-solid fa-circle-check text-[#1b8354] text-[20px] flex-shrink-0"></i>
+          <p class="truncate max-w-[200px] sm:max-w-none">
             {{ en == 'ar'
             ? 'الملف: ' + (control.value.name | truncate: 24)
             : 'File: ' + (control.value.name | truncate: 24)
             }}
           </p>
 
-          <small>
+          <small class="flex-shrink-0">
             ({{ (control.value.size / 1024).toFixed(2) }} KB)
           </small>
         </div>
-
       </div>
-      <i class="fa-solid fa-xmark text-[#161616] cursor-pointer" (click)="removeFile($event)"></i>
+
+      <i class="fa-solid fa-xmark text-[#161616] cursor-pointer flex-shrink-0 absolute translate-y-[-50%] top-[50%] end-2"
+        (click)="removeFile($event)"></i>
     </div>
   </ng-container>
-
   <!-- Description section -->
   <div *ngIf="description" class="text-[13px] text-gray-500 mt-4">
     <ng-container *ngIf="isTemplateRef(description); else plainText">
