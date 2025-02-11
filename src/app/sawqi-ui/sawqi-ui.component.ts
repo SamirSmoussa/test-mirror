@@ -100,6 +100,9 @@ export class SawqiUiComponent implements OnInit {
   selctedType = 'parameters';
 
   selected(data: any) {
+    this.chartData = null
+    this.analysisForm.reset()
+    this.xlsx.reset()
     this.selctedType = data
 
   }

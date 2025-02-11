@@ -28,11 +28,11 @@ export class SawqiChartComponent implements OnInit {
   gaugeOption: EChartsOption = {};
 
   private readonly QUALITY_COLORS = {
-    high: '#10B981',    // 95-100
-    good: '#3B82F6',    // 85-94
-    medium: '#F59E0B',  // 75-84
-    low: '#EF4444',     // 65-74
-    poor: '#000000'     // 0-64
+    high: '#19b069',    // 95-100
+    good: '#2d90fa',    // 85-94
+    medium: '#f78f07',  // 75-84
+    low: '#f24438',     // 65-74
+    poor: '#6b7380'     // 0-64
   };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
@@ -62,6 +62,10 @@ export class SawqiChartComponent implements OnInit {
       },
       series: [
         {
+          animation: true,
+          animationDuration: 1500, // Increased duration for smoother transition
+          animationDelay: 200, // Slightly reduced delay
+          animationEasing: 'cubicInOut', // More natural easing
           type: 'gauge',
           startAngle: 180,
           endAngle: 0,
@@ -71,21 +75,25 @@ export class SawqiChartComponent implements OnInit {
           max: 1,
 
           axisLine: {
+            roundCap: true,
 
             lineStyle: {
-              width: 10,
+              width: 12,
               color: [
                 [0.64, this.QUALITY_COLORS.poor],    // 0-64
                 [0.74, this.QUALITY_COLORS.low],     // 65-74
                 [0.84, this.QUALITY_COLORS.medium],  // 75-84
                 [0.94, this.QUALITY_COLORS.good],    // 85-94
                 [1.00, this.QUALITY_COLORS.high],    // 95-100
-              ]
+              ],
+
             }
           },
           pointer: {
+            length: 150,
+
             itemStyle: {
-              color: '#000'
+              color: 'auto'
             }
           },
           axisTick: {
