@@ -482,6 +482,15 @@ export class DgaReportsComponent implements OnInit {
       date: '2024',
       img: '/assets/images/reports/Sustainability.webp',
       color: '#1848a8'
+    }, {
+      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
+      description: this.en === 'ar'
+        ? 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه'
+        : 'Guidelines for Environmental Compliance in the Water Sector',
+      fileUrl: 'https://swa-cdn.swa.gov.sa/Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
+      date: '2024',
+      img: '/assets/images/reports/Environmental-Compliance-in-the-Water.webp',
+      color: '#1848a8'
     }
     ,
     {

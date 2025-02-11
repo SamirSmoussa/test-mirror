@@ -101,7 +101,7 @@ export class DgaSustainabilityComponent implements OnInit {
       img: '/assets/images/sustainability/card1.webp',
     },
     {
-      title: { en: 'Community', ar: 'المجتمــع' },
+      title: { en: 'Social', ar: 'المجتمــع' },
       list: [
         { en: 'Beneficiary Interests.', ar: ' مصالح المستفيدين.' },
         { en: 'Occupational Health & Safety.', ar: ' السلامة والصحة المهنية.' },
