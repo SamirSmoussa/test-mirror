@@ -3576,6 +3576,71 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     <p>
       جدير بالذكر أن هذه الشراكة ستسهم في دعم البحث والابتكار، من خلال التعاون مع معهد ابتكار تقنيات المياه والأبحاث المتقدمة (وتيرا) الذراع البحثي للهيئة السعودية للمياه، مما يعزز تطوير حلول جديدة لتقنيات معالجة المياه، كما ستوفر برامج تدريبية متخصصة لطلاب الجامعات ورواد الأعمال؛ بهدف نقل المعرفة، وإعداد كوادر وطنية قادرة على قيادة مستقبل تقنيات المياه في المملكة، بما يعزز استدامة الموارد المائية، وتحقيق الاكتفاء التقني في هذا المجال الحيوي.
   `
+    },
+    {
+      id: 56,
+      shortTitle:
+        'SWA Obtains ISO Certification in Innovation Management',
+      shortTitleAr:
+        'الهيئة السعودية للمياه تحصل على شهادة الآيزو في إدارة الابتكار',
+      title:
+        'SWA Obtains ISO Certification in Innovation Management',
+      titleAr:
+        'الهيئة السعودية للمياه تحصل على شهادة الآيزو في إدارة الابتكار',
+      imageUrl: '../../assets/images/news/news-56.webp',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'February 10, 2025',
+      date: this.en == 'ar' ? '10 فبراير, 2025' : 'February 10, 2025',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: "../../assets/images/news/news-56.webp",
+      content: `
+
+      <p>
+      The Saudi Water Authority (SWA) has been awarded the ISO 56002 certification for Innovation Management Systems, reaffirming its commitment to implementing the highest global standards in fostering a sustainable innovation ecosystem that enhances operational efficiency and service quality within the water sector.
+      </p>
+      <br/>
+      <p>
+      This certification marks a significant milestone in SWA’s strategic efforts to position innovation as a key enabler of water sector sustainability. Over the past years, the authority has successfully developed an innovation portfolio with more than 60 patents, focusing on sustainable water resource management, operational efficiency enhancement, and digital transformation through AI-driven solutions.
+      </p>
+      <br/>
+      <p>
+      This certification is a testament to SWA’s commitment to innovation as a strategic pillar for ensuring the sustainability of the water sector. Over the past years, the authority has successfully built an innovation portfolio exceeding 60 patents, spearheading groundbreaking projects that contribute to water resource sustainability, operational efficiency, and national water security strategies, leveraging digital transformation and AI-driven solutions.
+      </p>
+      <br/>
+      <p>
+      Among SWA’s key innovations is “ZETA Technology”, developed by the Saudi Water Innovation Center, SWA’s innovation arm. This first-of-its-kind global technology utilizes nanofibers to separate salts from water, marking a significant advancement in desalination. Another breakthrough innovation is an AI-powered vibration analysis system, developed by the Water Technologies Innovation Institue and Research Advancement (WTIIRA), SWA’s research arm. This technology enables predictive maintenance for reverse osmosis (RO) and multi-stage flash (MSF) desalination systems, allowing for faster fault detection, reduced operational risks, and lower maintenance costs, ultimately enhancing the reliability and sustainability of water systems.
+      </p>
+      <br/>
+      <p>
+      SWA continues to advance innovation enablers by supporting research and development, leveraging big data analytics and AI, and enhancing technical infrastructure readiness to keep pace with rapid developments in water resource management. Additionally, the authority is committed to empowering national talent and driving digital transformation to optimize sector performance and operational efficiency.
+      </p>
+      <br/>
+      <p>
+      The ISO certification underscores SWA’s institutional reliability and global leadership in pioneering advanced water solutions, reinforcing its commitment to ensuring the long-term sustainability of the water sector through cutting-edge technologies and adherence to the highest international standards.
+      </p>
+      <br/>
+
+      `,
+      contentAr: `
+
+      <p>
+      حصلت الهيئة السعودية للمياه على شهادة الآيزو في نظام إدارة الابتكار (ISO 56002)، تأكيدًا على التزامها بتطبيق أعلى المعايير العالمية في تطوير بيئة ابتكارية مستدامة، تعزز كفاءة العمليات وترتقي بجودة الخدمات في قطاع المياه.
+      </p>
+      <br/>
+      <p>
+      يأتي هذا الاعتماد تتويجًا لمساعي الهيئة في تعزيز الابتكار كتوجه استراتيجي ترتكز عليه لاستدامة قطاع المياه، حيث نجحت خلال السنوات الماضية في بناء رصيد ابتكاري تجاوز 60 براءة اختراع، عبر مشاريع نوعية تُسهم في استدامة الموارد المائية، وترفع كفاءة التشغيل، وتدعم استراتيجيات الأمن المائي وتوظف حلول الرقمنة والذكاء الاصطناعي،
+      منها تطوير مشروع ابتكاري نوعي يتمثل في تقنية طورها مركز الابتكار السعودي لتقنيات المياه ) الذراع الابتكاري للهيئة ) مشروع تقنية "زيتا ZETA" التي تُعد الأولى من نوعها عالميًا، والتي تعمل على فصل الأملاح عن المياه باستخدام ألياف النانو، وكذلك مشروع ابتكاري نوعي يتمثل في تقنية طورها معهد ابتكار تقنيات المياه والأبحاث المتقدمة (الذراع البحثي للهيئة) لتحليل الاهتزازات باستخدام تقنيات الذكاء الاصطناعي للتنبؤ بالأعطال في أنظمة التناضح العكسي (RO) والفلاش متعدد المراحل (MSF) وتقنيات حلول المياه، تسهم في تسريع اكتشاف الأعطال، والحد من المخاطر التشغيلية، وتقليل التكاليف، لتعزيز موثوقية واستدامة أنظمة المياه.
+      </p>
+      <br/>
+      <p>
+      وتركز الهيئة على تطوير ممكنات الابتكار من خلال دعم البحث والتطوير، وتوظيف التقنيات الحديثة مثل الذكاء الاصطناعي وتحليل البيانات الضخمة، لتحسين أداء القطاع ورفع كفاءة الأنظمة التشغيلية. كما تعمل على تمكين الكفاءات الوطنية، وتعزيز جاهزية البنية التحتية التقنية لمواكبة التطورات المتسارعة في إدارة الموارد المائية.
+      </p>
+      <br/>
+      <p>
+      ويأتي حصول الهيئة على شهادة الأيزو ليعكس ترسيخ موثوقيتها المؤسسية، ويعزز دورها في تقديم حلول ابتكارية تسهم في ضمان استدامة قطاع المياه، وترسّخ مكانتها كجهة رائدة في تبني التقنيات الحديثة وفق أعلى المعايير العالمية.
+      </p>
+      <br/>
+      `,
     }
 
 
