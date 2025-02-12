@@ -374,9 +374,10 @@ export class SawqiUiComponent implements OnInit {
         headers = headers.slice(0, firstBlankIndex);
       }
 
+      const requiredParams = ['ph', 'temperature', 'tds', 'calcium', 'alkalinity'];
       const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
-      this.hasRequiredParams = this.LSI_REQUIRED_PARAMS.every(param =>
-        lowerCaseHeaders.some(header => header.includes(param.name.toLowerCase()))
+      this.hasRequiredParams = requiredParams.every(param =>
+        lowerCaseHeaders.some(header => header.includes(param))
       );
 
       if (lowerCaseHeaders.length < 6) {
