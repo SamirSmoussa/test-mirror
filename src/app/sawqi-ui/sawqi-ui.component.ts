@@ -573,6 +573,7 @@ export class SawqiUiComponent implements OnInit {
   }
 
   onSubmit(): void {
+    this.chartData = null;
     if (!this.isFormValid()) return;
 
     const selectedParamNames = this.selectedParameters.map(param => param.name);

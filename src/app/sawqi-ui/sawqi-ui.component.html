@@ -218,42 +218,68 @@
 
       <!-- Results Section -->
       <div class="mt-8" *ngIf="chartData">
-        <div class="mb-6">
-          <h3
-            class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-            {{ en == "en" ? "Results" : "النتائج" }}
-          </h3>
-          <div class="ps-4">
-            <p class="text-[var(--dga-green-text-color)] mb-4">
-              {{ en == "en"
-              ? "Based on the selected parameters and the calculated indicator value, you can view your analysis
-              results:"
-              : "بناء علي المعلمات التي تم اختيارها والقيمة التي تم حسابها للموشر، يمكنك عرض نتايج التحليل الخاصة بك"
-              }}
-            </p>
+        <div class="">
+          <div class="overflow-hidden">
+            <!-- Results Header -->
+            <div class="">
+              <h3
+                class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en == "en" ? "Results" : "النتائج" }}
+              </h3>
+            </div>
 
-            <!-- Calculation Display -->
-            <div class="bg-gray-50 p-4 rounded-lg mb-6 flex items-center justify-center gap-4" style="direction: ltr;">
-              <div class="flex items-center gap-2">
-                <span class="text-[var(--dga-black-text-color)] font-medium">A</span>
-                <span class="text-xl font-bold text-[var(--dga-green-text-color)]">{{A}}</span>
-              </div>
-              <span class="text-xl">-</span>
-              <div class="flex items-center gap-2">
-                <span class="text-[var(--dga-black-text-color)] font-medium">D</span>
-                <span class="text-xl font-bold text-[var(--dga-red-text-color)]">{{D }}</span>
-              </div>
-              <span class="text-xl">=</span>
-              <div class="text-2xl font-bold text-[var(--dga-primary-btn-color)]">
-                {{(A - D) }}
+            <!-- Results Description -->
+            <div class="">
+              <p class="text-sm sm:text-base text-gray-600 my-4">
+                {{ en == "en"
+                ? "Based on the selected parameters and the calculated indicator value, you can view your analysis
+                results:"
+                : "بناء علي المعلمات التي تم اختيارها والقيمة التي تم ادخالها هذه نتايج التحليل الخاصة بك:"
+                }}
+              </p>
+
+              <!-- Calculation Display -->
+              <div class="flex flex-col sm:flex-row items-center justify-center my-4 gap-4 sm:gap-6"
+                style="direction: ltr;">
+                <!-- A Value -->
+                <div class="flex items-center gap-2 sm:flex-col sm:items-center">
+                  <span class="text-gray-500 text-xs sm:text-sm mb-0 sm:mb-1">A</span>
+                  <span class="text-xl sm:text-2xl font-bold text-[var(--dga-green-text-color)]">
+                    {{A | number:'1.2-2'}}
+                  </span>
+                </div>
+
+                <div class="text-gray-400 text-xl font-light hidden sm:block">-</div>
+                <div class="w-full h-px bg-gray-300 sm:hidden my-2"></div>
+
+                <!-- D Value -->
+                <div class="flex items-center gap-2 sm:flex-col sm:items-center">
+                  <span class="text-gray-500 text-xs sm:text-sm mb-0 sm:mb-1">D</span>
+                  <span class="text-xl sm:text-2xl font-bold text-[var(--dga-red-text-color)]">
+                    {{D | number:'1.2-2'}}
+                  </span>
+                </div>
+
+                <div class="text-gray-400 text-xl font-light hidden sm:block">=</div>
+                <div class="w-full h-px bg-gray-300 sm:hidden my-2"></div>
+
+                <!-- Result Value -->
+                <div class="flex items-center gap-2 sm:flex-col sm:items-center">
+                  <span class="text-gray-500 text-xs sm:text-sm mb-0 sm:mb-1">
+                    {{ en == "en" ? "Result" : "النتيجة" }}
+                  </span>
+                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
+                    {{(A - D) | number:'1.2-2'}}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Chart -->
-        <div class="bg-white rounded-lg shadow-sm p-6">
-          <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+            <!-- Chart Section -->
+            <div class="">
+              <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+            </div>
+          </div>
         </div>
       </div>
     </div>

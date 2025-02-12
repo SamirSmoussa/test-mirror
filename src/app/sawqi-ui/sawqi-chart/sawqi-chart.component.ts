@@ -74,6 +74,7 @@ export class SawqiChartComponent implements OnInit {
           min: 0,
           max: 1,
 
+
           axisLine: {
             roundCap: true,
 
@@ -90,7 +91,6 @@ export class SawqiChartComponent implements OnInit {
             }
           },
           pointer: {
-            length: 150,
 
             itemStyle: {
               color: 'auto'
