@@ -18,16 +18,12 @@
             <div>
               <h3
                 class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-                {{ en == "en" ? "Select Parameters" : "اختيار المعلمات" }}
+                {{ en == "en" ? "First Step: Select Parameters" : "الخطوة الاولى : اختر المعلمات" }}
               </h3>
               <p class="text-sm text-gray-500">
                 {{ en == "en" ? "Choose at least 6 parameters" : "اختر 6 معلمات على الأقل" }}
               </p>
-              <!-- LSI Requirements Note -->
-              <p class="text-sm text-gray-500 mt-1" *ngIf="!canSelectLSI()">
-                {{ en == "en" ? "LSI requires: pH, TDS, Temperature, Calcium, and Alkalinity" : "LSI يتطلب: pH, TDS,
-                درجة الحرارة, الكالسيوم, والقلوية" }}
-              </p>
+
             </div>
             <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-md">
               <span class="text-gray-600">{{selectedParametersCount}}</span>
@@ -49,10 +45,14 @@
                 <div class="flex flex-col justify-center">
                   <p class="text-sm text-gray-700">
                     {{ param.name }} - {{param.nameAr}}
+
                   </p>
                   <!-- LSI Required Badge -->
                   <small class="text-xs text-[#b52218]" *ngIf="param.isLSIRequired">
                     {{ en == "en" ? "(Required for LSI)" : "(مطلوب لحساب LSI)" }}
+                  </small>
+                  <small class="text-xs text-[#b52218]" *ngIf="param.id === 23">
+                    {{ en == "en" ? "(Automatically calculated)" : "(يتم حسابه تلقائيا)" }}
                   </small>
                 </div>
               </label>
@@ -64,8 +64,9 @@
         <div *ngIf="selectedParametersCount >= 6" class="space-y-6">
           <div class="flex justify-between items-center">
             <div>
-              <h3 class="text-lg font-semibold text-gray-800">
-                {{ en == "en" ? "Table of Values" : "جدول القيم" }}
+              <h3
+                class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en == "en" ? "Second Step: Enter Values" : "الخطوة الثانية : تعبئة الجدول " }}
               </h3>
               <p class="text-sm text-gray-500">
                 {{ en == "en" ? "Enter the values for each parameter" : "ادخل القيمة لكل معلم" }}
@@ -80,44 +81,82 @@
           <!-- Table -->
           <div class="overflow-x-auto w-full border rounded-lg">
             <table class="w-full divide-y divide-gray-200">
-              <thead class="bg-[#f2f3f5] w-full">
-                <tr class="w-full">
-                  <th class="px-6 py-3 text-center text-xs  uppercase"></th>
-                  <th *ngFor="let param of selectedParameters ; let i = index"
-                    class="px-6 py-3 text-center text-xs  uppercase"
+              <thead class="bg-[#f2f3f5]">
+                <tr>
+                  <th class="px-4 py-3 text-center text-xs uppercase"></th>
+                  <th *ngFor="let param of selectedParameters; let i = index"
+                    class="px-4 py-3 text-center text-xs uppercase"
                     [ngClass]="i != selectedParameters.length - 1 ? 'border-l border-[#D2D6DB]' : ''">
-                    <p>{{param.name}} - {{param.nameAr}}</p>
-                    <p class="text-gray-400 normal-case font-light">{{param.unit}}</p>
+                    <p>{{ param.name }} - {{ param.nameAr }}</p>
+                    <p class="text-gray-400 text-sm font-light">{{ param.unit }}</p>
                   </th>
                   <th></th>
                 </tr>
               </thead>
 
-              <tbody formArrayName="records" class="w-full">
-                <!-- Value Rows -->
-                <tr *ngFor="let record of records.controls; let i = index" [formGroupName]="i" class="w-full">
-                  <td class="px-6 py-4 text-center font-medium text-gray-700 bg-[#f2f3f5]">{{i + 1}}</td>
-                  <td *ngFor="let param of selectedParameters" class="px-6 py-4">
-                    <ng-container *ngIf="param.id !== 23; else lsiValue">
-                      <div class="w-[150px]">
-                        <app-text-input-modern-2 [formControlName]="param.id.toString()"
-                          (input)="onlyNumbersAndDecimal($event)"
-                          [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
-                        </app-text-input-modern-2>
-                      </div>
+              <tbody formArrayName="records">
+
+                <!-- Min Value Row -->
+                <tr>
+                  <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{ en == 'en' ? 'Min Value' : 'الحد الادنى'
+                    }}</td>
+                  <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                    <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiMin">
+                      <app-text-input-modern-2 [isDisabled]="true"
+                        [formControl]="$any(analysisForm.get('min_' + param.id.toString()))"
+                        (input)="onlyNumbersAndDecimal($event)"
+                        [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      </app-text-input-modern-2>
                     </ng-container>
-                    <!-- LSI Value Template -->
-                    <ng-template #lsiValue>
-                      <div class="px-3 py-2 flex justify-center items-center bg-gray-100 rounded text-gray-600">
-                        <p style="direction: ltr;">
-                          {{ getLSIValue(record.value) ? getLSIValue(record.value) : 0 | number:'1.2-2' }}
-                        </p>
+                    <ng-template #lsiMin>
+                      <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                        <p>{{ LSI_MIN }}</p>
                       </div>
                     </ng-template>
                   </td>
-                  <td class="px-6 py-4 text-right">
+                  <td></td>
+                </tr>
+
+                <!-- Max Value Row -->
+                <tr>
+                  <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{ en == 'en' ? 'Max Value' : 'الحد الاقصى'
+                    }}</td>
+                  <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                    <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiMax">
+                      <app-text-input-modern-2 [isDisabled]="true"
+                        [formControl]="$any(analysisForm.get('max_' + param.id.toString()))"
+                        (input)="onlyNumbersAndDecimal($event)"
+                        [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      </app-text-input-modern-2>
+                    </ng-container>
+                    <ng-template #lsiMax>
+                      <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                        <p>{{ LSI_MAX }}</p>
+                      </div>
+                    </ng-template>
+                  </td>
+                  <td></td>
+                </tr>
+
+                <!-- Data Rows -->
+                <tr *ngFor="let record of records.controls; let i = index" [formGroupName]="i">
+                  <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{ i + 1 }}</td>
+                  <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                    <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiValue">
+                      <app-text-input-modern-2 [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
+    ? (language === 'ar' ? 'القيمة يجب أن تكون أكبر من الصفر' : 'Value must be greater than zero')
+    : ''" (input)="onlyNumbersAndDecimal($event)" [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      </app-text-input-modern-2>
+                    </ng-container>
+                    <ng-template #lsiValue>
+                      <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                        <p>{{ getLSIValue(record.value) ? getLSIValue(record.value) : 0 | number:'1.2-2' }}</p>
+                      </div>
+                    </ng-template>
+                  </td>
+                  <td class="px-4 py-3 text-right">
                     <button *ngIf="records.length > 1" type="button" (click)="removeRecord(i)"
-                      class="text-gray-500 hover:text-red-500 transition-colors duration-200 p-1 rounded-full hover:bg-red-50 focus:outline-none"
+                      class="text-gray-500 hover:text-red-500 transition p-1 rounded-full hover:bg-red-50 focus:outline-none"
                       [attr.aria-label]="en == 'en' ? 'Remove record' : 'إزالة السجل'">
                       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -126,72 +165,21 @@
                       </svg>
                     </button>
                   </td>
-                  <td></td>
                 </tr>
 
-                <!-- Parameter Limits Rows -->
-                <tr class="w-full">
-                  <td class="px-6 py-4 text-center font-medium text-gray-700 bg-[#f2f3f5]">{{en == "en" ? "Min Value" :
-                    "الحد
-                    الادنى"}}</td>
-                  <td *ngFor="let param of selectedParameters" class="px-6 py-4">
-                    <ng-container *ngIf="param.id !== 23; else lsiMin">
-                      <div class="w-[150px]">
-                        <app-text-input-modern-2 [formControl]="$any(analysisForm.get('min_' + param.id.toString()))"
-                          (input)="onlyNumbersAndDecimal($event)"
-                          [placeholder]="language === 'ar' ? 'أدخل القيمة ' : 'Enter value'">
-                        </app-text-input-modern-2>
-                      </div>
-                    </ng-container>
-                    <ng-template #lsiMin>
-                      <div class="px-3 py-2 flex justify-center items-center bg-gray-100 rounded text-gray-600">
-                        <p style="direction: ltr;">
-                          {{ LSI_MIN }}
-                        </p>
-                      </div>
-                    </ng-template>
-                  </td>
-                  <td></td>
-                </tr>
 
-                <tr class="w-full">
-                  <td class="px-6 py-4 font-medium text-gray-700 bg-[#f2f3f5]">{{en == "en" ? "Max Value" : "الحد
-                    الاقصى"}}</td>
-                  <td *ngFor="let param of selectedParameters" class="px-6 py-4">
-                    <ng-container *ngIf="param.id !== 23; else lsiMax">
-                      <div class="w-[150px]">
-                        <app-text-input-modern-2 [formControl]="$any(analysisForm.get('max_' + param.id.toString()))"
-                          (input)="onlyNumbersAndDecimal($event)"
-                          [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
-                        </app-text-input-modern-2>
-                      </div>
-                    </ng-container>
-                    <ng-template #lsiMax>
-                      <div class="px-3 py-2 flex justify-center items-center bg-gray-100 rounded text-gray-600">
-                        <p style="direction: ltr;">
-                          {{ LSI_MAX }}
-                        </p>
-                      </div>
-
-                    </ng-template>
-                  </td>
-                  <td></td>
-                </tr>
-
-                <tr class="w-full">
-                  <td class="px-6 py-4 text-center font-medium text-gray-700 bg-[#f2f3f5]">{{en == "en" ? "Weight" :
+                <tr>
+                  <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{en == "en" ? "Weight" :
                     "الوزن"}}</td>
-                  <td *ngFor="let param of selectedParameters" class="px-6 py-4">
-                    <ng-container *ngIf="param.id !== 23; else lsiWI">
-                      <div class="w-[150px]">
-                        <app-text-input-modern-2 [formControl]="$any(analysisForm.get('wi_' + param.id.toString()))"
-                          (input)="onlyNumbersAndDecimal($event)"
-                          [placeholder]="language === 'ar' ? 'أدخل الوزن' : 'Enter weight'">
-                        </app-text-input-modern-2>
-                      </div>
+                  <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                    <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiWI">
+                      <app-text-input-modern-2 [formControl]="$any(analysisForm.get('wi_' + param.id.toString()))"
+                        (input)="onlyNumbersAndDecimal($event)"
+                        [placeholder]="language === 'ar' ? 'أدخل الوزن' : 'Enter weight'">
+                      </app-text-input-modern-2>
                     </ng-container>
                     <ng-template #lsiWI>
-                      <div class="px-3 py-2 flex justify-center items-center bg-gray-100 rounded text-gray-600">
+                      <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
                         <p style="direction: ltr;">
                           {{ LSI_WEIGHT }}
                         </p>
@@ -222,18 +210,51 @@
 
           {{ en == "en" ? "Second Method: Upload Excel File" : "ارفاق ملف اكسل" }}
         </h3>
-        <app-file-dropzone class="lg:col-span-2" (input)="onFileChange($event)" [control]="$any(xlsx.get('file'))"
+        <app-file-dropzone class="lg:col-span-2" (fileChanged)="onFileChange($event)" [control]="$any(xlsx.get('file'))"
           [isRequired]="false" [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
           [allowedExtensions]="['xlsx', 'xls']">
         </app-file-dropzone>
       </div>
 
       <!-- Results Section -->
-      <div class="mt-4" *ngIf="chartData">
-        <h3 class="text-lg font-semibold text-gray-800 mb-2">
-          {{ en == "en" ? "Result" : "النتيجة" }}
-        </h3>
-        <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+      <div class="mt-8" *ngIf="chartData">
+        <div class="mb-6">
+          <h3
+            class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+            {{ en == "en" ? "Results" : "النتائج" }}
+          </h3>
+          <div class="ps-4">
+            <p class="text-[var(--dga-green-text-color)] mb-4">
+              {{ en == "en"
+              ? "Based on the selected parameters and the calculated indicator value, you can view your analysis
+              results:"
+              : "بناء علي المعلمات التي تم اختيارها والقيمة التي تم حسابها للموشر، يمكنك عرض نتايج التحليل الخاصة بك"
+              }}
+            </p>
+
+            <!-- Calculation Display -->
+            <div class="bg-gray-50 p-4 rounded-lg mb-6 flex items-center justify-center gap-4" style="direction: ltr;">
+              <div class="flex items-center gap-2">
+                <span class="text-[var(--dga-black-text-color)] font-medium">A</span>
+                <span class="text-xl font-bold text-[var(--dga-green-text-color)]">{{A}}</span>
+              </div>
+              <span class="text-xl">-</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[var(--dga-black-text-color)] font-medium">D</span>
+                <span class="text-xl font-bold text-[var(--dga-red-text-color)]">{{D }}</span>
+              </div>
+              <span class="text-xl">=</span>
+              <div class="text-2xl font-bold text-[var(--dga-primary-btn-color)]">
+                {{(A - D) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+        </div>
       </div>
     </div>
   </section>

@@ -20,6 +20,8 @@ interface Parameter {
   id: number;
   name: string;
   nameAr: string;
+  min: number;
+  max: number;
   unit: string;
   isLSIRequired?: boolean;
 }
@@ -103,6 +105,7 @@ export class SawqiUiComponent implements OnInit {
     this.chartData = null
     this.analysisForm.reset()
     this.xlsx.reset()
+    this.initForm()
     this.selctedType = data
 
   }
@@ -127,29 +130,29 @@ export class SawqiUiComponent implements OnInit {
 
   // Complete parameter list including LSI
   parameters: Parameter[] = [
-    { id: 1, name: 'pH', nameAr: 'الرقم الهيدروجيني', unit: 'pH units', isLSIRequired: true },
-    { id: 2, name: 'Temperature', nameAr: 'درجة الحرارة', unit: '°C', isLSIRequired: true },
-    { id: 3, name: 'Calcium as Ca', nameAr: 'الكالسيوم', unit: 'mg/L', isLSIRequired: true },
-    { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L' },
-    { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L' },
-    { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L', isLSIRequired: true },
-    { id: 7, name: 'Total Hardness', nameAr: 'العسر الكلي', unit: 'mg/L' },
-    { id: 8, name: 'Chloride', nameAr: 'الكلوريد', unit: 'mg/L' },
-    { id: 9, name: 'Sulfate', nameAr: 'الكبريتات', unit: 'mg/L' },
-    { id: 10, name: 'Residual Cl', nameAr: 'الكلور المتبقي', unit: 'mg/L' },
-    { id: 11, name: 'Chlorine dioxide', nameAr: 'ثاني أكسيد الكلور', unit: 'mg/L' },
-    { id: 12, name: 'Bromate', nameAr: 'البرومات', unit: 'mg/L' },
-    { id: 13, name: 'Copper', nameAr: 'النحاس', unit: 'mg/L' },
-    { id: 14, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L' },
-    { id: 15, name: 'Boron', nameAr: 'البورون', unit: 'mg/L' },
-    { id: 16, name: 'Iron', nameAr: 'الحديد', unit: 'mg/L' },
-    { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU' },
-    { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm' },
-    { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L', isLSIRequired: true },
-    { id: 20, name: 'TOC', nameAr: 'الكربون العضوي الكلي', unit: 'mg/L' },
-    { id: 21, name: 'Gross alpha', nameAr: 'ألفا الإجمالي', unit: 'Bq/L' },
-    { id: 22, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L' },
-    { id: 23, name: 'LSI', nameAr: 'مؤشر التشبع', unit: '' }
+    { id: 1, name: 'pH', nameAr: 'الرقم الهيدروجيني', unit: 'pH units', min: 8.4, max: 8.5, isLSIRequired: true },
+    { id: 2, name: 'Temperature', nameAr: 'درجة الحرارة', unit: '°C', min: 0, max: 40, isLSIRequired: true },
+    { id: 3, name: 'Calcium as Ca', nameAr: 'الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 34, isLSIRequired: true },
+    { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 85 },
+    { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L (ppm)', min: 0, max: 5 },
+    { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L (ppm)', min: 0, max: 85, isLSIRequired: true },
+    { id: 7, name: 'Total Hardness', nameAr: 'العسر الكلي', unit: 'mg/L (ppm)', min: 0, max: 65 },
+    { id: 8, name: 'Chloride', nameAr: 'الكلوريد', unit: 'mg/L (ppm)', min: 0, max: 165 },
+    { id: 9, name: 'Sulfate', nameAr: 'الكبريتات', unit: 'mg/L (ppm)', min: 0, max: 30 },
+    { id: 10, name: 'Residual Cl₂', nameAr: 'الكلور المتبقي', unit: 'mg/L (ppm)', min: 0.2, max: 0.5 },
+    { id: 11, name: 'R. Chlorine dioxide', nameAr: 'ثاني أكسيد الكلور', unit: 'mg/L (ppm)', min: 0.1, max: 0.4 },
+    { id: 12, name: 'Bromate', nameAr: 'البرومات', unit: 'µg/L (ppb)', min: 0, max: 10 },
+    { id: 13, name: 'Copper', nameAr: 'النحاس', unit: 'mg/L (ppm)', min: 0, max: 2 },
+    { id: 14, name: 'Boron', nameAr: 'البورون', unit: 'mg/L (ppm)', min: 0, max: 2.4 },
+    { id: 15, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L (ppm)', min: 0, max: 105 },
+    { id: 16, name: 'Iron', nameAr: 'الحديد', unit: 'mg/L (ppm)', min: 0, max: 0.3 },
+    { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU', min: 0, max: 5.0 },
+    { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm', min: 0, max: 700 },
+    { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L (ppm)', min: 0, max: 400, isLSIRequired: true },
+    { id: 20, name: 'TOC', nameAr: 'الكربون العضوي الكلي', unit: 'mg/L (ppm)', min: 0, max: 1 },
+    { id: 21, name: 'Gross alpha (α)', nameAr: 'ألفا الإجمالي', unit: 'Bq/L', min: 0, max: 0.5 },
+    { id: 22, name: 'Gross beta (β)', nameAr: 'بيتا الإجمالي', unit: 'Bq/L', min: 0, max: 1 },
+    { id: 23, name: 'LSI', nameAr: 'مؤشر التشبع', unit: '-', min: 0, max: 0.3, }
   ];
 
   // Component state properties
@@ -219,11 +222,11 @@ export class SawqiUiComponent implements OnInit {
 
     const limitControls = this.parameters.reduce((acc, param) => ({
       ...acc,
-      [`min_${param.id}`]: ['', [
+      [`min_${param.id}`]: [param.min, [
         Validators.required,
         Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]],
-      [`max_${param.id}`]: ['', [
+      [`max_${param.id}`]: [param.max, [
         Validators.required,
         Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]],
@@ -281,6 +284,7 @@ export class SawqiUiComponent implements OnInit {
         ...acc,
         [param.id]: ['', [
           Validators.required,
+          Validators.min(0.1),
           Validators.pattern(/^\d+(\.\d{1,2})?$/)
         ]]
       };
@@ -311,23 +315,24 @@ export class SawqiUiComponent implements OnInit {
   onParameterChange(): void {
     const selection = this.analysisForm.get('parameterSelection')?.value;
 
-    // Only deselect LSI if requirements are not met and it's currently selected
-    if (!this.canSelectLSI() && selection[23]) {
+    if (this.canSelectLSI() && !selection[23]) {
+      const parameterSelection = this.analysisForm.get('parameterSelection');
+      parameterSelection?.patchValue({ ...selection, 23: true });
+    } else if (!this.canSelectLSI() && selection[23]) {
       const parameterSelection = this.analysisForm.get('parameterSelection');
       parameterSelection?.patchValue({ ...selection, 23: false });
     }
 
-    // Rebuild records as before
     const currentRecords = this.records.length;
     this.records.clear();
     Array(currentRecords).fill(null).forEach(() => {
       this.addRecord();
     });
   }
-
   // File handling and data processing
   onFileChange(event: any): void {
-    const file = event.target.files[0];
+    console.log(event);
+    const file = event;
     const reader = new FileReader();
     reader.onload = (e: any) => {
       const data = new Uint8Array(e.target.result);
@@ -481,6 +486,8 @@ export class SawqiUiComponent implements OnInit {
   }
 
   // AQI Calculation
+  A = 0;
+  D = 0;
   calculateAQI() {
     this.showLogo = true;
     let A = 0;
@@ -501,12 +508,20 @@ export class SawqiUiComponent implements OnInit {
       let tempwr = a.wi / sumwi;
       AAD_wr += tempAAD * tempwr;
     });
+    console.log("sum = " + sum)
+    console.log("sumwi = " + sumwi)
+
 
     A = sum / sumwi;
     D = AAD_wr * 100;
 
+    console.log("A : " + A + " D : " + D)
+    console.log("aqi = " + (A - D))
+
     if (this.isBrowser) {
       setTimeout(() => {
+        this.A = A;
+        this.D = D;
         this.chartData = A - D;
         this.showLogo = false;
       }, 500);
@@ -612,4 +627,7 @@ export class SawqiUiComponent implements OnInit {
     if (score >= 70) return 'Grade C';
     return 'Grade D';
   }
+
+
+
 }
