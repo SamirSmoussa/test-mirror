@@ -53,6 +53,7 @@ import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complai
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
+import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
 
 export const routes: Routes = [
 
@@ -156,6 +157,12 @@ export const routes: Routes = [
   { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
 
 
+  { path: 'request-saudi-water-quality-index', redirectTo: '/services/request-service/request-saudi-water-quality-index' },
+  { path: 'services/request-service/request-saudi-water-quality-index', component: SawqiServiceRequestComponent },
+
+  { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
+
+
 
   // --------------------------------------------------------------------------------------------------------------
 
@@ -169,7 +176,6 @@ export const routes: Routes = [
 
 
   { path: 'tamkeen', component: TamkeenComponent },
-  { path: 'sawqi', component: SawqiUiComponent },
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
 ];
