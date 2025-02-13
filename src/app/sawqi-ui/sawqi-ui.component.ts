@@ -134,7 +134,8 @@ export class SawqiUiComponent implements OnInit {
           this.language === 'en' ? 'Error: File not found' : 'خطأ: الملف غير موجود',
           this.language === 'en'
             ? 'The requested file could not be found. Please try again later.'
-            : 'تعذر العثور على الملف المطلوب. يرجى المحاولة لاحقًا.'
+            : 'تعذر العثور على الملف المطلوب. يرجى المحاولة لاحقًا.',
+          9000
         );
       });
   }
@@ -380,7 +381,7 @@ export class SawqiUiComponent implements OnInit {
       if (!inputsSheet) {
         let title = this.en === "en" ? "Error" : "خطأ";
         let message = this.en === "en" ? "Inputs sheet not found" : "ارفع ملف يتوافق مع الشروط";
-        this.toast.error(title, message);
+        this.toast.error(title, message, 9000);
         return;
       }
       const jsonData = XLSX.utils.sheet_to_json(inputsSheet, {
@@ -404,7 +405,8 @@ export class SawqiUiComponent implements OnInit {
           this.en === "en" ? "Error" : "خطأ",
           this.en === "en"
             ? "Invalid file format. Please upload a valid file that meets the required criteria."
-            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
+          9000
         );
         throw new Error("Invalid data format");
       }
@@ -433,7 +435,8 @@ export class SawqiUiComponent implements OnInit {
           this.en === "en" ? "Error" : "خطأ",
           this.en === "en"
             ? "Invalid file format. Please upload a valid file that meets the required criteria."
-            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
+          9000
         )
         throw new Error("Excess Input Parameters");
       }
@@ -452,7 +455,8 @@ export class SawqiUiComponent implements OnInit {
             this.en === "en" ? "Error" : "خطأ",
             this.en === "en"
               ? "No weight values found in the inputs. Please check and try again."
-              : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى."
+              : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
+            9000
           );
 
 
@@ -479,7 +483,8 @@ export class SawqiUiComponent implements OnInit {
           this.en === "en" ? "Error" : "خطأ",
           this.en === "en"
             ? "No weight values found in the inputs. Please check and try again."
-            : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى."
+            : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
+          9000
         );
         throw new Error("No weight values in the inputs");
       }
@@ -497,7 +502,8 @@ export class SawqiUiComponent implements OnInit {
               : "خطأ",
             this.en === "en"
               ? "Min and Max values must be numbers. Please enter valid numeric values."
-              : "يجب أن تكون القيم الدنيا والعليا أرقامًا. يرجى إدخال قيم رقمية صحيحة."
+              : "يجب أن تكون القيم الدنيا والعليا أرقامًا. يرجى إدخال قيم رقمية صحيحة.",
+            9000
           );
 
           throw new Error("Min and Max Values should be a number");
@@ -516,7 +522,8 @@ export class SawqiUiComponent implements OnInit {
               : "خطأ",
             this.en === "en"
               ? "Weight must be a number. Please enter a valid numeric value."
-              : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة."
+              : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة.",
+            9000
           );
 
 
@@ -533,7 +540,8 @@ export class SawqiUiComponent implements OnInit {
                 : "خطأ",
               this.en === "en"
                 ? "Weight must be a number. Please enter a valid numeric value."
-                : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة."
+                : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة.",
+              9000
             );
             throw new Error("Value should be a number");
           }
@@ -573,7 +581,8 @@ export class SawqiUiComponent implements OnInit {
       this.preAAD = 0;
       this.toast.error(
         this.en === "en" ? "Error" : "خطأ",
-        (error as Error).message
+        (error as Error).message,
+        9000
       );
     }
   }
@@ -618,10 +627,14 @@ export class SawqiUiComponent implements OnInit {
         this.chartData = A - D;
         if (this.chartData == Infinity || this.chartData == -Infinity) {
           this.toast.error(
-            this.en === "en" ? "Error" : "خطا",
-            this.en === "en" ? "Please enter a valid numeric value." : "يرجى إدخال قيمة رقمية صحيحة."
-          )
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? "The entered values result in a negative or infinite outcome. Please enter data that meets the required standards."
+              : "القيم المدخلة تعطي نتيجة سالبة أو لا متناهية، الرجاء إدخال بيانات تتوافق مع المعايير.",
+            9000
+          );
         }
+
         this.showLogo = false;
       }, 500);
     }
