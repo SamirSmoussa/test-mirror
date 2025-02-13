@@ -303,6 +303,9 @@ export class NafathService {
       if (res.isConfirmed) {
         window.location.reload();
       }
+      if (res.isDismissed) {
+        window.location.reload();
+      }
     });
   }
 

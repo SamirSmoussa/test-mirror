@@ -30,8 +30,10 @@ export class DgaCardServiceComponent {
       : this.data.slug == 'water-bill-calculator-details'
         ? '../services/service-calculator/water-bill-calculator'
         : this.data.slug == 'request-transaction-inquiry'
-          ? '../services/request-service/request-transaction-inquiry'
-          : this.data.slug
+          ? '../services/request-service/request-transaction-inquiry' :
+          this.data.slug == 'request-saudi-water-quality-index'
+            ? '../services/request-service/request-saudi-water-quality-index'
+            : this.data.slug
   }
 
 }

@@ -1,0 +1,392 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import * as XLSX from 'xlsx';
+
+// Enhanced Parameter interface
+interface Parameter {
+  id: number;
+  name: string;
+  unit: string;
+  isCalculated?: boolean;
+  requiredParams?: string[];
+}
+
+interface ParameterLogic {
+  name: string;
+  max: number;
+  min: number;
+  values: Values[];
+  wi: number;
+  success: number;
+  preAAD: number;
+}
+
+interface Values {
+  value: number;
+  result: number;
+  vn: number;
+  subCal: number;
+}
+
+@Component({
+  selector: 'app-sawqi-ui',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    FormsModule,
+    ReactiveFormsModule,
+  ],
+  templateUrl: './sawqi-ui.component.html'
+})
+export class SawqiUiComponent implements OnInit {
+  // Localization and navigation properties
+  language: string = $localize`:@@en:en`;
+  en: string = $localize`:@@en:en`;
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: 'الرئيسية' }, link: { path: '/home' } },
+    { title: { en: 'About SWA', ar: 'عن الهيئة' } }
+  ];
+  pageName: ILocalizedItem = {
+    en: 'National Water Strategy',
+    ar: 'الاستراتيجية الوطنية للمياه'
+  };
+
+  // LSI Required Parameters
+  lsiRequiredParams: string[] = [
+    'pH',
+    'TDS',
+    'Temperature',
+    'Calcium as Ca',
+    'Alkalinity as CaCO₃'
+  ];
+
+  // Form and parameters properties
+  analysisForm!: FormGroup;
+  parameters: Parameter[] = [
+    { id: 1, name: 'pH', unit: 'pH units' },
+    { id: 2, name: 'Temperature', unit: '°C' },
+    { id: 3, name: 'Calcium as Ca', unit: 'mg/L' },
+    { id: 4, name: 'Ca-Hardness as CaCO₃', unit: 'mg/L' },
+    { id: 5, name: 'Magnesium', unit: 'mg/L' },
+    { id: 6, name: 'Alkalinity as CaCO₃', unit: 'mg/L' },
+    { id: 7, name: 'Total Hardness', unit: 'mg/L' },
+    { id: 8, name: 'Chloride', unit: 'mg/L' },
+    { id: 9, name: 'Sulfate', unit: 'mg/L' },
+    { id: 10, name: 'Residual Cl', unit: 'mg/L' },
+    { id: 11, name: 'Chlorine dioxide', unit: 'mg/L' },
+    { id: 12, name: 'Bromate', unit: 'mg/L' },
+    { id: 13, name: 'Copper', unit: 'mg/L' },
+    { id: 14, name: 'Sodium', unit: 'mg/L' },
+    { id: 15, name: 'Boron', unit: 'mg/L' },
+    { id: 16, name: 'Iron', unit: 'mg/L' },
+    { id: 17, name: 'Turbidity', unit: 'NTU' },
+    { id: 18, name: 'Conductivity', unit: 'µS/cm' },
+    { id: 19, name: 'TDS', unit: 'mg/L' },
+    { id: 20, name: 'TOC', unit: 'mg/L' },
+    { id: 21, name: 'Gross alpha', unit: 'Bq/L' },
+    { id: 22, name: 'Sodium', unit: 'mg/L' },
+    {
+      id: 23,
+      name: 'LSI',
+      unit: '',
+      isCalculated: true,
+      requiredParams: [
+        'pH',
+        'TDS',
+        'Temperature',
+        'Calcium as Ca',
+        'Alkalinity as CaCO₃'
+      ]
+    }
+  ];
+
+  // Result modal properties
+  showResultModal: boolean = false;
+  calculatedScore: number = 0;
+  calculatedGrade: string = '';
+
+  constructor(private fb: FormBuilder) { }
+
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  // Initialize the reactive form
+  private initForm(): void {
+    // Parameter selection controls
+    const parameterControls = this.parameters.reduce((acc, param) => ({
+      ...acc,
+      [param.id]: [
+        param.isCalculated ? { value: false, disabled: false } : false
+      ]
+    }), {});
+
+    // Parameter limit controls (min, max, wi)
+    const limitControls = this.parameters
+      .filter(param => !param.isCalculated)
+      .reduce((acc, param) => ({
+        ...acc,
+        [`min_${param.id}`]: ['', [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/)
+        ]],
+        [`max_${param.id}`]: ['', [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/)
+        ]],
+        [`wi_${param.id}`]: ['', [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/),
+          Validators.min(0)
+        ]]
+      }), {});
+
+    this.analysisForm = this.fb.group({
+      parameterSelection: this.fb.group(parameterControls),
+      ...limitControls,
+      records: this.fb.array([])
+    });
+
+    this.addRecord();
+  }
+
+  // Check if LSI can be selected
+  canSelectLSI(): boolean {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+
+    const lsiParam = this.parameters.find(p => p.name === 'LSI');
+    if (!lsiParam || !lsiParam.requiredParams) return false;
+
+    return lsiParam.requiredParams.every(reqParam =>
+      this.parameters.some(p =>
+        p.name === reqParam && selection[p.id] === true
+      )
+    );
+  }
+
+  // Getter for records form array
+  get records(): FormArray {
+    return this.analysisForm.get('records') as FormArray;
+  }
+
+  // Count of selected parameters
+  get selectedParametersCount(): number {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return Object.values(selection).filter(Boolean).length;
+  }
+
+  // Get selected parameters
+  get selectedParameters(): Parameter[] {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return this.parameters.filter(param => selection[param.id]);
+  }
+
+  // Input validation for numbers
+  onlyNumbersAndDecimal(event: any): void {
+    const input = event.target.value;
+    event.target.value = input.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+  }
+
+  // Dynamically calculate LSI if possible
+  addRecord(): void {
+    const recordGroup: { [key: string]: any } = this.selectedParameters
+      .filter(param => !param.isCalculated)
+      .reduce((acc, param) => ({
+        ...acc,
+        [param.id]: ['', [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/)
+        ]]
+      }), {});
+
+    // If LSI is selected, add a disabled control for it
+    if (this.isLSISelected()) {
+      recordGroup['23'] = [{
+        value: '',
+        disabled: true
+      }];
+    }
+
+    const record = this.fb.group(recordGroup);
+
+    // After adding the record, try to calculate LSI
+    this.calculateLSIIfPossible();
+
+    // Add value change listeners
+    this.lsiRequiredParams.forEach(paramName => {
+      const param = this.parameters.find(p => p.name === paramName);
+      if (param) {
+        record.get(param.id.toString())?.valueChanges.subscribe(() => {
+          this.calculateLSIIfPossible();
+        });
+      }
+    });
+
+    this.records.push(record);
+  }
+
+  // Modify calculateLSIIfPossible to be more direct
+  private calculateLSIIfPossible(): void {
+    // Check if LSI is selected and all required parameters are selected
+    if (!this.isLSISelected() || !this.canSelectLSI()) return;
+
+    if (this.records.length > 0) {
+      const firstRecord = this.records.at(0);
+
+      const paramValues: { [key: string]: number } = {};
+
+      // Collect parameter values
+      for (const paramName of this.lsiRequiredParams) {
+        const param = this.parameters.find(p => p.name === paramName);
+        if (param) {
+          const value = firstRecord?.get(param.id.toString())?.value;
+          const numValue = parseFloat(value);
+
+          // If any required parameter is missing or invalid, exit
+          if (value === '' || isNaN(numValue)) {
+            return;
+          }
+
+          paramValues[paramName] = numValue;
+        }
+      }
+
+      // If all required parameters have values, calculate LSI
+      if (Object.keys(paramValues).length === this.lsiRequiredParams.length) {
+        const lsiValue = this.calculateLSIValue(
+          paramValues['pH'],
+          paramValues['TDS'],
+          paramValues['Temperature'],
+          paramValues['Calcium as Ca'],
+          paramValues['Alkalinity as CaCO₃']
+        );
+
+        const lsiParam = this.parameters.find(p => p.name === 'LSI');
+        if (lsiParam) {
+          firstRecord?.patchValue({
+            [lsiParam.id]: lsiValue
+          });
+        }
+      }
+    }
+  }
+  // Remove a record from the form
+  removeRecord(index: number): void {
+    if (this.records.length > 1) {
+      this.records.removeAt(index);
+    }
+  }
+
+  // Handle parameter selection changes
+  onParameterChange(): void {
+    const currentRecords = this.records.length;
+    this.records.clear();
+
+    Array(currentRecords).fill(null).forEach(() => {
+      this.addRecord();
+    });
+
+    // If LSI is selected but required parameters are not met, unselect it
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    if (selection['23'] && !this.canSelectLSI()) {
+      this.analysisForm.get('parameterSelection')?.patchValue({ '23': false });
+    }
+  }
+
+  // Check if LSI is selected
+  isLSISelected(): boolean {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return selection['23'];
+  }
+
+  // LSI Calculation Logic
+  calculateLSIValue(pHa: number, TDS: number, T: number, Ca: number, Alk: number): number {
+    const A = Math.round(((Math.log10(TDS) - 1) / 10) * 100) / 100;
+    const B = Math.round((34.55 - (13.12 * Math.log10(T + 273))) * 100) / 100;
+    const C = Math.round((Math.log10(Ca)) * 100) / 100;
+    const D = Math.round((Math.log10(Alk)) * 100) / 100;
+    const pHs = Math.round(((9.3 + A + B) - (C + D)) * 100) / 100;
+    const lsi = Math.round((pHa - pHs) * 100) / 100;
+
+    return lsi;
+  }
+
+  // Interpret LSI Status
+  interpretLSI(lsiValue: number): string {
+    if (lsiValue < -0.5) return 'Corrosive';
+    if (lsiValue > 0.5) return 'Scale Forming';
+    return 'Balanced';
+  }
+
+  // Form submission handler
+  onSubmit(): void {
+    const selectedParamNames = this.selectedParameters.map(param => param.name);
+
+    const formData = [
+      // First row: Parameter names
+      ['S.No', ...selectedParamNames],
+
+      // Second row: Maximum standards
+      ['Stand.max', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value
+      )],
+
+      // Third row: Minimum standards
+      ['min', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value
+      )],
+
+      // Record rows
+      ...this.records.controls.map((record, index) => [
+        index + 1,
+        ...selectedParamNames.map(param =>
+          record.get(this.getParamIdByName(param).toString())?.value
+        )
+      ]),
+
+      // Weights row
+      ['Wi', ...selectedParamNames.map(param =>
+        this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value
+      )]
+    ];
+
+    console.log('Form Data:', formData);
+
+    const calculatedScore = this.calculateScore(formData);
+    this.showResults(calculatedScore);
+  }
+
+  // Helper method to get parameter ID by name
+  private getParamIdByName(paramName: string): number {
+    const param = this.parameters.find(p => p.name === paramName);
+    return param ? param.id : -1;
+  }
+
+  // Score calculation method (placeholder)
+  calculateScore(formData: any): number {
+    // Implement your specific scoring algorithm
+    return 70;
+  }
+
+  // Calculate grade based on score
+  calculateGrade(score: number): string {
+    if (score >= 90) return 'Grade A';
+    if (score >= 80) return 'Grade B';
+    if (score >= 70) return 'Grade C';
+    return 'Grade D';
+  }
+
+  // Show results in modal
+  showResults(score: number) {
+    this.calculatedScore = score;
+    this.calculatedGrade = this.calculateGrade(score);
+    this.showResultModal = true;
+  }
+}
