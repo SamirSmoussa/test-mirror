@@ -221,6 +221,17 @@
 
           {{ en == "en" ? "Second Method: Upload Excel File" : "ارفاق ملف اكسل" }}
         </h3>
+        <ul class="my-4 list-disc ps-6">
+          <li class="text-sm text-gray-500" *ngFor="let instruction of instructions ; let i = index">
+            {{ en == "en" ? instruction.en : instruction.ar }}
+
+            <a href="../../assets/Excel/SAWQI.xlsx" *ngIf="i == 0"
+              class="text-[var(--dga-green-text-color)] text-[14px] active:text-[var(--dga-green-text-color-darker)] cursor-pointer font-normal mt-1 hover:underline">
+              {{language === 'ar' ? '( تحميل الملف )' : '( Download File )'}}
+            </a>
+          </li>
+        </ul>
+
         <app-file-dropzone class="lg:col-span-2" (fileChanged)="onFileChange($event)" [control]="$any(xlsx.get('file'))"
           [isRequired]="false" [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
           [allowedExtensions]="['xlsx', 'xls']">

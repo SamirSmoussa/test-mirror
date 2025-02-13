@@ -90,7 +90,7 @@ export class SawqiUiComponent implements OnInit {
       label:
         this.en === 'en'
           ? 'Select parameters'
-          : 'اختيار المعلمات',
+          : 'اختيار المعايير',
     },
     {
       value: 'file',
@@ -101,6 +101,44 @@ export class SawqiUiComponent implements OnInit {
     },
   ];
   selctedType = 'parameters';
+  instructions = [
+    { en: 'Download the official Excel template (.xlsx)', ar: 'قم بتنزيل النموذج الرسمي للإكسل (.xlsx)' },
+    { en: 'Fill in the Excel template with your water quality parameters', ar: 'قم بتعبئة نموذج الإكسل بمعايير جودة المياه الخاصة بك' },
+    { en: 'Ensure all required columns are completed', ar: 'تأكد من إكمال جميع الأعمدة المطلوبة' },
+    { en: 'Upload the completed Excel file (.xlsx)', ar: 'قم برفع ملف الإكسل المكتمل (.xlsx)' }
+  ];
+  downLoadExcel() {
+    const filePath = 'assets/Excel/SAWQI.xlsx'; // Ensure this path is correct
+
+    // Fetch the file to check if it exists before downloading
+    fetch(filePath)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('File not found or inaccessible.');
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'SAWQI.xlsx'); // Set the downloaded file name
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url); // Cleanup
+      })
+      .catch(error => {
+        console.error('Download failed:', error);
+        this.toast.error(
+          this.language === 'en' ? 'Error: File not found' : 'خطأ: الملف غير موجود',
+          this.language === 'en'
+            ? 'The requested file could not be found. Please try again later.'
+            : 'تعذر العثور على الملف المطلوب. يرجى المحاولة لاحقًا.'
+        );
+      });
+  }
+
 
   selected(data: any) {
     this.chartData = null
@@ -382,13 +420,16 @@ export class SawqiUiComponent implements OnInit {
       }
 
       const requiredParams = ['ph', 'temperature', 'tds', 'calcium', 'alkalinity'];
-      const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      // const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      const lowerCaseHeaders = headers.map(header => header?.toLowerCase())
+      .filter(header => header !== 'none' && header != null);
+
       this.hasRequiredParams = requiredParams.every(param =>
         lowerCaseHeaders.some(header => header.includes(param))
       );
 
       if (lowerCaseHeaders.length < 6) {
-        throw new Error("Insufficient Input Parameters");
+        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
       }
       else if (lowerCaseHeaders.length > 23) {
         this.toast.error(
