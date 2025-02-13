@@ -382,13 +382,16 @@ export class SawqiUiComponent implements OnInit {
       }
 
       const requiredParams = ['ph', 'temperature', 'tds', 'calcium', 'alkalinity'];
-      const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      // const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      const lowerCaseHeaders = headers.map(header => header?.toLowerCase())
+      .filter(header => header !== 'none' && header != null);
+
       this.hasRequiredParams = requiredParams.every(param =>
         lowerCaseHeaders.some(header => header.includes(param))
       );
 
       if (lowerCaseHeaders.length < 6) {
-        throw new Error("Insufficient Input Parameters");
+        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
       }
       else if (lowerCaseHeaders.length > 23) {
         this.toast.error(
