@@ -170,7 +170,7 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
-      if (!environment.staging) { // Active only in staging
+      if (environment.staging) { // Active only in staging
         this.filterdService.push(
           {
 
