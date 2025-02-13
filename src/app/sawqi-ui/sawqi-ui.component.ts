@@ -70,6 +70,7 @@ export class SawqiUiComponent implements OnInit {
   language: string = $localize`:@@en:en`;
   en: string = $localize`:@@en:en`;
   showLogo = false;
+  number = Number;
 
   // Navigation properties
   previousRoutes: IPreviousRoutes[] = [
@@ -78,8 +79,8 @@ export class SawqiUiComponent implements OnInit {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Water Quality Analysis',
-    ar: 'موشر جودة المياه '
+    en: 'Saudi Water Quality Index',
+    ar: 'مؤشر جودة المياه السعودي',
   };
 
 
@@ -361,6 +362,12 @@ export class SawqiUiComponent implements OnInit {
   private processData(data: any[][]): void {
     try {
       if (data.length < 4) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Invalid file format. Please upload a valid file that meets the required criteria."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة."
+        );
         throw new Error("Invalid data format");
       }
 
@@ -384,6 +391,12 @@ export class SawqiUiComponent implements OnInit {
         throw new Error("Insufficient Input Parameters");
       }
       else if (lowerCaseHeaders.length > 23) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Invalid file format. Please upload a valid file that meets the required criteria."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة."
+        )
         throw new Error("Excess Input Parameters");
       }
 
@@ -397,6 +410,14 @@ export class SawqiUiComponent implements OnInit {
         if (wiRowIndex !== -1) {
           data[wiRowIndex][lowerCaseHeaders.length] = this.LSI_WEIGHT;
         } else {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? "No weight values found in the inputs. Please check and try again."
+              : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى."
+          );
+
+
           throw new Error("No weight values in the inputs");
         }
 
@@ -416,6 +437,12 @@ export class SawqiUiComponent implements OnInit {
       // Process parameter data and calculations
       const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
       if (wiRowIndex == -1) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "No weight values found in the inputs. Please check and try again."
+            : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى."
+        );
         throw new Error("No weight values in the inputs");
       }
 
@@ -426,6 +453,15 @@ export class SawqiUiComponent implements OnInit {
         const minValue = parseFloat(data[2][colIndex]);
 
         if (isNaN(maxValue) || isNaN(minValue)) {
+          this.toast.error(
+            this.en === "en"
+              ? "Error"
+              : "خطأ",
+            this.en === "en"
+              ? "Min and Max values must be numbers. Please enter valid numeric values."
+              : "يجب أن تكون القيم الدنيا والعليا أرقامًا. يرجى إدخال قيم رقمية صحيحة."
+          );
+
           throw new Error("Min and Max Values should be a number");
         }
 
@@ -436,6 +472,16 @@ export class SawqiUiComponent implements OnInit {
         let wi = values.length > 0 ? values[values.length - 1] : 0;
 
         if (isNaN(wi)) {
+          this.toast.error(
+            this.en === "en"
+              ? "Error"
+              : "خطأ",
+            this.en === "en"
+              ? "Weight must be a number. Please enter a valid numeric value."
+              : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة."
+          );
+
+
           throw new Error("Weight should be a number");
         }
 
@@ -443,6 +489,14 @@ export class SawqiUiComponent implements OnInit {
 
         const processedValues = slicedData.map((value, rowIndex) => {
           if (isNaN(value)) {
+            this.toast.error(
+              this.en === "en"
+                ? "Error"
+                : "خطأ",
+              this.en === "en"
+                ? "Weight must be a number. Please enter a valid numeric value."
+                : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة."
+            );
             throw new Error("Value should be a number");
           }
           const isOutsideRange = value > maxValue || value < minValue;
@@ -524,6 +578,12 @@ export class SawqiUiComponent implements OnInit {
         this.A = A;
         this.D = D;
         this.chartData = A - D;
+        if (this.chartData == Infinity || this.chartData == -Infinity) {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطا",
+            this.en === "en" ? "Please enter a valid numeric value." : "يرجى إدخال قيمة رقمية صحيحة."
+          )
+        }
         this.showLogo = false;
       }, 500);
     }
