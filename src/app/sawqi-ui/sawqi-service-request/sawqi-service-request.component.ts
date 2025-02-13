@@ -97,6 +97,14 @@ export class SawqiServiceRequestComponent {
       ar: 'تأكد من إكمال جميع الأعمدة المطلوبة'
     },
     {
+      en: 'The weight row should consistently appear as the final row.',
+      ar: 'يجب أن يظهر صف الوزن دائمًا في الصف الأخير.'
+    },
+    {
+      en: 'If you need to add additional test values, feel free to insert a row preceding the weight row.',
+      ar: 'إذا كنت بحاجة إلى إضافة قيم اختبار إضافية، يمكنك إدراج صف قبل صف الوزن.'
+    },
+    {
       en: 'Upload the completed Excel file (.xlsx)',
       ar: 'قم برفع ملف الإكسل المكتمل (.xlsx)'
     },
@@ -109,6 +117,7 @@ export class SawqiServiceRequestComponent {
       ar: 'راجع نتائج مؤشر جودة المياه التفصيلية'
     }
   ];
+
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
