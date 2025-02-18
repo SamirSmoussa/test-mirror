@@ -259,7 +259,7 @@
               [placeholder]="en == 'en' ? 'description...' : 'الوصف...'"
               [description]="isInquiry ? '' : en == 'en' ? 'Please provide a brief description if exists' : 'يرجى تقديم وصف موجز للبلاغ إن وجد'"
               [rows]="7" [minLength]="0" [maxLength]="500"
-              [customErrorMsg]="en == 'en' ? 'Description must be exactly 500 characters long.' : 'يجب أن يكون الوصف مكونًا من 500 حرف بالضبط'">
+              [customErrorMsg]="en == 'en' ? 'Description must not exceed 500 characters.' : 'يجب ألا يتجاوز الوصف 500 حرف'">
             </app-text-input-modern-2>
             }
             <ng-container *ngIf="!isInquiry">
