@@ -276,7 +276,6 @@ export class CitizensViolationReportsComponent implements OnInit {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
               this.submitRequest(report);
-
               console.log('1 ---');
               this.showLogo = false;
 
@@ -314,14 +313,14 @@ export class CitizensViolationReportsComponent implements OnInit {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
     console.log('inquiryForm', this.inquiryForm.value);
-    
+
     let query = {
       ...this.inquiryForm.value,
     };
     this.citizensViolationReportsService
-    .getById(query.id, query.beneficiaryId)
-    .pipe(
-      finalize(() => {
+      .getById(query.id, query.beneficiaryId)
+      .pipe(
+        finalize(() => {
           console.log('isSending false');
           this.isSending = false;
         })

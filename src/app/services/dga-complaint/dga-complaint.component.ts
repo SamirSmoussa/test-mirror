@@ -801,7 +801,7 @@ export class DgaComplaintComponent implements OnInit {
     } else if (value == 2) {
       this.maxLength = 12;
       this.minLength = 5;
-      this.excaxt = null;
+      this.excaxt = 12;
 
       this.selectValidation = 2;
     } else if (value == 3) {
