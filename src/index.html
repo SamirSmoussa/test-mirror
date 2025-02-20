@@ -12,14 +12,14 @@
 
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' https://cdnjs.cloudflare.com https://cdn.botpress.cloud https://cdn.userway.org 'unsafe-inline' 'unsafe-eval';
-      style-src 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org 'unsafe-inline' data:;
+      script-src 'self' https://cdnjs.cloudflare.com https://cdn.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' 'unsafe-eval';
+      style-src 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' data:;
       img-src 'self' data: upload.wikimedia.org *.atit.sa https://*.swa.gov.sa https://*.swcc.gov.sa https://files.bpcontent.cloud https://cdn.userway.org https://raqmi.dga.gov.sa https://cdnjs.cloudflare.com https://raw.githubusercontent.com *.openstreetmap.org ;
       font-src 'self' data: https://cdn.userway.org;
       connect-src 'self' *.swa.gov.sa *.atit.sa *.botpress.cloud https://localhost:5000 http://localhost:5000 https://mediafiles.botpress.cloud https://webchat.botpress.cloud *.userway.org https://api.ipify.org https://nominatim.openstreetmap.org;
       media-src 'self' https://swcc-cdn.swcc.gov.sa https://swa-cdn.swa.gov.sa;
-      style-src-elem 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org 'unsafe-inline' data:;
-      frame-src 'self' https://cdn.userway.org;
+      style-src-elem 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' data:;
+      frame-src 'self' https://cdn.userway.org https://swa-book.atit.sa;
     " />
 
   <!-- Google reCAPTCHA v3 script. -->
@@ -237,6 +237,7 @@ crossorigin="anonymous"
     }
   </style>
 
+<script src="https://static.fliphtml5.com/web/js/plugin/LightBox/js/fliphtml5-light-box-api-min.js"></script>
 <script src="https://cdn.botpress.cloud/webchat/v2.1/inject.js" defer></script>
 </body>
 
