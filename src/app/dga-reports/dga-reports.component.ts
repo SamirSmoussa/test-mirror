@@ -11,6 +11,7 @@ import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-co
 import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
 import { DgaReportsCardComponent } from "../_shared/dga-components/dga-reports-card/dga-reports-card.component";
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-dga-reports',
@@ -508,16 +509,20 @@ export class DgaReportsComponent implements OnInit {
 
     },
   ];
+  //For Iframe
+  safeIframeUrl: SafeResourceUrl;
 
   constructor(
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
     private fb: FormBuilder,
-
+    private sanitizer: DomSanitizer
 
   ) {
-
+    this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      'https://swa-book.atit.sa/wrdyl/mdgl/'
+    );
   }
 
   previousRoutes: IPreviousRoutes[] = [
