@@ -1,0 +1,749 @@
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import * as XLSX from 'xlsx';
+import { SawqiChartComponent } from './sawqi-chart/sawqi-chart.component';
+import { FileDropzoneComponent } from '../_shared/_forms/file-dropzone/file-dropzone.component';
+import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { animate, group, keyframes, state, style, transition, trigger } from '@angular/animations';
+import { TextInputModernComponent2 } from '../_shared/_forms/text-input-modern2/text-input-modern.component2';
+
+// Interface defining the structure of a parameter
+interface Parameter {
+  id: number;
+  name: string;
+  nameAr: string;
+  min: number;
+  max: number;
+  unit: string;
+  isLSIRequired?: boolean;
+}
+
+// Interface for parameter logic handling
+interface ParameterLogic {
+  name: string;
+  max: number;
+  min: number;
+  values: Values[];
+  wi: number;
+  success: number;
+  preAAD: number;
+}
+
+// Interface for value calculations
+interface Values {
+  value: number;
+  result: number;
+  vn: number;
+  subCal: number;
+}
+
+@Component({
+  selector: 'app-sawqi-ui',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    SawqiChartComponent,
+    FileDropzoneComponent,
+    DgaButtonComponent,
+    DgaLoaderComponent,
+    DgaToggleButtonGroupComponent,
+    TextInputModernComponent2
+  ],
+  templateUrl: './sawqi-ui.component.html',
+
+
+})
+export class SawqiUiComponent implements OnInit {
+  // Language and localization properties
+  language: string = $localize`:@@en:en`;
+  en: string = $localize`:@@en:en`;
+  showLogo = false;
+  number = Number;
+
+  // Navigation properties
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: 'الرئيسية' }, link: { path: '/home' } },
+    { title: { en: 'About SWA', ar: 'عن الهيئة' } }
+  ];
+
+  pageName: ILocalizedItem = {
+    en: 'Saudi Water Quality Index',
+    ar: 'مؤشر جودة المياه السعودي',
+  };
+
+
+  menuTab = [
+    {
+      value: 'parameters',
+      label:
+        this.en === 'en'
+          ? 'Select parameters'
+          : 'اختيار المعايير',
+    },
+    {
+      value: 'file',
+      label:
+        this.en === 'en'
+          ? 'Upload file'
+          : 'ارفاق ملف',
+    },
+  ];
+  selctedType = 'parameters';
+  instructions = [
+    { en: 'Download the official Excel template (.xlsx)', ar: 'قم بتنزيل النموذج الرسمي للإكسل (.xlsx)' },
+    { en: 'Fill in the Excel template with your water quality parameters', ar: 'قم بتعبئة نموذج الإكسل بمعايير جودة المياه الخاصة بك' },
+    { en: 'Ensure all required columns are completed', ar: 'تأكد من إكمال جميع الأعمدة المطلوبة' },
+    { en: 'Upload the completed Excel file (.xlsx)', ar: 'قم برفع ملف الإكسل المكتمل (.xlsx)' }
+  ];
+  downLoadExcel() {
+    const filePath = 'assets/Excel/SAWQI.xlsx'; // Ensure this path is correct
+
+    // Fetch the file to check if it exists before downloading
+    fetch(filePath)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('File not found or inaccessible.');
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'SAWQI.xlsx'); // Set the downloaded file name
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url); // Cleanup
+      })
+      .catch(error => {
+        console.error('Download failed:', error);
+        this.toast.error(
+          this.language === 'en' ? 'Error: File not found' : 'خطأ: الملف غير موجود',
+          this.language === 'en'
+            ? 'The requested file could not be found. Please try again later.'
+            : 'تعذر العثور على الملف المطلوب. يرجى المحاولة لاحقًا.',
+          9000
+        );
+      });
+  }
+
+
+  selected(data: any) {
+    this.chartData = null
+    this.analysisForm.reset()
+    this.xlsx.reset()
+    this.initForm()
+    this.selctedType = data
+
+  }
+
+  // LSI-specific configuration
+  private readonly LSI_REQUIRED_PARAMS = [
+    { id: 1, name: 'pH' },           // pHa
+    { id: 19, name: 'TDS' },         // TDS
+    { id: 2, name: 'Temperature' },   // T
+    { id: 3, name: 'Calcium as Ca' }, // Ca
+    { id: 6, name: 'Alkalinity as CaCO₃' } // Alk
+  ];
+
+
+  LSI_MIN = 0;
+  LSI_MAX = 0.3;
+  LSI_WEIGHT = 4;
+
+  // Form and data properties
+  analysisForm!: FormGroup;
+  xlsx!: FormGroup;
+
+  // Complete parameter list including LSI
+  parameters: Parameter[] = [
+    { id: 1, name: 'pH', nameAr: 'الرقم الهيدروجيني', unit: 'pH units', min: 8.4, max: 8.5, isLSIRequired: true },
+    { id: 2, name: 'Temperature', nameAr: 'درجة الحرارة', unit: '°C', min: 0, max: 40, isLSIRequired: true },
+    { id: 3, name: 'Calcium as Ca', nameAr: 'الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 34, isLSIRequired: true },
+    { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 85 },
+    { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L (ppm)', min: 0, max: 5 },
+    { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L (ppm)', min: 0, max: 85, isLSIRequired: true },
+    { id: 7, name: 'Total Hardness', nameAr: 'العسر الكلي', unit: 'mg/L (ppm)', min: 0, max: 65 },
+    { id: 8, name: 'Chloride', nameAr: 'الكلوريد', unit: 'mg/L (ppm)', min: 0, max: 165 },
+    { id: 9, name: 'Sulfate', nameAr: 'الكبريتات', unit: 'mg/L (ppm)', min: 0, max: 30 },
+    { id: 10, name: 'Residual Cl₂', nameAr: 'الكلور المتبقي', unit: 'mg/L (ppm)', min: 0.2, max: 0.5 },
+    { id: 11, name: 'R. Chlorine dioxide', nameAr: 'ثاني أكسيد الكلور', unit: 'mg/L (ppm)', min: 0.1, max: 0.4 },
+    { id: 12, name: 'Bromate', nameAr: 'البرومات', unit: 'µg/L (ppb)', min: 0, max: 10 },
+    { id: 13, name: 'Copper', nameAr: 'النحاس', unit: 'mg/L (ppm)', min: 0, max: 2 },
+    { id: 14, name: 'Boron', nameAr: 'البورون', unit: 'mg/L (ppm)', min: 0, max: 2.4 },
+    { id: 15, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L (ppm)', min: 0, max: 105 },
+    { id: 16, name: 'Iron', nameAr: 'الحديد', unit: 'mg/L (ppm)', min: 0, max: 0.3 },
+    { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU', min: 0, max: 5.0 },
+    { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm', min: 0, max: 700 },
+    { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L (ppm)', min: 0, max: 400, isLSIRequired: true },
+    { id: 20, name: 'TOC', nameAr: 'الكربون العضوي الكلي', unit: 'mg/L (ppm)', min: 0, max: 1 },
+    { id: 21, name: 'Gross alpha (α)', nameAr: 'ألفا الإجمالي', unit: 'Bq/L', min: 0, max: 0.5 },
+    { id: 22, name: 'Gross beta (β)', nameAr: 'بيتا الإجمالي', unit: 'Bq/L', min: 0, max: 1 },
+    { id: 23, name: 'LSI', nameAr: 'مؤشر التشبع', unit: '-', min: 0, max: 0.3, }
+  ];
+
+  // Component state properties
+  isBrowser: boolean = false;
+  parametersLogic: ParameterLogic[] = [];
+  rowLength = 0;
+  preAAD = 0;
+  hasRequiredParams!: Boolean;
+  chartData: any = null;
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private fb: FormBuilder,
+    private toast: DgaToasterService
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  // LSI-related methods
+  canSelectLSI(): boolean {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return this.LSI_REQUIRED_PARAMS.every(param => selection[param.id]);
+  }
+
+  private hasAllLSIValues(record: any): boolean {
+    return this.LSI_REQUIRED_PARAMS.every(param => {
+      const value = record.get(param.id.toString())?.value;
+      return value !== null && value !== undefined && value !== '';
+    });
+  }
+
+  getLSIValue(record: any): number {
+    if (!this.canSelectLSI()) return 0;
+
+    const ph = +record[this.LSI_REQUIRED_PARAMS[0].id];
+    const tds = +record[this.LSI_REQUIRED_PARAMS[1].id];
+    const temp = +record[this.LSI_REQUIRED_PARAMS[2].id];
+    const calcium = +record[this.LSI_REQUIRED_PARAMS[3].id];
+    const alkalinity = +record[this.LSI_REQUIRED_PARAMS[4].id];
+
+    return this.calculateLSI(ph, tds, temp, calcium, alkalinity);
+  }
+
+  calculateLSI(pHa: number, TDS: number, T: number, Ca: number, Alk: number): number {
+    const A = Math.round(((Math.log10(TDS) - 1) / 10) * 100) / 100;
+    const B = Math.round((34.55 - (13.12 * Math.log10(T + 273))) * 100) / 100;
+    const C = Math.round((Math.log10(Ca)) * 100) / 100;
+    const D = Math.round((Math.log10(Alk)) * 100) / 100;
+    const pHs = Math.round(((9.3 + A + B) - (C + D)) * 100) / 100;
+    return Math.round((pHa - pHs) * 100) / 100;
+  }
+
+  // Form initialization and handling
+  private initForm(): void {
+    this.xlsx = this.fb.group({
+      file: ['']
+    });
+
+    const parameterControls = this.parameters.reduce((acc, param) => ({
+      ...acc,
+      [param.id]: [false]
+    }), {});
+
+    const limitControls = this.parameters.reduce((acc, param) => ({
+      ...acc,
+      [`min_${param.id}`]: [param.min, [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]],
+      [`max_${param.id}`]: [param.max, [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
+      ]],
+      [`wi_${param.id}`]: ['', [
+        Validators.required,
+        Validators.pattern(/^\d+(\.\d{1,2})?$/),
+        Validators.min(0)
+      ]]
+    }), {});
+
+    this.analysisForm = this.fb.group({
+      parameterSelection: this.fb.group(parameterControls),
+      ...limitControls,
+      records: this.fb.array([])
+    });
+
+    this.addRecord();
+  }
+
+  // Form getters
+  get records(): FormArray {
+    return this.analysisForm.get('records') as FormArray;
+  }
+
+  get selectedParametersCount(): number {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return Object.values(selection).filter(Boolean).length;
+  }
+
+  get selectedParameters(): Parameter[] {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    return this.parameters.filter(param => {
+      if (param.id === 23) {
+        return selection[param.id] && this.canSelectLSI();
+      }
+      return selection[param.id];
+    });
+  }
+
+  // Form event handlers
+  onlyNumbersAndDecimal(event: any): void {
+    const input = event.target.value;
+    event.target.value = input.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+  }
+
+  addRecord(): void {
+    const recordGroup = this.selectedParameters.reduce((acc, param) => {
+      if (param.id === 23) {
+        return {
+          ...acc,
+          [param.id]: [{ value: 0, disabled: true }]
+        };
+      }
+      return {
+        ...acc,
+        [param.id]: ['', [
+          Validators.required,
+          Validators.min(0.1),
+          Validators.pattern(/^\d+(\.\d{1,2})?$/)
+        ]]
+      };
+    }, {});
+
+    const formGroup = this.fb.group(recordGroup);
+
+    if (this.canSelectLSI()) {
+      this.LSI_REQUIRED_PARAMS.forEach(param => {
+        formGroup.get(param.id.toString())?.valueChanges.subscribe(() => {
+          if (this.hasAllLSIValues(formGroup)) {
+            const lsiValue = this.getLSIValue(formGroup.value);
+            formGroup.patchValue({ 23: lsiValue }, { emitEvent: false });
+          }
+        });
+      });
+    }
+
+    this.records.push(formGroup);
+  }
+
+  removeRecord(index: number): void {
+    if (this.records.length > 1) {
+      this.records.removeAt(index);
+    }
+  }
+
+  onParameterChange(): void {
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+
+    if (this.canSelectLSI() && !selection[23]) {
+      const parameterSelection = this.analysisForm.get('parameterSelection');
+      parameterSelection?.patchValue({ ...selection, 23: true });
+    } else if (!this.canSelectLSI() && selection[23]) {
+      const parameterSelection = this.analysisForm.get('parameterSelection');
+      parameterSelection?.patchValue({ ...selection, 23: false });
+    }
+
+    const currentRecords = this.records.length;
+    this.records.clear();
+    Array(currentRecords).fill(null).forEach(() => {
+      this.addRecord();
+    });
+  }
+  // File handling and data processing
+  onFileChange(event: any): void {
+    console.log(event);
+    const file = event;
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const inputsSheet = workbook.Sheets['inputs'];
+      if (!inputsSheet) {
+        let title = this.en === "en" ? "Error" : "خطأ";
+        let message = this.en === "en" ? "Inputs sheet not found" : "ارفع ملف يتوافق مع الشروط";
+        this.toast.error(title, message, 9000);
+        return;
+      }
+      const jsonData = XLSX.utils.sheet_to_json(inputsSheet, {
+        header: 1,
+        defval: null
+      }) as any[][];
+      this.processData(jsonData);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {
+    const index = lowerCaseHeaders.findIndex(h => h.includes(param));
+    return index !== -1 ? parseFloat(row[index + 1]) : NaN;
+  }
+
+  private processData(data: any[][]): void {
+    try {
+      if (data.length < 4) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Invalid file format. Please upload a valid file that meets the required criteria."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
+          9000
+        );
+        throw new Error("Invalid data format");
+      }
+
+      this.parametersLogic = [];
+      let headers = data[0].slice(1);
+
+      const firstBlankIndex = headers.findIndex(header =>
+        !header || header.trim() === '');
+
+      if (firstBlankIndex !== -1) {
+        headers = headers.slice(0, firstBlankIndex);
+      }
+
+      const requiredParams = ['ph', 'temperature', 'tds', 'calcium', 'alkalinity'];
+      // const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      const lowerCaseHeaders = headers.map(header => header?.toLowerCase())
+      .filter(header => header !== 'none' && header != null);
+
+      this.hasRequiredParams = requiredParams.every(param =>
+        lowerCaseHeaders.some(header => header.includes(param))
+      );
+
+      if (lowerCaseHeaders.length < 6) {
+        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
+      }
+      else if (lowerCaseHeaders.length > 23) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Invalid file format. Please upload a valid file that meets the required criteria."
+            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
+          9000
+        )
+        throw new Error("Excess Input Parameters");
+      }
+
+      if (this.hasRequiredParams) {
+        lowerCaseHeaders.push('lsi');
+        data[0][lowerCaseHeaders.length] = 'LSI';
+        data[1][lowerCaseHeaders.length] = this.LSI_MAX;
+        data[2][lowerCaseHeaders.length] = this.LSI_MIN;
+
+        const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
+        if (wiRowIndex !== -1) {
+          data[wiRowIndex][lowerCaseHeaders.length] = this.LSI_WEIGHT;
+        } else {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? "No weight values found in the inputs. Please check and try again."
+              : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
+            9000
+          );
+
+
+          throw new Error("No weight values in the inputs");
+        }
+
+        // Calculate LSI for each data row
+        for (let rowIndex = 3; rowIndex < wiRowIndex; rowIndex++) {
+          const row = data[rowIndex];
+          const ph = this.getParameterValue(row, lowerCaseHeaders, 'ph');
+          const temp = this.getParameterValue(row, lowerCaseHeaders, 'temperature');
+          const tds = this.getParameterValue(row, lowerCaseHeaders, 'tds');
+          const calcium = this.getParameterValue(row, lowerCaseHeaders, 'calcium');
+          const alkalinity = this.getParameterValue(row, lowerCaseHeaders, 'alkalinity');
+          const lsiValue = this.calculateLSI(ph, tds, temp, calcium, alkalinity);
+          data[rowIndex][lowerCaseHeaders.length] = lsiValue;
+        }
+      }
+
+      // Process parameter data and calculations
+      const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
+      if (wiRowIndex == -1) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "No weight values found in the inputs. Please check and try again."
+            : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
+          9000
+        );
+        throw new Error("No weight values in the inputs");
+      }
+
+      // Process each parameter column
+      for (let colIndex = 1; colIndex < lowerCaseHeaders.length + 1; colIndex++) {
+        const paramName = headers[colIndex - 1];
+        const maxValue = parseFloat(data[1][colIndex]);
+        const minValue = parseFloat(data[2][colIndex]);
+
+        if (isNaN(maxValue) || isNaN(minValue)) {
+          this.toast.error(
+            this.en === "en"
+              ? "Error"
+              : "خطأ",
+            this.en === "en"
+              ? "Min and Max values must be numbers. Please enter valid numeric values."
+              : "يجب أن تكون القيم الدنيا والعليا أرقامًا. يرجى إدخال قيم رقمية صحيحة.",
+            9000
+          );
+
+          throw new Error("Min and Max Values should be a number");
+        }
+
+        let success = 0;
+        let preAAD = 0;
+
+        const values = data.slice(3, wiRowIndex + 1).map(row => parseFloat(row[colIndex]));
+        let wi = values.length > 0 ? values[values.length - 1] : 0;
+
+        if (isNaN(wi)) {
+          this.toast.error(
+            this.en === "en"
+              ? "Error"
+              : "خطأ",
+            this.en === "en"
+              ? "Weight must be a number. Please enter a valid numeric value."
+              : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة.",
+            9000
+          );
+
+
+          throw new Error("Weight should be a number");
+        }
+
+        const slicedData = values.slice(0, -1);
+
+        const processedValues = slicedData.map((value, rowIndex) => {
+          if (isNaN(value)) {
+            this.toast.error(
+              this.en === "en"
+                ? "Error"
+                : "خطأ",
+              this.en === "en"
+                ? "Weight must be a number. Please enter a valid numeric value."
+                : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة.",
+              9000
+            );
+            throw new Error("Value should be a number");
+          }
+          const isOutsideRange = value > maxValue || value < minValue;
+          const result = isOutsideRange ? 0 : 1;
+          const vn = result === 1 ? 0 : value > maxValue ? maxValue : minValue;
+          if (result === 1) success++;
+          const subCal = result === 1 ? 0 : (value - vn) / vn;
+          preAAD += subCal;
+
+          return {
+            value: value,
+            result: result,
+            vn: vn,
+            subCal: subCal
+          };
+        });
+
+        this.rowLength = processedValues.length;
+
+        this.parametersLogic.push({
+          name: paramName,
+          max: maxValue,
+          min: minValue,
+          values: processedValues,
+          wi: wi,
+          success: success,
+          preAAD: preAAD
+        });
+      }
+
+      this.calculateAQI();
+    } catch (error) {
+      console.error('Error processing data:', error);
+      this.parameters = [];
+      this.rowLength = 0;
+      this.preAAD = 0;
+      this.toast.error(
+        this.en === "en" ? "Error" : "خطأ",
+        (error as Error).message,
+        9000
+      );
+    }
+  }
+
+  // AQI Calculation
+  A = 0;
+  D = 0;
+  calculateAQI() {
+    this.showLogo = true;
+    let A = 0;
+    let sum = 0;
+    let sumwi = 0;
+    let D = 0;
+    let AAD_wr = 0;
+
+    // Calculate total weight
+    this.parametersLogic.map(a => {
+      sumwi += a.wi;
+    });
+
+    // Calculate parameters
+    this.parametersLogic.map(a => {
+      sum += ((a.success * a.wi) / this.rowLength) * 100;
+      let tempAAD = a.preAAD / this.rowLength;
+      let tempwr = a.wi / sumwi;
+      AAD_wr += tempAAD * tempwr;
+    });
+    console.log("sum = " + sum)
+    console.log("sumwi = " + sumwi)
+
+
+    A = sum / sumwi;
+    D = AAD_wr * 100;
+
+    console.log("A : " + A + " D : " + D)
+    console.log("aqi = " + (A - D))
+
+    if (this.isBrowser) {
+      setTimeout(() => {
+        this.A = A;
+        this.D = D;
+        this.chartData = A - D;
+        if (this.chartData == Infinity || this.chartData == -Infinity) {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? "The entered values result in a negative or infinite outcome. Please enter data that meets the required standards."
+              : "القيم المدخلة تعطي نتيجة سالبة أو لا متناهية، الرجاء إدخال بيانات تتوافق مع المعايير.",
+            9000
+          );
+        }
+
+        this.showLogo = false;
+      }, 500);
+    }
+
+    console.log(`AQI : ${A - D}`);
+  }
+
+  // Form validation and submission
+  isFormValid(): boolean {
+    if (this.selectedParametersCount < 6) {
+      return false;
+    }
+
+    const records = this.records.controls;
+    if (records.length === 0) {
+      return false;
+    }
+
+    // Validate parameter values
+    for (const record of records) {
+      if (!this.selectedParameters.every(param => {
+        if (param.id === 23) return true; // Skip LSI validation as it's auto-calculated
+        const control = record.get(param.id.toString());
+        return control && control.value !== '' && !control.invalid;
+      })) {
+        return false;
+      }
+    }
+
+    // Validate parameter limits
+    const selectedParamNames = this.selectedParameters.map(param => param.name);
+    for (const paramName of selectedParamNames) {
+      const paramId = this.getParamIdByName(paramName);
+      if (paramId === 23) continue; // Skip LSI validation
+
+      const minControl = this.analysisForm.get(`min_${paramId}`);
+      const maxControl = this.analysisForm.get(`max_${paramId}`);
+      const wiControl = this.analysisForm.get(`wi_${paramId}`);
+
+      if (!minControl || !maxControl || !wiControl ||
+        minControl.value === '' || maxControl.value === '' || wiControl.value === '' ||
+        minControl.invalid || maxControl.invalid || wiControl.invalid) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  onSubmit(): void {
+    this.chartData = null;
+    if (!this.isFormValid()) return;
+
+    const selectedParamNames = this.selectedParameters.map(param => param.name);
+
+    const formData = [
+      ['S.No', ...selectedParamNames],
+      ['Stand.max', ...selectedParamNames.map(param => {
+        if (param === 'LSI') return this.LSI_MAX;
+        return this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value;
+      })],
+      ['min', ...selectedParamNames.map(param => {
+        if (param === 'LSI') return this.LSI_MIN;
+        return this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value;
+      })],
+      ...this.records.controls.map((record, index) => [
+        index + 1,
+        ...selectedParamNames.map(param => {
+          if (param === 'LSI') {
+            return this.getLSIValue(record.value);
+          }
+          return record.get(this.getParamIdByName(param).toString())?.value;
+        })
+      ]),
+      ['Wi', ...selectedParamNames.map(param => {
+        if (param === 'LSI') return this.LSI_WEIGHT;
+        return this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value;
+      })]
+    ];
+
+    this.processData(formData);
+  }
+
+  private getParamIdByName(paramName: string): number {
+    const param = this.parameters.find(p => p.name === paramName);
+    return param ? param.id : -1;
+  }
+
+  // Results handling
+  showResultModal: boolean = false;
+  calculatedScore: number = 0;
+  calculatedGrade: string = '';
+
+  showResults(score: number) {
+    this.calculatedScore = score;
+    this.calculatedGrade = this.calculateGrade(score);
+    this.showResultModal = true;
+  }
+
+  calculateGrade(score: number): string {
+    if (score >= 90) return 'Grade A';
+    if (score >= 80) return 'Grade B';
+    if (score >= 70) return 'Grade C';
+    return 'Grade D';
+  }
+
+
+
+}

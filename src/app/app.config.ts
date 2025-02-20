@@ -21,6 +21,15 @@ import {
   ReCaptchaV3Service,
 } from 'ng-recaptcha-2';
 import { environment } from '../environments/environment';
+import * as echarts from 'echarts/core';
+import { GaugeChart } from 'echarts/charts';
+import { provideEchartsCore } from 'ngx-echarts';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([
+  GaugeChart,
+  CanvasRenderer
+]);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -52,5 +61,12 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
       withEnabledBlockingInitialNavigation()
     ),
+    provideEchartsCore({
+      echarts,
+      // Add this to handle SSR
+      globalConfig: {
+        renderer: 'canvas'
+      }
+    } as any)
   ],
 };

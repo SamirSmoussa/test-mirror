@@ -171,18 +171,31 @@ export class DgaServicesComponent implements OnInit {
       });
       // add new service
       if (environment.staging) { // Active only in staging
-        this.filterdService.push({
+        this.filterdService.push(
+          {
 
-          id: '25',
-          serviceTitle: 'Document Status Inquiry',
-          serviceTitleAr: 'الاستعلام عن المعاملات',
-          serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
-          serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-          beneficiariesAr: ['الأفراد'],
-          beneficiaries: ['Individual'],
-          icon: '../../assets/images/dga-icons/droplet.svg',
-          slug: 'request-transaction-inquiry',
-        })
+            id: '25',
+            serviceTitle: 'Document Status Inquiry',
+            serviceTitleAr: 'الاستعلام عن المعاملات',
+            serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+            serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/dga-icons/droplet.svg',
+            slug: 'request-transaction-inquiry',
+          }
+          , {
+            id: '26',
+            serviceTitle: 'Saudi Water Quality Index',
+            serviceTitleAr: 'مؤشر جودة المياه السعودي',
+            serviceDescription: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+            serviceDescriptionAr: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/dga-icons/calc.svg',
+            slug: 'request-saudi-water-quality-index',
+          }
+        )
       }
       // console.log(this.filterdService);
       this.showLogo = false;

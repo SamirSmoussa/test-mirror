@@ -52,6 +52,8 @@ import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
+import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
+import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
 
 export const routes: Routes = [
 
@@ -153,6 +155,12 @@ export const routes: Routes = [
   { path: 'request-transaction-inquiry', redirectTo: '/services/request-service/request-transaction-inquiry' },
   { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
   { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
+
+
+  { path: 'request-saudi-water-quality-index', redirectTo: '/services/request-service/request-saudi-water-quality-index' },
+  { path: 'services/request-service/request-saudi-water-quality-index', component: SawqiServiceRequestComponent },
+
+  { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
 
 
 
