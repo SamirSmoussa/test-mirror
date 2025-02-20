@@ -130,5 +130,11 @@ git push origin feature/your-feature-name
 
 ---
 
+## Reporting Issues
+
+If you've found any new issue, please raise a new **Issue** under the **Issues** section in GitHub. Assign it to the relevant person, add necessary tags, include a screenshot, reproducing steps, environment name, and set the priority.
+
+---
+
 **For further support, contact the ATIT team.**
 
