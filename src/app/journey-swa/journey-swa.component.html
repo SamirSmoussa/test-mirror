@@ -1,0 +1,757 @@
+<div class=" overflow-x-hidden">
+  <audio #audioPlayer src="../../assets/images/founding-day/Youm-El-Ta2ses-60Sec.mp3" loop autoplay></audio>
+  <!-- Sections -->
+  <div class=" overflow-y-scroll" #scrollContainer>
+
+    <button (click)="toggleAudio()" class="absolute bottom-4 left-4
+    bg-gray-700/20 p-2 sm:p-3 rounded-full z-20">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700" fill="none" stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      </svg>
+    </button>
+
+
+    <!-- //intro -->
+    <section class="relative h-[60vh] lg:h-screen w-full snap-start overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,1) 24%, rgba(244,234,218,1) 100%)',
+        'background-size': 'cover',
+        'background-position': 'center',
+        'background-attachment': 'fixed',
+        'background-repeat': 'no-repeat'
+      }">
+      </div>
+
+      <!-- Content -->
+      <div class="relative overflow-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+        <!-- Logo -->
+        <img data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out"
+          src="../../assets/images/founding-day/Founding Day logo (3).png" alt="Saudi Founding Day"
+          class="w-24 sm:w-28 md:w-32 lg:w-40 absolute top-4 left-4 z-20">
+
+        <!-- Text and Image Container -->
+        <div
+          class="w-full h-full flex flex-col items-end justify-start md:justify-center md:items-center pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div data-aos="fade-down" data-aos-duration="500" data-aos-easing="ease-in-out">
+              <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                رحلة التحلية في المملكة العربية السعودية
+              </h1>
+              <h2 class="text-2xl sm:text-3xl md:text-[36px] text-end font-bold mb-2 sm:mb-4 md:mb-6 text-gray-800">
+                رحلة ملهمة من التحديات إلى الريادة
+              </h2>
+            </div>
+
+            <p data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+              class="text-xs sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              في يوم التأسيس، نحتفي بتاريخ المملكة العربية السعودية العريق وإنجازاتها العظيمة التي شكلت
+              حاضرها للازدهار. ومن بين أعظم هذه الإنجازات، كانت رحلة تحلية المياه التي جعلت من المملكة
+              نموذجًا عالميًا في تحقيق الأمن المائي والاستدامة، رغم التحديات الطبيعية وندرة الموارد المائية.
+            </p>
+          </div>
+
+          <!-- Pattern Image -->
+          <img style="opacity: 0.5 !important;" data-aos="fade-up-right" data-aos-duration="500"
+            data-aos-easing="ease-in-out" class="absolute bottom-[-150px] sm:bottom-[-200px] md:bottom-[-250px]
+                   right-8 sm:right-16 md:right-32
+                   w-full md:w-auto
+                   max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+                   opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/pattern-04%202.png" alt="Founding Day Pattern">
+
+          <!-- Main Visual Image -->
+          <img data-aos="fade-up-left" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute  bottom-[-20px] sm:bottom-[-30px] md:bottom-0
+                   right-[-30px] sm:right-[-50px] md:right-[-30px]
+                   w-[90%] sm:w-[80%] md:w-full
+                   max-h-[35vh] sm:max-h-[40vh] md:max-h-[45vh] lg:max-h-[80vh]
+                   object-contain object-right-bottom z-1" src="../../assets/images/founding-day/Visual v10 v20 1.png"
+            alt="Founding Day Visual">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- sec1 -->
+    <section class="relative h-[60vh] lg:h-screen w-full snap-start  overflow-hidden">
+
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+       'background-image': 'url(../../../../assets/images/founding-day/43ac2376ed02a8299157ce602766959f.png)',
+  'background-size': 'cover',
+  'background-position': 'center',
+  'background-attachment': 'fixed',
+  'background-repeat': 'no-repeat',
+  'filter': 'blur(5px)'
+      }">
+        <!-- Gradient Overlay with Transparency -->
+
+      </div>
+      <div class="absolute inset-0" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,0.8) 24%, rgba(244,234,218,0.8) 100%)'
+      }">
+      </div>
+
+      <div class="relative overflow-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+
+        <!-- Text and Image Container -->
+        <div class="w-full h-full flex flex-col items-start justify-start md:justify-center pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div>
+              <h1 data-aos="fade-up-left" data-aos-duration="300" data-aos-easing="ease-in-out"
+                class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                الماء هو أساس الحياة
+              </h1>
+
+            </div>
+
+            <p data-aos="fade-up-right" data-aos-duration="500" data-aos-easing="ease-in-out"
+              class="text-xs  sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              كانت المياه محركاً لحضارات الأمم، وقد عانت الجزيرة العربية عبر تاريخها من ندرة الموارد المائية، حيث كانت
+              تعتمد على الأمطار الموسمية والآبار التي لا تفي بالاحتياجات المتزايدة. ومع نمو المدن والصناعات، بات من
+              الضروري البحث عن حلول دائمة لضمان توفير المياه لسكان المملكة.
+            </p>
+
+            <img data-aos="fade-up-left" data-aos-duration="500" data-aos-easing="ease-in-out" class="mt-4"
+              src="../../assets/images/founding-day/Frame 2106260428.png" alt="">
+
+          </div>
+
+
+          <!-- Pattern Image -->
+          <img data-aos="fade-up-left" data-aos-duration="600" data-aos-easing="ease-in-out"
+            style="opacity: 1 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="absolute top-10
+              left-10
+              w-full md:w-auto
+              max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+              opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/secondrypattern-04-1674482151 2.png" alt="Founding Day Pattern">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- sec2 -->
+    <section class="relative h-[60vh] lg:h-screen w-full snap-start  overflow-hidden">
+
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+        'background-image': 'url(../../../../assets/images/founding-day/image.png)',
+        'background-size': 'cover',
+        'background-position': 'center',
+        'background-attachment': 'fixed',
+        'background-repeat': 'no-repeat',
+        'filter': 'blur(5px)'
+    }">
+
+      </div>
+      <!-- Gradient Overlay with Transparency -->
+      <div class="absolute inset-0" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,0.8) 24%, rgba(244,234,218,0.8) 100%)'
+      }">
+      </div>
+
+
+      <div class="relative overflow-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+
+        <!-- Text and Image Container -->
+        <div class="w-full h-full flex flex-col items-end justify-start md:justify-center pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div>
+              <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                ضرورة توفير المياه لسكان المملكة </h1>
+
+            </div>
+
+            <p class="text-xs sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              بدأت المملكة البحث عن حلولٍ جذرية، فكانت تحلية مياه البحر هي المفتاح. في عام 1384هـ (1964م)، وُضعت أولى
+              لبنات هذا المشروع الطموح، حيث أُنشئ مكتب متخصص لدراسة وتنفيذ مشاريع التحلية، ليبدأ فصلٌ جديدٌ من الابتكار
+              والتحدي. من الاعتماد على الآبار والعيون إلى تبني أحدث تقنيات التحلية.
+            </p>
+
+            <img class="mt-4" src="../../assets/images/founding-day/Frame 2106260428 (1).png" alt="">
+
+          </div>
+
+
+
+          <!-- Pattern Image -->
+          <img style="opacity: 1 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="absolute top-10
+                right-10
+                w-full md:w-auto
+                max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+                opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/secondrypattern-06-1674482376 2 (1).png" alt="Founding Day Pattern">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- sec3 -->
+    <section class="relative h-[60vh] lg:h-screen w-full snap-start  overflow-hidden">
+
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+         'background-image': 'url(../../../../assets/images/founding-day/43ac2376ed02a8299157ce602766959f.png)',
+    'background-size': 'cover',
+    'background-position': 'center',
+    'background-attachment': 'fixed',
+    'background-repeat': 'no-repeat',
+    'filter': 'blur(5px)'
+        }">
+        <!-- Gradient Overlay with Transparency -->
+
+      </div>
+      <div class="absolute inset-0" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,0.8) 24%, rgba(244,234,218,0.8) 100%)'
+      }">
+      </div>
+
+      <div class="relative overflow-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+
+        <!-- Text and Image Container -->
+        <div class="w-full h-full flex flex-col items-start justify-start md:justify-center pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div>
+              <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                استدامة وابتكار </h1>
+
+            </div>
+
+            <p class="text-xs  sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              شهد قطاع المياه في المملكة تطوراً هائلاً خلال العقود الماضية، حيث تم إنشاء منظومات عملاقة لتحلية المياه،
+              وتوسعت شبكات التوزيع لتغطي مختلف مناطق المملكة، مما حول الصحارى القاحلة إلى بيئة تنبض بالحياة. حصدت
+              المملكة جوائز عالمية تقديرًا لجهودها في هذا المجال، وأصبحت نموذجاً يُحتذى به في إدارة الموارد المائية
+              وتحقيق الاستدامة.
+            </p>
+
+            <img class="mt-4" src="../../assets/images/founding-day/Frame 2106260429.png" alt="">
+
+          </div>
+
+
+          <!-- Pattern Image -->
+          <img style="opacity: 1 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="absolute top-10
+                left-10
+                w-full md:w-auto
+                max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+                opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/secondrypattern-05-1674482211 2.png" alt="Founding Day Pattern">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- sec4 -->
+    <section class="relative  w-full snap-start  overflow-x-hidden">
+
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,1) 24%, rgba(244,234,218,1) 100%)',
+        'background-size': 'cover',
+        'background-position': 'center',
+        'background-attachment': 'fixed',
+        'background-repeat': 'no-repeat'
+      }">
+        <!-- Gradient Overlay with Transparency -->
+
+      </div>
+      <div class="absolute inset-0" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,0.8) 24%, rgba(244,234,218,0.8) 100%)'
+      }">
+      </div>
+
+      <div class="relative overflow-x-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+
+        <!-- Text and Image Container -->
+        <div class="w-full h-full flex flex-col items-start justify-start  pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div>
+              <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                بصمات خالدة ومستقبل مائي مستدام
+              </h1>
+
+            </div>
+
+            <p class="text-xs  sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              منذ عهد الملك عبدالعزيز - رحمه الله - وحتى يومنا هذا، شكلت المياه أحد أهم الأولويات في خطط التنمية
+              الوطنية، حيث استثمرت المملكة في تقنيات التحلية، وشبكات المياه، والمشاريع الضخمة لضمان الاستدامة.
+            </p>
+
+          </div>
+
+
+          <div class="my-4 grid grid-cols-1 w-full md:grid-cols-2 lg:grid-cols-4 gap-6 py-4 ">
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#F9F4EF]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king abdulaziz.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/Abdulaziz bin saud 3.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">الملك عبد العزيز آل سعود</h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      أمر بجلب أول محطات تقطير المياه لدعم مصادر المياه في جدة.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      أطلق مشاريع حفر الآبار لتوفير المياه في مناطق متعددة.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#DEC9B2]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king saud.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/suod.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">الملك سعود بن عبدالعزيز</h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      بدأ تنفيذ أولى مشروعات تحلية المياه في المملكة.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      دعم تطوير البنية التحتية لنقل المياه إلى المدن الكبرى.
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#6B4E45]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king faisal.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/faisel.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  الملك فيصل بن عبدالعزيز
+                </h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      تأسيس المؤسسة العامة لتحلية المياه المالحة عام 1974م.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      بدء تشغيل منظومات تحلية المياه الحديثة.
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#231F20]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king khalid.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/khalid.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">الملك خالد بن عبدالعزيز</h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      إنشاء محطات تحلية جديدة لزيادة الإنتاج وتوفير المياه للمناطق المحتاجة.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      دعم البنية التحتية لشبكات المياه عبر تنفيذ مشاريع كبرى لنقل المياه.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      إطلاق مشاريع السدود للمحافظة على مياه الأمطار والاستفادة منها.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#8A77A1]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king fahad.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/fahad.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  الملك فهد بن عبدالعزيز
+                </h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      توسعة مشاريع التحلية وتطوير منظومات نقل المياه.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      إطلاق محطات جديدة باستخدام تقنيات متقدمة في إنتاج المياه المحلاة.
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#8DAD73]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king abdullah.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/abdullah.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  الملك عبدالله بن عبدالعزيز
+                </h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      تنفيذ مشروعات التحلية في مختلف مناطق المملكة.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">تبني حلول مستدامة للحفاظ على الموارد المائية.</span>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Template (Repeat for each king) -->
+            <div class="relative group aspect-[3/4] rounded-lg overflow-hidden bg-[#629BA6]">
+              <!-- Main Image Container -->
+              <div class="relative w-full h-full group-hover:blur-sm transition-all duration-300 ease-in-out">
+                <div class="absolute  w-full h-full flex justify-center items-start">
+                  <img src="../../assets/images/founding-day/king salman.svg" alt="" class=" object-contain w-full">
+                </div>
+
+                <!-- King's Image -->
+                <img src="../../assets/images/founding-day/salman.png" alt="Saudi King"
+                  class="w-full h-full object-cover grayscale relative z-10">
+
+                <!-- Colored Pattern Overlay (visible by default) -->
+                <div class="absolute top-0 left-0 w-full h-16 z-20">
+                  <svg class="w-full h-full text-teal-500">
+                    <!-- Your decorative pattern SVG here -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Hover Content -->
+              <div class="absolute inset-0 bg-[#F4EADA]/70 opacity-0 group-hover:opacity-100
+                          transition-all duration-300 ease-in-out z-30
+                          flex flex-col items-center justify-start p-4 text-right">
+                <!-- Title -->
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  الملك سلمان بن عبدالعزيز
+                </h3>
+
+                <!-- Achievement Points -->
+                <div class="flex flex-col gap-4 w-full">
+
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      تحويل المؤسسة العامة لتحلية المياه إلى "الهيئة السعودية للمياه".
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">تحقيق أعلى إنتاج للمياه المحلاة عالميًا بطاقة تتجاوز
+                      11.5
+                      مليون متر مكعب يوميًا.</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
+                    <span class="text-sm font-bold text-gray-700">
+                      إطلاق مشاريع تعتمد على الطاقة المتجددة في تحلية المياه.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Pattern -->
+                <div class="absolute bottom-[-45px]">
+                  <img src="../../assets/images/founding-day/pattern-03 7.png" alt="" class=" object-contain w-fit ">
+                </div>
+              </div>
+            </div>
+
+            <!-- Repeat the card for each king with appropriate content -->
+          </div>
+
+
+          <!-- Pattern Image -->
+          <img style="opacity: 0.3 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="absolute bottom-10
+                left-10
+                w-full md:w-auto
+                max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+                opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/pattern-03 7.png" alt="Founding Day Pattern">
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- pdf -->
+    <section class="relative h-[60vh] lg:h-screen w-full snap-start  overflow-hidden">
+
+      <!-- Background Image -->
+      <div class="absolute inset-0 w-full h-full" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,1) 24%, rgba(244,234,218,1) 100%)',
+        'background-size': 'cover',
+        'background-position': 'center',
+        'background-attachment': 'fixed',
+        'background-repeat': 'no-repeat'
+      }">
+        <!-- Gradient Overlay with Transparency -->
+
+      </div>
+      <div class="absolute inset-0" [ngStyle]="{
+        'background': 'linear-gradient(45deg, rgba(186,168,155,0.8) 24%, rgba(244,234,218,0.8) 100%)'
+      }">
+      </div>
+
+      <div class="relative overflow-x-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
+
+        <!-- Text and Image Container -->
+        <div class="w-full h-full flex flex-col items-start justify-start  pt-16 sm:pt-20 md:pt-0">
+          <!-- Text Content -->
+          <div class="w-full max-w-xl lg:max-w-4xl z-10">
+            <div>
+              <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-gray-800">
+                وللحكاية بقية... </h1>
+
+            </div>
+
+            <p class="text-xs  sm:text-sm md:text-base lg:text-2xl text-gray-700 leading-relaxed">
+              يمكنك الاطلاع على تفاصيل هذه الرحلة الملهمة واكتشاف محطات التحول والتقدم في قطاع المياه
+            </p>
+
+          </div>
+
+
+          <div class="w-full h-full bg-red-50 flex  justify-center items-center z-30">
+            <h1>
+              AZZIM
+            </h1>
+          </div>
+
+
+
+
+
+          <!-- Pattern Image -->
+          <img style="opacity: 1 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="absolute bottom-0
+                right-0
+                w-full md:w-auto
+                max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
+                opacity-50 object-contain object-right-bottom z-0"
+            src="../../assets/images/founding-day/secondrypattern-06-1674482376 2 (2).png" alt="Founding Day Pattern">
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+
+  </div>
+</div>
