@@ -54,6 +54,7 @@ import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-v
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
+import { JourneySwaComponent } from './journey-swa/journey-swa.component';
 
 export const routes: Routes = [
 
@@ -170,6 +171,8 @@ export const routes: Routes = [
   // events routes
   { path: 'event/:id', component: DgaEventPageComponent },
   { path: ':community/registration', component: DgaEventFormComponent },
+
+  { path: 'journey-swa', component: JourneySwaComponent },
 
 
   // --------------------------------------------------------------------------------------------------------------
