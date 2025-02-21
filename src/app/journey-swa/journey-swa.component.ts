@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class JourneySwaComponent {
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
   @ViewChild('audioPlayer') audioPlayer!: ElementRef<HTMLAudioElement>;
-  isPlaying: boolean = false;
+  isPlaying: boolean = true;
 
   toggleAudio() {
     if (this.isPlaying) {

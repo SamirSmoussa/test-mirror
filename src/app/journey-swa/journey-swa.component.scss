@@ -41,3 +41,14 @@ p {
 .flip-card-back {
   transform: rotateY(180deg);
 }
+
+@font-face {
+  font-family: "Harir";
+  src: url("../../assets/images/founding-day/fonts/Harir_complete_OTF_Harir.otf");
+  font-weight: 300;
+  font-style: normal;
+}
+
+.fonty {
+  font-family: "Harir", sans-serif !important;
+}
