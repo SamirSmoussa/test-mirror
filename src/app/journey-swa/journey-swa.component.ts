@@ -12,7 +12,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 export class JourneySwaComponent {
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
   @ViewChild('audioPlayer') audioPlayer!: ElementRef<HTMLAudioElement>;
-  isPlaying: boolean = false;
+  isPlaying: boolean = true;
   en = $localize`:@@en:en`;
   language: string = $localize`:@@en:en`;
 
@@ -49,6 +49,7 @@ export class JourneySwaComponent {
       console.warn('External URL fetch failed, using local PDF', error);
       this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.FALLBACK_URL);
     }
+
   }
 
 
@@ -89,5 +90,6 @@ export class JourneySwaComponent {
       console.log('Auto-play prevented:', error);
       // Optionally, show a UI element to prompt the user to start audio
     });
+
   }
 }
