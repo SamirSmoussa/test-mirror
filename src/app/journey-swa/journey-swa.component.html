@@ -24,7 +24,12 @@
     </button>
 
 
-    <section class="relative h-[70vh] lg:h-screen w-full snap-start overflow-hidden">
+    <section class="relative h-[80vh] lg:h-screen w-full snap-start overflow-hidden">
+
+
+      <img data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out"
+        src="../../assets/images/founding-day/Founding Day logo (3).png" alt="Saudi Founding Day"
+        class="w-48 absolute top-4 sm:top-6 left-4 sm:left-8 z-20 hidden md:block">
       <!-- Background Gradient -->
       <div class="absolute inset-0 w-full h-full" [ngStyle]="{
         'background': 'linear-gradient(180deg, rgba(244,234,218,1) 24%, rgba(210,194,169,1) 100%)',
@@ -38,14 +43,18 @@
       <!-- Content Container -->
       <div class="relative overflow-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16">
         <!-- Logo -->
-        <img data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out"
-          src="../../assets/images/founding-day/Founding Day logo (3).png" alt="Saudi Founding Day"
-          class="w-48 absolute top-4 sm:top-6 left-4 sm:left-8 z-20">
+
 
         <!-- Text and Image Container -->
-        <div class="w-full h-full flex flex-col items-end justify-center md:items-center">
+        <div class="w-full h-full flex flex-col items-start justify-start md:justify-center md:items-center">
           <!-- Text Content -->
-          <div class="w-full max-w-xl lg:max-w-4xl z-10 mt-16 sm:mt-20 md:mt-0">
+
+          <div class="w-full max-w-xl lg:max-w-4xl z-10 md:mt-0">
+            <div class=" md:hidden flex  justify-center items-center ">
+              <img data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out"
+                src="../../assets/images/founding-day/Founding Day logo (3).png" alt="Saudi Founding Day" class="w-48 ">
+            </div>
+
             <div data-aos="fade-down" data-aos-duration="500" data-aos-easing="ease-in-out"
               class="space-y-2 sm:space-y-3 md:space-y-4">
               <h1 class="text-xl sm:text-2xl md:text-[36px] font-bold text-[#231F20] leading-tight">
@@ -350,7 +359,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2 ">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Ordered the installation of the first water distillation plants to support water sources in
                       Jeddah."
@@ -360,7 +369,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Launched well-drilling projects to provide water in multiple regions."
                       : "أطلق مشاريع حفر الآبار لتوفير المياه في مناطق متعددة."
@@ -413,7 +422,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Began implementing the first water desalination projects in the Kingdom."
                       : "بدأ تنفيذ أولى مشروعات تحلية المياه في المملكة."
@@ -422,7 +431,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Supported the development of infrastructure for water transport to major cities."
                       : "دعم تطوير البنية التحتية لنقل المياه إلى المدن الكبرى."
@@ -475,7 +484,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Establishment of the Saline Water Conversion Corporation in 1974."
                       : "تأسيس المؤسسة العامة لتحلية المياه المالحة عام 1974م."
@@ -484,7 +493,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Initiated the operation of modern water desalination systems."
                       : "بدء تشغيل منظومات تحلية المياه الحديثة."
@@ -536,7 +545,7 @@
                 <div class="flex flex-col gap-4 w-full">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Established new desalination plants to increase production and provide water to areas in need."
                       : "إنشاء محطات تحلية جديدة لزيادة الإنتاج وتوفير المياه للمناطق المحتاجة."
@@ -545,7 +554,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Supported water network infrastructure through major water transfer projects."
                       : "دعم البنية التحتية لشبكات المياه عبر تنفيذ مشاريع كبرى لنقل المياه."
@@ -554,7 +563,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Launched dam projects to conserve and utilize rainwater."
                       : "إطلاق مشاريع السدود للمحافظة على مياه الأمطار والاستفادة منها."
@@ -606,7 +615,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Expansion of desalination projects and development of water transport systems."
                       : "توسعة مشاريع التحلية وتطوير منظومات نقل المياه."
@@ -615,7 +624,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Launched new plants using advanced technologies in desalinated water production."
                       : "إطلاق محطات جديدة باستخدام تقنيات متقدمة في إنتاج المياه المحلاة."
@@ -668,7 +677,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Implementation of desalination projects across various regions of the Kingdom."
                       : "تنفيذ مشروعات التحلية في مختلف مناطق المملكة."
@@ -677,7 +686,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Adoption of sustainable solutions to conserve water resources."
                       : "تبني حلول مستدامة للحفاظ على الموارد المائية."
@@ -730,7 +739,7 @@
                 <div class="flex flex-col gap-4 w-full text-start">
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Transformation of the Saline Water Conversion Corporation into the 'Saudi Water Authority'."
                       : "تحويل المؤسسة العامة لتحلية المياه إلى \"الهيئة السعودية للمياه\"."
@@ -739,7 +748,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Achieving world's highest desalinated water production with capacity exceeding 11.5 million
                       cubic meters daily."
@@ -749,7 +758,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <img src="../../assets/images/founding-day/pattern-03 11.png" alt="" class="w-8">
-                    <span class="text-sm font-bold text-[#231F20]">
+                    <span class="text-[16px] font-bold text-[#231F20]">
                       {{ en == 'en'
                       ? "Launching renewable energy-based projects for water desalination."
                       : "إطلاق مشاريع تعتمد على الطاقة المتجددة في تحلية المياه."
@@ -785,56 +794,42 @@
 
 
     <!-- pdf -->
-    <section class="relative h-[60vh] lg:h-screen w-full snap-start  overflow-hidden">
-
-
-
-      <div class="relative overflow-x-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16 text-right">
-
+    <section class="relative min-h-[60vh] lg:min-h-screen w-full snap-start overflow-hidden">
+      <div class="relative overflow-x-hidden h-full px-4 sm:px-8 md:px-20 lg:px-24 py-4 sm:py-8 md:py-16">
         <!-- Text and Image Container -->
-        <div class="w-full h-full flex flex-col items-start justify-start  pt-16 sm:pt-20 md:pt-0">
+        <div class="w-full h-full flex flex-col items-start justify-start pt-16 sm:pt-20 md:pt-0">
           <!-- Text Content -->
           <div class="w-full max-w-xl lg:max-w-4xl z-10">
             <div>
               <h1 class="text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 sm:mb-3 md:mb-4 text-[#231F20]">
-                وللحكاية بقية... </h1>
-
+                {{ en == 'en'
+                ? "And the story continues..."
+                : "وللحكاية بقية..."
+                }}
+              </h1>
             </div>
 
-            <p class="text-xs  sm:text-sm md:text-base lg:text-2xl text-[#231F20] leading-relaxed">
-              يمكنك الاطلاع على تفاصيل هذه الرحلة الملهمة واكتشاف محطات التحول والتقدم في قطاع المياه
+            <p class="text-xs sm:text-sm md:text-base lg:text-2xl text-[#231F20] leading-relaxed">
+              {{ en == 'en'
+              ? "You can explore the details of this inspiring journey and discover the transformation and progress in
+              the water sector"
+              : "يمكنك الاطلاع على تفاصيل هذه الرحلة الملهمة واكتشاف محطات التحول والتقدم في قطاع المياه"
+              }}
             </p>
-
           </div>
 
-
-          <div class="w-full h-full flex  justify-center items-center z-30">
-            <!-- <h1>
-              AZZIM
-           </h1> -->
-            <div class="w-full h-full flex justify-center items-center z-30">
-              <div class="relative w-full h-full min-h-[500px]">
-                <iframe [src]="safeIframeUrl" class=" inset-0 w-full h-full border-none " seamless="seamless"
-                  scrolling="no" frameborder="0" allowfullscreen="true">
-                </iframe>
-              </div>
+          <!-- iFrame Container -->
+          <div class="w-full flex-grow flex justify-center items-center z-30 mt-8 md:mt-12">
+            <div class="relative w-full h-full min-h-[700px] rounded-lg overflow-hidden shadow-xl">
+              <iframe [src]="safeIframeUrl" class="absolute inset-0 w-full h-full border-none" seamless="seamless"
+                scrolling="no" frameborder="0" allowfullscreen="true">
+              </iframe>
             </div>
           </div>
-
-
-
-
 
           <!-- Pattern Image -->
-          <img style="opacity: 1 !important;" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="absolute bottom-0
-                right-0
-                w-full md:w-auto
-                max-h-[45vh] sm:max-h-[50vh] md:max-h-[80vh]
-                opacity-50 object-contain object-right-bottom z-0"
-            src="../../assets/images/founding-day/secondrypattern-06-1674482376 2 (2).png" alt="Founding Day Pattern">
-        </div>
 
+        </div>
       </div>
     </section>
 
