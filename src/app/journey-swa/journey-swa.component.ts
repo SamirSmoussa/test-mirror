@@ -27,11 +27,14 @@ export class JourneySwaComponent {
   ngOnInit() {
     if (this.en === 'ar') {
       this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/waqu/';
-      this.FALLBACK_URL = '/assets/Journey_of_Desalination_ar.pdf';//Fallback URL
+      // this.FALLBACK_URL = '/assets/Journey_of_Desalination_ar.pdf';//Fallback URL
+      this.FALLBACK_URL = 'https://swa-cdn.swa.gov.sa/Reports/Journey_of_Desalination_ar.pdf';//Fallback URL
+
     }
     else {
       this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/xyrf/';
-      this.FALLBACK_URL = '/assets/Journey_of_Desalination_en.pdf';//Fallback URL
+      // this.FALLBACK_URL = '/assets/Journey_of_Desalination_en.pdf';//Fallback URL
+      this.FALLBACK_URL = 'https://swa-cdn.swa.gov.sa/Reports/Journey_of_Desalination_en.pdf';//Fallback URL
     }
     this.checkUrlAccessibility();
   }
