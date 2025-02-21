@@ -510,7 +510,9 @@ export class DgaReportsComponent implements OnInit {
     },
   ];
   //For Iframe
-  safeIframeUrl: SafeResourceUrl;
+  safeIframeUrl!: SafeResourceUrl;
+  private readonly EXTERNAL_URL = 'https://swa-book.atit.sa/wrdyl/mdgl/';
+  private readonly LOCAL_URL = '/assets/Journey_of_Desalination_en.pdf';
 
   constructor(
     private metaService: Meta,
@@ -520,9 +522,12 @@ export class DgaReportsComponent implements OnInit {
     private sanitizer: DomSanitizer
 
   ) {
-    this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      'https://swa-book.atit.sa/wrdyl/mdgl/'
-    );
+    // this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    //   'https://swa-book.atit.sa/wrdyl/mdgl/'
+    // );
+    // this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    //   '/assets/Journey_of_Desalination_en.pdf'
+    // );
   }
 
   previousRoutes: IPreviousRoutes[] = [
@@ -536,9 +541,15 @@ export class DgaReportsComponent implements OnInit {
     en: 'Water Authority Reports',
     ar: 'تقارير قطاع المياه',
   };
-  ngOnInit(): void {
-    this.cardData.sort((a, b) => parseInt(b.date) - parseInt(a.date));
 
+  private iframeUrls: string[] = [
+    'https://swa-book.atit.sa/wrdyl/mdgl/',
+    '/assets/Journey_of_Desalination_en.pdf' // Local fallback
+  ];
+
+  ngOnInit(): void {
+    this.checkUrlAccessibility();
+    this.cardData.sort((a, b) => parseInt(b.date) - parseInt(a.date));
     this.filteredCards = this.cardData;
     this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
     this.updatePagination();
@@ -811,4 +822,21 @@ export class DgaReportsComponent implements OnInit {
       content: defaultImage,
     });
   }
+  
+
+  private async checkUrlAccessibility() {
+    try {
+      const response = await fetch(this.EXTERNAL_URL, { 
+        method: 'HEAD',
+        mode: 'no-cors'
+      });
+      
+      // If the external URL is accessible
+      this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.EXTERNAL_URL);
+    } catch (error) {
+      console.warn('External URL is not accessible, falling back to local PDF', error);
+      // If the external URL is not accessible, use the local PDF
+      this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.LOCAL_URL);
+    }
+}
 }
