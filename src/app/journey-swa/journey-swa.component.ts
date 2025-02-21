@@ -1,5 +1,6 @@
 import { Component, HostListener, ElementRef, QueryList, ViewChildren, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-journey-swa',
@@ -11,7 +12,45 @@ import { CommonModule } from '@angular/common';
 export class JourneySwaComponent {
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
   @ViewChild('audioPlayer') audioPlayer!: ElementRef<HTMLAudioElement>;
-  isPlaying: boolean = true;
+  isPlaying: boolean = false;
+  en = $localize`:@@en:en`;
+  language: string = $localize`:@@en:en`;
+
+  safeIframeUrl: SafeResourceUrl | null = null;
+  FLIPHTML_URL = "";
+  FALLBACK_URL = "";
+
+  constructor(private sanitizer: DomSanitizer) {
+
+  }
+
+  ngOnInit() {
+    if (this.en === 'ar') {
+      this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/waqu/';
+      this.FALLBACK_URL = '/assets/Journey_of_Desalination_ar.pdf';//Fallback URL
+    }
+    else {
+      this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/xyrf/';
+      this.FALLBACK_URL = '/assets/Journey_of_Desalination_en.pdf';//Fallback URL
+    }
+    this.checkUrlAccessibility();
+  }
+
+  private async checkUrlAccessibility() {
+    try {
+      const response = await fetch(this.FLIPHTML_URL, {
+        method: 'HEAD',
+        mode: 'no-cors'
+      });
+
+      //Sanitize the URL
+      this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.FLIPHTML_URL);
+    } catch (error) {
+      console.warn('External URL fetch failed, using local PDF', error);
+      this.safeIframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.FALLBACK_URL);
+    }
+  }
+
 
   toggleAudio() {
     if (this.isPlaying) {

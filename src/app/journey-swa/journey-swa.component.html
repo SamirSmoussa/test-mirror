@@ -738,9 +738,16 @@
 
 
           <div class="w-full h-full bg-red-50 flex  justify-center items-center z-30">
-            <h1>
+            <!-- <h1>
               AZZIM
-            </h1>
+           </h1> -->
+           <div class="w-full h-full bg-transparent flex justify-center items-center z-30">
+            <div class="relative w-full h-full min-h-[500px]">
+              <iframe [src]="safeIframeUrl" class="absolute inset-0 w-full h-full border-none bg-transparent" seamless="seamless" 
+              scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true">
+              </iframe>
+            </div>
+          </div>
           </div>
 
 
