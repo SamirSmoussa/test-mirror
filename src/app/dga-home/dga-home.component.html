@@ -1,5 +1,5 @@
 <!-- Home Video Section -->
-<div id="home" class="relative h-[65vh]">
+<!-- <div id="home" class="relative h-[65vh]">
   <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
@@ -41,7 +41,7 @@
       </video>
     </ng-container>
   </div>
-</div>
+</div> -->
 
 <!-- no event now -->
 <!-- <app-event-popup></app-event-popup> -->
@@ -53,8 +53,8 @@
     class="flex flex-col gap-4 sm:gap-6 lg:gap-8 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 py-5 lg:py-10 relative z-30"
     [ngClass]="en == 'en' ? 'items-end' : 'items-start'">
     <!-- Title -->
-    <h2 data-aos="fade-down" data-aos-duration="500" data-aos-easing="ease-in-out"
-      class="font-extrabold text-xl sm:text-2xl lg:text-[30px] leading-tight max-w-[90%] sm:max-w-[80%] lg:max-w-[70%]"
+    <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+      class="font-extrabold text-xl sm:text-2xl lg:text-[30px] leading-tight sm:max-w-[600px] lg:max-w-[700px]"
       [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
       {{ en == 'en'
       ? "From the Desert to Global Leadership: How Did the Kingdom Transform the Future of Water?"
@@ -63,7 +63,7 @@
     </h2>
 
     <!-- Description -->
-    <p data-aos="fade-down" data-aos-duration="500" data-aos-easing="ease-in-out"
+    <p data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
       class="text-sm sm:text-base lg:text-lg max-w-full sm:max-w-[600px] lg:max-w-[700px] leading-relaxed"
       [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
       {{ en == 'en'
@@ -92,7 +92,7 @@ bottom-[-100px]  lg:bottom-[-300px]
 w-[150%] sm:w-[120%] lg:w-auto
 transition-transform duration-500 ease-out">
     <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/old-house.png"
-      alt="Traditional House" loading="lazy">
+      alt="Traditional House">
   </div>
 
   <div class="absolute inset-0 w-full h-full z-10" [ngStyle]="{
@@ -105,7 +105,7 @@ bottom-0 hidden md:block
 w-[150%] sm:w-[120%] lg:w-auto
 transition-transform duration-500 ease-out">
     <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/pattern hourse1.svg"
-      alt="Traditional House" loading="lazy">
+      alt="Traditional House">
   </div>
 
 
