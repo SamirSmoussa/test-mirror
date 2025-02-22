@@ -1,5 +1,5 @@
 <!-- Home Video Section -->
-<div id="home" class="relative h-[65vh]">
+<!-- <div id="home" class="relative h-[65vh]">
   <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
@@ -41,10 +41,77 @@
       </video>
     </ng-container>
   </div>
-</div>
+</div> -->
 
 <!-- no event now -->
 <!-- <app-event-popup></app-event-popup> -->
+
+<!-- founding day  -->
+<section class="relative h-[500px] sm:h-[550px] lg:h-[500px] w-full bg-[#F4EADA] overflow-hidden">
+  <!-- Content Container -->
+  <div
+    class="flex flex-col gap-4 sm:gap-6 lg:gap-8 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 py-5 lg:py-10 relative z-30"
+    [ngClass]="en == 'en' ? 'items-end' : 'items-start'">
+    <!-- Title -->
+    <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+      class="font-extrabold text-xl sm:text-2xl lg:text-[30px] leading-tight sm:max-w-[600px] lg:max-w-[700px]"
+      [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
+      {{ en == 'en'
+      ? "From the Desert to Global Leadership: How Did the Kingdom Transform the Future of Water?"
+      : "من الصحراء إلى الريادة العالمية.. كيف غيرت المملكة مستقبل المياه؟"
+      }}
+    </h2>
+
+    <!-- Description -->
+    <p data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+      class="text-sm sm:text-base lg:text-lg max-w-full sm:max-w-[600px] lg:max-w-[700px] leading-relaxed"
+      [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
+      {{ en == 'en'
+      ? "In an arid land, water has always been a great challenge for Saudi Arabia. However, with a bold vision and wise
+      leadership, the Kingdom has become the world's largest producer of desalinated water. In celebration of Founding
+      Day, we tell the story of desalination—from its beginnings to global leadership."
+      : "في أرضٍ قاحلة، لطالما شكلت المياه تحدياً كبيراً للمملكة العربية السعودية، لكن برؤيةٍ طموحة وقيادةٍ حكيمة، أصبحت
+      المملكة أكبر منتج للمياه المحلاة عالمياً. احتفاءً بيوم التأسيس، نروي لكم رحلة التحلية منذ البداية إلى الريادة."
+      }}
+    </p>
+
+    <!-- Button with hover effect -->
+    <a routerLink="/journey-swa">
+      <button class="inline-flex px-6 py-3 bg-[#6B4E45] text-white rounded-lg
+                     hover:bg-[#8B6B62] transition-colors duration-300
+                     text-sm sm:text-base w-fit">
+        {{ en == 'en' ? "Discover the Story" : "اكتشف القصة" }}
+      </button>
+    </a>
+  </div>
+
+  <!-- Background Image -->
+  <div data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute z-20
+left-[-50px] sm:left-[-100px]
+bottom-[-100px]  lg:bottom-[-300px]
+w-[150%] sm:w-[120%] lg:w-auto
+transition-transform duration-500 ease-out">
+    <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/old-house.png"
+      alt="Traditional House">
+  </div>
+
+  <div class="absolute inset-0 w-full h-full z-10" [ngStyle]="{
+        'background': 'linear-gradient(180deg, rgba(244,234,218,0) 24%, rgba(87,62,24,0.6993391106442577) 100%)',
+      }">
+  </div>
+
+  <div data-aos="fade-left" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute z-0 left-0
+bottom-0 hidden md:block
+w-[150%] sm:w-[120%] lg:w-auto
+transition-transform duration-500 ease-out">
+    <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/pattern hourse1.svg"
+      alt="Traditional House">
+  </div>
+
+
+
+</section>
+
 
 <!-- About SWA Section -->
 <section id="about-us" class="relative bg-white overflow-hidden">

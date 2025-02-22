@@ -29,7 +29,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-             "localize": ["ar"],
+            "localize": ["en"],
             "allowedCommonJsDependencies": [
               "cookie-parser",
               "compression",
@@ -192,7 +192,10 @@
                 "output": "./assets/"
               }
             ],
-            "styles": ["src/styles/styles.scss", "node_modules/aos/dist/aos.css"],
+            "styles": [
+              "src/styles/styles.scss",
+              "node_modules/aos/dist/aos.css"
+            ],
             "scripts": []
           }
         }
