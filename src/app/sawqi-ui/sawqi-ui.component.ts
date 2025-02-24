@@ -425,7 +425,7 @@ export class SawqiUiComponent implements OnInit {
     try {
 
       this.parametersLogic = [];
-      //Removing Sl.No 
+      //Removing Sl.No
       let headers = data[0].slice(1);
 
       //Finding the First blank cell horizontally and omitting it
@@ -437,7 +437,7 @@ export class SawqiUiComponent implements OnInit {
       }
 
       //Finding the First blank cell vertically and omitting it
-      const firstBlankRowIndex = data.findIndex(row => 
+      const firstBlankRowIndex = data.findIndex(row =>
         row.every(cell => !cell || cell.toString().trim() === ''));
       if (firstBlankRowIndex !== -1) {
         data = data.slice(0, firstBlankRowIndex);
@@ -465,10 +465,10 @@ export class SawqiUiComponent implements OnInit {
       }
 
       if (data.length === 2) {
-        const secondRowHasOnlyZerosOrNull = data[1].slice(1).every(value => 
+        const secondRowHasOnlyZerosOrNull = data[1].slice(1).every(value =>
           !value || value === 0 || value === '0' || value.toString().trim() === ''
         );
-        
+
         if (secondRowHasOnlyZerosOrNull) {
           this.toast.error(
             this.en === "en" ? "Error" : "خطأ",
@@ -519,7 +519,7 @@ export class SawqiUiComponent implements OnInit {
       }
       reorganizedData.push(wiRow);
       // console.log(reorganizedData);
-      data=reorganizedData;
+      data = reorganizedData;
 
       //LSI Logic
       if (this.hasRequiredParams) {
@@ -528,11 +528,11 @@ export class SawqiUiComponent implements OnInit {
         data[0][lowerCaseHeaders.length] = 'LSI';
         data[1][lowerCaseHeaders.length] = this.LSI_MAX;
         data[2][lowerCaseHeaders.length] = this.LSI_MIN;
-        data[data.length-1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
+        data[data.length - 1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
 
         // console.log(data);
         // Calculate LSI for each data row
-        for (let rowIndex = 3; rowIndex < data.length-1; rowIndex++) {
+        for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
           const row = data[rowIndex];
           const ph = this.getParameterValue(row, lowerCaseHeaders, 'ph');
           const temp = this.getParameterValue(row, lowerCaseHeaders, 'temperature');
@@ -540,15 +540,15 @@ export class SawqiUiComponent implements OnInit {
           const calcium = this.getParameterValue(row, lowerCaseHeaders, 'calcium');
           const alkalinity = this.getParameterValue(row, lowerCaseHeaders, 'alkalinity');
           const lsiValue = this.calculateLSI(ph, tds, temp, calcium, alkalinity);
-          if(isNaN(lsiValue)){
-            throw new Error(`LSI Value leads to infinity in row number ${rowIndex+1}`);
+          if (isNaN(lsiValue)) {
+            throw new Error(`LSI Value leads to infinity in row number ${rowIndex + 1}`);
             return
           }
           data[rowIndex][lowerCaseHeaders.length] = lsiValue;
         }
       }
 
-     if (lowerCaseHeaders.length < 6) {
+      if (lowerCaseHeaders.length < 6) {
         this.toast.error(
           this.en === "en" ? "Error" : "خطأ",
           this.en === "en"
@@ -572,11 +572,11 @@ export class SawqiUiComponent implements OnInit {
       //Setting up min, max, weight as per the header Name
       for (let colIndex = 1; colIndex < lowerCaseHeaders.length + 1; colIndex++) {
         const headerName = lowerCaseHeaders[colIndex - 1];
-        const matchingParam =this.parameters.find(param => {
-        return headerName.toLowerCase().includes(param.name.toLowerCase())
+        const matchingParam = this.parameters.find(param => {
+          return headerName.toLowerCase().includes(param.name.toLowerCase())
         }
         );
-      
+
         if (!matchingParam) {
           this.toast.error(
             this.en === "en" ? "Error" : "خطأ",
@@ -587,12 +587,12 @@ export class SawqiUiComponent implements OnInit {
           );
           throw new Error(`Parameter not found for header: ${headerName}`);
         }
-      
+
         const paramName = matchingParam.name;
         const maxValue = matchingParam.max;
         const minValue = matchingParam.min;
-        data[1][colIndex]=maxValue;
-        data[2][colIndex]=minValue;
+        data[1][colIndex] = maxValue;
+        data[2][colIndex] = minValue;
 
         if (isNaN(maxValue) || isNaN(minValue)) {
           this.toast.error(
@@ -617,7 +617,7 @@ export class SawqiUiComponent implements OnInit {
         // let wi = values.length > 0 ? values[values.length - 1] : 0;
         let wi = matchingParam.wi;
         // console.log(wi);
-        data[data.length-1][colIndex]=matchingParam.wi;
+        data[data.length - 1][colIndex] = matchingParam.wi;
 
         if (isNaN(wi)) {
           this.toast.error(
@@ -797,7 +797,7 @@ export class SawqiUiComponent implements OnInit {
     const selectedParamNames = this.selectedParameters.map(param => param.name);
 
     const formData = [
-      ['S.No', ...selectedParamNames],
+      ['S.No', ...selectedParamNames.filter(param => param !== 'LSI')],
       // ['Stand.max', ...selectedParamNames.map(param => {
       //   if (param === 'LSI') return this.LSI_MAX;
       //   return this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value;
@@ -821,6 +821,7 @@ export class SawqiUiComponent implements OnInit {
       // })]
     ];
 
+    // console.log(formData)
     this.processData(formData);
   }
 
