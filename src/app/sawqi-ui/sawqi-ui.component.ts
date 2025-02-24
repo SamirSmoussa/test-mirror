@@ -530,6 +530,7 @@ export class SawqiUiComponent implements OnInit {
         data[2][lowerCaseHeaders.length] = this.LSI_MIN;
         data[data.length-1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
 
+        // console.log(data);
         // Calculate LSI for each data row
         for (let rowIndex = 3; rowIndex < data.length-1; rowIndex++) {
           const row = data[rowIndex];
@@ -776,14 +777,14 @@ export class SawqiUiComponent implements OnInit {
 
     const formData = [
       ['S.No', ...selectedParamNames],
-      ['Stand.max', ...selectedParamNames.map(param => {
-        if (param === 'LSI') return this.LSI_MAX;
-        return this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value;
-      })],
-      ['min', ...selectedParamNames.map(param => {
-        if (param === 'LSI') return this.LSI_MIN;
-        return this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value;
-      })],
+      // ['Stand.max', ...selectedParamNames.map(param => {
+      //   if (param === 'LSI') return this.LSI_MAX;
+      //   return this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value;
+      // })],
+      // ['min', ...selectedParamNames.map(param => {
+      //   if (param === 'LSI') return this.LSI_MIN;
+      //   return this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value;
+      // })],
       ...this.records.controls.map((record, index) => [
         index + 1,
         ...selectedParamNames.map(param => {
@@ -793,10 +794,10 @@ export class SawqiUiComponent implements OnInit {
           return record.get(this.getParamIdByName(param).toString())?.value;
         })
       ]),
-      ['Wi', ...selectedParamNames.map(param => {
-        if (param === 'LSI') return this.LSI_WEIGHT;
-        return this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value;
-      })]
+      // ['Wi', ...selectedParamNames.map(param => {
+      //   if (param === 'LSI') return this.LSI_WEIGHT;
+      //   return this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value;
+      // })]
     ];
 
     this.processData(formData);
