@@ -417,26 +417,18 @@ export class SawqiUiComponent implements OnInit {
   }
 
   private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {
-    const index = lowerCaseHeaders.findIndex(h => h.includes(param));
+    const index = lowerCaseHeaders.findIndex(h => h.includes(param.toLowerCase()));
     return index !== -1 ? parseFloat(row[index + 1]) : NaN;
   }
 
   private processData(data: any[][]): void {
     try {
-      if (data.length < 4) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "Invalid file format. Please upload a valid file that meets the required criteria."
-            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
-          9000
-        );
-        throw new Error("Invalid data format");
-      }
 
       this.parametersLogic = [];
+      //Removing Sl.No 
       let headers = data[0].slice(1);
 
+      //Finding the First blank cell horizontally and omitting it
       const firstBlankIndex = headers.findIndex(header =>
         !header || header.trim() === '');
 
@@ -444,53 +436,102 @@ export class SawqiUiComponent implements OnInit {
         headers = headers.slice(0, firstBlankIndex);
       }
 
+      //Finding the First blank cell vertically and omitting it
+      const firstBlankRowIndex = data.findIndex(row => 
+        row.every(cell => !cell || cell.toString().trim() === ''));
+      if (firstBlankRowIndex !== -1) {
+        data = data.slice(0, firstBlankRowIndex);
+      }
+
       const requiredParams = ['ph', 'temperature', 'tds', 'calcium', 'alkalinity'];
-      // const lowerCaseHeaders = headers.map(header => header?.toLowerCase());
+      //Ignoring 'none' cells
       const lowerCaseHeaders = headers.map(header => header?.toLowerCase())
         .filter(header => header !== 'none' && header != null);
 
+      //LSI Eligible check
       this.hasRequiredParams = requiredParams.every(param =>
         lowerCaseHeaders.some(header => header.includes(param))
       );
 
-      if (lowerCaseHeaders.length < 6) {
-        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
-      }
-      else if (lowerCaseHeaders.length > 23) {
+      if (data.length < 2) {
         this.toast.error(
           this.en === "en" ? "Error" : "خطأ",
           this.en === "en"
-            ? "Invalid file format. Please upload a valid file that meets the required criteria."
-            : "تنسيق الملف غير صالح. يرجى رفع ملف متوافق مع الشروط المطلوبة.",
+            ? "The files either contain insufficient data or are completely empty."
+            : "الملفات إما تحتوي على بيانات غير كافية أو فارغة تمامًا.",
           9000
-        )
-        throw new Error("Excess Input Parameters");
+        );
+        throw new Error("The files either contain insufficient data or are completely empty.");
       }
 
+      if (data.length === 2) {
+        const secondRowHasOnlyZerosOrNull = data[1].slice(1).every(value => 
+          !value || value === 0 || value === '0' || value.toString().trim() === ''
+        );
+        
+        if (secondRowHasOnlyZerosOrNull) {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? "The files either contain insufficient data or are completely empty."
+              : "الملفات إما تحتوي على بيانات غير كافية أو فارغة تمامًا.",
+            9000
+          );
+          throw new Error("The files either contain insufficient data or are completely empty.");
+        }
+      }
+
+
+      if (lowerCaseHeaders.length < 6) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
+            : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
+          9000
+        )
+        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
+      }
+      else if (lowerCaseHeaders.length > 22) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Excess Input parameter. Maximum 22 parameters can be entered."
+            : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
+          9000
+        )
+        throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
+      }
+
+      //Adding min, max, weight to the data
+      const reorganizedData = [];
+      reorganizedData.push(data[0]);
+      const maxRow = new Array(data[0].length).fill(null);
+      const minRow = new Array(data[0].length).fill(null);
+      const wiRow = new Array(data[0].length).fill(null);
+      maxRow[0] = 'Stand.max';
+      minRow[0] = 'min';
+      wiRow[0] = 'wi';
+      reorganizedData.push(maxRow);
+      reorganizedData.push(minRow);
+      for (let i = 1; i < data.length; i++) {
+        reorganizedData.push(data[i]);
+      }
+      reorganizedData.push(wiRow);
+      // console.log(reorganizedData);
+      data=reorganizedData;
+
+      //LSI Logic
       if (this.hasRequiredParams) {
+        //  console.log(lowerCaseHeaders);
         lowerCaseHeaders.push('lsi');
         data[0][lowerCaseHeaders.length] = 'LSI';
         data[1][lowerCaseHeaders.length] = this.LSI_MAX;
         data[2][lowerCaseHeaders.length] = this.LSI_MIN;
-
-        const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
-        if (wiRowIndex !== -1) {
-          data[wiRowIndex][lowerCaseHeaders.length] = this.LSI_WEIGHT;
-        } else {
-          this.toast.error(
-            this.en === "en" ? "Error" : "خطأ",
-            this.en === "en"
-              ? "No weight values found in the inputs. Please check and try again."
-              : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
-            9000
-          );
-
-
-          throw new Error("No weight values in the inputs");
-        }
+        data[data.length-1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
 
         // Calculate LSI for each data row
-        for (let rowIndex = 3; rowIndex < wiRowIndex; rowIndex++) {
+        for (let rowIndex = 3; rowIndex < data.length-1; rowIndex++) {
           const row = data[rowIndex];
           const ph = this.getParameterValue(row, lowerCaseHeaders, 'ph');
           const temp = this.getParameterValue(row, lowerCaseHeaders, 'temperature');
@@ -498,28 +539,38 @@ export class SawqiUiComponent implements OnInit {
           const calcium = this.getParameterValue(row, lowerCaseHeaders, 'calcium');
           const alkalinity = this.getParameterValue(row, lowerCaseHeaders, 'alkalinity');
           const lsiValue = this.calculateLSI(ph, tds, temp, calcium, alkalinity);
+          if(isNaN(lsiValue)){
+            throw new Error(`LSI Value leads to infinity in row number ${rowIndex+1}`);
+            return
+          }
           data[rowIndex][lowerCaseHeaders.length] = lsiValue;
         }
       }
 
-      // Process parameter data and calculations
-      const wiRowIndex = data.findIndex(row => row[0] === 'wi' || row[0] === 'WI' || row[0] === 'Wi' || row[0] === 'wI');
-      if (wiRowIndex == -1) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "No weight values found in the inputs. Please check and try again."
-            : "لم يتم العثور على قيم الوزن في المدخلات. يرجى التحقق والمحاولة مرة أخرى.",
-          9000
-        );
-        throw new Error("No weight values in the inputs");
-      }
-
-      // Process each parameter column
+      //Setting up min, max, weight as per the header Name
       for (let colIndex = 1; colIndex < lowerCaseHeaders.length + 1; colIndex++) {
-        const paramName = headers[colIndex - 1];
-        const maxValue = parseFloat(data[1][colIndex]);
-        const minValue = parseFloat(data[2][colIndex]);
+        const headerName = lowerCaseHeaders[colIndex - 1];
+        const matchingParam =this.parameters.find(param => {
+        return headerName.toLowerCase().includes(param.name.toLowerCase())
+        }
+        );
+      
+        if (!matchingParam) {
+          this.toast.error(
+            this.en === "en" ? "Error" : "خطأ",
+            this.en === "en"
+              ? `Parameter not found for header: ${headerName}`
+              : `لم يتم العثور على المعيار للعنوان: ${headerName}`,
+            9000
+          );
+          throw new Error(`Parameter not found for header: ${headerName}`);
+        }
+      
+        const paramName = matchingParam.name;
+        const maxValue = matchingParam.max;
+        const minValue = matchingParam.min;
+        data[1][colIndex]=maxValue;
+        data[2][colIndex]=minValue;
 
         if (isNaN(maxValue) || isNaN(minValue)) {
           this.toast.error(
@@ -535,11 +586,16 @@ export class SawqiUiComponent implements OnInit {
           throw new Error("Min and Max Values should be a number");
         }
 
+        //Pre Calculation
         let success = 0;
         let preAAD = 0;
 
-        const values = data.slice(3, wiRowIndex + 1).map(row => parseFloat(row[colIndex]));
-        let wi = values.length > 0 ? values[values.length - 1] : 0;
+        //values including weight
+        const values = data.slice(3, data.length).map(row => parseFloat(row[colIndex]));
+        // let wi = values.length > 0 ? values[values.length - 1] : 0;
+        let wi = matchingParam.wi;
+        // console.log(wi);
+        data[data.length-1][colIndex]=matchingParam.wi;
 
         if (isNaN(wi)) {
           this.toast.error(
@@ -556,6 +612,7 @@ export class SawqiUiComponent implements OnInit {
           throw new Error("Weight should be a number");
         }
 
+        //Just Values
         const slicedData = values.slice(0, -1);
 
         const processedValues = slicedData.map((value, rowIndex) => {
@@ -565,11 +622,11 @@ export class SawqiUiComponent implements OnInit {
                 ? "Error"
                 : "خطأ",
               this.en === "en"
-                ? "Weight must be a number. Please enter a valid numeric value."
-                : "يجب أن يكون الوزن رقمًا. يرجى إدخال قيمة رقمية صحيحة.",
+                ? "Entered values must be a number"
+                : "يجب أن تكون القيم المدخلة رقماً",
               9000
             );
-            throw new Error("Value should be a number");
+            throw new Error("Entered values must be a number");
           }
           const isOutsideRange = value > maxValue || value < minValue;
           const result = isOutsideRange ? 0 : 1;
@@ -598,11 +655,12 @@ export class SawqiUiComponent implements OnInit {
           preAAD: preAAD
         });
       }
+      // console.log(data);
 
       this.calculateAQI();
     } catch (error) {
       console.error('Error processing data:', error);
-      this.parameters = [];
+      this.parametersLogic = [];
       this.rowLength = 0;
       this.preAAD = 0;
       this.toast.error(
