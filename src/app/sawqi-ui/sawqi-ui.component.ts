@@ -482,26 +482,26 @@ export class SawqiUiComponent implements OnInit {
       }
 
 
-      if (lowerCaseHeaders.length < 6) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
-            : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
-          9000
-        )
-        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
-      }
-      else if (lowerCaseHeaders.length > 22) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "Excess Input parameter. Maximum 22 parameters can be entered."
-            : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
-          9000
-        )
-        throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
-      }
+      // if (lowerCaseHeaders.length < 6) {
+      //   this.toast.error(
+      //     this.en === "en" ? "Error" : "خطأ",
+      //     this.en === "en"
+      //       ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
+      //       : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
+      //     9000
+      //   )
+      //   throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
+      // }
+      // else if (lowerCaseHeaders.length > 22) {
+      //   this.toast.error(
+      //     this.en === "en" ? "Error" : "خطأ",
+      //     this.en === "en"
+      //       ? "Excess Input parameter. Maximum 22 parameters can be entered."
+      //       : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
+      //     9000
+      //   )
+      //   throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
+      // }
 
       //Adding min, max, weight to the data
       const reorganizedData = [];
@@ -546,6 +546,27 @@ export class SawqiUiComponent implements OnInit {
           }
           data[rowIndex][lowerCaseHeaders.length] = lsiValue;
         }
+      }
+
+     if (lowerCaseHeaders.length < 6) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
+            : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
+          9000
+        )
+        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
+      }
+      else if (lowerCaseHeaders.length > 22) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Excess Input parameter. Maximum 22 parameters can be entered."
+            : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
+          9000
+        )
+        throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
       }
 
       //Setting up min, max, weight as per the header Name
