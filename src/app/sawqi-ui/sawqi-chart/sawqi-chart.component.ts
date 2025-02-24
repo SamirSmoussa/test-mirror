@@ -10,12 +10,11 @@ import { EChartsOption } from 'echarts';
   imports: [CommonModule, NgxEchartsModule],
   template: `
     <div *ngIf="isBrowser" class="w-full flex items-center justify-center">
-      <div
-        echarts
-        [options]="gaugeOption"
-        class="demo-chart"
-        style="width: 98%;"
-      ></div>
+    <div
+  echarts
+  [options]="gaugeOption"
+  class="demo-chart"
+  style="width: 98%; direction: ltr;"></div>
     </div>
   `
 })
@@ -106,6 +105,7 @@ export class SawqiChartComponent implements OnInit {
           },
           axisLabel: {
 
+
             formatter: (value: number) => {
               const percentage = (value * 100).toFixed(0);
               const status = this.getQualityStatus(value * 100);
@@ -117,6 +117,7 @@ export class SawqiChartComponent implements OnInit {
               else return ``
             },
             color: 'auto',
+
           },
           title: {
             offsetCenter: [0, '-10%'],
@@ -131,7 +132,8 @@ export class SawqiChartComponent implements OnInit {
             },
             fontFamily: "IBM-Plex-Sans-Arabic",  // Note the quotes
             padding: [10, 0, 0, 0],
-            color: 'auto'
+            color: 'auto',
+
           },
           data: [
             {
