@@ -1,0 +1,83 @@
+<!-- ai-assist.component.html -->
+<div *ngIf="isOpen" 
+     class="fixed inset-0 z-50 flex items-center justify-center"
+     (click)="closeOnBackdropClick($event)">
+  
+  <!-- Backdrop -->
+  <div class="backdrop fixed inset-0 bg-black bg-opacity-50"></div>
+  
+  <!-- Dialog -->
+  <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-xl z-10 overflow-hidden flex flex-col">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-center p-4 border-b border-gray-200">
+      <div class="flex items-center text-primary font-Text-M-Medium">
+        <span class="text-Robin_Egg_Blue-Normal mr-2">✨</span> AI Assist
+      </div>
+      <button (click)="closeDialog()" 
+              class="text-2xl text-gray-500 hover:bg-gray-100 w-8 h-8 flex items-center justify-center rounded-full">
+        ×
+      </button>
+    </div>
+    
+    <!-- Content -->
+    <div class="flex flex-col items-center p-6 overflow-y-auto">
+      
+      <!-- Green Orb -->
+      <div class="my-10">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-Robin_Egg_Blue-Normal to-Bright_Navy_Blue-Normal shadow-lg relative">
+          <!-- Light reflection effect -->
+          <div class="absolute inset-0 rounded-full bg-white bg-opacity-30 filter blur-sm" 
+               style="clip-path: circle(30% at 30% 30%);">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Question Text -->
+      <div class="text-center text-gray-500 text-desktop-Subtitle2 mb-10">
+        What do you want to know<br> about James?
+      </div>
+      
+      <!-- Suggestion Buttons -->
+      <div class="w-full max-w-md space-y-3 mb-4">
+        <button class="w-full py-3 px-4 bg-white border border-gray-300 rounded-full text-left text-Text-M-Reqular hover:bg-gray-50">
+          Generate Summary
+        </button>
+        <button class="w-full py-3 px-4 bg-white border border-gray-300 rounded-full text-left text-Text-M-Reqular hover:bg-gray-50">
+          Are they a good fit for my job post?
+        </button>
+        <button class="w-full py-3 px-4 bg-white border border-gray-300 rounded-full text-left text-Text-M-Reqular hover:bg-gray-50">
+          What is their training style?
+        </button>
+      </div>
+      
+      <!-- Show more -->
+      <div class="text-gray-400 text-Text-S-Medium my-4 cursor-pointer hover:text-gray-500">
+        Show more
+      </div>
+      
+      <!-- Input -->
+      <div class="w-full mt-auto">
+        <div class="relative">
+          <input type="text" 
+                 placeholder="Ask me anything..." 
+                 class="w-full p-3 border border-gray-300 rounded-lg text-Text-M-Reqular focus:ring-1 focus:ring-Bright_Navy_Blue-Normal focus:border-Bright_Navy_Blue-Normal">
+        </div>
+      </div>
+      
+      <!-- Footer -->
+      <div class="w-full flex justify-between items-center mt-4 px-2">
+        <div class="flex items-center text-Robin_Egg_Blue-Normal text-Text-S-Medium">
+          <span class="mr-2">✦</span> Topics
+        </div>
+        <div class="text-gray-300 hover:text-Robin_Egg_Blue-Normal cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
