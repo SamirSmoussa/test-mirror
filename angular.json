@@ -172,6 +172,7 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
+            "karmaConfig": "karma.conf.cjs",
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
@@ -197,7 +198,73 @@
               "node_modules/aos/dist/aos.css"
             ],
             "scripts": []
-          }
+          },
+          "configurations": {
+            "unit": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.spec.ts"],
+              "exclude": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            },
+            "integration": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            },
+            "staging": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.spec.ts"],
+              "exclude": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
+              ]
+            },
+            "staging-integration": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
+              ]
+            },
+            "production": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.spec.ts"],
+              "exclude": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.ts"
+                }
+              ]
+            },
+            "production-integration": {
+              "karmaConfig": "karma.conf.cjs",
+              "include": ["**/*.integration.spec.ts"],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "unit"
         }
       }
     }
