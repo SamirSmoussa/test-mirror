@@ -26,13 +26,13 @@ describe('SearchEngineService (Integration)', () => {
           catchError(error => {
             // Fail the test if API is unavailable
             fail(`API request failed: ${error.message}`);
-            return of([]); // This won't be reached due to the fail() call above
+            return of([]); 
           })
         )
         .subscribe({
           next: (results: SearchResult[]) => {
             // We can proceed with tests if we get here
-            console.log('Got results:', results);
+            console.log('Results:', results);
             
             // Fail if no results are returned
             if (results.length === 0) {
