@@ -899,3 +899,16 @@ input[type="radio"]:hover {
 input[type="radio"]:focus {
   box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2) !important;
 }
+
+.link-DGA {
+  color: #1b8354 !important; /* لون الخط الأخضر في الحالة العادية */
+  text-decoration: none; /* إزالة التسطير الافتراضي للروابط */
+}
+
+.link-DGA:hover {
+  color: #54c08a !important; /* لون أخضر فاتح عند تمرير المؤشر */
+}
+
+.link-DGA:active {
+  color: #88d8ad !important; /* لون أخضر فاتح عند الضغط على الرابط */
+}
