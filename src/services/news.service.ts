@@ -3642,7 +3642,43 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       `,
     }
 
+    , {
+      id: 57,
+      shortTitle: 'SWA President Extends Congratulations to Leadership and People of Saudi Arabia on Advent of Ramadan',
+      shortTitleAr: 'رئيس الهيئة السعودية للمياه يهنئ القيادة والشعب السعودي بحلول شهر رمضان المبارك',
+      title: 'SWA President Extends Congratulations to Leadership and People of Saudi Arabia on Advent of Ramadan',
+      titleAr: 'رئيس الهيئة السعودية للمياه يهنئ القيادة والشعب السعودي بحلول شهر رمضان المبارك',
+      imageUrl: '../../assets/images/news/news-57.webp',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'February 28, 2025',
+      date: this.en == 'ar' ? '28 فبراير, 2025' : 'February 28, 2025',
+      readTime: this.en == 'ar' ? '2 دقائق للقراءة' : '2 mins Read Time',
+      contentImageUrl: "../../assets/images/news/news-57.webp",
+      content: `
 
+  <p>
+  His Excellency the President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, extended his heartfelt congratulations to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and His Royal Highness Crown Prince and Prime Minister, Prince Mohammed bin Salman bin Abdulaziz Al Saud, on the occasion of the blessed month of Ramadan. H.E. prayed to Allah the Almighty to bless the leadership with good health and well-being and to grant the Kingdom continued progress and prosperity.
+  </p>
+  <br/>
+  <p>
+  H.E. also extended his Ramadan greetings to the Saudi people, as well as to the Arab and Islamic nations, wishing that this blessed month brings goodness, mercy, security, and peace to all. He prayed that Allah accepts the fasting, prayers, and good deeds of all, and continues to bestow security and stability upon the Kingdom under its leadership.
+  </p>
+  <br/>
+
+  `,
+      contentAr: `
+
+  <p>
+  رفع معالي رئيس الهيئة السعودية للمياه؛ المهندس عبدالله بن إبراهيم العبدالكريم، أسمى آيات التهاني والتبريكات إلى مقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود، وسمو ولي العهد رئيس مجلس الوزراء صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز آل سعود –حفظهما الله–؛ بمناسبة حلول شهر رمضان المبارك، سائلاً الله العلي القدير أن يعيد هذا الشهر الفضيل على قيادتنا الرشيدة بموفور الصحة والعافية، وعلى وطننا الغالي بالمزيد من التقدم والازدهار.
+  </p>
+  <br/>
+  <p>
+  كما هنأ معاليه الشعب السعودي الكريم، والأمتين العربية والإسلامية، بحلول شهر رمضان المبارك، داعياً الله -عز وجل- أن يجعله شهر خير ورحمة وأمن وأمان، وأن يتقبل من الجميع صيامهم وقيامهم وصالح أعمالهم، وأن يديم على بلادنا نعمة الأمن والاستقرار تحت ظل قيادتنا الحكيمة.
+  </p>
+  <br/>
+
+  `,
+    }
 
 
 
