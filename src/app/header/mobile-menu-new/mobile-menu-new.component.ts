@@ -114,7 +114,7 @@ interface MenuItem {
               <a [routerLink]="'/'"
      (click)="onClose()"
      routerLinkActive="text-[#194F82] font-medium"
-     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
      [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive('/')}">
      {{ en == 'en' ? 'Home' : 'الرئيسية' }}
      <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
@@ -155,7 +155,7 @@ interface MenuItem {
               <a [routerLink]="item.url"
      (click)="onClose()"
      routerLinkActive="text-[#194F82] font-medium"
-     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
      [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive(item.url)}">
      {{ en == 'en' ? item.titleEn : item.title }}
      <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
@@ -193,7 +193,7 @@ interface MenuItem {
 
               <!-- Child Items -->
               <ng-container *ngFor="let subItem of child.children">
-                <div class=" group cursor-pointer">
+                <div [routerLink]="[subItem.url]" class=" group cursor-pointer">
                 <div class="p-3  rounded-lg w-[90%] group-active:bg-[var(--bg-gray-card-active)] transition-all"
                     [ngClass]="{'bg-[var(--bg-gray-card-active)]': isRouteActive(subItem.url)}">
 
@@ -205,7 +205,7 @@ interface MenuItem {
                     [routerLink]="[subItem.url]"
      (click)="onClose()"
      routerLinkActive="text-[#194F82] font-medium"
-     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
      [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive(subItem.url)}">
      {{ en == 'en' ? subItem.titleEn : subItem.title }}
      <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
