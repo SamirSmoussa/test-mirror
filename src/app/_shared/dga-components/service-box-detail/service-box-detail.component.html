@@ -74,8 +74,7 @@
           : "الأسئلة الشائعة"
           }}
         </p>
-        <a [routerLink]="['/faq']"
-          class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline">{{
+        <a [routerLink]="['/faq']" class="link-DGA font-normal mt-1 hover:underline">{{
           language === "en"
           ? "Click to go to Frequently Asked Questions"
           : "اضغط للانتقال إلى الأسئلة الشائعة"
@@ -90,8 +89,7 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Phone" : "الهاتف" }}
         </p>
-        <a href="tel:{{ service.contactNumber }}"
-          class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline block">
+        <a href="tel:{{ service.contactNumber }}" class="link-DGA font-normal mt-1 hover:underline block">
           {{ service.contactNumber }}
         </a>
       </div>
@@ -104,8 +102,7 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
         </p>
-        <a href="mailto:{{ service.contactEmail }}"
-          class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline">
+        <a href="mailto:{{ service.contactEmail }}" class="link-DGA font-normal mt-1 hover:underline">
           {{ service.contactEmail }}
         </a>
       </div>

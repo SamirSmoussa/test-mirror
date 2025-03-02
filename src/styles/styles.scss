@@ -70,7 +70,17 @@
 }
 /* Apply styles to all checkboxes */
 input[type="checkbox"] {
-  @apply h-4 w-4 rounded text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] focus:ring-0 focus:ring-offset-0 cursor-pointer;
+  @apply h-4 w-4 rounded-sm text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] focus:ring-0 focus:ring-offset-0 cursor-pointer;
+}
+
+input[type="checkbox"]:hover {
+  @apply shadow-[0_0_0_6px_#f3f4f6] bg-[#f3f4f6];
+}
+input[type="checkbox"]:active {
+  @apply shadow-[0_0_0_6px_#f3f4f6] bg-[#D2D6DB];
+}
+input[type="checkbox"]:checked:active {
+  @apply text-[#104631];
 }
 
 // @import "./fontface";
@@ -864,7 +874,7 @@ input[type="radio"] {
   -webkit-appearance: none !important;
   width: 20px !important;
   height: 20px !important;
-  border: 2px solid #d1d5db !important; /* Default border color */
+  border: 1px solid #000 !important; /* Default border color */
   border-radius: 50% !important;
   outline: none !important;
   cursor: pointer !important;
@@ -876,7 +886,20 @@ input[type="radio"] {
 input[type="radio"]:checked {
   border-color: #059669 !important; /* Green border when checked */
 }
+input[type="radio"]::after:focus {
+  outline: 2px solid #000 !important;
+  outline-offset: 2px !important;
+  border-radius: 1% !important;
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 20px !important;
+  height: 20px !important;
 
+  /* Using outline instead of box-shadow to create a square focus indicator */
+}
 /* The dot inside */
 input[type="radio"]:checked::after {
   content: "" !important;
@@ -890,12 +913,31 @@ input[type="radio"]:checked::after {
   border-radius: 50% !important;
 }
 
+// input[type="radio"]:checked:active::after {
+//   background-color: red !important; /* Red dot when focused */
+// }
+
 /* Hover state */
 input[type="radio"]:hover {
-  border-color: #9ca3af !important;
+  box-shadow: 0 0 0 6px #f3f4f6 !important;
+  background: #f3f4f6 !important;
 }
 
 /* Focus state */
-input[type="radio"]:focus {
-  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2) !important;
+input[type="radio"]:active {
+  box-shadow: 0 0 0 6px #f3f4f6 !important;
+  background: #d2d6db !important;
+}
+
+.link-DGA {
+  color: #1b8354 !important; /* لون الخط الأخضر في الحالة العادية */
+  text-decoration: none; /* إزالة التسطير الافتراضي للروابط */
+}
+
+.link-DGA:hover {
+  color: #54c08a !important; /* لون أخضر فاتح عند تمرير المؤشر */
+}
+
+.link-DGA:active {
+  color: #88d8ad !important; /* لون أخضر فاتح عند الضغط على الرابط */
 }

@@ -125,7 +125,8 @@
                   name="complainRelatedAuthorityMeetingHeld"
                   class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
                 <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+                  [ngClass]="{'text-green-600': form.get('complainRelatedAuthorityMeetingHeld')?.value === true}">
                   {{ en == "en" ? "Yes" : "نعم" }}
                 </span>
               </label>
@@ -134,7 +135,8 @@
                   name="complainRelatedAuthorityMeetingHeld" checked
                   class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
                 <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+                  [ngClass]="{'text-green-600': form.get('complainRelatedAuthorityMeetingHeld')?.value === false}">
                   {{ en == "en" ? "No" : "لا" }}
                 </span>
               </label>
@@ -154,9 +156,10 @@
               <label class="inline-flex items-center">
                 <input type="radio" formControlName="complainRelatedAuthorityPreferPresence" [value]="true"
                   name="complainRelatedAuthorityPreferPresence"
-                  class="form-radio h-3 w-3 text-green-600  ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
+                  class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
                 <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+                  [ngClass]="{'text-green-600': form.get('complainRelatedAuthorityPreferPresence')?.value === true}">
                   {{ en == "en" ? "Yes" : "نعم" }}
                 </span>
               </label>
@@ -165,7 +168,8 @@
                   name="complainRelatedAuthorityPreferPresence" checked
                   class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
                 <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+                  [ngClass]="{'text-green-600': form.get('complainRelatedAuthorityPreferPresence')?.value === false}">
                   {{ en == "en" ? "No" : "لا" }}
                 </span>
               </label>
