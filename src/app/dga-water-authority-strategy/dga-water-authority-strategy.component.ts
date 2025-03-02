@@ -63,27 +63,29 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
   };
   values = [
     {
-      en: 'Integration and Communication',
-      ar: 'التكامل و التواصل',
-      icon: '../../assets/images/dga-icons/user-group.svg'
-    },
-    {
       en: 'Responsibility',
       ar: 'المسؤولية',
       icon: '../../assets/images/dga-icons/user-star-01.svg',
     },
-    // {
-    //   en: 'Initiative',
-    //   ar: 'المبادرة',
-    //   icon: '../../assets/images/dga-icons/give-blood.svg',
-
-    // },
     {
       en: 'Sustainability',
       ar: 'الاستدامة',
       icon: '../../assets/images/dga-icons/plant-03.svg',
 
     },
+    {
+      en: 'Integration and Communication',
+      ar: 'التكامل و التواصل',
+      icon: '../../assets/images/dga-icons/user-group.svg'
+    },
+
+    // {
+    //   en: 'Initiative',
+    //   ar: 'المبادرة',
+    //   icon: '../../assets/images/dga-icons/give-blood.svg',
+
+    // },
+
     {
       en: 'Innovation',
       ar: 'الابتكار',
