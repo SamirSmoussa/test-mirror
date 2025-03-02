@@ -31,7 +31,8 @@
               <input (change)="selectCategory(category.value)" type="radio" name="category" [id]="category.en"
                 [value]="category.value" formControlName="category"
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
-              <span class="--dga-black-text-color">
+              <span class="--dga-black-text-color"
+                [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('category')?.value === category.value}">
                 {{ language === "ar" ? category.ar : category.en }}
               </span>
             </label>
@@ -56,7 +57,8 @@
             <label class="cursor-pointer flex w-fit gap-2 items-center " *ngFor="let size of MeterSize" [for]="size.en">
               <input type="radio" name="meterSize" [id]="size.en" [value]="size.value" formControlName="meterSize"
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
-              <span class=" --dga-black-text-color">
+              <span class="--dga-black-text-color"
+                [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('meterSize')?.value === size.value}">
                 {{ language === "ar" ? size.ar : size.en }}
               </span>
             </label>
@@ -79,12 +81,13 @@
 
           <div class="flex flex-col gap-2">
 
-            <label class="cursor-pointer flex w-fit gap-2 items-center " *ngFor="let unit of UnitsOptions"
+            <label class="cursor-pointer flex w-fit gap-2 items-center" *ngFor="let unit of UnitsOptions"
               [for]="unit.en">
               <input (change)="enterUnit = false" type="radio" name="units" [id]="unit.en" [value]="unit.value"
                 formControlName="units"
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
-              <span class=" --dga-black-text-color">
+              <span class="--dga-black-text-color"
+                [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('units')?.value === unit.value}">
                 {{ language === "ar" ? unit.ar : unit.en }}
               </span>
             </label>
@@ -92,9 +95,11 @@
             <!-- enter number of units -->
             <label for="more" class="cursor-pointer flex w-fit gap-2 items-center "
               *ngIf="calcForm.value.category !== 'Non-Residential' && calcForm.value.category !== 'Governmental'">
-              <input type="radio" name="units" value="more" id="more" (change)="enterUnit = true"
+              <input type="radio" name="units" value="more" id="more" formControlName="units"
+                (change)="enterUnit = true"
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
-              <span class=" --dga-black-text-color">
+              <span class="--dga-black-text-color"
+                [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('units')?.value === 'more'}">
                 {{ language === "ar" ? ' أدخل عدد الوحدات' : 'Enter number of units' }}
               </span>
             </label>
@@ -124,7 +129,8 @@
               *ngFor="let item of wastewaterConnectionOptions" [for]="item.en">
               <input type="radio" name="Connection" [id]="item.en" [value]="item.value" formControlName="Connection"
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
-              <span class=" --dga-black-text-color">
+              <span class="--dga-black-text-color"
+                [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('Connection')?.value === item.value}">
                 {{ language === "ar" ? item.ar : item.en }}
               </span>
             </label>
