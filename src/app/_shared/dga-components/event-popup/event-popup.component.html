@@ -1,21 +1,19 @@
 <!-- Pop-up Overlay -->
-<div *ngIf="!showEventPopup && showEventPopup !== undefined"
+
+
+<!-- <div *ngIf="!showEventPopup && showEventPopup !== undefined"
   class="fixed inset-0 flex items-center justify-center z-[999999] bg-black/40 backdrop-blur-sm">
 
-  <!-- Pop-up Content -->
   <div
     class="relative overflow-hidden bg-gradient-to-tl bg-cover bg-center from-[#000721] to-[#003263] rounded-lg  w-[92%] md:w-[800px] p-5 animate-slide-up transition-transform transform duration-700 text-white"
     style="background-image: url('../../assets/images/dga-image/eventBG.webp');">
-    <!-- Close Button -->
 
     <div class="absolute inset-0 pointer-events-none">
-      <!-- First Image -->
       <img class="absolute bottom-0 left-0 opacity-40 blur-sm -z-20
                w-[120%] sm:w-[100%] md:w-[90%] lg:w-[80%]
                h-auto" src="../../../../assets/images/dga-image/Rectangle-multe.webp" alt="decorative shape"
         loading="lazy" />
 
-      <!-- Second Image -->
       <img class="absolute -bottom-[120px] md:-bottom-[225px] xl:-bottom-[225px] left-[5%] sm:left-[10%]
                opacity-40 blur-sm -z-20
                w-[120%] sm:w-[100%] md:w-[90%] lg:w-[80%]
@@ -28,13 +26,12 @@
 
 
 
-    <!-- Event Details -->
     <div class="flex flex-col gap-8 items-center justify-center mt-auto">
 
       <div class="flex justify-between w-full flex-wrap items-center" [ngClass]="{ 'flex-row-reverse': en == 'en' }">
         <button class=" text-gray-200 hover:text-white transition-transform transform hover:scale-110"
           (click)="acceptEventOrNotInterest()">
-          <i class="fa-solid fa-times text-2xl text-[#10F0F2]"></i>
+          <i class="fa-solid fa-times text-2xl text-[#33cc99]"></i>
         </button>
         <a href="https://idwsc.com" target="_blank">
           <img src="../../../../assets/images/dga-image/idws-logo.png" alt="idws" width="100" height="auto"
@@ -43,12 +40,11 @@
         </a>
       </div>
 
-      <!-- Event Information -->
       <div class="">
         <div class="mb-7 leading-10">
 
           <h1
-            class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl ltr:lg:text-4xl  mb-7 text-center font-semibold text-[#10F0F2]">
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl ltr:lg:text-4xl  mb-7 text-center font-semibold text-[#33cc99]">
             {{ en === 'ar'
             ? 'يسعدنا دعوتكم لحضور
             '
@@ -86,7 +82,7 @@
               <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
                 {{ en == 'ar' ? 'جدة' : 'Jeddah' }}
               </p>
-              <p class="text-base sm:text-lg md:text-xl text-[#10F0F2] font-extralight">
+              <p class="text-base sm:text-lg md:text-xl text-[#33cc99] font-extralight">
                 {{ en == 'ar' ? 'الريتز كارلتون' : 'The Ritz-Carlton' }}
               </p>
             </div>
@@ -101,7 +97,7 @@
               <p class="font-bold text-lg sm:text-xl md:text-2xl mb-1">
                 {{ en == 'ar' ? '27-25' : '25-27' }}
               </p>
-              <p class="text-base sm:text-lg md:text-xl text-[#10F0F2] font-extralight">
+              <p class="text-base sm:text-lg md:text-xl text-[#33cc99] font-extralight">
                 {{ en == 'ar' ? 'نوفـمــبر' : 'November' }}
               </p>
             </div>
@@ -113,12 +109,10 @@
 
     </div>
 
-    <!-- Register Button -->
     <div class="mt-8 flex justify-center gap-6">
-      <!-- Register Now Button -->
       <a href="https://idwsc.com" target="_blank" (click)="acceptEventOrNotInterest()">
         <button
-          class="border-[1px] border-[#10F0F2] hover:border-[#20b2aa]  hover:bg-[#20b2aa]  text-white text-xl font-bold px-10 py-2  transition-all">
+          class="border-[1px] border-[#33cc99] hover:border-[#33cc99]  hover:bg-[#33cc99]  text-white text-xl font-bold px-10 py-2  transition-all">
           {{ en == 'ar' ? 'ســــجــــل الآن' : 'Register Now' }}
         </button>
       </a>
@@ -146,5 +140,89 @@
         </a>
       </div>
     </div>
+  </div>
+</div> -->
+
+<div *ngIf="!showEventPopup && showEventPopup !== undefined"
+  class="fixed inset-0 flex items-center justify-center z-[999999] bg-black/40 backdrop-blur-sm">
+
+  <!-- Pop-up Content -->
+  <div
+    class="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl w-[92%] md:w-[800px] p-6 md:p-8 animate-slide-up transition-transform transform duration-700 text-white shadow-2xl border border-gray-100">
+
+    <!-- Background Elements -->
+    <div class="absolute inset-0 pointer-events-none">
+      <!-- Pattern Image -->
+      <img class="absolute bottom-0 right-0 -z-20 opacity-50
+               w-[120%] sm:w-[100%] md:w-[90%] lg:w-[100%]
+               h-auto" src="../../../../assets/images/dga-image/pattern111.png" alt="decorative shape"
+        loading="lazy" />
+
+      <!-- Abstract Decorative Elements -->
+      <div class="absolute top-0 right-0 w-40 h-40 bg-[#33cc99]/10 rounded-full -mr-20 -mt-20"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-[#33cc99]/5 rounded-full -ml-10 -mb-10"></div>
+    </div>
+
+    <!-- Header with Logo and Close Button -->
+    <div class="flex justify-between w-full flex-wrap items-center mb-4" [ngClass]="{ 'flex-row-reverse': en == 'en' }">
+      <button
+        class="text-gray-400 hover:text-[#33cc99] transition-all duration-300 transform hover:scale-125 focus:outline-none"
+        (click)="acceptEventOrNotInterest()">
+        <i class="fa-solid fa-times text-2xl"></i>
+      </button>
+      <img src="../../../../assets/images/dga-image/DGA-LOGO.svg" alt="DGA Logo" width="120" height="auto"
+        loading="lazy" class="transition-transform transform hover:scale-105 duration-300">
+    </div>
+
+    <!-- Event Information -->
+    <div class="py-4">
+      <div class="mb-4 leading-relaxed">
+        <!-- Title with Animation -->
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl ltr:lg:text-4xl mb-8 text-center font-bold text-[#33cc99] tracking-tight animate-fade-in-up">
+          {{ en === 'ar'
+          ? 'شارك في صناعة المستقبل الرقمي!'
+          : 'Participate in Shaping the Digital Future!'
+          }}
+        </h1>
+
+        <!-- Description with Styling -->
+        <div class="relative mx-auto max-w-2xl">
+          <div class="absolute -left-4 -top-4 w-8 h-8 text-[#33cc99]/20 text-4xl">"</div>
+          <h1
+            class="text-base sm:text-lg md:text-xl lg:text-xl text-gray-700 py-4 px-8 text-center font-light mx-auto leading-relaxed">
+            {{ en === 'ar'
+            ? 'يهمنا أن تشاركنا رأيك حتى يُستفاد من مرئياتك ومقترحاتك القيّمة في تحسين وتطوير هذه المنصة، ورفع نضج
+            تجربتها الرقمية.
+            '
+            : 'We value your participation and feedback to leverage your valuable insights and suggestions for improving
+            and developing this platform, and enhancing its digital maturity.'
+            }}
+          </h1>
+          <div class="absolute -right-4 bottom-0 w-8 h-8 text-[#33cc99]/20 text-4xl rotate-180">"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Survey Link Button with Enhanced Design -->
+    <div class="mt-2 mb-2 flex justify-center">
+      <a href="https://dxmisurvey.my.gov.sa/survey/p/steps/1/65afb118-96ec-49f8-80fd-08dd4f6aa420/register"
+        target="_blank" (click)="acceptEventOrNotInterest()" class="group relative">
+        <div
+          class="absolute inset-0 bg-[#33cc99]/20 rounded-lg blur-md group-hover:bg-[#33cc99]/30 transition-all duration-300">
+        </div>
+        <button
+          class="relative border-2 border-[#33cc99] bg-white hover:bg-[#33cc99] text-[#33cc99] hover:text-white text-xl font-bold px-12 py-3 rounded-lg transition-all duration-300 transform group-hover:shadow-lg">
+          {{ en === 'ar' ? 'شارك في الاستبيان الآن' : 'Take the Survey Now' }}
+        </button>
+      </a>
+    </div>
+
+    <!-- Note or Incentive -->
+    <p class="text-center text-gray-500 text-sm ">
+      {{ en === 'ar'
+      ? 'لن يستغرق الاستبيان أكثر من دقيقتين من وقتك'
+      : 'The survey will take less than 2 minutes of your time' }}
+    </p>
   </div>
 </div>
