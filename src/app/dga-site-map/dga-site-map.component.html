@@ -13,10 +13,9 @@
         </h3>
 
         <ul class="list-none" *ngIf="!list.children">
-          <li class="text-base font-medium  flex gap-2 mb-[16px] ps-2">
+          <li class="text-base font-normal link-DGA flex gap-2 mb-[16px] ps-2">
             <span class="flex-none">•</span>
-            <a [routerLink]="[list.url]"
-              class="cursor-pointer hover:text-[var(--dga-green-text-color)] hover:underline">
+            <a [routerLink]="[list.url]" class="cursor-pointer  hover:underline">
               {{ language === "en" ? list.titleEn : list.title }}
 
             </a>
@@ -28,18 +27,17 @@
         <ul class="list-none">
           <ng-container *ngFor="let child of list.children">
             <ng-container *ngFor="let subChild of child.children">
-              <li class="text-base font-medium  flex gap-2 mb-[16px] ps-2">
+              <li class="text-base font-normal link-DGA  flex gap-2 mb-[16px] ps-2">
                 <span class="flex-none">•</span>
                 <a *ngIf="subChild.external" [attr.href]="subChild.external ? subChild.url : null"
-                  [attr.target]="subChild.external ? '_blank' : null"
-                  class="cursor-pointer hover:text-[var(--dga-green-text-color)] hover:underline">
+                  [attr.target]="subChild.external ? '_blank' : null" class="cursor-pointer  hover:underline">
                   {{ language === "en" ? subChild.titleEn : subChild.title }}
                   <ng-container *ngIf="subChild.url === '/TBD'">
                     <span class="text-sm text-orange-500">dev</span>
                   </ng-container>
                 </a>
                 <a *ngIf="!subChild.external" [routerLink]="[subChild.url]"
-                  class="cursor-pointer hover:text-[var(--dga-green-text-color)] hover:underline">
+                  class="cursor-pointer link-DGA hover:underline">
                   {{ language === "en" ? subChild.titleEn : subChild.title }}
                   <ng-container *ngIf="subChild.url === '/TBD'">
                     <span class="text-sm text-orange-500">dev</span>
