@@ -24,5 +24,14 @@ export class DgaReportsCardComponent {
 
   en = $localize`:@@en:en`
 
+  ngAfterViewInit() {
+    // Initialize the FlipHTML5 lightbox
+    if (window['FlipbookLightBox']) {
+      window['FlipbookLightBox'].init();
+    }
+  }
+
+  
+
 
 }
