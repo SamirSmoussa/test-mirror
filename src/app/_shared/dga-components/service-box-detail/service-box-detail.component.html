@@ -102,8 +102,8 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
         </p>
-        <a href="mailto:{{ service.contactEmail }}" class="link-DGA font-normal mt-1 hover:underline block">
-          {{ service.contactEmail }}
+        <a href="mailto:{{ service.contactEmail }}" class="link-DGA font-normal mt-1 hover:underline block"
+          [textContent]="service.contactEmail">
         </a>
       </div>
     </div>
