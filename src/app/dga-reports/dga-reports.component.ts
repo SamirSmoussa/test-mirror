@@ -500,12 +500,10 @@ export class DgaReportsComponent implements OnInit {
           ? 'تعدين مياه الرجيع الملحي'
           : 'Seawater Desalination Brine Mining',
       fileUrl:
-
         'https://swa-cdn.swa.gov.sa/Reports/Brine_Mining_Report.pdf',
       date: '2025',
       img: '/assets/images/reports/SeawaterDesalinationBrineMining.jpg',
       color: '#1B8354'
-
     },
   ];
 
