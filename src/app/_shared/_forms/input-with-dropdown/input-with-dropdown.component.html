@@ -1,0 +1,68 @@
+<!-- input-with-dropdown.component.html -->
+<div [formGroup]="inputForm">
+  <!-- Label -->
+  @if (labelEn || labelAr) {
+  <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+    @if (isRequired) {
+    <span class="text-[#b52218] pe-1">*</span>
+    }
+    {{ language === 'en' ? labelEn : labelAr }}
+  </label>
+  }
+
+  <!-- Input with dropdown -->
+  <div class="relative">
+    <div
+      class="flex relative group bg-white text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:border-neutral-300 overflow-hidden">
+
+
+      <!-- Text input -->
+      <input [type]="inputType" formControlName="value" min="0"
+        [placeholder]="language === 'en' ? placeholderEn : placeholderAr"
+        class="w-full px-3 py-2 text-base font-normal placeholder-gray-400 border-none outline-none ring-0 focus:ring-0 focus:border-0 disabled:bg-gray-50"
+        [attr.disabled]="isDisabled ? true : null" [attr.dir]="language === 'ar' ? 'rtl' : 'ltr'" />
+
+
+      <!-- Dropdown selector -->
+      <button type="button" (click)="toggleDropdown()"
+        class="h-10 px-3 flex items-center justify-between bg-[#F3F4F6] focus:outline-none border-r border-gray-300 whitespace-nowrap"
+        [style.width]="'auto'" [style.minWidth]="'fit-content'" [style.paddingLeft]="'12px'"
+        [style.paddingRight]="'12px'" [attr.disabled]="isDisabled ? true : null">
+
+        <span class="mx-1">{{ getCurrentDropdownLabel() }}</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0 text-gray-500" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <span class="border_dga"></span>
+    </div>
+
+    <!-- Dropdown menu -->
+    @if (dropdownOpen) {
+    <div class="absolute end-0 mt-1 bg-white shadow-lg rounded-md border border-gray-200 z-10 min-w-full"
+      [style.width]="'auto'" [style.minWidth]="'fit-content'">
+      <ul class="">
+        @for (option of dropdownOptions; track option.value; let i = $index) {
+        <li>
+          <button type="button" (click)="selectOption(option.value)"
+            class="w-full px-4 py-2 text-sm hover:bg-gray-100 active:bg-gray-200 focus:outline-none whitespace-nowrap"
+            [class.text-[var(--dga-primary-btn-color)]]="inputForm.get('dropdown')?.value === option.value"
+            [ngClass]="{'border-b': i !== dropdownOptions.length - 1}">
+            {{ language === 'en' ? option.labelEn : option.labelAr }}
+          </button>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+
+    <!-- Error message -->
+    @if (errorMessage) {
+    <div class="text-[#b52218] text-xs mt-1">
+      {{ errorMessage }}
+    </div>
+    }
+  </div>
+</div>
