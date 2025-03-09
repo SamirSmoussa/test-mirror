@@ -1,0 +1,97 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+ 
+    <div  class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+        <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
+  
+          <div class="content-center">
+            <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == "en" ? "Definition" : 'تعريف ' }}
+            </h3>
+            <app-content>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+
+                    <p class="dga-text-title-desc">
+                        {{
+                        en == "en"
+                        ? "Localization is the process of developing local capabilities, potentials and infrastructure in the Kingdom of Saudi Arabia so that the product can be manufactured in the Kingdom, in addition to contributing to localization through Investing in: - Local assets- Localizing goods and services - Localizing workers"
+                        : 
+        "التوطين هو عملية تطوير القدرات والإمكانات والبنية التحتية المحلية في المملكة العربية السعودية بحيث يمكن تصنيع المنتج في المملكة، بالإضافة إلى المساهمة في التوطين من خلال: الاستثمار في : - الأصول المحلية - توطين السلع والخدمات - عمال التوطين" 
+        
+        
+                        }}
+                      </p>
+        
+                </div>
+
+            </app-content>
+
+
+
+
+
+        </div>
+  
+        </div>
+      </div>
+    </div>
+  
+
+
+    <br>
+
+
+<div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+data-aos-easing="ease-in-out">
+  <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+  class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+  {{ en == "en" ? "Opportunities" : 'الفرص ' }}
+</h3>
+<div>
+<div class="self-stretch flex flex-row flex-wrap " style="position: relative" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+
+  <div *ngFor="let item of cards" class=" mb-4 mx-[10px] h-[350px] w-[240px] ">
+    <div
+      class="w-full  p-3 flex flex-col justify-center items-center gap-6 rounded-2xl border-2 hover:border-[#161b26] border-[var(--dga-border-color)]  bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
+
+      <!-- img -->
+      <div>
+        <img [src]="item.img" alt="card image" loading="lazy"
+          class="w-[150px] h-[130px] object-scale-down rounded-md border border-[#f3f4f6]" />
+      </div>
+
+      <!-- title -->
+      <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+        <h4 class="text-md font-bold">{{item.title.en}} </h4>
+      </div>
+
+      <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+        <h4 class="text-md font-bold">{{ item.title.ar }}</h4>
+      </div>
+
+      <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+        <a _ngcontent-ng-c630984646=""  routerLink="/investment-Projects" [queryParams]="{id: item.id }">
+          <app-dga-button _ngcontent-ng-c630984646="" _nghost-ng-c3503824554="" ng-reflect-title="عرض" ng-reflect-color="bg-[var(--dga-primary-btn-colo">
+            <button _ngcontent-ng-c3503824554="" class="py-2 px-4 rounded flex items-center justify-center disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] transition-all duration-300 bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white" type="button" ng-reflect-ng-class="bg-[var(--dga-primary-btn-colo" aria-label="عرض">
+              <div _ngcontent-ng-c3503824554="" class="flex justify-center items-center gap-x-2 text-[16px] font-medium">
+                <p _ngcontent-ng-c3503824554=""> {{ en == "en" ? "Opportunity details" : 'تفاصيل الفرصة ' }} </p>
+        </div></button></app-dga-button></a>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+</div>
+</div>
+</div>
+    
+
+
+
+  
+  </app-dga-page-container>

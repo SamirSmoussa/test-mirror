@@ -1,0 +1,214 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+    <!-- About Section -->
+    <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+        <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
+  
+          <div class="content-center">
+            
+            <app-content>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                      <p class="dga-text-title-desc">
+                        {{ en == "en" ? model.breif.en : model.breif.ar }}
+                      </p>
+
+                </div>
+
+            </app-content>
+
+            <br>
+
+            <div class="flex flex-col   md:w-full mx-auto" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                <h3 class="text-[16px] font-[600]">{{ en == "en" ? "Product in focus " : "المنتج المستهدف" }}</h3>
+                <h3 class="text-[16px] font-[600]">{{  model.title.en}}</h3>
+
+                <div class="flex flex-row">
+                <div><img [src]="model.img" alt="card image" loading="lazy"
+                    class="w-[180px] h-[180px] object-scale-down rounded-md " />
+                </div>
+
+                <div class="m-[20px]">
+                    <ul>
+                        <li *ngFor="let item of model.properties">{{ en == "en" ? item.en : item.ar }}</li>
+                    </ul>
+                </div>
+                    
+
+                </div>
+    
+    
+
+              </div>
+
+
+
+              <div class="grid grid-cols-1 md:grid-cols-[1fr,1.7fr] lg:grid-cols-[1fr,1.7fr]  gap-[20px]">
+
+                <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                    <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Market size" : " حجم السوق" }}</h3>
+                    
+
+                    <div  class="grid grid-cols-2 w-[345px] h-[215px] bg-[#F9FFFB] ">
+                        <div class="flex flex-col justify-center"><label class="text-[12px] font-[400] text-black/60">{{ en == "en" ? "Figures in " : "  الأرقام بال" }}</label><label class="text-[14px] font-[600]">{{ en == "en" ? "SAR" : "  الريال" }}</label></div>
+                        <div class="text-[16px] font-[600] text-[#115C3A] content-center">2023</div>
+                        <!-- <div class="text-[16px] font-[600] text-[#115C3A] content-center">CAGR</div>
+                        <div class="text-[16px] font-[600] text-[#115C3A] content-center">2033</div> -->
+    
+                        <div class="text-[14px] font-[600] content-center">{{ en == "en" ? "KSA" : "  السعودية" }}</div>
+                        <div  class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ksa2023.en : model.ksa2023.ar }}</div>
+                        <!-- <div  class="text-[16px] font-[700] text-[#115C3A] content-center">{{ en == "en" ? model.ksaCAGR.en : model.ksaCAGR.ar }}</div>
+                        <div  class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ksa2033.en : model.ksa2033.ar }}</div>
+     -->
+                        <div class="flex flex-col justify-center"><label class="text-[12px] font-[400] text-black/60">{{ en == "en" ? "(excl. KSA)" : "بإستثناء السعودية" }}</label><label class="text-[14px] font-[600]">{{ en == "en" ? "Rest of MENA" : " باقي الشرق الأوسط" }}</label></div>
+                        <div class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ME2023.en : model.ME2023.ar }}</div>
+                        <!-- <div class="text-[16px] font-[700] text-[#115C3A] content-center">{{ en == "en" ? model.MECAGR.en : model.MECAGR.ar }}</div>
+                        <div class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ME2033.en : model.ME2033.ar }}</div>
+     -->
+                    </div>
+
+                </div>
+
+
+                
+
+                <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                    <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Opp. size and offtake potential" : "حجم الفرصة وامكانية الشراء المتوقع " }}</h3>
+                    
+
+                    <div  class="grid grid-cols-[1fr,3fr] w-[588px] h-[215px] bg-[#F9FFFB] ">
+                        <div class="flex flex-col justify-evenly w-[120px]">
+                            <label class="text-[12px] font-[400] text-black/60 text-center">{{ en == "en" ? "Annual revenue (SAR Mn)" : "الإيرادات السنوية(مليون) " }}</label>
+                            <div class="flex flex-row justify-evenly"><label class="text-[12px] font-[400] text-black/60">2023</label></div>
+                            <div class="flex flex-row justify-evenly"><label class="text-[18px] font-[600] text-[#115C3A]">{{ en == "en" ? model.annualIncome2023.en : model.annualIncome2023.ar }}</label></div>
+                        </div>
+
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? model.annualIncometext.en : model.annualIncometext.ar }}</div>
+                        <div class="flex flex-row justify-evenly  w-[120px]"><label class="text-[18px] font-[600] text-[#115C3A] content-center">{{ en == "en" ? model.maxLimit2023.en : model.maxLimit2023.ar }}</label></div>
+                        <div class="text-[14px] font-[400]   content-center">{{ en == "en" ? model.maxLimitText.en : model.maxLimitText.ar }}</div>
+    
+                        
+                    </div>
+
+                </div>
+
+
+
+                
+                <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                    <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Financial feasibility " : "الجدوى المالية " }}</h3>
+                    
+
+                    <div  class="grid grid-cols-[2fr,5fr] w-[345px] h-[215px] bg-[#F9FFFB] ">
+                        <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? model.capitalInvest.en : model.capitalInvest.ar }}</div>
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? "Capital investment (SAR)" : "الاستثمار الرأسمالي (بالريال السعودي)." }}</div>
+                        <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? model.currentNetValue.en : model.currentNetValue.ar }}</div>
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? "Net Present Value (NPV)" : "القيمة الحالية الصافية" }}</div>
+                        
+    
+                        
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                    <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Economic impact" : "التأثير الاقتصادي " }}</h3>
+                    
+
+                    <div  class="grid grid-cols-[1fr,3fr] w-[588px] h-[215px]  bg-[#F9FFFB] ">
+                        <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? "Import capture" : "الواردات" }}</div>
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? model.imports.en : model.imports.ar }}</div>
+                        <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? "GDP impact" : "أثر الناتج المحلي الإجمالي" }}</div>
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? model.totalInput.en : model.totalInput.ar }}</div>
+                        <div class="flex flex-col justify-center "><label class="text-[18px] font-[600] text-[#115C3A] content-center">{{ en == "en" ? "Job creation" : "فرص العمل" }}</label><label class="text-[18px] font-[600] text-[#115C3A] content-center">{{  "(2033)" }}</label></div>
+                        <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? model.oppertunities.en : model.oppertunities.ar }}</div>
+                    
+    
+                        
+                    </div>
+
+                </div>
+
+
+
+
+
+              </div>
+
+
+
+
+          <div class=" flex flex-row  my-[50px]" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+
+
+            <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+                <a _ngcontent-ng-c630984646="" target="_blank" href="https://portal.etimad.sa">
+                  <app-dga-button _ngcontent-ng-c630984646="" _nghost-ng-c3503824554="" ng-reflect-title="عرض" ng-reflect-color="bg-[var(--dga-primary-btn-colo">
+                    <button _ngcontent-ng-c3503824554="" class="py-2 px-4 rounded flex items-center justify-center disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] transition-all duration-300 bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white" type="button" ng-reflect-ng-class="bg-[var(--dga-primary-btn-colo" aria-label="عرض">
+                      <div _ngcontent-ng-c3503824554="" class="flex justify-center items-center gap-x-2 text-[16px] font-medium">
+                        <svg  width="10" height="12" viewBox="0 0 10 12"  xmlns="http://www.w3.org/2000/svg">
+                            <path  d="M1 11.3333H9M5 0.666626V8.66663M5 8.66663L7.33333 6.33329M5 8.66663L2.66667 6.33329" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        <p _ngcontent-ng-c3503824554=""> {{ en == "en" ? "View on ETIMAD" : 'عرض الفرصة في منصة إعتماد' }} </p>
+                </div></button></app-dga-button></a>
+              </div>
+
+
+              <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+                <a _ngcontent-ng-c630984646="" target="_blank" href="https://business.sa">
+                  <app-dga-button _ngcontent-ng-c630984646="" _nghost-ng-c3503824554="" ng-reflect-title="عرض" ng-reflect-color="bg-[var(--dga-primary-btn-colo">
+                    <button _ngcontent-ng-c3503824554="" class="py-2 px-4 rounded flex items-center justify-center disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] transition-all duration-300 bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white" type="button" ng-reflect-ng-class="bg-[var(--dga-primary-btn-colo" aria-label="عرض">
+                      <div _ngcontent-ng-c3503824554="" class="flex justify-center items-center gap-x-2 text-[16px] font-medium">
+                        <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.33339 0.5C1.84716 0.5 1.38085 0.693154 1.03703 1.03697C0.693215 1.38079 0.500061 1.8471 0.500061 2.33333V11.6667C0.500061 12.1529 0.693215 12.6192 1.03703 12.963C1.38085 13.3068 1.84716 13.5 2.33339 13.5H9.00006C9.48629 13.5 9.95261 13.3068 10.2964 12.963C10.6402 12.6192 10.8334 12.1529 10.8334 11.6667V4.312C10.8334 4.058 10.7507 3.81133 10.5974 3.60867L8.59873 0.963333C8.48998 0.819411 8.34934 0.702666 8.18786 0.622272C8.02637 0.541878 7.84845 0.500024 7.66806 0.5H2.33339ZM1.50006 2.33333C1.50006 1.87333 1.87339 1.5 2.33339 1.5H7.16673V4.43133C7.16673 4.70733 7.39073 4.93133 7.66673 4.93133H9.83339V11.6667C9.83339 12.1267 9.46006 12.5 9.00006 12.5H2.33339C1.87339 12.5 1.50006 12.1267 1.50006 11.6667V2.33333Z" fill="white"/>
+                            </svg>                            
+                        <p _ngcontent-ng-c3503824554=""> {{ en == "en" ? "Application Requirements" : 'متطلبات التقدم' }} </p>
+                </div></button></app-dga-button></a>
+              </div>
+
+
+              <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+                <a _ngcontent-ng-c630984646="" routerLink="/investment-contact-us">
+                  <app-dga-button _ngcontent-ng-c630984646="" _nghost-ng-c3503824554="" ng-reflect-title="عرض" ng-reflect-color="bg-[var(--dga-primary-btn-colo">
+                    <button _ngcontent-ng-c3503824554="" class="py-2 px-4 rounded flex items-center justify-center disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] transition-all duration-300 bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white" type="button" ng-reflect-ng-class="bg-[var(--dga-primary-btn-colo" aria-label="عرض">
+                      <div _ngcontent-ng-c3503824554="" class="flex justify-center items-center gap-x-2 text-[16px] font-medium">
+                        <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.6734 8.25333C10.8534 8.25333 10.06 8.12 9.32004 7.88C9.20408 7.84094 9.07949 7.83523 8.96045 7.86352C8.84141 7.89181 8.7327 7.95296 8.64671 8.04L7.60004 9.35333C5.71337 8.45333 3.94671 6.75333 3.00671 4.8L4.30671 3.69333C4.48671 3.50667 4.54004 3.24667 4.46671 3.01333C4.22004 2.27333 4.09337 1.48 4.09337 0.66C4.09337 0.3 3.79337 0 3.43337 0H1.12671C0.766707 0 0.333374 0.16 0.333374 0.66C0.333374 6.85333 5.48671 12 11.6734 12C12.1467 12 12.3334 11.58 12.3334 11.2133V8.91333C12.3334 8.55333 12.0334 8.25333 11.6734 8.25333Z" fill="white"/>
+                            </svg>
+                            
+                        <p _ngcontent-ng-c3503824554=""> {{ en == "en" ? "Contact Us" : 'تواصل معنا' }} </p>
+                </div></button></app-dga-button></a>
+              </div>
+
+
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          </div>
+
+
+  
+        </div>
+      </div>
+    </div>
+  
+
+
+  
+  </app-dga-page-container>

@@ -1,0 +1,69 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+    <!-- About Section -->
+    <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+        <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
+  
+          <div class="content-center">
+            <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == "en" ? "Introduction" : 'مقدمة ' }}
+            </h3>
+            <app-content>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+
+                    <p class="dga-text-title-desc">
+                        {{
+                        en == "en"
+                        ? "Saudi Water Authority works to promote investment in the water sector by providing promising investment opportunities aimed at supporting the national economy and achieving water security. SWA encourages the establishment of new local factories, which contributes to the localization of water-related industries and enhances reliance on locally manufactured equipment and goods, in line with local content requirements. "
+                        : 
+        "تعمل الهيئة السعودية للمياه على تعزيز الاستثمار في قطاع المياه من خلال تقديم فرص استثمارية واعدة تهدف إلى دعم الاقتصاد الوطني وتحقيق الأمن المائي. وتشجع الهيئة على إنشاء مصانع محلية حديثة، بما يسهم في توطين الصناعات المتعلقة بالمياه، وتعزيز الاعتماد على المعدات والسلع المصنعة محليًا، بما يتماشى مع متطلبات المحتوى المحلي." 
+        
+        
+                        }}
+                      </p>
+        
+                      <p class="dga-text-title-desc">
+                        {{
+                        en == "en"
+                        ? "These efforts contribute to achieving the goals of the Kingdom's Vision 2030, by strengthening partnership with the private sector and encouraging national companies to adopt the latest industrial technologies, making it an ideal opportunity for local and international investors."
+                        : 
+        
+        "تسهم هذه الجهود في تحقيق مستهدفات رؤية المملكة 2030، من خلال تعزيز الشراكة مع القطاع الخاص وتشجيع الشركات الوطنية على تبني أحدث التقنيات الصناعية، مما يجعلها فرصة مثالية للمستثمرين المحليين والدوليين."
+        
+                        }}
+                      </p>
+
+                </div>
+
+            </app-content>
+
+<br>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]  md:w-full mx-auto"data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                <ng-container >
+                  <a routerLink='/localization-field'>
+                    <app-dga-card-info [desc]="false" [data]="{title: {en: 'Localization',ar: 'مجال التوطين',},img: '../../assets/images/dga-icons/localization-icon.svg'}"></app-dga-card-info>
+                  </a>
+        
+        
+                </ng-container>
+
+                <ng-container >
+        
+                    <app-dga-card-info [desc]="false" [data]="{title: {en: 'Strategic projects',ar: 'المشاريع المستقبلية',},img: '../../assets/images/dga-icons/projects-icon.svg'}"></app-dga-card-info>
+          
+                  </ng-container>
+
+              </div>
+
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  
+
+
+  
+  </app-dga-page-container>

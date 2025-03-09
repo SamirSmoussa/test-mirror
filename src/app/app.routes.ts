@@ -55,6 +55,10 @@ import { VerifyLicenseComponent } from './verify-license/verify-license.componen
 import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
 import { JourneySwaComponent } from './journey-swa/journey-swa.component';
+import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
+import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
+import { DgaInvestmentItemsComponent } from './dga-investment-items/dga-investment-items.component';
+import { InvestmentContactUsComponent } from './investment-contact-us/investment-contact-us.component'
 
 export const routes: Routes = [
 
@@ -163,7 +167,12 @@ export const routes: Routes = [
 
   { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
 
+  // investment chances
 
+  { path: 'investment-chances', component:DgaInvestmentChancesComponent },
+  { path: 'localization-field', component:DgaLocalizationFieldComponent },
+  { path: 'investment-Projects', component:DgaInvestmentItemsComponent },
+  { path: 'investment-contact-us', component: InvestmentContactUsComponent },
 
   // --------------------------------------------------------------------------------------------------------------
 
