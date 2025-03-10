@@ -31,6 +31,7 @@ import {
 } from '@angular/animations';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -65,6 +66,8 @@ export class DgaOpenDataComponent implements OnInit {
   en = $localize`:@@en:en`;
   showLogo = true;
   organization: any;
+  all: any;
+  allFilterd: any;
   dataset: any;
   p: number = 1; // Current page
   itemsPerPage: number = 10; // Items per page
@@ -97,8 +100,21 @@ export class DgaOpenDataComponent implements OnInit {
 
   filter = this.fb.group({
     dataType: [''],
+    fileType: [''],
   });
-  dataType: any = [];
+  dataType: any = [{
+    value: '0',
+    label: this.en === 'ar' ? 'الكل' : 'All',
+  }];
+  fileType: any = [{
+    value: '0',
+    label: 'XLSX',
+  },
+  {
+    value: '1',
+    label: 'CSV',
+  },
+  ];
 
   title: ILocalizedItem = {
     en: 'Saudi Water Authority | Open Data',
@@ -113,6 +129,8 @@ export class DgaOpenDataComponent implements OnInit {
     ar: 'البيانات المفتوحة ,الهيئة السعودية للمياه, SWA, الرؤية, '
   };
 
+  selectedDataTyp: any
+
   constructor(
     private readonly opendataservice: OpenDataService,
     private fb: FormBuilder,
@@ -121,6 +139,7 @@ export class DgaOpenDataComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.allData()
     this.getOrganization();
     this.metaService.setMetaTags(
       this.title,
@@ -138,6 +157,52 @@ export class DgaOpenDataComponent implements OnInit {
     const totalItems = this.dataset[0]?.resources.length || 0;
     this.totalPages = Math.ceil(totalItems / this.itemsPerPage);
   }
+
+  allData() {
+    this.showLogo = true;
+    this.allFilterd = []; // Reset the array before fetching
+
+    this.opendataservice.getOrganization().pipe(
+      switchMap(response => {
+        this.all = response.datasets;
+        if (!this.all.length) {
+          return of([]); // Return empty array if no datasets
+        }
+
+        // Create an array of dataset requests
+        const datasetRequests = this.all.map((d: any) =>
+          this.opendataservice.getDataset(d.id).pipe(
+            map(response => response.resources.slice(0, 2)) // Get first 2 resources
+          )
+        );
+
+        return forkJoin(datasetRequests);
+      }),
+      finalize(() => {
+        this.showLogo = false;
+      })
+    ).subscribe({
+      next: (responses: any) => {
+        // Flatten the array of resources
+        this.allFilterd = responses.flat();
+        this.filteredList = this.allFilterd;
+        this.total = this.filteredList.length;
+        this.filter = this.fb.group({
+          dataType: ['0'],
+          fileType: [''],
+        });
+        this.selectedDatasetId = '0';
+        this.selectedDataTyp = null;
+
+      },
+      error: (error) => {
+        console.error('Error fetching data:', error);
+      },
+      complete: () => {
+        this.showLogo = false;
+      }
+    });
+  }
   getOrganization() {
     this.showLogo = true;
 
@@ -152,10 +217,11 @@ export class DgaOpenDataComponent implements OnInit {
             label: this.en === 'ar' ? d.titleAr : d.titleEn,
           });
         });
+
         this.filter = this.fb.group({
-          dataType: [this.organization.datasets[0].id],
+          dataType: [''],
+          fileType: [''],
         });
-        this.sendDatasetId(this.organization.datasets[0].id);
       },
       error: (error) => {
         this.showLogo = false;
@@ -164,29 +230,45 @@ export class DgaOpenDataComponent implements OnInit {
   }
 
   sendDatasetId(id: any) {
-    const sortOrder = this.filter.value.dataType;
+    if (!id) {
+      return;
+    }
 
-    // If selectedOrder is already applied or is null, set selectedOrder
-    if (this.selectedDatasetId === sortOrder) return;
-    this.selectedDatasetId = sortOrder;
+    if (this.selectedDatasetId === id) {
+      return;
+    }
+    this.selectedDatasetId = id;
     this.showLogo = true;
 
-    if (
-      this.selectedDatasetId !== null &&
-      this.selectedDatasetId !== undefined
-    ) {
-      this.opendataservice.getDataset(this.selectedDatasetId).subscribe({
+    if (this.selectedDatasetId == '0') {
+      this.allData()
+    } else {
+      // Fetch the dataset
+      this.opendataservice.getDataset(id).subscribe({
         next: (response) => {
           this.dataset = response;
           this.filteredList = response.resources;
           this.total = this.filteredList.length;
-          this.showLogo = false;
+          this.filter.get('fileType')?.setValue("");
+          this.selectedDataTyp = null;
+
+
+
         },
         error: (error) => {
-          this.showLogo = false;
+          console.error('Error fetching dataset:', error);
+          // Optionally reset state on error
+          this.dataset = null;
+          this.filteredList = [];
+          this.total = 0;
         },
+        complete: () => {
+          this.showLogo = false;
+        }
       });
     }
+
+
   }
 
   downloadUrl(downloadUrl: any) {
@@ -196,19 +278,59 @@ export class DgaOpenDataComponent implements OnInit {
   }
 
   search(event: any) {
-    let datasetText = event.target.value;
-    if (!!datasetText) {
-      this.filteredList = this.dataset.resources.filter((w: any) =>
-        this.en == 'en'
-          ? w.descriptionEn.toLowerCase().includes(datasetText)
-          : w.descriptionAr.toLowerCase().includes(datasetText)
-      );
-    } else {
-      this.filteredList = this.dataset.resources;
+
+
+    const searchText = (event.target.value || '').toLowerCase().trim();
+
+    // If search text is empty, reset to original list
+    if (!searchText) {
+      if (this.selectedDatasetId == '0') {
+        this.filteredList = this.allFilterd
+      }
+      else {
+        this.filteredList = this.dataset.resources
+      }
+      return;
     }
+
+    this.filteredList = this.filteredList.filter((resource: any) => {
+      // Get the appropriate description based on language
+      const description = this.en === 'en'
+        ? resource.descriptionEn
+        : resource.descriptionAr;
+
+      // Check if description exists before searching
+      return description
+        ? description.toLowerCase().includes(searchText)
+        : false;
+    });
   }
 
   rate(star: number): void {
     this.rating = star; // Set the rating to the clicked star
+  }
+
+
+  fileTypeChanged(type: any) {
+
+    if (!type) {
+      return;
+    }
+    if (this.selectedDataTyp === type) {
+      return;
+    }
+
+    // Update selected dataset id and show loading
+    this.selectedDataTyp = type;
+    if (this.selectedDatasetId == '0') {
+      this.filteredList = this.allFilterd
+    }
+    else {
+      this.filteredList = this.dataset.resources
+    }
+    let fileType = this.selectedDataTyp === '0' ? 'XLSX' : 'CSV';
+    this.filteredList = this.filteredList.filter((resource: any) => {
+      return resource.format === fileType;
+    });
   }
 }

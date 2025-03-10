@@ -40,7 +40,7 @@ jobs:
         # This step sets up the required Node.js version for the project.
 
       - name: Cache node modules
-        uses: actions/cache@v2
+        uses: actions/cache@v3
         with:
           path: |
             node_modules

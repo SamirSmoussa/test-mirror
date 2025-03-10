@@ -32,7 +32,7 @@ export class EventPopupComponent {
       setTimeout(() => {
         const popupState = localStorage.getItem('showEventPopup');
         this.showEventPopup = popupState ? popupState === 'true' : false;
-      }, 5000);
+      }, 3000);
     }
   }
 

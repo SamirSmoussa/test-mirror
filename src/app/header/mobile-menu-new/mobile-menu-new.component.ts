@@ -38,12 +38,12 @@ interface MenuItem {
   animations: [
     trigger('slideMenu', [
       transition(':enter', [
-        style({ transform: 'translateX(100%)' }),
-        animate('300ms ease-out', style({ transform: 'translateX(0)' }))
+        style({ transform: 'translateX({{ direction }})' }),
+        animate('300ms linear', style({ transform: 'translateX(0)' }))
       ]),
       transition(':leave', [
         style({ transform: 'translateX(0)' }),
-        animate('300ms ease-in', style({ transform: 'translateX(100%)' }))
+        animate('300ms linear', style({ transform: 'translateX({{ direction }})' }))
       ])
     ])
   ],
@@ -60,7 +60,7 @@ interface MenuItem {
 
         <!-- Menu Container -->
         <div *ngIf="isOpen"
-        [@slideMenu]
+        [@slideMenu]="getSlideAnimation()"
         class="absolute inset-y-0 start-0 w-[85%] max-w-[400px] bg-white shadow-xl"
         (click)="$event.stopPropagation()">
 
@@ -106,21 +106,19 @@ interface MenuItem {
           </div>
 
           <!-- Menu Items -->
-          <div class="overflow-y-auto h-[calc(100vh-4rem)]">
+          <div class="overflow-y-auto py-4 h-[calc(100vh-4rem)] " >
 
-          <div  class="flex justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3  transition-all duration-200"
-              [ngClass]="{
-                'bg-white hover:bg-[var(--dga-gray-border-color)]': !isRouteActive('/'),
-                'bg-white': isRouteActive('/')
-              }">
-              <div class="text-[16px] font-semibold text-[var(--dga-black-text-color)]"
-              [ngClass]="{'p-2 rounded-lg w-[90%] hover:bg-[#F8F9FA] transition-all bg-[var(--bg-gray-card-active)]': isRouteActive('/')}">
+          <div [routerLink]="'/'" class="flex cursor-pointer group justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3  transition-all duration-200">
+              <div class=" text-[16px] w-[90%] py-2 rounded-md   group-active:bg-[var(--bg-gray-card-active)] font-semibold text-[var(--dga-black-text-color)] transition-all duration-300 ease-in-out"
+              [ngClass]="{'bg-[var(--bg-gray-card-active)]': isRouteActive('/')}">
               <a [routerLink]="'/'"
      (click)="onClose()"
      routerLinkActive="text-[#194F82] font-medium"
-     class="text-[16px] cursor-pointer font-semibold text-[var(--dga-black-text-color)] transition-all duration-300 hover:underline hover:border-s-4 hover:border-[var(--dga-black-text-color)] hover:ps-2 block"
-     [ngClass]="{'font-semibold border-s-4 border-[var(--navbar-bg-color-active)] ps-2 text-[var(--navbar-bg-color-active)]': isRouteActive('/')}">
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive('/')}">
      {{ en == 'en' ? 'Home' : 'الرئيسية' }}
+     <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
+     [ngClass]="{'block bg-[var(--navbar-bg-color-active)]': isRouteActive('/'), 'hidden': !isRouteActive('/')}"></div>
      </a>
               </div>
 
@@ -140,12 +138,8 @@ interface MenuItem {
 
 
           <!-- Parent Item -->
-          <div class="flex justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3  transition-all duration-200"
-              [ngClass]="{
-                'bg-white hover:bg-[var(--dga-gray-border-color)]': !isRouteActive(item.url),
-                'bg-white': isRouteActive(item.url)
-              }"
-              (click)="toggleMenuItem(item)">
+          <div class="flex group cursor-pointer justify-between items-center border-b-2 border-[var(--dga-gray-border-color)] p-3  transition-all duration-200"
+              (click)="toggleMenuItem(item)" [routerLink]="item.url !== '' ? item.url : null">
 
             <!-- Title -->
             <div class="flex w-full  items-center gap-3">
@@ -153,15 +147,23 @@ interface MenuItem {
               <span *ngIf="item.url == ''" class="text-[16px] font-semibold text-[var(--dga-black-text-color)]">
                 {{ en == 'en' ? item.titleEn : item.title }}
               </span>
-              <div *ngIf="item.url !== ''" class="text-[16px] font-semibold text-[var(--dga-black-text-color)]"
-              [ngClass]="{'p-2 rounded-lg w-[90%] hover:bg-[#F8F9FA] transition-all bg-[var(--bg-gray-card-active)]': isRouteActive(item.url)}">
-  <a [routerLink]="item.url"
+              <div *ngIf="item.url !== ''" class="w-[calc(100%-10%)] p-2 rounded-md   text-[16px] active:bg-[var(--bg-gray-card-active)] transition-all duration-200  font-semibold text-[var(--dga-black-text-color)]"
+              [ngClass]="{'rounded-lg w-[90%] group-active:bg-[var(--bg-gray-card-active)] transition-all bg-[var(--bg-gray-card-active)]': isRouteActive(item.url)}">
+
+
+
+              <a [routerLink]="item.url"
      (click)="onClose()"
      routerLinkActive="text-[#194F82] font-medium"
-     class="text-[16px] cursor-pointer font-semibold text-[var(--dga-black-text-color)] transition-all duration-300 hover:underline hover:border-s-4 hover:border-[var(--dga-black-text-color)] hover:ps-2 block"
-     [ngClass]="{'font-semibold border-s-4 border-[var(--navbar-bg-color-active)] ps-2 text-[var(--navbar-bg-color-active)]': isRouteActive(item.url)}">
-    {{ en == 'en' ? item.titleEn : item.title }}
-  </a>
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive(item.url)}">
+     {{ en == 'en' ? item.titleEn : item.title }}
+     <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
+     [ngClass]="{'block bg-[var(--navbar-bg-color-active)]': isRouteActive(item.url), 'hidden': !isRouteActive(item.url)}"></div>
+     </a>
+
+
+
 </div>
 
             </div>
@@ -181,7 +183,7 @@ interface MenuItem {
           <!-- Children -->
           <div *ngIf="item.isOpen && item.children?.length"
               [@slideInOut]
-              class=" ps-4 border-b-2 border-[var(--dga-gray-border-color)]">
+              class=" ps-4  border-b-2 border-[var(--dga-gray-border-color)]">
             <ng-container *ngFor="let child of item.children">
               <!-- Section Title -->
               <div *ngIf="child.hasTitle"
@@ -191,17 +193,25 @@ interface MenuItem {
 
               <!-- Child Items -->
               <ng-container *ngFor="let subItem of child.children">
-                <div class="p-3 rounded-lg w-[90%] hover:bg-[#F8F9FA] transition-all"
+                <div [routerLink]="[subItem.url]" class=" group cursor-pointer">
+                <div class="p-3  rounded-lg w-[90%] group-active:bg-[var(--bg-gray-card-active)] transition-all"
                     [ngClass]="{'bg-[var(--bg-gray-card-active)]': isRouteActive(subItem.url)}">
+
+
+
                   <!-- Internal Link -->
-                  <a *ngIf="!subItem.external"
+
+                    <a *ngIf="!subItem.external"
                     [routerLink]="[subItem.url]"
-                    routerLinkActive="text-[#194F82] font-medium"
-                    (click)="onClose()"
-                    class="text-sm cursor-pointer text-[var(--dga-black-text-color)] transition-all duration-300 hover:underline hover:border-s-4 hover:border-[var(--dga-black-text-color)] hover:ps-2  block"
-                    [ngClass]="{ 'font-semibold border-s-4 border-[var(--navbar-bg-color-active)] ps-2  text-[var(--navbar-bg-color-active)]': isRouteActive(subItem.url) }">
-                    {{ en == 'en' ? subItem.titleEn : subItem.title }}
-                  </a>
+     (click)="onClose()"
+     routerLinkActive="text-[#194F82] font-medium"
+     class="text-[16px] cursor-pointer relative font-semibold text-[var(--dga-black-text-color)] group-hover:underline group-hover:ps-4  block transition-all duration-300 ease-in-out"
+     [ngClass]="{'font-semibold  ps-4 text-[var(--navbar-bg-color-active)]': isRouteActive(subItem.url)}">
+     {{ en == 'en' ? subItem.titleEn : subItem.title }}
+     <div class="absolute bottom-0 start-0 w-[6px] h-full group-hover:block rounded-full group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)] hidden"
+     [ngClass]="{'block bg-[var(--navbar-bg-color-active)]': isRouteActive(subItem.url), 'hidden': !isRouteActive(subItem.url)}"></div>
+     </a>
+
                   <!-- External Link -->
                   <a *ngIf="subItem.external"
                     [href]="subItem.url"
@@ -214,6 +224,8 @@ interface MenuItem {
                     </svg>
                   </a>
                 </div>
+                </div>
+
               </ng-container>
             </ng-container>
           </div>
@@ -230,6 +242,8 @@ export class MobileMenuComponent implements OnInit {
 
   initialized = false;
   en = $localize`:@@en:en`;
+
+  dirAr = 'translateX(100%)'
 
   constructor(private router: Router) { }
 
@@ -295,5 +309,13 @@ export class MobileMenuComponent implements OnInit {
   onOpenOverlay() {
     this.closeMenu.emit();
     this.openOverlay.emit();
+  }
+
+  getSlideAnimation() {
+    const direction = this.en === 'en' ? '-100%' : '100%';
+    return {
+      value: '',
+      params: { direction }
+    };
   }
 }

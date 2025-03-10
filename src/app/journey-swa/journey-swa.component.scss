@@ -1,0 +1,31 @@
+.snap-y {
+  scroll-snap-type: y mandatory;
+}
+.snap-start {
+  scroll-snap-align: start;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+@font-face {
+  font-family: "Harir";
+  src: url("../../assets/images/founding-day/fonts/Harir_complete_OTF_Harir.otf");
+  font-weight: 300;
+  font-style: normal;
+}
+
+.fonty {
+  font-family: "Harir", sans-serif !important;
+}
+
+:host ::ng-deep #bookContainer {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+}

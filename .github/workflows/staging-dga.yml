@@ -75,6 +75,18 @@ jobs:
         shell: powershell
         # This step copies the built files to the destination directory on the server.
 
+      - name: Copy proxy files
+        run: |
+          echo "Copying proxy files..."
+          if (Test-Path -Path "proxy-middleware") {
+            Copy-Item -Path "proxy-middleware/Development/*" -Destination "$env:DEST_DIR" -Recurse -Force
+            echo "Proxy files copied successfully."
+          } else {
+            echo "Warning: proxy-middleware directory not found."
+          }
+        shell: powershell
+        # This step copies all files from the proxy-middlware folder to the destination directory
+
       - name: Show hostname
         run: |
           echo "Hostname:"

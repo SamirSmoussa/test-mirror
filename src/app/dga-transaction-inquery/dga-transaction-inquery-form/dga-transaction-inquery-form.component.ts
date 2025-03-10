@@ -1,5 +1,5 @@
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, Inject, PLATFORM_ID } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -10,7 +10,7 @@ import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-moder
 import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { DgaToggleButtonGroupComponent } from '../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
 import { Meta, Title } from '@angular/platform-browser';
-import { take } from 'rxjs';
+import { finalize, take } from 'rxjs';
 import { UrlService } from '../../../services/url.service';
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
 import { VisitPresidentRequest } from '../../_shared/_models/visit-president-request';
@@ -24,6 +24,7 @@ import { TarasulDocumentStatusService } from '../../_shared/_services/tarasul-do
 import { TarasulDocumentRequest } from '../../_shared/_models/tarasul-document-request.interface';
 import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaToasterService } from '../../_shared/_dga-toaster/services/dga-toaster.service';
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
@@ -104,7 +105,7 @@ export class DgaTransactionInqueryFormComponent {
       label:
         this.en === 'en'
           ? 'Document of an establishment with the Authority'
-          : 'معاملة منشأة بالهيئة',
+          : 'معاملة منشأة من الهيئة',
     },
     // {
     //   value: 'received',
@@ -130,6 +131,13 @@ export class DgaTransactionInqueryFormComponent {
     },
   ];
 
+  checkNafath = false
+  checkNafathText = this.en == 'en' ? 'Check Nafath' : 'تحقق من نفاذ'
+  isCheckNafath = false
+
+  countDown = ''
+
+
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -145,17 +153,17 @@ export class DgaTransactionInqueryFormComponent {
     private urlService: UrlService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private tarasulDocumentStatus: TarasulDocumentStatusService
+    private tarasulDocumentStatus: TarasulDocumentStatusService,
+    private toastr: DgaToasterService
+
   ) {
+    this.isBrowser = isPlatformBrowser(platformId);
+
     this.initializeForm();
 
   }
 
   ngOnInit(): void {
-    this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
-      this.cdr.detectChanges();  // Trigger change detection
-    });
-
     this.requestType = 'created';
     this.metaService.setMetaTags(
       this.pageName,
@@ -169,13 +177,118 @@ export class DgaTransactionInqueryFormComponent {
     this.router.navigate([link.path], { fragment: link.fragment });
   }
 
-  onFileChange(event: any, field: string) {
-    if (event.addedFiles.length > 0) {
-      const file = event.addedFiles[0];
-      this.form.patchValue({
-        [field]: file,
-      });
-      this.form.get(field)?.updateValueAndValidity();
+  checkNafathAuth() {
+    const idValue = this.form.get('id')?.value;
+    if (!idValue) {
+      this.toastr.error(
+        this.en === 'en' ? 'Please enter ID number' : 'الرجاء إدخال رقم الهوية',
+        this.en === 'en' ? '' : ''
+      );
+      return;
+    }
+
+    this.showLogo = true;
+    this.checkNafath = true;
+
+    this.nafathService.startNafathAuthentication(idValue).subscribe({
+      next: (res) => {
+        console.log(res);
+        if (res === 'COMPLETED') {
+          this.startCountdown();
+          this.isCheckNafath = true;
+          console.log("isCheckNafath", this.isCheckNafath);
+          this.showLogo = false;
+          this.checkNafathText = this.en === 'en' ? 'Verified' : 'تم التحقق';
+          this.toastr.success(
+            this.en === 'en' ? 'Successfully verified with Nafath' : 'تم التحقق بنجاح من خلال نفاذ',
+            this.en === 'en' ? '' : ''
+          );
+          this.checkNafath = true;
+        } else {
+
+          this.toastr.error(
+            this.en === 'en' ? 'Verification failed' : 'فشل التحقق',
+            this.en === 'en' ? '' : ''
+          );
+          this.showLogo = false;
+          this.checkNafath = false;
+        }
+        this.showLogo = false;
+
+      },
+      error: (error) => {
+        console.error('Nafath verification error:', error);
+        this.toastr.error(
+          this.en === 'en' ? 'Error during verification' : 'حدث خطأ أثناء التحقق',
+          this.en === 'en' ? 'Error during verification' : 'حدث خطأ أثناء التحقق',
+        );
+        this.showLogo = false;
+        this.checkNafath = false;
+      },
+      complete: () => {
+        this.showLogo = false;
+      }
+    });
+
+  }
+
+  // Add these properties
+  TIMER = 600;
+  timeLeft: number = this.TIMER; // 10 minutes in seconds
+  countdownInterval: any;
+  showCountdown: boolean = false;
+
+
+  startCountdown() {
+    console.log(this.isBrowser);
+
+    if (this.isBrowser) {
+      this.showCountdown = true;
+
+      // Clear any existing countdown interval
+      if (this.countdownInterval) {
+        clearInterval(this.countdownInterval);
+      }
+
+      // Reset timeLeft before starting a new countdown
+      this.timeLeft = this.TIMER;  // or any initial time value you want to set for each countdown
+      this.countDown = this.formatTime(this.timeLeft);  // Ensure the display is updated
+
+      // Start a new countdown
+      this.countdownInterval = setInterval(() => {
+        if (this.timeLeft > 0) {
+          this.timeLeft--;
+          this.countDown = this.formatTime(this.timeLeft);  // Update the countdown display
+        } else {
+          this.resetCounter();  // Reset when countdown finishes
+        }
+      }, 1000);
+    }
+  }
+
+  resetCounter() {
+    clearInterval(this.countdownInterval);
+    this.showCountdown = false;
+    this.checkNafath = false;
+    this.checkNafathText = '';
+    this.countDown = '';
+    this.isCheckNafath = false;
+    console.log("isCheckNafath", this.isCheckNafath);
+
+    this.resetForm();
+
+  }
+
+  formatTime(seconds: number): string {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+  }
+
+  // Don't forget to clean up
+  ngOnDestroy() {
+    if (this.countdownInterval) {
+      clearInterval(this.countdownInterval);
     }
   }
 
@@ -198,63 +311,6 @@ export class DgaTransactionInqueryFormComponent {
     }
   }
 
-  initializeForm() {
-    this.form = this.fb.group({
-      id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-      transition_number: [''],
-      transition_date: ['']
-
-
-    });
-    // Dynamically add controls based on requestType
-    this.updateFormControls();
-  }
-  updateFormControls() {
-    if (this.requestType === 'created') {
-      this.form = this.fb.group({
-        id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-        transition_number: [''],
-        transition_date: ['']
-
-
-      });
-
-    } else if (this.requestType === 'received') {
-      this.form = this.fb.group({
-        id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-        received_ID: [''],
-        received_date: [''],
-        received_company: ['']
-
-
-      });
-
-    }
-  }
-
-
-
-  resetForm() {
-    this.form.reset();
-    this.form.patchValue({
-      agreement: false,
-      certifyData: false,
-    });
-
-    this.agreementChecked = false;
-    this.dataAccuracyChecked = false;
-  }
-  onNumberInput(event: any) {
-    const input = event.target as HTMLInputElement;
-    input.value = input.value.replace(/[^0-9]/g, '');
-    this.form.get('beneficiaryMobileNumber')?.setValue(input.value);
-  }
-  onIdNumberInput(event: any) {
-    const input = event.target as HTMLInputElement;
-    input.value = input.value.replace(/[^0-9]/g, '');
-    this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
-  }
-
   submitForm() {
     this.noResult = null
     this.result = null
@@ -266,16 +322,16 @@ export class DgaTransactionInqueryFormComponent {
       docNo: docNo, //534656
       docYear: date, //1444
       docOrgnSrc: "null", //Optional
-      bSysDocNo: true,
+      bSysDocNo: false,
       lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
       userId: "name"
-    }  // This should be fetched from UI Form
+    }
+    this.showLogo = true
     this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
       next: (response) => {
         if (response.ErrorCode == null) {
-          console.log('Response:', response);
+
           this.result = response;
-          console.log('Result:', this.result);
         }
         else {
 
@@ -292,18 +348,69 @@ export class DgaTransactionInqueryFormComponent {
         }
 
 
-        //99 Unknown error or exception from system.
-        //1 Invalid Authorization.
-        //2 Invalid Input Parameters.
-        //3 Document Not Found.
-        //Handle these - Errorcode with ErrorDesc
-
-        // this.showLogo = false
+        this.resetForm();
       },
       error: (error) => {
         console.error('Error:', error);
+      },
+      complete: () => {
+        this.showLogo = false
       }
     });
   }
+
+  initializeForm() {
+    this.form = this.fb.group({
+      id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+      transition_number: [''],
+      transition_date: ['']
+
+
+    });
+    // Dynamically add controls based on requestType
+    this.updateFormControls();
+  }
+  updateFormControls() {
+    // if (this.requestType === 'created') {
+    //   this.form = this.fb.group({
+    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+    //     transition_number: [''],
+    //     transition_date: ['']
+
+
+    //   });
+
+    // } else if (this.requestType === 'received') {
+    //   this.form = this.fb.group({
+    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+    //     received_ID: [''],
+    //     received_date: [''],
+    //     received_company: ['']
+
+
+    //   });
+
+    // }
+    // this.result = null
+    // this.noResult = null
+    // this.resetCounter()
+  }
+
+  resetForm() {
+    this.form.get('transition_number')?.reset();
+    this.form.get('transition_date')?.reset();
+  }
+  onNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.form.get('beneficiaryMobileNumber')?.setValue(input.value);
+  }
+  onIdNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
+  }
+
+
 
 }

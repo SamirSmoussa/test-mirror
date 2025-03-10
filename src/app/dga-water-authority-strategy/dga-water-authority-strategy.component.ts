@@ -68,35 +68,38 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
       icon: '../../assets/images/dga-icons/user-star-01.svg',
     },
     {
-      en: 'Initiative',
-      ar: 'المبادرة',
-      icon: '../../assets/images/dga-icons/give-blood.svg',
-
-    },
-    {
-      en: 'Innovation',
-      ar: 'الابتكار',
-      icon: '../../assets/images/dga-icons/give-star.svg',
-
-    },
-    {
       en: 'Sustainability',
       ar: 'الاستدامة',
       icon: '../../assets/images/dga-icons/plant-03.svg',
 
     },
     {
-      en: 'Governance',
-      ar: 'الحوكمة',
-      icon: '../../assets/images/dga-icons/policy.svg',
-
+      en: 'Integration and Communication',
+      ar: 'التكامل و التواصل',
+      icon: '../../assets/images/dga-icons/user-group.svg'
     },
+
+    // {
+    //   en: 'Initiative',
+    //   ar: 'المبادرة',
+    //   icon: '../../assets/images/dga-icons/give-blood.svg',
+
+    // },
+
     {
-      en: 'Integration',
-      ar: 'التكامل',
-      icon: '../../assets/images/dga-icons/user-group.svg',
+      en: 'Innovation',
+      ar: 'الابتكار',
+      icon: '../../assets/images/dga-icons/give-star.svg',
 
     },
+
+    // {
+    //   en: 'Governance',
+    //   ar: 'الحوكمة',
+    //   icon: '../../assets/images/dga-icons/policy.svg',
+
+    // },
+
   ];
 
   // Section 3 data

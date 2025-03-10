@@ -49,12 +49,12 @@
         {{ valuesTitle[language] }}
       </h2>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-[24px] w-[80%] md:w-full mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-[24px] w-[80%] md:w-full mx-auto">
         <ng-container *ngFor="let value of values; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
-            class="bg-white flex gap-6 flex-col items-center justify-center">
+            class="bg-white flex gap-6 flex-col items-center justify-start">
             <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
-            <h3 class="text-[24px] xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
+            <h3 class="text-[24px] text-center xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
               {{language === "ar" ? value.ar : value.en}}
             </h3>
           </div>
@@ -130,7 +130,7 @@
             <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1  py-4 h-auto">
               <div class=" mb-4 h-full ">
                 <div
-                  class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 hover:border-[#161b26] border-[var(--dga-border-color)]  bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
+                  class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)]  bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
 
                   <!-- img -->
                   <div>

@@ -692,7 +692,7 @@ export class DgaVisitComponent implements OnInit {
         : `The number must be ${maxLength} digits`;
     } else if (this.selectValidation == 2) {
       return this.en === 'ar'
-        ? `الرقم يجب ان يكون من ${minLength} الى ${maxLength} خانة`
+        ? `الرقم يجب ان يكون من ${minLength} إلى ${maxLength} خانة`
         : `The number must be between ${minLength} and ${maxLength} digits`;
     } else {
       return '';

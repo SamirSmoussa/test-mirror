@@ -72,8 +72,10 @@ export class DgaSingleNewsComponent {
             }
             this.setMetaTagsNews();
             if (item) {
-              this.pageName = { en: item.title, ar: item.titleAr };
-
+              this.pageName = {
+                en: item.shortTitle + "...",
+                ar: item.shortTitleAr + "..."
+              };
             }
           },
           error: () => {
@@ -82,7 +84,7 @@ export class DgaSingleNewsComponent {
         });
       }
     });
-  // }
+    // }
   }
 
   onImageLoad() {
@@ -111,7 +113,7 @@ export class DgaSingleNewsComponent {
 
   getImageUrl(): string {
     const domain = environment.url
-    
+
     try {
       if (this.newsItem?.contentImageUrl) {
         // Remove the relative path segments (../../) if present
@@ -149,7 +151,7 @@ export class DgaSingleNewsComponent {
 
     const description =
       this.en === 'en' ? this.newsItem!.title : this.newsItem!.titleAr;
-      // console.log(description);
+    // console.log(description);
 
     this.titleService.setTitle(title);
 
@@ -203,9 +205,9 @@ export class DgaSingleNewsComponent {
 
     //The Meta Tag init function should never be restricted to run in the server.
     //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
-    if(this.isServer){
-    this.newsItem!.contentAr="";
-    this.newsItem!.content="";
+    if (this.isServer) {
+      this.newsItem!.contentAr = "";
+      this.newsItem!.content = "";
     }
   }
 

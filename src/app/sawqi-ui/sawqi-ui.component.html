@@ -1,0 +1,277 @@
+<div *ngIf="showLogo">
+  <app-dga-loader></app-dga-loader>
+</div>
+
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+  <section class="px-6 relative">
+    <!-- Header Section -->
+    <div class="border-b pb-6 mb-6">
+      <app-dga-toggle-button-group [options]="menuTab" [(selectedValue)]="selctedType"
+        (click)="selected(selctedType)"></app-dga-toggle-button-group>
+    </div>
+    <div class="">
+      <form *ngIf="selctedType == 'parameters'" [formGroup]="analysisForm" (ngSubmit)="onSubmit()">
+        <!-- Parameter Selection Section -->
+        <div class="mb-8">
+          <div class="flex flex-col sm:flex-row justify-between items-center mb-4">
+            <div class="mb-3 sm:mb-0">
+              <h3
+                class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en == "en" ? "First Step: Select Parameters" : "الخطوة الاولى : اختر المعايير" }}
+              </h3>
+              <p class="text-sm text-gray-500">
+                {{ en == "en" ? "Choose at least 6 parameters" : "اختر 6 معايير على الأقل" }}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-md self-start sm:self-auto">
+              <span class="text-gray-600">{{selectedParametersCount}}</span>
+              <span class="text-gray-400">/ 23</span>
+            </div>
+          </div>
+
+          <!-- Parameters Grid -->
+          <div formGroupName="parameterSelection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div *ngFor="let param of parameters" class="w-full">
+              <label
+                class="flex items-center gap-3 px-4 py-2 border rounded-lg transition-all w-full h-[80px] hover:border-[#161616]"
+                [class.hover:shadow-sm]="param.id !== 23 || canSelectLSI()"
+                [class.cursor-pointer]="param.id !== 23 || canSelectLSI()"
+                [class.opacity-50]="param.id === 23 && !canSelectLSI()"
+                [class.cursor-not-allowed]="param.id === 23 && !canSelectLSI()">
+                <input type="checkbox" [formControlName]="param.id.toString()" (change)="onParameterChange()"
+                  [disabled]="param.id === 23 && !canSelectLSI()" class="h-5 w-5 rounded border-gray-300 text-blue-600">
+                <div class="flex flex-col justify-center">
+                  <p class="text-sm text-gray-700">
+                    {{ param.name }} - {{param.nameAr}}
+
+                  </p>
+                  <!-- LSI Required Badge -->
+                  <small class="text-xs text-[#b52218]" *ngIf="param.isLSIRequired">
+                    {{ en == "en" ? "(Required for LSI)" : "(مطلوب لحساب LSI)" }}
+                  </small>
+                  <small class="text-xs text-[#b52218]" *ngIf="param.id === 23">
+                    {{ en == "en" ? "(Automatically calculated)" : "(يتم حسابه تلقائيا)" }}
+                  </small>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Values Section -->
+        <div *ngIf="selectedParametersCount >= 6" class="space-y-6">
+          <div class="flex flex-col sm:flex-row justify-between items-center">
+            <div class="mb-3 sm:mb-0">
+              <h3
+                class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en == "en" ? "Second Step: Enter Values" : "الخطوة الثانية : تعبئة البيانات " }}
+              </h3>
+              <p class="text-sm text-gray-500">
+                {{ en == "en" ? "Enter the values for each parameter" : "ادخل القيمة لكل معيار" }}
+              </p>
+            </div>
+            <!-- <app-dga-button [type]="'button'" [title]="language === 'ar' ? 'اضافة عينة' : 'Add Sample'"
+              [icon]="'fa fa-plus'" (click)="addRecord()" class="w-full sm:w-auto"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white w-full'">
+            </app-dga-button> -->
+          </div>
+
+          <div formArrayName="records">
+
+            <!-- Min Value Row -->
+            <!-- <tr>
+              <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{ en == 'en' ? 'Min Value' : 'الحد
+                الادنى'}}</td>
+              <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                <div class="w-[100px]">
+                  <ng-container *ngIf="param.id !== 23; else lsiMin">
+                    <app-text-input-modern-2 [isDisabled]="true"
+                      [formControl]="$any(analysisForm.get('min_' + param.id.toString()))"
+                      (input)="onlyNumbersAndDecimal($event)"
+                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                    </app-text-input-modern-2>
+                  </ng-container>
+                </div>
+
+                <ng-template #lsiMin>
+                  <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                    <p>{{ LSI_MIN }}</p>
+                  </div>
+                </ng-template>
+              </td>
+              <td></td>
+            </tr> -->
+
+            <!-- Max Value Row -->
+            <!-- <tr>
+              <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{ en == 'en' ? 'Max Value' : 'الحد الاقصى'
+                }}</td>
+              <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                <div class="w-[100px]">
+                  <ng-container *ngIf="param.id !== 23; else lsiMax">
+                    <app-text-input-modern-2 [isDisabled]="true"
+                      [formControl]="$any(analysisForm.get('max_' + param.id.toString()))"
+                      (input)="onlyNumbersAndDecimal($event)"
+                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                    </app-text-input-modern-2>
+                  </ng-container>
+                </div>
+
+                <ng-template #lsiMax>
+                  <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                    <p>{{ LSI_MAX }}</p>
+                  </div>
+                </ng-template>
+              </td>
+              <td></td>
+            </tr> -->
+
+            <div *ngFor="let record of records.controls; let i = index" [formGroupName]="i"
+              class="rounded-lg shadow-sm border border-gray-100 p-4 ">
+
+              <!-- Header with Record Number -->
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+
+                  <h3 class="text-[var(--dga-green-text-color)] font-medium">
+                    {{en == 'en' ? "First Sample": "العينة الاولى"}}
+                  </h3>
+                </div>
+
+              </div>
+
+              <!-- Input Fields Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div *ngFor="let param of selectedParameters">
+                  <ng-container *ngIf="param.id !== 23; else lsiValue">
+                    <app-text-input-modern-2 [label]="param.name + '-' + param.nameAr" [isRequired]="true"
+                      [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
+                   ? (language === 'ar' ? 'القيمة يجب أن تكون أكبر من الصفر' : 'Value must be greater than zero')
+                   : ''" (input)="onlyNumbersAndDecimal($event)"
+                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                    </app-text-input-modern-2>
+                  </ng-container>
+
+                  <ng-template #lsiValue>
+                    <div class="relative">
+                      <label class="block text-sm font-medium text-gray-700 mb-1">{{ param.name + '-' +
+                        param.nameAr}}</label>
+                      <div class="bg-gray-100 w-full px-3 py-2 text-base font-normal  border  rounded ">
+                        <p class="font-medium">
+                          {{ getLSIValue(record.value) ? getLSIValue(record.value) : 0 | number:'1.2-2' }}
+                        </p>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+
+            <!-- wi -->
+            <!-- <tr>
+              <td class="px-4 py-3 text-center font-medium bg-[#f2f3f5]">{{en == "en" ? "Weight" :
+                "الوزن"}}</td>
+              <td *ngFor="let param of selectedParameters" class="px-4 py-3">
+                <div class="w-[100px]">
+                  <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiWI">
+                    <app-text-input-modern-2 [formControl]="$any(analysisForm.get('wi_' + param.id.toString()))"
+                      (input)="onlyNumbersAndDecimal($event)"
+                      [placeholder]="language === 'ar' ? 'أدخل الوزن' : 'Enter weight'">
+                    </app-text-input-modern-2>
+                  </ng-container>
+                </div>
+
+                <ng-template #lsiWI>
+                  <div class="bg-gray-100 px-3 py-2 rounded text-gray-600 text-center">
+                    <p style="direction: ltr;">
+                      {{ LSI_WEIGHT }}
+                    </p>
+                  </div>
+                </ng-template>
+              </td>
+              <td></td>
+            </tr> -->
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex ">
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'احسب المؤشر' : 'Calculate indicator'"
+              class="w-full md:w-auto"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white w-full'"
+              [disabled]="!isFormValid()">
+            </app-dga-button>
+          </div>
+        </div>
+      </form>
+
+      <!-- File Upload Section -->
+      <div *ngIf="selctedType == 'file'">
+        <h3
+          class="dga-text-24 text-[var(--dga-black-text-color)] mb-4 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+
+          {{ en == "en" ? "Second Method: Upload Excel File" : "ارفاق ملف اكسل" }}
+        </h3>
+        <ul class="my-4 list-disc ps-6">
+          <li class="text-sm text-gray-500" *ngFor="let instruction of instructions ; let i = index">
+            {{ en == "en" ? instruction.en : instruction.ar }}
+
+            <a href="../../assets/Excel/SAWQI.xlsx" *ngIf="i == 0"
+              class="text-[var(--dga-green-text-color)] text-[14px] active:text-[var(--dga-green-text-color-darker)] cursor-pointer font-normal mt-1 hover:underline">
+              {{language === 'ar' ? '( تحميل الملف )' : '( Download File )'}}
+            </a>
+          </li>
+        </ul>
+
+        <app-file-dropzone class="lg:col-span-2" (fileChanged)="onFileChange($event)" [control]="$any(xlsx.get('file'))"
+          [isRequired]="false" [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['xlsx', 'xls']">
+        </app-file-dropzone>
+      </div>
+
+      <!-- Results Section -->
+      <div class="mt-8"
+        *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined">
+        <div class="">
+          <div class="overflow-hidden">
+            <!-- Results Header -->
+            <div class="">
+              <h3
+                class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en == "en" ? "Results" : "النتائج" }}
+              </h3>
+            </div>
+
+            <!-- Results Description -->
+            <div class="">
+              <p class="text-sm sm:text-base text-gray-600 my-4">
+                {{ en == "en"
+                ? "Based on the selected parameters and the calculated indicator value, you can view your analysis
+                results:"
+                : "بناء علي المعايير التي تم اختيارها والقيمة التي تم ادخالها هذه نتايج التحليل الخاصة بك:"
+                }}
+              </p>
+
+
+
+              <!-- Result Value -->
+              <div class="flex items-center justify-center gap-2 ">
+                <span class="text-gray-500 text-xs sm:text-sm mb-0 sm:mb-1">
+                  {{ en == "en" ? "Result" : "النتيجة" }} =
+                </span>
+                <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
+                  {{(A - D) | number:'1.2-2'}}
+                </span>
+              </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="my-4">
+              <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

@@ -133,24 +133,25 @@ export class DgaToasterComponent implements OnInit, OnDestroy {
       // Cleanup after animation
       const cleanup = () => {
         try {
-          this.appRef.detachView(this.viewRef);
-          this.viewRef.destroy();
+          // Ensure that appRef and viewRef are defined before calling methods on them
+          if (this.appRef && this.viewRef) {
+            this.appRef.detachView(this.viewRef);
+            this.viewRef.destroy();
+          } else {
+          }
         } catch (error) {
-          console.error('Toast cleanup error:', error);
-          // Fallback destroy attempt
-          this.appRef.detachView(this.viewRef);
-          this.viewRef.destroy();
+          // Handle any specific error logic if needed
         }
       };
+
 
       // Listen for animation end and also set a backup timeout
       element.addEventListener('transitionend', cleanup, { once: true });
       setTimeout(cleanup, 450); // Slightly longer than animation duration for safety
     } catch (error) {
-      console.error('Error in toast close:', error);
       // Fallback: force cleanup
-      this.appRef.detachView(this.viewRef);
-      this.viewRef.destroy();
+      this.appRef?.detachView(this.viewRef);
+      this.viewRef?.destroy();
     }
   }
 }
