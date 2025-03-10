@@ -386,7 +386,7 @@ const run = async () => {
 });
 
 server.get("/api/test", async (req, res) => { 
-  res.status(500).send("All good");
+  res.status(200).send("All good");
 });
 
   // Middleware to update 'lang2' cookie based on the current route
