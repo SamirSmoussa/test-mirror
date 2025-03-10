@@ -385,6 +385,10 @@ const run = async () => {
     console.log(await axios.get(`${environment.url}/en/api/server/get-reports`));
 });
 
+server.get("/api/test", async (req, res) => { 
+  res.status(500).send("All good");
+});
+
   // Middleware to update 'lang2' cookie based on the current route
   server.use(["/en/*", "/ar/*"], (req, res, next) => {
     const lang = req.originalUrl.includes("/ar/") ? "ar" : "en";
