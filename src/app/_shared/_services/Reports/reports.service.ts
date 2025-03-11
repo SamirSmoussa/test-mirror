@@ -49,7 +49,7 @@ export class ReportsService {
   constructor(private http: HttpClient) { }
 
   getCategories(language: string = 'en'): Observable<Category[]> {
-    return this.http.get<CategoryApiResponse[]>('http://localhost:4200/api/reports/categories')
+    return this.http.get<CategoryApiResponse[]>('https://swa-dga.atit.sa/api/reports/categories')
       .pipe(
         map(categories => this.transformCategories(categories, language)),
         catchError(error => {
@@ -68,7 +68,7 @@ export class ReportsService {
 
 
   getReportsData(language: string = 'en'): Observable<ReportsData[]> {
-    return this.http.get<ReportsApiResponse[]>('http://localhost:4200/api/reports/data')
+    return this.http.get<ReportsApiResponse[]>('https://swa-dga.atit.sa/api/reports/data')
       .pipe(
         map(cards => this.transformCards(cards, language)),
         catchError(error => {
