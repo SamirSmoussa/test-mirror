@@ -9,8 +9,8 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { ContentComponent } from "../components-list/content/content.component";
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { register } from 'swiper/element/bundle';
-import { DgaCardInfoComponent } from '../_shared/dga-components/dga-card-info/dga-card-info.component';
 import { IInvestmentitem } from '../_shared/_models/IInvestmentItem.interface';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
 
 // Register Swiper custom elements
 register();
@@ -20,7 +20,7 @@ register();
   templateUrl: './dga-localization-field.component.html',
   styleUrls: ['./dga-localization-field.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent,DgaCardInfoComponent],
+  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent , DgaButtonComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
@@ -30,6 +30,7 @@ export class DgaLocalizationFieldComponent {
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
+  
 
   fullUrlWithoutPath = '';
   lang: any;

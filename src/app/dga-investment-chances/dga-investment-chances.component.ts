@@ -9,7 +9,7 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { ContentComponent } from "../components-list/content/content.component";
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { register } from 'swiper/element/bundle';
-import { DgaCardInfoComponent } from '../_shared/dga-components/dga-card-info/dga-card-info.component';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
 
 
 // Register Swiper custom elements
@@ -20,7 +20,7 @@ register();
   templateUrl: './dga-investment-chances.component.html',
   styleUrls: ['./dga-investment-chances.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent,DgaCardInfoComponent],
+  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent,DgaButtonComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 

@@ -129,11 +129,11 @@ export class DgaInvestmentItemsComponent {
       title: {en: "Valves",ar: "الصمامات"},
       breif: {en: "Investment to expand local manufacturing of valves in KSA could have a cumulative GDP impact of SAR 1.45 Bn and create upto 1400 jobs by 2033",ar: "يمكن أن يكون للاستثمار في توسيع التصنيع المحلي للصمامات في المملكة العربية السعودية تأثير تراكمي على الناتج المحلي الإجمالي بقيمة 1.45 مليار ريال سعودي وخلق ما يصل إلى 1400 فرصة عمل بحلول عام 2033"},
       properties: [
-        {en: "-Ball valve",ar: " صمام الكرة-"},
-        {en: "-Gate valve",ar: "صمام البوابة-"},
-        {en: "-Check valve",ar: "صمام الفحص-"},
-        {en: "-Butterfly valves",ar: "صمامات الفراشة-"},
-        {en: "-Applications in water sector and beyond",ar: "التطبيقات في قطاع المياه وما بعده-"}
+        {en: "-Ball valve",ar: " -صمام الكرة"},
+        {en: "-Gate valve",ar: "-صمام البوابة"},
+        {en: "-Check valve",ar: "-صمام الفحص"},
+        {en: "-Butterfly valves",ar: "-صمامات الفراشة"},
+        {en: "-Applications in water sector and beyond",ar: "-التطبيقات في قطاع المياه وما بعده"}
       ],
       img: "assets/images/investment/Valves.jpg",
       ksa2023: {en: "5.2 Bn",ar: "5.2 مليار"},
@@ -222,10 +222,10 @@ export class DgaInvestmentItemsComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar:  'الفرص الإستثمارية' },
+      title: { en: 'Investment opportunities', ar:  'الفرص الإستثمارية' }, link: { path: '/investment-chances' } 
     },
     {
-      title: { en: 'Localization', ar:  ' مجال التوطين' },
+      title: { en: 'Localization', ar:  ' مجال التوطين' }, link: { path: '/localization-field' }
     },
   ];
 
@@ -257,16 +257,6 @@ export class DgaInvestmentItemsComponent {
       if(params['id']!= null && params['id']>0){ 
         this.itemId = params['id'];
         this.model= this.items.find(x=>x.id==params['id'])??this.model;
-
-        this.previousRoutes = [
-          { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-          {
-            title: { en: 'Investment Chances', ar:  'الفرص الإستثمارية' },
-          },
-          {
-            title: { en: 'Localization', ar:  ' مجال التوطين' },
-          },
-        ];
 
         this.pageName = this.model.title;
 
