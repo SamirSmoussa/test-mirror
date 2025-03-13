@@ -58,24 +58,20 @@ export class DgaCoopTrainingComponent {
 
   required = [
     {
-      en: 'Complete your personal information including full name, national ID, date of birth, and contact details',
-      ar: 'أكمل معلوماتك الشخصية بما في ذلك الاسم الثلاثي، رقم الهوية، تاريخ الميلاد، وبيانات الاتصال'
+      en: 'Must be a Saudi national (male/female)',
+      ar: 'أن يكون المتقدم سعودي/ سعودية الجنسية'
     },
     {
-      en: 'Provide your academic information including university, major, GPA, and qualification details',
-      ar: 'قدم المعلومات الأكاديمية بما في ذلك الجامعة، التخصص، المعدل التراكمي، وتفاصيل المؤهل الجامعي'
+      en: 'Must have a minimum GPA of 3.75 out of 5 or 2.75 out of 4 in Bachelor\'s degree, with priority given to candidates with higher GPAs',
+      ar: 'أن لا يقل المعدل عن 3.75 من 5 أو 2.75 من 4 في درجة البكالوريوس وتمنح الأولوية للمرشحين ذوي المعدلات العالية'
     },
     {
-      en: 'Select your preferred training dates including start and end dates',
-      ar: 'حدد تواريخ التدريب المفضلة لديك بما في ذلك تاريخ البداية والنهاية'
+      en: 'Must complete the entire training period',
+      ar: 'يجب على المتقدم إتمام فترة التدريب كاملة'
     },
     {
-      en: 'Upload required documents (PDF format only): Academic record, university letter, and national ID copy',
-      ar: 'قم بتحميل المستندات المطلوبة (بصيغة PDF فقط): السجل الأكاديمي، الخطاب الجامعي، ونسخة من الهوية الوطنية'
-    },
-    {
-      en: 'Confirm the accuracy of all provided information and submit your application',
-      ar: 'أكد دقة جميع المعلومات المقدمة وأرسل طلبك'
+      en: 'University must require practical training as a graduation requirement',
+      ar: 'اشتراط الجامعة التدريب العملي كمتطلب للتخرج'
     }
   ];
 
@@ -113,8 +109,7 @@ export class DgaCoopTrainingComponent {
 
 
   tabs = [
-
-    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: true, value: "required-information" },
+    { titleAr: 'المتطلبات والضوابط', titleEn: 'Required Information', isActive: true, value: "required-information" },
   ];
 
 
