@@ -116,7 +116,7 @@ import {
         class="text-[#b52218] text-sm mt-1"
       >
         <div *ngIf="control.errors?.['required']">
-          {{ label }} {{ en == 'en' ? 'is required' : 'مطلوب' }}
+        {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
         </div>
       </div>
     </div>
