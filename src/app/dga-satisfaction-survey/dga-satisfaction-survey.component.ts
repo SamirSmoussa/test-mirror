@@ -1,0 +1,146 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { Router } from 'express';
+import { SatisfactionSurveyService } from '../_shared/_services/satisfaction-survey.service';
+import { DgaBreadcrumbComponent } from '../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaSuggestionsComponent } from '../_shared/dga-components/dga-suggestions/dga-suggestions.component';
+import { ServiceBoxDetailComponent } from '../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { SkeletonComponent } from '../skeleton/skeleton.component';
+
+@Component({
+  selector: 'app-dga-satisfaction-survey',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, DgaStarRatingComponent, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
+  templateUrl: './dga-satisfaction-survey.component.html',
+  styleUrl: './dga-satisfaction-survey.component.scss'
+})
+export class DgaSatisfactionSurveyComponent implements OnInit {
+  en = $localize`:@@en:en`;
+  language = this.en == 'en' ? 'en' : 'ar';
+
+  surveyForm: FormGroup;
+  loading = true;
+  isSubmitting = false;
+  surveyExpired = false;
+  surveyCompleted = false;
+  referenceId = '';
+  surveyToken: string | null = null;
+
+  serviceTypeOptions = [
+    { value: 1, label: this.en == 'en' ? 'Escalation (Complaint)' : 'شكوى', labelEn: 'Escalation (Complaint)', labelAr: 'شكوى' },
+    { value: 2, label: this.en == 'en' ? 'Violation' : 'بلاغ', labelEn: 'Violation', labelAr: 'بلاغ' }
+  ];
+
+  previousRoutes = [
+    {
+      name: this.en == 'en' ? 'Home' : 'الرئيسية',
+      route: '/'
+    }
+  ];
+
+  constructor(
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+    private router: Router,
+    private surveyService: SatisfactionSurveyService,
+    private location: Location
+  ) {
+    this.surveyForm = this.fb.group({
+      serviceType: [null, Validators.required],
+      speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
+      qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
+      overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
+      feedback: ['']
+    });
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.surveyToken = params['token'];
+      
+      if (!this.surveyToken) {
+        this.location.replaceState('/');
+        window.location.reload();
+        return;
+      }
+      
+      this.verifySurveyToken();
+    });
+  }
+
+  verifySurveyToken(): void {
+    if (!this.surveyToken) return;
+
+    this.loading = true;
+    this.surveyService.verifySurveyToken(this.surveyToken).subscribe({
+      next: (response) => {
+        if (response.isValid) {
+          this.referenceId = response.referenceId;
+
+          // If the service type is already known, set it
+          if (response.serviceType) {
+            this.surveyForm.get('serviceType')?.setValue(response.serviceType);
+          }
+        }
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error verifying survey token:', error);
+
+        if (error.status === 400) {
+          // Check if expired or already completed
+          if (error.error?.message?.includes('expired')) {
+            this.surveyExpired = true;
+          } else if (error.error?.message?.includes('completed')) {
+            this.surveyCompleted = true;
+          }
+        }
+
+        this.loading = false;
+      }
+    });
+  }
+
+  submitSurvey(): void {
+    if (this.surveyForm.invalid || !this.surveyToken) {
+      // Mark all fields as touched to show validation errors
+      Object.keys(this.surveyForm.controls).forEach(key => {
+        const control = this.surveyForm.get(key);
+        control?.markAsTouched();
+      });
+      return;
+    }
+
+    const formData = this.surveyForm.value;
+
+    this.isSubmitting = true;
+    this.surveyService.submitSurvey(this.surveyToken, formData).subscribe({
+      next: (response) => {
+        console.log('Survey submitted successfully:', response);
+        this.surveyCompleted = true;
+        this.isSubmitting = false;
+      },
+      error: (error) => {
+        console.error('Error submitting survey:', error);
+
+        // Handle specific error cases
+        if (error.status === 400) {
+          if (error.error?.message?.includes('expired')) {
+            this.surveyExpired = true;
+          } else if (error.error?.message?.includes('completed')) {
+            this.surveyCompleted = true;
+          }
+        }
+
+        this.isSubmitting = false;
+
+        // You might want to add a toast/notification here for general errors
+      }
+    });
+  }
+}

@@ -57,6 +57,7 @@ import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/s
 import { JourneySwaComponent } from './journey-swa/journey-swa.component';
 import { DgaCoopTrainingFormComponent } from './dga-coop-training/dga-coop-training-form/dga-coop-training-form.component';
 import { DgaCoopTrainingComponent } from './dga-coop-training/dga-coop-training.component';
+import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
 
 export const routes: Routes = [
 
@@ -172,6 +173,9 @@ export const routes: Routes = [
   { path: 'services/request-service/request-saudi-water-quality-index', component: SawqiServiceRequestComponent },
   { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
 
+
+  // survey routes
+  { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
 
 
   // --------------------------------------------------------------------------------------------------------------
