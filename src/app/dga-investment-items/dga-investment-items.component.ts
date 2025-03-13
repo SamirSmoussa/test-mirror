@@ -37,35 +37,7 @@ export class DgaInvestmentItemsComponent {
 
   itemId:number=1;
 
-  model: IInvestmentitem={id: 5,
-    title: {en: "Centrifugal Pumps",ar: "مضخات الطرد المركزي"},
-    breif: {en: "Investment to expand local manufacturing of pumps in KSA could have a cumulative GDP impact of SAR 1.5 Bn and create upto 1000 jobs by 2033",ar: "يمكن أن يكون للاستثمار في توسيع التصنيع المحلي للمضخات في المملكة العربية السعودية تأثير تراكمي على الناتج المحلي الإجمالي بقيمة 1.5 مليار ريال سعودي وخلق ما يصل إلى 1000 فرصة عمل بحلول عام 2033"},
-    properties: [
-      {en: "-High pressure",ar: "–عالية الضغط "},
-      {en: "-Single/Multi-stage",ar: "–أحادية/متعددة المراحل "},
-      {en: "-Vertical & horizontal",ar: "–عمودية وأفقية "},
-      {en: "-All applications in water sector and beyond",ar: "–مناسبة لجميع التطبيقات في قطاع المياه وما بعده."}
-    ],
-    img: "assets/images/investment/Centrifugal-pumps.jpg",
-    ksa2023: {en: "2.6 Bn",ar: "2.6 مليار"},
-    ksaCAGR: {en: "6%",ar: "6%"},
-    ksa2033: {en: "4.2 Bn",ar: "4.2 مليار"},
-    ME2023: {en: "10 Bn",ar: "10 مليار"},
-    MECAGR: {en: "6%",ar: "6%"},
-    ME2033: {en: "5.7 Bn",ar: "5.7 مليار"},
-    annualIncome2023: {en: "619",ar: "619"},
-    annualIncome2033: {en: "172",ar: "172"},
-    annualIncometext: {en: "Centrifugal pump manufacturing with an end-to-end localized value chain focused on high pressure applications across industries and sectors, targeting KSA & MENA markets",ar: "تصنيع المضخات الطاردة المركزية بسلسلة قيمة محلية متكاملة، مع التركيز على تطبيقات الضغط العالي عبر الصناعات والقطاعات المختلفة، واستهداف أسواق المملكة العربية السعودية ومنطقة الشرق الأوسط وشمال إفريقيا (MENA)."},
-    maxLimit2023: {en: "137",ar: "137"},
-    maxLimit2033: {en: "84",ar: "84"},
-    maxLimitText: {en: "Max. commitment2 for potential offtake based on SWCC’s replacement demand (OPEX) for pumps & spares",ar: "الحد الأقصى للالتزام المطلوب لتلبية الطلب المحتمل على المضخات وقطع الغيار بناءً على احتياجات الاستبدال (النفقات التشغيلية - OPEX) الخاصة بالمؤسسة العامة لتحلية المياه المالحة (SWCC)."},
-    capitalInvest: {en: "75-80 Mn",ar: "75-80 MN"},
-    currentNetValue: {en: "Positive",ar: "ايجابي"},
-    imports: {en: "523 Mn",ar: "523 مليون ريال"},
-    totalInput: {en: "1.5 Bn",ar: "1.5 مليار ريال"},
-    oppertunities: {en: "1127",ar: "1127"},
-    governmentalIncome: {en: "185 Mn",ar: "185 مليون ريال"},
-  };
+  model: any;
 
   items:IInvestmentitem[]=[
     {
@@ -230,7 +202,7 @@ export class DgaInvestmentItemsComponent {
   ];
 
 
-  pageName: ILocalizedItem = this.model.title;
+  pageName: any ;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -256,11 +228,17 @@ export class DgaInvestmentItemsComponent {
     this.route.queryParams.subscribe(params => {
       if(params['id']!= null && params['id']>0){ 
         this.itemId = params['id'];
-        this.model= this.items.find(x=>x.id==params['id'])??this.model;
+        this.model= this.items.find(x=>x.id==params['id']);
+        if(this.model == null){
+          this.router.navigate(['/404']);
+        }
 
         this.pageName = this.model.title;
 
 
+      }
+      else{
+        this.router.navigate(['/404']);
       }
 
       

@@ -43,28 +43,24 @@
 
 
 
-              <div class="grid grid-cols-1 md:grid-cols-[1fr,1.7fr] lg:grid-cols-[1fr,1.7fr]  gap-[20px]">
+              <div class="grid grid-cols-1 md:grid-cols-[1fr,1.7fr] gap-[20px]">
 
                 <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
                     <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Market size" : " حجم السوق" }}</h3>
                     
 
-                    <div  class="grid grid-cols-2 w-[345px] h-[215px] bg-[#F9FFFB] ">
+                    <div  class="grid grid-cols-2 min-h-[215px] bg-[#F9FFFB] ">
                         <div class="flex flex-col justify-center"><label class="text-[12px] font-[400] text-black/60">{{ en == "en" ? "Figures in " : "  الأرقام بال" }}</label><label class="text-[14px] font-[600]">{{ en == "en" ? "SAR" : "  الريال" }}</label></div>
                         <div class="text-[16px] font-[600] text-[#115C3A] content-center">2023</div>
-                        <!-- <div class="text-[16px] font-[600] text-[#115C3A] content-center">CAGR</div>
-                        <div class="text-[16px] font-[600] text-[#115C3A] content-center">2033</div> -->
     
                         <div class="text-[14px] font-[600] content-center">{{ en == "en" ? "KSA" : "  السعودية" }}</div>
                         <div  class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ksa2023.en : model.ksa2023.ar }}</div>
-                        <!-- <div  class="text-[16px] font-[700] text-[#115C3A] content-center">{{ en == "en" ? model.ksaCAGR.en : model.ksaCAGR.ar }}</div>
-                        <div  class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ksa2033.en : model.ksa2033.ar }}</div>
-     -->
+                       
+                        
                         <div class="flex flex-col justify-center"><label class="text-[12px] font-[400] text-black/60">{{ en == "en" ? "(excl. KSA)" : "بإستثناء السعودية" }}</label><label class="text-[14px] font-[600]">{{ en == "en" ? "Rest of MENA" : " باقي الشرق الأوسط" }}</label></div>
                         <div class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ME2023.en : model.ME2023.ar }}</div>
-                        <!-- <div class="text-[16px] font-[700] text-[#115C3A] content-center">{{ en == "en" ? model.MECAGR.en : model.MECAGR.ar }}</div>
-                        <div class="text-[14px] font-[400] text-[#115C3A] content-center">{{ en == "en" ? model.ME2033.en : model.ME2033.ar }}</div>
-     -->
+                       
+                        
                     </div>
 
                 </div>
@@ -72,19 +68,19 @@
 
                 
 
-                <div class="flex flex-col  " data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                <div class="flex flex-col" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
                     <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Opp. size and offtake potential" : "حجم الفرصة وامكانية الشراء المتوقع " }}</h3>
                     
 
-                    <div  class="grid grid-cols-[1fr,3fr] sm:w-auto lg:w-[588px] h-[215px] bg-[#F9FFFB] ">
-                        <div class="flex flex-col justify-evenly w-[120px]">
+                    <div  class="grid grid-cols-[1fr,3fr] min-h-[215px] bg-[#F9FFFB] ">
+                        <div class="flex flex-col justify-evenly ">
                             <label class="text-[12px] font-[400] text-black/60 text-center">{{ en == "en" ? "Annual revenue (SAR Mn)" : "الإيرادات السنوية(مليون) " }}</label>
                             <div class="flex flex-row justify-evenly"><label class="text-[12px] font-[400] text-black/60">2023</label></div>
                             <div class="flex flex-row justify-evenly"><label class="text-[18px] font-[600] text-[#115C3A]">{{ en == "en" ? model.annualIncome2023.en : model.annualIncome2023.ar }}</label></div>
                         </div>
 
                         <div class="text-[14px] font-[400] content-center">{{ en == "en" ? model.annualIncometext.en : model.annualIncometext.ar }}</div>
-                        <div class="flex flex-row justify-evenly  w-[120px]"><label class="text-[18px] font-[600] text-[#115C3A] content-center">{{ en == "en" ? model.maxLimit2023.en : model.maxLimit2023.ar }}</label></div>
+                        <div class="flex flex-row justify-evenly  "><label class="text-[18px] font-[600] text-[#115C3A] content-center">{{ en == "en" ? model.maxLimit2023.en : model.maxLimit2023.ar }}</label></div>
                         <div class="text-[14px] font-[400] content-center">{{ en == "en" ? model.maxLimitText.en : model.maxLimitText.ar }}</div>
     
                         
@@ -99,7 +95,7 @@
                     <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Financial feasibility " : "الجدوى المالية " }}</h3>
                     
 
-                    <div  class="grid grid-cols-[2fr,5fr] w-[345px] h-[215px] bg-[#F9FFFB] ">
+                    <div  class="grid grid-cols-[2fr,5fr] min-h-[215px] bg-[#F9FFFB] ">
                         <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? model.capitalInvest.en : model.capitalInvest.ar }}</div>
                         <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? "Capital investment (SAR)" : "الاستثمار الرأسمالي (بالريال السعودي)." }}</div>
                         <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? model.currentNetValue.en : model.currentNetValue.ar }}</div>
@@ -118,7 +114,7 @@
                     <h3 class="text-[16px] font-[600] my-[20px]">{{ en == "en" ? "Economic impact" : "التأثير الاقتصادي " }}</h3>
                     
 
-                    <div  class="grid grid-cols-[1fr,3fr] sm:w-auto lg:w-[588px] h-[215px]  bg-[#F9FFFB] ">
+                    <div  class="grid grid-cols-[1fr,3fr] min-h-[215px]  bg-[#F9FFFB] ">
                         <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? "Import capture" : "الواردات" }}</div>
                         <div class="text-[14px] font-[400]  content-center">{{ en == "en" ? model.imports.en : model.imports.ar }}</div>
                         <div class="text-[18px] font-[600] text-[#115C3A] content-center"> {{ en == "en" ? "GDP impact" : "أثر الناتج المحلي الإجمالي" }}</div>
@@ -141,7 +137,7 @@
 
 
 
-          <div class=" flex flex-col md:flex-row   justify-evenly my-4" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+          <div class=" flex flex-col lg:flex-row   justify-evenly my-4" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
 
 
             <div class="flex flex-col gap-2 text-[#161b26] flex-1 my-4">
@@ -172,7 +168,7 @@
 
 
 
-              <div _ngcontent-ng-c4030758317="" class="w-full xl:w-[35%] p-3 flex flex-col gap-4 rounded-2xl border-2 hover:border-[#161b26] border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
+              <div _ngcontent-ng-c4030758317="" class="w-full md:w-[35%] p-3 flex flex-col gap-4 rounded-2xl border-2 hover:border-[#161b26] border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
                 <div _ngcontent-ng-c4030758317="" class="w-12 p-3 mb-6 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
                   <img _ngcontent-ng-c4030758317="" src="../../assets/images/dga-icons/telephone.svg" alt=" icon" class="w-full h-full">
                 </div>
