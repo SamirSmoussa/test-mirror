@@ -27,12 +27,11 @@
         </app-text-input-modern-2>
 
         <!-- الهوية الوطنية - National ID -->
-        <app-text-input-modern-2 formControlName="id"
-          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? '109*******' : '109*******'" [isRequired]="true" [exactLength]="10"
+        <app-text-input-modern-2 formControlName="id" [label]="en == 'en' ? 'National ID' : 'رقم الهوية'"
+          [placeholder]="en == 'en' ? '1XXXXXXXXX' : '1XXXXXXXXX'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onIdNumberInput($event)"
-          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
-          [startsWith]="['1', '2']">
+          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) '"
+          [startsWith]="['1']">
         </app-text-input-modern-2>
 
         <!-- تاريخ الميلاد - Date of Birth -->
@@ -88,11 +87,23 @@
           [isRequired]="true">
         </app-dropdown-input>
 
+
+
+
+
+
         <!-- الجامعة - University -->
-        <app-dropdown-input formControlName="universityName" [label]="en == 'en' ? 'University' : 'الجامعة '"
-          [options]="UniversityNameList" [placeholder]="en == 'en' ? 'Select University' : 'اختر الجامعة'"
-          [isRequired]="true">
-        </app-dropdown-input>
+        <div class="flex flex-col gap-4">
+          <app-dropdown-input formControlName="universityName" [label]="en == 'en' ? 'University' : 'الجامعة '"
+            [options]="UniversityNameList" [placeholder]="en == 'en' ? 'Select University' : 'اختر الجامعة'"
+            [isRequired]="true">
+          </app-dropdown-input>
+
+          <app-text-input-modern-2 *ngIf="form.get('universityName')?.value === 'Other'"
+            formControlName="otherUniversityName" [label]="en == 'en' ? 'Specify University' : 'اكتب اسم الجامعة'"
+            [isRequired]="form.get('universityName')?.value === 'Other'">
+          </app-text-input-modern-2>
+        </div>
 
         <!-- مجال التدريب - Training Field -->
         <app-dropdown-input formControlName="trainingField" [label]="en == 'en' ? 'Training Field' : 'مجال التدريب '"
@@ -105,7 +116,7 @@
           <app-input-with-dropdown [labelAr]="'المعدل التراكمي'" [labelEn]="'GPA'"
             [placeholderAr]="'اكتب المعدل التراكمي'" placeholderEn="Write the cumulative average" [language]="en"
             [dropdownOptions]="gpaScales" [isRequired]="true" [minValue]="0" [dynamicMaxValue]="true"
-            [inputType]="'number'" formControlName="universityDegree">
+            [inputType]="'tel'" formControlName="universityDegree">
           </app-input-with-dropdown>
           <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
             <i class="fa-regular fa-circle-question text-gray-500"></i>
