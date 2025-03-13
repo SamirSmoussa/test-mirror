@@ -1,3 +1,5 @@
+import { environment } from '../../../../../src/environments/environment';
+
 export interface MenuItem {
   title: string;
   titleEn: string;
@@ -18,6 +20,7 @@ export interface MenuItem {
   }[];
 }
 
+// Create the base menu items array
 export const menuItems: MenuItem[] = [
   {
     title: 'عن الهيئة',
@@ -198,7 +201,6 @@ export const menuItems: MenuItem[] = [
             url: '/related-sectors/swcc',
           },
           {
-            // title: 'النقل والخزن',
             title: 'النقل',
             titleEn: 'Transportation',
             url: '/related-sectors/wttco',
@@ -253,7 +255,8 @@ export const menuItems: MenuItem[] = [
     ],
   },
 
-  {
+  // Conditionally add investment opportunities
+  ...(environment.staging ? [{
     title: 'الفرص الإستثمارية',
     titleEn: 'Investment opportunities',
     url: '',
@@ -266,11 +269,10 @@ export const menuItems: MenuItem[] = [
           { title: 'نبذة عن الفرص الإستثمارية', titleEn: 'About Investment opportunities', url: '/investment-chances' },
           { title: 'مجال التوطين', titleEn: 'Localization opportunities', url: '/localization-field' },
           //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
-          
         ],
       },
     ],
-  },
+  }] : []),
 
   {
     title: 'تواصل معنا',
@@ -315,6 +317,4 @@ export const menuItems: MenuItem[] = [
       // }
     ],
   },
-
-
 ];
