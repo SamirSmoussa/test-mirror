@@ -254,6 +254,25 @@ export const menuItems: MenuItem[] = [
   },
 
   {
+    title: 'الفرص الإستثمارية',
+    titleEn: 'Investment opportunities',
+    url: '',
+    children: [
+      {
+        title: 'الفرص الإستثمارية',
+        titleEn: 'Investment opportunities',
+        hasTitle: true,
+        children: [
+          { title: 'نبذة عن الفرص الإستثمارية', titleEn: 'About Investment opportunities', url: '/investment-chances' },
+          { title: 'مجال التوطين', titleEn: 'Localization opportunities', url: '/localization-field' },
+          //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
+          
+        ],
+      },
+    ],
+  },
+
+  {
     title: 'تواصل معنا',
     titleEn: 'Contact Us',
     url: '',
@@ -296,4 +315,6 @@ export const menuItems: MenuItem[] = [
       // }
     ],
   },
+
+
 ];
