@@ -1,23 +1,48 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { Router } from 'express';
+import { ActivatedRoute } from '@angular/router';
 import { SatisfactionSurveyService } from '../_shared/_services/satisfaction-survey.service';
-import { DgaBreadcrumbComponent } from '../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
+import { trigger, state, style, transition, animate } from '@angular/animations';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectorRef, Inject, PLATFORM_ID } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { CheckboxInputComponent } from '../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DropdownInputComponent } from '../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../_shared/_forms/file-dropzone/file-dropzone.component';
+import { TextInputModernComponent2 } from '../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { Meta, Title } from '@angular/platform-browser';
+import { finalize, take } from 'rxjs';
+import { UrlService } from '../../services/url.service';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { VisitPresidentRequest } from '../_shared/_models/visit-president-request';
+import { CompaniesService } from '../_shared/_services/companies.service';
+import { NafathService } from '../_shared/_services/nafath.service';
+import { SaudiCitiesService } from '../_shared/_services/saudi-cities.service';
+import { SweetAlertService } from '../_shared/_services/sweet-alert.service';
+import { VisitPresidentService } from '../_shared/_services/visit-president.service';
+import { IPreviousRoutes, ILink } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { TarasulDocumentStatusService } from '../_shared/_services/tarasul-document-status.service';
+import { TarasulDocumentRequest } from '../_shared/_models/tarasul-document-request.interface';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
-import { DgaSuggestionsComponent } from '../_shared/dga-components/dga-suggestions/dga-suggestions.component';
-import { ServiceBoxDetailComponent } from '../_shared/dga-components/service-box-detail/service-box-detail.component';
-import { SkeletonComponent } from '../skeleton/skeleton.component';
+import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
+import { start } from 'repl';
+import { DatePickerComponent } from '../_shared/_forms/date-picker/date-picker.component';
+import { RadioInputComponent } from '../_shared/_forms/radio-input/radio-input.component';
+import { InputWithDropdownComponent } from '../_shared/_forms/input-with-dropdown/input-with-dropdown.component';
+
 
 @Component({
   selector: 'app-dga-satisfaction-survey',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DgaStarRatingComponent, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
   templateUrl: './dga-satisfaction-survey.component.html',
-  styleUrl: './dga-satisfaction-survey.component.scss'
+  standalone: true,
+  imports: [
+    CommonModule, ReactiveFormsModule, DgaStarRatingComponent, DgaLoaderComponent, InputWithDropdownComponent, RadioInputComponent, DatePickerComponent, RouterModule, DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent, FileDropzoneComponent, CheckboxInputComponent, FormsModule, ReactiveFormsModule],
 })
 export class DgaSatisfactionSurveyComponent implements OnInit {
   en = $localize`:@@en:en`;
@@ -36,12 +61,18 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     { value: 2, label: this.en == 'en' ? 'Violation' : 'بلاغ', labelEn: 'Violation', labelAr: 'بلاغ' }
   ];
 
-  previousRoutes = [
+  previousRoutes: IPreviousRoutes[] = [
     {
-      name: this.en == 'en' ? 'Home' : 'الرئيسية',
-      route: '/'
+      title: { en: 'Home', ar: 'الرئيسية' },
+      link: { path: '/home' }
     }
   ];
+
+  pageName: ILocalizedItem = {
+    en: 'Satisfaction Survey',
+    ar: 'استبيان رضا العملاء'
+  };
+
 
   constructor(
     private fb: FormBuilder,
@@ -60,15 +91,16 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Get the token from the URL
     this.route.queryParams.subscribe(params => {
       this.surveyToken = params['token'];
-      
+
       if (!this.surveyToken) {
         this.location.replaceState('/');
         window.location.reload();
         return;
       }
-      
+
       this.verifySurveyToken();
     });
   }
