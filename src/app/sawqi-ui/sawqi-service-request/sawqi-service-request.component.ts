@@ -171,7 +171,7 @@ export class SawqiServiceRequestComponent {
   }
 
   downLoadExcel() {
-    const filePath = '../../../assets/Excel/SAWQI.xlsx'; // Adjust the file path
+    const filePath = '../../../assets/Excel/SAWQI25.xlsx'; // Adjust the file path
     const link = document.createElement('a');
     link.href = filePath;
     document.body.appendChild(link);
