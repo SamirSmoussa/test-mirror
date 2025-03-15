@@ -2,6 +2,7 @@
 import { Component, Input, OnInit, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
+import { convertToEnglishNumbers } from '../../_helpers/number-utils';
 
 export interface DropdownOption {
   value: string | number;
@@ -34,7 +35,7 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
   @Input() minValue: number | null = null;
   @Input() maxValue: number | null = null;
   @Input() defaultDropdownValue: string | number | null = null;
-  @Input() inputType: 'text' | 'number' = 'number';
+  @Input() inputType: 'text' | 'tel' = 'tel';
   @Input() dynamicMaxValue: boolean = false;
 
   inputForm: FormGroup;
@@ -152,6 +153,7 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
     this.dropdownOpen = false;
   }
 
+
   // Select option from dropdown
   selectOption(option: string | number): void {
     this.inputForm.get('dropdown')?.setValue(option);
@@ -195,5 +197,24 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
     }
 
     return this.language === 'en' ? 'Invalid value' : 'قيمة غير صالحة';
+  }
+
+  onInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    let value = convertToEnglishNumbers(input.value);
+
+    if (this.inputType === 'tel') {
+      value = value.replace(/[^\d.]/g, ''); // Keep digits and commas
+
+      // Ensure proper comma formatting (only one comma allowed)
+      const parts = value.split('.');
+      if (parts.length > 2) {
+        // Keep only the first comma
+        value = parts[0] + '.' + parts.slice(1).join('');
+      }
+    } this.inputForm.get('value')?.setValue(value, { emitEvent: true });
+
+    console.log(value)
+
   }
 }
