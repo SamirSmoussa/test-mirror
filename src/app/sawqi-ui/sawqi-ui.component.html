@@ -216,7 +216,7 @@
           <li class="text-sm text-gray-500" *ngFor="let instruction of instructions ; let i = index">
             {{ en == "en" ? instruction.en : instruction.ar }}
 
-            <a href="../../assets/Excel/SAWQI.xlsx" *ngIf="i == 0"
+            <a href="../../assets/Excel/SAWQI25.xlsx" *ngIf="i == 0"
               class="text-[var(--dga-green-text-color)] text-[14px] active:text-[var(--dga-green-text-color-darker)] cursor-pointer font-normal mt-1 hover:underline">
               {{language === 'ar' ? '( تحميل الملف )' : '( Download File )'}}
             </a>
