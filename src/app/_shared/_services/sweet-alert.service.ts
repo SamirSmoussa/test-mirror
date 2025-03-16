@@ -246,6 +246,74 @@ export class SweetAlertService {
     });
   }
 
+  // successWithRating(title: string, text: string) {
+  //   return new Promise<void>((resolve) => {
+  //     Swal.fire({
+  //       width: '40rem',
+  //       customClass: {
+  //         popup: 'my-custom-popup ',
+  //         title: 'my-custom-title',
+  //         htmlContainer: 'my-custom-content',
+  //         confirmButton: 'my-custom-confirm-button',
+  //         cancelButton: 'my-custom-cancel-button',
+  //         actions: 'my-custom-actions',
+  //         closeButton: 'my-custom-close-button',
+  //         icon: 'my-custom-icon',
+  //         image: 'bg-green-50',
+
+
+  //       },
+  //       imageUrl: this.icon['success'],
+  //       title: title,
+  //       text: text,
+  //       html: `
+  //       <p>${text}</p>
+  //       <div id="rating-component-container"></div>
+  //     `,
+  //       showConfirmButton: false,
+  //       showCloseButton: true,
+  //       didOpen: (modalElement) => {
+  //         const containerElement = modalElement.querySelector(
+  //           '#rating-component-container'
+  //         );
+  //         if (containerElement) {
+  //           const componentRef = createComponent(RatingComponent, {
+  //             environmentInjector: this.environmentInjector,
+  //             hostElement: containerElement as HTMLElement,
+  //           });
+
+  //           this.appRef.attachView(componentRef.hostView);
+
+  //           const originalSubmit = componentRef.instance.submit.bind(
+  //             componentRef.instance
+  //           );
+  //           componentRef.instance.submit = () => {
+  //             originalSubmit(); // Call the original submit method
+  //             console.log(
+  //               'Rating:',
+  //               componentRef.instance.rating,
+  //               'Feedback:',
+  //               componentRef.instance.feedback
+  //             );
+  //             Swal.close();
+  //             resolve();
+  //           };
+
+  //           componentRef.instance.close = () => {
+  //             Swal.close();
+  //             resolve();
+  //           };
+
+  //           Swal.getPopup()?.addEventListener('swal2-hide', () => {
+  //             this.appRef.detachView(componentRef.hostView);
+  //             componentRef.destroy();
+  //           });
+  //         }
+  //       },
+  //     });
+  //   });
+  // }
+
   successWithRating(title: string, text: string) {
     return new Promise<void>((resolve) => {
       Swal.fire({
@@ -260,16 +328,14 @@ export class SweetAlertService {
           closeButton: 'my-custom-close-button',
           icon: 'my-custom-icon',
           image: 'bg-green-50',
-
-
         },
         imageUrl: this.icon['success'],
         title: title,
         text: text,
         html: `
-        <p>${text}</p>
-        <div id="rating-component-container"></div>
-      `,
+          <p>${text}</p>
+          <div id="rating-component-container"></div>
+        `,
         showConfirmButton: false,
         showCloseButton: true,
         didOpen: (modalElement) => {
@@ -281,29 +347,31 @@ export class SweetAlertService {
               environmentInjector: this.environmentInjector,
               hostElement: containerElement as HTMLElement,
             });
-
             this.appRef.attachView(componentRef.hostView);
-
+            
             const originalSubmit = componentRef.instance.submit.bind(
               componentRef.instance
             );
+            
             componentRef.instance.submit = () => {
               originalSubmit(); // Call the original submit method
               console.log(
-                'Rating:',
+                'Experience Rating:',
                 componentRef.instance.rating,
+                'Application Process Rating:',
+                componentRef.instance.applicationRating,
                 'Feedback:',
                 componentRef.instance.feedback
               );
               Swal.close();
               resolve();
             };
-
+            
             componentRef.instance.close = () => {
               Swal.close();
               resolve();
             };
-
+            
             Swal.getPopup()?.addEventListener('swal2-hide', () => {
               this.appRef.detachView(componentRef.hostView);
               componentRef.destroy();
@@ -313,7 +381,6 @@ export class SweetAlertService {
       });
     });
   }
-
   // Add this method to your SweetAlertService class
   verifyOtp(title: string, text: string, phoneNumber: string) {
     return new Promise<void>((resolve, reject) => {

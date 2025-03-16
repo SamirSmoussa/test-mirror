@@ -60,6 +60,8 @@ import { DgaCoopTrainingComponent } from './dga-coop-training/dga-coop-training.
 import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
 import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
 import { DgalocalizationItemsComponent } from './dga-localization-items/dga-localization-items.component';
+import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
+
 
 export const routes: Routes = [
 
@@ -176,10 +178,13 @@ export const routes: Routes = [
   { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
 
   // investment chances
-
   { path: 'investment-chances', component:DgaInvestmentChancesComponent },
   { path: 'localization-field', component:DgaLocalizationFieldComponent },
   { path: 'localization-item/:id', component:DgalocalizationItemsComponent },
+
+  // satisfaction survey service
+  { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
+
 
   // --------------------------------------------------------------------------------------------------------------
 
