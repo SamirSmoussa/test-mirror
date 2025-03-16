@@ -12,6 +12,7 @@ import { environment } from '../../../../environments/environment';
     <div class="py-6 px-3 mx-auto space-y-4 max-w-md">
       <hr class="border-gray-200" />
 
+      <!-- Experience Rating -->
       <p class="text-gray-700 font-medium mb-4">
         {{ en == 'en' ? 'How was your experience?' : 'كيف كانت تجربتك؟' }}
       </p>
@@ -32,6 +33,27 @@ import { environment } from '../../../../environments/environment';
         </span>
       </div>
 
+      <!-- Application Process Rating -->
+      <p class="text-gray-700 font-medium mb-4 mt-6">
+        {{ en == 'en' ? 'How satisfied are you with the ease of the application process?' : 'ما مدى رضاك على سهولة إجراءات تقديم الطلب؟' }}
+      </p>
+
+      <div class="flex justify-center mb-6">
+        <span
+          *ngFor="let star of [1, 2, 3, 4, 5]"
+          class="select-none text-4xl mx-1 cursor-pointer transition-colors duration-200"
+          [ngClass]="{
+            'text-gray-300': star > applicationRating,
+            'text-amber-400': star <= applicationRating
+          }"
+          (click)="rateApplication(star)"
+          (mouseenter)="hoverApplicationRating = star"
+          (mouseleave)="hoverApplicationRating = 0"
+        >
+          ★
+        </span>
+      </div>
+
       <textarea
         [(ngModel)]="feedback"
         placeholder="{{
@@ -44,8 +66,9 @@ import { environment } from '../../../../environments/environment';
       <div class="flex justify-between mt-6 gap-4">
         <button
           (click)="submit()"
-          [disabled]="!rating"
-          class="flex-grow  px-6 py-2 btn bg-[#1b8354] text-white"
+          [disabled]="!rating || !applicationRating"
+          class="flex-grow px-6 py-2 btn bg-[#1b8354] text-white"
+          [ngClass]="{'opacity-50 cursor-not-allowed': !rating || !applicationRating}"
         >
           {{ en == 'en' ? 'Submit' : 'إرسال' }}
         </button>
@@ -63,8 +86,14 @@ export class RatingComponent implements OnInit {
   en = $localize`:@@en:en`;
   private apiUrl = environment.apiUrl;
 
+  // Experience rating
   rating = 0;
   hoverRating = 0;
+  
+  // Application process rating
+  applicationRating = 0;
+  hoverApplicationRating = 0;
+  
   feedback = '';
   fullUrl: string = '';
   userIp: string = '';
@@ -94,9 +123,14 @@ export class RatingComponent implements OnInit {
     this.rating = star;
   }
 
+  rateApplication(star: number) {
+    this.applicationRating = star;
+  }
+
   submit() {
     const submissionData = {
-      rating: this.rating,
+      experienceRating: this.rating,
+      applicationProcessRating: this.applicationRating,
       feedback: this.feedback,
       fullUrl: this.fullUrl,
       userIp: this.userIp,
