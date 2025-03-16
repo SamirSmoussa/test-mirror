@@ -60,6 +60,7 @@ import { DgaCoopTrainingComponent } from './dga-coop-training/dga-coop-training.
 import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
 import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
 import { DgaInvestmentItemsComponent } from './dga-investment-items/dga-investment-items.component';
+import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
 
 export const routes: Routes = [
 
@@ -177,9 +178,12 @@ export const routes: Routes = [
 
   // investment chances
 
-  { path: 'investment-chances', component:DgaInvestmentChancesComponent },
-  { path: 'localization-field', component:DgaLocalizationFieldComponent },
-  { path: 'investment-Projects', component:DgaInvestmentItemsComponent },
+  { path: 'investment-chances', component: DgaInvestmentChancesComponent },
+  { path: 'localization-field', component: DgaLocalizationFieldComponent },
+  { path: 'investment-Projects', component: DgaInvestmentItemsComponent },
+
+  // satisfaction survey service
+  { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
 
   // --------------------------------------------------------------------------------------------------------------
 
