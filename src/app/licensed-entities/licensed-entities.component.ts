@@ -58,7 +58,7 @@ import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-but
             <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Entity Name' : 'اسم الجهة' }}</th>
             <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Licensed Services' : 'الخدمات المرخصة' }}</th>
             <th class="text-start border-l border-[#D2D6DB] px-4 py-2">{{ language == 'en' ? 'Location' : 'الموقع' }}</th>
-            <th class="text-start px-4 py-2">{{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}</th>
+            <!-- <th class="text-start px-4 py-2">{{ language == 'en' ? 'Contact Number' : 'رقم التواصل' }}</th> -->
           </tr>
         </thead>
         <!-- Table Body -->
@@ -82,7 +82,7 @@ import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-but
             <td class="px-4 py-2">
               {{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}
             </td>
-            <td  class="px-4 py-2">
+            <!-- <td  class="px-4 py-2">
               <a *ngIf="entity.mobileNumber.length > 0 " [href]="'tel:' + entity.mobileNumber" class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline" >
                 {{ entity.mobileNumber }}
               </a>
@@ -90,7 +90,7 @@ import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-but
               <p *ngIf="entity.mobileNumber == '' " class="text-[var(--dga-green-text-color)]  font-normal mt-1" >
                 {{ language == 'en' ? 'N/A' : 'غير متوفر' }}
               </p>
-            </td>
+            </td> -->
           </tr>
         </tbody>
       </table>
@@ -113,7 +113,7 @@ import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-but
         </div>
 
         <div class="flex mt-14 justify-between items-center">
-          <div class="mb-2">
+          <!-- <div class="mb-2">
           <a *ngIf="entity.mobileNumber.length > 0 " [href]="'tel:' + entity.mobileNumber" class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline" >
                 {{ entity.mobileNumber }}
               </a>
@@ -121,7 +121,7 @@ import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-but
               <p *ngIf="entity.mobileNumber == '' " class="text-[var(--dga-green-text-color)]  font-normal mt-1" >
                 {{ language == 'en' ? 'N/A' : 'غير متوفر' }}
               </p>
-          </div>
+          </div> -->
           <div>
             <p class="text-sm">{{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}</p>
           </div>
