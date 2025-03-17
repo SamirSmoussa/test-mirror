@@ -195,12 +195,18 @@
           </div>
 
           <!-- Submit Button -->
-          <div class="flex ">
+          <div class="flex flex-col md:flex-row gap-2  ">
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'احسب المؤشر' : 'Calculate indicator'"
               class="w-full md:w-auto"
               [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white w-full'"
               [disabled]="!isFormValid()">
             </app-dga-button>
+
+            <app-dga-button [title]=" language==='ar' ? 'إعادة تعيين' : 'Reset' " (click)=" resetForm()"
+              [color]="'bg-[var(--dga-black-btn-color)] hover:bg-[var(--dga-black-btn-color-hover)] text-white  w-full md:w-[110px] '"></app-dga-button>
+
+
+
           </div>
         </div>
       </form>
