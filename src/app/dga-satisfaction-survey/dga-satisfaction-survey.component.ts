@@ -138,6 +138,12 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     });
   }
 
+  getServiceTypeLabel(value: number | null): string {
+    if (!value) return '';
+    const option = this.serviceTypeOptions.find(opt => opt.value === value);
+    return option ? (this.en === 'en' ? option.labelEn : option.labelAr) : '';
+  }
+
   submitSurvey(): void {
     if (this.surveyForm.invalid || !this.surveyToken) {
       // Mark all fields as touched to show validation errors
