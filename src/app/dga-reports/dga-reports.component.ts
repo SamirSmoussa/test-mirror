@@ -76,8 +76,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/Water-Security-Report.pdf',
       date: '2022',
       img: '/assets/images/reports/water-security.jpg',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/hvkr'
     },
     {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
@@ -91,6 +91,7 @@ export class DgaReportsComponent implements OnInit {
       date: '2024',
       img: '/assets/images/reports/wtirra-report.jpg',
       color: '#DBA102',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/scmc'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -103,8 +104,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/AIReport-SoftCopy.pdf',
       date: '2024',
       img: '/assets/images/reports/1.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/ybgw'
     },
 
     {
@@ -118,8 +119,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf',
       date: '2024',
       img: '/assets/images/reports/11.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/dizt'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -132,8 +133,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/انماط الابتكار في صناعة التحلية.pdf',
       date: '2024',
       img: '/assets/images/reports/2.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/feul'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -146,8 +147,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf',
       date: '2024',
       img: '/assets/images/reports/3.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/jrjd'
     },
     {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
@@ -155,8 +156,8 @@ export class DgaReportsComponent implements OnInit {
       fileUrl: 'https://swa-cdn.swa.gov.sa/Reports/النشرة الإخبارية الدورية للربع الثاني من عام 2023.pdf',
       date: '2023',
       img: "/assets/images/reports/4.webp",
-      color: '#DBA102'
-
+      color: '#DBA102',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/kjod'
     },
     // {
     //   title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -184,8 +185,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/Capital_cost_elements_in_the_desalination.pdf',
       date: '2023',
       img: '/assets/images/reports/6.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/rjtq'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -197,8 +198,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تقرير التعاون الدولي.pdf',
       date: '2023',
       img: '/assets/images/reports/7.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/kvvb'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -210,8 +211,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تقرير استمرارية الأعمال.pdf',
       date: '2023',
       img: '/assets/images/reports/8.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/dhfq'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -223,8 +224,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/خفض الانبعاثات الكربونية في قطاع المياه.pdf',
       date: '2023',
       img: '/assets/images/reports/9.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/cvgc'
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
@@ -236,8 +237,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تجربة المؤسسة في رفع ثقافة السلامة.pdf',
       date: '2023',
       img: '/assets/images/reports/10.webp',
-      color: '#1B8354'
-
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/rgdc'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -249,8 +250,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/Integrated seawater hub A nexus of sustainable water, energy, and resource generation.pdf',
       date: '2023',
       img: '/assets/images/reports/search_1.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/nmwf'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -262,8 +263,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/نمذجة ومحاكاة عملية التقطير بضغط البخار الحراري متعدد التأثيرات.pdf',
       date: '2023',
       img: '/assets/images/reports/search_2.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/hidl'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -275,8 +276,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf',
       date: '2023',
       img: '/assets/images/reports/search_3.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/egwq'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -288,8 +289,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/دور الطبقة الفرعية اللزجة في إذابة كربونات الكالسيوم.pdf',
       date: '2023',
       img: '/assets/images/reports/search_4.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/ntax'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -301,8 +302,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/ظهور البكتيريا المسببة للأمراض في البيوفيلم الصهاري.pdf',
       date: '2023',
       img: '/assets/images/reports/search_5.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/bkuj'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -314,8 +315,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/احتمالية استخدام الطاقة الشمسية في محطات الأقمار الصناعية لتحلية المياه التابعة للمؤسسة العامة لتحلية المياه.pdf',
       date: '2023',
       img: '/assets/images/reports/search_6.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/mfoe'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -327,8 +328,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/السيطرة على المواد الضارة في التناضح العكسي.pdf',
       date: '2023',
       img: '/assets/images/reports/search_7.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/ixjp'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -340,8 +341,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/مثبطات التآكل للتنظيف الحمضي للمبادلات الحرارية لتحلية المياه التقدم والتحديات والآفاق المستقبلية.pdf',
       date: '2023',
       img: '/assets/images/reports/search_8.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/mygt'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -353,8 +354,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تطهير مياه منتج التناضح العكسي في منظومة إنتاج الجبيل التابعة للمؤسسة العامة لتحلية المياه باستخدام ثاني أكسيد الكلور.pdf',
       date: '2023',
       img: '/assets/images/reports/search_9.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/snsu'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -366,8 +367,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/دراسة مقارنة عن التلوث الحيوي (Biofouling) البكتيري والطحلبي في مرحلة المعالجة.pdf',
       date: '2023',
       img: '/assets/images/reports/search_10.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/qvxf'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -379,8 +380,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/Theoretical and Experimental Analysis of Osmotically Assisted Reverse.pdf',
       date: '2023',
       img: '/assets/images/reports/search_11.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/hrru'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -392,8 +393,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/نظرة عامة حول عمليات تصريف تحلية المياه والبيئات الساحلية لشبه الجزيرة العربية.pdf',
       date: '2023',
       img: '/assets/images/reports/search_12.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/amjv'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -405,8 +406,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تقييم مدى ملاءمة مصدر المياه لموقع منظومة إنتاج التناضح العكسي المقترح.pdf',
       date: '2023',
       img: '/assets/images/reports/search_13.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/roli'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -418,8 +419,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تطوير مانع التآكل الأخضر لاستخدامه في التنظيف الحمضي لمنظومة إنتاج تحلية المياه بتقنية التقطير بالوميض متعدد المراحل.pdf',
       date: '2023',
       img: '/assets/images/reports/search_14.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/uwrt'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -431,8 +432,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج.pdf',
       date: '2023',
       img: '/assets/images/reports/search_15.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/uaic'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -444,8 +445,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/تأثير إضافة الكلور في مياه التبريد على أنواع مجدافيات الأرجل (عوالق من القشريات) المختارة والمنقولة.pdf',
       date: '2023',
       img: '/assets/images/reports/search_16.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/fcns'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -457,8 +458,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/توصيف وتحديد الجزيئات العضوية في مقياس منظومة إنتاج التحلية الحرارية.pdf',
       date: '2023',
       img: '/assets/images/reports/search_17.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/ecal'
     },
     {
       title: this.en === 'ar' ? 'الأوراق البحثية' : 'Research Papers',
@@ -470,8 +471,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/The Evolution of Water Reverse Osmosis Technology.pdf',
       date: '2023',
       img: '/assets/images/reports/search_18.webp',
-      color: '#80519F'
-
+      color: '#80519F',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/emov'
     },
     {
       title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
@@ -481,7 +482,8 @@ export class DgaReportsComponent implements OnInit {
       fileUrl: 'https://swa-cdn.swa.gov.sa/Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
       date: '2024',
       img: '/assets/images/reports/Sustainability.webp',
-      color: '#1848a8'
+      color: '#1848a8',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/jfpt'
     }, {
       title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
       description: this.en === 'ar'
@@ -490,7 +492,8 @@ export class DgaReportsComponent implements OnInit {
       fileUrl: 'https://swa-cdn.swa.gov.sa/Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
       date: '2024',
       img: '/assets/images/reports/Environmental-Compliance-in-the-Water.webp',
-      color: '#1848a8'
+      color: '#1848a8',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/gcfq'
     }
     ,
     {
@@ -503,7 +506,8 @@ export class DgaReportsComponent implements OnInit {
         'https://swa-cdn.swa.gov.sa/Reports/Brine_Mining_Report.pdf',
       date: '2025',
       img: '/assets/images/reports/SeawaterDesalinationBrineMining.jpg',
-      color: '#1B8354'
+      color: '#1B8354',
+      flipBookUrl: 'https://swa-book.swa.gov.sa/books/hcct'
     },
   ];
 
