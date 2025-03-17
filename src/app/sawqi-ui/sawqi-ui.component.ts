@@ -394,90 +394,90 @@ export class SawqiUiComponent implements OnInit {
   }
 
   // Function to validate and convert Excel data to array format
-private validateAndConvertExcelData(jsonData: any[][]): void {
-  // Validate the Excel structure (should have 3 columns: Parameter, Unit, Value)
-  const headerRow = jsonData[0];
-  if (!headerRow || headerRow.length < 3) {
-    this.toast.error(
-      this.en === "en" ? "Error" : "خطأ",
-      this.en === "en"
-        ? "Invalid Excel format. Expected columns: Parameter, Unit, Value."
-        : "تنسيق Excel غير صالح. الأعمدة المتوقعة: المعلمة ، الوحدة ، القيمة.",
-      9000
-    );
-    throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
-  }
-
-  // Check header names (case insensitive)
-  const parameterColIdx = headerRow.findIndex(h => 
-    h && (h.toString().toLowerCase() === 'parameter' ));
-  const unitColIdx = headerRow.findIndex(h => 
-    h && h.toString().toLowerCase() === 'unit');
-  const valueColIdx = headerRow.findIndex(h => 
-    h && h.toString().toLowerCase() === 'value');
-
-  if (parameterColIdx === -1 || unitColIdx === -1 || valueColIdx === -1) {
-    this.toast.error(
-      this.en === "en" ? "Error" : "خطأ",
-      this.en === "en"
-        ? "Missing required columns. Expected: Parameter, Unit, Value."
-        : "أعمدة مطلوبة مفقودة. المتوقع: المعلمة ، الوحدة ، القيمة.",
-      9000
-    );
-    throw new Error("Missing required columns. Expected: Parameter, Unit, Value.");
-  }
-
-  // Initialize result array with header row ['S.No', ...]
-  const resultData: any[][] = [['S.No']];
-  const valueRow: any[] = [1]; // Start with row number 1
-  
-  // Process each row and extract parameter-value pairs
-  jsonData.slice(1).forEach((row, index) => {
-    const paramName = row[parameterColIdx];
-    const value = row[valueColIdx];
-    
-    // Skip rows with empty parameters or values
-    if (!paramName || value === null || value === undefined || value === '') {
-      return;
-    }
-    
-    // Validate value is numeric
-    const numValue = parseFloat(value);
-    if (isNaN(numValue)) {
+  private validateAndConvertExcelData(jsonData: any[][]): void {
+    // Validate the Excel structure (should have 3 columns: Parameter, Unit, Value)
+    const headerRow = jsonData[0];
+    if (!headerRow || headerRow.length < 3) {
       this.toast.error(
         this.en === "en" ? "Error" : "خطأ",
         this.en === "en"
-          ? `Non-numeric value found for parameter "${paramName}" at row ${index + 2}.`
-          : `تم العثور على قيمة غير رقمية للمعلمة "${paramName}" في الصف ${index + 2}.`,
+          ? "Invalid Excel format. Expected columns: Parameter, Unit, Value."
+          : "تنسيق Excel غير صالح. الأعمدة المتوقعة: المعلمة ، الوحدة ، القيمة.",
         9000
       );
-      throw new Error(`Non-numeric value found for parameter "${paramName}".`);
+      throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
     }
-    
-    // Add parameter to header row
-    resultData[0].push(paramName);
-    
-    // Add value to value row
-    valueRow.push(numValue);
-  });
-  
-  // Add value row to result if it has any values besides the row number
-  if (valueRow.length > 1) {
-    resultData.push(valueRow);
-  } else {
-    this.toast.error(
-      this.en === "en" ? "Error" : "خطأ",
-      this.en === "en"
-        ? "It looks like no values have been entered. Please review the file and try again."
-        : "يبدو أنه لم يتم إدخال أي قيم. يرجى مراجعة الملف والمحاولة مرة أخرى.",
-      9000
-    );
-    throw new Error("It looks like no values have been entered. Please review the file and try again.");
+
+    // Check header names (case insensitive)
+    const parameterColIdx = headerRow.findIndex(h =>
+      h && (h.toString().toLowerCase() === 'parameter'));
+    const unitColIdx = headerRow.findIndex(h =>
+      h && h.toString().toLowerCase() === 'unit');
+    const valueColIdx = headerRow.findIndex(h =>
+      h && h.toString().toLowerCase() === 'value');
+
+    if (parameterColIdx === -1 || unitColIdx === -1 || valueColIdx === -1) {
+      this.toast.error(
+        this.en === "en" ? "Error" : "خطأ",
+        this.en === "en"
+          ? "Missing required columns. Expected: Parameter, Unit, Value."
+          : "أعمدة مطلوبة مفقودة. المتوقع: المعلمة ، الوحدة ، القيمة.",
+        9000
+      );
+      throw new Error("Missing required columns. Expected: Parameter, Unit, Value.");
+    }
+
+    // Initialize result array with header row ['S.No', ...]
+    const resultData: any[][] = [['S.No']];
+    const valueRow: any[] = [1]; // Start with row number 1
+
+    // Process each row and extract parameter-value pairs
+    jsonData.slice(1).forEach((row, index) => {
+      const paramName = row[parameterColIdx];
+      const value = row[valueColIdx];
+
+      // Skip rows with empty parameters or values
+      if (!paramName || value === null || value === undefined || value === '') {
+        return;
+      }
+
+      // Validate value is numeric
+      const numValue = parseFloat(value);
+      if (isNaN(numValue)) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? `Non-numeric value found for parameter "${paramName}" at row ${index + 2}.`
+            : `تم العثور على قيمة غير رقمية للمعلمة "${paramName}" في الصف ${index + 2}.`,
+          9000
+        );
+        throw new Error(`Non-numeric value found for parameter "${paramName}".`);
+      }
+
+      // Add parameter to header row
+      resultData[0].push(paramName);
+
+      // Add value to value row
+      valueRow.push(numValue);
+    });
+
+    // Add value row to result if it has any values besides the row number
+    if (valueRow.length > 1) {
+      resultData.push(valueRow);
+    } else {
+      this.toast.error(
+        this.en === "en" ? "Error" : "خطأ",
+        this.en === "en"
+          ? "It looks like no values have been entered. Please review the file and try again."
+          : "يبدو أنه لم يتم إدخال أي قيم. يرجى مراجعة الملف والمحاولة مرة أخرى.",
+        9000
+      );
+      throw new Error("It looks like no values have been entered. Please review the file and try again.");
+    }
+
+    // return resultData;
+    this.processData(resultData);
   }
-  
-  // return resultData;
-  this.processData(resultData);
-}
   // File handling and data processing
   onFileChange(event: any): void {
     // console.log(event);
@@ -934,6 +934,36 @@ private validateAndConvertExcelData(jsonData: any[][]): void {
     if (score >= 80) return 'Grade B';
     if (score >= 70) return 'Grade C';
     return 'Grade D';
+  }
+
+
+  resetForm() {
+    // Reset main form
+    this.analysisForm.reset();
+
+    // Clear calculation results
+    this.chartData = null;
+    this.parametersLogic = [];
+
+
+    // Reset result modal state
+    this.showResultModal = false;
+
+
+    // Re-initialize the form with default values
+    this.initForm();
+
+    // Reset loading state
+    this.showLogo = false;
+
+    // Show a success message
+    this.toast.success(
+      this.en === 'en' ? 'Form Reset' : 'إعادة تعيين النموذج',
+      this.en === 'en'
+        ? 'The form has been reset successfully.'
+        : 'تم إعادة تعيين النموذج بنجاح.',
+      3000
+    );
   }
 
 
