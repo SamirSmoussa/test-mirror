@@ -56,6 +56,7 @@ import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/chec
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
+import { SaudiCityApiService } from '../../_shared/_services/saudi-city-api.service';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
@@ -147,6 +148,7 @@ export class DgaComplaintV2Component implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
 
     private fb: FormBuilder,
+    private saudiCityApiService: SaudiCityApiService,
     private saudiCitiesService: SaudiCitiesService,
     private sweetAlertService: SweetAlertService,
     private complaintService: ComplaintService,
@@ -628,17 +630,37 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   loadLocations() {
-    const allProvinces = this.saudiCitiesService.getProvinces();
-    this.provinces = allProvinces.map((province) => ({
-      value: province.code,
-      label: this.en === 'en' ? province.nameEn : province.nameAr,
-    }));
+    // Load provinces from the API
+    this.saudiCityApiService.getProvincesForDropdown().subscribe(
+      provinces => {
+        this.provinces = provinces;
+      },
+      error => {
+        console.error('Error loading provinces:', error);
+        // Fallback to the old service if API fails
+        const allProvinces = this.saudiCitiesService.getProvinces();
+        this.provinces = allProvinces.map((province) => ({
+          value: province.code,
+          label: this.en === 'en' ? province.nameEn : province.nameAr,
+        }));
+      }
+    );
 
-    const allCities = this.saudiCitiesService.getAllCities();
-    this.cities = allCities.map((city) => ({
-      value: city.code,
-      label: this.en === 'en' ? city.nameEn : city.nameAr,
-    }));
+    // Load all cities from the API
+    this.saudiCityApiService.getCitiesForDropdown().subscribe(
+      cities => {
+        this.cities = cities;
+      },
+      error => {
+        console.error('Error loading cities:', error);
+        // Fallback to the old service if API fails
+        const allCities = this.saudiCitiesService.getAllCities();
+        this.cities = allCities.map((city) => ({
+          value: city.code,
+          label: this.en === 'en' ? city.nameEn : city.nameAr,
+        }));
+      }
+    );
   }
   loadCompanies() {
     this.companies = this.companyService.getCompaniesOptions(
@@ -662,12 +684,21 @@ export class DgaComplaintV2Component implements OnInit {
 
   updateCities(provinceCode: string) {
     this.form.get('beneficiaryCity')?.setValue('');
-    const citiesInProvince =
-      this.saudiCitiesService.getCitiesByProvince(provinceCode);
-    this.cities = citiesInProvince.map((city) => ({
-      value: city.code,
-      label: this.en === 'en' ? city.nameEn : city.nameAr,
-    }));
+
+    this.saudiCityApiService.getCitiesForDropdown(provinceCode).subscribe(
+      cities => {
+        this.cities = cities;
+      },
+      error => {
+        console.error('Error loading cities for province:', error);
+        // Fallback to the old service if API fails
+        const citiesInProvince = this.saudiCitiesService.getCitiesByProvince(provinceCode);
+        this.cities = citiesInProvince.map((city) => ({
+          value: city.code,
+          label: this.en === 'en' ? city.nameEn : city.nameAr,
+        }));
+      }
+    );
   }
 
   markAsTouched() {
