@@ -376,8 +376,23 @@ export class SawqiUiComponent implements OnInit {
   }
 
   onParameterChange(): void {
-    const selection = this.analysisForm.get('parameterSelection')?.value;
+    this.chartData = null;
 
+    const selection = this.analysisForm.get('parameterSelection')?.value;
+    const currentRecords = this.records.controls;
+    const currentValues = currentRecords.map(record => {
+      // Store all current parameter values
+      const values: { [key: string]: any } = {};
+      this.parameters.forEach(param => {
+        const control = record.get(param.id.toString());
+        if (control) {
+          values[param.id.toString()] = control.value;
+        }
+      });
+      return values;
+    });
+
+    // Handle LSI selection logic
     if (this.canSelectLSI() && !selection[23]) {
       const parameterSelection = this.analysisForm.get('parameterSelection');
       parameterSelection?.patchValue({ ...selection, 23: true });
@@ -386,11 +401,32 @@ export class SawqiUiComponent implements OnInit {
       parameterSelection?.patchValue({ ...selection, 23: false });
     }
 
-    const currentRecords = this.records.length;
+    // Clear and rebuild the records FormArray
     this.records.clear();
-    Array(currentRecords).fill(null).forEach(() => {
+
+    // Add back the same number of records
+    currentValues.forEach(storedValues => {
+      // Create a new record
       this.addRecord();
+      const newRecord = this.records.at(this.records.length - 1);
+
+      // Restore previous values for parameters that still exist
+      Object.keys(storedValues).forEach(paramId => {
+        const control = newRecord.get(paramId);
+        if (control && storedValues[paramId] !== undefined && storedValues[paramId] !== '') {
+          // Only restore value if the parameter is still selected
+          const paramIdNum = parseInt(paramId);
+          if (paramIdNum === 23 || selection[paramIdNum]) {
+            control.setValue(storedValues[paramId]);
+          }
+        }
+      });
     });
+
+    // If no records were preserved, add a default one
+    if (this.records.length === 0) {
+      this.addRecord();
+    }
   }
 
   // Function to validate and convert Excel data to array format
