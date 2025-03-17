@@ -144,9 +144,9 @@ export class SawqiUiComponent implements OnInit {
 
   selected(data: any) {
     this.chartData = null
-    this.analysisForm.reset()
-    this.xlsx.reset()
-    this.initForm()
+    // this.analysisForm.reset()
+    // this.xlsx.reset()
+    // this.initForm()
     this.selctedType = data
 
   }
@@ -680,7 +680,6 @@ export class SawqiUiComponent implements OnInit {
             : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
           9000
         )
-        throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
       }
       else if (lowerCaseHeaders.length > 22) {
         this.toast.error(
@@ -690,7 +689,6 @@ export class SawqiUiComponent implements OnInit {
             : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
           9000
         )
-        throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
       }
 
       //Setting up min, max, weight as per the header Name
@@ -729,7 +727,6 @@ export class SawqiUiComponent implements OnInit {
             9000
           );
 
-          throw new Error("Min and Max Values should be a number");
         }
 
         //Pre Calculation
@@ -755,7 +752,6 @@ export class SawqiUiComponent implements OnInit {
           );
 
 
-          throw new Error("Weight should be a number");
         }
 
         //Just Values
@@ -772,7 +768,6 @@ export class SawqiUiComponent implements OnInit {
                 : "يجب أن تكون القيم المدخلة رقماً",
               9000
             );
-            throw new Error("Entered values must be a number");
           }
           const isOutsideRange = value > maxValue || value < minValue;
           const result = isOutsideRange ? 0 : 1;
