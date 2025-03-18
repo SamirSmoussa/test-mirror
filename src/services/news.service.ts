@@ -3681,6 +3681,68 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     }
 
 
+    ,
+    {
+      id: 58,
+      shortTitle: 'SWA, NWC Sign Agreement to Establish and Operate 16 Water Treatment Plants',
+      shortTitleAr: 'الهيئة السعودية للمياه و"المياه الوطنية" توقّعان اتفاقية لإنشاء وتشغيل 16 محطة تنقية',
+      title: 'SWA, NWC Sign Agreement to Establish and Operate 16 Water Treatment Plants to Strengthen Water Resources in the Central Sector',
+      titleAr: 'الهيئة السعودية للمياه و"المياه الوطنية" توقّعان اتفاقية لإنشاء وتشغيل 16 محطة تنقية لتعزيز الموارد المائية في القطاع الأوسط',
+      imageUrl: '../../assets/images/news/news-58.webp',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'March 17, 2025',
+      date: this.en == 'ar' ? '17 مارس, 2025' : 'March 17, 2025',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: "../../assets/images/news/news-58.webp",
+      content: `
+
+      <p>
+      The Saudi Water Authority (SWA) and the National Water Company (NWC) signed an agreement today (Monday) for the design, construction, operation, and maintenance of 16 water treatment plants to purify groundwater extracted from wells in several governorates, villages, and remote areas within the central sector.
+      </p>
+      <br/>
+      <p>
+      The agreement was signed in the presence of His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority, and His Excellency Dr. Fouad bin Ahmed Al Sheikh Mubarak, CEO of the National Water Company. Representing SWA, Eng. Tariq bin Ghassan Al-Ghafari, Vice President for Emerging Water Research and Technologies, signed the agreement, while NWC was represented by Eng. Mansour bin Mohammed Abu Thnin, Executive Vice President of Projects.
+      </p>
+      <br/>
+      <p>
+      The agreement aims to enhance water security, provide new drinking water sources, and develop environmentally friendly groundwater desalination technologies with high efficiency. It also seeks to meet the growing water demand in the central sector by delivering decentralized production capacities exceeding 18,000 cubic meters per day. Additionally, it will leverage the engineering and technical expertise of SWA's teams and integrate cutting-edge technologies and innovations in collaboration with global equipment manufacturers to ensure optimal operational efficiency and sustainability.
+      </p>
+      <br/>
+      <p>
+      This agreement builds on SWA's extensive expertise in designing and constructing water treatment plants and is part of its efforts to develop sustainable water resource management solutions. The newly designed plants will have varying production capacities, providing high-quality drinking water to over 80,000 beneficiaries in the region.
+      </p>
+      <br/>
+      <p>
+      The project also includes the establishment of integrated water treatment and distribution facilities to ensure the highest levels of efficiency and quality. This initiative represents a significant step toward improving the reliability of water supply in regions facing resource challenges, enhancing essential services, and supporting the broader water sector's efforts to develop and sustain critical water infrastructure.
+      </p>
+      <br/>
+      <p>
+      SWA reaffirms its commitment to providing innovative solutions that address water challenges while adhering to global best practices. The project aligns with SWA's strategic objectives of achieving integrated water resource management, ensuring the long-term sustainability of the sector, and enhancing the efficiency of Saudi Arabia's water infrastructure.
+      </p>
+      <br/>
+
+      `,
+      contentAr: `
+
+      <p>
+      وقّعت الهيئة السعودية للمياه وشركة المياه الوطنية اليوم (الاثنين) اتفاقية لتصميم وإنشاء وتشغيل وصيانة 16 محطة لتنقية المياه المستخرجة من الآبار في عدد من المحافظات والقرى والهجر بالقطاع الأوسط، بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبد الله بن إبراهيم العبد الكريم، وسعادة الرئيس التنفيذي لشركة المياه الوطنية الدكتور فؤاد بن أحمد آل الشيخ مبارك، حيث تستهدف الاتفاقية التي  وقعها عن الهيئة وكيل الرئيس لإدارة الأبحاث والتقنيات الواعدة للمياه المهندس طارق بن غسان الغفاري، ومثّل خلالها شركة المياه الوطنية النائب التنفيذي للمشاريع المهندس منصور بن محمد أبوثنين. تعزيز الأمن المائي وتوفير مصادر جديدة لمياه الشرب، وتطوير تقنيات تحلية المياه الجوفية الصديقة للبيئة بمعدلات كفاءة عالية، ومقابلة معدلات النمو المتزايد في الطلب بمحافظات القطاع الأوسط، بتوفير قدرات إنتاجية لا مركزية بكميات تتجاوز 18 ألف متر مكعب يوميًا، كما تهدف إلى تعظيم الاستفادة من الخبرات والقدرات الهندسية والفنية لكوادر الهيئة، وتطبيق أحدث التقنيات والابتكارات بالتعاون مع مصنّعي المعدات العالميين لضمان تحقيق أعلى مستويات الكفاءة التشغيلية والاستدامة.
+      </p>
+      <br/>
+      <p>
+      وتأتي الاتفاقية انطلاقًا من خبرات الهيئة في تصميم وإنشاء المحطات، وضمن جهودها في تطوير الحلول المستدامة لإدارة الموارد المائية. حيث صممت المحطات الجديدة بسعات إنتاجية متفاوتة، ما يسهم في توفير مياه شرب عالية الجودة لأكثر من 80,000 مستفيد في المنطقة.
+      </p>
+      <br/>
+      <p>
+      كما يشمل المشروع إنشاء مرافق متكاملة لمعالجة وتوزيع المياه، لضمان تحقيق أعلى مستويات الكفاءة والجودة. في خطوة مهمة نحو تحسين موثوقية الإمدادات المائية في المناطق التي تواجه تحديات في الموارد، وتعزيز مستوى الخدمات الأساسية، إضافةً إلى دعم جهود منظومة المياه في تطوير البنية التحتية المائية وضمان استدامتها.
+      </p>
+      <br/>
+      <p>
+      والتزام الهيئة بتوفير حلول مبتكرة تواكب التحديات المائية، وفق أفضل المعايير العالمية، بالاستفادة من قدراتها الهندسية والفنية، وضمن مستهدفاتها الاستراتيجية بتحقيق الإدارة المتكاملة للموارد المائية، وتعزيز استدامة القطاع في المملكة، ورفع كفاءة بنيته التحتية.
+      </p>
+      <br/>
+
+      `,
+    }
 
 
 
