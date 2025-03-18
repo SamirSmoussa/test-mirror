@@ -142,6 +142,10 @@ export class DgaComplaintComponent implements OnInit {
 
   minLength: number | null = null;
   maxLength: number | null = null;
+  selectValidation: any = null;
+  excaxt: any = null;
+  isNWC: boolean = false;
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
@@ -205,6 +209,7 @@ export class DgaComplaintComponent implements OnInit {
   navigateTo(link: ILink) {
     this.router.navigate([link.path], { fragment: link.fragment });
   }
+
   checkInquiry() {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
@@ -218,6 +223,7 @@ export class DgaComplaintComponent implements OnInit {
     }
     this.setMetaTags();
   }
+
   onFileChange(event: any, field: string) {
     if (event.addedFiles.length > 0) {
       const file = event.addedFiles[0];
@@ -227,6 +233,7 @@ export class DgaComplaintComponent implements OnInit {
       this.form.get(field)?.updateValueAndValidity();
     }
   }
+
   printFormDetails(): void {
     Object.keys(this.form.controls).forEach((controlName) => {
       const control = this.form.get(controlName);
@@ -234,12 +241,10 @@ export class DgaComplaintComponent implements OnInit {
     });
   }
 
-  // In onSubmit method, update the validation section:
   async onSubmit() {
     this.showLogo = true;
-    console.log("test load")
-    if (this.form.valid) {
 
+    if (this.form.valid) {
       this.isSending = true;
       const complaint: CreateComplaintDTO = {
         ...this.form.value,
@@ -260,11 +265,13 @@ export class DgaComplaintComponent implements OnInit {
             .pipe(
               finalize(() => {
                 this.isSending = false;
+                // Only hide loader if we're not proceeding to the next step
               })
             )
             .subscribe({
               next: (exists) => {
                 if (exists) {
+                  this.showLogo = false; // Hide loader when showing warning
                   this.sweetAlertService.warning(
                     this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
                     this.en === 'en'
@@ -278,7 +285,7 @@ export class DgaComplaintComponent implements OnInit {
                 this.proceedWithValidationAndAuth(complaint, authorityId);
               },
               error: (error) => {
-                this.showLogo = false;
+                this.showLogo = false; // Hide loader on error
                 this.isSending = false;
                 this.sweetAlertService.error(
                   this.en === 'en' ? 'Error' : 'خطأ',
@@ -294,7 +301,7 @@ export class DgaComplaintComponent implements OnInit {
           this.proceedWithValidationAndAuth(complaint, authorityId);
         }
       } catch (error: any) {
-        this.showLogo = false;
+        this.showLogo = false; // Hide loader on error
         this.isSending = false;
         this.sweetAlertService.error(
           this.en === 'en' ? 'Error' : 'خطأ',
@@ -304,12 +311,14 @@ export class DgaComplaintComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       }
+    } else {
+      this.showLogo = false; // Hide loader if form is invalid
     }
   }
 
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
-    // Check if it's National Water Company
-    this.showLogo = true;
+    // We don't set showLogo here since it should already be true from onSubmit
+
     if (authorityId === CompanyName.NWC) {
       this.complaintService
         .validateComplaint(
@@ -318,6 +327,7 @@ export class DgaComplaintComponent implements OnInit {
         )
         .pipe(
           finalize(() => {
+            // Only finalize isSending here, not showLogo yet
             this.isSending = false;
           })
         )
@@ -327,7 +337,7 @@ export class DgaComplaintComponent implements OnInit {
             this.proceedWithNafathAuthentication(complaint);
           },
           error: (error) => {
-            this.showLogo = false;
+            this.showLogo = false; // Hide loader on validation error
             console.log('Validation error:', error);
             this.handleValidationError(error);
           },
@@ -338,9 +348,9 @@ export class DgaComplaintComponent implements OnInit {
     }
   }
 
-  // Add these helper methods
   private proceedWithNafathAuthentication(complaint: CreateComplaintDTO) {
-    this.showLogo = true;
+    // Don't set showLogo here, it should already be true from the calling method
+
     this.nafathService
       .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
       .pipe(take(1))
@@ -348,31 +358,30 @@ export class DgaComplaintComponent implements OnInit {
         next: (status) => {
           switch (status) {
             case 'COMPLETED':
+              // Don't hide the loader yet as we're about to submit the request
               this.submitRequest(complaint);
               break;
             case 'CANCELLED':
-              this.showLogo = false;
+              this.showLogo = false; // Hide loader when authentication is canceled
               this.onAuthenticationCancelled();
               this.nafathService.showAuthenticationError(status);
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
-              this.showLogo = false;
+              this.showLogo = false; // Hide loader on authentication error
               this.nafathService.showAuthenticationError(status);
               break;
             default:
-              this.showLogo = false;
+              this.showLogo = false; // Hide loader for any other status
               break;
           }
         },
         error: (error) => {
-          this.showLogo = false;
+          this.showLogo = false; // Hide loader on error
           this.handleError(error);
         },
       });
-    this.showLogo = false;
-
   }
 
   private handleValidationError(error: any) {
@@ -434,15 +443,20 @@ export class DgaComplaintComponent implements OnInit {
 
   inquiryComplaint() {
     if (this.inquiryForm.invalid) return;
+
     this.isSending = true;
+    this.showLogo = true; // Set loader when starting
+
     let query = {
       ...this.inquiryForm.value,
     };
+
     this.complaintService
       .getById(query.id, query.beneficiaryId)
       .pipe(
         finalize(() => {
           this.isSending = false;
+          this.showLogo = false; // Always hide loader when finalized
         })
       )
       .subscribe({
@@ -457,19 +471,19 @@ export class DgaComplaintComponent implements OnInit {
             this.en === 'en'
               ? 'We couldn\'t find the complaint you\'re looking for. Please verify and try again.'
               : 'لم نتمكن من العثور على الشكوى التي تبحث عنها. يرجى التحقق والمحاولة مرة أخرى.',
-
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         },
       });
-
   }
+
   private submitRequest(complaint: CreateComplaintDTO) {
     this.complaintService
       .addComplaint(complaint)
       .pipe(
         finalize(() => {
           this.isSending = false;
+          this.showLogo = false; // Always hide loader when finalized
         })
       )
       .subscribe({
@@ -495,6 +509,7 @@ export class DgaComplaintComponent implements OnInit {
         },
       });
   }
+
   onReopen() {
     if (this.form.invalid) return;
     if (
@@ -503,58 +518,63 @@ export class DgaComplaintComponent implements OnInit {
       this.complaint?.canReOpen
     ) {
       this.isSending = true;
+      this.showLogo = true; // Set loader when starting the process
+
       const dto: ReopenComplaintDto = {
         id: this.complaint?.id,
         BeneficiaryId: this.complaint?.beneficiaryIdentityNumber,
       };
 
       // Nafath verification
-      this.showLogo = true;
       this.nafathService
         .startNafathAuthentication(this.complaint.beneficiaryIdentityNumber)
         .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.reOpenComplaint(dto);
-
-              console.log('1 ---');
-              this.showLogo = false;
-
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              this.isSending = false;
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
-              this.nafathService.showAuthenticationError(status);
-
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.isSending = false;
-              this.nafathService.showAuthenticationError(status);
-              console.log('3 ---');
-              break;
-
-            default:
-              this.showLogo = false;
-              this.isSending = false;
-              console.log('4 ---');
-              break;
+        .subscribe({
+          next: (status) => {
+            switch (status) {
+              case 'COMPLETED':
+                console.log('Nafath verification completed ---');
+                this.reOpenComplaint(dto);
+                // Don't hide loader here as we're proceeding to reopen
+                break;
+              case 'CANCELLED':
+                this.showLogo = false; // Hide loader on cancel
+                this.isSending = false;
+                console.log('2 ---');
+                this.onAuthenticationCancelled();
+                this.nafathService.showAuthenticationError(status);
+                break;
+              case 'EXPIRED':
+              case 'NOTFOUND':
+              case 'ERROR':
+                this.showLogo = false; // Hide loader on error states
+                this.isSending = false;
+                this.nafathService.showAuthenticationError(status);
+                console.log('3 ---');
+                break;
+              default:
+                this.showLogo = false; // Hide loader on unknown states
+                this.isSending = false;
+                console.log('4 ---');
+                break;
+            }
+          },
+          error: (error) => {
+            this.showLogo = false; // Hide loader on error
+            this.isSending = false;
+            this.handleError(error);
           }
         });
     }
   }
+
   reOpenComplaint(dto: ReopenComplaintDto) {
     this.complaintService
       .reOpenComplaint(dto)
       .pipe(
         finalize(() => {
           this.isSending = false;
+          this.showLogo = false; // Always hide loader when finalized
         })
       )
       .subscribe({
@@ -575,6 +595,7 @@ export class DgaComplaintComponent implements OnInit {
         },
       });
   }
+
   private handleError(error: any) {
     if (error.status === 401) {
       this.sweetAlertService.error(
@@ -682,6 +703,7 @@ export class DgaComplaintComponent implements OnInit {
       this.form.get('beneficiaryFirstName')?.setValue(sanitized);
     }
   }
+
   onLastNameInputChange(event: any) {
     const input = event.target as HTMLInputElement;
     const sanitized = input.value.replace(/[^a-zA-Z\s\u0600-\u06FF'-]/g, '');
@@ -690,11 +712,13 @@ export class DgaComplaintComponent implements OnInit {
       this.form.get('beneficiaryLasttName')?.setValue(sanitized);
     }
   }
+
   onNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryMobileNumber')?.setValue(input.value);
   }
+
   onIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
@@ -706,6 +730,7 @@ export class DgaComplaintComponent implements OnInit {
     input.value = input.value.replace(/[^0-9]/g, '');
     this.inquiryForm.get('id')?.setValue(input.value);
   }
+
   onQueryIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
@@ -721,7 +746,6 @@ export class DgaComplaintComponent implements OnInit {
   onAuthenticationCancelled() {
     // Handle cancelled authentication
     console.log('Authentication cancelled by user');
-
     // You can emit an event or call a parent component method here
   }
 
@@ -818,9 +842,7 @@ export class DgaComplaintComponent implements OnInit {
       return '';
     }
   }
-  selectValidation: any = null;
-  excaxt: any = null;
-  isNWC: boolean = false;
+
 
   whenChoiceNationalWaterCompany(value: any) {
     if (value == 1) {

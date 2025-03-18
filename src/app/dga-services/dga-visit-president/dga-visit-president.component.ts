@@ -292,6 +292,9 @@ export class DgaVisitComponent implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
+      // Set loading state at the beginning of submission process
+      this.showLogo = true;
+
       if (this.requestType == 'Suggestion') {
         this.form.get('requestType')?.patchValue('Suggestion');
       } else if (this.requestType == 'Complaint') {
@@ -313,26 +316,18 @@ export class DgaVisitComponent implements OnInit {
         this.form
           .get('complainRelatedAuthorityName')
           ?.patchValue('National Water Company');
-        // this.form
-        //   .get('complainRelatedAuthorityNameAr')
-        //   ?.patchValue('شركة المياه الوطنية');
       } else if (authorityId == '2') {
         this.form
           .get('complainRelatedAuthorityName')
           ?.patchValue('Marafiq Company');
-        // this.form
-        //   .get('complainRelatedAuthorityNameAr')
-        //   ?.patchValue('شركة مرافق');
       } else if (authorityId == '3') {
         this.form.get('complainRelatedAuthorityName')?.patchValue('Others');
       }
 
       if (this.meetingType == 'In-Person') {
         this.form.get('meetingType')?.patchValue('In-Person');
-        // this.form.get('meetingTypeAr')?.patchValue('حضوري');
       } else if (this.meetingType == 'Online') {
         this.form.get('meetingType')?.patchValue('Online');
-        // this.form.get('meetingTypeAr')?.patchValue('عبر الإنترنت');
       }
 
       this.form
@@ -344,52 +339,53 @@ export class DgaVisitComponent implements OnInit {
         ...this.form.value,
       };
 
-
       // Nafath verification
-      this.showLogo = true;
       this.nafathService
         .startNafathAuthentication(IdentityNumber)
         .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.submitRequest(visitPresidentRequest); // hide for testing
-              this.showLogo = false;
-
-              break;
-            case 'CANCELLED':
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
-              this.showLogo = false;
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              console.log("kjhgfghjk")
-              this.onAuthenticationFailure(status);
-              this.showLogo = false;
-              break;
-
-            default:
-              this.showLogo = false;
-              // this.onAuthenticationFailure(status);
-              console.log('4 ---');
-              break;
+        .subscribe({
+          next: (status) => {
+            switch (status) {
+              case 'COMPLETED':
+                console.log('Nafath verification completed ---');
+                this.submitRequest(visitPresidentRequest);
+                // Don't hide the loader here as we're proceeding to submit the request
+                break;
+              case 'CANCELLED':
+                console.log('2 ---');
+                this.showLogo = false; // Hide loader on cancellation
+                this.onAuthenticationCancelled();
+                break;
+              case 'EXPIRED':
+              case 'NOTFOUND':
+              case 'ERROR':
+                console.log("Authentication error:", status);
+                this.showLogo = false; // Hide loader on authentication error
+                this.onAuthenticationFailure(status);
+                break;
+              default:
+                this.showLogo = false; // Hide loader for unknown statuses
+                console.log('4 ---');
+                break;
+            }
+          },
+          error: (error) => {
+            this.showLogo = false; // Hide loader on error
+            console.error('Authentication error:', error);
+            this.handleError(error);
           }
         });
-
-      // this.resetForm(); // for testing
-
-      // this.showLogo = false;
+    } else {
+      // Form is invalid, mark fields as touched to show validation errors
+      this.markAsTouched();
     }
-    this.showLogo = false;
-
   }
 
+  // Fix for the submitRequest method
   private submitRequest(visitPresidentRequest: VisitPresidentRequest) {
-    this.visitPresidentService.addNewRequest(visitPresidentRequest).subscribe(
-      (response) => {
+    this.visitPresidentService.addNewRequest(visitPresidentRequest).subscribe({
+      next: (response) => {
+        this.showLogo = false; // Hide loader on success
         console.log('Request created successfully:', response);
         this.resetForm();
         this.sweetAlertService.successWithRating(
@@ -401,16 +397,19 @@ export class DgaVisitComponent implements OnInit {
             : `تم استلام طلب الزيارة رقم #R${response.requestNumber} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
         );
       },
-      (error) => {
+      error: (error) => {
+        this.showLogo = false; // Hide loader on error
         console.error('Error creating request:', error);
         this.handleError(error);
-        this.showLogo = false;
-
       }
-    );
+    });
   }
 
+  // Update handleError method to ensure loading state is cleaned up
   private handleError(error: any) {
+    // Ensure loader is hidden
+    this.showLogo = false;
+
     if (error.status === 401) {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Unauthorized' : 'غير مصرح',
@@ -430,6 +429,7 @@ export class DgaVisitComponent implements OnInit {
       );
     }
   }
+
 
   resetForm() {
     this.form.reset();
