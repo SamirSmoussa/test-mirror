@@ -178,9 +178,9 @@ export const routes: Routes = [
   { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
 
   // investment chances
-  { path: 'investment-chances', component:DgaInvestmentChancesComponent },
-  { path: 'localization-field', component:DgaLocalizationFieldComponent },
-  { path: 'localization-item/:id', component:DgalocalizationItemsComponent },
+  { path: 'investment-chances', component: DgaInvestmentChancesComponent },
+  { path: 'localization-field', component: DgaLocalizationFieldComponent },
+  { path: 'localization-item/:id', component: DgalocalizationItemsComponent },
 
   // satisfaction survey service
   { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
@@ -193,7 +193,8 @@ export const routes: Routes = [
   { path: 'event/:id', component: DgaEventPageComponent },
   { path: ':community/registration', component: DgaEventFormComponent },
 
-  { path: 'journey-swa', component: JourneySwaComponent },
+  // archive routes
+  // { path: 'journey-swa', component: JourneySwaComponent },
 
 
   // --------------------------------------------------------------------------------------------------------------
