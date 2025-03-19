@@ -52,7 +52,8 @@
     <!-- (!environment.production || service.id != 19) -->
 
     <ng-container *ngFor="let service of filterdService">
-      <app-dga-card-service [data]="service" [icon]="true" [desc]="true"></app-dga-card-service>
+      
+      <app-dga-card-service *ngIf="!(service.id == '25' && isProduction)" [data]="service" [icon]="true" [desc]="true"></app-dga-card-service>
     </ng-container>
   </div>
 </div>
