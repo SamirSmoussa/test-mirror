@@ -123,28 +123,21 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     this.loading = true;
     this.surveyService.verifySurveyToken(this.surveyToken).subscribe({
       next: (response) => {
-        if (response.isValid) {
+        if (response.isValid && response.referenceId) {
           this.referenceId = response.referenceId;
 
           // If the service type is already known, set it
           if (response.serviceType) {
             this.surveyForm.get('serviceType')?.setValue(response.serviceType);
           }
-        }
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Error verifying survey token:', error);
-
-        if (error.status === 400) {
-          // Check if expired or already completed
-          if (error.error?.message?.includes('expired')) {
+        } else {
+          // Handle invalid survey scenarios
+          if (response.isExpired) {
             this.surveyExpired = true;
-          } else if (error.error?.message?.includes('completed')) {
+          } else if (response.isCompleted) {
             this.surveyCompleted = true;
           }
         }
-
         this.loading = false;
       }
     });
