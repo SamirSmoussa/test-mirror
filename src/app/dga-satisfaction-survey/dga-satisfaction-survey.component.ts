@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { SatisfactionSurveyService } from '../_shared/_services/satisfaction-survey.service';
 import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
@@ -86,6 +86,10 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
       qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
       overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
+      qualityFeedback: ['', this.conditionalValidator(() => {
+        const qualityRating = this.surveyForm?.get('qualityRating')?.value;
+        return qualityRating >= 1 && qualityRating <= 3;
+      }, Validators.required)],
       feedback: ['']
     });
   }
@@ -102,6 +106,16 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       }
 
       this.verifySurveyToken();
+    });
+
+    this.surveyForm.get('qualityRating')?.valueChanges.subscribe(value => {
+      const qualityFeedbackControl = this.surveyForm.get('qualityFeedback');
+      if (value >= 1 && value <= 3) {
+        qualityFeedbackControl?.setValidators(Validators.required);
+      } else {
+        qualityFeedbackControl?.clearValidators();
+      }
+      qualityFeedbackControl?.updateValueAndValidity();
     });
   }
 
@@ -180,5 +194,14 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
         // You might want to add a toast/notification here for general errors
       }
     });
+  }
+
+  conditionalValidator(predicate: () => boolean, validator: ValidatorFn): ValidatorFn {
+    return (control: AbstractControl) => {
+      if (predicate()) {
+        return validator(control);
+      }
+      return null;
+    };
   }
 }
