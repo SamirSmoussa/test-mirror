@@ -8,6 +8,7 @@ export interface SatisfactionSurveyRequest {
     speedRating: number;
     qualityRating: number;
     overallRating: number;
+    qualityFeedback?: string; // Add this new field
     feedback?: string;
 }
 
