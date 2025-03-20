@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { SatisfactionSurveyService } from '../_shared/_services/satisfaction-survey.service';
 import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
@@ -82,12 +82,14 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     private location: Location
   ) {
     this.surveyForm = this.fb.group({
-      serviceType: [null, Validators.required],
-      speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      feedback: ['']
+      serviceType: [null, [Validators.required, Validators.pattern(/^[1-2]$/)]],
+      speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      qualityFeedback: ['', [Validators.maxLength(1000), this.noHtmlValidator(), this.noSqlInjectionValidator()]],
+      feedback: ['', [Validators.maxLength(1000), this.noHtmlValidator(), this.noSqlInjectionValidator()]]
     });
+
   }
 
   ngOnInit(): void {
@@ -103,6 +105,16 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
 
       this.verifySurveyToken();
     });
+
+    this.surveyForm.get('qualityRating')?.valueChanges.subscribe(value => {
+      const qualityFeedbackControl = this.surveyForm.get('qualityFeedback');
+      if (value >= 1 && value <= 3) {
+        qualityFeedbackControl?.setValidators(Validators.required);
+      } else {
+        qualityFeedbackControl?.clearValidators();
+      }
+      qualityFeedbackControl?.updateValueAndValidity();
+    });
   }
 
   verifySurveyToken(): void {
@@ -111,28 +123,21 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     this.loading = true;
     this.surveyService.verifySurveyToken(this.surveyToken).subscribe({
       next: (response) => {
-        if (response.isValid) {
+        if (response.isValid && response.referenceId) {
           this.referenceId = response.referenceId;
 
           // If the service type is already known, set it
           if (response.serviceType) {
             this.surveyForm.get('serviceType')?.setValue(response.serviceType);
           }
-        }
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Error verifying survey token:', error);
-
-        if (error.status === 400) {
-          // Check if expired or already completed
-          if (error.error?.message?.includes('expired')) {
+        } else {
+          // Handle invalid survey scenarios
+          if (response.isExpired) {
             this.surveyExpired = true;
-          } else if (error.error?.message?.includes('completed')) {
+          } else if (response.isCompleted) {
             this.surveyCompleted = true;
           }
         }
-
         this.loading = false;
       }
     });
@@ -181,4 +186,38 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       }
     });
   }
+
+  conditionalValidator(predicate: () => boolean, validator: ValidatorFn): ValidatorFn {
+    return (control: AbstractControl) => {
+      if (predicate()) {
+        return validator(control);
+      }
+      return null;
+    };
+  }
+
+  noHtmlValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+      if (!value) {
+        return null;
+      }
+      // Check for HTML tags
+      const htmlPattern = /<[^>]*>/;
+      return htmlPattern.test(value) ? { html: true } : null;
+    };
+  }
+
+  noSqlInjectionValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+      if (!value) {
+        return null;
+      }
+      // Check for common SQL injection patterns
+      const sqlPattern = /('|--|;|\/\*|\*\/|xp_|sp_|exec|UNION|SELECT|INSERT|UPDATE|DELETE|DROP|ALTER)/i;
+      return sqlPattern.test(value) ? { sqlInjection: true } : null;
+    };
+  }
+
 }
