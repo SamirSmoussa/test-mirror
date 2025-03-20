@@ -8,15 +8,19 @@ export interface SatisfactionSurveyRequest {
     speedRating: number;
     qualityRating: number;
     overallRating: number;
+    qualityFeedback?: string; // Add this new field
     feedback?: string;
 }
 
 export interface SurveyVerificationResponse {
     isValid: boolean;
-    referenceId: string;
+    isExpired?: boolean;
+    isCompleted?: boolean;
+    referenceId?: string;
     serviceType?: number;
-    expiryDate: string;
-}
+    expiryDate?: string;
+    message?: string;
+  }
 
 @Injectable({
     providedIn: 'root'
