@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
-import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { SatisfactionSurveyService } from '../_shared/_services/satisfaction-survey.service';
 import { DgaStarRatingComponent } from '../dga-star-rating/dga-star-rating.component';
@@ -82,16 +82,14 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     private location: Location
   ) {
     this.surveyForm = this.fb.group({
-      serviceType: [null, Validators.required],
-      speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5)]],
-      qualityFeedback: ['', this.conditionalValidator(() => {
-        const qualityRating = this.surveyForm?.get('qualityRating')?.value;
-        return qualityRating >= 1 && qualityRating <= 3;
-      }, Validators.required)],
-      feedback: ['']
+      serviceType: [null, [Validators.required, Validators.pattern(/^[1-2]$/)]],
+      speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      qualityRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      overallRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
+      qualityFeedback: ['', [Validators.maxLength(1000), this.noHtmlValidator(), this.noSqlInjectionValidator()]],
+      feedback: ['', [Validators.maxLength(1000), this.noHtmlValidator(), this.noSqlInjectionValidator()]]
     });
+
   }
 
   ngOnInit(): void {
@@ -204,4 +202,29 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       return null;
     };
   }
+
+  noHtmlValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+      if (!value) {
+        return null;
+      }
+      // Check for HTML tags
+      const htmlPattern = /<[^>]*>/;
+      return htmlPattern.test(value) ? { html: true } : null;
+    };
+  }
+
+  noSqlInjectionValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+      if (!value) {
+        return null;
+      }
+      // Check for common SQL injection patterns
+      const sqlPattern = /('|--|;|\/\*|\*\/|xp_|sp_|exec|UNION|SELECT|INSERT|UPDATE|DELETE|DROP|ALTER)/i;
+      return sqlPattern.test(value) ? { sqlInjection: true } : null;
+    };
+  }
+
 }
