@@ -29,7 +29,8 @@ export class AiDialogComponent implements AfterViewChecked {
   userPrompt = ''; // This will bind to our input field
   isLoading = false; // Controls loading state
   chatHistory: ChatMessage[] = [];
-  apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
+  // apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
+  apiEndpoint = 'https://swa-dga.atit.sa/api/chat'; 
   
   // Initialize userChat with empty arrays
   userChat: Chat = {
