@@ -1,3 +1,4 @@
+//dga-reports
 import { Component, OnInit } from '@angular/core';
 // import { FooterComponent } from '../footer/footer.component';
 import { Meta, Title } from '@angular/platform-browser';
@@ -11,13 +12,14 @@ import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-co
 import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
 import { DgaReportsCardComponent } from "../_shared/dga-components/dga-reports-card/dga-reports-card.component";
+import { AiDialogComponent } from "../_shared/dga-components/ai-dialog/ai-dialog.component";
 
 @Component({
   selector: 'app-dga-reports',
   templateUrl: './dga-reports.component.html',
   styleUrls: ['./dga-reports.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, SearchInputComponent, DgaReportsCardComponent, FormsModule, ReactiveFormsModule]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, SearchInputComponent, DgaReportsCardComponent, FormsModule, ReactiveFormsModule, AiDialogComponent]
 })
 export class DgaReportsComponent implements OnInit {
   en = $localize`:@@en:en`;
@@ -34,6 +36,10 @@ export class DgaReportsComponent implements OnInit {
   selectedCategory: string = 'All';
   hideAnnualReports = true;
   searchTerm: string = '';
+
+    // Dialog state
+    isAiDialogOpen = false;
+    currentReport: any = null;
 
   form = this.fb.group({
     search: [''],
@@ -529,6 +535,23 @@ export class DgaReportsComponent implements OnInit {
     en: 'Water Authority Reports',
     ar: 'تقارير قطاع المياه',
   };
+
+  handleAiDialogRequest(data: {report: any, event: MouseEvent}): void {
+    console.log("Received");
+    this.currentReport = data.report;
+    this.isAiDialogOpen = true;
+
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // Handle closing AI dialog
+  closeAiDialog(): void {
+    this.isAiDialogOpen = false;
+    this.currentReport = null;
+
+    document.body.style.overflow = 'auto';
+  }
+
   ngOnInit(): void {
     this.cardData.sort((a, b) => parseInt(b.date) - parseInt(a.date));
 
@@ -803,5 +826,11 @@ export class DgaReportsComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
+  }
+  ngOnDestroy(): void {
+    // Ensure scrolling is re-enabled when component is destroyed
+    if (this.isAiDialogOpen) {
+      document.body.style.overflow = 'auto';
+    }
   }
 }
