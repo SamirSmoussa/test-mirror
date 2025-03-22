@@ -30,7 +30,7 @@ export class AiDialogComponent implements AfterViewChecked {
   isLoading = false; // Controls loading state
   chatHistory: ChatMessage[] = [];
   // apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
-  apiEndpoint = 'https://swa-dga.atit.sa/api/chat'; 
+  apiEndpoint = 'https://tst.swa.gov.sa/api/chat'; 
   
   // Initialize userChat with empty arrays
   userChat: Chat = {
