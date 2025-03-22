@@ -10,6 +10,14 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     <div class="flex justify-between items-center p-4 border-b border-gray-200">
       <div class="flex items-center text-primary font-Text-M-Medium">
         <span class="text-Robin_Egg_Blue-Normal mr-2">✨</span> Nahla
+        <span class="mx-2 text-gray-400">|</span>
+        <span class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px]">      {{ 
+          currentReport?.description 
+            ? (currentReport.description.length > 240 
+                ? currentReport.description.substring(0, 240) + '...'
+                : currentReport.description) 
+            : '' 
+        }}</span>
       </div>
       <button (click)="closeDialog()"
         class="text-2xl text-gray-500 hover:bg-gray-100 w-8 h-8 flex items-center justify-center rounded-full">
@@ -18,11 +26,11 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     </div>
     
     <!-- Content -->
-    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow">
+    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow min-h-[400px]">
       <!-- Initial State (only show when no chat messages) -->
-      <div *ngIf="userChat.user.length === 0" class="flex flex-col items-center">
+      <div *ngIf="userChat.user.length === 0" class="flex flex-col items-center h-full justify-center">
         <!-- Green Orb -->
-        <div class="my-10">
+        <div class="mb-10">
           <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-Robin_Egg_Blue-Normal to-Bright_Navy_Blue-Normal shadow-lg relative">
             <!-- Light reflection effect -->
             <div class="absolute inset-0 rounded-full bg-white bg-opacity-30 filter blur-sm"

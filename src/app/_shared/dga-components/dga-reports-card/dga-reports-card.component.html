@@ -30,12 +30,12 @@
 
 
     <div class="flex items-center gap-2">
-      <button 
-        (click)="openAiDialog($event)"
-        class="flex items-center px-2 py-1 bg-white border border-Robin_Egg_Blue-Normal text-Robin_Egg_Blue-Normal rounded-full text-Text-XS-Medium hover:bg-Robin_Egg_Blue-light-DEFAULT transition-colors">
-        <span class="mr-1">✨</span>
-        <span>AI</span>
-      </button>
+      <button
+      (click)="openAiDialog($event)"
+     class="flex items-center px-2 py-1 bg-white border border-[var-(--dga-primary-btn-color-hover)] text-[var(--dga-primary-btn-color)] rounded-full text-Text-XS-Medium hover:bg-[#f0f9f6] hover:border-[var(--dga-primary-btn-color)] transition-all duration-300 group">
+     <span class="mr-1 text-lg transform transition-transform group-hover:rotate-12 group-hover:scale-110">✨</span>
+     <span class="transition-all group-hover:font-medium">AI</span>
+     </button>
       <p class="text-sm">{{news.date}}</p>
     </div>
     </div>

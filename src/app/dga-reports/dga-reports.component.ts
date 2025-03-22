@@ -542,12 +542,16 @@ export class DgaReportsComponent implements OnInit {
     console.log("Received");
     this.currentReport = data.report;
     this.isAiDialogOpen = true;
+
+    document.body.style.overflow = 'hidden';
   }
   
   // Handle closing AI dialog
   closeAiDialog(): void {
     this.isAiDialogOpen = false;
     this.currentReport = null;
+
+    document.body.style.overflow = 'auto';
   }
 
   ngOnInit(): void {
@@ -824,5 +828,11 @@ export class DgaReportsComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
+  }
+  ngOnDestroy(): void {
+    // Ensure scrolling is re-enabled when component is destroyed
+    if (this.isAiDialogOpen) {
+      document.body.style.overflow = 'auto';
+    }
   }
 }
