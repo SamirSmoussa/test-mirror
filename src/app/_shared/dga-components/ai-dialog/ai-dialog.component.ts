@@ -38,6 +38,9 @@ export class AiDialogComponent implements AfterViewChecked {
     model: []
   };
 
+    // Add a flag to track when we should scroll to bottom
+    private shouldScrollToBottom = false;
+
   ngOnChanges(changes: SimpleChanges): void {
     // Check if isOpen has changed and is now true
     if (changes['isOpen'] && changes['isOpen'].currentValue === true) {
@@ -62,7 +65,10 @@ export class AiDialogComponent implements AfterViewChecked {
   constructor(private http: HttpClient) {}
   
   ngAfterViewChecked() {
-    this.scrollToBottom();
+    if (this.shouldScrollToBottom) {
+      this.scrollToBottom();
+      this.shouldScrollToBottom = false;
+    }
   }
   
   scrollToBottom(): void {
@@ -147,6 +153,8 @@ export class AiDialogComponent implements AfterViewChecked {
     // Clear the input
     const sentPrompt = this.userPrompt;
     this.userPrompt = '';
+
+    this.shouldScrollToBottom = true;
     
     // Send API request
     this.http.post<any>(this.apiEndpoint, requestBody).subscribe({
@@ -160,8 +168,9 @@ export class AiDialogComponent implements AfterViewChecked {
         this.userChat.model.push(response.response);
         
         this.isLoading = false;
-        setTimeout(() => this.scrollToBottom(), 100);
-        console.log(response.response);
+        // setTimeout(() => this.scrollToBottom(), 100);
+        // console.log(response.response);
+        this.shouldScrollToBottom = true;
       },
       error: (error) => {
         console.error('API request failed:', error);
@@ -170,7 +179,8 @@ export class AiDialogComponent implements AfterViewChecked {
         this.userChat.model.push("Sorry, I couldn't process your request. Please try again later.");
         
         this.isLoading = false;
-        setTimeout(() => this.scrollToBottom(), 100);
+        // setTimeout(() => this.scrollToBottom(), 100);
+        this.shouldScrollToBottom = true;
       }
     });
   }
