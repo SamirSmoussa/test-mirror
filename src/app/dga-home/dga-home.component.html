@@ -1,5 +1,5 @@
 <!-- Home Video Section -->
-<!-- <div id="home" class="relative h-[65vh]">
+<div id="home" class="relative h-[65vh]">
   <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
@@ -41,18 +41,16 @@
       </video>
     </ng-container>
   </div>
-</div> -->
+</div>
 
 <!-- no event now -->
-<!-- <app-event-popup></app-event-popup> -->
+<app-event-popup></app-event-popup>
 
-<!-- founding day  -->
-<section class="relative h-[500px] sm:h-[550px] lg:h-[500px] w-full bg-[#F4EADA] overflow-hidden">
-  <!-- Content Container -->
+<!-- founding art day  -->
+<!-- <section class="relative h-[500px] sm:h-[550px] lg:h-[500px] w-full bg-[#F4EADA] overflow-hidden">
   <div
     class="flex flex-col gap-4 sm:gap-6 lg:gap-8 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 py-5 lg:py-10 relative z-30"
     [ngClass]="en == 'en' ? 'items-end' : 'items-start'">
-    <!-- Title -->
     <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
       class="font-extrabold text-xl sm:text-2xl lg:text-[30px] leading-tight sm:max-w-[600px] lg:max-w-[700px]"
       [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
@@ -62,7 +60,6 @@
       }}
     </h2>
 
-    <!-- Description -->
     <p data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
       class="text-sm sm:text-base lg:text-lg max-w-full sm:max-w-[600px] lg:max-w-[700px] leading-relaxed"
       [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
@@ -75,7 +72,6 @@
       }}
     </p>
 
-    <!-- Button with hover effect -->
     <a routerLink="/journey-swa">
       <button class="inline-flex px-6 py-3 bg-[#6B4E45] text-white rounded-lg
                      hover:bg-[#8B6B62] transition-colors duration-300
@@ -85,7 +81,6 @@
     </a>
   </div>
 
-  <!-- Background Image -->
   <div data-aos="fade-right" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute z-20
 left-[-50px] sm:left-[-100px]
 bottom-[-100px]  lg:bottom-[-300px]
@@ -110,7 +105,7 @@ transition-transform duration-500 ease-out">
 
 
 
-</section>
+</section> -->
 
 
 <!-- About SWA Section -->
@@ -128,7 +123,7 @@ transition-transform duration-500 ease-out">
             </h2>
             <a [routerLink]="['/', 'about-us']">
               <app-dga-button [color]="
-                  'border-[1px] border-black hover:text-white hover:bg-[var(--dga-black-btn-color)]'
+                  'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
                 " [icon]="
                   en == 'en'
                     ? 'fa-solid fa-arrow-right'
@@ -180,7 +175,7 @@ transition-transform duration-500 ease-out">
       </h2>
       <a [routerLink]="['/', 'news']">
         <app-dga-button [color]="
-            'border-[1px] border-black hover:text-white hover:bg-[var(--dga-black-btn-color)]'
+            'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
           " [icon]="
             language == 'en'
               ? 'fa-solid fa-arrow-right'

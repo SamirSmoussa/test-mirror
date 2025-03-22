@@ -1,0 +1,126 @@
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { DgaBreadcrumbComponent } from '../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { DgaSuggestionsComponent } from '../_shared/dga-components/dga-suggestions/dga-suggestions.component';
+import { ServiceBoxDetailComponent } from '../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { SkeletonComponent } from '../skeleton/skeleton.component';
+import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { EServicesService } from '../_shared/EServices.service';
+import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+
+@Component({
+  selector: 'app-dga-coop-training',
+  standalone: true,
+  imports: [CommonModule, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent],
+  templateUrl: './dga-coop-training.component.html',
+  styleUrl: './dga-coop-training.component.scss'
+})
+export class DgaCoopTrainingComponent {
+
+  language: string = $localize`:@@en:en`;
+  isBrowser: boolean;
+  showLogo: boolean = true;
+  serviceData: any
+
+
+
+  // Start Meta Data
+  description: ILocalizedItem = {
+    en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه، والاستعلام عن حالة الطلب ومتابعة تفاصيله بكل سهولة.'
+  };
+
+  keywords: ILocalizedItem = {
+    en: 'Co-op training, water sector internship, practical skills development, student training program, professional mentorship, industry experience',
+    ar: 'التدريب التعاوني، التدريب الداخلي في قطاع المياه، تطوير المهارات العملية، برنامج تدريب الطلاب، الإرشاد المهني، الخبرة في الصناعة'
+  };
+
+  // End Meta Data
+
+
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Services', ar: 'الخدمات الإلكترونية' },
+      link: { path: '/services' },
+    },
+  ];
+
+  pageName: ILocalizedItem = {
+    en: 'Cooperative Training Request',
+    ar: 'طلب تدريب تعاوني',
+  };
+
+
+  required = [
+    {
+      en: 'Must be a Saudi national (male/female)',
+      ar: 'أن يكون المتقدم سعودي/ سعودية الجنسية'
+    },
+    {
+      en: 'Must have a minimum GPA of 3.75 out of 5 or 2.75 out of 4 in Bachelor\'s degree, with priority given to candidates with higher GPAs',
+      ar: 'أن لا يقل المعدل عن 3.75 من 5 أو 2.75 من 4 في درجة البكالوريوس وتمنح الأولوية للمرشحين ذوي المعدلات العالية'
+    },
+    {
+      en: 'Must complete the entire training period',
+      ar: 'يجب على المتقدم إتمام فترة التدريب كاملة'
+    },
+    {
+      en: 'University must require practical training as a graduation requirement',
+      ar: 'اشتراط الجامعة التدريب العملي كمتطلب للتخرج'
+    }
+  ];
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private metaService: MetaTagsService,
+    private eService: EServicesService,
+
+
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+  ngOnInit(): void {
+    this.loadInitialData()
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.language
+    );
+  }
+
+  loadInitialData() {
+    console.log('loadInitialData')
+    this.eService.getEservice().subscribe((data: any) => {
+      this.serviceData = data.filter((service: any) => service.id === '19')[0];
+      this.serviceData.durationAr = '5 أيام'
+      this.serviceData.duration = '5 days'
+      this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه، والاستعلام عن حالة الطلب ومتابعة تفاصيله بكل سهولة.'
+      this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
+      console.log(this.serviceData);
+      this.showLogo = false
+    });
+  }
+
+
+  tabs = [
+    { titleAr: 'المتطلبات والضوابط', titleEn: 'Required Information', isActive: true, value: "required-information" },
+  ];
+
+
+  // Method to handle tab change
+  currentTab = 0;
+  // Method to handle tab change
+  changeTab(index: number) {
+    this.tabs.forEach((tab, i) => {
+      tab.isActive = i === index; // Set active tab
+      this.currentTab = index;
+    });
+  }
+
+}

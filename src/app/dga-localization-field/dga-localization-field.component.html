@@ -1,0 +1,120 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+ 
+    <div  class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+        <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
+  
+          <div class="content-center">
+            <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == "en" ? "Definition" : 'تعريف ' }}
+            </h3>
+            <app-content>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+
+                    <p class="dga-text-title-desc">
+                        {{
+                        en == "en"
+                        ? "Localization is the process of developing local capabilities, potentials and infrastructure in the Kingdom of Saudi Arabia so that the product can be manufactured in the Kingdom, in addition to contributing to localization through Investing in: Local assets- Localizing goods and services - Localizing workers"
+                        : 
+        "التوطين هو عملية تطوير القدرات والإمكانات والبنية التحتية المحلية في المملكة العربية السعودية بحيث يمكن تصنيع المنتج في المملكة، بالإضافة إلى المساهمة في التوطين من خلال الاستثمار في : الأصول المحلية - توطين السلع والخدمات - عمال التوطين" 
+        
+        
+                        }}
+                      </p>
+        
+                </div>
+
+            </app-content>
+
+
+
+
+
+        </div>
+  
+        </div>
+      </div>
+    </div>
+  
+
+
+    <br>
+
+
+<div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
+data-aos-easing="ease-in-out">
+  <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+  class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+  {{ en == "en" ? "Opportunities" : 'الفرص ' }}
+</h3>
+<div>
+<div class="self-stretch" style="position: relative"  id="swiper-section">
+
+
+
+
+
+
+  <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="30" pagination="true"
+  autoplay-delay="4000" loadPrevNext="true" autoplay-disable-on-interaction="false" pagination-clickable="true"
+  [navigation]="false" [breakpoints]="{
+    '600': { slidesPerView: 1, spaceBetween: 0},
+    '768': { slidesPerView: 2, spaceBetween: 20 , speed : 500},
+    '1025': { slidesPerView: 3, spaceBetween: 20 , speed : 2000}
+  }" [autoplay]="{ pauseOnMouseEnter: true , pauseOnTouch : true }" [allowTouchMove]="true">
+  <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1 py-4 h-auto">
+    <div class="mb-16 h-full">
+      <div 
+      class=" mb-4 mx-[10px] p-3 flex flex-col gap-6 rounded-2xl border-2  border-gray-100  bg-white hover:scale-[1.01] transition-all ease-in-out duration-300  object-cover dga-shadow-sm ">
+    
+    
+    
+      <!-- img -->
+      <div>
+        <img [src]="item.img" alt="card image" loading="lazy"
+          class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-scale-down rounded-md " />
+      </div>
+    
+      <!-- title -->
+      <div class="flex flex-col gap-2 text-[#161b26] flex-1">
+        <h1 class="text-md font-bold" > {{item.title.en}}</h1>
+    
+        <p  class="text-sm mt-4">{{item.title.ar}}</p>
+      </div>
+    
+      <div  class="mt-2 flex justify-between items-center">
+    
+        <a [routerLink]="['/localization-item', item.id]">
+          <app-dga-button [title]="en == 'en' ? 'Opportunity details' : 'تفاصيل الفرصة '"
+            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+    
+        </a>
+    
+    
+      </div>
+    
+    </div>
+    </div>
+  </swiper-slide>
+</swiper-container>
+
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div>
+    
+
+
+
+  
+  </app-dga-page-container>

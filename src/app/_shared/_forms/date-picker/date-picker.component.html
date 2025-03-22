@@ -1,0 +1,200 @@
+<!-- date-picker.component.html -->
+<div class="relative w-full">
+  <!-- Label -->
+  <label [for]="label" class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+    <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
+    {{ label }}
+  </label>
+
+  <!-- Date Input Field -->
+  <div
+    class="relative border border-gray-300 rounded overflow-hidden transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300 "
+    [ngClass]="{
+    ' border-[#b52218] focus:border-gray-300': control.touched && control.invalid
+  }">
+    <input type="text" [value]="displayValue" readonly (click)="toggleCalendar()" [placeholder]="placeholder"
+      class="w-full h-10 px-3 py-2 text-gray-700 outline-none border-none appearance-none focus:outline-none"
+      [class.text-right]="isRtl" [attr.required]="isRequired ? true : null" />
+
+    <button type="button" (click)="toggleCalendar()"
+      class="absolute end-0 inset-y-0 flex items-center px-4 text-gray-600 bg-[#F3F4F6]">
+      <img src="../../../../assets/images/dga-icons/date.svg" alt="date-picker" width="20" height="20">
+    </button>
+    <span class="border_dga absolute"></span>
+  </div>
+
+  <!-- Calendar Dropdown -->
+  @if (calendarVisible) {
+  <div class="absolute z-10 mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 p-2"
+    [class.right-0]="isRtl">
+
+
+
+    <!-- Year View -->
+    @if (viewMode === 'year') {
+    <div>
+      <!-- Year Navigation -->
+      <div class="flex items-center justify-between mb-2">
+        <button type="button" (click)="en === 'ar' ? nextYearRange() : prevYearRange()"
+          class="p-1 rounded-full hover:bg-gray-100" [ngClass]="isRtl ? 'rotate-180' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="text-sm font-medium text-gray-700">
+          {{ yearRangeStart }} - {{ yearRangeStart + 11 }}
+        </div>
+
+        <button type="button" (click)="en === 'ar' ? prevYearRange() : nextYearRange()"
+          class="p-1 rounded-full hover:bg-gray-100" [ngClass]="isRtl ? 'rotate-180' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Years Grid -->
+      <div class="grid grid-cols-3 gap-2">
+        @for (year of yearsList; track $index) {
+        <button (click)="selectYear(year)" class="w-full py-2 text-sm rounded focus:outline-none" [class]="
+                  year === displayedMonth.getFullYear() ? ' text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]' :
+                  'text-gray-700 hover:bg-gray-100 active:bg-gray-200'
+                " type="button">
+          {{ year }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Month View -->
+    @if (viewMode === 'month') {
+    <div>
+      <!-- Month Selection Header -->
+      <div class="flex items-center justify-between mb-2">
+        <button type="button" (click)="en === 'ar' ? nextYear() : prevYear()" class="p-1 rounded-full hover:bg-gray-100"
+          [ngClass]="isRtl ? 'rotate-180' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="text-sm font-medium text-gray-700">
+          <button type="button" (click)="switchToYearView()" class="focus:outline-none hover:underline">
+            {{ displayedMonth.getFullYear() }}
+          </button>
+        </div>
+
+        <button type="button" (click)="en === 'ar' ? prevYear() : nextYear()" class="p-1 rounded-full hover:bg-gray-100"
+          [ngClass]="isRtl ? 'rotate-180' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Months Grid -->
+      <div class="grid grid-cols-3 gap-2">
+        @for (monthIndex of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; track monthIndex) {
+        <button (click)="selectMonth(monthIndex)" class="w-full py-2 text-sm rounded focus:outline-none" [class]="
+                  monthIndex === displayedMonth.getMonth() ? 'text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]' :
+                  'text-gray-700 hover:bg-gray-100 active:bg-gray-200'
+                " type="button">
+          {{ isRtl ? getMonthNameAr(monthIndex) : getMonthShortName(monthIndex) }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Day View -->
+    @if (viewMode === 'day') {
+    <div>
+      <!-- Calendar Header -->
+      <div class="flex items-center justify-between mb-2">
+
+        <div class="flex items-center gap-2 text-sm font-medium text-gray-700">
+          <button type="button" (click)="switchToMonthView()" class="focus:outline-none hover:underline">
+            {{ currentMonthName }}
+          </button>
+          <button type="button" (click)="switchToYearView()" class="ml-1 focus:outline-none hover:underline">
+            {{ displayedMonth.getFullYear() }}
+          </button>
+        </div>
+
+
+        <!-- arrow -->
+        <div class="flex items-center gap-2">
+          <button type="button" (click)="prevMonth()" class="p-1 rounded-full hover:bg-gray-100"
+            [ngClass]="isRtl ? 'rotate-180' : ''">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" (click)="nextMonth()" class="p-1 rounded-full hover:bg-gray-100"
+            [ngClass]="isRtl ? 'rotate-180' : ''">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Weekdays header -->
+      <div class="grid grid-cols-7 gap-1 my-2">
+        @for (day of displayWeekdays; track $index) {
+        <div class="text-center text-xs font-medium text-gray-500 py-1">
+          {{ day }}
+        </div>
+        }
+      </div>
+
+      <!-- Calendar days -->
+      <div class="grid grid-cols-7 gap-1">
+        @for (date of calendarDays; track $index) {
+        <div class="flex justify-center items-center">
+          <button (click)="selectDate(date)" [disabled]="isDisabled(date)"
+            class="w-8 h-8 flex items-center justify-center text-sm rounded-full focus:outline-none" [class]="
+                isSelectedDate(date) ? 'text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]' :
+                isToday(date) ? 'border-2 border-[var(--dga-primary-btn-color)] text-[var(--dga-primary-btn-color)] hover:bg-[#DFF6E7] active:bg-[#B8EACB]' :
+                !isCurrentMonth(date) ? 'text-gray-400 hover:bg-gray-100' :
+                ' hover:bg-gray-100 active:bg-gray-200'
+              " [class.cursor-not-allowed]="isDisabled(date)" [class.opacity-40]="isDisabled(date)" type="button">
+            {{ date.getDate() }}
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Today button -->
+    <div class="mt-3 border-t pt-2 flex justify-start">
+      <button type="button" (click)="selectToday()" [disabled]="isDisabled(today)"
+        class="text-xs text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] p-2 rounded focus:outline-none transition-colors duration-200">
+        {{ isRtl ? 'تاريخ اليوم' : 'Today Date' }}
+      </button>
+    </div>
+  </div>
+  }
+
+
+  <div class="w-full flex gap-1 flex-wrap">
+    <!-- Error messages section -->
+    <div *ngIf="control.touched && control.invalid  " class="text-[#b52218] text-[12px] mt-1">
+      <div class="error-message">
+        <!-- {{ getErrorMessage(error.key, error.value) }} -->
+        {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -49,7 +49,7 @@ import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loa
     ReactiveFormsModule,
     SkeletonCardComponent,
     DgaCardServiceComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -69,7 +69,7 @@ export class DgaServicesComponent implements OnInit {
   isSmallScreen = false;
   isBrowser?: boolean;
   showLogo = true;
-
+  isProduction: boolean = environment.production;
   isBodyOverlapped: boolean = true;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -194,6 +194,18 @@ export class DgaServicesComponent implements OnInit {
             beneficiaries: ['Individual'],
             icon: '../../assets/images/dga-icons/calc.svg',
             slug: 'request-saudi-water-quality-index',
+          },
+
+          {
+            id: '270',
+            serviceTitle: 'Co-op Training Program',
+            serviceTitleAr: 'برنامج التدريب التعاوني',
+            serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+            serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه، والاستعلام عن حالة الطلب ومتابعة تفاصيله بكل سهولة.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/dga-icons/droplet.svg',
+            slug: 'request-coop-training-program',
           }
         )
       }

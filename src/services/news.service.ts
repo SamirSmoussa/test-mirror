@@ -3294,33 +3294,32 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       date: this.en === 'ar' ? '14 يناير 2025' : 'January 14, 2025',
       readTime: this.en === 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
       content: `
-        <p>
-          The Saudi Water Authority is participating in the 4th Hajj Conference and Exhibition, organized by the Ministry of Hajj and Umrah, running until January 16, 2025, in Jeddah. The participation aims to highlight the efforts of the water sector, foster collaboration with stakeholders involved in Hajj, and exchange best practices and expertise to deliver world-class services that meet the needs of pilgrims and Umrah performers in a sustainable and innovative environment.
-        </p>
-        <br/>
-        <p>
-          Through its participation, the Authority showcases its water management efforts during Hajj and its role in implementing smart technologies to optimize water consumption and enhance efficiency in the holy sites. It also presents its initiatives in innovation, sustainability, and environmentally friendly solutions to ensure the comfort of pilgrims, enabling them to perform their rituals with ease and peace of mind.
-        </p>
-        <br/>
-        <p>
-          Visitors to the Authority's pavilion at the accompanying exhibition will have the opportunity to explore its key future projects and innovative solutions in water resource management, emphasizing its pivotal role in achieving the objectives of Saudi Vision 2030 to enhance the experience of pilgrims and Umrah performers.
-        </p>
-      `,
+      <p>
+        The Saudi Water Authority is participating in the 4th Hajj Conference and Exhibition, organized by the Ministry of Hajj and Umrah, running until January 16, 2025, in Jeddah. The participation aims to highlight the efforts of the water sector, foster collaboration with stakeholders involved in Hajj, and exchange best practices and expertise to deliver world-class services that meet the needs of pilgrims and Umrah performers in a sustainable and innovative environment.
+      </p>
+      <br/>
+      <p>
+        Through its participation, the Authority showcases its water management efforts during Hajj and its role in implementing smart technologies to optimize water consumption and enhance efficiency in the holy sites. It also presents its initiatives in innovation, sustainability, and environmentally friendly solutions to ensure the comfort of pilgrims, enabling them to perform their rituals with ease and peace of mind.
+      </p>
+      <br/>
+      <p>
+        Visitors to the Authority's pavilion at the accompanying exhibition will have the opportunity to explore its key future projects and innovative solutions in water resource management, emphasizing its pivotal role in achieving the objectives of Saudi Vision 2030 to enhance the experience of pilgrims and Umrah performers.
+      </p>
+    `,
       contentAr: `
-        <p>
-          تشارك الهيئة السعودية للمياه في مؤتمر ومعرض الحج بنسخته الرابعة، والذي تنظمه وزارة الحج والعمرة ويستمر حتى 16 يناير 2025م بمدينة جدة، حيث تهدف المشاركة إلى استعراض جهود منظومة المياه وتعزيز التعاون مع الجهات المعنية بالحج وتبادل أفضل الممارسات والخبرات، لتقديم خدمات ذات جودة عالمية تلبي احتياجات الحجاج والمعتمرين في بيئة مستدامة ومبتكرة.
-        </p>
-        <br/>
-        <p>
-          وتستعرض "الهيئة" عبر مشاركتها أعمال منظومة المياه في الحج، ودورها في توفير تقنيات ذكية لإدارة استهلاك المياه وتحسين كفاءتها في المشاعر المقدسة، بالإضافة إلى استعراض مبادراتها المتعلقة بالابتكار والاستدامة والحلول الصديقة للبيئة لراحة ضيوف الرحمن وأداء مناسك الحج والعمرة بكل يسر وطمأنينة.
-        </p>
-        <br/>
-        <p>
-          كما تتيح الهيئة للزوار عبر جناحها في المعرض المصاحب فرصة لاستكشاف أبرز مشاريعها المستقبلية وحلولها المبتكرة في إدارة الموارد المائية، ودورها المحوري في تحقيق مستهدفات رؤية السعودية 2030 لتعزيز تجربة ضيوف الرحمن.
-        </p>
-      `
-    },
-    {
+      <p>
+        تشارك الهيئة السعودية للمياه في مؤتمر ومعرض الحج بنسخته الرابعة، والذي تنظمه وزارة الحج والعمرة ويستمر حتى 16 يناير 2025م بمدينة جدة، حيث تهدف المشاركة إلى استعراض جهود منظومة المياه وتعزيز التعاون مع الجهات المعنية بالحج وتبادل أفضل الممارسات والخبرات، لتقديم خدمات ذات جودة عالمية تلبي احتياجات الحجاج والمعتمرين في بيئة مستدامة ومبتكرة.
+      </p>
+      <br/>
+      <p>
+        وتستعرض "الهيئة" عبر مشاركتها أعمال منظومة المياه في الحج، ودورها في توفير تقنيات ذكية لإدارة استهلاك المياه وتحسين كفاءتها في المشاعر المقدسة، بالإضافة إلى استعراض مبادراتها المتعلقة بالابتكار والاستدامة والحلول الصديقة للبيئة لراحة ضيوف الرحمن وأداء مناسك الحج والعمرة بكل يسر وطمأنينة.
+      </p>
+      <br/>
+      <p>
+        كما تتيح الهيئة للزوار عبر جناحها في المعرض المصاحب فرصة لاستكشاف أبرز مشاريعها المستقبلية وحلولها المبتكرة في إدارة الموارد المائية، ودورها المحوري في تحقيق مستهدفات رؤية السعودية 2030 لتعزيز تجربة ضيوف الرحمن.
+      </p>
+    `
+    }, {
       id: 53,
       shortTitle: "Water Sector Concludes Participation in 4th Future Minerals Forum",
       shortTitleAr: "\"منظومة المياه\" تختتم مشاركتها في مؤتمر التعدين الدولي",
@@ -3333,55 +3332,55 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       date: this.en === 'ar' ? '16 يناير 2025' : 'January 16, 2025',
       readTime: this.en === 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
       content: `
-        <p>
-          The water sector, represented by the Saudi Water Authority, concluded its participation as a strategic partner in the 4th Future Minerals Forum under the theme "Creating Impact." The conference, organized by the Ministry of Industry and Mineral Resources, was held at the King Abdulaziz International Conference Center in Riyadh from January 13 to 16, 2025.
-        </p>
-        <br/>
-        <p>
-          This participation aligns with the water sector's efforts to enhance integration between the water and mining sectors and highlight its role in achieving water resource sustainability and supporting industrial operations. It marks a strategic step to emphasize the importance of water as a key resource driving sustainable economic development in line with the aspirations of Saudi Vision 2030.
-        </p>
-        <br/>
-        <p>
-          During the conference and accompanying exhibition, the water sector showcased the vital role of water supplies in supporting the mining sector, highlighting water's importance across all stages of mining operations. Efforts to develop sustainable brine management were presented as an emerging economic opportunity. These efforts include the application of zero-liquid-discharge (ZLD) technology, which aims to minimize water loss and utilize valuable minerals and elements in brine, contributing to resource sustainability and increased economic value.
-        </p>
-        <br/>
-        <p>
-          The water sector participated in a panel discussion titled: "Sustainable Water Management Strategy and Its Positive Impact on the Mining Industry." The discussion explored promising investment opportunities in brine mining, maximizing its potential through ZLD technology, promoting circular economy principles, reusing treated water for the mining sector, and fostering partnerships between the water and mining sectors.
-        </p>
-        <br/>
-        <p>
-          This participation reflects the water sector's commitment to maximizing the benefits of treated water and reusing it to support mining industries, reducing the depletion of natural resources, and achieving greater operational efficiency. It aligns with circular economy principles, minimizing waste, and reusing resources in innovative and sustainable ways. The initiative highlights the Kingdom's commitment to adopting advanced solutions that integrate key sectors, reinforcing Saudi Arabia's position as a global hub for innovation and sustainability.
-        </p>
-        <br/>
-        <p>
-          The water sector places significant emphasis on strategic partnerships with the mining industry to support sustainable development goals and foster technological innovation in water management. It is dedicated to providing innovative solutions that meet the needs of the mining sector, continuously improving environmental impact while promoting integration between various sectors to achieve long-term economic and environmental sustainability.
-        </p>
-      `,
+      <p>
+        The water sector, represented by the Saudi Water Authority, concluded its participation as a strategic partner in the 4th Future Minerals Forum under the theme "Creating Impact." The conference, organized by the Ministry of Industry and Mineral Resources, was held at the King Abdulaziz International Conference Center in Riyadh from January 13 to 16, 2025.
+      </p>
+      <br/>
+      <p>
+        This participation aligns with the water sector's efforts to enhance integration between the water and mining sectors and highlight its role in achieving water resource sustainability and supporting industrial operations. It marks a strategic step to emphasize the importance of water as a key resource driving sustainable economic development in line with the aspirations of Saudi Vision 2030.
+      </p>
+      <br/>
+      <p>
+        During the conference and accompanying exhibition, the water sector showcased the vital role of water supplies in supporting the mining sector, highlighting water's importance across all stages of mining operations. Efforts to develop sustainable brine management were presented as an emerging economic opportunity. These efforts include the application of zero-liquid-discharge (ZLD) technology, which aims to minimize water loss and utilize valuable minerals and elements in brine, contributing to resource sustainability and increased economic value.
+      </p>
+      <br/>
+      <p>
+        The water sector participated in a panel discussion titled: "Sustainable Water Management Strategy and Its Positive Impact on the Mining Industry." The discussion explored promising investment opportunities in brine mining, maximizing its potential through ZLD technology, promoting circular economy principles, reusing treated water for the mining sector, and fostering partnerships between the water and mining sectors.
+      </p>
+      <br/>
+      <p>
+        This participation reflects the water sector's commitment to maximizing the benefits of treated water and reusing it to support mining industries, reducing the depletion of natural resources, and achieving greater operational efficiency. It aligns with circular economy principles, minimizing waste, and reusing resources in innovative and sustainable ways. The initiative highlights the Kingdom's commitment to adopting advanced solutions that integrate key sectors, reinforcing Saudi Arabia's position as a global hub for innovation and sustainability.
+      </p>
+      <br/>
+      <p>
+        The water sector places significant emphasis on strategic partnerships with the mining industry to support sustainable development goals and foster technological innovation in water management. It is dedicated to providing innovative solutions that meet the needs of the mining sector, continuously improving environmental impact while promoting integration between various sectors to achieve long-term economic and environmental sustainability.
+      </p>
+    `,
       contentAr: `
-        <p>
-          اختتمت منظومة المياه، ممثلة بالهيئة السعودية للمياه، مشاركتها في مؤتمر التعدين الدولي بنسخته الرابعة، كشريك استراتيجي، تحت شعار "تحقيق الأثر"، في مدينة الرياض، خلال الفترة من 13 إلى 16 يناير 2025م، بتنظيم وزارة الصناعة والثروة المعدنية بمركز الملك عبدالعزيز الدولي للمؤتمرات.
-        </p>
-        <br/>
-        <p>
-          تأتي هذه المشاركة، ضمن جهود منظومة المياه لتعزيز التكامل بين قطاعي المياه والتعدين، واستعراض دورها في تحقيق استدامة الموارد المائية، ودعم العمليات الصناعية، حيث تُعد هذه المشاركة خطوةً استراتيجيةً لتسليط الضوء على دور المياه كمورد أساسي، يدعم التنمية الاقتصادية المستدامة في المملكة، بما يتماشى مع تطلعات رؤية السعودية 2030.
-        </p>
-        <br/>
-        <p>
-          واستعرضت منظومة المياه خلال المؤتمر والمعرض المصاحب، أهمية إمدادات المياه في دعم قطاع التعدين، باعتبارها عنصرًا حيويًا في جميع مراحل العمليات التعدينية، وجهودها في تطوير الإدارة المستدامة لمياه الرجيع الملحي، التي تمثل فرصةً اقتصاديةً واعدة، وتشمل هذه الجهود تطبيق تقنية "صفر رجيع ملحي"، التي تهدف إلى تقليل الفاقد المائي، واستثمار المعادن والعناصر القيمة الموجودة في المياه المالحة، بما يسهم في تعزيز استدامة الموارد وزيادة القيمة الاقتصادية.
-        </p>
-        <br/>
-        <p>
-          وشاركت منظومة المياه بجلسة حوارية بعنوان: "استراتيجية ادارة المياه المستدامة والاثر الايجابي على صناعة التعدين"، والتي ناقشت فيها الفرص الاستثمارية الواعدة في تعدين مياه الرجيع الملحي، وتعظيم الاستفادة منها، باستخدام تقنية صفر رجيع ملحي، وتعزيز مبادئ الاقتصاد الدائري، بالإضافة إلى إعادة استخدام المياه المعالجة لقطاع التعدين، وشراكات دعم التعدين في قطاع المياه.
-        </p>
-        <br/>
-        <p>
-          وتعكس هذه المشاركة التزام منظومة المياه بتعظيم الاستفادة من المياه المعالجة، وإعادة استخدامها لدعم الصناعات التعدينية، بما يسهم في تقليل استنزاف الموارد الطبيعية، وتحقيق كفاءة أعلى في العمليات، بما يتماشى مع مبادئ الاقتصاد الدائري، وتقليل الهدر، وإعادة استخدام الموارد بشكل مبتكر ومستدام، وتعكس التزام المملكة بتبني حلول متقدمة، تحقق التكامل بين القطاعات الحيوية، وتعزز مكانتها كوجهة عالمية للابتكار والاستدامة.
-        </p>
-        <br/>
-        <p>
-          يذكر أن منظومة المياه، تعطي أهمية بالغة للشراكات الاستراتيجية مع قطاع التعدين؛ لدعم تحقيق أهداف التنمية المستدامة، وتعزيز الابتكار التقني في مجال إدارة المياه، كما تحرص على تقديم حلول مبتكرة، تلبي احتياجات قطاع التعدين، واستمرارية تحسن الأثر البيئي، مع التركيز على التكامل بين القطاعات المختلفة لتحقيق استدامة اقتصادية وبيئية على المدى الطويل.
-        </p>
-      `
+      <p>
+        اختتمت منظومة المياه، ممثلة بالهيئة السعودية للمياه، مشاركتها في مؤتمر التعدين الدولي بنسخته الرابعة، كشريك استراتيجي، تحت شعار "تحقيق الأثر"، في مدينة الرياض، خلال الفترة من 13 إلى 16 يناير 2025م، بتنظيم وزارة الصناعة والثروة المعدنية بمركز الملك عبدالعزيز الدولي للمؤتمرات.
+      </p>
+      <br/>
+      <p>
+        تأتي هذه المشاركة، ضمن جهود منظومة المياه لتعزيز التكامل بين قطاعي المياه والتعدين، واستعراض دورها في تحقيق استدامة الموارد المائية، ودعم العمليات الصناعية، حيث تُعد هذه المشاركة خطوةً استراتيجيةً لتسليط الضوء على دور المياه كمورد أساسي، يدعم التنمية الاقتصادية المستدامة في المملكة، بما يتماشى مع تطلعات رؤية السعودية 2030.
+      </p>
+      <br/>
+      <p>
+        واستعرضت منظومة المياه خلال المؤتمر والمعرض المصاحب، أهمية إمدادات المياه في دعم قطاع التعدين، باعتبارها عنصرًا حيويًا في جميع مراحل العمليات التعدينية، وجهودها في تطوير الإدارة المستدامة لمياه الرجيع الملحي، التي تمثل فرصةً اقتصاديةً واعدة، وتشمل هذه الجهود تطبيق تقنية "صفر رجيع ملحي"، التي تهدف إلى تقليل الفاقد المائي، واستثمار المعادن والعناصر القيمة الموجودة في المياه المالحة، بما يسهم في تعزيز استدامة الموارد وزيادة القيمة الاقتصادية.
+      </p>
+      <br/>
+      <p>
+        وشاركت منظومة المياه بجلسة حوارية بعنوان: "استراتيجية ادارة المياه المستدامة والاثر الايجابي على صناعة التعدين"، والتي ناقشت فيها الفرص الاستثمارية الواعدة في تعدين مياه الرجيع الملحي، وتعظيم الاستفادة منها، باستخدام تقنية صفر رجيع ملحي، وتعزيز مبادئ الاقتصاد الدائري، بالإضافة إلى إعادة استخدام المياه المعالجة لقطاع التعدين، وشراكات دعم التعدين في قطاع المياه.
+      </p>
+      <br/>
+      <p>
+        وتعكس هذه المشاركة التزام منظومة المياه بتعظيم الاستفادة من المياه المعالجة، وإعادة استخدامها لدعم الصناعات التعدينية، بما يسهم في تقليل استنزاف الموارد الطبيعية، وتحقيق كفاءة أعلى في العمليات، بما يتماشى مع مبادئ الاقتصاد الدائري، وتقليل الهدر، وإعادة استخدام الموارد بشكل مبتكر ومستدام، وتعكس التزام المملكة بتبني حلول متقدمة، تحقق التكامل بين القطاعات الحيوية، وتعزز مكانتها كوجهة عالمية للابتكار والاستدامة.
+      </p>
+      <br/>
+      <p>
+        يذكر أن منظومة المياه، تعطي أهمية بالغة للشراكات الاستراتيجية مع قطاع التعدين؛ لدعم تحقيق أهداف التنمية المستدامة، وتعزيز الابتكار التقني في مجال إدارة المياه، كما تحرص على تقديم حلول مبتكرة، تلبي احتياجات قطاع التعدين، واستمرارية تحسن الأثر البيئي، مع التركيز على التكامل بين القطاعات المختلفة لتحقيق استدامة اقتصادية وبيئية على المدى الطويل.
+      </p>
+    `
     },
     {
       id: 54,
@@ -3643,9 +3642,107 @@ The Saudi Water Authority has stressed that all entities involved in water servi
       `,
     }
 
+    , {
+      id: 57,
+      shortTitle: 'SWA President Extends Congratulations to Leadership and People of Saudi Arabia on Advent of Ramadan',
+      shortTitleAr: 'رئيس الهيئة السعودية للمياه يهنئ القيادة والشعب السعودي بحلول شهر رمضان المبارك',
+      title: 'SWA President Extends Congratulations to Leadership and People of Saudi Arabia on Advent of Ramadan',
+      titleAr: 'رئيس الهيئة السعودية للمياه يهنئ القيادة والشعب السعودي بحلول شهر رمضان المبارك',
+      imageUrl: '../../assets/images/news/news-57.webp',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'February 28, 2025',
+      date: this.en == 'ar' ? '28 فبراير, 2025' : 'February 28, 2025',
+      readTime: this.en == 'ar' ? '2 دقائق للقراءة' : '2 mins Read Time',
+      contentImageUrl: "../../assets/images/news/news-57.webp",
+      content: `
+
+  <p>
+  His Excellency the President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, extended his heartfelt congratulations to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and His Royal Highness Crown Prince and Prime Minister, Prince Mohammed bin Salman bin Abdulaziz Al Saud, on the occasion of the blessed month of Ramadan. H.E. prayed to Allah the Almighty to bless the leadership with good health and well-being and to grant the Kingdom continued progress and prosperity.
+  </p>
+  <br/>
+  <p>
+  H.E. also extended his Ramadan greetings to the Saudi people, as well as to the Arab and Islamic nations, wishing that this blessed month brings goodness, mercy, security, and peace to all. He prayed that Allah accepts the fasting, prayers, and good deeds of all, and continues to bestow security and stability upon the Kingdom under its leadership.
+  </p>
+  <br/>
+
+  `,
+      contentAr: `
+
+  <p>
+  رفع معالي رئيس الهيئة السعودية للمياه؛ المهندس عبدالله بن إبراهيم العبدالكريم، أسمى آيات التهاني والتبريكات إلى مقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود، وسمو ولي العهد رئيس مجلس الوزراء صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز آل سعود –حفظهما الله–؛ بمناسبة حلول شهر رمضان المبارك، سائلاً الله العلي القدير أن يعيد هذا الشهر الفضيل على قيادتنا الرشيدة بموفور الصحة والعافية، وعلى وطننا الغالي بالمزيد من التقدم والازدهار.
+  </p>
+  <br/>
+  <p>
+  كما هنأ معاليه الشعب السعودي الكريم، والأمتين العربية والإسلامية، بحلول شهر رمضان المبارك، داعياً الله -عز وجل- أن يجعله شهر خير ورحمة وأمن وأمان، وأن يتقبل من الجميع صيامهم وقيامهم وصالح أعمالهم، وأن يديم على بلادنا نعمة الأمن والاستقرار تحت ظل قيادتنا الحكيمة.
+  </p>
+  <br/>
+
+  `,
+    }
 
 
+    ,
+    {
+      id: 58,
+      shortTitle: 'SWA, NWC Sign Agreement to Establish and Operate 16 Water Treatment Plants',
+      shortTitleAr: 'الهيئة السعودية للمياه و"المياه الوطنية" توقّعان اتفاقية لإنشاء وتشغيل 16 محطة تنقية',
+      title: 'SWA, NWC Sign Agreement to Establish and Operate 16 Water Treatment Plants to Strengthen Water Resources in the Central Sector',
+      titleAr: 'الهيئة السعودية للمياه و"المياه الوطنية" توقّعان اتفاقية لإنشاء وتشغيل 16 محطة تنقية لتعزيز الموارد المائية في القطاع الأوسط',
+      imageUrl: '../../assets/images/news/news-58.webp',
+      location: this.en === 'ar' ? 'الرياض - المملكة العربية السعودية' : 'Riyadh, Saudi Arabia',
+      dateEn: 'March 17, 2025',
+      date: this.en == 'ar' ? '17 مارس, 2025' : 'March 17, 2025',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: "../../assets/images/news/news-58.webp",
+      content: `
 
+      <p>
+      The Saudi Water Authority (SWA) and the National Water Company (NWC) signed an agreement today (Monday) for the design, construction, operation, and maintenance of 16 water treatment plants to purify groundwater extracted from wells in several governorates, villages, and remote areas within the central sector.
+      </p>
+      <br/>
+      <p>
+      The agreement was signed in the presence of His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority, and His Excellency Dr. Fouad bin Ahmed Al Sheikh Mubarak, CEO of the National Water Company. Representing SWA, Eng. Tariq bin Ghassan Al-Ghafari, Vice President for Emerging Water Research and Technologies, signed the agreement, while NWC was represented by Eng. Mansour bin Mohammed Abu Thnin, Executive Vice President of Projects.
+      </p>
+      <br/>
+      <p>
+      The agreement aims to enhance water security, provide new drinking water sources, and develop environmentally friendly groundwater desalination technologies with high efficiency. It also seeks to meet the growing water demand in the central sector by delivering decentralized production capacities exceeding 18,000 cubic meters per day. Additionally, it will leverage the engineering and technical expertise of SWA's teams and integrate cutting-edge technologies and innovations in collaboration with global equipment manufacturers to ensure optimal operational efficiency and sustainability.
+      </p>
+      <br/>
+      <p>
+      This agreement builds on SWA's extensive expertise in designing and constructing water treatment plants and is part of its efforts to develop sustainable water resource management solutions. The newly designed plants will have varying production capacities, providing high-quality drinking water to over 80,000 beneficiaries in the region.
+      </p>
+      <br/>
+      <p>
+      The project also includes the establishment of integrated water treatment and distribution facilities to ensure the highest levels of efficiency and quality. This initiative represents a significant step toward improving the reliability of water supply in regions facing resource challenges, enhancing essential services, and supporting the broader water sector's efforts to develop and sustain critical water infrastructure.
+      </p>
+      <br/>
+      <p>
+      SWA reaffirms its commitment to providing innovative solutions that address water challenges while adhering to global best practices. The project aligns with SWA's strategic objectives of achieving integrated water resource management, ensuring the long-term sustainability of the sector, and enhancing the efficiency of Saudi Arabia's water infrastructure.
+      </p>
+      <br/>
+
+      `,
+      contentAr: `
+
+      <p>
+      وقّعت الهيئة السعودية للمياه وشركة المياه الوطنية اليوم (الاثنين) اتفاقية لتصميم وإنشاء وتشغيل وصيانة 16 محطة لتنقية المياه المستخرجة من الآبار في عدد من المحافظات والقرى والهجر بالقطاع الأوسط، بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبد الله بن إبراهيم العبد الكريم، وسعادة الرئيس التنفيذي لشركة المياه الوطنية الدكتور فؤاد بن أحمد آل الشيخ مبارك، حيث تستهدف الاتفاقية التي  وقعها عن الهيئة وكيل الرئيس لإدارة الأبحاث والتقنيات الواعدة للمياه المهندس طارق بن غسان الغفاري، ومثّل خلالها شركة المياه الوطنية النائب التنفيذي للمشاريع المهندس منصور بن محمد أبوثنين. تعزيز الأمن المائي وتوفير مصادر جديدة لمياه الشرب، وتطوير تقنيات تحلية المياه الجوفية الصديقة للبيئة بمعدلات كفاءة عالية، ومقابلة معدلات النمو المتزايد في الطلب بمحافظات القطاع الأوسط، بتوفير قدرات إنتاجية لا مركزية بكميات تتجاوز 18 ألف متر مكعب يوميًا، كما تهدف إلى تعظيم الاستفادة من الخبرات والقدرات الهندسية والفنية لكوادر الهيئة، وتطبيق أحدث التقنيات والابتكارات بالتعاون مع مصنّعي المعدات العالميين لضمان تحقيق أعلى مستويات الكفاءة التشغيلية والاستدامة.
+      </p>
+      <br/>
+      <p>
+      وتأتي الاتفاقية انطلاقًا من خبرات الهيئة في تصميم وإنشاء المحطات، وضمن جهودها في تطوير الحلول المستدامة لإدارة الموارد المائية. حيث صممت المحطات الجديدة بسعات إنتاجية متفاوتة، ما يسهم في توفير مياه شرب عالية الجودة لأكثر من 80,000 مستفيد في المنطقة.
+      </p>
+      <br/>
+      <p>
+      كما يشمل المشروع إنشاء مرافق متكاملة لمعالجة وتوزيع المياه، لضمان تحقيق أعلى مستويات الكفاءة والجودة. في خطوة مهمة نحو تحسين موثوقية الإمدادات المائية في المناطق التي تواجه تحديات في الموارد، وتعزيز مستوى الخدمات الأساسية، إضافةً إلى دعم جهود منظومة المياه في تطوير البنية التحتية المائية وضمان استدامتها.
+      </p>
+      <br/>
+      <p>
+      والتزام الهيئة بتوفير حلول مبتكرة تواكب التحديات المائية، وفق أفضل المعايير العالمية، بالاستفادة من قدراتها الهندسية والفنية، وضمن مستهدفاتها الاستراتيجية بتحقيق الإدارة المتكاملة للموارد المائية، وتعزيز استدامة القطاع في المملكة، ورفع كفاءة بنيته التحتية.
+      </p>
+      <br/>
+
+      `,
+    }
 
 
 

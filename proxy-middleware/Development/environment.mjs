@@ -1,0 +1,11 @@
+// environment.mjs
+export default {
+  production: true,
+  staging: false,
+  apiUrl: 'https://e-services-swa-api.atit.sa',
+  //url: 'https://altswa.atit.sa',
+  url: 'https://tst-dga.swa.gov.sa',
+
+  tarasulUrl: 'https://tarasul2.swcc.gov.sa/ECM7/api/Integration/GetDocumentStatus',
+  tarasulKey: '1OnyrjfJgqyYPc2Vz5KzLB4y9WjhhGmYBb6+n0RoX+8='
+};

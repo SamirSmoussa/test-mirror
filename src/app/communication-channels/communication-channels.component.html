@@ -13,14 +13,13 @@
             <img [src]="item.icon" [alt]="item.title[language]" class="w-[35px] h-[35px]" />
 
             <!-- Title -->
-            <h1
-              class="text-center text-[var(--dga-green-text-color)] text-base md:text-lg font-bold leading-4 md:leading-7">
+            <h1 class="text-center  text-base md:text-lg font-bold leading-4 md:leading-7">
               {{ item.title[language] }}
             </h1>
 
             <!-- Content -->
             <a heef="" *ngIf="item.content"
-              class="text-center text-[15px] md:text-[18px] font-medium leading-7 hover:underline hover:text-[var(--dga-green-text-color)] "
+              class="text-center text-[15px] md:text-[18px] font-medium leading-7 hover:underline link-DGA "
               [class.cursor-pointer]="item.action" (click)="
                 item.action &&
                   performAction(item.action, item.content[language])

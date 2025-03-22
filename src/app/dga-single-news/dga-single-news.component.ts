@@ -110,6 +110,7 @@ export class DgaSingleNewsComponent {
     }
   }
 
+
   getImageUrl(): string {
     const domain = environment.url
 
