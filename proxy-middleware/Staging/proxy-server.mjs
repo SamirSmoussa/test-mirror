@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "url";
 import axios from 'axios';
 import { startScheduler } from './jobs/jobs.mjs';
 import cors from 'cors';
-import ReportsController from './Controllers/ReportsController.mjs';
+// import ReportsController from './Controllers/ReportsController.mjs';
 import { getGeminiResponse } from './Gemini/gemini-helper.mjs';
 
 let SitemapCrawler;
@@ -161,7 +161,7 @@ const run = async () => {
  }));
   server.use(compression());
   server.use(cookieParser());
-  server.use(ReportsController);
+  // server.use(ReportsController);
 
   // Route for robots.txt
   server.get('/robots.txt', (req, res) => {
