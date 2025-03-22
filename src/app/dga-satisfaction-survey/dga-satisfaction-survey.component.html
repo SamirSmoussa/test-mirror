@@ -1,0 +1,120 @@
+<div *ngIf="loading">
+  <app-dga-loader></app-dga-loader>
+</div>
+
+<div *ngIf="!loading && surveyExpired" class="flex flex-col items-center justify-center p-8 mx-auto my-12 max-w-2xl">
+  <div class="text-center">
+    <i class="fa-solid fa-clock-rotate-left text-red-500 text-6xl mb-4"></i>
+    <h2 class="text-2xl font-bold mb-2">{{ en == 'en' ? 'Survey Expired' : 'انتهت صلاحية الاستبيان' }}</h2>
+    <p class="text-gray-600">
+      {{ en == 'en' ? 'This satisfaction survey has expired. Surveys are only valid for 24 hours after they are sent.' :
+      'انتهت صلاحية استبيان الرضا هذا. الاستبيانات صالحة لمدة 24 ساعة فقط بعد إرسالها.' }}
+    </p>
+  </div>
+</div>
+
+<div *ngIf="!loading && surveyCompleted" class="flex flex-col items-center justify-center p-8 mx-auto my-12 max-w-2xl">
+  <div class="text-center">
+    <i class="fa-solid fa-circle-check text-green-500 text-6xl mb-4"></i>
+    <h2 class="text-2xl font-bold mb-2">{{ en == 'en' ? 'Thank You!' : 'شكراً لك!' }}</h2>
+    <p class="text-gray-600">
+      {{ en == 'en' ? 'Your feedback has been submitted successfully. We appreciate your time and input.'
+      : 'تم تقديم ملاحظاتك بنجاح. نقدر وقتك ومساهمتك.' }}
+    </p>
+  </div>
+</div>
+
+
+<app-dga-page-container *ngIf="!loading && !surveyExpired && !surveyCompleted" [previousRoutes]="previousRoutes"
+  [pageName]="pageName" [language]="language" [isBodyOverlapped]="true">
+
+  <form [formGroup]="surveyForm" (ngSubmit)="submitSurvey()">
+    <div class="px-5 md:px-12 my-6">
+      <h4
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{ en == "en" ? "Satisfaction Survey" : "استبيان رضا العملاء" }}
+      </h4>
+
+      <div class="mb-4 mt-8">
+        <p class="text-gray-700 mb-2">
+          {{ en == "en" ? "Reference ID: " : "رقم المرجع: " }} <span class="font-bold">{{referenceId}}</span>
+        </p>
+        <p class="text-gray-700">
+          {{ en == "en" ? "Please take a moment to share your feedback about our services. "+
+          "Your opinion matters to us and helps us improve." :
+          "يرجى أخذ لحظة لمشاركة آرائك حول خدماتنا. رأيك مهم بالنسبة لنا ويساعدنا على التحسين." }}
+        </p>
+      </div>
+
+      <div class="my-6 grid grid-cols-1 gap-y-8">
+        <!-- Service Type -->
+        <div class="mb-4">
+          <p class="text-gray-700 mb-2">
+            {{ en == "en" ? "Service Type: " : "نوع الخدمة: " }}
+            <span class="font-bold">
+              {{ getServiceTypeLabel(surveyForm.get('serviceType')?.value) }}
+            </span>
+          </p>
+        </div>
+
+        <!-- Speed Rating -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            {{ en == 'en' ? 'How satisfied are you with the speed of service delivery?'
+            : 'ما مدى رضاك عن سرعة تقديم الخدمة؟' }}
+            <span class="text-red-500">*</span>
+          </label>
+          <app-dga-star-rating formControlName="speedRating"></app-dga-star-rating>
+        </div>
+
+        <!-- Quality Rating -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            {{ en == 'en' ? 'How satisfied are you with the quality of service response?'
+            : 'ما مدى رضاك عن جودة الاستجابة للخدمة؟' }}
+            <span class="text-red-500">*</span>
+          </label>
+          <app-dga-star-rating formControlName="qualityRating"></app-dga-star-rating>
+        </div>
+
+        <div class="space-y-2"
+          *ngIf="surveyForm.get('qualityRating')?.value >= 1 && surveyForm.get('qualityRating')?.value <= 3">
+          <app-text-input-modern-2 formControlName="qualityFeedback" [type]="'textarea'" [rows]="3"
+            [label]="en == 'en' ? 'State the reason' : 'اذكر السبب'"
+            [placeholder]="en == 'en' ? 'State the reason:' : 'اذكر السبب'" [isRequired]="true">
+          </app-text-input-modern-2>
+        </div>
+
+        <!-- Overall Rating -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            {{ en == 'en' ? 'How satisfied are you with the overall service provided?'
+            : 'ما مدى رضاك العام عن الخدمة المقدمة؟' }}
+            <span class="text-red-500">*</span>
+          </label>
+          <app-dga-star-rating formControlName="overallRating"></app-dga-star-rating>
+        </div>
+
+        <!-- Feedback -->
+        <div>
+          <app-text-input-modern-2 formControlName="feedback" [type]="'textarea'" [rows]="4"
+            [label]="en == 'en' ? 'Please share any suggestions or comments to improve the quality of service' : 'يرجى مشاركتنا أي اقتراحات أو ملاحظات لتحسين جودة الخدمة؟'"
+            [placeholder]="en == 'en' ? 'Your feedback (optional)' : 'ملاحظاتك (اختياري)'">
+          </app-text-input-modern-2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Section -->
+    <div class="px-5 md:px-12 mt-4">
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="surveyForm.invalid || isSubmitting"
+        class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
+        <span *ngIf="isSubmitting">
+          <i class="fa fa-spinner fa-spin mr-2"></i>
+        </span>
+        {{ en == "en" ? "Submit Feedback" : "إرسال الملاحظات" }}
+      </button>
+    </div>
+  </form>
+</app-dga-page-container>

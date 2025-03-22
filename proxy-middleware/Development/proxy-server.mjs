@@ -1,4 +1,4 @@
-// import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 import cookieParser from "cookie-parser";
 import express from "express";
@@ -8,6 +8,7 @@ import axios from 'axios';
 import { startScheduler } from './jobs/jobs.mjs';
 import cors from 'cors';
 import ReportsController from './Controllers/ReportsController.mjs';
+import { getGeminiResponse } from './Gemini/gemini-helper.mjs';
 
 let SitemapCrawler;
 let environment;
@@ -385,6 +386,105 @@ const run = async () => {
   server.get("/api/get-reports", async (req, res) => { 
 
     console.log(await axios.get(`${environment.url}/en/api/server/get-reports`));
+});
+
+server.post("/api/chat", async (req, res) => {
+  try {
+    const { prompt, url, history } = req.body;
+    
+    if (!prompt) {
+      return res.status(400).json({ error: 'Prompt is required' });
+    }
+
+    // If URL is provided, we need to handle file download and upload
+    let fileData = null;
+    let tempFilePath = null;
+    
+    if (url) {
+      try {
+        // Download file from URL with specific headers for PDF
+        const response = await axios({
+          method: 'get',
+          url: url,
+          responseType: 'arraybuffer',
+          headers: {
+            'Accept': 'application/pdf',
+            'Content-Type': 'application/pdf'
+          }
+        });
+
+        // Ensure we received a PDF
+        const mimeType = response.headers['content-type'];
+        if (!mimeType || !mimeType.includes('pdf')) {
+          throw new Error('Downloaded file is not a PDF');
+        }
+
+        // Create temp directory and file path with .pdf extension
+        const tempDir = path.join(__dirname, 'temp');
+        tempFilePath = path.join(tempDir, `file-${Date.now()}.pdf`);
+        
+        // Ensure temp directory exists using fs.promises
+        await fs.promises.mkdir(tempDir, { recursive: true });
+        
+        // Write the PDF file using fs.promises
+        await fs.promises.writeFile(tempFilePath, Buffer.from(response.data));
+        
+        // Verify file was created and has content using fs.promises
+        const stats = await fs.promises.stat(tempFilePath);
+        if (stats.size === 0) {
+          throw new Error('Downloaded PDF is empty');
+        }
+
+        console.log(`PDF downloaded successfully to ${tempFilePath}`);
+        console.log(`File size: ${stats.size} bytes`);
+
+        fileData = {
+          path: tempFilePath,
+          mimeType: 'application/pdf'
+        };
+      } catch (error) {
+        // Clean up temp file if it exists
+        if (tempFilePath) {
+          try {
+            await fs.promises.unlink(tempFilePath);
+          } catch (cleanupError) {
+            console.error('Error cleaning up temporary file:', cleanupError);
+          }
+        }
+        console.error('Error downloading or processing PDF:', error);
+        return res.status(400).json({ 
+          error: 'Failed to process PDF URL',
+          details: error.message 
+        });
+      }
+    }
+
+    // Get response from Gemini
+    const response = await getGeminiResponse(prompt, fileData, history);
+    
+    // Clean up temporary file if it exists
+    if (tempFilePath) {
+      try {
+        await fs.promises.unlink(tempFilePath);
+        // Try to cleanup temp directory if empty
+        const tempDir = path.join(__dirname, 'temp');
+        const remainingFiles = await fs.promises.readdir(tempDir);
+        if (remainingFiles.length === 0) {
+          await fs.promises.rmdir(tempDir);
+        }
+      } catch (error) {
+        console.error('Error cleaning up temporary file:', error);
+      }
+    }
+
+    res.json(response);
+  } catch (error) {
+    console.error('Error in chat endpoint:', error);
+    res.status(500).json({ 
+      error: 'Internal server error',
+      details: error.message 
+    });
+  }
 });
 
   // Middleware to update 'lang2' cookie based on the current route

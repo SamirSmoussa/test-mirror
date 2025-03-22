@@ -49,7 +49,7 @@ import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loa
     ReactiveFormsModule,
     SkeletonCardComponent,
     DgaCardServiceComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -69,7 +69,7 @@ export class DgaServicesComponent implements OnInit {
   isSmallScreen = false;
   isBrowser?: boolean;
   showLogo = true;
-
+  isProduction: boolean = environment.production;
   isBodyOverlapped: boolean = true;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
