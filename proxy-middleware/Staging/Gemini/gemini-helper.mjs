@@ -6,7 +6,10 @@ import {
   } from "@google/generative-ai";
   import { GoogleAIFileManager } from "@google/generative-ai/server";
   
-  const apiKey = "AIzaSyBtCrhkgxf1dVdDUmrVKh29PLukI1oo0RM";
+  //Azim
+  // const apiKey = "AIzaSyBtCrhkgxf1dVdDUmrVKh29PLukI1oo0RM";
+  //Arabic Technologies
+  const apiKey = "AIzaSyDUvrVibNPv8cKE95qgNfzGs07v4l39TMg";
   const genAI = new GoogleGenerativeAI(apiKey);
   const fileManager = new GoogleAIFileManager(apiKey);
   

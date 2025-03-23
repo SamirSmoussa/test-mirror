@@ -9,7 +9,7 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     <!-- Header -->
     <div class="flex justify-between items-center p-4 border-b border-gray-200">
       <div class="flex items-center text-primary font-Text-M-Medium">
-        <span class="text-Robin_Egg_Blue-Normal mr-2">✨</span> Nahla
+        <span class="text-Robin_Egg_Blue-Normal mr-2">✨</span>{{ en == "ar" ? 'نهلة' : 'Nahla'}}
         <span class="mx-2 text-gray-400">|</span>
         <span class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px]">      {{ 
           currentReport?.description 
@@ -26,7 +26,7 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     </div>
     
     <!-- Content -->
-    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow min-h-[400px]">
+    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow min-h-[400px] max-h-[400px]">
       <!-- Initial State (only show when no chat messages) -->
       <div *ngIf="userChat.user.length === 0" class="flex flex-col items-center h-full justify-center">
         <!-- Green Orb -->
@@ -40,7 +40,7 @@ class="fixed inset-0 z-50 flex items-center justify-center"
         </div>
         <!-- Question Text -->
         <div class="text-center text-gray-500 text-desktop-Subtitle2 mb-10">
-          What do you want to know<br> about the Report?
+          {{ en == "ar" ? 'ماذا تريد أن تعرف عن التقرير؟' : 'What do you want to know about the Report?'}}
         </div>
       </div>
 
@@ -68,12 +68,14 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     <div class="w-full mt-auto">
       <div class="relative p-4">
         <input type="text"
-          placeholder="Ask me anything..."
+          [placeholder]="en == 'ar' ? 'أي شيء تريد سؤالي عنه؟' : 'Ask me anything...?'"
           [(ngModel)]="userPrompt"
           (keyup.enter)="sendApiRequest()"
           class="w-full p-3 border border-gray-300 rounded-lg text-Text-M-Reqular focus:ring-1 focus:ring-Bright_Navy_Blue-Normal focus:border-Bright_Navy_Blue-Normal">
         <!-- Loading indicator (shows only when isLoading is true) -->
-        <div *ngIf="isLoading" class="absolute right-12 top-1/2 transform -translate-y-1/2">
+        <div *ngIf="isLoading" 
+        [ngClass]="{'right-12': en != 'ar', 'left-12': en == 'ar'}" 
+        class="absolute top-1/2 transform -translate-y-1/2">
           <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-Robin_Egg_Blue-Normal"></div>
         </div>
       </div>

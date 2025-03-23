@@ -25,6 +25,7 @@ export class AiDialogComponent implements AfterViewChecked {
   @Input() currentReport: any = null;
   @Output() close = new EventEmitter<void>();
   @ViewChild('chatContainer') chatContainer?: ElementRef;
+  en = $localize`:@@en:en`
   
   userPrompt = ''; // This will bind to our input field
   isLoading = false; // Controls loading state
