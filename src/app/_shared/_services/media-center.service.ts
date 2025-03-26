@@ -1,5 +1,5 @@
 import { Observable, of } from 'rxjs';
-import { NewsService, NewsItem } from './../../../services/news.service';
+import { NewsService, NewsItem } from '../../features/news/services/news.service';
 import { Injectable } from '@angular/core';
 import { ILocalizedItem } from '../_models/ILocalizedItem.interface';
 
@@ -257,7 +257,7 @@ export class MediaCenterService {
       ...this._news,
       ...this._videos,
     ]);
-   
+
     // Filter by mediaType if provided
     if (filterObject.mediaType) {
       filteredMedia = filteredMedia.filter(

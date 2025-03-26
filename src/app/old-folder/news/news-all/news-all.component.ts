@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NewsItem, NewsService } from '../../../../../src/services/news.service';
+import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../../../../src/services/url.service';
 import { ILocalizedItem } from '../../../../../src/app/_shared/_models/ILocalizedItem.interface';

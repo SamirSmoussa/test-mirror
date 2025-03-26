@@ -3,8 +3,8 @@
 import { Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { DgaHomeComponent } from './dga-home/dga-home.component';
-import { DgaSingleNewsComponent } from './dga-single-news/dga-single-news.component';
-import { DgaAllNewsComponent } from './dga-all-news/dga-all-news.component';
+import { DgaSingleNewsComponent } from './features/news/components/dga-single-news/dga-single-news.component';
+import { DgaAllNewsComponent } from './features/news/components/dga-all-news/dga-all-news.component';
 import { DgaServicesComponent } from './dga-services/dga-services.component';
 import { DgaServiceDetailComponent } from './dga-services/dga-service-detail/dga-service-detail.component';
 import { DgaAboutUsComponent } from './dga-about-us/dga-about-us.component';

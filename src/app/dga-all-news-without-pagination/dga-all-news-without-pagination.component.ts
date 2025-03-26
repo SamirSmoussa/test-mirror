@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { NewsItem, NewsService } from '../../services/news.service';
+import { NewsItem, NewsService } from '../features/news/services/news.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { Meta, Title } from '@angular/platform-browser';

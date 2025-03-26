@@ -1,14 +1,14 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { NewsItem, NewsService } from '../../../src/services/news.service';
+import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
+import { UrlService } from '../../../../../services/url.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
-import { environment } from '../../environments/environment';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-single-news',

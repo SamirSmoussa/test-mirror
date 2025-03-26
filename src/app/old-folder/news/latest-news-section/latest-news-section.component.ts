@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { NewsItem, NewsService } from '../../../../../src/services/news.service';
+import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 
 @Component({
   selector: 'app-latest-news-section',

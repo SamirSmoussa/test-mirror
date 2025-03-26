@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { NewsItem, NewsService } from '../../../../src/services/news.service';
+import { NewsItem, NewsService } from '../../features/news/services/news.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { UrlService } from '../../../../src/services/url.service';

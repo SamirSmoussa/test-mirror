@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NewsItem, NewsService } from '../../../../../src/services/news.service';
+import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 

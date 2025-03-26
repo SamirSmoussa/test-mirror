@@ -15,7 +15,7 @@ import {
 import { RouterModule } from '@angular/router';
 import { UrlService } from '../../../../services/url.service';
 import { ILocalizedItem } from '../../_models/ILocalizedItem.interface';
-import { NewsItem, NewsService } from '../../../../services/news.service';
+import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 import { DgaNewsCardComponent } from '../dga-news-card/dga-news-card.component';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { register } from 'swiper/element/bundle';

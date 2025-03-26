@@ -13,11 +13,11 @@ import { UrlService } from '../../../src/services/url.service';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { ICardWithContent } from '../_shared/_models/ICard.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { NewsItem, NewsService } from '../../../src/services/news.service';
+import { NewsItem, NewsService } from '../features/news/services/news.service';
 import { EventPopupComponent } from "../_shared/dga-components/event-popup/event-popup.component";
 import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
 import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
-import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
+import { DgaLatestNewsComponent } from "../features/news/components/dga-latest-news/dga-latest-news.component";
 import { EventSectionComponent } from "../_shared/dga-components/event-section/event-section.component";
 import { DgaSlideServicesComponent } from "../_shared/dga-components/dga-slide-services/dga-slide-services.component";
 
@@ -182,7 +182,7 @@ export class DgaHomeComponent implements OnInit {
 
     const currentPath = this.router.url;
     if (currentPath.includes('/home')) {
-        this.metaService.setMetaTags(
+      this.metaService.setMetaTags(
         { en: 'Main Home Page Portal', ar: 'البوابة الرئيسية للصفحة الرئيسية' },
         {
           en: 'Home Page Portal | Saudi Water Authority',
@@ -195,12 +195,12 @@ export class DgaHomeComponent implements OnInit {
         this.language
       );
     } else {
-        this.metaService.setMetaTags(
+      this.metaService.setMetaTags(
         this.pageName,
         this.description,
         this.keywords,
         this.language
-        );
+      );
     }
 
     if (this.isBrowser) {
@@ -304,35 +304,35 @@ export class DgaHomeComponent implements OnInit {
 
   ngAfterViewInit(): void {
     // Initialize Swiper instances
-    if(this.isBrowser){
-    this.initializeSwipers();
+    if (this.isBrowser) {
+      this.initializeSwipers();
 
-    // Select the section to observe
-    const section = document.querySelector('#swiper-partner');
+      // Select the section to observe
+      const section = document.querySelector('#swiper-partner');
 
-    // Create an IntersectionObserver to detect when the section is in view
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Section is in view, start Swiper autoplay
-            this.startSwiperAutoplay();
-          } else {
-            // Section is out of view, stop Swiper autoplay
-            this.stopSwiperAutoplay();
-          }
-        });
-      },
-      {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+      // Create an IntersectionObserver to detect when the section is in view
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Section is in view, start Swiper autoplay
+              this.startSwiperAutoplay();
+            } else {
+              // Section is out of view, stop Swiper autoplay
+              this.stopSwiperAutoplay();
+            }
+          });
+        },
+        {
+          threshold: 0.5 // Start autoplay when 50% of the section is visible
+        }
+      );
+
+      // Observe the Swiper section
+      if (section) {
+        observer.observe(section);
       }
-    );
-
-    // Observe the Swiper section
-    if (section) {
-      observer.observe(section);
     }
-  }
   }
 
   // Function to initialize Swiper instances
