@@ -8,7 +8,7 @@ import { SharedService } from '../../../../../src/services/shared.service';
 import { UrlService } from '../../../../../src/services/url.service';
 import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
-import { MobileMenuComponent } from "../../../header/mobile-menu-new/mobile-menu-new.component";
+import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";
 import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
 
 @Component({

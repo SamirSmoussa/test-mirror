@@ -44,7 +44,6 @@ import { TamkeenComponent } from './tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
-import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
 import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
@@ -76,7 +75,6 @@ export const routes: Routes = [
   { path: 'request-visit/visit-president', component: DgaVisitComponent },
   { path: 'request-visit/visit-president-v2', component: DgaVisitV2Component }, // test
   { path: 'components', component: ComponentsListComponent },
-  { path: 'services/licenses/request', component: LicenseRequestFormComponent },
   { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
   { path: 'faq', component: DgaFAQComponent },
