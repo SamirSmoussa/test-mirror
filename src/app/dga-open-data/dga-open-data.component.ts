@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 import { RatingComponent } from '../_shared/components/rating/rating.component';
 import { DgaCardOpenDataComponent } from '../_shared/dga-components/dga-card-open-data/dga-card-open-data.component';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
+import { SkeletonCardComponent } from '../_shared/dga-components/skeleton-card/skeleton-card.component';
 // import { AppModule } from '../app.module';
 import { DropdownInputComponent } from '../_shared/_forms/dropdown-input/dropdown-input.component';
 import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';

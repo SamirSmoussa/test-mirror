@@ -30,7 +30,7 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
 import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
-import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
+import { SkeletonCardComponent } from '../_shared/dga-components/skeleton-card/skeleton-card.component';
 import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-service/dga-card-service.component';
 import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
 

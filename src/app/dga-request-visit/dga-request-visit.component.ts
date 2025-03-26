@@ -8,7 +8,7 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { ICommunicationChannel } from '../communication-channels/ICommunicationChannel.interface';
 import { EServicesService } from '../core/services/EServices.service';
 import { RouterModule } from '@angular/router';
-import { SkeletonComponent } from "../skeleton/skeleton.component";
+import { SkeletonComponent } from "../_shared/dga-components/skeleton/skeleton.component";
 import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
 import { ServiceBoxDetailComponent } from "../_shared/dga-components/service-box-detail/service-box-detail.component";

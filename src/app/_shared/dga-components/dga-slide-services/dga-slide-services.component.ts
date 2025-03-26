@@ -6,7 +6,7 @@ import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/comm
 import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from "../dga-button/dga-button.component";
 import { FormsModule } from '@angular/forms';
-import { SkeletonCardComponent } from '../../../skeleton-card/skeleton-card.component';
+import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
 import { DgaCardServiceComponent } from '../dga-card-service/dga-card-service.component';
 
 // Register Swiper custom elements

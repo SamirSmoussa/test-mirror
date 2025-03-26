@@ -32,7 +32,7 @@ import {
 } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
 import { FormBuilder } from '@angular/forms';
-import { SkeletonComponent } from '../../skeleton/skeleton.component';
+import { SkeletonComponent } from '../../_shared/dga-components/skeleton/skeleton.component';
 import { DgaBreadcrumbComponent } from '../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { ServiceBoxDetailComponent } from '../../_shared/dga-components/service-box-detail/service-box-detail.component';

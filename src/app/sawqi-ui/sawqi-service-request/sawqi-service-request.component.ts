@@ -5,7 +5,7 @@ import { DgaBreadcrumbComponent } from '../../_shared/dga-components/dga-breadcr
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaSuggestionsComponent } from '../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
 import { ServiceBoxDetailComponent } from '../../_shared/dga-components/service-box-detail/service-box-detail.component';
-import { SkeletonComponent } from '../../skeleton/skeleton.component';
+import { SkeletonComponent } from '../../_shared/dga-components/skeleton/skeleton.component';
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
