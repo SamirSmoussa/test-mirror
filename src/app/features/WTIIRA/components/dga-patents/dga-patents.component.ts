@@ -1,18 +1,17 @@
-import { filter } from 'rxjs';
-import { Component } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
+import { CommonModule } from "@angular/common";
+import { Component } from "@angular/core";
+import { ReactiveFormsModule, FormBuilder } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { UrlService } from "../../../../../services/url.service";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { PatentsService } from "../../services/patents.service";
 import * as AOS from 'aos';
-import { PatentsService } from './dga-patents.service';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DropdownInputComponent } from "../_shared/_forms/dropdown-input/dropdown-input.component";
-import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
 
 @Component({
   selector: 'app-dga-patients',

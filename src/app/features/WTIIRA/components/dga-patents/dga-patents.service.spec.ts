@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PatentsService } from './dga-patents.service';
+import { PatentsService } from '../../services/patents.service';
 
 describe('PatentsService', () => {
   let service: PatentsService;

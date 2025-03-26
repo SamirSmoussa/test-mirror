@@ -1,11 +1,12 @@
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+
 import * as AOS from 'aos';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 
 @Component({
   selector: 'app-dga-research-areas',

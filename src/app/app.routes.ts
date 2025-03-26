@@ -27,12 +27,7 @@ import { DgaPoliciesComponent } from './dga-policies/dga-policies.component';
 import { DgaWaterAuthorityStrategyComponent } from './dga-water-authority-strategy/dga-water-authority-strategy.component';
 import { CommunicationChannelsComponent } from './communication-channels/communication-channels.component';
 import { DgaWaterSectorGovernanceComponent } from './dga-water-sector-governance/dga-water-sector-governance.component';
-import { DgaWatiiraLayoutComponent } from './dga-watiira-layout/dga-watiira-layout.component';
-import { DgaWatiiraComponent } from './dga-watiira/dga-watiira.component';
-import { DgaLaborateiesWatiiraComponent } from './dga-laborateies-watiira/dga-laborateies-watiira.component';
-import { DgaPatentsComponent } from './dga-patents/dga-patents.component';
-import { DgaResearchAreasComponent } from './dga-research-areas/dga-research-areas.component';
-import { DgaPilotPlantComponent } from './dga-pilot-plant/dga-pilot-plant.component';
+import { DgaResearchAreasComponent } from './features/WTIIRA/components/dga-research-areas/dga-research-areas.component';
 import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
 import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calculator.component';
@@ -60,6 +55,11 @@ import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-inve
 import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
 import { DgalocalizationItemsComponent } from './dga-localization-items/dga-localization-items.component';
 import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
+import { DgaLaborateiesWatiiraComponent } from './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component';
+import { DgaPatentsComponent } from './features/WTIIRA/components/dga-patents/dga-patents.component';
+import { DgaPilotPlantComponent } from './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component';
+import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component';
+import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
 
 
 export const routes: Routes = [

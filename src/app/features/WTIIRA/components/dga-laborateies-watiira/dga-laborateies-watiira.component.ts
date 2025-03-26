@@ -1,15 +1,14 @@
-import { Component, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../services/url.service';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { FormsModule } from '@angular/forms';
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, ViewChild, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { UrlService } from "../../../../../services/url.service";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ContentComponent } from "../../../../components-list/content/content.component";
 
 @Component({
   selector: 'app-dga-laborateies-watiira',
@@ -575,12 +574,12 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
   ngAfterViewInit(): void {
     this.swiper?.nativeElement?.initialize();
   }
-  screenWidth=0;
+  screenWidth = 0;
 
   ngOnInit(): void {
     this.setMetaTags();
-    if(this.isBrowser){
-  this.screenWidth = window.innerWidth;
+    if (this.isBrowser) {
+      this.screenWidth = window.innerWidth;
     }
     // this.metaService.setMetaTags(
     //   {

@@ -21,9 +21,9 @@ import * as path from 'path';
 import * as puppeteer from 'puppeteer';
 import { environment } from './src/environments/environment';
 
-import { PatentsService } from './src/app/dga-patents/dga-patents.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NewsService } from './src/app/features/news/services/news.service';
+import { PatentsService } from './src/app/features/WTIIRA/services/patents.service';
 
 const sanitizer: DomSanitizer = {
   bypassSecurityTrustHtml: (value: string) => value,

@@ -1,12 +1,12 @@
-import { Component, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
-import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, ViewChild, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ContentComponent } from "../../../../components-list/content/content.component";
 
 @Component({
   selector: 'app-dga-watiira',

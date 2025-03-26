@@ -1,13 +1,11 @@
-import { Component } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../services/url.service';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { CommonModule } from "@angular/common";
+import { Component } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 
 @Component({
   selector: 'app-dga-watiira-layout',
@@ -79,7 +77,7 @@ export class DgaWatiiraLayoutComponent {
   ];
   pageName: ILocalizedItem = { en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث' };
 
-  ngOnInit(){
+  ngOnInit() {
     this.metaService.setMetaTags(
       this.title,
       this.description,
@@ -90,7 +88,7 @@ export class DgaWatiiraLayoutComponent {
 
   constructor(
     private metaService: MetaTagsService,
-  ){
+  ) {
   }
 
 }
