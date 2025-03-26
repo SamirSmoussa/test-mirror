@@ -18,7 +18,7 @@ import { DgaFAQComponent } from './dga-faq/dga-faq.component';
 import { DgaOrganizationStructureComponent } from './dga-organization-structure/dga-organization-structure.component';
 import { DgaSustainabilityComponent } from './dga-sustainability/dga-sustainability.component';
 import { DgaCommunityPageComponent } from './dga-community-page/dga-community-page.component';
-import { DgaReportsComponent } from './dga-reports/dga-reports.component';
+import { DgaReportsComponent } from './features/reports/components/dga-reports/dga-reports.component';
 import { DgaVisionComponent } from './dga-vision/dga-vision.component';
 import { DgaRelatedSectorsComponent } from './dga-related-sectors/dga-related-sectors.component';
 import { DgaNationalWaterStrategyComponent } from './dga-national-water-strategy/dga-national-water-strategy.component';
