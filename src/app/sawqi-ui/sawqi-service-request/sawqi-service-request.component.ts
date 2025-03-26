@@ -9,7 +9,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../_shared/components/page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../../_shared/_services/meta-tags.service';
-import { EServicesService } from '../../_shared/EServices.service';
+import { EServicesService } from '../../core/services/EServices.service';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({

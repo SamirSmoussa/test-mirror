@@ -11,7 +11,7 @@ import { DropdownInputComponent } from "../../../_shared/_forms/dropdown-input/d
 import { TextInputModernComponent2 } from "../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
 import { SweetAlertService } from "../../../_shared/_services/sweet-alert.service";
 import { VideoBannerComponent } from "../../../_shared/components/video-banner/video-banner.component";
-import { EServicesService } from "../../../_shared/EServices.service";
+import { EServicesService } from "../../../core/services/EServices.service";
 
 @Component({
   selector: 'app-license-request-form',

@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { trigger, transition, style, animate } from '@angular/animations';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { EServicesService } from '../_shared/EServices.service';
+import { EServicesService } from '../core/services/EServices.service';
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";

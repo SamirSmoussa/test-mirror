@@ -6,7 +6,7 @@ import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { ICommunicationChannel } from '../communication-channels/ICommunicationChannel.interface';
-import { EServicesService } from '../_shared/EServices.service';
+import { EServicesService } from '../core/services/EServices.service';
 import { RouterModule } from '@angular/router';
 import { SkeletonComponent } from "../skeleton/skeleton.component";
 import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";

@@ -23,7 +23,7 @@ import {
   Router,
   RouterModule,
 } from '@angular/router';
-import { EServicesService } from '../../../../src/app/_shared/EServices.service';
+import { EServicesService } from '../../core/services/EServices.service';
 import { Service } from '../../../../src/app/_shared/_models/service';
 import { UrlService } from '../../../../src/services/url.service';
 import {

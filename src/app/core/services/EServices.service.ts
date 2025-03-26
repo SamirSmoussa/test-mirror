@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, map, throwError } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -9,22 +9,12 @@ import { environment } from '../../environments/environment';
 export class EServicesService {
   baseUrl = environment.apiUrl;
   isProduction = environment.production;
-  // private apiUrl = `${this.baseUrl}/assets/data/eservice.json`;
-  // private apiUrl = `/assets/data/eservice.json`;
 
-  // private apiUrl = 'https://jsonplaceholder.typicode.com/posts';
-  // private apiUrl = 'http://localhost:4200/assets/data/eservice.json';
-  // private apiUrl = 'http://localhost:4200/assets/data/eservice.json';
-  // private apiUrl = '/assets/data/eservice.json';
-  // private apiUrl = '../../../assets/data/eservice.json';
-
-  // private apiUrl = `https://e-services-swa-api.atit.sa/api/eservicesexternal`;
   private apiUrl = `${this.baseUrl}/api/eservicesexternal`;
 
   constructor(private http: HttpClient) {
     if (!this.isProduction) {
       this.apiUrl = `https://e-services-swa-api.atit.sa/api/eservicesexternal`;
-      // this.apiUrl = `http://localhost:5000/api/eservicesexternal`;
     }
   }
 
