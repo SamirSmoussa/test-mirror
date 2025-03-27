@@ -1,12 +1,11 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { IMapSiteItem } from './IMapSiteItem.interface';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { MenuItem, menuItems } from '../_shared/dga-components/dga-navbar/menu-items';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { menuItems, MenuItem } from "../../../../old-folder/header/menu-items";
 
 @Component({
   selector: 'app-dga-site-map',
