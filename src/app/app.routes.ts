@@ -43,7 +43,7 @@ import { CitizensViolationReportsComponent } from './features/citizens-violation
 import { DgaTransactionInqueryFormComponent } from './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 import { DgaTransactionInqueryComponent } from './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
-import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
+import { DgaComplaintV2Component } from './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
 import { VerifyLicenseComponent } from './features/licensed/components/verify-license/verify-license.component';
 import { SawqiUiComponent } from './features/SAWQI/components/sawqi-ui/sawqi-ui.component';

@@ -1,4 +1,4 @@
-import { EscalationsService } from './../../_shared/_services/escalations.service';
+import { EscalationsService } from '../../services/escalations.service';
 import {
   trigger,
   state,
@@ -28,35 +28,35 @@ import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { finalize, take } from 'rxjs';
 import { validators } from 'sitemap';
-import { VisitPresidentRequest } from '../../../../src/app/_shared/_models/visit-president-request';
+import { VisitPresidentRequest } from '../../../../_shared/_models/visit-president-request';
 import {
   CompaniesService,
   CompanyName,
-} from '../../../../src/app/_shared/_services/companies.service';
-import { NafathService } from '../../../../src/app/_shared/_services/nafath.service';
-import { SaudiCitiesService } from '../../../../src/app/_shared/_services/saudi-cities.service';
-import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
-import { UrlService } from '../../core/services/url.service';
+} from '../../../../_shared/_services/companies.service';
+import { NafathService } from '../../../../_shared/_services/nafath.service';
+import { SaudiCitiesService } from '../../../../_shared/_services/saudi-cities.service';
+import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
+import { UrlService } from '../../../../core/services/url.service';
 import {
   ILink,
   IPreviousRoutes,
-} from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
-import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
-import { ComplaintService } from '../../features/complaint-v1/services/complaint.service';
+} from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { ComplaintService } from '../../../complaint-v1/services/complaint.service';
 import {
   CreateComplaintDTO,
   IComplaint,
   ReopenComplaintDto,
-} from '../../../../src/app/_shared/_models/IComplaint.interface';
-import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
-import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
-import { exactLengthValidator } from '../../_shared/_forms/custom-validation/phoneNumberValidator';
-import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
-import { SaudiCityApiService } from '../../_shared/_services/saudi-city-api.service';
+} from '../../../../_shared/_models/IComplaint.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { CheckboxInputComponent } from '../../../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { exactLengthValidator } from '../../../../_shared/_forms/custom-validation/phoneNumberValidator';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { SaudiCityApiService } from '../../../../_shared/_services/saudi-city-api.service';
 // import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
