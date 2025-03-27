@@ -19,4 +19,7 @@ export const environment = {
     clientId: 'e29327c5-f5f9-4882-bf23-1e8e90f6a31a',
     botId: 'b883d4f3-cd73-48bc-a919-7f6aabc52669',
 
+    aiSummarizationActive: false,
+    LLMEngineEndpoint: 'https://www.swa.gov.sa/api/chat'
+
 };
