@@ -1,14 +1,12 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { ICardWithList } from '../_shared/_models/ICard.interface';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { IOperations } from './IOperations.interface';
-import { title } from 'process';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { IOperations } from "./IOperations.interface";
 
 @Component({
   selector: 'app-dga-water-sector-governance',

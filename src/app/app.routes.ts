@@ -26,7 +26,7 @@ import { DgaOpenDataComponent } from './features/open-data/components/dga-open-d
 import { DgaPoliciesComponent } from './features/policies-and-legal/components/dga-policies/dga-policies.component';
 import { DgaWaterAuthorityStrategyComponent } from './dga-water-authority-strategy/dga-water-authority-strategy.component';
 import { CommunicationChannelsComponent } from './communication-channels/communication-channels.component';
-import { DgaWaterSectorGovernanceComponent } from './dga-water-sector-governance/dga-water-sector-governance.component';
+import { DgaWaterSectorGovernanceComponent } from './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component';
 import { DgaResearchAreasComponent } from './features/WTIIRA/components/dga-research-areas/dga-research-areas.component';
 import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
