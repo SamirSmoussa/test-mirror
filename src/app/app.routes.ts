@@ -30,7 +30,7 @@ import { DgaWaterSectorGovernanceComponent } from './features/sector-governance/
 import { DgaResearchAreasComponent } from './features/WTIIRA/components/dga-research-areas/dga-research-areas.component';
 import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
-import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calculator.component';
+import { DgaBillCalculatorComponent } from './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component';
 import { DgaOpenDataRequestComponent } from './features/open-data/components/dga-open-data-request/dga-open-data-request.component';
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';

@@ -1,20 +1,21 @@
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { trigger, transition, style, animate } from '@angular/animations';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { EServicesService } from '../core/services/EServices.service';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { TextInputModernComponent2 } from "../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
-import { ServiceBoxDetailComponent } from "../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { DgaSlideServicesComponent } from "../_shared/dga-components/dga-slide-services/dga-slide-services.component";
-import { DgaSuggestionsComponent } from "../_shared/dga-components/dga-suggestions/dga-suggestions.component";
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { trigger, transition, style, animate } from "@angular/animations";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dga-slide-services/dga-slide-services.component";
+import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
+import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
+import { EServicesService } from "../../../../old_shared/EServices.service";
+
 interface IBill {
   nameEn: any;
   nameAr: any;
