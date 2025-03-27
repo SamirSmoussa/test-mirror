@@ -83,6 +83,19 @@ export class DgaReportsComponent implements OnInit {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
+          ? 'التقرير السنوي للهيئة السعودية للمياه ٢٠٢٤'
+          : 'Saudi Water Authority Annual Report 2024',
+      fileUrl:
+
+        'https://swa-cdn.swa.gov.sa/Reports/SWA_Report_2024_Final_Digital.pdf',
+      date: '2025',
+      img: '/assets/images/reports/2024-reports.png',
+      color: '#DBA102',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description:
+        this.en === 'ar'
           ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
           : '2024 Semi-Annual Report | Wateera',
       fileUrl:
