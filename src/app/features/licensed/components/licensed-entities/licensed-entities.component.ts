@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router, RouterModule } from '@angular/router';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { environment } from '../../../src/environments/environment';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { CommonModule } from '@angular/common';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { SaudiCitiesService } from '../_shared/_services/saudi-cities.service';
-import { map } from 'rxjs';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, OnInit } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { Router } from "@angular/router";
+import { map } from "rxjs";
+import { environment } from "../../../../../environments/environment";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { SaudiCitiesService } from "../../../../_shared/_services/saudi-cities.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 
 @Component({
   standalone: true,

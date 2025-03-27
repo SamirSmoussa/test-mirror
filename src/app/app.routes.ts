@@ -38,14 +38,14 @@ import { SearchResultsComponent } from './search-results/search-results.componen
 import { TamkeenComponent } from './features/static-pages/components/tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
-import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
+import { LicensedEntitiesComponent } from './features/licensed/components/licensed-entities/licensed-entities.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
 import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
-import { VerifyLicenseComponent } from './verify-license/verify-license.component';
+import { VerifyLicenseComponent } from './features/licensed/components/verify-license/verify-license.component';
 import { SawqiUiComponent } from './features/SAWQI/components/sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './features/SAWQI/components/sawqi-service-request/sawqi-service-request.component';
 import { JourneySwaComponent } from './features/static-pages/components/journey-swa/journey-swa.component';

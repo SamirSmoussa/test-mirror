@@ -1,16 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { environment } from '../../../src/environments/environment';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { CommonModule } from '@angular/common';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { CityByCodePipe } from '../_shared/pipes/CityByCode';
-import { RegionByCodePipe } from '../_shared/pipes/region-by-code.pipe';
-import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, OnInit } from "@angular/core";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
+import { environment } from "../../../../../environments/environment";
+import { DgaToasterService } from "../../../../_shared/_dga-toaster/services/dga-toaster.service";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CityByCodePipe } from "../../../../_shared/pipes/CityByCode";
+import { RegionByCodePipe } from "../../../../_shared/pipes/region-by-code.pipe";
 
 enum DocumentCategory {
   License,

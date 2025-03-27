@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../../_shared/components/page-container/IPreviousRoutes.interface';
-import { environment } from '../../../../src/environments/environment';
-import { CommonModule } from '@angular/common';
-import { PageContainerComponent } from "../../_shared/components/page-container/page-container.component";
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, OnInit } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { environment } from "../../../../../../environments/environment";
+import { ILocalizedItem } from "../../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { PageContainerComponent } from "../../../../../_shared/components/page-container/page-container.component";
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 @Component({
