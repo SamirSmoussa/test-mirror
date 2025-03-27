@@ -1,11 +1,11 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
 import { register } from 'swiper/element/bundle';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 
 // Register Swiper custom elements
 register();

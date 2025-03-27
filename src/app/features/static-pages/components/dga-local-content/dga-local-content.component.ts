@@ -7,14 +7,14 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../../../../../services/url.service';
 import Swiper from 'swiper';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
-import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ContentComponent } from "../../../../components-list/content/content.component";
+import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
 
 @Component({
   selector: 'app-dga-local-content',

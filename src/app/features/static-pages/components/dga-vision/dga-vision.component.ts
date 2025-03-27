@@ -7,13 +7,13 @@ import {
   ViewChild,
   AfterViewInit,
 } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { Vision2030 } from '../_shared/_models/vision2030';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { Vision2030 } from '../../../../_shared/_models/vision2030';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../components-list/content/content.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ContentComponent } from "../../../../components-list/content/content.component";
 
 @Component({
   selector: 'app-dga-vision',

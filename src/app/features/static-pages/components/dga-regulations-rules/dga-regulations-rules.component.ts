@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { UrlService } from '../../../../../services/url.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { SearchInputComponent } from "../_shared/_forms/search-input/search-input.component";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
+import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
 
 @Component({
   selector: 'app-dga-regulations-rules',

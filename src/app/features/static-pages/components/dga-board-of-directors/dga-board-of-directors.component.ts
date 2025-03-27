@@ -1,16 +1,12 @@
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import {
-  Component,
-  Inject,
-  OnInit,
-  PLATFORM_ID,
-} from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { IBoardMember } from './IBoardMember.interface';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { Router } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { IBoardMember } from "./IBoardMember.interface";
 
 @Component({
   selector: 'appdga--board-of-directors',
