@@ -49,8 +49,8 @@ import { VerifyLicenseComponent } from './verify-license/verify-license.componen
 import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
 import { JourneySwaComponent } from './journey-swa/journey-swa.component';
-import { DgaCoopTrainingFormComponent } from './dga-coop-training/dga-coop-training-form/dga-coop-training-form.component';
-import { DgaCoopTrainingComponent } from './dga-coop-training/dga-coop-training.component';
+import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
+import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
 import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
 import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
 import { DgalocalizationItemsComponent } from './dga-localization-items/dga-localization-items.component';
