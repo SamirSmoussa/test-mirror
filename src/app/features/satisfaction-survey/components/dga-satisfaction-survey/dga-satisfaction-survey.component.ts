@@ -15,7 +15,7 @@ import { SatisfactionSurveyService } from '../../../../_shared/_services/satisfa
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { DgaStarRatingComponent } from '../../../../dga-star-rating/dga-star-rating.component';
+import { DgaStarRatingComponent } from '../../../../_shared/dga-components/dga-star-rating/dga-star-rating.component';
 
 
 @Component({
