@@ -40,8 +40,8 @@ import { DgaAllNewsWithoutPaginationComponent } from './features/news/components
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './features/licensed/components/licensed-entities/licensed-entities.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
-import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
-import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
+import { DgaTransactionInqueryFormComponent } from './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
+import { DgaTransactionInqueryComponent } from './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
 import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
