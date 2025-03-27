@@ -12,9 +12,7 @@ import { provideToastr } from 'ngx-toastr';
 import { GALLERY_CONFIG, GalleryConfig } from 'ng-gallery';
 
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { errorInterceptor } from './_shared/_interceptors/error.interceptor';
 // import { jwtInterceptor } from './_shared/_interceptors/jwt.interceptor';
-import { loadingInterceptor } from './_shared/_interceptors/loading.interceptor';
 import {
   RECAPTCHA_V3_SITE_KEY,
   RecaptchaLoaderService,
@@ -25,6 +23,8 @@ import * as echarts from 'echarts/core';
 import { GaugeChart } from 'echarts/charts';
 import { provideEchartsCore } from 'ngx-echarts';
 import { CanvasRenderer } from 'echarts/renderers';
+import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 
 echarts.use([
   GaugeChart,
