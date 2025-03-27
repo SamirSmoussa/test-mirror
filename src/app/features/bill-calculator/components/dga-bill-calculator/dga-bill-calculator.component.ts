@@ -14,7 +14,7 @@ import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dg
 import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { EServicesService } from "../../../../old_shared/EServices.service";
+import { EServicesService } from "../../../../core/services/EServices.service";
 
 interface IBill {
   nameEn: any;

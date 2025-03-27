@@ -10,7 +10,7 @@ import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loade
 import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
 import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
 import { SkeletonComponent } from "../../../../_shared/dga-components/skeleton/skeleton.component";
-import { EServicesService } from "../../../../old_shared/EServices.service";
+import { EServicesService } from "../../../../core/services/EServices.service";
 
 @Component({
   selector: 'app-sawqi-service-request',

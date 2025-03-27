@@ -10,7 +10,7 @@ import { DgaLoaderComponent } from "../../_shared/dga-components/dga-loader/dga-
 import { DgaSuggestionsComponent } from "../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
 import { ServiceBoxDetailComponent } from "../../_shared/dga-components/service-box-detail/service-box-detail.component";
 import { ICommunicationChannel } from "../../features/communication-channels/components/communication-channels/ICommunicationChannel.interface";
-import { EServicesService } from "../../old_shared/EServices.service";
+import { EServicesService } from "../old_shared/EServices.service";
 
 @Component({
   selector: 'app-dga-escalate-complaints',
