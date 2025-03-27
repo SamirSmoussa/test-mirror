@@ -1,12 +1,12 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { IFAQ } from './IFAQ.interface';
-import { accordionAnimation } from './accordion-animation';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { accordionAnimation } from "./accordion-animation";
+import { IFAQ } from "./IFAQ.interface";
 
 @Component({
   selector: 'app-dga-faq',
