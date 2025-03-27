@@ -65,33 +65,26 @@ import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dg
 export const routes: Routes = [
 
 
-  // pages
+  // static pages
 
-  { path: '', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'about-us', component: DgaAboutUsComponent },
-  { path: 'local-content', component: DgaLocalContentComponent },
-  { path: 'regulations-rules', component: DgaRegulationsRulesComponent },
+  {
+    path: '',
+    loadChildren: () => import('./features/static-pages/route').then(m => m.STATIC_PAGES_ROUTES),
+  },
+
   { path: 'request-visit/visit-president', component: DgaVisitComponent },
   { path: 'request-visit/visit-president-v2', component: DgaVisitV2Component }, // test
   { path: 'components', component: ComponentsListComponent },
-  { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
   { path: 'faq', component: DgaFAQComponent },
-  { path: 'organization-structure', component: DgaOrganizationStructureComponent },
-  { path: 'sustainability', component: DgaSustainabilityComponent },
-  { path: 'community-page', component: DgaCommunityPageComponent },
   { path: 'reports', component: DgaReportsComponent },
-  { path: 'vision', component: DgaVisionComponent },
   { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
   { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
-  { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
   { path: 'use-and-disclaimer', component: DgaPoliciesComponent },
   { path: 'privacy-policy', component: DgaPoliciesComponent },
   { path: 'intellectual-property-rights', component: DgaPoliciesComponent },
-  { path: 'swa-strategy', component: DgaWaterAuthorityStrategyComponent },
   { path: 'communication-channels', component: CommunicationChannelsComponent },
   { path: 'water-sector-governance', component: DgaWaterSectorGovernanceComponent },
   { path: 'wtiira', component: DgaWatiiraLayoutComponent },
@@ -198,7 +191,6 @@ export const routes: Routes = [
   // --------------------------------------------------------------------------------------------------------------
 
 
-  { path: 'tamkeen', component: TamkeenComponent },
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
 
