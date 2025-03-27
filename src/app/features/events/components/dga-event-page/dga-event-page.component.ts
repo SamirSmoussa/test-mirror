@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { DgaCardInfoComponent } from "../_shared/dga-components/dga-card-info/dga-card-info.component";
-import { FormsModule } from '@angular/forms';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+import { CommonModule } from "@angular/common";
+import { Component } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
 
 @Component({
   selector: 'app-dga-event-page',

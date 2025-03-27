@@ -1,28 +1,24 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
-import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
-import { OpenDataService } from '../../features/open-data/services/opendata.service';
-import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
-import { IPreviousRoutes } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
-import { UrlService } from '../../core/services/url.service';
-import { EventService } from '../../_shared/_services/event-service.service';
-import { MetaTagsService } from '../../../../src/app/_shared/_services/meta-tags.service';
-import { countries } from '../../../../src/app/_shared/_models/countries-list';
-import {
-  AcademicQualification,
-  WaterResearchDTO,
-} from '../../../../src/app/_shared/_models/event.interface';
-import { CommonModule } from '@angular/common';
-import { EventEmitter } from 'stream';
-import { DgaPageContainerComponent } from "../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
-import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
-import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { Title } from "@angular/platform-browser";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
+import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { countries } from "../../../../_shared/_models/countries-list";
+import { AcademicQualification, WaterResearchDTO } from "../../../../_shared/_models/event.interface";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { EventService } from "../../../../_shared/_services/event-service.service";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { UrlService } from "../../../../core/services/url.service";
+import { OpenDataService } from "../../../open-data/services/opendata.service";
 
 @Component({
   selector: 'app-dga-event-form',

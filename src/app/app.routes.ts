@@ -32,8 +32,8 @@ import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
 import { DgaBillCalculatorComponent } from './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component';
 import { DgaOpenDataRequestComponent } from './features/open-data/components/dga-open-data-request/dga-open-data-request.component';
-import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
-import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
+import { DgaEventPageComponent } from './features/events/components/dga-event-page/dga-event-page.component';
+import { DgaEventFormComponent } from './features/events/components/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
 import { TamkeenComponent } from './features/static-pages/components/tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
