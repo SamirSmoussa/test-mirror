@@ -6,7 +6,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -19,21 +19,21 @@ import {
   FormControl,
   FormsModule,
 } from '@angular/forms';
-import { OpenDataService } from '../_shared/_services/opendata.service';
-import { OpenDataRequest } from '../_shared/_models/open-data-request';
-import { SweetAlertService } from '../_shared/_services/sweet-alert.service';
-import { UrlService } from '../../../src/services/url.service';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { TextInputModernComponent2 } from "../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DropdownInputComponent } from "../_shared/_forms/dropdown-input/dropdown-input.component";
+import { OpenDataService } from '../../services/opendata.service';
+import { OpenDataRequest } from '../../../../_shared/_models/open-data-request';
+import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
+import { UrlService } from '../../../../../services/url.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
 
 @Component({
   selector: 'app-dga-open-data-request',
   templateUrl: './dga-open-data-request.component.html',
   styleUrls: ['./dga-open-data-request.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, FormsModule,  DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent]
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, FormsModule, DgaPageContainerComponent, TextInputModernComponent2, DropdownInputComponent]
 })
 export class DgaOpenDataRequestComponent implements OnInit {
   en = $localize`:@@en:en`;

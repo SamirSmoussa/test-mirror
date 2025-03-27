@@ -2,8 +2,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { environment } from '../../../environments/environment';
-import { OpenDataRequest } from '../_models/open-data-request';
+import { environment } from '../../../../environments/environment';
+import { OpenDataRequest } from '../../../_shared/_models/open-data-request';
 
 export interface EntityType {
   id: string;

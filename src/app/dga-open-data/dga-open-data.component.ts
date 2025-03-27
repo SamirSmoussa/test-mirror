@@ -2,25 +2,25 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ViewEncapsulation, Input } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
-import { ReusableHeaderBreadcrumbComponent } from '../components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
-import { OpenDataService } from '../_shared/_services/opendata.service';
+import { ReusableHeaderBreadcrumbComponent } from '../../../../components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
+import { OpenDataService } from '../../../../_shared/_services/opendata.service';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { IconsBoxComponent } from '../components-list/icons-box/icons-box.component';
-import { PaginationComponent } from '../components-list/pagination/pagination.component';
+import { IconsBoxComponent } from '../../../../components-list/icons-box/icons-box.component';
+import { PaginationComponent } from '../../../../components-list/pagination/pagination.component';
 
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import {
   ILink,
   IPreviousRoutes,
-} from '../_shared/components/page-container/IPreviousRoutes.interface';
+} from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { Router } from '@angular/router';
-import { RatingComponent } from '../_shared/components/rating/rating.component';
-import { DgaCardOpenDataComponent } from '../_shared/dga-components/dga-card-open-data/dga-card-open-data.component';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { SkeletonCardComponent } from '../_shared/dga-components/skeleton-card/skeleton-card.component';
+import { RatingComponent } from '../../../../_shared/components/rating/rating.component';
+import { DgaCardOpenDataComponent } from '../../../../_shared/dga-components/dga-card-open-data/dga-card-open-data.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { SkeletonCardComponent } from '../../../../_shared/dga-components/skeleton-card/skeleton-card.component';
 // import { AppModule } from '../app.module';
-import { DropdownInputComponent } from '../_shared/_forms/dropdown-input/dropdown-input.component';
-import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { FormBuilder } from '@angular/forms';
 import {
   trigger,
@@ -29,8 +29,8 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 
 @Component({

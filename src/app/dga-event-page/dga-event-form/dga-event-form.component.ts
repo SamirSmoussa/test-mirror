@@ -5,7 +5,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
-import { OpenDataService } from '../../../../src/app/_shared/_services/opendata.service';
+import { OpenDataService } from '../../features/open-data/services/opendata.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
 import { IPreviousRoutes } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { UrlService } from '../../../../src/services/url.service';

@@ -22,7 +22,7 @@ import { DgaReportsComponent } from './features/reports/components/dga-reports/d
 import { DgaVisionComponent } from './dga-vision/dga-vision.component';
 import { DgaRelatedSectorsComponent } from './dga-related-sectors/dga-related-sectors.component';
 import { DgaNationalWaterStrategyComponent } from './dga-national-water-strategy/dga-national-water-strategy.component';
-import { DgaOpenDataComponent } from './dga-open-data/dga-open-data.component';
+import { DgaOpenDataComponent } from './features/open-data/components/dga-open-data/dga-open-data.component';
 import { DgaPoliciesComponent } from './dga-policies/dga-policies.component';
 import { DgaWaterAuthorityStrategyComponent } from './dga-water-authority-strategy/dga-water-authority-strategy.component';
 import { CommunicationChannelsComponent } from './communication-channels/communication-channels.component';
@@ -31,7 +31,7 @@ import { DgaResearchAreasComponent } from './features/WTIIRA/components/dga-rese
 import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
 import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calculator.component';
-import { DgaOpenDataRequestComponent } from './dga-open-data-request/dga-open-data-request.component';
+import { DgaOpenDataRequestComponent } from './features/open-data/components/dga-open-data-request/dga-open-data-request.component';
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
