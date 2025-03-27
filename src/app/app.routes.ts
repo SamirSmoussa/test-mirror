@@ -150,7 +150,7 @@ export const routes: Routes = [
 
 
   // حاسبة الفاتورة
-  { path: 'services/service-calculator/water-bill-calculator', component: DgaBillCalculatorComponent },
+  { path: 'services/service-calculator/water-bill-calculator', loadChildren: () => import('./features/bill-calculator/route').then(m => m.BILL_CALCULATOR_ROUTES) },
 
   // طلب الشكوى
   { path: 'escalate-complaints-request', redirectTo: '/services/escalate-complaints-request' },
