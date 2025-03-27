@@ -1,19 +1,18 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators, FormArray } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { DgaToasterService } from "../../../../_shared/_dga-toaster/services/dga-toaster.service";
+import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
+import { SawqiChartComponent } from "../sawqi-chart/sawqi-chart.component";
 import * as XLSX from 'xlsx';
-import { SawqiChartComponent } from './sawqi-chart/sawqi-chart.component';
-import { FileDropzoneComponent } from '../_shared/_forms/file-dropzone/file-dropzone.component';
-import { DgaToasterService } from '../_shared/_dga-toaster/services/dga-toaster.service';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
-import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
-import { animate, group, keyframes, state, style, transition, trigger } from '@angular/animations';
-import { TextInputModernComponent2 } from '../_shared/_forms/text-input-modern2/text-input-modern.component2';
 
 // Interface defining the structure of a parameter
 interface Parameter {
