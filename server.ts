@@ -4,7 +4,7 @@ import { APP_BASE_HREF } from '@angular/common';
 import { CommonEngine } from '@angular/ssr';
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import  { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import bootstrap from './src/main.server';
 import { LOCALE_ID } from '@angular/core';
 import cookieParser from 'cookie-parser';
@@ -21,9 +21,9 @@ import * as path from 'path';
 import * as puppeteer from 'puppeteer';
 import { environment } from './src/environments/environment';
 
-import { PatentsService } from './src/app/dga-patents/dga-patents.service';
 import { DomSanitizer } from '@angular/platform-browser';
-import { NewsService } from './src/services/news.service';
+import { NewsService } from './src/app/features/news/services/news.service';
+import { PatentsService } from './src/app/features/WTIIRA/services/patents.service';
 
 const sanitizer: DomSanitizer = {
   bypassSecurityTrustHtml: (value: string) => value,
@@ -139,7 +139,7 @@ export function app(lang: string): express.Express {
     console.log(`Search indexing started for ${lang} version`);
     console.log(`Indexing ${baseUrl}`);
 
-   let browser;
+    let browser;
     try {
       browser = await puppeteer.launch({
         executablePath:
@@ -257,8 +257,7 @@ export function app(lang: string): express.Express {
               searchIndex['/' + l + url] = pageContent;
 
               console.log(
-                `Indexed content for ${fullUrl}: Title: "${
-                  pageContent.title
+                `Indexed content for ${fullUrl}: Title: "${pageContent.title
                 }", First heading: "${pageContent.headings[0] || 'N/A'}"`
               );
             } catch (error) {
@@ -278,8 +277,7 @@ export function app(lang: string): express.Express {
                 searchIndex['/' + l + url] = pageContent;
 
                 console.log(
-                  `Indexed content for ${fullUrl}: Title: "${
-                    pageContent.title
+                  `Indexed content for ${fullUrl}: Title: "${pageContent.title
                   }", First heading: "${pageContent.headings[0] || 'N/A'}"`
                 );
               } catch {
@@ -314,7 +312,7 @@ export function app(lang: string): express.Express {
   });
 
   server.get('/api/server/search-index/status', async (req, res) => {
-    
+
     return res.json(searchFlag);
   });
 
@@ -355,7 +353,7 @@ export function app(lang: string): express.Express {
       return res.status(400).json({ error: 'Search term is required' });
     }
 
-    
+
 
     // console.log(req.originalUrl);
 
@@ -477,23 +475,23 @@ export function app(lang: string): express.Express {
   );
 
 
-    // Cacging the static assets Temp/test
-    const setCacheControl = (res: any, maxAge: any) => {
-      res.setHeader('Cache-Control', `public, max-age=${maxAge}`);
-    };
-  
-    server.use((req, res, next) => {
-      if (req.method === 'GET') {
-        if (req.url.match(/\.(css|js|woff2|ttf)$/)) {
-          setCacheControl(res, 31536000); // 1 year for static assets
-        } else if (req.url.match(/\.(png|jpg|jpeg|gif|ico)$/)) {
-          setCacheControl(res, 86400); // 1 day for images
-        } else {
-          setCacheControl(res, 300); // 5 minutes for other GET requests
-        }
+  // Cacging the static assets Temp/test
+  const setCacheControl = (res: any, maxAge: any) => {
+    res.setHeader('Cache-Control', `public, max-age=${maxAge}`);
+  };
+
+  server.use((req, res, next) => {
+    if (req.method === 'GET') {
+      if (req.url.match(/\.(css|js|woff2|ttf)$/)) {
+        setCacheControl(res, 31536000); // 1 year for static assets
+      } else if (req.url.match(/\.(png|jpg|jpeg|gif|ico)$/)) {
+        setCacheControl(res, 86400); // 1 day for images
+      } else {
+        setCacheControl(res, 300); // 5 minutes for other GET requests
       }
-      next();
-    });
+    }
+    next();
+  });
   // Handle all other routes using Angular engine
   server.get('**', (req, res, next) => {
     const { protocol, originalUrl, baseUrl, headers } = req;
@@ -545,7 +543,7 @@ export function app(lang: string): express.Express {
           // { provide: FULL_SWITCH_URL, useValue: switchFullUrl },
           // { provide: FULL_URL, useValue: fullUrl },
           { provide: 'language', useValue: lang },
-          { provide: 'ORIGIN_URL', useValue: `${req.protocol}://${req.get('host')}` } 
+          { provide: 'ORIGIN_URL', useValue: `${req.protocol}://${req.get('host')}` }
         ],
       })
       .then(html => {
@@ -556,7 +554,7 @@ export function app(lang: string): express.Express {
         next(err);
       });
   });
-    function deleteDirContents(dirPath: string) {
+  function deleteDirContents(dirPath: string) {
     if (fs.existsSync(dirPath)) {
       fs.readdirSync(dirPath).forEach((file) => {
         // const curPath = path.join(dirPath, file);

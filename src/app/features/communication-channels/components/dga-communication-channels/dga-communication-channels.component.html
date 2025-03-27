@@ -1,0 +1,182 @@
+<div class="bg-[#F7FDF9] ">
+  <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 pt-8 pb-8 md:pb-10">
+    <div class="w-full lg:w-[60%]">
+      <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+        [language]="language" [pageName]="pageName">
+      </app-dga-breadcrumb>
+      <h3 class="dga-text-30  my-6 --dga-black-text-color">
+        {{language == 'en' ? pageName.en : pageName.ar}}
+      </h3>
+      <p class="--dga-black-text-color dga-text-title-desc">
+        {{language == 'en' ? 'You can contact us to submit inquiries, complaints, or requests related to water services,
+        such as requesting assistance in solving a problem, following up on a previous request, or providing a
+        suggestion to improve services through our email.' : '
+        يمكنك التواصل معنا لتقديم الاستفسارات أو الشكاوى أو الطلبات المتعلقة بخدمات المياه، مثل طلب المساعدة في حل
+        مشكلة،
+        أو متابعة طلب سابق، أو تقديم اقتراح لتحسين الخدمات على البريد الإلكتروني الخاص بنا.'}}
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20  gap-8 relative">
+
+  <!-- right Column: Form with 4 Inputs -->
+  <div class="lg:col-span-8">
+    <div class="max-w-5xl mx-auto py-6">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- First Name -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('firstName'))"
+          [label]="language == 'en' ? 'First Name' : 'الاسم الأول'"
+          [placeholder]="language == 'en' ? 'Enter First Name' : 'ادخل الاسم الأول'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Last Name -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('lastName'))"
+          [label]="language == 'en' ? 'Last Name' : 'الاسم الأخير'"
+          [placeholder]="language == 'en' ? 'Enter Last Name' : 'ادخل الاسم الأخير'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Email -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('email'))" [type]="'email'"
+          [label]="language == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [placeholder]="language == 'en' ? 'Enter Email' : 'ادخل البريد الإلكتروني'"
+          [isRequired]="true"></app-text-input-modern-2>
+
+        <!-- Phone Number -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('phoneNumber'))"
+          [label]="language == 'en' ? 'Phone Number' : 'رقم الهاتف'"
+          [placeholder]="language == 'en' ? 'Eg: 055555555' : 'مثال : 0555555555'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+
+
+        <!-- Subject -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('subject'))"
+          [label]="language == 'en' ? 'Subject' : 'الموضوع'"
+          [placeholder]="language == 'en' ? 'write request subject  ' : 'اكتب موضوع الطلب'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Category -->
+        <!-- <app-text-input-modern-2 [formControl]="$any(form.get('category'))"
+          [label]="language == 'en' ? 'Category' : 'الفئة'" [placeholder]="language == 'en' ? 'Category' : 'الفئة'"
+          [isRequired]="true">
+        </app-text-input-modern-2> -->
+        <app-dropdown-input formControlName="category" [label]="language == 'en' ? 'Category' : 'الفئة'"
+          [options]="type" [placeholder]="language == 'en' ? 'Select Category' : 'اختر الفئة'" [isRequired]="true">
+        </app-dropdown-input>
+
+        <!-- Help Details -->
+        <div class="md:col-span-2">
+          <app-text-input-modern-2 [formControl]="$any(form.get('message'))"
+            [label]="language == 'en' ? 'Help Details' : 'كيف يمكننا مساعدتك'"
+            [placeholder]="language == 'en' ? 'write your help details here' : 'قم بكتابة طلبك هنا'" [isRequired]="true"
+            [type]="'textarea'" [rows]="6">
+          </app-text-input-modern-2>
+        </div>
+
+
+
+        <!-- Submit Button -->
+        <div class="">
+          <button type="submit" class="bg-[#1B8354] hover:bg-[#1B8354] text-white px-6 py-2 rounded-md">{{
+            language === 'en' ? 'Submit' : 'ارسال'
+            }}</button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <!-- left Column: Information Section -->
+  <div class="lg:col-span-4 bg-white p-4 border-2 border-gray-200 rounded-lg relative lg:-top-[200px] mb-4">
+    <div class="p-6">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">{{language === 'en' ? 'Communication Channels' : 'وسائل
+        التواصل'}}</h3>
+
+      <div class="mb-6 ms-1">
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/phone.svg" alt="phone">
+          <div>
+            <p class=" text-gray-800">{{language === 'en' ? 'Unified Contact Number' : 'الرقم الموحد للتواصل'}}</p>
+            <p class="text-[#1B8354] font-normal mt-1">0181188111</p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/mail.svg" alt="mail">
+          <div>
+            <p class="text-gray-800">{{language === 'en' ? 'Email' : 'البريد الإلكتروني'}}</p>
+            <p class="text-[#1B8354] font-normal mt-1">CMP&#64;SWA.GOV.SA</p>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/adress.svg" alt="adress">
+          <div>
+            <p class="text-gray-800">{{language === 'en' ? 'National Address' : 'العنوان الوطني'}}</p>
+            <p class="text-[#1B8354] font-normal mt-1">{{language === 'en' ? '2946 Prince Mohammed Bin Abdulaziz, 929,
+              Olaya District, Riyadh 12213' : '2946 الأمير محمد بن عبدالعزيز 929 حي العليا الرياض 12213'}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Links -->
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">{{language === 'en' ? 'Follow Us' : 'تابعنا على'}}</h3>
+      <div class="flex flex-wrap gap-4 mb-6">
+        <a href="https://www.linkedin.com/company/saudi-water-authority/?_l=en_US" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/linkedin.svg" alt="linkedin">
+        </a>
+        <a href="https://x.com/swa_gov" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/x.svg" alt="x">
+        </a>
+        <a href="https://www.instagram.com/swa_gov/" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/insta.svg" alt="instagram">
+        </a>
+
+        <a href="https://www.snapchat.com/add/swa_gov" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/snapshat.svg" alt="snapchat">
+        </a>
+
+        <a href="https://www.tiktok.com/@swa_gov" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/tiktok.svg" alt="tiktok">
+        </a>
+
+        <a href="https://www.youtube.com/@swa_gov" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/youtube.svg" alt="youtube">
+        </a>
+
+        <a href="https://www.facebook.com/swa.gov/" target="_blank">
+          <img class="w-10 h-10" src="../../assets/images/dga-icons/facebook.svg" alt="facebook">
+        </a>
+
+      </div>
+
+      <hr>
+
+      <!-- Emergency Contacts -->
+      <h3 class="text-xl font-semibold text-gray-800 my-4">{{language === 'en' ? 'Emergency Contacts' : 'اتصالات
+        الطوارئ'}}</h3>
+      <div class="space-y-2">
+        <div class="flex gap-2 items-center">
+          <p class="text-gray-800">{{language === 'en' ? 'Civil Defense' : 'الدفاع المدني'}}</p>
+          <p class="text-[#1B8354]">998</p>
+        </div>
+        <div class="flex gap-2 items-center">
+          <p class="text-gray-800">{{language === 'en' ? 'Police' : 'الشرطة'}}</p>
+          <p class="text-[#1B8354]">999</p>
+        </div>
+        <div class="flex gap-2 items-center">
+          <p class="text-gray-800">{{language === 'en' ? 'Ambulance' : 'الإسعاف'}}</p>
+          <p class="text-[#1B8354]">997</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

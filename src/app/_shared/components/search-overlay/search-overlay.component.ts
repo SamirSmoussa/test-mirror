@@ -10,17 +10,13 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { NewsItem, NewsService } from '../../../../services/news.service';
-import { SearchDataService } from '../../_services/search-data.service';
+import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 
-import {
-  SearchEngineService,
-  SearchResult,
-} from '../../_services/search-engine.service';
 import { SearchInputComponent } from '../../_forms/search-input/search-input.component';
 import { DgaButtonComponent } from '../../dga-components/dga-button/dga-button.component';
 import test from 'node:test';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
+import { SearchResult } from '../../../features/search-results-list/services/search-engine.service';
 
 // export interface NewsSearchProps {
 //   id: number;
