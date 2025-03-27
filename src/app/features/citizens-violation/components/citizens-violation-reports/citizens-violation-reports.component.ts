@@ -1,58 +1,30 @@
-import {
-  Component,
-  Inject,
-  OnInit,
-  PLATFORM_ID,
-  ViewChild,
-} from '@angular/core';
-import {
-  FormGroup,
-  FormBuilder,
-  Validators,
-  FormsModule,
-  ReactiveFormsModule,
-} from '@angular/forms';
-import { Meta, Title } from '@angular/platform-browser';
-import { take, finalize } from 'rxjs';
-import { UrlService } from '../../core/services/url.service';
-
-import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
-import { NafathService } from '../../_shared/_services/nafath.service';
-import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
-import {
-  IPreviousRoutes,
-  ILink,
-} from '../../_shared/components/page-container/IPreviousRoutes.interface';
-import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from '@angular/animations';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
-import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
-import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
-import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { CitizensViolationReportsService } from '../../_shared/_services/citizens-violation-reports.service';
-import {
-  ICitizensViolationReport,
-  SubmitReportDTO,
-} from '../../_shared/_models/ICitizensViolationReport.interface';
-import {
-  IAddressNew,
-  ILocation,
-  ILocationAddress,
-} from '../../_shared/_models/IAddress.interface';
-import { ReplaceCommasWithHyphensPipe } from '../../_shared/pipes/replace-commas-with-hyphens.pipe';
-import { LocationSelectionComponent } from '../../_shared/components/location-selection/location-selection.component';
-import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
-import { AddressDetailsComponent } from '../../_shared/components/address-details/address-details.component';
-import { LeafletMapComponent } from '../../_shared/components/leaflet-map/leaflet-map.component';
+import { trigger, state, style, transition, animate } from "@angular/animations";
+import { CommonModule } from "@angular/common";
+import { Component, OnInit, ViewChild, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { Router } from "@angular/router";
+import { take, finalize } from "rxjs";
+import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { IAddressNew, ILocationAddress } from "../../../../_shared/_models/IAddress.interface";
+import { ICitizensViolationReport, SubmitReportDTO } from "../../../../_shared/_models/ICitizensViolationReport.interface";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { CitizensViolationReportsService } from "../../../../_shared/_services/citizens-violation-reports.service";
+import { NafathService } from "../../../../_shared/_services/nafath.service";
+import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
+import { AddressDetailsComponent } from "../../../../_shared/components/address-details/address-details.component";
+import { LeafletMapComponent } from "../../../../_shared/components/leaflet-map/leaflet-map.component";
+import { LocationSelectionComponent } from "../../../../_shared/components/location-selection/location-selection.component";
+import { IPreviousRoutes, ILink } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ReplaceCommasWithHyphensPipe } from "../../../../_shared/pipes/replace-commas-with-hyphens.pipe";
+import { UrlService } from "../../../../core/services/url.service";
 
 @Component({
   selector: 'app-citizens-violation-reports',

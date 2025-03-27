@@ -39,7 +39,7 @@ import { TamkeenComponent } from './features/static-pages/components/tamkeen/tam
 import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './features/licensed/components/licensed-entities/licensed-entities.component';
-import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
+import { CitizensViolationReportsComponent } from './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component';
 import { DgaTransactionInqueryFormComponent } from './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
 import { DgaTransactionInqueryComponent } from './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
