@@ -27,12 +27,12 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
-          ? 'التقرير السنوي ٢٠٢٤'
-          : '2024 Annual Report',
+          ? 'التقرير السنوي للهيئة السعودية للمياه ٢٠٢٤'
+          : 'Saudi Water Authority Annual Report 2024',
       fileUrl:
 
         'https://swa-cdn.swa.gov.sa/Reports/SWA_Report_2024_Final_Digital.pdf',
-      date: '2024',
+      date: '2025',
       img: '/assets/images/reports/2024-reports.png',
       color: '#DBA102',
     },
