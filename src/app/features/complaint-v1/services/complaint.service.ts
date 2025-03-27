@@ -7,15 +7,15 @@ import {
 } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { environment } from '../../../environments/environment';
-import { VisitPresidentRequest } from '../_models/visit-president-request';
+import { environment } from '../../../../environments/environment';
+import { VisitPresidentRequest } from '../../../_shared/_models/visit-president-request';
 import {
   ComplaintStatus,
   CreateComplaintDTO,
   CreateComplaintResponse,
   IComplaint,
   ReopenComplaintDto,
-} from '../_models/IComplaint.interface';
+} from '../../../_shared/_models/IComplaint.interface';
 
 @Injectable({
   providedIn: 'root',

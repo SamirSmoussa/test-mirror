@@ -36,7 +36,7 @@ import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-moder
 import { DropdownInputComponent } from "../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { FileDropzoneComponent } from "../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../_shared/_forms/checkbox-input/checkbox-input.component";
-import { ComplaintService } from '../../_shared/_services/complaint.service';
+import { ComplaintService } from '../../features/complaint-v1/services/complaint.service';
 import { EscalationsService } from '../../_shared/_services/escalations.service';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
 

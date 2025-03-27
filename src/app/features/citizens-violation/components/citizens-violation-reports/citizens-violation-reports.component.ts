@@ -13,7 +13,7 @@ import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input
 import { IAddressNew, ILocationAddress } from "../../../../_shared/_models/IAddress.interface";
 import { ICitizensViolationReport, SubmitReportDTO } from "../../../../_shared/_models/ICitizensViolationReport.interface";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { CitizensViolationReportsService } from "../../../../_shared/_services/citizens-violation-reports.service";
+import { CitizensViolationReportsService } from "../../services/citizens-violation-reports.service";
 import { NafathService } from "../../../../_shared/_services/nafath.service";
 import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
 import { AddressDetailsComponent } from "../../../../_shared/components/address-details/address-details.component";

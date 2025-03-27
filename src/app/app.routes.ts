@@ -11,7 +11,7 @@ import { DgaAboutUsComponent } from './features/static-pages/components/dga-abou
 import { DgaLocalContentComponent } from './features/static-pages/components/dga-local-content/dga-local-content.component';
 import { DgaRegulationsRulesComponent } from './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component';
 import { DgaVisitComponent } from './dga-services/dga-visit-president/dga-visit-president.component';
-import { DgaComplaintComponent } from './services/dga-complaint/dga-complaint.component';
+import { DgaComplaintComponent } from './features/complaint-v1/components/dga-complaint/dga-complaint.component';
 import { DgaBoardOfDirectorsComponent } from './features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component';
 import { DgaSiteMapComponent } from './features/site-map/components/dga-site-map/dga-site-map.component';
 import { DgaFAQComponent } from './features/faqs/components/dga-faq/dga-faq.component';

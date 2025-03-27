@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { environment } from '../../../../environments/environment';
 
 import {
   ICitizensViolationReport,
@@ -10,7 +10,7 @@ import {
   SubmitReportDTO,
   SubmitReportResponse,
   CitizensViolationStatus,
-} from '../_models/ICitizensViolationReport.interface';
+} from '../../../_shared/_models/ICitizensViolationReport.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -68,7 +68,7 @@ export class CitizensViolationReportsService {
     },
   ];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   submitReport(report: SubmitReportDTO): Observable<SubmitReportResponse> {
     const formData = this.createFormData(report);

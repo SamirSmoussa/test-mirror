@@ -42,7 +42,7 @@ import {
   IPreviousRoutes,
 } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
-import { ComplaintService } from '../../../../src/app/_shared/_services/complaint.service';
+import { ComplaintService } from '../../features/complaint-v1/services/complaint.service';
 import {
   CreateComplaintDTO,
   IComplaint,
