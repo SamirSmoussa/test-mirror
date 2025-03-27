@@ -6,9 +6,9 @@ import { ICardWithContent } from '../../../../_shared/_models/ICard.interface';
 import { Meta, Title } from '@angular/platform-browser';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
-import { ContentComponent } from "../../../../components-list/content/content.component";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { DgaNewsCardComponent } from "../../../../_shared/dga-components/dga-news-card/dga-news-card.component";
+import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 @Component({
   selector: 'app-dga-community-page',

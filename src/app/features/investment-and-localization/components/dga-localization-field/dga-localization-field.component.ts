@@ -8,9 +8,9 @@ import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.inter
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ContentComponent } from '../../../../components-list/content/content.component';
 import { Localizationitem, LocalizationItemService } from '../../../../core/services/localizationItem.service';
 import { UrlService } from '../../../../core/services/url.service';
+import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 // Register Swiper custom elements
 register();

@@ -6,7 +6,7 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../../../../components-list/content/content.component";
+import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 @Component({
   selector: 'app-dga-sustainability',

@@ -1,10 +1,8 @@
 import { ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ViewEncapsulation, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReusableHeaderBreadcrumbComponent } from '../../../../components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
 import { OpenDataService } from '../../services/opendata.service';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { PaginationComponent } from '../../../../components-list/pagination/pagination.component';
 
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import {
@@ -29,6 +27,8 @@ import {
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
+import { ReusableHeaderBreadcrumbComponent } from '../../../../_shared/dga-components/components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
+import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
 
 @Component({
   selector: 'app-dga-open-data',

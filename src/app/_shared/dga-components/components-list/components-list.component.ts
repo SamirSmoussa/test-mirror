@@ -1,23 +1,19 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-
-import { DashboardCardComponent } from '../_shared/components/dashboard-card/dashboard-card.component';
-import { TypographyComponent } from './typography/typography.component';
-import { ColorsComponent } from './colors/colors.component';
-import { ButtonsComponent } from './buttons/buttons.component';
-import { InputsComponent } from './inputs/inputs.component';
-import { DropdownsComponent } from './dropdowns/dropdowns.component';
-import { CheckboxesComponent } from './checkboxes/checkboxes.component';
-import { TogglesComponent } from './toggles/toggles.component';
-import { TooltipsComponent } from './tooltips/tooltips.component';
-import { NafathAuthComponent } from '../_shared/components/nafath/nafath.component';
-import { ServiceCardComponent } from '../_shared/components/service-card/service-card.component';
-import { NewsCardsComponent } from '../_shared/components/news-cards/news-cards.component';
+import { CategoryButtonComponent } from '../../components/buttons/category-button/category-button.component';
+import { RadioComponent } from '../../components/buttons/radio/radio.component';
+import { SubmitComponent } from '../../components/buttons/submit/submit.component';
+import { DashboardCardComponent } from '../../components/dashboard-card/dashboard-card.component';
+import { NafathAuthComponent } from '../../components/nafath/nafath.component';
+import { NewsCardsComponent } from '../../components/news-cards/news-cards.component';
+import { ServiceCardComponent } from '../../components/service-card/service-card.component';
 import { BoxShadowComponent } from './box-shadow/box-shadow.component';
+import { ButtonsComponent } from './buttons/buttons.component';
+import { ColorsComponent } from './colors/colors.component';
+import { DropdownsComponent } from './dropdowns/dropdowns.component';
 import { IconsBoxComponent } from './icons-box/icons-box.component';
+import { InputsComponent } from './inputs/inputs.component';
 import { ReusableHeaderBreadcrumbComponent } from './reusable-header-breadcrumb/reusable-header-breadcrumb.component';
-import { RadioComponent } from "../_shared/components/buttons/radio/radio.component";
-import { CategoryButtonComponent } from '../_shared/components/buttons/category-button/category-button.component';
-import { SubmitComponent } from "../_shared/components/buttons/submit/submit.component";
+import { TypographyComponent } from './typography/typography.component';
 
 @Component({
   selector: 'app-components-list',
@@ -40,19 +36,19 @@ import { SubmitComponent } from "../_shared/components/buttons/submit/submit.com
     RadioComponent,
     CategoryButtonComponent,
     SubmitComponent
-],
+  ],
   templateUrl: './components-list.component.html',
   styleUrls: ['./components-list.component.scss'],
 })
 export class ComponentsListComponent {
   en = $localize`:@@en:en`;
   currentLang!: string;
-  constructor(private elRef: ElementRef){
+  constructor(private elRef: ElementRef) {
     this.currentLang = this.elRef.nativeElement.ownerDocument.documentElement.getAttribute('lang') || 'ar';
   }
 
   @ViewChild(InputsComponent) inputsComponent!: InputsComponent;
-  Hello:string="Hello"
+  Hello: string = "Hello"
   canDeactivate(): boolean {
     if (this.inputsComponent && this.inputsComponent.form.dirty) {
       return confirm(
@@ -73,19 +69,19 @@ export class ComponentsListComponent {
 
   toggleYesSelection() {
     this.isYesSelected = !this.isYesSelected;
-    if(this.isYesSelected){
-      this.isNoSelected=false;
+    if (this.isYesSelected) {
+      this.isNoSelected = false;
     }
     else
-    this.isNoSelected=true;
+      this.isNoSelected = true;
   }
   toggleNoSelection() {
     this.isNoSelected = !this.isNoSelected;
-    if(this.isNoSelected){
-      this.isYesSelected=false;
+    if (this.isNoSelected) {
+      this.isYesSelected = false;
     }
     else
-    this.isYesSelected=true;
+      this.isYesSelected = true;
   }
-  }
+}
 

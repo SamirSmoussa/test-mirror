@@ -8,7 +8,7 @@ import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.inter
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ContentComponent } from "../../../../components-list/content/content.component";
+import { ContentComponent } from "../../../../_shared/dga-components/components-list/content/content.component";
 
 @Component({
   selector: 'app-dga-laborateies-watiira',

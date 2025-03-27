@@ -8,11 +8,11 @@ import { UrlService } from '../../../../core/services/url.service';
 import { DgaNewsCardComponent } from '../../../../_shared/dga-components/dga-news-card/dga-news-card.component';
 import { CommonModule } from '@angular/common';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { PaginationComponent } from '../../../../components-list/pagination/pagination.component';
 import { RouterModule } from '@angular/router';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
 
 @Component({
   standalone: true,

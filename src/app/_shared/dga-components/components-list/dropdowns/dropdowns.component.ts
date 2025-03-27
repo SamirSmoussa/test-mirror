@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { DropdownComponent } from '../../_shared/components/dropdown/dropdown.component';
 import { FormBuilder } from '@angular/forms';
+import { DropdownComponent } from '../../../components/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-dropdowns',
@@ -42,7 +42,7 @@ export class DropdownsComponent {
   personalUsers: number = 678;
   inactiveUsers: number = 89;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) { }
 
   onTypeSelected(selectedType: any) {
     this.selectedType = selectedType;

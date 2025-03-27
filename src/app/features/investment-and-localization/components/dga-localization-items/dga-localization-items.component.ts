@@ -6,9 +6,9 @@ import { Router } from '@angular/router';
 import { register } from 'swiper/element/bundle';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ContentComponent } from '../../../../components-list/content/content.component';
 import { Localizationitem, LocalizationItemService } from '../../../../core/services/localizationItem.service';
 import { UrlService } from '../../../../core/services/url.service';
+import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 // Register Swiper custom elements
 register();

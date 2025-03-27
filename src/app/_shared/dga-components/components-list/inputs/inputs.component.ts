@@ -1,19 +1,10 @@
-import { Component, HostListener } from '@angular/core';
-import {
-  FormBuilder,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  startsWith05,
-  numericOnly,
-} from '../../_shared/_forms/custom-validation/phoneNumberValidator';
-import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { CommonModule } from '@angular/common';
-import { DropdownComponent } from '../../_shared/components/dropdown/dropdown.component';
-import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { CommonModule } from "@angular/common";
+import { Component, HostListener } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { startsWith05, numericOnly } from "../../../_forms/custom-validation/phoneNumberValidator";
+import { FileDropzoneComponent } from "../../../_forms/file-dropzone/file-dropzone.component";
+import { TextInputModernComponent2 } from "../../../_forms/text-input-modern2/text-input-modern.component2";
+import { DropdownComponent } from "../../../components/dropdown/dropdown.component";
 
 @Component({
   selector: 'app-inputs',
