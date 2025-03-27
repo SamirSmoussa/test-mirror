@@ -5,8 +5,8 @@ import { PageNotFoundComponent } from './features/static-pages/components/page-n
 import { DgaHomeComponent } from './features/static-pages/components/dga-home/dga-home.component';
 import { DgaSingleNewsComponent } from './features/news/components/dga-single-news/dga-single-news.component';
 import { DgaAllNewsComponent } from './features/news/components/dga-all-news/dga-all-news.component';
-import { DgaServicesComponent } from './dga-services/dga-services.component';
-import { DgaServiceDetailComponent } from './dga-services/dga-service-detail/dga-service-detail.component';
+import { DgaServicesComponent } from './features/service-layout/components/dga-services/dga-services.component';
+import { DgaServiceDetailComponent } from './features/service-layout/components/dga-services/dga-service-detail/dga-service-detail.component';
 import { DgaAboutUsComponent } from './features/static-pages/components/dga-about-us/dga-about-us.component';
 import { DgaLocalContentComponent } from './features/static-pages/components/dga-local-content/dga-local-content.component';
 import { DgaRegulationsRulesComponent } from './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component';

@@ -1,43 +1,22 @@
-import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from '@angular/animations';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import {
-  Component,
-  Inject,
-  OnInit,
-  PLATFORM_ID,
-  Renderer2,
-} from '@angular/core';
+import { trigger, state, style, transition, animate } from "@angular/animations";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, OnInit, Inject, PLATFORM_ID, Renderer2 } from "@angular/core";
+import { FormBuilder } from "@angular/forms";
 import { Meta, Title as TitleService } from '@angular/platform-browser';
-import {
-  ActivatedRoute,
-  NavigationCancel,
-  NavigationEnd,
-  NavigationError,
-  Router,
-  RouterModule,
-} from '@angular/router';
-import { EServicesService } from '../../core/services/EServices.service';
-import { Service } from '../../../../src/app/_shared/_models/service';
-import { UrlService } from '../../core/services/url.service';
-import {
-  ILink,
-  IPreviousRoutes,
-} from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
-import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';
-import { FormBuilder } from '@angular/forms';
-import { SkeletonComponent } from '../../_shared/dga-components/skeleton/skeleton.component';
-import { DgaBreadcrumbComponent } from '../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
-import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
-import { ServiceBoxDetailComponent } from '../../_shared/dga-components/service-box-detail/service-box-detail.component';
-import { DgaSuggestionsComponent } from '../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
-import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
+import { ILocalizedItem } from "../../../../../_shared/_models/ILocalizedItem.interface";
+import { Service } from "../../../../../_shared/_models/service";
+import { IPreviousRoutes, ILink } from "../../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaBreadcrumbComponent } from "../../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
+import { DgaButtonComponent } from "../../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaLoaderComponent } from "../../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaSuggestionsComponent } from "../../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { ServiceBoxDetailComponent } from "../../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
+import { SkeletonComponent } from "../../../../../_shared/dga-components/skeleton/skeleton.component";
+import { EServicesService } from "../../../../../core/services/EServices.service";
+import { UrlService } from "../../../../../core/services/url.service";
 
 @Component({
   selector: 'app-dga-service-detail',

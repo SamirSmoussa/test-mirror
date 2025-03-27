@@ -1,38 +1,22 @@
-import {
-  Component,
-  Inject,
-  OnInit,
-  PLATFORM_ID,
-  Renderer2,
-} from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
-import { EServicesService } from '../core/services/EServices.service';
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../core/services/url.service';
-import { of, delay } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../src/environments/environment';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import {
-  ILink,
-  IPreviousRoutes,
-} from '../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
-
-import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from '@angular/animations';
-import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { DgaToggleButtonGroupComponent } from '../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
-import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
-import { SkeletonCardComponent } from '../_shared/dga-components/skeleton-card/skeleton-card.component';
-import { DgaCardServiceComponent } from '../_shared/dga-components/dga-card-service/dga-card-service.component';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { trigger, state, style, transition, animate } from "@angular/animations";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, OnInit, Inject, PLATFORM_ID, Renderer2 } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormBuilder } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { Router } from "@angular/router";
+import { environment } from "../../../../../environments/environment";
+import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaCardServiceComponent } from "../../../../_shared/dga-components/dga-card-service/dga-card-service.component";
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
+import { SkeletonCardComponent } from "../../../../_shared/dga-components/skeleton-card/skeleton-card.component";
+import { EServicesService } from "../../../../core/services/EServices.service";
+import { UrlService } from "../../../../core/services/url.service";
 
 @Component({
   selector: 'app-dga-services',
