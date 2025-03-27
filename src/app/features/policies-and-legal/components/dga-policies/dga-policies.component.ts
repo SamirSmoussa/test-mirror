@@ -1,14 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { Service } from '../_shared/_models/service';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { log } from 'console';
-import { CommonModule } from '@angular/common';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { UrlService } from "../../../../../services/url.service";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { Service } from "../../../../_shared/_models/service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 
 @Component({
   selector: 'app-dga-policies',

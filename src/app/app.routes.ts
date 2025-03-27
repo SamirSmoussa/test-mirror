@@ -23,7 +23,7 @@ import { DgaVisionComponent } from './dga-vision/dga-vision.component';
 import { DgaRelatedSectorsComponent } from './dga-related-sectors/dga-related-sectors.component';
 import { DgaNationalWaterStrategyComponent } from './dga-national-water-strategy/dga-national-water-strategy.component';
 import { DgaOpenDataComponent } from './features/open-data/components/dga-open-data/dga-open-data.component';
-import { DgaPoliciesComponent } from './dga-policies/dga-policies.component';
+import { DgaPoliciesComponent } from './features/policies-and-legal/components/dga-policies/dga-policies.component';
 import { DgaWaterAuthorityStrategyComponent } from './dga-water-authority-strategy/dga-water-authority-strategy.component';
 import { CommunicationChannelsComponent } from './communication-channels/communication-channels.component';
 import { DgaWaterSectorGovernanceComponent } from './dga-water-sector-governance/dga-water-sector-governance.component';
