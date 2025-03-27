@@ -51,9 +51,9 @@ import { SawqiServiceRequestComponent } from './features/SAWQI/components/sawqi-
 import { JourneySwaComponent } from './features/static-pages/components/journey-swa/journey-swa.component';
 import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
 import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
-import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
-import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
-import { DgalocalizationItemsComponent } from './dga-localization-items/dga-localization-items.component';
+import { DgaInvestmentChancesComponent } from './features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component';
+import { DgaLocalizationFieldComponent } from './features/investment-and-localization/components/dga-localization-field/dga-localization-field.component';
+import { DgalocalizationItemsComponent } from './features/investment-and-localization/components/dga-localization-items/dga-localization-items.component';
 import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
 import { DgaLaborateiesWatiiraComponent } from './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component';
 import { DgaPatentsComponent } from './features/WTIIRA/components/dga-patents/dga-patents.component';

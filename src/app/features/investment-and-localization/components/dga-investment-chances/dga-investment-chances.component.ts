@@ -1,36 +1,35 @@
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { UrlService } from '../core/services/url.service';
-import { Meta } from '@angular/platform-browser';
-import { Title } from '@angular/platform-browser';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ContentComponent } from "../components-list/content/content.component";
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Inject, PLATFORM_ID, ElementRef, ViewChild } from "@angular/core";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { Router } from "@angular/router";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { ContentComponent } from "../../../../components-list/content/content.component";
+import { UrlService } from "../../../../core/services/url.service";
 import { register } from 'swiper/element/bundle';
-import { LocalizationItemService, Localizationitem } from '../core/services/localizationItem.service';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
+
 
 // Register Swiper custom elements
 register();
 
 @Component({
-  selector: 'app-dga-localization-field',
-  templateUrl: './dga-localization-field.component.html',
-  styleUrls: ['./dga-localization-field.component.scss'],
+  selector: 'app-dga-investment-chances',
+  templateUrl: './dga-investment-chances.component.html',
+  styleUrls: ['./dga-investment-chances.component.scss'],
   standalone: true,
   imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent, DgaButtonComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
 
-export class DgaLocalizationFieldComponent {
+export class DgaInvestmentChancesComponent {
   currentLang: string = 'ar';
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
-
 
   fullUrlWithoutPath = '';
   lang: any;
@@ -39,14 +38,12 @@ export class DgaLocalizationFieldComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' }, link: { path: '/investment-chances' }
+      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' },
     },
   ];
 
 
-  pageName: ILocalizedItem = { en: 'Localization', ar: 'مجال التوطين' };
-
-  cards: Localizationitem[] | null = null;
+  pageName: ILocalizedItem = { en: 'About Investment opportunities', ar: 'نبذة عن الفرص الإستثمارية' };
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -55,7 +52,6 @@ export class DgaLocalizationFieldComponent {
     private elRef: ElementRef,
     private metaService: Meta,
     private titleService: Title,
-    private localizationItemsService: LocalizationItemService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
@@ -69,16 +65,7 @@ export class DgaLocalizationFieldComponent {
   }
 
   ngOnInit() {
-
-    this.localizationItemsService.getAllLocalizationitems().subscribe({
-      next: (item) => {
-        this.cards = item;
-        this.setMetaTags();
-      },
-      error: () => {
-        this.router.navigate(['/404']);
-      },
-    });
+    this.setMetaTags();
   }
 
 
@@ -169,7 +156,7 @@ export class DgaLocalizationFieldComponent {
   }
 
   setMetaTags() {
-    const title = (this.en === 'en' ? 'Saudi Water Authority | Localization' : 'الهيئة السعودية للمياه |  مجال التوطين');
+    const title = (this.en === 'en' ? 'Saudi Water Authority | Investment Chances' : 'الهيئة السعودية للمياه |  نبذة عن الفرص الإستثمارية');
     const description = (this.en === 'en' ? 'Investment Chances Page | Saudi Water Authority' : 'الصفحة الفرص الإستثمارية | الهيئة السعودية للمياه');
     const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 

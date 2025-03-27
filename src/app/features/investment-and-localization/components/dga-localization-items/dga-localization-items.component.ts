@@ -1,14 +1,14 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { Router, RouterModule, ActivatedRoute } from '@angular/router';
-import { UrlService } from '../core/services/url.service';
-import { Meta } from '@angular/platform-browser';
-import { Title } from '@angular/platform-browser';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ContentComponent } from "../components-list/content/content.component";
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Inject, PLATFORM_ID, ElementRef, ViewChild } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { register } from 'swiper/element/bundle';
-import { LocalizationItemService, Localizationitem } from '../core/services/localizationItem.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ContentComponent } from '../../../../components-list/content/content.component';
+import { Localizationitem, LocalizationItemService } from '../../../../core/services/localizationItem.service';
+import { UrlService } from '../../../../core/services/url.service';
 
 // Register Swiper custom elements
 register();
