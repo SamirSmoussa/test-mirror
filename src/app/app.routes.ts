@@ -20,7 +20,7 @@ import { DgaSustainabilityComponent } from './features/static-pages/components/d
 import { DgaCommunityPageComponent } from './features/static-pages/components/dga-community-page/dga-community-page.component';
 import { DgaReportsComponent } from './features/reports/components/dga-reports/dga-reports.component';
 import { DgaVisionComponent } from './features/static-pages/components/dga-vision/dga-vision.component';
-import { DgaRelatedSectorsComponent } from './dga-related-sectors/dga-related-sectors.component';
+import { DgaRelatedSectorsComponent } from './features/sector-governance/components/dga-related-sectors/dga-related-sectors.component';
 import { DgaNationalWaterStrategyComponent } from './features/static-pages/components/dga-national-water-strategy/dga-national-water-strategy.component';
 import { DgaOpenDataComponent } from './features/open-data/components/dga-open-data/dga-open-data.component';
 import { DgaPoliciesComponent } from './features/policies-and-legal/components/dga-policies/dga-policies.component';
@@ -36,7 +36,7 @@ import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
 import { TamkeenComponent } from './tamkeen/tamkeen.component';
-import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pagination/dga-all-news-without-pagination.component';
+import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
 import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';

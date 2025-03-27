@@ -1,14 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
-
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { CommonModule } from '@angular/common';
-import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaButtonComponent } from "../_shared/dga-components/dga-button/dga-button.component";
+import { CommonModule } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
+import { UrlService } from "../../../../../services/url.service";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 
 @Component({
   selector: 'app-dga-related-sectors',

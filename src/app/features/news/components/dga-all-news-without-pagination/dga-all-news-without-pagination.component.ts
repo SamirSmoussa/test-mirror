@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
-import { DgaPageContainerComponent } from '../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { NewsItem, NewsService } from '../features/news/services/news.service';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../services/url.service';
-import { DgaNewsCardComponent } from '../_shared/dga-components/dga-news-card/dga-news-card.component';
-import { CommonModule } from '@angular/common';
-import { NgxPaginationModule } from 'ngx-pagination';
-import { RouterModule } from '@angular/router';
-import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
-import { DropdownInputComponent } from '../_shared/_forms/dropdown-input/dropdown-input.component';
+import { CommonModule } from "@angular/common";
+import { Component } from "@angular/core";
+import { FormsModule, ReactiveFormsModule, FormBuilder } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
+import { NgxPaginationModule } from "ngx-pagination";
+import { NewsItem, NewsService } from '../../services/news.service';
+import { UrlService } from "../../../../../services/url.service";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaNewsCardComponent } from "../../../../_shared/dga-components/dga-news-card/dga-news-card.component";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 
 @Component({
   standalone: true,
