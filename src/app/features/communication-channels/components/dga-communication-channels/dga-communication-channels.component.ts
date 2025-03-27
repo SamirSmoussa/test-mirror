@@ -1,14 +1,14 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ICommunicationChannel } from './ICommunicationChannel.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { Validators, FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { DgaBreadcrumbComponent } from "../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { TextInputModernComponent2 } from "../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DropdownInputComponent } from "../_shared/_forms/dropdown-input/dropdown-input.component";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { ReactiveFormsModule, Validators, FormBuilder } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
+import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
+import { ICommunicationChannel } from "./ICommunicationChannel.interface";
 
 @Component({
   selector: 'app-dga-communication-channels',

@@ -5,7 +5,7 @@ import { Validators, FormBuilder } from '@angular/forms';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
 import { MetaTagsService } from '../_shared/_services/meta-tags.service';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ICommunicationChannel } from '../communication-channels/ICommunicationChannel.interface';
+import { ICommunicationChannel } from '../features/communication-channels/components/communication-channels/ICommunicationChannel.interface';
 import { EServicesService } from '../core/services/EServices.service';
 import { RouterModule } from '@angular/router';
 import { SkeletonComponent } from "../_shared/dga-components/skeleton/skeleton.component";
