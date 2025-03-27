@@ -54,7 +54,7 @@ import { DgaCoopTrainingComponent } from './features/coop-training/components/dg
 import { DgaInvestmentChancesComponent } from './features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component';
 import { DgaLocalizationFieldComponent } from './features/investment-and-localization/components/dga-localization-field/dga-localization-field.component';
 import { DgalocalizationItemsComponent } from './features/investment-and-localization/components/dga-localization-items/dga-localization-items.component';
-import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
+import { DgaSatisfactionSurveyComponent } from './features/satisfaction-survey/components/dga-satisfaction-survey/dga-satisfaction-survey.component';
 import { DgaLaborateiesWatiiraComponent } from './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component';
 import { DgaPatentsComponent } from './features/WTIIRA/components/dga-patents/dga-patents.component';
 import { DgaPilotPlantComponent } from './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component';
