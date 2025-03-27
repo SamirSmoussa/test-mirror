@@ -7,8 +7,8 @@ import { RouterModule } from "@angular/router";
 import { CountUp } from "countup.js";
 import { Router } from "@angular/router";
 import { register } from 'swiper/element/bundle';
-import { SharedService } from "../../../services/shared.service";
-import { UrlService } from "../../../services/url.service";
+import { SharedService } from "../../core/services/shared.service";
+import { UrlService } from "../../core/services/url.service";
 import { CountUpDirective } from "../../_shared/directives/count-up-directive";
 
 // Register Swiper custom elements

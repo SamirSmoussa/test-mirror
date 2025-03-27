@@ -9,7 +9,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { EServicesService } from '../core/services/EServices.service';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../core/services/url.service';
 import { of, delay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../src/environments/environment';

@@ -13,7 +13,7 @@ import {
   isPlatformServer,
 } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { UrlService } from '../../../../services/url.service';
+import { UrlService } from '../../../core/services/url.service';
 import { ILocalizedItem } from '../../_models/ILocalizedItem.interface';
 import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 import { DgaNewsCardComponent } from '../dga-news-card/dga-news-card.component';

@@ -35,7 +35,7 @@ import { DgaOpenDataRequestComponent } from './features/open-data/components/dga
 import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
 import { SearchResultsComponent } from './search-results/search-results.component';
-import { TamkeenComponent } from './tamkeen/tamkeen.component';
+import { TamkeenComponent } from './features/static-pages/components/tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './components-list/components-list.component';
 import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
@@ -48,7 +48,7 @@ import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-v
 import { VerifyLicenseComponent } from './verify-license/verify-license.component';
 import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
-import { JourneySwaComponent } from './journey-swa/journey-swa.component';
+import { JourneySwaComponent } from './features/static-pages/components/journey-swa/journey-swa.component';
 import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
 import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
 import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';

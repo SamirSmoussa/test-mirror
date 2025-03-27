@@ -18,14 +18,14 @@ import {
   transition,
   animate,
 } from '@angular/animations'; // Import Angular animation functions
-import { DropdownService } from '../../../../src/services/dropdown.service';
+import { DropdownService } from '../../core/services/dropdown.service';
 import { environment } from '../../../../src/environments/environment';
 import { Subscription, filter } from 'rxjs';
 import { fadeInOutAnimation } from '../../../../src/animations/animations';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { SharedService } from '../../../../src/services/shared.service';
-import { UrlService } from '../../../../src/services/url.service';
+import { SharedService } from '../../core/services/shared.service';
+import { UrlService } from '../../core/services/url.service';
 // import { menuItems } from './menu-items';
 import { SearchOverlayComponent } from '../../_shared/components/search-overlay/search-overlay.component';
 import { MenuItem, menuItems } from './menu-items';

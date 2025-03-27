@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } 
 import { Title } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
 import { Router } from "@angular/router";
-import { UrlService } from "../../../../../services/url.service";
+import { UrlService } from "../../../../core/services/url.service";
 import { DgaToasterService } from "../../../../_shared/_dga-toaster/services/dga-toaster.service";
 import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
 import { DatePickerComponent } from "../../../../_shared/_forms/date-picker/date-picker.component";

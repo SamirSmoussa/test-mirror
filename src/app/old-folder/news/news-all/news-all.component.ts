@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NewsItem, NewsService } from '../../../features/news/services/news.service';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../../../src/services/url.service';
+import { UrlService } from '../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../../src/app/_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { CommonModule } from '@angular/common';

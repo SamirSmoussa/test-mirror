@@ -25,7 +25,7 @@ import {
 } from '@angular/router';
 import { EServicesService } from '../../core/services/EServices.service';
 import { Service } from '../../../../src/app/_shared/_models/service';
-import { UrlService } from '../../../../src/services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import {
   ILink,
   IPreviousRoutes,

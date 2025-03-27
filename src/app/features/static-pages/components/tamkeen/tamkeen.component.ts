@@ -3,8 +3,8 @@ import { Component, HostListener, Inject, Input, OnInit, PLATFORM_ID } from '@an
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../src/services/url.service';
-import { SafeHtmlPipe } from '../_shared/pipes/safe-html-pipe';
+import { SafeHtmlPipe } from '../../../../_shared/pipes/safe-html-pipe';
+import { UrlService } from '../../../../core/services/url.service';
 
 @Component({
   selector: 'app-tamkeen',

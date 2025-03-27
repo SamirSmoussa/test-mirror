@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../features/news/services/news.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { UrlService } from '../../../../src/services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { LatestNewsSectionComponent } from "./latest-news-section/latest-news-section.component";
 
 @Component({

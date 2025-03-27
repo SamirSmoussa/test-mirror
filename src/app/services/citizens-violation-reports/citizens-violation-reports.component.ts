@@ -14,7 +14,7 @@ import {
 } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { take, finalize } from 'rxjs';
-import { UrlService } from '../../../services/url.service';
+import { UrlService } from '../../core/services/url.service';
 
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
 import { NafathService } from '../../_shared/_services/nafath.service';

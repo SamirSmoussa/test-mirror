@@ -5,7 +5,7 @@ import { Meta, Title } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
 import { NgxPaginationModule } from "ngx-pagination";
 import { NewsItem, NewsService } from '../../services/news.service';
-import { UrlService } from "../../../../../services/url.service";
+import { UrlService } from "../../../../core/services/url.service";
 import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";

@@ -3,9 +3,9 @@ import { Component, ElementRef, EventEmitter, HostListener, Inject, OnInit, Outp
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 
 import { Subscription, filter } from 'rxjs';
-import { DropdownService } from '../../../../../src/services/dropdown.service';
-import { SharedService } from '../../../../../src/services/shared.service';
-import { UrlService } from '../../../../../src/services/url.service';
+import { DropdownService } from '../../../core/services/dropdown.service';
+import { SharedService } from '../../../core/services/shared.service';
+import { UrlService } from '../../../core/services/url.service';
 import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
 import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";

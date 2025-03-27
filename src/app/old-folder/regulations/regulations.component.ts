@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { Page } from '../../_shared/enums/page.class';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';

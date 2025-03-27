@@ -14,7 +14,7 @@ import { HostListener } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as AOS from 'aos';
-import { BusyService } from '../../src/services/busy.service';
+import { BusyService } from './core/services/busy.service';
 import {
   trigger,
   state,
@@ -165,7 +165,7 @@ export class AppComponent implements OnInit {
                     composerPlaceholder: `${composerPlaceholder}`,
                   },
                 });
-                
+
                 const removeSpinner = window.botpress
                   .webchatIframe as HTMLIFrameElement;
 

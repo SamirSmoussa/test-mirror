@@ -3,7 +3,7 @@ import { Component, ViewChild, Inject, PLATFORM_ID } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Meta, Title } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
-import { UrlService } from "../../../../../services/url.service";
+import { UrlService } from "../../../../core/services/url.service";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";

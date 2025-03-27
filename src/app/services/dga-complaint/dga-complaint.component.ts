@@ -36,7 +36,7 @@ import { NafathService } from '../../../../src/app/_shared/_services/nafath.serv
 import { SaudiCitiesService } from '../../../../src/app/_shared/_services/saudi-cities.service';
 import { SaudiCityApiService } from '../../../../src/app/_shared/_services/saudi-city-api.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
-import { UrlService } from '../../../../src/services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import {
   ILink,
   IPreviousRoutes,

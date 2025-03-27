@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { UrlService } from '../../../services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { VideoBannerComponent } from "../../_shared/components/video-banner/video-banner.component";
 
 @Component({

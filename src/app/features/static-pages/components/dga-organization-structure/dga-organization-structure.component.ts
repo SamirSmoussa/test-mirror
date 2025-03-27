@@ -2,7 +2,7 @@ import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";

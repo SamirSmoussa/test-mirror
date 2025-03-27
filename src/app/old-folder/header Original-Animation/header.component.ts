@@ -6,8 +6,8 @@ import { RouterModule, NavigationEnd } from '@angular/router';
 import { Router } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
 import { fadeInOutAnimation } from '../../../animations/animations';
-import { DropdownService } from '../../../services/dropdown.service';
-import { SharedService } from '../../../services/shared.service';
+import { DropdownService } from '../../core/services/dropdown.service';
+import { SharedService } from '../../core/services/shared.service';
 export const FULL_URL = new InjectionToken<string>('fullUrl');
 
 

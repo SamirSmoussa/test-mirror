@@ -27,7 +27,7 @@ import { NafathService } from '../../../../src/app/_shared/_services/nafath.serv
 import { SaudiCitiesService } from '../../../../src/app/_shared/_services/saudi-cities.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
 import { VisitPresidentService } from '../../../../src/app/_shared/_services/visit-president.service';
-import { UrlService } from '../../../../src/services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { ILink, IPreviousRoutes } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { ToggleButtonGroupComponent } from "../../_shared/components/toggle-button-group/toggle-button-group.component";
 import { TextInputModernComponent2 } from "../../_shared/_forms/text-input-modern2/text-input-modern.component2";

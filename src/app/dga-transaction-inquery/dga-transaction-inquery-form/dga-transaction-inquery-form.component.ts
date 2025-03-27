@@ -11,7 +11,7 @@ import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page
 import { DgaToggleButtonGroupComponent } from '../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
 import { Meta, Title } from '@angular/platform-browser';
 import { finalize, take } from 'rxjs';
-import { UrlService } from '../../../services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
 import { VisitPresidentRequest } from '../../_shared/_models/visit-president-request';
 import { CompaniesService } from '../../_shared/_services/companies.service';

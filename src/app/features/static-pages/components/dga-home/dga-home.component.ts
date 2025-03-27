@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { ICardWithContent } from '../../../../_shared/_models/ICard.interface';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';

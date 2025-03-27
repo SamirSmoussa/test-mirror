@@ -12,7 +12,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../core/services/url.service';
 import { SearchDataService } from '../_shared/_services/search-data.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { NewsItem, NewsService } from '../features/news/services/news.service';

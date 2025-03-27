@@ -1,7 +1,7 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';

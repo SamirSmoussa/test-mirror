@@ -5,7 +5,7 @@ import { Meta, Title } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
 import { Router } from "@angular/router";
 import { LicenseService } from "../../../../old_services/license.service";
-import { UrlService } from "../../../../services/url.service";
+import { UrlService } from "../../../core/services/url.service";
 import { CheckboxInputComponent } from "../../../_shared/_forms/checkbox-input/checkbox-input.component";
 import { DropdownInputComponent } from "../../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { TextInputModernComponent2 } from "../../../_shared/_forms/text-input-modern2/text-input-modern.component2";

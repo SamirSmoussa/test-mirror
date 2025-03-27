@@ -8,7 +8,7 @@ import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedIt
 import { OpenDataService } from '../../features/open-data/services/opendata.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
 import { IPreviousRoutes } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
-import { UrlService } from '../../../../src/services/url.service';
+import { UrlService } from '../../core/services/url.service';
 import { EventService } from '../../_shared/_services/event-service.service';
 import { MetaTagsService } from '../../../../src/app/_shared/_services/meta-tags.service';
 import { countries } from '../../../../src/app/_shared/_models/countries-list';

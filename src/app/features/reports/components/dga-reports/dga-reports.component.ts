@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 // import { FooterComponent } from '../footer/footer.component';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';

@@ -1,6 +1,6 @@
 import { Component, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { UrlService } from '../../../../../services/url.service';
+import { UrlService } from '../../../../core/services/url.service';
 import { Router, RouterModule } from '@angular/router';
 import { ICardWithContent } from '../../../../_shared/_models/ICard.interface';
 import { Meta, Title } from '@angular/platform-browser';

@@ -1,7 +1,7 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../core/services/url.service';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
@@ -9,7 +9,7 @@ import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousR
 import { ContentComponent } from "../components-list/content/content.component";
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { register } from 'swiper/element/bundle';
-import { LocalizationItemService , Localizationitem } from '../../services/localizationItem.service';
+import { LocalizationItemService, Localizationitem } from '../core/services/localizationItem.service';
 import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
 
 // Register Swiper custom elements
@@ -20,7 +20,7 @@ register();
   templateUrl: './dga-localization-field.component.html',
   styleUrls: ['./dga-localization-field.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent , DgaButtonComponent],
+  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent, DgaButtonComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
@@ -30,7 +30,7 @@ export class DgaLocalizationFieldComponent {
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
-  
+
 
   fullUrlWithoutPath = '';
   lang: any;
@@ -39,14 +39,14 @@ export class DgaLocalizationFieldComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar:  'الفرص الإستثمارية' }, link:{ path:'/investment-chances'}
+      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' }, link: { path: '/investment-chances' }
     },
   ];
 
 
   pageName: ILocalizedItem = { en: 'Localization', ar: 'مجال التوطين' };
 
-  cards:Localizationitem[]|null=null;
+  cards: Localizationitem[] | null = null;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -71,14 +71,14 @@ export class DgaLocalizationFieldComponent {
   ngOnInit() {
 
     this.localizationItemsService.getAllLocalizationitems().subscribe({
-          next: (item) => {
-            this.cards = item;
-            this.setMetaTags();
-          },
-          error: () => {
-            this.router.navigate(['/404']);
-          },
-        });
+      next: (item) => {
+        this.cards = item;
+        this.setMetaTags();
+      },
+      error: () => {
+        this.router.navigate(['/404']);
+      },
+    });
   }
 
 

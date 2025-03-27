@@ -5,10 +5,10 @@ import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/comm
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 // import * as AOS from 'aos';
 import { CountUp } from 'countup.js';
-import { SharedService } from '../../../src/services/shared.service';
+import { SharedService } from '../core/services/shared.service';
 import Swiper from 'swiper';
 import { SwiperOptions } from 'swiper/types';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../core/services/url.service';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 // import * as Aos from 'aos';
 // import { SwiperModule } from 'swiper/angular';

@@ -1,7 +1,7 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../src/services/url.service';
+import { UrlService } from '../core/services/url.service';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
@@ -20,7 +20,7 @@ register();
   templateUrl: './dga-investment-chances.component.html',
   styleUrls: ['./dga-investment-chances.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent,DgaButtonComponent],
+  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent, DgaButtonComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
@@ -38,7 +38,7 @@ export class DgaInvestmentChancesComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar:  'الفرص الإستثمارية' },
+      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' },
     },
   ];
 

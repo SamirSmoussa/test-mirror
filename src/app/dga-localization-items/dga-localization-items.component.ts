@@ -1,14 +1,14 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { Router, RouterModule ,ActivatedRoute} from '@angular/router';
-import { UrlService } from '../../services/url.service';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
+import { UrlService } from '../core/services/url.service';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
 import { ContentComponent } from "../components-list/content/content.component";
 import { DgaPageContainerComponent } from "../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { register } from 'swiper/element/bundle';
-import { LocalizationItemService , Localizationitem } from '../../services/localizationItem.service';
+import { LocalizationItemService, Localizationitem } from '../core/services/localizationItem.service';
 
 // Register Swiper custom elements
 register();
@@ -32,24 +32,24 @@ export class DgalocalizationItemsComponent {
   fullUrlWithoutPath = '';
   lang: any;
 
-  itemId:string | null = null;
+  itemId: string | null = null;
 
-  model: Localizationitem| undefined;
+  model: Localizationitem | undefined;
 
 
   language: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar:  'الفرص الإستثمارية' }, link: { path: '/investment-chances' } 
+      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' }, link: { path: '/investment-chances' }
     },
     {
-      title: { en: 'Localization', ar:  ' مجال التوطين' }, link: { path: '/localization-field' }
+      title: { en: 'Localization', ar: ' مجال التوطين' }, link: { path: '/localization-field' }
     },
   ];
 
 
-  pageName: any ;
+  pageName: any;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -59,7 +59,7 @@ export class DgalocalizationItemsComponent {
     private metaService: Meta,
     private titleService: Title,
     private route: ActivatedRoute,
-    private localizationService : LocalizationItemService
+    private localizationService: LocalizationItemService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
@@ -80,16 +80,16 @@ export class DgalocalizationItemsComponent {
         const id = parseInt(this.itemId, 10);
         this.localizationService.getLocalizationitemById(id).subscribe({
           next: (item) => {
-            if(item){
+            if (item) {
               this.model = item;
-            this.pageName = item?.title;
-            this.setMetaTags();
+              this.pageName = item?.title;
+              this.setMetaTags();
 
             }
-            else{
+            else {
               this.router.navigate(['/404']);
             }
-            
+
           },
           error: () => {
             this.router.navigate(['/404']);

@@ -2,7 +2,7 @@ import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Component, OnInit, Inject, PLATFORM_ID, ElementRef, HostListener } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { Router } from "@angular/router";
-import { UrlService } from "../../../services/url.service";
+import { UrlService } from "../../core/services/url.service";
 import { ICardWithContent } from "../../_shared/_models/ICard.interface";
 import { ILocalizedItem } from "../../_shared/_models/ILocalizedItem.interface";
 import { MetaTagsService } from "../../_shared/_services/meta-tags.service";
