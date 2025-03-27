@@ -1,18 +1,16 @@
-import { filter } from 'rxjs';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { Validators, FormBuilder } from '@angular/forms';
-import { ILocalizedItem } from '../_shared/_models/ILocalizedItem.interface';
-import { MetaTagsService } from '../_shared/_services/meta-tags.service';
-import { IPreviousRoutes } from '../_shared/components/page-container/IPreviousRoutes.interface';
-import { ICommunicationChannel } from '../communication-channels/ICommunicationChannel.interface';
-import { EServicesService } from '../core/services/EServices.service';
-import { RouterModule } from '@angular/router';
-import { DgaBreadcrumbComponent } from '../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
-import { DgaButtonComponent } from '../_shared/dga-components/dga-button/dga-button.component';
-import { ServiceBoxDetailComponent } from '../_shared/dga-components/service-box-detail/service-box-detail.component';
-import { DgaSuggestionsComponent } from '../_shared/dga-components/dga-suggestions/dga-suggestions.component';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, Inject, PLATFORM_ID } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { ILocalizedItem } from "../../_shared/_models/ILocalizedItem.interface";
+import { MetaTagsService } from "../../_shared/_services/meta-tags.service";
+import { IPreviousRoutes } from "../../_shared/components/page-container/IPreviousRoutes.interface";
+import { DgaBreadcrumbComponent } from "../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
+import { DgaButtonComponent } from "../../_shared/dga-components/dga-button/dga-button.component";
+import { DgaLoaderComponent } from "../../_shared/dga-components/dga-loader/dga-loader.component";
+import { DgaSuggestionsComponent } from "../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { ServiceBoxDetailComponent } from "../../_shared/dga-components/service-box-detail/service-box-detail.component";
+import { ICommunicationChannel } from "../../features/communication-channels/components/communication-channels/ICommunicationChannel.interface";
+import { EServicesService } from "../../old_shared/EServices.service";
 
 @Component({
   selector: 'app-dga-escalate-complaints',
