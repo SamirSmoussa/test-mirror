@@ -1,31 +1,17 @@
-import {
-  CommonModule,
-  isPlatformBrowser,
-  isPlatformServer,
-} from '@angular/common';
-import {
-  AfterViewInit,
-  Component,
-  ElementRef,
-  Inject,
-  PLATFORM_ID,
-  ViewChild,
-} from '@angular/core';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { UrlService } from '../core/services/url.service';
-import { SearchDataService } from '../_shared/_services/search-data.service';
-import { Meta, Title } from '@angular/platform-browser';
-import { NewsItem, NewsService } from '../features/news/services/news.service';
+import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
+import { Component, AfterViewInit, ViewChild, ElementRef, Inject, PLATFORM_ID } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Meta, Title } from "@angular/platform-browser";
+import { RouterModule, ActivatedRoute } from "@angular/router";
+import { Router } from "@angular/router";
+import { switchMap } from "rxjs";
+import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
 
-import {
-  SearchEngineService,
-  SearchResult,
-} from '../_shared/_services/search-engine.service';
-import { switchMap } from 'rxjs';
-import { FormsModule } from '@angular/forms';
-import { DgaLoaderComponent } from '../_shared/dga-components/dga-loader/dga-loader.component';
-import { TextInputModernComponent2 } from '../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { SearchInputComponent } from '../_shared/_forms/search-input/search-input.component';
+import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
+import { UrlService } from "../../../../core/services/url.service";
+import { NewsItem, NewsService } from "../../../news/services/news.service";
+import { SearchEngineService, SearchResult } from "../../services/search-engine.service";
+import { SearchDataService } from "../../services/search-data.service";
 
 type Translator = {
   [key: string]: string;

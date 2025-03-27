@@ -24,7 +24,7 @@ import {
 } from '@angular/animations';
 import { UserwayService } from './_shared/_services/userway.service';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
-import { SearchResultsComponent } from './search-results/search-results.component';
+import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';
 import { environment } from '../../src/environments/environment';
 import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluation-page/dga-evaluation-page.component';

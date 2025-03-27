@@ -34,7 +34,7 @@ import { DgaBillCalculatorComponent } from './features/bill-calculator/component
 import { DgaOpenDataRequestComponent } from './features/open-data/components/dga-open-data-request/dga-open-data-request.component';
 import { DgaEventPageComponent } from './features/events/components/dga-event-page/dga-event-page.component';
 import { DgaEventFormComponent } from './features/events/components/dga-event-form/dga-event-form.component';
-import { SearchResultsComponent } from './search-results/search-results.component';
+import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { TamkeenComponent } from './features/static-pages/components/tamkeen/tamkeen.component';
 import { DgaAllNewsWithoutPaginationComponent } from './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component';
 import { ComponentsListComponent } from './_shared/dga-components/components-list/components-list.component';
