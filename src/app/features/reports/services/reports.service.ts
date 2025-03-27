@@ -27,6 +27,19 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
+          ? 'التقرير السنوي ٢٠٢٤'
+          : '2024 Annual Report',
+      fileUrl:
+
+        'https://swa-cdn.swa.gov.sa/Reports/SWA_Report_2024_Final_Digital.pdf',
+      date: '2024',
+      img: '/assets/images/reports/2024-reports.png',
+      color: '#DBA102',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description:
+        this.en === 'ar'
           ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
           : '2024 Semi-Annual Report | Wateera',
       fileUrl:
@@ -36,6 +49,7 @@ export class ReportsService {
       img: '/assets/images/reports/wtirra-report.jpg',
       color: '#DBA102',
     },
+
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
