@@ -18,7 +18,7 @@ import { NafathService } from "../../../../_shared/_services/nafath.service";
 import { SaudiCitiesService } from "../../../../_shared/_services/saudi-cities.service";
 import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
 import { TarasulDocumentStatusService } from "../../../../_shared/_services/tarasul-document-status.service";
-import { VisitPresidentService } from "../../../../_shared/_services/visit-president.service";
+import { VisitPresidentService } from "../../../Communicate-with-president/services/visit-president.service";
 import { IPreviousRoutes, ILink } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
 import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";

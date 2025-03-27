@@ -26,7 +26,7 @@ import { CompaniesService } from '../../../../src/app/_shared/_services/companie
 import { NafathService } from '../../../../src/app/_shared/_services/nafath.service';
 import { SaudiCitiesService } from '../../../../src/app/_shared/_services/saudi-cities.service';
 import { SweetAlertService } from '../../../../src/app/_shared/_services/sweet-alert.service';
-import { VisitPresidentService } from '../../../../src/app/_shared/_services/visit-president.service';
+import { VisitPresidentService } from '../../features/Communicate-with-president/services/visit-president.service';
 import { UrlService } from '../../core/services/url.service';
 import { ILink, IPreviousRoutes } from '../../../../src/app/_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../src/app/_shared/_models/ILocalizedItem.interface';

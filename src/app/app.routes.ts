@@ -10,7 +10,7 @@ import { DgaServiceDetailComponent } from './dga-services/dga-service-detail/dga
 import { DgaAboutUsComponent } from './features/static-pages/components/dga-about-us/dga-about-us.component';
 import { DgaLocalContentComponent } from './features/static-pages/components/dga-local-content/dga-local-content.component';
 import { DgaRegulationsRulesComponent } from './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component';
-import { DgaVisitComponent } from './dga-services/dga-visit-president/dga-visit-president.component';
+import { DgaVisitComponent } from './features/Communicate-with-president/components/dga-visit-president/dga-visit-president.component';
 import { DgaComplaintComponent } from './features/complaint-v1/components/dga-complaint/dga-complaint.component';
 import { DgaBoardOfDirectorsComponent } from './features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component';
 import { DgaSiteMapComponent } from './features/site-map/components/dga-site-map/dga-site-map.component';
@@ -28,7 +28,7 @@ import { DgaWaterAuthorityStrategyComponent } from './features/static-pages/comp
 import { CommunicationChannelsComponent } from './features/communication-channels/components/communication-channels/communication-channels.component';
 import { DgaWaterSectorGovernanceComponent } from './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component';
 import { DgaResearchAreasComponent } from './features/WTIIRA/components/dga-research-areas/dga-research-areas.component';
-import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
+import { DgaRequestVisitComponent } from './features/Communicate-with-president/components/dga-request-visit/dga-request-visit.component';
 // import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
 import { DgaBillCalculatorComponent } from './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component';
 import { DgaOpenDataRequestComponent } from './features/open-data/components/dga-open-data-request/dga-open-data-request.component';
@@ -44,7 +44,7 @@ import { DgaTransactionInqueryFormComponent } from './features/transaction-inque
 import { DgaTransactionInqueryComponent } from './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 import { DgaComplaintV2Component } from './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component';
-import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
+import { DgaVisitV2Component } from './features/Communicate-with-president/components/dga-visit-president-v2/dga-visit-president-v2.component';
 import { VerifyLicenseComponent } from './features/licensed/components/verify-license/verify-license.component';
 import { SawqiUiComponent } from './features/SAWQI/components/sawqi-ui/sawqi-ui.component';
 import { SawqiServiceRequestComponent } from './features/SAWQI/components/sawqi-service-request/sawqi-service-request.component';

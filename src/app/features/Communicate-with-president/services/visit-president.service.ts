@@ -6,8 +6,8 @@ import {
 } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { environment } from '../../../environments/environment';
-import { VisitPresidentRequest } from '../_models/visit-president-request';
+import { environment } from '../../../../environments/environment';
+import { VisitPresidentRequest } from '../../../_shared/_models/visit-president-request';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +16,7 @@ export class VisitPresidentService {
   private apiUrl = environment.apiUrl + '/api/'; // Replace with your actual API URL
   private requestsSubject = new BehaviorSubject<VisitPresidentRequest[]>([]);
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   addNewRequest(
     request: VisitPresidentRequest
