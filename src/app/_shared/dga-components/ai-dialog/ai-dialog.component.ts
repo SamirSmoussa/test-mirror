@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, ElementRef, ViewChild, AfterVie
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
 interface ChatMessage {
   role: 'user' | 'model';
@@ -30,8 +31,8 @@ export class AiDialogComponent implements AfterViewChecked {
   userPrompt = ''; // This will bind to our input field
   isLoading = false; // Controls loading state
   chatHistory: ChatMessage[] = [];
-  // apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
-  apiEndpoint = 'https://tst.swa.gov.sa/api/chat'; 
+  apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
+  // apiEndpoint = environment.LLMEngineEndpoint; 
   
   // Initialize userChat with empty arrays
   userChat: Chat = {

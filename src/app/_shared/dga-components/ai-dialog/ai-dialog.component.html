@@ -48,15 +48,15 @@ class="fixed inset-0 z-50 flex items-center justify-center"
       <div *ngIf="userChat.user.length > 0" class="w-full space-y-4 mb-4">
         <ng-container *ngFor="let message of userChat.user; let i = index">
           <!-- User Message -->
-          <div class="flex justify-end mb-3">
-            <div class="bg-Robin_Egg_Blue-Normal text-white max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
+          <div class="flex justify-end rtl:justify-start mb-3">
+            <div class="bg-[#1b8354] text-white max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
               <p>{{ message }}</p>
             </div>
           </div>
           
           <!-- Model Response (if available) -->
-          <div *ngIf="userChat.model[i]" class="flex justify-start mb-3">
-            <div class="bg-gray-100 text-gray-800 max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
+          <div *ngIf="userChat.model[i]" class="flex justify-start mb-3 rtl:justify-end">
+            <div class="bg-[#e5e7eb] text-gray-800 max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
               <p [innerHTML]="formatMessageText(userChat.model[i])"></p>
             </div>
           </div>
