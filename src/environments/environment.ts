@@ -21,5 +21,4 @@ export const environment = {
 
     aiSummarizationActive: false,
     LLMEngineEndpoint: 'https://www.swa.gov.sa/api/chat'
-
 };

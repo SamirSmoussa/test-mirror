@@ -14,7 +14,7 @@ import { HostListener } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as AOS from 'aos';
-import { BusyService } from '../../src/services/busy.service';
+import { BusyService } from './core/services/busy.service';
 import {
   trigger,
   state,
@@ -24,7 +24,7 @@ import {
 } from '@angular/animations';
 import { UserwayService } from './_shared/_services/userway.service';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
-import { SearchResultsComponent } from './search-results/search-results.component';
+import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';
 import { environment } from '../../src/environments/environment';
 import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluation-page/dga-evaluation-page.component';
@@ -165,7 +165,7 @@ export class AppComponent implements OnInit {
                     composerPlaceholder: `${composerPlaceholder}`,
                   },
                 });
-                
+
                 const removeSpinner = window.botpress
                   .webchatIframe as HTMLIFrameElement;
 
