@@ -21,4 +21,8 @@ export const environment = {
   //Botpress chatbot (Staging - tst.swa.gov.sa)
   clientId: '7d0670e0-7e5a-4188-9108-149675297565',
   botId: '79c561ad-5794-4a90-8612-a7947aa1799a',
+
+  //Reports Summarizing AI Tool - in /reports
+  aiSummarizationActive: true,
+  LLMEngineEndpoint: 'https://tst.swa.gov.sa/api/chat'
 };
