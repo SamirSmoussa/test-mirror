@@ -3,6 +3,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-reports-card',
@@ -23,6 +24,7 @@ export class DgaReportsCardComponent {
   @Input() img: string = '';
   @Input() news: any;
   @Output() aiDialogRequest = new EventEmitter<{report: any, event: MouseEvent}>();
+  isAISummarizationActive:Boolean = environment.aiSummarizationActive;
 
   en = $localize`:@@en:en`
 
