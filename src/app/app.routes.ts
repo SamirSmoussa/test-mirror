@@ -168,6 +168,9 @@ export const routes: Routes = [
   // { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
   // { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
 
+  { path: 'request-coop-training-program', redirectTo: '404' },
+  { path: 'services/request-service/request-coop-training-program', redirectTo: '404' },
+  { path: 'services/request-service/request-coop-training-program/coop-training', redirectTo: '404' },
 
 
   // swaqi routes
