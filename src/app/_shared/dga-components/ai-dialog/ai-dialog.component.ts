@@ -31,7 +31,7 @@ export class AiDialogComponent implements AfterViewChecked {
   userPrompt = ''; // This will bind to our input field
   isLoading = false; // Controls loading state
   chatHistory: ChatMessage[] = [];
-  // apiEndpoint = 'http://localhost:4200/api/chat'; // Replace with your actual API endpoint
+  // apiEndpoint = 'http://localhost:4200/api/chat'; // Actual API endpoint
   apiEndpoint = environment.LLMEngineEndpoint; 
   
   // Initialize userChat with empty arrays
@@ -45,11 +45,83 @@ export class AiDialogComponent implements AfterViewChecked {
 
   ngOnChanges(changes: SimpleChanges): void {
     // Check if isOpen has changed and is now true
-    if (changes['isOpen'] && changes['isOpen'].currentValue === true) {
-      this.resetChat();
-    }
+
+    // if (changes['isOpen'] && changes['isOpen'].currentValue === true) {
+    //   this.resetChat();
+    // }
+
     // console.log(this.currentReport);
     // console.log(this.currentReport.description.length);
+
+    if (changes['isOpen'] && changes['isOpen'].currentValue === true) {
+      // Load chat history for this specific report from session storage
+      this.loadChatFromSessionStorage();
+    }
+
+    // Check if currentReport has changed
+    if (changes['currentReport'] && !changes['currentReport'].firstChange) {
+      // Load chat history for the new report
+      this.loadChatFromSessionStorage();
+    }
+  }
+
+  loadChatFromSessionStorage(): void {
+    if (!this.currentReport || !this.currentReport.description) {
+      this.resetChat();
+      return;
+    }
+
+    const storageKey = `userChat_${this.currentReport.description.replace(/\s+/g, '_')}`;
+    const storedChat = sessionStorage.getItem(storageKey);
+    
+    if (storedChat) {
+      try {
+        this.userChat = JSON.parse(storedChat);
+        
+        // Also reconstruct chatHistory for API calls
+        this.reconstructChatHistory();
+      } catch (e) {
+        console.error('Error parsing stored chat:', e);
+        this.resetChat();
+      }
+    } else {
+      // No stored chat for this report, reset to empty
+      this.resetChat();
+    }
+    
+    // Ensure we scroll to bottom when loading chat history
+    if (this.userChat.user.length > 0) {
+      setTimeout(() => this.scrollToBottom(), 100);
+    }
+  }
+
+  // Save current chat to session storage
+  saveChatToSessionStorage(): void {
+    if (!this.currentReport || !this.currentReport.description) return;
+    
+    const storageKey = `userChat_${this.currentReport.description.replace(/\s+/g, '_')}`;
+    sessionStorage.setItem(storageKey, JSON.stringify(this.userChat));
+  }
+
+  // Reconstruct the chatHistory array from userChat for API calls
+  reconstructChatHistory(): void {
+    this.chatHistory = [];
+    
+    for (let i = 0; i < this.userChat.user.length; i++) {
+      // Add user message
+      this.chatHistory.push({
+        role: 'user',
+        parts: [{ text: this.userChat.user[i] }]
+      });
+      
+      // Add model response if available
+      if (this.userChat.model[i]) {
+        this.chatHistory.push({
+          role: 'model',
+          parts: [{ text: this.userChat.model[i] }]
+        });
+      }
+    }
   }
 
 
@@ -104,7 +176,7 @@ export class AiDialogComponent implements AfterViewChecked {
     
     // Links: [text](url)
     formattedText = formattedText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, 
-      '<a href="$2" target="_blank" class="text-Robin_Egg_Blue-Normal">$1</a>');
+      '<a href="$2" target="_blank" class="text-[#1b8354]">$1</a>');
     
     // Lists: convert "- item" to bullet points
     formattedText = formattedText.replace(/(?:^|\<br\>)- (.*?)(?=<br>|$)/g, 
@@ -141,6 +213,7 @@ export class AiDialogComponent implements AfterViewChecked {
     
     // Add user message to local array
     this.userChat.user.push(this.userPrompt);
+
     
     // Set loading state to true
     this.isLoading = true;
@@ -168,6 +241,9 @@ export class AiDialogComponent implements AfterViewChecked {
         
         // Add model response to userChat array
         this.userChat.model.push(response.response);
+
+        // Also update chatHistory for API context
+        this.saveChatToSessionStorage();
         
         this.isLoading = false;
         // setTimeout(() => this.scrollToBottom(), 100);
@@ -179,6 +255,8 @@ export class AiDialogComponent implements AfterViewChecked {
         
         // Add error message to model responses
         this.userChat.model.push("Sorry, I couldn't process your request. Please try again later.");
+
+        this.saveChatToSessionStorage();
         
         this.isLoading = false;
         // setTimeout(() => this.scrollToBottom(), 100);
