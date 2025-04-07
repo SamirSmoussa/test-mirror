@@ -11,7 +11,7 @@ import {
   isPlatformBrowser,
   isPlatformServer,
 } from '@angular/common';
-import { UrlService } from '../../../../services/url.service';
+import { UrlService } from '../../../core/services/url.service';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { OpenDataService } from '../../_services/opendata.service';
+import { OpenDataService } from '../../../features/open-data/services/opendata.service';
 import { DgaTagComponent } from '../dga-tag/dga-tag.component';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 

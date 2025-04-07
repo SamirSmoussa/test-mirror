@@ -3,9 +3,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 // import * as AOS from 'aos';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { NewsItem, NewsService } from '../../services/news.service';
-import { UrlService } from '../../services/url.service';
-import { LatestNewsSectionComponent } from './latest-news-section/latest-news-section.component';
+
+import { NewsItem, NewsService } from '../../../src/app/features/news/services/news.service';
+import { UrlService } from '../../../src/app/core/services/url.service';
+import { LatestNewsSectionComponent } from '../../../src/app/old-folder/news/latest-news-section/latest-news-section.component';
 
 // const siteUrl = 'https://swa.atit.sa/';
 // const siteUrl = 'https://swa.gov.sa/';
@@ -107,7 +108,7 @@ export class NewsComponent implements OnInit {
       this.en === 'en'
         ? 'SWA | ' + truncateString(this.newsItem?.shortTitle || '')
         : 'الهيئة السعودية للمياه | ' +
-          truncateString(this.newsItem?.shortTitleAr || ''); // this.newsItem = this.newsService.getNewsById2(2);
+        truncateString(this.newsItem?.shortTitleAr || ''); // this.newsItem = this.newsService.getNewsById2(2);
     const imageUrl = this.newsItem?.contentImageUrl
       ? this.toAbsoluteUrl(this.newsItem.contentImageUrl)
       : this.urlWithoutLang + 'assets/images/default_meta_image.png';
