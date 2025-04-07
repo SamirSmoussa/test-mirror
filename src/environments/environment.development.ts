@@ -26,4 +26,9 @@ export const environment = {
   // Botpress chatbot (Personal - TestAccount)
   // clientId: 'df450ddb-1e58-44ad-8f1b-c609b7ce9fc1',
   // botId: '0ac2def5-744a-46b1-b50d-0bc42b188410',
+
+
+//Reports Summarizing AI Tool - in /reports
+  aiSummarizationActive: true,
+  LLMEngineEndpoint: 'http://localhost:4200/api/chat'
 };
