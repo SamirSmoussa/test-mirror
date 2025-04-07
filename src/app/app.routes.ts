@@ -164,9 +164,9 @@ export const routes: Routes = [
 
 
   // co-op transaction
-  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
-  { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
-  { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+  // { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  // { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
+  // { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
 
 
 
