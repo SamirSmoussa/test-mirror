@@ -162,9 +162,6 @@ export const routes: Routes = [
   { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
   { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
 
-  { path: 'request-coop-training-program', redirectTo: '404' },
-  { path: 'services/request-service/request-coop-training-program', redirectTo: '404' },
-  { path: 'services/request-service/request-coop-training-program/coop-training', redirectTo: '404' },
 
 
   // swaqi routes
