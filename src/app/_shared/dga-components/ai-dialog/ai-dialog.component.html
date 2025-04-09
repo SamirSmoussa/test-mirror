@@ -11,6 +11,8 @@ class="fixed inset-0 z-50 flex items-center justify-center"
       <div class="flex items-center text-primary font-Text-M-Medium">
         <span class="text-[#1b8354] mr-2">✨</span>{{ en == "ar" ? 'نهلة' : 'Nahla'}}
         <span class="mx-2 text-gray-400">|</span>
+
+        <div class="flex items-center">
         <a *ngIf="currentReport?.fileUrl" 
         [href]="currentReport.fileUrl" 
         target="_blank" 
@@ -40,6 +42,20 @@ class="fixed inset-0 z-50 flex items-center justify-center"
                 : currentReport.description) 
             : '' 
         }}</span> -->
+        <a *ngIf="currentReport?.fileUrl" [href]="currentReport.fileUrl" 
+        target="_blank" 
+        [ngClass]="{'ml-2': en != 'ar', 'mr-2': en == 'ar'}"
+        class="flex items-center justify-center text-[#1b8354] hover:text-white hover:bg-[#1b8354] border border-[#1b8354] rounded-lg px-2 py-1 transition-colors text-sm"
+        title="{{ en == 'ar' ? 'فتح التقرير في علامة تبويب جديدة' : 'Open report in new tab' }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [ngClass]="{'mr-1': en != 'ar', 'ml-1': en == 'ar', 'order-first': en != 'ar', 'order-last': en == 'ar'}">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        {{ en ==  "ar" ? 'فتح التقرير' : 'View Report' }}
+      </a>
+    </div>
+
       </div>
       <button (click)="closeDialog()"
         class="text-2xl text-gray-500 hover:bg-gray-100 w-8 h-8 flex items-center justify-center rounded-full">
