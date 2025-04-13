@@ -115,7 +115,7 @@ jobs:
 
 
 
-  deploy-to-swaexternal-1-staging:
+  swaexternal-1-staging-gcp:
     runs-on: swaexternal-1-staging
     env:
       DEST_DIR: "C:\\SWA TST"
