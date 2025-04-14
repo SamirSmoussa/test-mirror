@@ -51,10 +51,11 @@
   </div>
 
   <!-- Arabic News Container -->
-  <div *ngIf="en == 'ar' && news?.newsAr != null"
+  <div *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false"
     class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
     <!-- Optional: Add breadcrumb here if needed -->
-    <!-- <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes" [pageName]="pageName"></app-dga-breadcrumb> -->
+    <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+      [pageName]="pageName"></app-dga-breadcrumb>
 
     <!-- Title section -->
     <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
@@ -112,7 +113,7 @@
   </div>
 
   <!-- English News Container -->
-  <div *ngIf="en == 'en' && news?.newsEn != null"
+  <div *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false"
     class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
     <!-- Optional: Add breadcrumb here if needed -->
     <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
