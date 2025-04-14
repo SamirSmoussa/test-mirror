@@ -61,7 +61,26 @@ export class DgaSingleNewsComponent {
   ngOnInit() {
     if (environment.staging) {
       const id = this.route.snapshot.params['id'];
-      this.newsService.gitNewsBySlugFromApi(id);
+      this.newsService.gitNewsBySlugFromApi(id).subscribe({
+        next: (item) => {
+
+          console.log(item);
+          this.news = item
+          this.showImage = true;
+          // this.setMetaTagsNews();
+          if (item) {
+            this.pageName = {
+              en: item.newsEn.shortTitle + "...",
+              ar: item.newsAr.shortTitle + "..."
+            };
+          }
+
+        },
+        error: (err) => {
+          console.log(err);
+          this.router.navigate(['/404']);
+        },
+      });
       return
     }
     // if(this.isBrowser){
