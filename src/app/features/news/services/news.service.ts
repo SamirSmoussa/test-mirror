@@ -1,8 +1,6 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Observable, of } from 'rxjs';
-import { environment } from '../../../../environments/environment';
 
 export interface NewsItem {
   id: number;
@@ -25,8 +23,6 @@ export interface NewsItem {
 })
 export class NewsService {
   en = $localize`:@@en:en`;
-  private apiUrl = `${environment.apiUrl}/api/news`;
-
 
   private newsItems: NewsItem[] = [
     {
@@ -3755,9 +3751,8 @@ The Saudi Water Authority has stressed that all entities involved in water servi
 
     // Add other news items as needed
   ];
-  http = inject(HttpClient);
-  constructor(private sanitizer: DomSanitizer) { }
 
+  constructor(private sanitizer: DomSanitizer) { }
 
   sanitizeUrl(url: string): SafeUrl {
     return this.sanitizer.bypassSecurityTrustUrl(url);
@@ -3766,11 +3761,6 @@ The Saudi Water Authority has stressed that all entities involved in water servi
   getNewsById2(id: number): NewsItem | undefined {
     const newsItem = this.newsItems.find((item) => item.id === id);
     return newsItem;
-  }
-  gitNewsBySlugFromApi(slug: string) {
-    console.log(this.apiUrl)
-    return this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
-
   }
 
   getNewsById(id: number): Observable<NewsItem | undefined> {

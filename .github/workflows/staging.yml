@@ -112,3 +112,87 @@ jobs:
           echo "IIS app pool restarted successfully."
         shell: powershell
         # This step restarts the IIS application pool to apply the new changes.
+
+
+
+  swaexternal-1-staging-gcp:
+    runs-on: swaexternal-1-staging
+    env:
+      DEST_DIR: "C:\\SWA TST"
+      APP_POOL_NAME: "SWA TST"  
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Check permissions
+        run: |
+          echo "Checking permissions on $env:DEST_DIR..."
+          $testFile = "$env:DEST_DIR\\permission_test.txt"
+          try {
+            New-Item -Path $testFile -ItemType File -Force
+            Write-Host "Permission test file created successfully."
+            Remove-Item -Path $testFile -Force
+            Write-Host "Permission test file removed successfully."
+          } catch {
+            Write-Error "Failed to create or remove test file. Insufficient permissions."
+            exit 1
+          }
+        shell: powershell
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '20.11.0'
+      - name: Cache node modules
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            !node_modules/leaflet
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-
+      - name: Check Angular CLI Installation
+        run: |
+          if (-not (Get-Command ng -ErrorAction SilentlyContinue)) {
+            npm install -g @angular/cli
+          } else {
+            echo "Angular CLI is already installed."
+          }
+        shell: powershell
+      - name: Install dependencies
+        run: npm install # or npm ci if necessary
+      - name: Build Angular project
+        run: |
+          ng build -c staging
+      - name: Copy files locally
+        run: |
+          echo "Copying files..."
+          Copy-Item -Path "dist/client/*" -Destination "$env:DEST_DIR" -Recurse -Force
+          echo "Files copied successfully."
+        shell: powershell
+      - name: Copy proxy files
+        run: |
+          echo "Copying proxy files..."
+          if (Test-Path -Path "proxy-middleware") {
+            Copy-Item -Path "proxy-middleware/Staging/*" -Destination "$env:DEST_DIR" -Recurse -Force
+            echo "Proxy files copied successfully."
+          } else {
+            echo "Warning: proxy-middleware directory not found."
+          }
+        shell: powershell
+      - name: Show hostname
+        run: |
+          echo "Hostname:"
+          hostname
+        shell: powershell
+      - name: List IIS App Pools
+        run: |
+          Import-Module WebAdministration
+          Get-WebAppPoolState
+        shell: powershell
+      - name: Restart IIS app pool
+        run: |
+          echo "Restarting IIS app pool..."
+          Import-Module WebAdministration
+          Restart-WebAppPool -Name "$env:APP_POOL_NAME"
+          echo "IIS app pool restarted successfully."
+        shell: powershell
