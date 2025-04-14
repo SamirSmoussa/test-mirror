@@ -58,7 +58,7 @@ export class DgaSingleNewsComponent {
   }
 
   ngOnInit() {
-    if (this.env.staging) {
+    if (environment.staging) {
       const id = this.route.snapshot.params['id'];
       this.getNewsByIdFromApi(id);
       return
