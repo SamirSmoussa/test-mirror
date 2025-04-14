@@ -95,34 +95,41 @@ export class DgaServiceDetailComponent implements OnInit {
 
   stepsLicense = [
     {
-      ar: 'تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).',
-      en: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
+      id: 1,
+      description: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
+      descriptionAr: 'تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).'
     },
     {
-      ar: 'التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.',
-      en: "Verify the requirements by reviewing the responsible authority's conditions.",
+      id: 2,
+      description: "Verify the requirements by reviewing the responsible authority's conditions.",
+      descriptionAr: 'التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.'
     },
     {
-      ar: 'تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).',
-      en: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
+      id: 3,
+      description: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
+      descriptionAr: 'تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).'
     },
     {
-      ar: 'تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.',
-      en: 'Submit the application through the official website or designated offices.',
+      id: 4,
+      description: 'Submit the application through the official website or designated offices.',
+      descriptionAr: 'تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.'
     },
     {
-      ar: 'دفع الرسوم إن وُجدت.',
-      en: 'Pay the fees, if applicable.',
+      id: 5,
+      description: 'Pay the fees, if applicable.',
+      descriptionAr: 'دفع الرسوم إن وُجدت.'
     },
     {
-      ar: 'متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.',
-      en: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
+      id: 6,
+      description: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
+      descriptionAr: 'متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.'
     },
     {
-      ar: 'استلام الترخيص والالتزام بالشروط المحددة.',
-      en: 'Receive the license and comply with the specified conditions.',
-    },
-  ];
+      id: 7,
+      description: 'Receive the license and comply with the specified conditions.',
+      descriptionAr: 'استلام الترخيص والالتزام بالشروط المحددة.'
+    }
+  ]
 
   steepNotLicense = [
     {
@@ -233,6 +240,13 @@ export class DgaServiceDetailComponent implements OnInit {
 
   updateServiceData(data: any) {
     this.service = data;
+    console.log(this.service);
+    if (this.service.steps.length > 0 || this.service.steps != null || this.service.steps != undefined) {
+
+      this.stepsLicense = this.service.steps;
+
+
+    }
     // console.log(this.service.category);
     // console.log(this.service);
     this.service.serviceLink = this.transformServiceLink(
