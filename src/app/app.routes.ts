@@ -163,15 +163,6 @@ export const routes: Routes = [
   { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
 
 
-  // co-op transaction
-  // { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
-  // { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
-  // { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
-
-  { path: 'request-coop-training-program', redirectTo: '404' },
-  { path: 'services/request-service/request-coop-training-program', redirectTo: '404' },
-  { path: 'services/request-service/request-coop-training-program/coop-training', redirectTo: '404' },
-
 
   // swaqi routes
   { path: 'request-saudi-water-quality-index', redirectTo: '/services/request-service/request-saudi-water-quality-index' },

@@ -28,7 +28,7 @@ export class DgaSingleNewsComponent {
   urlWithoutLang = '';
   imageUrl: SafeUrl | null = null;
 
-  news: any = null
+
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     { title: { en: 'Media Center', ar: 'المركز الإعلامي' } },
@@ -40,8 +40,6 @@ export class DgaSingleNewsComponent {
     ar: '',
   };
 
-
-  env = environment
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private route: ActivatedRoute,
@@ -70,10 +68,6 @@ export class DgaSingleNewsComponent {
         const id = parseInt(this.newsId, 10);
         this.newsService.getNewsById(id).subscribe({
           next: (item) => {
-            console.log(item);
-            if (item == undefined) {
-              this.router.navigate(['/404']);
-            }
             // console.log(true);
             // console.log(this.newsItem);
             this.showImage = true;
@@ -82,7 +76,6 @@ export class DgaSingleNewsComponent {
               this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
             }
             this.setMetaTagsNews();
-
             if (item) {
               this.pageName = {
                 en: item.shortTitle + "...",
@@ -97,25 +90,6 @@ export class DgaSingleNewsComponent {
       }
     });
     // }
-  }
-
-  getNewsByIdFromApi(slug: string) {
-    this.newsService.gitNewsBySlugFromApi(slug).subscribe({
-      next: (item) => {
-        this.showImage = true;
-        this.news = item;
-        if (item) {
-          this.pageName = {
-            en: item.newsEn !== null ? item.newsEn.shortTitle + "..." : '',
-            ar: item.newsAr !== null ? item.newsAr.shortTitleAr + "..." : ''
-          };
-        }
-        // this.setMetaTagsNews();
-      },
-      error: () => {
-        console.log('error');
-      },
-    });
   }
 
   onImageLoad() {

@@ -51,7 +51,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Satisfaction Survey',
-    ar: 'استبيان رضا العملاء'
+    ar: 'استبيان رضا المستفيدين'
   };
 
 

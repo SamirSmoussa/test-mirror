@@ -26,6 +26,7 @@ export class DgaReportsCardComponent {
   @Output() aiDialogRequest = new EventEmitter<{report: any, event: MouseEvent}>();
   isAISummarizationActive:Boolean = environment.aiSummarizationActive;
 
+
   en = $localize`:@@en:en`
 
   openAiDialog(event: MouseEvent): void {
