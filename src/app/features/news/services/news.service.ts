@@ -3755,8 +3755,8 @@ The Saudi Water Authority has stressed that all entities involved in water servi
 
     // Add other news items as needed
   ];
-  http = inject(HttpClient);
-  constructor(private sanitizer: DomSanitizer) { }
+  // http = inject(HttpClient);
+  constructor(private sanitizer: DomSanitizer, private http: HttpClient) { }
 
 
   sanitizeUrl(url: string): SafeUrl {
