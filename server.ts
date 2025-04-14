@@ -34,7 +34,7 @@ const sanitizer: DomSanitizer = {
   sanitize: (context: any, value: any) => value,
 };
 
-let newsService = new NewsService(sanitizer);
+// let newsService = new NewsService(sanitizer);
 let patentService = new PatentsService();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -316,14 +316,14 @@ export function app(lang: string): express.Express {
     return res.json(searchFlag);
   });
 
-  server.get('/api/server/get-news', (req, res) => {
-    try {
-      return res.json(newsService.getAllNewsData());
-    } catch (error) {
-      console.error('Error during search indexing:', error);
-      return res.status(500).json({ error: 'Failed to retrieve news data' });
-    }
-  });
+  // server.get('/api/server/get-news', (req, res) => {
+  //   try {
+  //     return res.json(newsService.getAllNewsData());
+  //   } catch (error) {
+  //     console.error('Error during search indexing:', error);
+  //     return res.status(500).json({ error: 'Failed to retrieve news data' });
+  //   }
+  // });
 
   server.get('/api/server/get-reports', (req, res) => {
     // const reportData = ReportService.getReportData();

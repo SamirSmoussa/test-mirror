@@ -40,6 +40,9 @@ export class DgaSingleNewsComponent {
     ar: '',
   };
 
+  env = environment;
+  news: any = null
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private route: ActivatedRoute,
@@ -56,6 +59,11 @@ export class DgaSingleNewsComponent {
   }
 
   ngOnInit() {
+    if (environment.staging) {
+      const id = this.route.snapshot.params['id'];
+      this.newsService.gitNewsBySlugFromApi(id);
+      return
+    }
     // if(this.isBrowser){
     this.route.paramMap.subscribe((params) => {
       this.newsId = params.get('id');
