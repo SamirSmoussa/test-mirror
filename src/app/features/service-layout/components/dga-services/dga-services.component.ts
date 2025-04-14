@@ -122,6 +122,7 @@ export class DgaServicesComponent implements OnInit {
 
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
+      console.log('data', data);
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
           item.category == 'License' || ['18', '21', '22', '23', '24'].includes(item.id)
@@ -158,7 +159,7 @@ export class DgaServicesComponent implements OnInit {
         this.filterdService.push(
           {
 
-            id: '25',
+            id: '255',
             serviceTitle: 'Document Status Inquiry',
             serviceTitleAr: 'الاستعلام عن المعاملات',
             serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
