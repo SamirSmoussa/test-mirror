@@ -241,11 +241,14 @@ export class DgaServiceDetailComponent implements OnInit {
   updateServiceData(data: any) {
     this.service = data;
     console.log(this.service);
-    if (this.service.steps.length > 0 || this.service.steps != null || this.service.steps != undefined) {
+    if (this.service.steps != null || this.service.steps != undefined) {
 
       this.stepsLicense = this.service.steps;
 
 
+    }
+    else {
+      this.stepsLicense = this.stepsLicense;
     }
     // console.log(this.service.category);
     // console.log(this.service);
