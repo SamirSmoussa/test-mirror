@@ -3772,6 +3772,14 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     return this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
 
   }
+  getAllNewsFromApi(pageNumber: number = 1, pageSize: number = 20) {
+    return this.http.get<any>(`${this.apiUrl}/paged`, {
+      params: {
+        pageNumber: pageNumber.toString(),
+        pageSize: pageSize.toString()
+      }
+    });
+  }
 
   getNewsById(id: number): Observable<NewsItem | undefined> {
     const newsItem = this.newsItems.find((item) => item.id === id);

@@ -9,6 +9,7 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
 import { environment } from '../../../../../environments/environment';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dga-single-news',
@@ -42,6 +43,7 @@ export class DgaSingleNewsComponent {
 
   env = environment;
   news: any = null
+  private routeSubscription: Subscription | null = null;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -59,59 +61,56 @@ export class DgaSingleNewsComponent {
   }
 
   ngOnInit() {
-    if (environment.staging) {
-      const id = this.route.snapshot.params['id'];
-      this.newsService.gitNewsBySlugFromApi(id).subscribe({
-        next: (item) => {
-
-          console.log(item);
-          this.news = item
-          this.showImage = true;
-          // this.setMetaTagsNews();
-          if (item) {
-            this.pageName = {
-              en: item.newsEn.shortTitle + "...",
-              ar: item.newsAr.shortTitle + "..."
-            };
-          }
-
-        },
-        error: (err) => {
-          console.log(err);
-          this.router.navigate(['/404']);
-        },
-      });
-      return
-    }
-    // if(this.isBrowser){
+    // Always use paramMap subscription for consistent route parameter handling
     this.route.paramMap.subscribe((params) => {
-      this.newsId = params.get('id');
-      if (this.newsId) {
-        const id = parseInt(this.newsId, 10);
-        this.newsService.getNewsById(id).subscribe({
+      const id = params.get('id')!;
+
+      if (environment.staging) {
+        this.newsService.gitNewsBySlugFromApi(id).subscribe({
           next: (item) => {
-            // console.log(true);
-            // console.log(this.newsItem);
+            console.log(item);
+            this.news = item
             this.showImage = true;
-            this.newsItem = item;
-            if (item?.contentImageUrl) {
-              this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
-            }
-            this.setMetaTagsNews();
+            this.setMetaTagsNewsApi();
             if (item) {
               this.pageName = {
-                en: item.shortTitle + "...",
-                ar: item.shortTitleAr + "..."
+                en: item.newsEn.shortTitle + "...",
+                ar: item.newsAr.shortTitle + "..."
               };
             }
           },
-          error: () => {
+          error: (err) => {
+            console.log(err);
             this.router.navigate(['/404']);
           },
         });
+      } else {
+        // Non-staging environment logic
+        this.newsId = id;
+        if (this.newsId) {
+          const numId = parseInt(this.newsId, 10);
+          this.newsService.getNewsById(numId).subscribe({
+            next: (item) => {
+              this.showImage = true;
+              this.newsItem = item;
+              if (item?.contentImageUrl) {
+                this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
+              }
+              this.setMetaTagsNews();
+              if (item) {
+                this.pageName = {
+                  en: item.shortTitle + "...",
+                  ar: item.shortTitleAr + "..."
+                };
+              }
+            },
+            error: () => {
+              this.router.navigate(['/404']);
+            },
+          });
+        }
       }
     });
-    // }
   }
 
   onImageLoad() {
@@ -193,6 +192,87 @@ export class DgaSingleNewsComponent {
         this.en === 'en'
           ? `Saudi Water Authority, SWA, News, ${this.newsItem!.title}`
           : `الهيئة السعودية للمياه, SWA, الأخبار، ${this.newsItem!.titleAr}`,
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      property: 'og:image',
+      content: this.getImageUrl()
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: this.getImageUrl()
+    });
+
+    //The Meta Tag init function should never be restricted to run in the server.
+    //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
+    if (this.isServer) {
+      this.newsItem!.contentAr = "";
+      this.newsItem!.content = "";
+    }
+  }
+
+  setMetaTagsNewsApi() {
+    const truncateString = (value: string, limit: number = 30): string => {
+      if (!value) return '';
+      return value.length > limit ? value.substring(0, limit) + '...' : value;
+    };
+
+    const title =
+      this.en === 'en'
+        ? 'SWA | ' + truncateString(this.news?.newsEn.shortTitle || '')
+        : 'الهيئة السعودية للمياه | ' +
+        truncateString(this.news?.newsAr.shortTitle || '');
+
+    const imageUrl = this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl
+      ? this.toAbsoluteUrl(this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl)
+      : this.sanitizeUrl(
+        this.urlWithoutLang + 'assets/images/default_meta_image.png'
+      );
+
+
+    const description =
+      this.en === 'en' ? this.news.newsEn.title : this.news.newsAr.title;
+    // console.log(description);
+
+    this.titleService.setTitle(title);
+
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? `Saudi Water Authority, SWA, News, ${this.news.newsEn.title}`
+          : `الهيئة السعودية للمياه, SWA, الأخبار، ${this.news.newsAr.title}`,
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
