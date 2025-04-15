@@ -37,7 +37,7 @@ export interface Service {
   steps: [
     {
       id: number;
-      description: string;
+      descriptionEn: string;
       descriptionAr: string;
     }
   ];
