@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { NewsItem, NewsService } from '../../services/news.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
@@ -13,6 +13,16 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
+
+interface NewsApiResponse {
+  hasNext: boolean;
+  hasPrevious: boolean;
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
+  totalCount: number;
+  items: any[]; // Replace with your actual news item interface
+}
 
 @Component({
   standalone: true,
@@ -29,95 +39,154 @@ import { PaginationComponent } from '../../../../_shared/dga-components/componen
     ReactiveFormsModule,
     SearchInputComponent,
     DropdownInputComponent,
-    RouterModule]
+    RouterModule
+  ]
 })
-export class DgaAllNewsComponent {
+export class DgaAllNewsComponent implements OnInit {
+  // News and display data
+  allNews: any[] = []; // All news items from API
+  filteredNews: any[] = []; // News items after search filtering
+  paginatedCards: any[] = []; // News items for current page
 
-
-  news: NewsItem[] = [];
+  // Language settings
   en = $localize`:@@en:en`;
-  selectedOrder: null | string | undefined = null;
-
   language: string = $localize`:@@en:en`;
 
+  // Sorting and filtering
+  selectedOrder: null | string | undefined = null;
+  searchTerm: string = '';
+
+  // Pagination state
+  currentPage: number = 1;
+  itemsPerPage: number = 20; // Match the API's default pageSize
+  totalPages: number = 1;
+  totalCount: number = 0;
+  hasNext: boolean = false;
+  hasPrevious: boolean = false;
+
+  // UI Pagination helpers
+  pages: number[] = [];
+  showDotsBefore: boolean = false;
+  showDotsAfter: boolean = false;
+
+  // Loading state
+  isLoading: boolean = false;
+
+  // Navigation breadcrumbs
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    {
-      title: { en: 'Media Center', ar: 'المركز الاعلامي' },
-    },
+    { title: { en: 'Media Center', ar: 'المركز الاعلامي' } },
   ];
 
+  // Page title
   pageName: ILocalizedItem = {
     en: 'Saudi Water Authority News',
     ar: 'أخبار الهيئة السعودية للمياه',
   };
 
-
-
-  currentPage: number = 1;
-  itemsPerPage: number = 9;
-  totalPages!: number;
-  paginatedCards: any[] = [];
-  filteredCards: any[] = [];
-  pages: number[] = [];
-  showDotsBefore: boolean = false;
-  showDotsAfter: boolean = false;
-  selectedCategory: string = 'الكل';
-  hideAnnualReports = true;
-  searchTerm: string = '';
-
+  // Forms
   form = this.fb.group({
     search: [''],
   });
+
   filter = this.fb.group({
     sort: [''],
   });
 
+  // Sort options
   sort = [
     {
       value: 'Descending',
-      label:
-        this.en === 'en' ? 'Descending' : 'تنازلي',
+      label: this.en === 'en' ? 'Descending' : 'تنازلي',
     },
     {
       value: 'Ascending',
-      label:
-        this.en === 'en'
-          ? 'Ascending'
-          : 'تصاعدي',
+      label: this.en === 'en' ? 'Ascending' : 'تصاعدي',
     },
   ];
 
-  filteredList: any[] = [];
   constructor(
     private newsService: NewsService,
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
     private fb: FormBuilder,
-
-  ) { }
+  ) {
+  }
 
   ngOnInit(): void {
-    // Assuming getLatestNews is a method in your NewsService that returns the last 3 news items
-    this.newsService.getAllNews().subscribe((news) => {
-      this.news = news;
-    });
-
-    this.filteredCards = this.news;
-    this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
-    this.updatePagination();
-    this.updateDisplayedCards();
+    this.loadNewsPage(1);
     this.setMetaTags();
   }
 
+  /**
+   * Load news data from API for a specific page
+   */
+  loadNewsPage(page: number): void {
+    this.isLoading = true;
+    this.newsService.getAllNewsFromApi(page, this.itemsPerPage).subscribe({
+      next: (response: NewsApiResponse) => {
+        // Use the pagination data from the API response
+        this.paginatedCards = response.items;
+        this.currentPage = response.currentPage;
+        this.totalPages = response.totalPages;
+        this.totalCount = response.totalCount;
+        this.hasNext = response.hasNext;
+        this.hasPrevious = response.hasPrevious;
+        this.itemsPerPage = response.pageSize;
 
-  setMetaTags() {
-    const title =
-      this.en === 'en' ? 'SWA | News Stream' : 'الهيئة السعودية للمياه | تدفق الأخبار';
+        // Store all news for client-side filtering
+        if (page === 1) {
+          this.allNews = [...response.items];
+          this.filteredNews = [...this.allNews];
+        }
+
+        this.updatePaginationDisplay();
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error fetching news:', error);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  /**
+   * Update the displayed page numbers
+   */
+  updatePaginationDisplay(): void {
+    this.pages = [];
+    const displayedPages = 5; // Number of pages to display
+    const half = Math.floor(displayedPages / 2);
+
+    let startPage = Math.max(2, this.currentPage - half);
+    let endPage = Math.min(this.totalPages - 1, this.currentPage + half);
+
+    // Adjust for edge cases
+    if (this.currentPage <= half + 1) {
+      endPage = Math.min(this.totalPages - 1, displayedPages);
+    }
+
+    if (this.currentPage > this.totalPages - half) {
+      startPage = Math.max(2, this.totalPages - displayedPages + 1);
+    }
+
+    // Generate page array
+    for (let i = startPage; i <= endPage; i++) {
+      this.pages.push(i);
+    }
+
+    this.showDotsBefore = startPage > 2;
+    this.showDotsAfter = endPage < this.totalPages - 1;
+  }
+
+  /**
+   * Set meta tags for SEO
+   */
+  setMetaTags(): void {
+    const title = this.en === 'en' ? 'SWA | News Stream' : 'الهيئة السعودية للمياه | تدفق الأخبار';
     const description = this.en === 'en' ? 'News Feed' : 'تغذية الأخبار';
-    const defaultImage =
-      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -131,10 +200,9 @@ export class DgaAllNewsComponent {
     // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content:
-        this.en === 'en'
-          ? 'Saudi Water Authority, SWA, News Feed, News Stream'
-          : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار, تدفق الأخبار',
+      content: this.en === 'en'
+        ? 'Saudi Water Authority, SWA, News Feed, News Stream'
+        : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار, تدفق الأخبار',
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
@@ -172,158 +240,166 @@ export class DgaAllNewsComponent {
     });
   }
 
-  updatePagination(): void {
-    this.pages = [];
-    const half = Math.floor(5 / 2);
-    let startPage = Math.max(2, this.currentPage - half);
-    let endPage = Math.min(this.totalPages - 1, this.currentPage + half);
-
-    if (this.currentPage <= half + 1) {
-      endPage = Math.min(this.totalPages - 1, 5);
-    }
-
-    if (this.currentPage > this.totalPages - half) {
-      startPage = Math.max(2, this.totalPages - 5 + 1);
-    }
-
-    for (let i = startPage; i <= endPage; i++) {
-      this.pages.push(i);
-    }
-
-    this.showDotsBefore = startPage > 2;
-    this.showDotsAfter = endPage < this.totalPages - 1;
-  }
-
-
-
-  updateDisplayedCards(): void {
-    const start = (this.currentPage - 1) * this.itemsPerPage;
-    const end = start + this.itemsPerPage;
-    this.paginatedCards = this.filteredCards.slice(start, end);
-  }
-
+  /**
+   * Navigate to a specific page
+   */
   goToPage(page: number): void {
-    this.currentPage = page;
-    this.updatePagination();
-    this.updateDisplayedCards();
+    if (page !== this.currentPage && page >= 1 && page <= this.totalPages) {
+      if (this.searchTerm) {
+        // For client-side filtering, update the display without API call
+        this.currentPage = page;
+        this.updatePaginationDisplay();
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination, fetch from API
+        this.loadNewsPage(page);
+      }
+    }
   }
 
+  /**
+   * Go to previous page
+   */
   prevPage(): void {
-    if (this.currentPage > 1) {
-      this.currentPage--;
-      this.updatePagination();
-      this.updateDisplayedCards();
+    if (this.hasPrevious) {
+      if (this.searchTerm) {
+        // For client-side filtering
+        this.currentPage--;
+        this.updatePaginationDisplay();
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination
+        this.loadNewsPage(this.currentPage - 1);
+      }
     }
   }
 
+  /**
+   * Go to next page
+   */
   nextPage(): void {
-    if (this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.updatePagination();
-      this.updateDisplayedCards();
+    if (this.hasNext) {
+      if (this.searchTerm) {
+        // For client-side filtering
+        this.currentPage++;
+        this.updatePaginationDisplay();
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination
+        this.loadNewsPage(this.currentPage + 1);
+      }
     }
   }
 
+  /**
+   * Calculate starting item number for pagination display
+   */
   get startItem(): number {
-    return (this.currentPage - 1) * this.itemsPerPage + 1;
+    return this.totalCount === 0 ? 0 : (this.currentPage - 1) * this.itemsPerPage + 1;
   }
 
+  /**
+   * Calculate ending item number for pagination display
+   */
   get endItem(): number {
-    return Math.min(
-      this.startItem + this.itemsPerPage - 1,
-      this.filteredCards.length
-    );
+    return Math.min(this.startItem + this.itemsPerPage - 1, this.totalCount);
   }
 
-
-  applyFilters(): void {
-    this.filteredCards = this.news.filter((card) => {
-      return (
-        card.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        card.titleAr.toLowerCase().includes(this.searchTerm.toLowerCase())
-      );
-    });
-
-    this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
-    this.updatePagination();
-    this.updateDisplayedCards();
+  /**
+   * Check if there is a previous page
+   */
+  get hasPreviousPage(): boolean {
+    return this.hasPrevious;
   }
 
+  /**
+   * Check if there is a next page
+   */
+  get hasNextPage(): boolean {
+    return this.hasNext;
+  }
+
+  /**
+   * Update the data for the current page when using client-side filtering
+   */
+  updateCurrentPageData(): void {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredNews.length);
+    this.paginatedCards = this.filteredNews.slice(startIndex, endIndex);
+
+    // Update pagination state based on filtered data
+    this.totalCount = this.filteredNews.length;
+    this.totalPages = Math.ceil(this.totalCount / this.itemsPerPage);
+    this.hasPrevious = this.currentPage > 1;
+    this.hasNext = this.currentPage < this.totalPages;
+  }
+
+  /**
+   * Handle search input - filter news client-side
+   */
   onSearch(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
     this.searchTerm = inputElement?.value || '';
-    this.currentPage = 1; // Reset to the first page
-    this.applyFilters();
+
+    // Filter news based on search term
+    if (this.searchTerm.trim()) {
+      const searchTermLower = this.searchTerm.toLowerCase();
+      this.filteredNews = this.allNews.filter(item =>
+      (item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
+        item.newsEn.title?.toLowerCase().includes(searchTermLower))
+      );
+    } else {
+      // If search term is empty, clear filter and reload from API
+      this.searchTerm = '';
+      this.loadNewsPage(1);
+      return;
+    }
+
+    // Reset to first page of filtered results
+    this.currentPage = 1;
+    this.updateCurrentPageData();
+    this.updatePaginationDisplay();
   }
 
-  sortNews() {
+  /**
+   * Sort news data client-side
+   */
+  sortData(): void {
     const sortOrder = this.filter.value.sort;
 
-    // If selectedOrder is already applied or is null, set selectedOrder
+    // Return if no change in sort order
     if (this.selectedOrder === sortOrder) return;
     this.selectedOrder = sortOrder;
 
-    // Sort based on selectedOrder
-    if (this.selectedOrder === 'Descending') {
-      this.filteredCards.sort((a, b) => {
-        if (a.title > b.title) {
-          return -1;
-        }
-        if (a.title < b.title) {
-          return 1;
-        }
-        return 0;
+    // Determine which array to sort (filtered or all)
+    let dataToSort = this.searchTerm ? this.filteredNews : this.paginatedCards;
+
+    // Create a new array to trigger change detection
+    let sorted = [...dataToSort];
+
+    // Perform sorting
+    if (this.selectedOrder === 'Ascending') {
+      sorted.sort((a, b) => {
+        // Handle dates safely
+        const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
+        const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
+        return dateA - dateB;
       });
-    } else if (this.selectedOrder === 'Ascending') {
-      this.filteredCards.sort((a, b) => {
-        if (a.title < b.title) {
-          return -1;
-        }
-        if (a.title > b.title) {
-          return 1;
-        }
-        return 0;
+    } else if (this.selectedOrder === 'Descending') {
+      sorted.sort((a, b) => {
+        // Handle dates safely
+        const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
+        const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
+        return dateB - dateA;
       });
     }
-  }
 
-  sortData() {
-    const sortOrder = this.filter.value.sort;
-
-    // If selectedOrder is already applied or is null, set selectedOrder
-    if (this.selectedOrder === sortOrder) return;
-    this.selectedOrder = sortOrder;
-    if (this.selectedOrder == 'Ascending') {
-
-      this.filteredCards.sort((a, b) => {
-        if (a.dateEn < b.dateEn) {
-          return -1;
-        }
-        if (a.dateEn > b.dateEn) {
-          return 1;
-        }
-        return 0;
-      });
-
-    } else if (this.selectedOrder == 'Descending') {
-
-      this.filteredCards.sort((a, b) => {
-        if (a.dateEn > b.dateEn) {
-          return -1;
-        }
-        if (a.dateEn < b.dateEn) {
-          return 1;
-        }
-        return 0;
-      });
-
+    // Update the appropriate array
+    if (this.searchTerm) {
+      this.filteredNews = sorted;
+      this.updateCurrentPageData();
+    } else {
+      this.paginatedCards = sorted;
     }
-
-    this.totalPages = Math.ceil(this.filteredCards.length / this.itemsPerPage);
-    this.updatePagination();
-    this.updateDisplayedCards();
-
   }
-
-
 }
