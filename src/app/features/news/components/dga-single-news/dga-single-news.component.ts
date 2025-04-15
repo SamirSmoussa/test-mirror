@@ -67,7 +67,7 @@ export class DgaSingleNewsComponent {
           console.log(item);
           this.news = item
           this.showImage = true;
-          // this.setMetaTagsNews();
+          this.setMetaTagsNews();
           if (item) {
             this.pageName = {
               en: item.newsEn.shortTitle + "...",

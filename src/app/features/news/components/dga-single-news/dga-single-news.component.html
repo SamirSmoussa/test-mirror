@@ -58,11 +58,8 @@
       [pageName]="pageName"></app-dga-breadcrumb>
 
     <!-- Title section -->
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
-      <!-- Optional: Add vertical line if needed -->
-      <!-- <div class="h-12 lg:h-9 bg-blue-500 w-[5px] mt-0.5 bg-[--MEDIUM-AQUAMARINE]"></div> -->
-      <h1 class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></h1>
-
+    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8 lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold"
+      [innerHTML]="news?.newsAr?.title || ''">
     </div>
 
     <!-- Main image with load handling -->
@@ -82,10 +79,10 @@
     <div [innerHTML]="news?.newsAr?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'rtl'"></div>
 
     <!-- Additional Images Section -->
-    <div *ngIf="news && news.newsAr?.images?.length" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-      <ng-container *ngFor="let image of (news.newsAr?.images).slice(0, 3); let i = index">
+    <div *ngIf="news && news.newsAr?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
         <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-          [ngClass]="{'sm:row-span-2': i === 0 && (news.newsAr?.images.length) % 2 !== 0}">
+          [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
           <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
 
           <!-- Gradient overlay -->
@@ -104,12 +101,35 @@
           </div>
 
           <!-- Show "+X more" on the third image if there are more than 3 images -->
-          <div *ngIf="i === 2 && (news.newsAr?.images.length) > 3"
+          <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
             class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
-            <span class="text-white text-2xl font-bold">+{{ (news.newsAr?.images.length) - 3 }} {{ 'المزيد' }}</span>
+            <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
           </div>
         </div>
       </ng-container>
+    </div>
+
+    <!-- Single Image Centered -->
+    <div *ngIf="news && news.newsAr?.images?.length === 1" class="flex justify-center mb-8">
+      <div
+        class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
+        <img [src]="news.newsAr?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
+
+        <!-- Gradient overlay -->
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+
+        <!-- Content overlay -->
+        <div class="absolute inset-0 flex items-end p-6">
+          <div>
+            <h3 class="font-semibold text-white">
+              <a [href]="news.newsAr?.images[0].fileUrl" target="_blank">
+                <span class="absolute inset-0"></span>
+              </a>
+            </h3>
+            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -142,8 +162,8 @@
     <!-- Main content -->
     <div [innerHTML]="news?.newsEn?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'ltr'"></div>
 
-    <!-- Additional Images Section - updating to match the Arabic styling -->
-    <div *ngIf="news && news.newsEn?.images?.length" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+    <!-- Additional Images Section -->
+    <div *ngIf="news && news.newsEn?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
       <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
         <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
           [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
@@ -171,6 +191,29 @@
           </div>
         </div>
       </ng-container>
+    </div>
+
+    <!-- Single Image Centered -->
+    <div *ngIf="news && news.newsEn?.images?.length === 1" class="flex justify-center mb-8">
+      <div
+        class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
+        <img [src]="news.newsEn?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
+
+        <!-- Gradient overlay -->
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+
+        <!-- Content overlay -->
+        <div class="absolute inset-0 flex items-end p-6">
+          <div>
+            <h3 class="font-semibold text-white">
+              <a [href]="news.newsEn?.images[0].fileUrl" target="_blank">
+                <span class="absolute inset-0"></span>
+              </a>
+            </h3>
+            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
