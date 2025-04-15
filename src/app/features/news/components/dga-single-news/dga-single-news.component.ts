@@ -67,7 +67,7 @@ export class DgaSingleNewsComponent {
           console.log(item);
           this.news = item
           this.showImage = true;
-          this.setMetaTagsNews();
+          this.setMetaTagsNewsApi();
           if (item) {
             this.pageName = {
               en: item.newsEn.shortTitle + "...",
@@ -193,6 +193,87 @@ export class DgaSingleNewsComponent {
         this.en === 'en'
           ? `Saudi Water Authority, SWA, News, ${this.newsItem!.title}`
           : `الهيئة السعودية للمياه, SWA, الأخبار، ${this.newsItem!.titleAr}`,
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      property: 'og:image',
+      content: this.getImageUrl()
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: this.getImageUrl()
+    });
+
+    //The Meta Tag init function should never be restricted to run in the server.
+    //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
+    if (this.isServer) {
+      this.newsItem!.contentAr = "";
+      this.newsItem!.content = "";
+    }
+  }
+
+  setMetaTagsNewsApi() {
+    const truncateString = (value: string, limit: number = 30): string => {
+      if (!value) return '';
+      return value.length > limit ? value.substring(0, limit) + '...' : value;
+    };
+
+    const title =
+      this.en === 'en'
+        ? 'SWA | ' + truncateString(this.news?.newsEn.shortTitle || '')
+        : 'الهيئة السعودية للمياه | ' +
+        truncateString(this.news?.newsAr.shortTitle || '');
+
+    const imageUrl = this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl
+      ? this.toAbsoluteUrl(this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl)
+      : this.sanitizeUrl(
+        this.urlWithoutLang + 'assets/images/default_meta_image.png'
+      );
+
+
+    const description =
+      this.en === 'en' ? this.news.newsEn.title : this.news.newsAr.title;
+    // console.log(description);
+
+    this.titleService.setTitle(title);
+
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? `Saudi Water Authority, SWA, News, ${this.news.newsEn.title}`
+          : `الهيئة السعودية للمياه, SWA, الأخبار، ${this.news.newsAr.title}`,
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
