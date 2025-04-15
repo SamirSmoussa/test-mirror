@@ -12,6 +12,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DgaNewsCardComponent } from "../../../../_shared/dga-components/dga-news-card/dga-news-card.component";
 import { register } from 'swiper/element/bundle';
+import { map, Observable } from 'rxjs';
 
 // Register Swiper custom elements
 register();
@@ -38,7 +39,7 @@ export class DgaLatestNewsComponent {
   isMorePrevious: boolean = false;
   clickCount: number = 0;
 
-  news: NewsItem[] = [];
+  news: any[] = [];
   isBrowser: boolean;
 
   constructor(
@@ -133,13 +134,41 @@ export class DgaLatestNewsComponent {
   }
 
   getLatestNews() {
-    this.newsService.getLatestNews(6).subscribe((news) => {
-      this.news = news;
-      if (this.id != null) {
-        this.news = this.news.filter((n) => n.id != this.id);
-
+    this.getLatestNewsFromApi(6).subscribe({
+      next: (news) => {
+        this.news = news;
+        if (this.id != null) {
+          this.news = this.news.filter((n) => n.id != this.id);
+        }
+      },
+      error: (error) => {
+        console.error('Error fetching latest news:', error);
+        this.news = [];
       }
     });
+  }
+
+  /**
+   * Get latest news from the API
+   */
+  getLatestNewsFromApi(count: number = 6) {
+    // Use the existing paged API but process the results to get the latest news
+    return this.newsService.getAllNewsFromApi(1, 20).pipe(
+      map(response => {
+        if (response && response.items && response.items.length > 0) {
+          // Sort by date in descending order (newest first)
+          const sortedNews = [...response.items].sort((a, b) => {
+            const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
+            const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
+            return dateB - dateA;
+          });
+
+          // Return only the requested number of items
+          return sortedNews.slice(0, count);
+        }
+        return [];
+      })
+    );
   }
 
   goNext() {
