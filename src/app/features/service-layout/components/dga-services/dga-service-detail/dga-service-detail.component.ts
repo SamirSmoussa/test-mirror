@@ -96,37 +96,37 @@ export class DgaServiceDetailComponent implements OnInit {
   stepsLicense = [
     {
       id: 1,
-      description: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
+      descriptionEn: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
       descriptionAr: 'تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).'
     },
     {
       id: 2,
-      description: "Verify the requirements by reviewing the responsible authority's conditions.",
+      descriptionEn: "Verify the requirements by reviewing the responsible authority's conditions.",
       descriptionAr: 'التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.'
     },
     {
       id: 3,
-      description: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
+      descriptionEn: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
       descriptionAr: 'تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).'
     },
     {
       id: 4,
-      description: 'Submit the application through the official website or designated offices.',
+      descriptionEn: 'Submit the application through the official website or designated offices.',
       descriptionAr: 'تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.'
     },
     {
       id: 5,
-      description: 'Pay the fees, if applicable.',
+      descriptionEn: 'Pay the fees, if applicable.',
       descriptionAr: 'دفع الرسوم إن وُجدت.'
     },
     {
       id: 6,
-      description: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
+      descriptionEn: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
       descriptionAr: 'متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.'
     },
     {
       id: 7,
-      description: 'Receive the license and comply with the specified conditions.',
+      descriptionEn: 'Receive the license and comply with the specified conditions.',
       descriptionAr: 'استلام الترخيص والالتزام بالشروط المحددة.'
     }
   ]
