@@ -339,7 +339,13 @@ export class DgaAllNewsComponent implements OnInit {
    */
   onSearch(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
-    this.searchTerm = inputElement?.value || '';
+
+    // Check if input element is null or undefined
+    if (!inputElement) {
+      return;
+    }
+
+    this.searchTerm = inputElement.value || '';
 
     // Filter news based on search term
     if (this.searchTerm.trim()) {
