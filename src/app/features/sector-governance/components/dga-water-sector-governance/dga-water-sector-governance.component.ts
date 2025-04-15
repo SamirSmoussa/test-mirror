@@ -164,11 +164,10 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
     {
       title: { en: 'Production', ar: 'الإنتاج' },
       logos: [
-        'assets/images/water-sector-governance/logos/3.svg',
+        // 'assets/images/water-sector-governance/logos/3.svg',
         // 'assets/images/water-sector-governance/logos/8.svg',
-        'assets/images/water-sector-governance/logos/1.svg',
-        'assets/images/water-sector-governance/logos/2.svg',
-
+        // 'assets/images/water-sector-governance/logos/1.svg',
+        'assets/images/water-sector-governance/logos/LOGO_SWCC-01.png',
 
 
 
