@@ -171,7 +171,6 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
 
 
 
-
       ],
       extraLogo: 'assets/images/water-sector-governance/logos/وأخرى.svg',
 
