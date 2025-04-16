@@ -1,4 +1,4 @@
-<ng-container *ngIf="!env.staging">
+<ng-container *ngIf="env.staging">
   <div class="bg-[var(--dga-green-light-bg-color)] h-[400px] absolute top-0 w-full">
 
 
@@ -44,7 +44,7 @@
 </ng-container>
 
 
-<ng-container *ngIf="env.staging">
+<ng-container *ngIf="!env.staging">
   <div class="bg-[var(--dga-green-light-bg-color)] h-[400px] absolute top-0 w-full">
 
 

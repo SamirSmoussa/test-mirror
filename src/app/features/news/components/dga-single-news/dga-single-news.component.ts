@@ -65,7 +65,7 @@ export class DgaSingleNewsComponent {
     this.route.paramMap.subscribe((params) => {
       const id = params.get('id')!;
 
-      if (environment.staging) {
+      if (!environment.staging) {
         this.newsService.gitNewsBySlugFromApi(id).subscribe({
           next: (item) => {
             console.log(item);
