@@ -58,7 +58,7 @@ export class DgaAllNewsComponent implements OnInit {
 
   // Pagination state
   currentPage: number = 1;
-  itemsPerPage: number = 20; // Match the API's default pageSize
+  itemsPerPage: number = 9; // Match the API's default pageSize
   totalPages: number = 1;
   totalCount: number = 0;
   hasNext: boolean = false;
@@ -126,6 +126,22 @@ export class DgaAllNewsComponent implements OnInit {
     this.isLoading = true;
     this.newsService.getAllNewsFromApi(page, this.itemsPerPage).subscribe({
       next: (response: NewsApiResponse) => {
+        // Filter items based on language and draft status
+        if (response && response.items && response.items.length > 0) {
+          // Filter out draft items based on current language
+          const filteredItems = response.items.filter(item => {
+            if (this.en === "en") {
+              return item.newsEn && item.newsEn.isDraft == false;
+            } else {
+              return item.newsAr && item.newsAr.isDraft === false;
+            }
+          });
+
+          // Update with filtered items
+          response.items = filteredItems;
+          console.log(filteredItems);
+        }
+
         // Use the pagination data from the API response
         this.paginatedCards = response.items;
         this.currentPage = response.currentPage;
@@ -341,25 +357,29 @@ export class DgaAllNewsComponent implements OnInit {
     const inputElement = event.target as HTMLInputElement;
 
     // Check if input element is null or undefined
-    if (!inputElement) {
+    if (!inputElement || !inputElement.value) {
+      this.loadNewsPage(1);
       return;
     }
 
     this.searchTerm = inputElement.value || '';
 
-    // Filter news based on search term
-    if (this.searchTerm.trim()) {
-      const searchTermLower = this.searchTerm.toLowerCase();
-      this.filteredNews = this.allNews.filter(item =>
-      (item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
-        item.newsEn.title?.toLowerCase().includes(searchTermLower))
-      );
-    } else {
-      // If search term is empty, clear filter and reload from API
+    // If search term is empty, restore original list and reset pagination
+    if (!this.searchTerm.trim()) {
       this.searchTerm = '';
-      this.loadNewsPage(1);
+      this.filteredNews = [...this.allNews];
+      this.currentPage = 1;
+      this.updateCurrentPageData();
+      this.updatePaginationDisplay();
       return;
     }
+
+    // Filter news based on search term
+    const searchTermLower = this.searchTerm.toLowerCase();
+    this.filteredNews = this.allNews.filter(item =>
+    (item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
+      item.newsEn.title?.toLowerCase().includes(searchTermLower))
+    );
 
     // Reset to first page of filtered results
     this.currentPage = 1;

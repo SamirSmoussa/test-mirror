@@ -153,11 +153,20 @@ export class DgaLatestNewsComponent {
    */
   getLatestNewsFromApi(count: number = 6) {
     // Use the existing paged API but process the results to get the latest news
-    return this.newsService.getAllNewsFromApi(1, 20).pipe(
+    return this.newsService.getAllNewsFromApi(1, 1000).pipe(
       map(response => {
         if (response && response.items && response.items.length > 0) {
+          // Filter out draft items based on current language
+          const nonDraftItems = response.items.filter((item: any) => {
+            if (this.en === "en") {
+              return item.newsEn && item.newsEn.isDraft === false;
+            } else {
+              return item.newsAr && item.newsAr.isDraft === false;
+            }
+          });
+
           // Sort by date in descending order (newest first)
-          const sortedNews = [...response.items].sort((a, b) => {
+          const sortedNews = nonDraftItems.sort((a: any, b: any) => {
             const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
             const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
             return dateB - dateA;
