@@ -32,7 +32,7 @@ import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dg
 export class DgaAllNewsWithoutPaginationComponent {
 
 
-  news: NewsItem[] = [];
+  news: any[] = [];
   en = $localize`:@@en:en`;
   selectedOrder: null | string | undefined = null;
 
@@ -91,9 +91,18 @@ export class DgaAllNewsWithoutPaginationComponent {
 
   ngOnInit(): void {
     // Assuming getLatestNews is a method in your NewsService that returns the last 3 news items
-    this.newsService.getAllNews().subscribe((news) => {
-      this.news = news;
-      this.filteredCards = this.news;
+    this.newsService.getAllNewsForSEO().subscribe((news) => {
+      // Filter news based on current language and draft status
+      this.news = news.filter((item: any) => {
+        if (this.en === 'en') {
+          return item.newsEn?.isDraft === false;
+        } else {
+          return item.newsAr?.isDraft === false;
+        }
+      });
+
+      console.log(this.news);
+      this.filteredCards = [...this.news];
     });
     this.setMetaTags();
   }
@@ -159,84 +168,79 @@ export class DgaAllNewsWithoutPaginationComponent {
     });
   }
 
+  // Updated applyFilters function to correctly handle news item structure
   applyFilters(): void {
-    this.filteredCards = this.news.filter((card) => {
-      return (
-        card.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        card.titleAr.toLowerCase().includes(this.searchTerm.toLowerCase())
-      );
+    // If searchTerm is empty, show all news
+    if (!this.searchTerm.trim()) {
+      this.filteredCards = [...this.news];
+      return;
+    }
+
+    const searchTermLower = this.searchTerm.toLowerCase();
+
+    // Filter based on the actual structure of news items
+    this.filteredCards = this.news.filter((newsItem) => {
+      // Check English title
+      const enTitleMatch = newsItem.newsEn?.title?.toLowerCase().includes(searchTermLower) || false;
+
+      // Check Arabic title
+      const arTitleMatch = newsItem.newsAr?.title?.toLowerCase().includes(searchTermLower) || false;
+
+      // Return true if either title matches
+      return enTitleMatch || arTitleMatch;
     });
+
+    // Apply sorting if a sort order is selected
+    if (this.selectedOrder) {
+      this.applySorting();
+    }
   }
 
+  // Updated onSearch function with proper checks
   onSearch(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
-    this.searchTerm = inputElement?.value || '';
+
+    // Check if input element exists
+    if (!inputElement) {
+      return;
+    }
+
+    this.searchTerm = inputElement.value || '';
     this.applyFilters();
   }
 
-  sortNews() {
-    const sortOrder = this.filter.value.sort;
+  // Unified sorting function
+  applySorting(): void {
+    if (!this.selectedOrder || !this.filteredCards.length) {
+      return;
+    }
 
-    // If selectedOrder is already applied or is null, set selectedOrder
-    if (this.selectedOrder === sortOrder) return;
-    this.selectedOrder = sortOrder;
-
-    // Sort based on selectedOrder
-    if (this.selectedOrder === 'Descending') {
+    if (this.selectedOrder === 'Ascending') {
       this.filteredCards.sort((a, b) => {
-        if (a.title > b.title) {
-          return -1;
-        }
-        if (a.title < b.title) {
-          return 1;
-        }
-        return 0;
+        // Sort by date (ascending)
+        const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
+        const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
+        return dateA - dateB;
       });
-    } else if (this.selectedOrder === 'Ascending') {
+    } else if (this.selectedOrder === 'Descending') {
       this.filteredCards.sort((a, b) => {
-        if (a.title < b.title) {
-          return -1;
-        }
-        if (a.title > b.title) {
-          return 1;
-        }
-        return 0;
+        // Sort by date (descending)
+        const dateA = a.newsDate ? new Date(a.newsDate).getTime() : 0;
+        const dateB = b.newsDate ? new Date(b.newsDate).getTime() : 0;
+        return dateB - dateA;
       });
     }
   }
 
-  sortData() {
+  // Update the sortData function to use the unified sorting logic
+  sortData(): void {
     const sortOrder = this.filter.value.sort;
 
-    // If selectedOrder is already applied or is null, set selectedOrder
+    // Return if no change in sort order
     if (this.selectedOrder === sortOrder) return;
+
     this.selectedOrder = sortOrder;
-    if (this.selectedOrder == 'Ascending') {
-
-      this.filteredCards.sort((a, b) => {
-        if (a.dateEn < b.dateEn) {
-          return -1;
-        }
-        if (a.dateEn > b.dateEn) {
-          return 1;
-        }
-        return 0;
-      });
-
-    } else if (this.selectedOrder == 'Descending') {
-
-      this.filteredCards.sort((a, b) => {
-        if (a.dateEn > b.dateEn) {
-          return -1;
-        }
-        if (a.dateEn < b.dateEn) {
-          return 1;
-        }
-        return 0;
-      });
-
-    }
+    this.applySorting();
   }
-
 
 }

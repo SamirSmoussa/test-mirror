@@ -3786,6 +3786,10 @@ The Saudi Water Authority has stressed that all entities involved in water servi
     return of(newsItem);
   }
 
+  getAllNewsForSEO() {
+    return this.http.get<any>(`${this.apiUrl}/news-for-nahla`);
+  }
+
   // getLatestNews(count: number): Observable<NewsItem[]> {
   //     // Create a copy of the newsItems array, reverse it, and return the last 'count' items
   //     return of([...this.newsItems].slice(-count).reverse());
