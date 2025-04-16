@@ -65,51 +65,50 @@ export class DgaSingleNewsComponent {
     this.route.paramMap.subscribe((params) => {
       const id = params.get('id')!;
 
-      if (!environment.staging) {
-        this.newsService.gitNewsBySlugFromApi(id).subscribe({
-          next: (item) => {
-            console.log(item);
-            this.news = item
-            this.showImage = true;
-            this.setMetaTagsNewsApi();
-            if (item) {
-              this.pageName = {
-                en: item.newsEn.shortTitle + "...",
-                ar: item.newsAr.shortTitle + "..."
-              };
-            }
-          },
-          error: (err) => {
-            console.log(err);
-            this.router.navigate(['/404']);
-          },
-        });
-      } else {
-        // Non-staging environment logic
-        this.newsId = id;
-        if (this.newsId) {
-          const numId = parseInt(this.newsId, 10);
-          this.newsService.getNewsById(numId).subscribe({
-            next: (item) => {
-              this.showImage = true;
-              this.newsItem = item;
-              if (item?.contentImageUrl) {
-                this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
-              }
-              this.setMetaTagsNews();
-              if (item) {
-                this.pageName = {
-                  en: item.shortTitle + "...",
-                  ar: item.shortTitleAr + "..."
-                };
-              }
-            },
-            error: () => {
-              this.router.navigate(['/404']);
-            },
-          });
-        }
-      }
+      this.newsService.gitNewsBySlugFromApi(id).subscribe({
+        next: (item) => {
+          console.log(item);
+          this.news = item
+          this.showImage = true;
+          this.setMetaTagsNewsApi();
+          if (item) {
+            this.pageName = {
+              en: item.newsEn.shortTitle + "...",
+              ar: item.newsAr.shortTitle + "..."
+            };
+          }
+        },
+        error: (err) => {
+          console.log(err);
+          this.router.navigate(['/404']);
+        },
+      });
+      //  else {
+      //   // Non-staging environment logic
+      //   this.newsId = id;
+      //   if (this.newsId) {
+      //     const numId = parseInt(this.newsId, 10);
+      //     this.newsService.getNewsById(numId).subscribe({
+      //       next: (item) => {
+      //         this.showImage = true;
+      //         this.newsItem = item;
+      //         if (item?.contentImageUrl) {
+      //           this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
+      //         }
+      //         this.setMetaTagsNews();
+      //         if (item) {
+      //           this.pageName = {
+      //             en: item.shortTitle + "...",
+      //             ar: item.shortTitleAr + "..."
+      //           };
+      //         }
+      //       },
+      //       error: () => {
+      //         this.router.navigate(['/404']);
+      //       },
+      //     });
+      //   }
+      // }
     });
   }
 
