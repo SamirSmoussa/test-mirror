@@ -58,8 +58,9 @@
       [pageName]="pageName"></app-dga-breadcrumb>
 
     <!-- Title section -->
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8 lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold"
-      [innerHTML]="news?.newsAr?.title || ''">
+
+    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
+      <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></div>
     </div>
 
     <!-- Main image with load handling -->
@@ -141,11 +142,10 @@
       [pageName]="pageName"></app-dga-breadcrumb>
 
     <!-- Title section -->
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8 lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold"
-      [innerHTML]="news?.newsEn?.title">
 
+    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
+      <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsEn?.title || ''"></div>
     </div>
-
     <!-- Main image with load handling -->
     <div class="w-full mb-10">
       <img *ngIf="news && news.newsEn?.mainImage?.fileUrl" [src]="news.newsEn?.mainImage?.fileUrl" alt="News Image"
