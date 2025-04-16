@@ -3769,7 +3769,9 @@ The Saudi Water Authority has stressed that all entities involved in water servi
   }
   gitNewsBySlugFromApi(slug: string) {
     console.log(this.apiUrl)
-    return this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
+    const a= this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
+    console.log(a);
+    return a;
 
   }
   getAllNewsFromApi(pageNumber: number = 1, pageSize: number = 20) {
