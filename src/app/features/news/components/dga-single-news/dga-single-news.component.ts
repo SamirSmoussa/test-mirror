@@ -335,12 +335,11 @@ export class DgaSingleNewsComponent {
       content: imageUrlString
     });
 
-    //The Meta Tag init function should never be restricted to run in the server.
-    //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
-    if (this.isServer) {
-      this.news.newsEn.bodyHtml = "";
-      this.news.newsAr.bodyHtml = "";
-    }
+
+    // if (this.isServer) {
+    //   this.news.newsEn.bodyHtml = "";
+    //   this.news.newsAr.bodyHtml = "";
+    // }
   }
 
 }
