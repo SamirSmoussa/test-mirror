@@ -248,13 +248,25 @@ export class DgaSingleNewsComponent {
         : 'الهيئة السعودية للمياه | ' +
         truncateString(this.news?.newsAr.shortTitle || '');
 
-    // تصحيح طريقة الحصول على عنوان الصورة
-    const imageUrl = this.en === 'en'
+    // Function to sanitize and encode URL properly
+    const sanitizeImageUrl = (url: string): string => {
+      if (!url) return '';
+      try {
+        // Replace spaces and special characters in URL
+        return encodeURI(url);
+      } catch (error) {
+        console.error('Error sanitizing image URL:', error);
+        return this.urlWithoutLang + 'assets/images/default_meta_image.png';
+      }
+    };
+
+    // Get image URL with proper encoding - declare as any to avoid type issues
+    const imageUrl: any = this.en === 'en'
       ? (this.news?.newsEn?.mainImage?.fileUrl
-        ? this.toAbsoluteUrl(this.news.newsEn.mainImage.fileUrl)
+        ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsEn.mainImage.fileUrl))
         : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'))
       : (this.news?.newsAr?.mainImage?.fileUrl
-        ? this.toAbsoluteUrl(this.news.newsAr.mainImage.fileUrl)
+        ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsAr.mainImage.fileUrl))
         : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'));
 
     const stripHtmlTags = (html: string): string => {
@@ -279,8 +291,8 @@ export class DgaSingleNewsComponent {
       name: 'keywords',
       content:
         this.en === 'en'
-          ? `Saudi Water Authority, SWA, News, ${this.news.newsEn.title}`
-          : `الهيئة السعودية للمياه, SWA, الأخبار، ${this.news.newsAr.title}`,
+          ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news.newsEn.title || '')}`
+          : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news.newsAr.title || '')}`,
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
@@ -295,10 +307,13 @@ export class DgaSingleNewsComponent {
       property: 'og:description',
       content: description,
     });
-    // استخدام متغير imageUrl مباشرة بدلاً من استدعاء دالة getImageUrl()
+
+    // Convert the SafeUrl to string for meta tags
+    const imageUrlString = typeof imageUrl === 'string' ? imageUrl : imageUrl.toString();
+
     this.metaService.updateTag({
       property: 'og:image',
-      content: imageUrl.toString()
+      content: imageUrlString
     });
 
     this.metaService.updateTag({
@@ -309,15 +324,15 @@ export class DgaSingleNewsComponent {
       name: 'twitter:url',
       content: this.urlService.fullUrl,
     });
-    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({ name: 'twitter:title', content: title });
     this.metaService.updateTag({
       name: 'twitter:description',
       content: description,
     });
-    // استخدام متغير imageUrl مباشرة بدلاً من استدعاء دالة getImageUrl()
+
     this.metaService.updateTag({
       name: 'twitter:image',
-      content: imageUrl.toString()
+      content: imageUrlString
     });
 
     //The Meta Tag init function should never be restricted to run in the server.
