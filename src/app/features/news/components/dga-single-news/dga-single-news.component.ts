@@ -248,15 +248,24 @@ export class DgaSingleNewsComponent {
         : 'الهيئة السعودية للمياه | ' +
         truncateString(this.news?.newsAr.shortTitle || '');
 
-    const imageUrl = this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl
-      ? this.toAbsoluteUrl(this.en == 'en' ? this.news.newsEn?.mainImage?.fileUrl : this.news.newsAr?.mainImage?.fileUrl)
-      : this.sanitizeUrl(
-        this.urlWithoutLang + 'assets/images/default_meta_image.png'
-      );
+    // تصحيح طريقة الحصول على عنوان الصورة
+    const imageUrl = this.en === 'en'
+      ? (this.news?.newsEn?.mainImage?.fileUrl
+        ? this.toAbsoluteUrl(this.news.newsEn.mainImage.fileUrl)
+        : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'))
+      : (this.news?.newsAr?.mainImage?.fileUrl
+        ? this.toAbsoluteUrl(this.news.newsAr.mainImage.fileUrl)
+        : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'));
 
+    const stripHtmlTags = (html: string): string => {
+      if (!html) return '';
+      return html.replace(/<\/?[^>]+(>|$)/g, '');
+    };
 
     const description =
-      this.en === 'en' ? this.news.newsEn.title : this.news.newsAr.title;
+      this.en === 'en'
+        ? stripHtmlTags(this.news.newsEn.title || '')
+        : stripHtmlTags(this.news.newsAr.title || '');
     // console.log(description);
 
     this.titleService.setTitle(title);
@@ -286,9 +295,10 @@ export class DgaSingleNewsComponent {
       property: 'og:description',
       content: description,
     });
+    // استخدام متغير imageUrl مباشرة بدلاً من استدعاء دالة getImageUrl()
     this.metaService.updateTag({
       property: 'og:image',
-      content: this.getImageUrl()
+      content: imageUrl.toString()
     });
 
     this.metaService.updateTag({
@@ -304,16 +314,17 @@ export class DgaSingleNewsComponent {
       name: 'twitter:description',
       content: description,
     });
+    // استخدام متغير imageUrl مباشرة بدلاً من استدعاء دالة getImageUrl()
     this.metaService.updateTag({
       name: 'twitter:image',
-      content: this.getImageUrl()
+      content: imageUrl.toString()
     });
 
     //The Meta Tag init function should never be restricted to run in the server.
     //The below code is used to prevent the duplication of content, (NewsItemService doesn't make any url calls)
     if (this.isServer) {
-      this.newsItem!.contentAr = "";
-      this.newsItem!.content = "";
+      this.news.newsEn.bodyHtml = "";
+      this.news.newsAr.bodyHtml = "";
     }
   }
 
