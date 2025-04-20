@@ -25,7 +25,7 @@
 
     <!-- Date and location separator -->
     <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
-      <p>{{ news?.location || 'المملكة العربية السعودية' }}</p>
+      <p>{{ news?.newsAr?.newsLocationString || 'المملكة العربية السعودية' }}</p>
       <p>.</p>
       <p>{{ news?.newsDate | date }}</p>
     </div>
@@ -108,7 +108,7 @@
 
     <!-- Date and location separator -->
     <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
-      <p>{{ news?.location || 'Saudi Arabia' }}</p>
+      <p>{{ news?.newsEn?.newsLocationString || 'Saudi Arabia' }}</p>
       <p>.</p>
       <p>{{ news?.newsDate | date }}</p>
     </div>
