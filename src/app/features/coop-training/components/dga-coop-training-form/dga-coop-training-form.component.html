@@ -35,13 +35,14 @@
         </app-text-input-modern-2>
 
         <!-- تاريخ الميلاد - Date of Birth -->
-        <app-date-picker formControlName="bornDate" [label]="en == 'en' ? 'Date of Birth' : 'تاريخ الميلاد'"
-          [isRequired]="true">
+        <app-date-picker [noFuture]="true" formControlName="bornDate"
+          [label]="en == 'en' ? 'Date of Birth' : 'تاريخ الميلاد'" [isRequired]="true">
         </app-date-picker>
 
         <!-- البريد الإلكتروني - Email -->
         <div>
           <app-text-input-modern-2 [type]="'email'" formControlName="email"
+            [customErrorMsg]="en === 'en' ? 'Please enter a valid email address (example: name@gmail.com)' : 'يرجى إدخال عنوان بريد إلكتروني صالح (مثال:name@gmail.com)'"
             [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" placeholder="example@gmail.com" [isRequired]="true">
           </app-text-input-modern-2>
           <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
@@ -54,8 +55,8 @@
         </div>
 
         <!-- المنطقة - Region -->
-        <app-dropdown-input formControlName="provinces" [label]="en == 'en' ? 'Region' : 'المنطقة '"
-          [options]="provinces" [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة '" [isRequired]="true">
+        <app-dropdown-input formControlName="provinces" [label]="en == 'en' ? 'City' : 'المدينة'" [options]="provinces"
+          [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
         </app-dropdown-input>
 
         <!-- الجنس - Gender Field -->
@@ -130,11 +131,11 @@
         <!-- Training Dates -->
         <div>
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 w-full">
-            <app-date-picker formControlName="startTrainingDate" [isRequired]="true"
+            <app-date-picker [isCurrent]="true" formControlName="startTrainingDate" [isRequired]="true"
               [label]="en == 'en' ? 'Training Start Date' : 'تاريخ بداية التدريب'">
             </app-date-picker>
 
-            <app-date-picker formControlName="endTrainingDate" [isRequired]="true"
+            <app-date-picker [isCurrent]="true" formControlName="endTrainingDate" [isRequired]="true"
               [label]="en == 'en' ? 'Training End Date' : 'تاريخ نهاية التدريب'">
             </app-date-picker>
           </div>
