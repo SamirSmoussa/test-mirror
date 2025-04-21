@@ -9,12 +9,16 @@
   </div>
 
   <!-- tags -->
+
   <div class="flex flex-wrap gap-2">
-
-    <p class="text-[16px] font-semibold border-s-[3px] ps-1 "
-      [ngStyle]="{ borderColor: news.color , color:news.color }">{{news.title}}</p>
+    <div class="flex items-center justify-center px-2 py-1 border rounded" [ngStyle]="{
+        backgroundColor: getBackgroundColor(news.color),
+        color: news.color,
+        borderColor: getLighterColor(news.color)
+      }">
+      <span class="text-xs font-medium">{{news.title}}</span>
+    </div>
   </div>
-
   <!-- description -->
   <div class="flex flex-col gap-2 text-[#161616] flex-1 my-4">
     <h1 class="text-[18px] font-bold">{{news.description}}</h1>
