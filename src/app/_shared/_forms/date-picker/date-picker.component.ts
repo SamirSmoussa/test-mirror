@@ -28,6 +28,8 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
   @Input() isRtl: boolean = true;
   @Input() minDate: Date | null = null;
   @Input() maxDate: Date | null = null;
+  @Input() isCurrent: boolean = false;
+  @Input() noFuture: boolean = false;
   // @Input() control: AbstractControl | null = null;
 
   // Calendar state
@@ -74,12 +76,31 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
   get control(): FormControl {
     return this.ngControl.control as FormControl;
   }
+
   ngOnInit(): void {
     this.generateCalendarDays();
     this.generateYearsList();
 
     this.updateValidators();
 
+    // If isCurrent is true, set date range to current year and next year
+    if (this.isCurrent) {
+      const today = new Date();
+      const currentYear = today.getFullYear();
+
+      // Start from January 1st of current year
+      this.minDate = new Date(currentYear, 0, 1);
+
+      // End at December 31st of next year
+      this.maxDate = new Date(currentYear + 1, 11, 31, 23, 59, 59, 999);
+    }
+
+    // If noFuture is true, set maxDate to today
+    if (this.noFuture && !this.maxDate) {
+      const today = new Date();
+      today.setHours(23, 59, 59, 999);
+      this.maxDate = today;
+    }
   }
 
   writeValue(value: Date | null): void {
@@ -109,6 +130,20 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
     this.calendarVisible = !this.calendarVisible;
     if (this.calendarVisible) {
       this.viewMode = 'day';
+
+      // If isCurrent is true, ensure we're in current or next year
+      if (this.isCurrent) {
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const nextYear = currentYear + 1;
+
+        // If displayed year is not current or next year, set to current year
+        if (this.displayedMonth.getFullYear() < currentYear ||
+          this.displayedMonth.getFullYear() > nextYear) {
+          this.displayedMonth = new Date(currentYear, this.displayedMonth.getMonth(), 1);
+        }
+      }
+
       this.generateCalendarDays();
 
       if (this.selectedDate) {
@@ -145,45 +180,110 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
   // Generate list of years for the year selector
   generateYearsList(): void {
     this.yearsList = [];
-    for (let i = 0; i < 12; i++) {
-      this.yearsList.push(this.yearRangeStart + i);
+    const currentYear = new Date().getFullYear();
+    const nextYear = currentYear + 1;
+
+    if (this.isCurrent) {
+      // If isCurrent is true, only show current year and next year
+      this.yearsList = [currentYear, nextYear];
+    } else {
+      // Original behavior with potential upper limit
+      for (let i = 0; i < 12; i++) {
+        const year = this.yearRangeStart + i;
+        if (!this.noFuture || year <= currentYear) {
+          this.yearsList.push(year);
+        }
+      }
     }
   }
 
   // Update the year range to include the given year
   updateYearRangeForYear(year: number): void {
-    this.yearRangeStart = Math.floor(year / 12) * 12;
+    if (this.isCurrent) {
+      // If isCurrent is true, keep the year range at the current year
+      const currentYear = new Date().getFullYear();
+      this.yearRangeStart = currentYear;
+    } else {
+      this.yearRangeStart = Math.floor(year / 12) * 12;
+    }
     this.generateYearsList();
   }
 
   // Navigate to previous year range in year view
   prevYearRange(): void {
+    if (this.isCurrent) return; // Prevent navigation if isCurrent is true
     this.yearRangeStart -= 12;
     this.generateYearsList();
   }
 
   // Navigate to next year range in year view
   nextYearRange(): void {
+    if (this.isCurrent) return; // Prevent navigation if isCurrent is true
+
+    const currentYear = new Date().getFullYear();
+    if (this.noFuture && this.yearRangeStart + 12 > currentYear) {
+      // Don't exceed current year if noFuture is true
+      return;
+    }
+
     this.yearRangeStart += 12;
     this.generateYearsList();
   }
 
   // Navigate to previous year in month view
   prevYear(): void {
+    if (this.isCurrent) {
+      const today = new Date();
+      const currentYear = today.getFullYear();
+      const nextYear = currentYear + 1;
+
+      // Only allow navigation to previous year if we're in next year
+      // and only if current year is within allowed range
+      if (this.displayedMonth.getFullYear() === nextYear) {
+        this.displayedMonth = new Date(currentYear, this.displayedMonth.getMonth(), 1);
+        this.generateCalendarDays();
+      }
+      return;
+    }
+
+    // Original behavior for non-isCurrent mode
     this.displayedMonth = new Date(
       this.displayedMonth.getFullYear() - 1,
       this.displayedMonth.getMonth(),
       1
     );
+    this.generateCalendarDays();
   }
 
   // Navigate to next year in month view
   nextYear(): void {
+    if (this.isCurrent) {
+      const today = new Date();
+      const currentYear = today.getFullYear();
+      const nextYear = currentYear + 1;
+
+      // Only allow navigation to next year if we're in current year
+      // and only if next year is within allowed range
+      if (this.displayedMonth.getFullYear() === currentYear) {
+        this.displayedMonth = new Date(nextYear, this.displayedMonth.getMonth(), 1);
+        this.generateCalendarDays();
+      }
+      return;
+    }
+
+    // Original behavior for non-isCurrent mode
+    const currentYear = new Date().getFullYear();
+    if (this.noFuture && this.displayedMonth.getFullYear() + 1 > currentYear) {
+      // Don't exceed current year if noFuture is true
+      return;
+    }
+
     this.displayedMonth = new Date(
       this.displayedMonth.getFullYear() + 1,
       this.displayedMonth.getMonth(),
       1
     );
+    this.generateCalendarDays();
   }
 
   // Select a year from year view
@@ -244,6 +344,20 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
 
   // Navigate to the previous month
   prevMonth(): void {
+    // If isCurrent is true, only limit to minimum date
+    if (this.isCurrent && this.minDate) {
+      const nextMonth = new Date(
+        this.displayedMonth.getFullYear(),
+        this.displayedMonth.getMonth() - 1,
+        1
+      );
+
+      // If previous month is before minDate, don't navigate
+      if (nextMonth < this.minDate) {
+        return;
+      }
+    }
+
     this.displayedMonth = new Date(
       this.displayedMonth.getFullYear(),
       this.displayedMonth.getMonth() - 1,
@@ -254,6 +368,35 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
 
   // Navigate to the next month
   nextMonth(): void {
+    // If isCurrent is true, only limit to maximum date
+    if (this.isCurrent && this.maxDate) {
+      const nextMonth = new Date(
+        this.displayedMonth.getFullYear(),
+        this.displayedMonth.getMonth() + 1,
+        1
+      );
+
+      // If next month is after maxDate, don't navigate
+      if (nextMonth.getFullYear() > this.maxDate.getFullYear() ||
+        (nextMonth.getFullYear() === this.maxDate.getFullYear() &&
+          nextMonth.getMonth() > this.maxDate.getMonth())) {
+        return;
+      }
+    }
+
+    if (this.noFuture) {
+      const nextMonth = new Date(
+        this.displayedMonth.getFullYear(),
+        this.displayedMonth.getMonth() + 1,
+        1
+      );
+
+      // Check if the next month is in the future
+      if (nextMonth > this.today) {
+        return; // Don't navigate if it's in the future
+      }
+    }
+
     this.displayedMonth = new Date(
       this.displayedMonth.getFullYear(),
       this.displayedMonth.getMonth() + 1,
@@ -274,7 +417,15 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
   selectDate(date: Date): void {
     if (this.isDisabled(date)) return;
 
-    this.selectedDate = new Date(date);
+    // Create a new date with the selected date components but with noon time
+    // to avoid timezone issues
+    const selectedYear = date.getFullYear();
+    const selectedMonth = date.getMonth();
+    const selectedDay = date.getDate();
+
+    // Create date with noon time to avoid timezone boundary issues
+    this.selectedDate = new Date(selectedYear, selectedMonth, selectedDay, 12, 0, 0);
+
     this.updateDisplayValue();
     this.onChange(this.selectedDate);
     this.onTouch();
@@ -323,8 +474,32 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
 
   // Check if a date is disabled (outside min/max range)
   isDisabled(date: Date): boolean {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Start of today
+    const currentYear = today.getFullYear();
+    const nextYear = currentYear + 1;
+
+    // Check regular min/max date constraints
     if (this.minDate && date < this.minDate) return true;
     if (this.maxDate && date > this.maxDate) return true;
+
+    // If isCurrent is true, disable dates before today and after end of next year
+    if (this.isCurrent) {
+      // Disable dates before today
+      if (date < today) return true;
+
+      // Disable dates after next year
+      if (date.getFullYear() > nextYear) return true;
+    }
+
+    // If noFuture is true, disable future dates
+    if (this.noFuture) {
+      // Set today to end of day to include today
+      const todayEnd = new Date(today);
+      todayEnd.setHours(23, 59, 59, 999);
+      if (date > todayEnd) return true;
+    }
+
     return false;
   }
 
@@ -379,8 +554,6 @@ export class DatePickerComponent implements OnInit, ControlValueAccessor {
 
   private updateValidators(): void {
     const validators = this.control.validator ? [this.control.validator] : [];
-
-
 
     this.control.setValidators(validators);
     this.control.updateValueAndValidity({ emitEvent: false });
