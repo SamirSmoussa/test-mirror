@@ -18,8 +18,8 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
   [isBodyOverlapped]="true" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
   <!-- overlapped page -->
-  <section *ngIf="isInquiry" class="my-8">
-    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+  <section *ngIf="isInquiry">
+    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6"
       [ngClass]="
         inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
           ? 'items-center'
@@ -81,7 +81,7 @@
     <div class="">
       <ng-container *ngIf="!isInquiry || (isInquiry && complaint)">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
             <!-- First Name -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryFirstName'))"
               [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -129,7 +129,7 @@
           </div>
           <hr class="lg:col-span-2" />
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
             <!-- Related Authority Name -->
             <app-dropdown-input formControlName="relatedAuthorityName"
               [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies" [placeholder]="
@@ -195,7 +195,7 @@
           <ng-container *ngIf="!isInquiry">
             <hr class="lg:col-span-2" />
 
-            <div class="px-5 md:px-12 mt-4">
+            <div class="mt-4">
               <!-- Agreement and Certification -->
               <div class="flex flex-col gap-5 lg:col-span-2">
                 <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
@@ -218,7 +218,7 @@
         </form>
       </ng-container>
       <ng-container *ngIf="isInquiry && complaint && complaint.canReOpen">
-        <div class="grid grid-cols-1 px-5 md:px-12 my-6">
+        <div class="grid grid-cols-1  my-6">
           <button [disabled]="isSending" (click)="onReopen()"
             class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Reopen the complaint" : "إعادة فتح الشكوى" }}

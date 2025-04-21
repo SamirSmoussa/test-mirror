@@ -2,27 +2,23 @@
   [isBodyOverlapped]="true">
 
   <!-- Search and Filter Tools -->
-  <div
-    class="w-full max-w-[1350px] mx-auto flex flex-col-reverse md:flex-row justify-center items-center md:justify-between gap-4 px-4">
-
+  <div class="w-full mx-auto flex flex-col gap-4 md:flex-row md:justify-between">
     <!-- Dropdown Form Section -->
-    <form [formGroup]="filter" class="w-full md:w-[70%] flex flex-col sm:flex-row xl:flex-row items-center gap-4">
+    <form [formGroup]="filter" class="w-full md:w-[35%] lg:w-[30%]">
       <!-- Sort Dropdown -->
-      <div class="w-full sm:w-auto md:w-[320px] mb-2">
-        <app-dropdown-input [formControl]="$any(filter.get('sort'))" [options]="sort" (click)="sortData()"
-          [placeholder]="en == 'en' ? 'Order' : 'الترتيب'">
-        </app-dropdown-input>
-      </div>
+      <app-dropdown-input [formControl]="$any(filter.get('sort'))" [options]="sort" (click)="sortData()"
+        [placeholder]="en == 'en' ? 'Order' : 'الترتيب'">
+      </app-dropdown-input>
     </form>
 
     <!-- Search Input -->
-    <form class="relative w-full md:w-[320px]" [formGroup]="form">
+    <form class="w-full md:w-[35%] lg:w-[30%]" [formGroup]="form">
       <app-search-input [placeholder]="en == 'en' ? 'Search for news' : 'بحث عن الاخبار'"
-        [formControl]="$any(form.get('search'))" (input)="onSearch($event)"></app-search-input>
+        [formControl]="$any(form.get('search'))" (input)="onSearch($event)">
+      </app-search-input>
     </form>
   </div>
-
-  <hr class="w-full max-w-[1350px] mx-auto my-4">
+  <hr class="w-full  mx-auto my-4">
 
   <!-- Loading Indicator -->
   <div *ngIf="isLoading" class="flex justify-center items-center my-16">
@@ -38,7 +34,7 @@
   </div>
 
   <!-- News Cards -->
-  <section class="px-5" *ngIf="!isLoading && filteredNews.length > 0">
+  <section *ngIf="!isLoading && filteredNews.length > 0">
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
       <app-dga-news-card *ngFor="let newsItem of paginatedCards" [news]="newsItem"></app-dga-news-card>
     </div>
