@@ -192,6 +192,7 @@ export class DgaServicesComponent implements OnInit {
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-coop-training-program',
           }
+          // show it
         )
       }
       // console.log(this.filterdService);
