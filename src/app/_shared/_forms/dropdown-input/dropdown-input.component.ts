@@ -35,17 +35,17 @@ import {
       </label>
       <div
       [attr.tabindex]="disabled || !options?.length ? -1 : 0"
-  #dropdownTrigger
-  (click)="!disabled && options?.length && toggleDropdown()"
-  (keydown)="onKeyDown($event)"
+      #dropdownTrigger
+      (click)="!disabled && options?.length && toggleDropdown()"
+      (keydown)="onKeyDown($event)"
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
           'text-gray-400': !selectedOption,
           'text-[#161616]': selectedOption,
            'bg-gray-50': disabled || !options?.length,
-   'cursor-not-allowed': disabled || !options?.length,
-   'cursor-pointer': !disabled && options?.length
+          'cursor-not-allowed': disabled || !options?.length,
+          'cursor-pointer': !disabled && options?.length
         }"
         class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal disabled:bg-gray-500 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
       >
@@ -84,25 +84,31 @@ import {
         <ul class="max-h-60 overflow-auto text-[#161616]">
           <ng-container *ngIf="filteredOptions.length > 0; else noData">
           <li
-  *ngFor="let option of filteredOptions; let i = index"
-  (click)="!option.disabled && selectOption(option)"
-  (mouseover)="!option.disabled && (highlightedIndex = i)"
-  class="p-2"
-  [ngClass]="{
-    'cursor-pointer hover:bg-gray-100': !option.disabled,
-    'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
-    'bg-blue-50 text-blue-600': option.value === selectedOption?.value && !option.disabled,
-    'bg-gray-100': i === highlightedIndex && !option.disabled && option.value !== selectedOption?.value
-  }"
->
-  <div class="flex items-center gap-4">
-    <span>{{ option.label }}</span>
-    <!-- Optional: Add disabled indicator -->
-    <span *ngIf="option.disabled" class="text-xs text-red-600">
-    ( {{ option.disabledMsg }} )
-    </span>
-  </div>
-</li>
+            *ngFor="let option of filteredOptions; let i = index"
+            (click)="!option.disabled && selectOption(option)"
+            (mouseover)="!option.disabled && (highlightedIndex = i)"
+            class="p-2"
+            [ngClass]="{
+              'cursor-pointer hover:bg-gray-100': !option.disabled,
+              'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
+              'font-semibold': option.value === selectedOption?.value && !option.disabled,
+              'bg-gray-100': i === highlightedIndex && !option.disabled && option.value !== selectedOption?.value
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <span>{{ option.label }}</span>
+                <!-- Optional: Add disabled indicator -->
+                <span *ngIf="option.disabled" class="text-xs text-red-600">
+                  ( {{ option.disabledMsg }} )
+                </span>
+              </div>
+              <!-- Check icon for selected option -->
+              <svg *ngIf="option.value === selectedOption?.value" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+          </li>
           </ng-container>
           <ng-template #noData>
             <li class="p-4 text-center text-gray-500">

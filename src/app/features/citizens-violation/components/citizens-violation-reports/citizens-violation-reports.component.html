@@ -18,8 +18,8 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
   [isBodyOverlapped]="true" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
   <!-- overlapped page -->
-  <section *ngIf="isInquiry" class="my-8">
-    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryReport()" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+  <section *ngIf="isInquiry" class="">
+    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryReport()" class="grid grid-cols-1 lg:grid-cols-2 gap-6"
       [ngClass]="
         inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
           ? 'items-center'
@@ -50,7 +50,7 @@
     </form>
   </section>
 
-  <section *ngIf="report" class="px-12 py-4 bg-gray-50 rounded-lg shadow-md">
+  <section *ngIf="report" class=" py-4 bg-gray-50 rounded-lg shadow-md">
     <div class="flex items-center justify-start gap-2">
       <p class="font-semibold text-gray-700">
         {{ en === "en" ? "Status" : "الحالة" }}
@@ -83,7 +83,7 @@
     <div class="">
       <ng-container *ngIf="!isInquiry || (isInquiry && report)">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
             <!-- First Name -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryFirstName'))"
               [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -120,7 +120,7 @@
             </app-text-input-modern-2>
           </div>
 
-          <div class="grid grid-cols-1 gap-6 px-5 md:px-12 my-4">
+          <div class="grid grid-cols-1 gap-6 my-4">
             <div class="mb-4 items-center">
               @if(!isInquiry){
               <!-- location selection  -->
@@ -239,7 +239,7 @@
           </div>
           <hr class="lg:col-span-2" />
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6  my-6">
             <!-- Type  -->
             <app-dropdown-input formControlName="type" [label]="en == 'en' ? 'Type ' : 'النوع'" [options]="types"
               [placeholder]="en == 'en' ? 'Select Type' : 'اختر النوع '" [isRequired]="true" [isDisabled]="isInquiry">
@@ -276,7 +276,7 @@
           <ng-container *ngIf="!isInquiry">
             <hr class="lg:col-span-2" />
 
-            <div class="px-5 md:px-12 my-2">
+            <div class=" my-2">
               <!-- Agreement and Certification -->
               <div class="flex flex-col gap-5 lg:col-span-2">
                 <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"

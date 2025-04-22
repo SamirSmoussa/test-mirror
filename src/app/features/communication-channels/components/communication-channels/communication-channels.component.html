@@ -10,7 +10,7 @@
                 language == 'en' ? '-left-[2%]' : '-right-[2%]'
               }} w-[4px] h-[62px] bg-[var(--dga-green-border-color)] rounded"></div>
             <!-- Icon -->
-            <img [src]="item.icon" [alt]="item.title[language]" class="w-[35px] h-[35px]" />
+            <img [src]="item.icon" [alt]="item.title[language]" class="w-[24px] h-[24px]" />
 
             <!-- Title -->
             <h1 class="text-center  text-base md:text-lg font-bold leading-4 md:leading-7">
@@ -19,7 +19,7 @@
 
             <!-- Content -->
             <a heef="" *ngIf="item.content"
-              class="text-center text-[15px] md:text-[18px] font-medium leading-7 hover:underline link-DGA "
+              class="text-center text-[15px] md:text-[18px] font-medium leading-7 hover:underline link-DGA w-[70%] "
               [class.cursor-pointer]="item.action" (click)="
                 item.action &&
                   performAction(item.action, item.content[language])

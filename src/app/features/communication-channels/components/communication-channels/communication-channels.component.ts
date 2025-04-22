@@ -56,7 +56,7 @@ export class CommunicationChannelsComponent implements OnInit {
     {
       title: { en: 'Platform X', ar: 'منصة إكس' },
       icon: 'assets/images/dga-icons/x-Icon.svg',
-      content: { en: 'swa_care@', ar: 'swa_care@' },
+      content: { en: 'swa_care', ar: 'swa_care' },
       action: 'twitter',
     },
     // {
