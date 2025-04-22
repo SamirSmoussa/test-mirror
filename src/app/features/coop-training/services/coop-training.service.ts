@@ -180,14 +180,6 @@ export class CoopTrainingService {
 
     //Submit form
     saveCooperativeTraining(trainingData: CooperativeTrainingRequest): Observable<any> {
-      // const url = `${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`;
-      const url = `https://apitest.swcc.gov.sa/K2Intgration/api/CooperativeTraining/SaveCooperativeTraining`;
-      
-      // Headers with API key
-      const headers = new HttpHeaders({
-        'API-Key': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv'
-      });
-      
       const formData = new FormData();
 
       formData.append('RequesterNameAr', trainingData.requesterNameAr);
@@ -221,8 +213,16 @@ export class CoopTrainingService {
       if (trainingData.academicLetterAttachment) {
         formData.append('AcademicLetterAttachment', trainingData.academicLetterAttachment);
       }
+
+
+      if(environment.url === 'https://tst.swa.gov.sa'){
+        return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData,{
+          headers: this.headers
+        });
+      }
+        return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData);
+
       
-      return this.http.post(url, formData, { headers });
     }
 
 
