@@ -9,6 +9,7 @@ import { startScheduler } from './jobs/jobs.mjs';
 import cors from 'cors';
 // import ReportsController from './Controllers/ReportsController.mjs';
 import { getGeminiResponse } from './Gemini/gemini-helper.mjs';
+// import CoopTraining from './Controllers/CoopTraining.mjs';
 
 let SitemapCrawler;
 let environment;
@@ -162,6 +163,7 @@ const run = async () => {
   server.use(compression());
   server.use(cookieParser());
   // server.use(ReportsController);
+  // server.use('/coop',CoopTraining);
 
   // Route for robots.txt
   server.get('/robots.txt', (req, res) => {
@@ -382,6 +384,291 @@ const run = async () => {
       }
     }
   });
+
+    ///CoopTraining controller starts - has to be segregated into a different file later
+//1.
+server.get('/api/CooperativeTraining/GetLookupSector', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//2.
+server.get('/api/CooperativeTraining/GetLookupDepartment', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//3.
+server.get('/api/CooperativeTraining/GetLookupQualification', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//4.
+server.get('/api/CooperativeTraining/GetLookupRequiredTrainingArea', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//5.
+server.get('/api/CooperativeTraining/GetLookupSpecialization', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//6.
+server.get('/api/CooperativeTraining/GetLookupGender', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//7.
+server.get('/api/CooperativeTraining/GetLookupUniversity', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//8.
+server.get('/api/CooperativeTraining/GetKsaCity', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//9.
+server.get('/api/CooperativeTraining/GetGpaType', async (req, res) => {
+  const thirdPartyUrl = environment.coopTrainingUrl;
+  try {
+    const response = await axios({
+      method: 'get',
+      url: thirdPartyUrl+req.path,
+      data: req.body,
+      params: req.query,
+      headers: {
+        'API-Key' : environment.coopTrainingKey
+      //   'Content-Type': 'application/json',
+      },
+      transformRequest: [(data, headers) => {
+        headers['Content-Length'] = JSON.stringify(data).length;
+        return JSON.stringify(data);
+      }],
+    });
+    res.status(200).send(response.data);
+  } catch (error) {
+    if (error.response) {
+      res.status(error.response.status).send({
+        error: error.response.data || 'Error from third-party API',
+      });
+    } else if (error.request) {
+      res.status(500).send({ error: 'No response from third-party API', details: error.message });
+    } else {
+      res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+    }
+  }
+});
+//10.
+
+
+//CoopTraining ends here
 
   server.get("/api/get-reports", async (req, res) => { 
 

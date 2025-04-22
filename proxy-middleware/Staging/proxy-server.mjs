@@ -666,36 +666,7 @@ const run = async () => {
       }
     });
 //10.
-    server.post('/api/CooperativeTraining/SaveCooperativeTraining', async (req, res) => {
-      const thirdPartyUrl = environment.coopTrainingUrl;
-      try {
-        const response = await axios({
-          method: 'post',
-          url: thirdPartyUrl+req.path,
-          data: req.body,
-          params: req.query,
-          headers: {
-            'API-Key' : environment.coopTrainingKey,
-            'Content-Type': 'multipart/form-data',
-          },
-          transformRequest: [(data, headers) => {
-            headers['Content-Length'] = JSON.stringify(data).length;
-            return JSON.stringify(data);
-          }],
-        });
-        res.status(200).send(response.data);
-      } catch (error) {
-        if (error.response) {
-          res.status(error.response.status).send({
-            error: error.response.data || 'Error from third-party API',
-          });
-        } else if (error.request) {
-          res.status(500).send({ error: 'No response from third-party API', details: error.message });
-        } else {
-          res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
-        }
-      }
-    });
+
 
   //CoopTraining ends here
 
