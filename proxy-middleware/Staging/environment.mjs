@@ -7,5 +7,8 @@ export default {
   url: 'https://tst.swa.gov.sa',
 
   tarasulUrl: 'https://tarasul2.swcc.gov.sa/ECM7/api/Integration/GetDocumentStatus',
-  tarasulKey: '1OnyrjfJgqyYPc2Vz5KzLB4y9WjhhGmYBb6+n0RoX+8='
+  tarasulKey: '1OnyrjfJgqyYPc2Vz5KzLB4y9WjhhGmYBb6+n0RoX+8=',
+
+  coopTrainingUrl: 'https://apitest.swcc.gov.sa/K2Intgration',
+  coopTrainingKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv'
 };
