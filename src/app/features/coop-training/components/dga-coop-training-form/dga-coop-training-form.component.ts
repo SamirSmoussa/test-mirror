@@ -22,6 +22,7 @@ import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.ser
 import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
 import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { CooperativeTrainingRequest, CoopTrainingService } from "../../services/coop-training.service";
 
 @Component({
   selector: 'app-dga-coop-training-form',
@@ -132,7 +133,8 @@ export class DgaCoopTrainingFormComponent {
     private urlService: UrlService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private toastr: DgaToasterService
+    private toastr: DgaToasterService,
+    private coopTrainingService: CoopTrainingService
 
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -150,6 +152,19 @@ export class DgaCoopTrainingFormComponent {
     );
 
     this.loadConstants();
+
+
+  //  this.coopTrainingService.getAllCities(1)
+  this.coopTrainingService.getSectors(1)
+  this.coopTrainingService.getAllCities(1);
+  this.coopTrainingService.getAllDepartments(1,1);
+  this.coopTrainingService.getAllGender(1);
+  this.coopTrainingService.getAllUniversities(1);
+  this.coopTrainingService.getGPATypes(1);
+  this.coopTrainingService.getQualifications(1);
+  this.coopTrainingService.getRequiredTrainingList(1);
+  this.coopTrainingService.getSpecialization(1);
+
 
   }
 
