@@ -153,6 +153,8 @@ export class DgaCoopTrainingFormComponent {
 
     this.loadConstants();
 
+
+//Enabled the console.log for testing, Ahmed please remove the console.log or comment out the code
   //Get All Sectors - language can be 1 (Arabic) or 2 (English)
   this.coopTrainingService.getSectors(1).subscribe(
     (response) => console.log('Sectors response:', response),
@@ -201,20 +203,20 @@ export class DgaCoopTrainingFormComponent {
     (error) => console.error('Error fetching Required Training:', error)
   );
 
-  //Get All Specialization - language can be 1 (Arabic) or 2 (English)
+  //Get All Specialization - language can be 1 (Arabic) or 2 (English) 
   this.coopTrainingService.getSpecialization(1).subscribe(
     (response) => console.log('Specialization response:', response),
     (error) => console.error('Error fetching Specialization:', error)
   );
 
+
+  //This will create a dummy file to test
   const dummyFileContent = 'Test file content';
   const academicRegistryBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
   const academicLetterBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
-  
   // Convert Blob to File object
   const academicRegistryFile = new File([academicRegistryBlob], 'academic-registry.pdf', { type: 'application/pdf' });
   const academicLetterFile = new File([academicLetterBlob], 'academic-letter.pdf', { type: 'application/pdf' });
-
   // Create dummy training request data
   const trainingData: CooperativeTrainingRequest = {
     requesterNameAr: 'احمعد', //Mandatory
@@ -235,15 +237,16 @@ export class DgaCoopTrainingFormComponent {
     startTrainingDate: '05-22-2025', // MM-DD-YYYY - Mandatory
     endTrainingDate: '06-22-2025', // MM-DD-YYYY - Mandatory
     graduationDate: '05-10-2025', // MM-DD-YYYY - Mandatory
-    academicRegistryAttachment: academicRegistryFile, //Mandatory
+    academicRegistryAttachment: academicRegistryFile, //Mandatory 
     academicLetterAttachment: academicLetterFile // Mandatory
   };
 
+// This will submit the dummy form data 
 
-    this.coopTrainingService.saveCooperativeTraining(trainingData).subscribe(
-    (response) => console.log('Response:', response),
-    (error) => console.error('Error submitting the form:', error)
-  );
+  //   this.coopTrainingService.saveCooperativeTraining(trainingData).subscribe(
+  //   (response) => console.log('Response:', response),
+  //   (error) => console.error('Error submitting the form:', error)
+  // );
 
 
   }
