@@ -153,17 +153,97 @@ export class DgaCoopTrainingFormComponent {
 
     this.loadConstants();
 
+  //Get All Sectors - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getSectors(1).subscribe(
+    (response) => console.log('Sectors response:', response),
+    (error) => console.error('Error fetching sectors:', error)
+  );
+  
+  //Get All Cities - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getAllCities(1).subscribe(
+    (response) => console.log('Cities response:', response),
+    (error) => console.error('Error fetching Cities:', error)
+  );
 
-  //  this.coopTrainingService.getAllCities(1)
-  this.coopTrainingService.getSectors(1)
-  this.coopTrainingService.getAllCities(1);
-  this.coopTrainingService.getAllDepartments(1,1);
-  this.coopTrainingService.getAllGender(1);
-  this.coopTrainingService.getAllUniversities(1);
-  this.coopTrainingService.getGPATypes(1);
-  this.coopTrainingService.getQualifications(1);
-  this.coopTrainingService.getRequiredTrainingList(1);
-  this.coopTrainingService.getSpecialization(1);
+  //Get All Departments - Sector ID to be passed from Sectors lookup & language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getAllDepartments(1,1).subscribe(
+    (response) => console.log('Departments response:', response),
+    (error) => console.error('Error fetching Departments:', error)
+  );
+
+  //Get All Genders - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getAllGender(1).subscribe(
+    (response) => console.log('Genders response:', response),
+    (error) => console.error('Error fetching Genders:', error)
+  );
+
+  //Get All Universities - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getAllUniversities(1).subscribe(
+    (response) => console.log('Universities response:', response),
+    (error) => console.error('Error fetching univerities:', error)
+  );
+
+  //Get All GPA Types - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getGPATypes(1).subscribe(
+    (response) => console.log('GPA Type response:', response),
+    (error) => console.error('Error fetching GPA Types:', error)
+  );
+
+  //Get All Qualifications - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getQualifications(1).subscribe(
+    (response) => console.log('Qulaification response:', response),
+    (error) => console.error('Error fetching Qualification:', error)
+  );
+
+ //Get All Required Training List - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getRequiredTrainingList(1).subscribe(
+    (response) => console.log('Required Training response:', response),
+    (error) => console.error('Error fetching Required Training:', error)
+  );
+
+  //Get All Specialization - language can be 1 (Arabic) or 2 (English)
+  this.coopTrainingService.getSpecialization(1).subscribe(
+    (response) => console.log('Specialization response:', response),
+    (error) => console.error('Error fetching Specialization:', error)
+  );
+
+  const dummyFileContent = 'Test file content';
+  const academicRegistryBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
+  const academicLetterBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
+  
+  // Convert Blob to File object
+  const academicRegistryFile = new File([academicRegistryBlob], 'academic-registry.pdf', { type: 'application/pdf' });
+  const academicLetterFile = new File([academicLetterBlob], 'academic-letter.pdf', { type: 'application/pdf' });
+
+  // Create dummy training request data
+  const trainingData: CooperativeTrainingRequest = {
+    requesterNameAr: 'احمعد', //Mandatory
+    requesterNameEn: 'Ahmed Rashidi', //Mandatory
+    requesterIdentityId: 1065206870, //Mandatory
+    requesterBirthday: '01-11-2000', // MM-DD-YYYY - Mandatory
+    requesterPhoneNumber: '0501234567', //Mandatory
+    requesterEmail: 'test@swa.com', //Mandatory
+    universityQualificationId: 1, //Mandatory
+    specializationId: 1, //Mandatory
+    requiredTrainingAreaId: 1, // Mandatory
+    universityId: 1, //Mandatory
+    // otherUniversity: 'Other University Name', //Optional - to be passed only if university id is 187(Undefined)
+    gpatypeId: 1, //Mandatory
+    gpa: '3.75', //Mandatory
+    areaId: 2, //Mandatory
+    genderId: 1, //Mandatory
+    startTrainingDate: '05-22-2025', // MM-DD-YYYY - Mandatory
+    endTrainingDate: '06-22-2025', // MM-DD-YYYY - Mandatory
+    graduationDate: '05-10-2025', // MM-DD-YYYY - Mandatory
+    academicRegistryAttachment: academicRegistryFile, //Mandatory
+    academicLetterAttachment: academicLetterFile // Mandatory
+  };
+
+
+    this.coopTrainingService.saveCooperativeTraining(trainingData).subscribe(
+    (response) => console.log('Response:', response),
+    (error) => console.error('Error submitting the form:', error)
+  );
 
 
   }

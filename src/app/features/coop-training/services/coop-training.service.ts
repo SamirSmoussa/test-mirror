@@ -7,7 +7,7 @@ export interface CooperativeTrainingRequest {
   requesterNameAr: string;
   requesterNameEn: string;
   requesterIdentityId: number;
-  requesterBirthday: Date;
+  requesterBirthday: string;
   requesterPhoneNumber: string;
   requesterEmail: string;
   universityQualificationId: number;
@@ -19,11 +19,11 @@ export interface CooperativeTrainingRequest {
   gpa: string;
   areaId: number;
   genderId: number;
-  startTrainingDate: Date;
-  endTrainingDate: Date;
-  graduationDate: Date;
-  academicRegistryAttachment?: File;
-  academicLetterAttachment?: File;
+  startTrainingDate: string;
+  endTrainingDate: string;
+  graduationDate: string;
+  academicRegistryAttachment: File;
+  academicLetterAttachment: File;
 }
 
 @Injectable({
@@ -50,11 +50,6 @@ export class CoopTrainingService {
       headers: this.headers,
       params: params 
     });
-    observable.subscribe(
-      (response) => console.log('Sectors response:', response),
-      (error) => console.error('Error fetching sectors:', error)
-    );
-    
     return observable;
   }
     return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`);
@@ -71,11 +66,6 @@ export class CoopTrainingService {
       headers: this.headers,
       params: params 
     });
-    observable.subscribe(
-      (response) => console.log('Sectors response:', response),
-      (error) => console.error('Error fetching sectors:', error)
-    );
-    
     return observable;
   
   }
@@ -92,11 +82,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`);
@@ -112,11 +97,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
@@ -132,11 +112,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`);
@@ -152,11 +127,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`);
@@ -172,11 +142,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`);
@@ -192,11 +157,6 @@ export class CoopTrainingService {
         headers: this.headers,
         params: params 
       });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`);
@@ -211,12 +171,7 @@ export class CoopTrainingService {
       const observable= this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`,{ 
         headers: this.headers,
         params: params 
-      });
-      observable.subscribe(
-        (response) => console.log('Sectors response:', response),
-        (error) => console.error('Error fetching sectors:', error)
-      );
-      
+      });      
       return observable;
     }
       return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`);
@@ -228,19 +183,17 @@ export class CoopTrainingService {
       // const url = `${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`;
       const url = `https://apitest.swcc.gov.sa/K2Intgration/api/CooperativeTraining/SaveCooperativeTraining`;
       
-      // Set headers with API key
+      // Headers with API key
       const headers = new HttpHeaders({
         'API-Key': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv'
       });
       
-      // Create FormData object to handle multipart/form-data
       const formData = new FormData();
-      
-      // Add text fields to the form data
+
       formData.append('RequesterNameAr', trainingData.requesterNameAr);
       formData.append('RequesterNameEn', trainingData.requesterNameEn);
       formData.append('RequesterIdentityId', trainingData.requesterIdentityId.toString());
-      formData.append('RequesterBirthday', trainingData.requesterBirthday.toISOString());
+      formData.append('RequesterBirthday', trainingData.requesterBirthday.toString());
       formData.append('RequesterPhoneNumber', trainingData.requesterPhoneNumber);
       formData.append('RequesterEmail', trainingData.requesterEmail);
       formData.append('UniversityQualificationId', trainingData.universityQualificationId.toString());
@@ -256,9 +209,9 @@ export class CoopTrainingService {
       formData.append('Gpa', trainingData.gpa);
       formData.append('AreaId', trainingData.areaId.toString());
       formData.append('GenderId', trainingData.genderId.toString());
-      formData.append('StartTrainingDate', trainingData.startTrainingDate.toISOString());
-      formData.append('EndTrainingDate', trainingData.endTrainingDate.toISOString());
-      formData.append('GraduationDate', trainingData.graduationDate.toISOString());
+      formData.append('StartTrainingDate', trainingData.startTrainingDate.toString());
+      formData.append('EndTrainingDate', trainingData.endTrainingDate.toString());
+      formData.append('GraduationDate', trainingData.graduationDate.toString());
       
       // Add file attachments if they exist
       if (trainingData.academicRegistryAttachment) {
