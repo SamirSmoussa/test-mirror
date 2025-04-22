@@ -3,8 +3,7 @@
   [isBodyOverlapped]="true">
 
 
-  <div
-    class="w-full max-w-[1350px] mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 px-4 py-3 ">
+  <div class="w-full mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4  ">
 
     <!-- Request Type Section -->
     <div class="flex  w-full md:w-auto overflow-x-auto">
@@ -23,15 +22,16 @@
 
   </div>
 
-  <hr class="w-full max-w-[1350px] mx-auto my-4">
+  <hr class="w-full mx-auto my-4">
 
 
-  <section class="px-5 ">
+  <section class="">
 
     <!-- cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 ">
 
-      <app-dga-reports-card *ngFor="let card of paginatedCards; let i = index" [news]="card" (aiDialogRequest)="handleAiDialogRequest($event)"></app-dga-reports-card>
+      <app-dga-reports-card *ngFor="let card of paginatedCards; let i = index" [news]="card"
+        (aiDialogRequest)="handleAiDialogRequest($event)"></app-dga-reports-card>
 
     </div>
 
@@ -107,10 +107,7 @@
     </div>
   </section>
 
-  <app-ai-dialog 
-  [isOpen]="isAiDialogOpen" 
-  [currentReport]="currentReport"
-  (close)="closeAiDialog()">
-</app-ai-dialog>
+  <app-ai-dialog [isOpen]="isAiDialogOpen" [currentReport]="currentReport" (close)="closeAiDialog()">
+  </app-ai-dialog>
 
 </app-dga-page-container>

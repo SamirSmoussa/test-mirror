@@ -29,7 +29,7 @@
 
 
       <form [formGroup]="form" (ngSubmit)="onSubmit()">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6 ">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6 ">
           <!-- First Name -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryFirstName'))"
             [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -87,7 +87,7 @@
         <hr class="lg:col-span-2" />
 
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
           <!-- Complaint Number Dropdown -->
           <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
             [label]="en == 'en' ? 'Select Complaint' : 'اختر الشكوى'" [options]="userComplaintsOptions"
@@ -205,7 +205,7 @@
 
         <hr class="lg:col-span-2" />
 
-        <div class="px-5 md:px-12 mt-4">
+        <div class="mt-4">
 
           <!-- Agreement and Certification -->
           <div class="flex flex-col gap-5 lg:col-span-2">
