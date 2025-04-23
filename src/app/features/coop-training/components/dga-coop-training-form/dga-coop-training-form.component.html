@@ -5,7 +5,7 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
   [isBodyOverlapped]="true">
 
-  <form [formGroup]="form" (ngSubmit)="submet()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
     <!-- المعلومات الشخصية (Personal Information) -->
     <div class="px-5 md:px-12 my-6">
       <h4
@@ -15,33 +15,35 @@
 
       <div class="my-6 grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-6">
         <!-- الاسم الثلاثي (عربي) - Full Name Arabic -->
-        <app-text-input-modern-2 formControlName="nameAr"
+        <app-text-input-modern-2 formControlName="requesterNameAr"
           [label]="en == 'en' ? 'Full Name (Arabic)' : 'الاسم الثلاثي (عربي)'"
           [placeholder]="en == 'en' ? 'Enter your full name' : 'ادخل اسمك الثلاثي'" [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- الاسم الثلاثي (إنجليزي) - Full Name English -->
-        <app-text-input-modern-2 formControlName="nameEn"
+        <app-text-input-modern-2 formControlName="requesterNameEn"
           [label]="en == 'en' ? 'Full Name (English)' : 'الاسم الثلاثي (إنجليزي)'"
           [placeholder]="en == 'en' ? 'Enter your full name' : 'ادخل اسمك الثلاثي بالإنجليزي'" [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- الهوية الوطنية - National ID -->
-        <app-text-input-modern-2 formControlName="id" [label]="en == 'en' ? 'National ID' : 'رقم الهوية'"
-          [placeholder]="en == 'en' ? '1XXXXXXXXX' : '1XXXXXXXXX'" [isRequired]="true" [exactLength]="10"
-          [isNumericOnly]="true" (input)="onIdNumberInput($event)"
+        <app-text-input-modern-2 formControlName="requesterIdentityId"
+          [label]="en == 'en' ? 'National ID' : 'رقم الهوية'" [placeholder]="en == 'en' ? '1XXXXXXXXX' : '1XXXXXXXXX'"
+          [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)"
           [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) '"
           [startsWith]="['1']">
         </app-text-input-modern-2>
 
-        <!-- تاريخ الميلاد - Date of Birth -->
-        <app-date-picker [noFuture]="true" formControlName="bornDate"
-          [label]="en == 'en' ? 'Date of Birth' : 'تاريخ الميلاد'" [isRequired]="true">
-        </app-date-picker>
+        <app-text-input-modern-2 [formControl]="$any(form.get('requesterPhoneNumber'))" [type]="'tel'"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'" [placeholder]="en == 'en' ? '05********' : '05********'"
+          [isRequired]="true" [startsWith]="'05'" [exactLength]="10" [isNumericOnly]="true"
+          (input)="onNumberInput($event)">
+        </app-text-input-modern-2>
+
 
         <!-- البريد الإلكتروني - Email -->
         <div>
-          <app-text-input-modern-2 [type]="'email'" formControlName="email"
+          <app-text-input-modern-2 [type]="'email'" formControlName="requesterEmail"
             [customErrorMsg]="en === 'en' ? 'Please enter a valid email address (example: name@gmail.com)' : 'يرجى إدخال عنوان بريد إلكتروني صالح (مثال:name@gmail.com)'"
             [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" placeholder="example@gmail.com" [isRequired]="true">
           </app-text-input-modern-2>
@@ -55,14 +57,20 @@
         </div>
 
         <!-- المنطقة - Region -->
-        <app-dropdown-input formControlName="provinces" [label]="en == 'en' ? 'City' : 'المدينة'" [options]="provinces"
+        <app-dropdown-input formControlName="areaId" [label]="en == 'en' ? 'City' : 'المدينة'" [options]="provinces"
           [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
         </app-dropdown-input>
 
         <!-- الجنس - Gender Field -->
-        <app-radio-input formControlName="sex" [labelEn]="'Gender'" [labelAr]="'الجنس'" [options]="genderOptions"
+        <app-radio-input formControlName="genderId" [labelEn]="'Gender'" [labelAr]="'الجنس'" [options]="genderOptions"
           [name]="'gender'" [isRequired]="true" [language]="language">
         </app-radio-input>
+
+        <!-- تاريخ الميلاد - Date of Birth -->
+        <app-date-picker [noFuture]="true" formControlName="requesterBirthday"
+          [label]="en == 'en' ? 'Date of Birth' : 'تاريخ الميلاد'" [isRequired]="true">
+        </app-date-picker>
+
       </div>
     </div>
 
@@ -77,13 +85,13 @@
 
       <div class="my-6 grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-6">
         <!-- المؤهل الجامعي - University Qualification -->
-        <app-radio-input formControlName="universityQualification" [labelEn]="'University Qualification'"
+        <app-radio-input formControlName="universityQualificationId" [labelEn]="'University Qualification'"
           [labelAr]="'المؤهل الجامعي'" [options]="UniversityQualificationOptions" [name]="'universityQualification'"
           [isRequired]="true" [language]="language">
         </app-radio-input>
 
         <!-- التخصص - Specialty -->
-        <app-dropdown-input formControlName="universityMajor" [label]="en == 'en' ? 'Specialty' : 'التخصص '"
+        <app-dropdown-input formControlName="specializationId" [label]="en == 'en' ? 'Specialty' : 'التخصص '"
           [options]="UniversityMajorList" [placeholder]="en == 'en' ? 'Select Specialty' : 'اختر التخصص'"
           [isRequired]="true">
         </app-dropdown-input>
@@ -95,20 +103,20 @@
 
         <!-- الجامعة - University -->
         <div class="flex flex-col gap-4">
-          <app-dropdown-input formControlName="universityName" [label]="en == 'en' ? 'University' : 'الجامعة '"
+          <app-dropdown-input formControlName="universityId" [label]="en == 'en' ? 'University' : 'الجامعة '"
             [options]="UniversityNameList" [placeholder]="en == 'en' ? 'Select University' : 'اختر الجامعة'"
             [isRequired]="true">
           </app-dropdown-input>
 
-          <app-text-input-modern-2 *ngIf="form.get('universityName')?.value === 'Other'"
-            formControlName="otherUniversityName" [label]="en == 'en' ? 'Specify University' : 'اكتب اسم الجامعة'"
-            [isRequired]="form.get('universityName')?.value === 'Other'">
+          <app-text-input-modern-2 *ngIf="form.get('universityId')?.value == 187" formControlName="otherUniversity"
+            [label]="en == 'en' ? 'Specify University' : 'اكتب اسم الجامعة'"
+            [isRequired]="form.get('universityId')?.value == 187">
           </app-text-input-modern-2>
         </div>
 
         <!-- مجال التدريب - Training Field -->
-        <app-dropdown-input formControlName="trainingField" [label]="en == 'en' ? 'Training Field' : 'مجال التدريب '"
-          [options]="TrainingFieldList"
+        <app-dropdown-input formControlName="requiredTrainingAreaId"
+          [label]="en == 'en' ? 'Training Field' : 'مجال التدريب '" [options]="TrainingFieldList"
           [placeholder]="en == 'en' ? 'Select Training Field' : 'اختر مجال التدريب المطلوب'" [isRequired]="true">
         </app-dropdown-input>
 
@@ -117,7 +125,7 @@
           <app-input-with-dropdown [labelAr]="'المعدل التراكمي'" [labelEn]="'GPA'"
             [placeholderAr]="'اكتب المعدل التراكمي'" placeholderEn="Write the cumulative average" [language]="en"
             [dropdownOptions]="gpaScales" [isRequired]="true" [minValue]="0" [dynamicMaxValue]="true"
-            [inputType]="'tel'" formControlName="universityDegree">
+            [inputType]="'tel'" formControlName="gpa">
           </app-input-with-dropdown>
           <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
             <i class="fa-regular fa-circle-question text-gray-500"></i>
@@ -146,7 +154,7 @@
         </div>
 
         <!-- تاريخ التخرج - Graduation Date -->
-        <app-date-picker formControlName="guraduationDate" [isRequired]="true"
+        <app-date-picker formControlName="graduationDate" [isRequired]="true"
           [label]="en == 'en' ? 'Graduation Date' : 'تاريخ التخرج'">
         </app-date-picker>
       </div>
@@ -163,22 +171,22 @@
 
       <div class="my-6 grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-6">
         <!-- السجل الأكاديمي - Academic Record -->
-        <app-file-dropzone [control]="$any(form.get('academicAttatchment'))"
+        <app-file-dropzone [control]="$any(form.get('academicRegistryAttachment'))"
           [label]="en == 'en' ? 'Academic Record' : 'السجل الأكاديمي'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
         </app-file-dropzone>
 
         <!-- الخطاب الجامعي - Academic Speech -->
-        <app-file-dropzone [control]="$any(form.get('universitySpeechAttatchment'))"
+        <app-file-dropzone [control]="$any(form.get('academicLetterAttachment'))"
           [label]="en == 'en' ? 'Academic Speech' : 'الخطاب الجامعي'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
         </app-file-dropzone>
 
         <!-- الهوية الوطنية - National ID -->
-        <app-file-dropzone [control]="$any(form.get('idAtatchment'))"
+        <!-- <app-file-dropzone [control]="$any(form.get('idAtatchment'))"
           [label]="en == 'en' ? 'National ID' : 'الهوية الوطنية'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
-        </app-file-dropzone>
+        </app-file-dropzone> -->
       </div>
     </div>
 

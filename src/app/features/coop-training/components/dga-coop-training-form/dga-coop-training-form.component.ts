@@ -1,3 +1,4 @@
+import { finalize, map, take } from 'rxjs';
 import { trigger, state, style, transition, animate } from "@angular/animations";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Component, Inject, PLATFORM_ID, ChangeDetectorRef } from "@angular/core";
@@ -101,22 +102,26 @@ export class DgaCoopTrainingFormComponent {
   UniversityMajorList: { value: string; label: string }[] = [];
   UniversityNameList: { value: string; label: string }[] = [];
   TrainingFieldList: { value: string; label: string }[] = [];
-  genderOptions = [
-    { value: true, labelEn: 'Male', labelAr: 'ذكر' },
-    { value: false, labelEn: 'Female', labelAr: 'أنثى' }
+  genderOptions: { value: string, labelEn: string, labelAr: string }[] = [
   ];
-  UniversityQualificationOptions = [
-    { value: 'Diploma', labelEn: 'Diploma', labelAr: 'دبلوم' },
-    { value: 'Bachelor', labelEn: 'Bachelor', labelAr: 'بكالوريوس' },
-    // { value: 'Master', labelEn: 'Master', labelAr: 'ماجستير' },
-    // { value: 'PhD', labelEn: 'PhD', labelAr: 'دكتوراه' }
-
+  UniversityQualificationOptions: { value: string, labelEn: string, labelAr: string }[] = [
   ]
   gpaScales = [
     { value: 4, labelEn: 'out of 4', labelAr: 'من 4' },
     { value: 5, labelEn: 'out of 5', labelAr: 'من 5' },
     { value: 100, labelEn: 'out of 100', labelAr: 'من 100' }
   ];
+
+  gradeFromApi = [
+
+    { id: 1, name: 4 },
+
+
+    { id: 2, name: 5 },
+
+
+    { id: 3, name: 100 }
+  ]
 
 
 
@@ -151,102 +156,129 @@ export class DgaCoopTrainingFormComponent {
       this.language
     );
 
-    this.loadConstants();
+    // this.loadConstants();
 
 
-//Enabled the console.log for testing, Ahmed please remove the console.log or comment out the code
-  //Get All Sectors - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getSectors(1).subscribe(
-    (response) => console.log('Sectors response:', response),
-    (error) => console.error('Error fetching sectors:', error)
-  );
-  
-  //Get All Cities - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getAllCities(1).subscribe(
-    (response) => console.log('Cities response:', response),
-    (error) => console.error('Error fetching Cities:', error)
-  );
+    //Enabled the console.log for testing, Ahmed please remove the console.log or comment out the code
+    //Get All Sectors - language can be 1 (Arabic) or 2 (English)
+    // this.coopTrainingService.getSectors(1).subscribe(
+    //   {
+    //     next: (response) => response.forEach((sector: any) => {
+    //       this.TrainingFieldList.push({ value: sector.id, label: sector.name });
+    //     }),
+    //     error: (error) => console.error('Error fetching Sectors:', error)
+    //   }
+    // )
 
-  //Get All Departments - Sector ID to be passed from Sectors lookup & language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getAllDepartments(1,1).subscribe(
-    (response) => console.log('Departments response:', response),
-    (error) => console.error('Error fetching Departments:', error)
-  );
+    //Get All Cities - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getAllCities(1).subscribe(
+      {
+        next: (response) => response.forEach((city: any) => {
+          this.provinces.push({ value: city.id, label: city.name });
+        }),
+      }
+    );
 
-  //Get All Genders - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getAllGender(1).subscribe(
-    (response) => console.log('Genders response:', response),
-    (error) => console.error('Error fetching Genders:', error)
-  );
+    //Get All Departments - Sector ID to be passed from Sectors lookup & language can be 1 (Arabic) or 2 (English)
+    // this.coopTrainingService.getAllDepartments(1, 1).subscribe(
+    //   (response) => console.log('Departments response:', response),
+    //   (error) => console.error('Error fetching Departments:', error)
+    // );
 
-  //Get All Universities - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getAllUniversities(1).subscribe(
-    (response) => console.log('Universities response:', response),
-    (error) => console.error('Error fetching univerities:', error)
-  );
+    // Get All Genders - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getAllGender(1).subscribe(
+      {
+        next: (response) => response.forEach((gender: any) => {
+          this.genderOptions.push({ value: gender.id, labelEn: gender.name, labelAr: gender.name });
+        }),
+        error: (error) => console.error('Error fetching Genders:', error)
+      }
+    );
 
-  //Get All GPA Types - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getGPATypes(1).subscribe(
-    (response) => console.log('GPA Type response:', response),
-    (error) => console.error('Error fetching GPA Types:', error)
-  );
+    //Get All Universities - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getAllUniversities(1).subscribe({
+      next: (response) => response.forEach((university: any) => {
+        this.UniversityNameList.push({ value: university.id, label: university.name });
+      }),
+      error: (error) => console.error('Error fetching Universities:', error)
+    }
 
-  //Get All Qualifications - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getQualifications(1).subscribe(
-    (response) => console.log('Qulaification response:', response),
-    (error) => console.error('Error fetching Qualification:', error)
-  );
+    )
 
- //Get All Required Training List - language can be 1 (Arabic) or 2 (English)
-  this.coopTrainingService.getRequiredTrainingList(1).subscribe(
-    (response) => console.log('Required Training response:', response),
-    (error) => console.error('Error fetching Required Training:', error)
-  );
+    //Get All GPA Types - language can be 1 (Arabic) or 2 (English)
+    // this.coopTrainingService.getGPATypes(1).subscribe(
+    //   (response) => console.log('GPA Type response:', response),
+    //   (error) => console.error('Error fetching GPA Types:', error)
+    // );
 
-  //Get All Specialization - language can be 1 (Arabic) or 2 (English) 
-  this.coopTrainingService.getSpecialization(1).subscribe(
-    (response) => console.log('Specialization response:', response),
-    (error) => console.error('Error fetching Specialization:', error)
-  );
+    // Get All Qualifications - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getQualifications(1).subscribe(
+      {
+        next: (response) => response.forEach((qualification: any) => {
+          this.UniversityQualificationOptions.push({ value: qualification.id, labelEn: qualification.name, labelAr: qualification.name });
+        }),
+        error: (error) => console.error('Error fetching Qualifications:', error)
+      }
+    );
+
+    //Get All Required Training List - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getRequiredTrainingList(1).subscribe(
+      {
+        next: (response) => response.forEach((sector: any) => {
+          this.TrainingFieldList.push({ value: sector.id, label: sector.name });
+        }),
+        error: (error) => console.error('Error fetching Sectors:', error)
+      }
+    );
+
+    //Get All Specialization - language can be 1 (Arabic) or 2 (English)
+    this.coopTrainingService.getSpecialization(1).subscribe(
+      {
+        next: (response) => response.forEach((sector: any) => {
+          this.UniversityMajorList.push({ value: sector.id, label: sector.name });
+        }),
+        error: (error) => console.error('Error fetching Sectors:', error)
+      }
+    );
 
 
-  //This will create a dummy file to test
-  const dummyFileContent = 'Test file content';
-  const academicRegistryBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
-  const academicLetterBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
-  // Convert Blob to File object
-  const academicRegistryFile = new File([academicRegistryBlob], 'academic-registry.pdf', { type: 'application/pdf' });
-  const academicLetterFile = new File([academicLetterBlob], 'academic-letter.pdf', { type: 'application/pdf' });
-  // Create dummy training request data
-  const trainingData: CooperativeTrainingRequest = {
-    requesterNameAr: 'احمعد', //Mandatory
-    requesterNameEn: 'Ahmed Rashidi', //Mandatory
-    requesterIdentityId: 1065206870, //Mandatory
-    requesterBirthday: '01-11-2000', // MM-DD-YYYY - Mandatory
-    requesterPhoneNumber: '0501234567', //Mandatory
-    requesterEmail: 'test@swa.com', //Mandatory
-    universityQualificationId: 1, //Mandatory
-    specializationId: 1, //Mandatory
-    requiredTrainingAreaId: 1, // Mandatory
-    universityId: 1, //Mandatory
-    // otherUniversity: 'Other University Name', //Optional - to be passed only if university id is 187(Undefined)
-    gpatypeId: 1, //Mandatory
-    gpa: '3.75', //Mandatory
-    areaId: 2, //Mandatory
-    genderId: 1, //Mandatory
-    startTrainingDate: '05-22-2025', // MM-DD-YYYY - Mandatory
-    endTrainingDate: '06-22-2025', // MM-DD-YYYY - Mandatory
-    graduationDate: '05-10-2025', // MM-DD-YYYY - Mandatory
-    academicRegistryAttachment: academicRegistryFile, //Mandatory 
-    academicLetterAttachment: academicLetterFile // Mandatory
-  };
+    //This will create a dummy file to test
+    const dummyFileContent = 'Test file content';
+    const academicRegistryBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
+    const academicLetterBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
+    // Convert Blob to File object
+    const academicRegistryFile = new File([academicRegistryBlob], 'academic-registry.pdf', { type: 'application/pdf' });
+    const academicLetterFile = new File([academicLetterBlob], 'academic-letter.pdf', { type: 'application/pdf' });
+    // Create dummy training request data
+    const trainingData: CooperativeTrainingRequest = {
+      requesterNameAr: 'احمعد', //Mandatory
+      requesterNameEn: 'Ahmed Rashidi', //Mandatory
+      requesterIdentityId: 1065206870, //Mandatory
+      requesterBirthday: '01-11-2000', // MM-DD-YYYY - Mandatory
+      requesterPhoneNumber: '0501234567', //Mandatory
+      requesterEmail: 'test@swa.com', //Mandatory
+      universityQualificationId: 1, //Mandatory
+      specializationId: 1, //Mandatory
+      requiredTrainingAreaId: 1, // Mandatory
+      universityId: 1, //Mandatory
+      // otherUniversity: 'Other University Name', //Optional - to be passed only if university id is 187(Undefined)
+      gpatypeId: 1, //Mandatory
+      gpa: '3.75', //Mandatory
+      areaId: 2, //Mandatory
+      genderId: 1, //Mandatory
+      startTrainingDate: '05-22-2025', // MM-DD-YYYY - Mandatory
+      endTrainingDate: '06-22-2025', // MM-DD-YYYY - Mandatory
+      graduationDate: '05-10-2025', // MM-DD-YYYY - Mandatory
+      academicRegistryAttachment: academicRegistryFile, //Mandatory
+      academicLetterAttachment: academicLetterFile // Mandatory
+    };
 
-// This will submit the dummy form data 
+    // This will submit the dummy form data
 
-  //   this.coopTrainingService.saveCooperativeTraining(trainingData).subscribe(
-  //   (response) => console.log('Response:', response),
-  //   (error) => console.error('Error submitting the form:', error)
-  // );
+    //   this.coopTrainingService.saveCooperativeTraining(trainingData).subscribe(
+    //   (response) => console.log('Response:', response),
+    //   (error) => console.error('Error submitting the form:', error)
+    // );
 
 
   }
@@ -541,40 +573,63 @@ export class DgaCoopTrainingFormComponent {
 
   initializeForm() {
     this.form = this.fb.group({
-      id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-      nameAr: ['', [Validators.required]],
-      nameEn: ['', [Validators.required]],
-      email: ['', [Validators.required, Validators.email]],
-      bornDate: ['', [Validators.required]],
-      provinces: ['', [Validators.required]],
-      sex: ['', [Validators.required]],
+      requesterIdentityId: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+      requesterNameAr: ['', [Validators.required]],
+      requesterPhoneNumber: ['', [Validators.required]],
+      requesterNameEn: ['', [Validators.required]],
+      requesterEmail: ['', [Validators.required, Validators.email]],
+      requesterBirthday: ['', [Validators.required]],
+      areaId: ['', [Validators.required]],
+      genderId: ['', [Validators.required]],
 
-      universityQualification: ['', [Validators.required]],
-      universityName: ['', [Validators.required]],
-      otherUniversityName: [''],
-      universityDegree: [{ value: '', dropdown: 5 }, [Validators.required]],
-      universityDegreeUnit: ['100', [Validators.required]],
-      universityMajor: ['', [Validators.required]],
+      universityQualificationId: ['', [Validators.required]],
+      universityId: ['', [Validators.required]],
+      otherUniversity: [null],
+      // Changed the initialization to match what appears to be your data structure
+      gpa: ['', [Validators.required]],
+      gpatypeId: ['', [Validators.required]],
+      specializationId: ['', [Validators.required]],
 
-      guraduationDate: ['', [Validators.required]],
-      trainingField: ['', [Validators.required]],
+      graduationDate: ['', [Validators.required]],
+      requiredTrainingAreaId: ['', [Validators.required]],
       startTrainingDate: ['', [Validators.required]],
       endTrainingDate: ['', [Validators.required]],
 
-      idAtatchment: ['', [Validators.required]],
-      academicAttatchment: ['', [Validators.required]],
-      universitySpeechAttatchment: ['', [Validators.required]],
-
-
+      // idAtatchment: ['', [Validators.required]],
+      academicRegistryAttachment: ['', [Validators.required]],
+      academicLetterAttachment: ['', [Validators.required]],
     });
 
-    this.form.get('universityName')?.valueChanges.subscribe(value => {
-      if (value === 'Other') {
-        this.form.get('otherUniversityName')?.setValidators(Validators.required);
+    // Fix for university validation - corrected field name
+    this.form.get('universityId')?.valueChanges.subscribe(value => {
+      if (value == 187) {
+        this.form.get('otherUniversity')?.setValidators(Validators.required);
       } else {
-        this.form.get('otherUniversityName')?.clearValidators();
+        this.form.get('otherUniversity')?.clearValidators(); // Fixed field name (case sensitive)
       }
-      this.form.get('otherUniversityName')?.updateValueAndValidity();
+      this.form.get('otherUniversity')?.updateValueAndValidity(); // Fixed field name (case sensitive)
+    });
+
+    // Enhanced GPA and gpatypeId relationship
+    this.form.get('gpa')?.valueChanges.subscribe(gpaValue => {
+      // Only proceed if we have a valid gpaValue
+      if (gpaValue) {
+        // If your gpaValue is a complex object with dropdown property
+        const dropdownValue = typeof gpaValue === 'object' ? gpaValue.dropdown : gpaValue;
+
+        if (dropdownValue) {
+          // Find matching grade more efficiently
+          const matchingGrade = this.gradeFromApi.find(grade => grade.name === dropdownValue);
+
+          if (matchingGrade) {
+            this.form.get('gpatypeId')?.setValue(matchingGrade.id);
+          } else {
+            console.warn(`No matching grade found for dropdown value: ${dropdownValue}`);
+            // Optionally reset gpatypeId if no match found
+            // this.form.get('gpatypeId')?.setValue('');
+          }
+        }
+      }
     });
   }
 
@@ -595,53 +650,199 @@ export class DgaCoopTrainingFormComponent {
 
 
 
-  submet() {
-    console.log(this.form.value)
-    this.sendForm()
-
-    // if (this.form.valid) {
-    //   this.showLogo = true;
-    //   this.nafathService
-    //     .startNafathAuthentication(this.form.get('id')?.value)
-    //     .pipe(
-    //       take(1), // Take only the first emission and then complete
-    //       finalize(() => {
-    //         this.showLogo = false;
-    //       })
-    //     ).subscribe((status) => {
-    //       switch (status) {
-    //         case 'COMPLETED':
-    //           console.log('Nafath verification completed ---');
-
-    //           break;
-    //         case 'CANCELLED':
-    //           console.log('2 ---');
-    //           break;
-    //         case 'EXPIRED':
-    //         case 'NOTFOUND':
-    //         case 'ERROR':
-    //           console.log("kjhgfghjk")
-    //           break;
-
-    //         default:
-    //           console.log('4 ---');
-    //           break;
-    //       }
-    //     });
+  submit() {
+    // // Format the GPA value correctly
+    // const gpaControl = this.form.get('gpa');
+    // if (gpaControl?.value && typeof gpaControl.value === 'object' && 'dropdown' in gpaControl.value) {
+    //   gpaControl.setValue(gpaControl.value.dropdown);
     // }
+
+    console.log('Form values:', this.form.value);
+
+    const formValues = this.form.value;
+    const formData = new FormData();
+
+    // Helper function to format dates as MM-DD-YYYY
+    const formatDate = (dateValue: any): string => {
+      if (!dateValue) return '';
+
+      const date = new Date(dateValue);
+      if (isNaN(date.getTime())) return '';
+
+      // Format as MM-DD-YYYY
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      const year = date.getFullYear();
+
+      return `${month}-${day}-${year}`;
+    };
+
+    // Regular string fields
+    formData.append('RequesterNameAr', formValues.requesterNameAr || '');
+    formData.append('RequesterNameEn', formValues.requesterNameEn || '');
+    formData.append('RequesterIdentityId', formValues.requesterIdentityId.toString());
+    formData.append('RequesterPhoneNumber', formValues.requesterPhoneNumber.toString());
+    formData.append('RequesterBirthday', formatDate(formValues.requesterBirthday));
+    formData.append('RequesterEmail', formValues.requesterEmail || '');
+    formData.append('UniversityQualificationId', formValues.universityQualificationId.toString());
+    formData.append('SpecializationId', formValues.specializationId.toString());
+    formData.append('requiredTrainingAreaId', formValues.requiredTrainingAreaId.toString());
+    formData.append('UniversityId', formValues.universityId.toString());
+
+    if (formValues.universityId == 187) {
+      formData.append('OtherUniversity', formValues.otherUniversity);
+    }
+    formData.append('GpatypeId', formValues.gpatypeId.toString());
+    formData.append('Gpa', formValues.gpa?.value || '');
+    formData.append('AreaId', formValues.areaId.toString());
+    formData.append('GenderId', formValues.genderId.toString());
+    formData.append('StartTrainingDate', formatDate(formValues.startTrainingDate));
+    formData.append('EndTrainingDate', formatDate(formValues.endTrainingDate));
+    formData.append('GraduationDate', formatDate(formValues.graduationDate));
+    formData.append('AcademicRegistryAttachment', formValues.academicRegistryAttachment);
+    formData.append('AcademicLetterAttachment', formValues.academicLetterAttachment);
+
+
+    if (formValues.idAtatchment) {
+      formData.append('IdAttachment', formValues.idAtatchment);
+    }
+
+    if (this.form.invalid) {
+      console.log('Form is invalid');
+      console.log(this.form);
+      this.markFormGroupTouched(this.form);
+      return;
+    }
+
+
+    this.showLogo = true;
+    console.log(formValues.requesterIdentityId)
+    this.nafathService
+      .startNafathAuthentication(formValues.requesterIdentityId.toString())
+      .pipe(
+        take(1), // Take only the first emission and then complete
+      ).subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            // Submit the form
+            this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
+              next: (res: any) => {
+
+                console.log('Success:', res);
+                this.sendForm(res.model);
+                this.showLogo = false;
+              },
+              error: (error) => {
+                this.errorAlert(error?.errors);
+                console.error('Error submitting form:', error);
+                this.showLogo = false;
+              }
+            });
+
+            break;
+          case 'CANCELLED':
+            console.log('2 ---');
+            this.showLogo = false;
+
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            console.log("kjhgfghjk")
+            this.showLogo = false;
+
+            break;
+
+          default:
+            console.log('4 ---');
+            this.showLogo = false;
+
+            break;
+        }
+      });
+
 
 
   }
 
-  sendForm() {
 
-    this.sweetAlertService.success(
-      this.en === 'en' ? 'Request received successfully' : 'تم استلام الطلب بنجاح',
-      this.en === 'en' ? 'Request #234 has been successfully received, you will be notified of the request result on the email attached to the request within 5 days' : 'تم استلام الطلب رقم #234 بنجاح، سيتم إعلامك بنتيجة الطلب على البريد الإلكتروني المرفق في الطلب خلال 5 أيام',
-      this.en === 'en' ? 'OK' : 'حسناً'
-    );
+  // Helper method to mark all controls as touched
+  private markFormGroupTouched(formGroup: FormGroup) {
+    Object.values(formGroup.controls).forEach(control => {
+      control.markAsTouched();
+
+      if (control instanceof FormGroup) {
+        this.markFormGroupTouched(control);
+      }
+    });
+  }
+
+  sendForm(code: any) {
+    // Store current language for consistency during the operation
+    const isEnglish = this.en === 'en';
+
+    // Reset the form with proper handling of form controls
     this.form.reset();
-    this.dataAccuracyChecked = false
+
+    // Set success message and details with proper parameter interpolation
+    const title = isEnglish ? 'Request received successfully' : 'تم استلام الطلب بنجاح';
+
+    // Use template literals to properly include the code variable
+    const message = isEnglish
+      ? `Request #${code} has been successfully received, you will be notified of the request result on the email attached to the request within 5 days`
+      : `تم استلام الطلب رقم #${code} بنجاح، سيتم إعلامك بنتيجة الطلب على البريد الإلكتروني المرفق في الطلب خلال 5 أيام`;
+
+    const confirmButtonText = isEnglish ? 'OK' : 'حسناً';
+
+    // Show success message
+    this.sweetAlertService.success(title, message, confirmButtonText);
+
+    // Update UI state
+    this.dataAccuracyChecked = false;
+
+    // Optional: Navigate user to a confirmation or home page
+    // this.router.navigate(['/confirmation']);
+  }
+
+  errorAlert(error: any) {
+
+    try {
+      // Handle the specific structure {error: {field: [messages]}}
+      if (error) {
+        const errorFields = error;
+
+        // Loop through each field in the error object
+        for (const field in errorFields) {
+          if (Object.prototype.hasOwnProperty.call(errorFields, field)) {
+            const fieldErrors = errorFields[field];
+
+            // If field errors is an array, show each message
+            if (Array.isArray(fieldErrors)) {
+              fieldErrors.forEach(message => {
+                this.toastr.error(message, this.en === 'en' ? `${field} Error` : `خطأ في ${field}`);
+              });
+            }
+            // If it's a string, show it directly
+            else if (typeof fieldErrors === 'string') {
+              this.toastr.error(fieldErrors, this.en === 'en' ? `${field} Error` : `خطأ في ${field}`);
+            }
+          }
+        }
+      }
+      // Fallback error handling if the structure doesn't match
+      else {
+        this.toastr.error(
+          this.en === 'en' ? 'An unexpected error occurred' : 'حدث خطأ غير متوقع',
+          this.en === 'en' ? 'Error' : 'خطأ'
+        );
+      }
+    } catch (e) {
+      // Safety net in case anything goes wrong in the error handling itself
+      this.toastr.error(
+        this.en === 'en' ? 'Failed to process error message' : 'فشل في معالجة رسالة الخطأ',
+        this.en === 'en' ? 'Error' : 'خطأ'
+      );
+    }
   }
 
 
@@ -663,10 +864,9 @@ export class DgaCoopTrainingFormComponent {
 
   checkGpa() {
 
-    const gpa = this.form.get('universityDegree')?.value;
+    const gpa = this.form.get('gpa')?.value;
     const scale = gpa.dropdown;
 
-    console.log(gpa, scale)
     if (gpa.value && scale) {
       return gpa.value > scale;
     }
