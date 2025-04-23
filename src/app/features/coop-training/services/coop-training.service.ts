@@ -42,188 +42,158 @@ export class CoopTrainingService {
   //Get All Sectors
   getSectors(language: number): Observable<[]> {
     let params = new HttpParams()
-    .set('language', language.toString());
+      .set('language', language.toString());
 
-    if(environment.url === 'https://tst.swa.gov.sa'){
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      console.log(environment.url)
 
-    const observable=this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`,{ 
-      headers: this.headers,
-      params: params 
-    });
-    return observable;
-  }
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`, {
+        headers: this.headers,
+        params: params
+      });
+      return observable;
+    }
     return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`);
   }
 
   //Get All Departments
   getAllDepartments(sectorId: number, language: number): Observable<[]> {
     let params = new HttpParams()
-    .set('sectorId', sectorId.toString())
-    .set('language', language.toString());
-    
-    if(environment.url === 'https://tst.swa.gov.sa'){
-    const observable=this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`,{ 
-      headers: this.headers,
-      params: params 
-    });
-    return observable;
-  
-  }
+      .set('sectorId', sectorId.toString())
+      .set('language', language.toString());
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`, {
+        headers: this.headers,
+        params: params
+      });
+      return observable;
+
+    }
     return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`);
   }
 
-    //Get Qulaifications
-    getQualifications(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get Qulaifications
+  getQualifications(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable= this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`);
-    }
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`);
+  }
 
-    //Get Required Training area
-    getRequiredTrainingList(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get Required Training area
+  getRequiredTrainingList(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable=this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
-    }
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
+  }
 
-    //Get All Specialization
-    getSpecialization(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get All Specialization
+  getSpecialization(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable=this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`);
-    }
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`);
+  }
 
-    //Get All Gender
-    getAllGender(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get All Gender
+  getAllGender(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable= this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`);
-    }
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`);
+  }
 
-    //Get All Universities
-    getAllUniversities(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get All Universities
+  getAllUniversities(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable= this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`);
-    }
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`);
+  }
 
-    //Get All Cities
-    getAllCities(language: number): Observable<[]> {
-      let params = new HttpParams()
+  //Get All Cities
+  getAllCities(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable=this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`, {
         headers: this.headers,
-        params: params 
+        params: params
       });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`);
-    }
-    
-    //Get GPA Types
-    getGPATypes(language: number): Observable<[]> {
-      let params = new HttpParams()
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`);
+  }
+
+  //Get GPA Types
+  getGPATypes(language: number): Observable<[]> {
+    let params = new HttpParams()
       .set('language', language.toString());
-      
-      if(environment.url === 'https://tst.swa.gov.sa'){
-      const observable= this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`,{ 
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`, {
         headers: this.headers,
-        params: params 
-      });      
+        params: params
+      });
       return observable;
     }
-      return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`);
+  }
+
+
+  //Submit form
+  saveCooperativeTraining(formData: any): Observable<any> {
+    console.log('Training data:', formData);
+
+
+
+    if (environment.url === 'https://tst.swa.gov.sa') {
+      return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData, {
+        headers: this.headers
+      });
     }
+    return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData);
 
 
-    //Submit form
-    saveCooperativeTraining(trainingData: CooperativeTrainingRequest): Observable<any> {
-      const formData = new FormData();
-
-      formData.append('RequesterNameAr', trainingData.requesterNameAr);
-      formData.append('RequesterNameEn', trainingData.requesterNameEn);
-      formData.append('RequesterIdentityId', trainingData.requesterIdentityId.toString());
-      formData.append('RequesterBirthday', trainingData.requesterBirthday.toString());
-      formData.append('RequesterPhoneNumber', trainingData.requesterPhoneNumber);
-      formData.append('RequesterEmail', trainingData.requesterEmail);
-      formData.append('UniversityQualificationId', trainingData.universityQualificationId.toString());
-      formData.append('SpecializationId', trainingData.specializationId.toString());
-      formData.append('RequiredTrainingAreaId', trainingData.requiredTrainingAreaId.toString());
-      formData.append('UniversityId', trainingData.universityId.toString());
-      
-      if (trainingData.otherUniversity) {
-        formData.append('OtherUniversity', trainingData.otherUniversity);
-      }
-      
-      formData.append('GpatypeId', trainingData.gpatypeId.toString());
-      formData.append('Gpa', trainingData.gpa);
-      formData.append('AreaId', trainingData.areaId.toString());
-      formData.append('GenderId', trainingData.genderId.toString());
-      formData.append('StartTrainingDate', trainingData.startTrainingDate.toString());
-      formData.append('EndTrainingDate', trainingData.endTrainingDate.toString());
-      formData.append('GraduationDate', trainingData.graduationDate.toString());
-      
-      // Add file attachments if they exist
-      if (trainingData.academicRegistryAttachment) {
-        formData.append('AcademicRegistryAttachment', trainingData.academicRegistryAttachment);
-      }
-      
-      if (trainingData.academicLetterAttachment) {
-        formData.append('AcademicLetterAttachment', trainingData.academicLetterAttachment);
-      }
-
-
-      if(environment.url === 'https://tst.swa.gov.sa'){
-        return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData,{
-          headers: this.headers
-        });
-      }
-        return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData);
-
-      
-    }
+  }
 
 
 }
