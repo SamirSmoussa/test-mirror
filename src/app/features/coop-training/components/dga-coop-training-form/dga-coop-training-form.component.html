@@ -7,7 +7,7 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <!-- المعلومات الشخصية (Personal Information) -->
-    <div class="px-5 md:px-12 my-6">
+    <div class=" my-6">
       <h4
         class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
         {{ en == "en" ? "Personal Information" : "المعلومات الشخصية" }}
@@ -28,10 +28,11 @@
 
         <!-- الهوية الوطنية - National ID -->
         <app-text-input-modern-2 formControlName="requesterIdentityId"
-          [label]="en == 'en' ? 'National ID' : 'رقم الهوية'" [placeholder]="en == 'en' ? '1XXXXXXXXX' : '1XXXXXXXXX'"
-          [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)"
-          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) '"
-          [startsWith]="['1']">
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
+          [isNumericOnly]="true" (input)="onIdNumberInput($event)"
+          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+          [startsWith]="['1', '2']">
         </app-text-input-modern-2>
 
         <app-text-input-modern-2 [formControl]="$any(form.get('requesterPhoneNumber'))" [type]="'tel'"
@@ -77,7 +78,7 @@
     <hr>
 
     <!-- المعلومات الأكاديمية (Academic Information) -->
-    <div class="px-5 md:px-12 my-6">
+    <div class=" my-6">
       <h4
         class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
         {{ en == "en" ? "Academic Information" : "المعلومات الأكاديمية" }}
@@ -163,7 +164,7 @@
     <hr>
 
     <!-- المرفقات (Attachments) -->
-    <div class="px-5 md:px-12 my-6">
+    <div class=" my-6">
       <h4
         class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
         {{ en == "en" ? "Attachments" : "المرفقات" }}
@@ -191,7 +192,7 @@
     </div>
 
     <!-- Submit Section -->
-    <div class="px-5 md:px-12 mt-4">
+    <div class=" mt-4">
       <!-- Agreement and Certification -->
       <div class="flex flex-col gap-5 lg:col-span-2">
         <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
