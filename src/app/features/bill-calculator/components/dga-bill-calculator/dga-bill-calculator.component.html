@@ -3,15 +3,16 @@
 
 
   <section>
-    <div class="flex px-6 pb-4">
+    <div class="flex pb-4">
       <app-dga-toggle-button-group [options]="menuTab" [(selectedValue)]="selctedType"
         (click)="selected(selctedType)"></app-dga-toggle-button-group>
     </div>
-    <hr>
+
+    <hr class="w-full  mx-auto my-4">
 
 
     <form *ngIf="selctedType == 'calculator'" [formGroup]=" calcForm" (ngSubmit)="onSubmit()" action=""
-      class="w-full max-w-[1440px] mx-auto px-6 py-4 relative">
+      class="w-full relative">
 
       <div class="w-full grid grid-cols-1 md:grid-cols-2  gap-6">
 
@@ -188,7 +189,7 @@
 
 
 
-    <div *ngIf="selctedType !== 'calculator'" class="grid grid-cols-1 lg:grid-cols-12 gap-8 px-5 py-10">
+    <div *ngIf="selctedType !== 'calculator'" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10">
 
       <div class="lg:col-span-8 ">
 
@@ -355,107 +356,110 @@
   </div>
 
 
-
-</app-dga-page-container>
-
-<section *ngIf="!showLogo && result && selctedType == 'calculator' "
-  class=" bg-white rounded-lg mx-auto w-[85%] max-w-[1300px]  p-6 my-6 shadow-lg border border-[#d2d6db]"
-  [@inOutAnimation]>
+  <section *ngIf="!showLogo && result && selctedType == 'calculator' "
+    class=" bg-white rounded-lg mx-auto w-[85%] max-w-[1300px]  p-6 my-6 shadow-lg border border-[#d2d6db]"
+    [@inOutAnimation]>
 
 
 
-  <div class="overflow-x-auto p-1 rounded-lg">
-    <table class="min-w-full table-auto hidden md:table rounded-lg border border-gray-300 overflow-hidden">
-      <thead class="overflow-hidden">
-        <tr class="bg-[#F3F4F6] text-[16px] font-bold text-black">
-          <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'معلومات الفاتورة' : 'Bill
-            Information' }}</th>
-          <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة' :
-            'Before VAT' }}</th>
-          <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'ضريبة القيمة المضافة' : 'VAT'
-            }}</th>
-          <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'قيمة ضريبة القيمة المضافة' :
-            'VAT Value' }}</th>
-          <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' :
-            'After VAT' }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let bill of bills; let i = index" class="text-[16px] p-2 border-b border-gray-300"
-          [ngClass]="i === bills.length - 1 ? 'bg-[var(--dga-green-light-bg-color)]' : ''">
-          <td class="px-4 py-2 text-start">{{ en === 'en' ? bill?.nameEn : bill?.nameAr }}</td>
-          <td class="px-4 py-2 text-start">{{ bill.beforeVAT | number }}</td>
-          <td class="px-4 py-2 text-start">{{ bill.vat }}</td>
-          <td class="px-4 py-2 text-start">{{ bill.vatValue | number }}</td>
-          <td class="px-4 py-2 text-start">{{ bill.afterVAT | number }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="overflow-x-auto p-1 rounded-lg">
+      <table class="min-w-full table-auto hidden md:table rounded-lg border border-gray-300 overflow-hidden">
+        <thead class="overflow-hidden">
+          <tr class="bg-[#F3F4F6] text-[16px] font-bold text-black">
+            <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'معلومات الفاتورة' : 'Bill
+              Information' }}</th>
+            <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة' :
+              'Before VAT' }}</th>
+            <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'ضريبة القيمة المضافة' :
+              'VAT'
+              }}</th>
+            <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'قيمة ضريبة القيمة المضافة' :
+              'VAT Value' }}</th>
+            <th class="py-2 px-4 text-start border-gray-300 border">{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' :
+              'After VAT' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let bill of bills; let i = index" class="text-[16px] p-2 border-b border-gray-300"
+            [ngClass]="i === bills.length - 1 ? 'bg-[var(--dga-green-light-bg-color)]' : ''">
+            <td class="px-4 py-2 text-start">{{ en === 'en' ? bill?.nameEn : bill?.nameAr }}</td>
+            <td class="px-4 py-2 text-start">{{ bill.beforeVAT | number }}</td>
+            <td class="px-4 py-2 text-start">{{ bill.vat }}</td>
+            <td class="px-4 py-2 text-start">{{ bill.vatValue | number }}</td>
+            <td class="px-4 py-2 text-start">{{ bill.afterVAT | number }}</td>
+          </tr>
+        </tbody>
+      </table>
 
-    <!-- Mobile Version (Stacked) -->
-    <div class="block md:hidden">
-      <h3 class="text-lg font-semibold mb-4 text-[var(--dga-black-text-color)]">{{ language === 'ar' ? 'معلومات
-        الفاتورة' : 'Bill
-        Information' }}</h3>
-      <div *ngFor="let bill of bills; let i = index" class="border border-gray-300 mb-4 rounded-md ">
-        <div [ngClass]="i == bills.length - 1 ? 'bg-[var(--dga-primary-btn-color)] text-white' : ''"
-          class="bg-Bright_Gray-Normal text-black p-2 font-bold text-sm md:text-base">
-          {{ language === 'en' ? bill?.nameEn : bill?.nameAr }}
-        </div>
-        <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed  ">
-          <span>{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة' : 'Before VAT' }}</span>
-          <span>{{bill.beforeVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR' }}</span>
-        </div>
-        <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed">
-          <span>{{ language === 'ar' ? 'ضريبة القيمة المضافة (%)' : 'VAT (%)' }}</span>
-          <span>{{bill.vat}}</span>
+      <!-- Mobile Version (Stacked) -->
+      <div class="block md:hidden">
+        <h3 class="text-lg font-semibold mb-4 text-[var(--dga-black-text-color)]">{{ language === 'ar' ? 'معلومات
+          الفاتورة' : 'Bill
+          Information' }}</h3>
+        <div *ngFor="let bill of bills; let i = index" class="border border-gray-300 mb-4 rounded-md ">
+          <div [ngClass]="i == bills.length - 1 ? 'bg-[var(--dga-primary-btn-color)] text-white' : ''"
+            class="bg-Bright_Gray-Normal text-black p-2 font-bold text-sm md:text-base">
+            {{ language === 'en' ? bill?.nameEn : bill?.nameAr }}
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed  ">
+            <span>{{ language === 'ar' ? 'قبل ضريبة القيمة المضافة' : 'Before VAT' }}</span>
+            <span>{{bill.beforeVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR' }}</span>
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed">
+            <span>{{ language === 'ar' ? 'ضريبة القيمة المضافة (%)' : 'VAT (%)' }}</span>
+            <span>{{bill.vat}}</span>
 
-        </div>
-        <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed ">
-          <span>{{ language === 'ar' ? 'قيمة ضريبة القيمة المضافة' : 'VAT Value' }}</span>
-          <span>{{bill.vatValue | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
+          </div>
+          <div class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed ">
+            <span>{{ language === 'ar' ? 'قيمة ضريبة القيمة المضافة' : 'VAT Value' }}</span>
+            <span>{{bill.vatValue | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
 
-        </div>
-        <div
-          class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed bg-[var(--dga-green-light-bg-color)] ">
-          <span>{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' : 'After VAT' }}</span>
-          <span>{{bill.afterVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
+          </div>
+          <div
+            class="flex flex-col justify-between p-2 text-sm md:text-base leading-relaxed bg-[var(--dga-green-light-bg-color)] ">
+            <span>{{ language === 'ar' ? 'بعد ضريبة القيمة المضافة' : 'After VAT' }}</span>
+            <span>{{bill.afterVAT | number}} {{language === 'ar' ? 'ريال سعودي' : 'SAR'}}</span>
 
+          </div>
         </div>
       </div>
-    </div>
-
-  </div>
-
-
-
-  <div class="flex flex-col gap-4 items-center mt-6 justify-center">
-    <div class="flex flex-col gap-1 justify-center items-center">
-      <h3 class="text-xl md:text-2xl font-bold text-[var(--dga-green-text-color)] text-start">
-        {{ language === 'ar'
-        ? 'استهلاكك للمياه يعادل ' + (WaterConsumption / 18).toFixed(2) + ' صهريج حيث يعادل الصهريج
-        الواحد 18 متر مكعب '
-        : 'Your water consumption is equivalent to ' + (WaterConsumption / 18).toFixed(2) + ' tanks,
-        where one tank is equivalent to 18 cubic meters'
-        }}
-      </h3>
 
     </div>
 
-    <div class="w-[200px] flex flex-col items-center justify-center">
-      <img src="../../assets/images/dga-water-tanker2.png" alt="tanker">
 
-      <p *ngIf="language !== 'ar'" class="text-[12px] mt-2">
-        {{ language === 'ar' ? 'صهريج بسعة 18 م³' : 'Tanker with capacity of 18 m³' }}
-      </p>
 
+    <div class="flex flex-col gap-4 items-center mt-6 justify-center">
+      <div class="flex flex-col gap-1 justify-center items-center">
+        <h3 class="text-xl md:text-2xl font-bold text-[var(--dga-green-text-color)] text-start">
+          {{ language === 'ar'
+          ? 'استهلاكك للمياه يعادل ' + (WaterConsumption / 18).toFixed(2) + ' صهريج حيث يعادل الصهريج
+          الواحد 18 متر مكعب '
+          : 'Your water consumption is equivalent to ' + (WaterConsumption / 18).toFixed(2) + ' tanks,
+          where one tank is equivalent to 18 cubic meters'
+          }}
+        </h3>
+
+      </div>
+
+      <div class="w-[200px] flex flex-col items-center justify-center">
+        <img src="../../assets/images/dga-water-tanker2.png" alt="tanker">
+
+        <p *ngIf="language !== 'ar'" class="text-[12px] mt-2">
+          {{ language === 'ar' ? 'صهريج بسعة 18 م³' : 'Tanker with capacity of 18 m³' }}
+        </p>
+
+
+      </div>
 
     </div>
 
-  </div>
+
+  </section>
 
 
-</section>
+
+
+</app-dga-page-container>
 
 <ng-container *ngIf="selctedType !== 'calculator'">
   <app-dga-slide-services [size]="'w-full max-w-[1420px] mx-auto px-[16px] md:px-8 lg:px-2'"></app-dga-slide-services>

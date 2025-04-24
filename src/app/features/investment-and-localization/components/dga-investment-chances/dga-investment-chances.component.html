@@ -1,136 +1,149 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
 
-    <!-- About Section -->
-    <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
-      <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
-        <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
-  
-          <div class="content-center">
-            <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
-              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
-              {{ en == "en" ? "Introduction" : 'مقدمة ' }}
-            </h3>
-            <app-content>
-                <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+  <!-- About Section -->
+  <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+      <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
 
-                    <p class="dga-text-title-desc">
-                        {{
-                        en == "en"
-                        ? "Saudi Water Authority works to promote investment in the water sector by providing promising investment opportunities aimed at supporting the national economy and achieving water security. SWA encourages the establishment of new local factories, which contributes to the localization of water-related industries and enhances reliance on locally manufactured equipment and goods, in line with local content requirements. "
-                        : 
-        "تعمل الهيئة السعودية للمياه على تعزيز الاستثمار في قطاع المياه من خلال تقديم فرص استثمارية واعدة تهدف إلى دعم الاقتصاد الوطني وتحقيق الأمن المائي. وتشجع الهيئة على إنشاء مصانع محلية حديثة، بما يسهم في توطين الصناعات المتعلقة بالمياه، وتعزيز الاعتماد على المعدات والسلع المصنعة محليًا، بما يتماشى مع متطلبات المحتوى المحلي." 
-        
-        
-                        }}
-                      </p>
-        
-                      <p class="dga-text-title-desc">
-                        {{
-                        en == "en"
-                        ? "These efforts contribute to achieving the goals of the Kingdom's Vision 2030, by strengthening partnership with the private sector and encouraging national companies to adopt the latest industrial technologies, making it an ideal opportunity for local and international investors."
-                        : 
-        
-        "تسهم هذه الجهود في تحقيق مستهدفات رؤية المملكة 2030، من خلال تعزيز الشراكة مع القطاع الخاص وتشجيع الشركات الوطنية على تبني أحدث التقنيات الصناعية، مما يجعلها فرصة مثالية للمستثمرين المحليين والدوليين."
-        
-                        }}
-                      </p>
+        <div class="content-center">
+          <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+            {{ en == "en" ? "Introduction" : 'مقدمة ' }}
+          </h3>
+          <app-content>
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
 
+              <p class="dga-text-title-desc">
+                {{
+                en == "en"
+                ? "Saudi Water Authority works to promote investment in the water sector by providing promising
+                investment opportunities aimed at supporting the national economy and achieving water security. SWA
+                encourages the establishment of new local factories, which contributes to the localization of
+                water-related industries and enhances reliance on locally manufactured equipment and goods, in line with
+                local content requirements. "
+                :
+                "تعمل الهيئة السعودية للمياه على تعزيز الاستثمار في قطاع المياه من خلال تقديم فرص استثمارية واعدة تهدف
+                إلى دعم الاقتصاد الوطني وتحقيق الأمن المائي. وتشجع الهيئة على إنشاء مصانع محلية حديثة، بما يسهم في توطين
+                الصناعات المتعلقة بالمياه، وتعزيز الاعتماد على المعدات والسلع المصنعة محليًا، بما يتماشى مع متطلبات
+                المحتوى المحلي."
+
+
+                }}
+              </p>
+
+              <p class="dga-text-title-desc">
+                {{
+                en == "en"
+                ? "These efforts contribute to achieving the goals of the Kingdom's Vision 2030, by strengthening
+                partnership with the private sector and encouraging national companies to adopt the latest industrial
+                technologies, making it an ideal opportunity for local and international investors."
+                :
+
+                "تسهم هذه الجهود في تحقيق مستهدفات رؤية المملكة 2030، من خلال تعزيز الشراكة مع القطاع الخاص وتشجيع
+                الشركات الوطنية على تبني أحدث التقنيات الصناعية، مما يجعلها فرصة مثالية للمستثمرين المحليين والدوليين."
+
+                }}
+              </p>
+
+            </div>
+
+          </app-content>
+
+          <br>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]  md:w-full mx-auto" data-aos="fade-up"
+            data-aos-duration="500" data-aos-easing="ease-in-out">
+
+
+
+
+            <ng-container>
+
+              <div
+                class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
+
+                <div class="flex justify-between items-center  gap-2">
+                  <div
+                    class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+                    <img loading="lazy" class="w-6 h-6" src="../../assets/images/dga-icons/localization-icon.svg"
+                      alt="icon">
+                  </div>
                 </div>
 
-            </app-content>
 
-<br>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]  md:w-full mx-auto"data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+                <!-- content -->
+                <div class="text-[#161b26] flex-grow my-4">
+                  <h2 class="text-[18px] font-bold">
+                    {{ en == "en" ? "Localization" : 'مجال التوطين' }}
 
+                  </h2>
+                </div>
 
+                <!-- Button section -->
+                <div class="mt-auto  w-fit">
+                  <a routerLink='/localization-field'>
+                    <app-dga-button [title]="en == 'en' ? 'Go To Opportunities' : 'اذهب للفرص'"
+                      [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+                  </a>
 
-
-                <ng-container >
-
-                  <div
-  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2 hover:border-[#161b26]  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
-
-  <div class="flex justify-between items-center  gap-2">
-    <div 
-      class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
-      <img loading="lazy" class="w-6 h-6" src="../../assets/images/dga-icons/localization-icon.svg" alt="icon">
-    </div>
-  </div>
-
-
-  <!-- content -->
-  <div class="text-[#161b26] flex-grow my-4">
-    <h2 class="text-[18px] font-bold">
-      {{ en == "en" ? "Localization" : 'مجال التوطين' }}
-
-    </h2>
-  </div>
-
-  <!-- Button section -->
-  <div class="mt-auto  w-fit">
-    <a routerLink='/localization-field'>
-      <app-dga-button [title]="en == 'en' ? 'Go To Opportunities' : 'اذهب للفرص'"
-        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
-    </a>
-
-  </div>
-</div>
-                  
-        
-        
-                </ng-container>
-
-
-
-
-                <ng-container >
-
-                  <div
-                   class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2 hover:border-[#161b26]  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
-
-  <div class="flex justify-between items-center  gap-2">
-    <div 
-      class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
-      <img loading="lazy" class="w-6 h-6" src="../../assets/images/dga-icons/projects-icon.svg" alt="icon">
-    </div>
-  </div>
-
-
-  <!-- content -->
-  <div class="text-[#161b26] flex-grow my-4">
-    <h2 class="text-[18px] font-bold">
-      {{ en == "en" ? 'Strategic projects' : 'المشاريع المستقبلية' }}
-
-    </h2>
-  </div>
-
-  <!-- Button section -->
-  <div class="hidden mt-auto  w-fit ">
-    <a >
-      <app-dga-button [title]="en == 'en' ? 'Go To Opportunity' : 'اذهب للفرصة'"
-        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
-    </a>
-
-  </div>
-</div>
-                  
-        
-        
-                </ng-container>
-
-
-
-
-
+                </div>
               </div>
 
+
+
+            </ng-container>
+
+
+
+
+            <ng-container>
+
+              <div
+                class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
+
+                <div class="flex justify-between items-center  gap-2">
+                  <div
+                    class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+                    <img loading="lazy" class="w-6 h-6" src="../../assets/images/dga-icons/projects-icon.svg"
+                      alt="icon">
+                  </div>
+                </div>
+
+
+                <!-- content -->
+                <div class="text-[#161b26] flex-grow my-4">
+                  <h2 class="text-[18px] font-bold">
+                    {{ en == "en" ? 'Strategic projects' : 'المشاريع المستقبلية' }}
+
+                  </h2>
+                </div>
+
+                <!-- Button section -->
+                <div class="hidden mt-auto  w-fit ">
+                  <a>
+                    <app-dga-button [title]="en == 'en' ? 'Go To Opportunity' : 'اذهب للفرصة'"
+                      [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+                  </a>
+
+                </div>
+              </div>
+
+
+
+            </ng-container>
+
+
+
+
+
           </div>
-  
+
         </div>
+
       </div>
     </div>
-  
+  </div>
 
 
-  
-  </app-dga-page-container>
+
+
+</app-dga-page-container>

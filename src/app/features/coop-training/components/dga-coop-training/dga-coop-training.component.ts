@@ -31,7 +31,7 @@ export class DgaCoopTrainingComponent {
   // Start Meta Data
   description: ILocalizedItem = {
     en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه، والاستعلام عن حالة الطلب ومتابعة تفاصيله بكل سهولة.'
+    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
   };
 
   keywords: ILocalizedItem = {
@@ -100,7 +100,7 @@ export class DgaCoopTrainingComponent {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
       this.serviceData.durationAr = '5 أيام'
       this.serviceData.duration = '5 days'
-      this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه، والاستعلام عن حالة الطلب ومتابعة تفاصيله بكل سهولة.'
+      this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
       this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
       console.log(this.serviceData);
       this.showLogo = false
