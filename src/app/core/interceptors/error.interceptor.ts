@@ -31,8 +31,8 @@ export const errorInterceptor: HttpInterceptorFn = (
       console.log('Full error response:', error);
       let title = 'Error';
       let detail = 'Something unexpected went wrong';
-      if (error?.error?.error) {
-        const errorData = error.error.error;
+      if (error?.error) {
+        const errorData = error.error;
 
         // Check for any validation error fields
         if (typeof errorData === 'object') {
