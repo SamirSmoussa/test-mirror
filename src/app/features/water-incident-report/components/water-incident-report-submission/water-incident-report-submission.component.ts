@@ -53,6 +53,7 @@ import {
   SubmitWaterIncidentReportDTO,
 } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
+import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -77,6 +78,7 @@ import { WaterIncidentReportService } from '../../services/water-incident-report
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
+    CameraCaptureComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -601,6 +603,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
 
     this.form.markAsDirty();
+  }
+
+  onImagesChanged(files: File[]): void {
+    console.log('Images captured:', files);
+    // Any additional processing logic
   }
 
   // New methods for automatic location
