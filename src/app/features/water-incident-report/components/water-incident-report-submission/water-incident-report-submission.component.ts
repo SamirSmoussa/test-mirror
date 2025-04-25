@@ -222,6 +222,49 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.inquiryFormControlNames = Object.keys(this.inquiryForm.controls);
   }
 
+  showFormPreview: boolean = false;
+
+  // Add this method to toggle the form preview
+  toggleFormPreview(): void {
+    this.showFormPreview = !this.showFormPreview;
+  }
+
+  // Add this method to get clean form values (including location data)
+  getFormValues(): any {
+    const formValues = { ...this.form.value };
+
+    // Add any non-form fields that you want to include in the preview
+    if (this.locationData) {
+      formValues.locationDataObject = this.locationData;
+    }
+
+    if (this.localizedAddress) {
+      formValues.localizedAddressObject = this.localizedAddress;
+    }
+
+    // Add other important flags
+    formValues.dataAccuracyChecked = this.dataAccuracyChecked;
+    formValues.locationCollected = this.locationCollected;
+    formValues.formValid = this.form.valid;
+
+    // Check if images exist and provide info about them
+    if (formValues.images) {
+      // If images is a FileList or array of Files
+      if (Array.isArray(formValues.images)) {
+        formValues.imagesInfo = formValues.images.map((file: File) => ({
+          name: file.name,
+          type: file.type,
+          size: `${Math.round(file.size / 1024)} KB`,
+        }));
+      }
+      // Remove the actual files to keep the JSON clean
+      delete formValues.images;
+      formValues.hasImages = true;
+    }
+
+    return formValues;
+  }
+
   loadIncidentTypes(): void {
     this.waterIncidentReportService.getIncidentTypes().subscribe({
       next: (types) => {
@@ -647,13 +690,10 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   }
 
   onImagesChanged(files: File[]): void {
-    console.log('Images captured from camera:', files);
+    console.log('Images selected:', files);
 
-    // Ensure the form control is updated with the captured images
-    // This might be redundant if the camera-capture component already updates the control,
-    // but it ensures the form has the latest images
-    if (files.length > 0) {
-      // If multiple images are supported
+    // Update the form control with the selected images
+    if (files && files.length > 0) {
       this.form.get('images')?.setValue(files);
       this.form.get('images')?.markAsDirty();
       this.form.get('images')?.updateValueAndValidity();

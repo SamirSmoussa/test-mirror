@@ -10,6 +10,38 @@
   [isBodyOverlapped]="true"
   [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
 >
+  <!-- Form JSON Preview Section -->
+  <div class="mb-6 p-3 bg-gray-50 rounded border border-gray-100">
+    <div class="flex justify-between items-center mb-2">
+      <h4 class="text-sm font-medium text-gray-700">Form Data Preview</h4>
+      <button
+        (click)="toggleFormPreview()"
+        class="bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors px-3 py-1 rounded text-sm border border-blue-200"
+      >
+        {{ showFormPreview ? "Hide" : "Show" }}
+      </button>
+    </div>
+
+    <div *ngIf="showFormPreview" class="mt-3">
+      <div class="bg-white p-3 rounded border border-gray-200 mb-2">
+        <h5 class="text-xs font-medium text-gray-600 mb-2">Main Form</h5>
+        <pre class="text-xs bg-gray-50 p-2 rounded overflow-auto max-h-60">{{
+          getFormValues() | json
+        }}</pre>
+      </div>
+
+      <div
+        *ngIf="isInquiry"
+        class="bg-white p-3 rounded border border-gray-200"
+      >
+        <h5 class="text-xs font-medium text-gray-600 mb-2">Inquiry Form</h5>
+        <pre class="text-xs bg-gray-50 p-2 rounded overflow-auto max-h-40">{{
+          inquiryForm.value | json
+        }}</pre>
+      </div>
+    </div>
+  </div>
+
   <!-- Debug Panel inside form card, with normal website colors -->
   <div
     *ngIf="showDebugPanel"

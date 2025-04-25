@@ -101,27 +101,19 @@ export class WaterIncidentReportService {
       formData.append('comments', request.comments);
     }
 
-    // Handle images properly from the camera-capture component
+    // Handle images - simplified approach (iOS Safari compatible)
     if (request.images) {
-      // Ensure we have an array of File objects
-      const files: File[] = Array.isArray(request.images)
-        ? request.images
-        : [request.images];
-
-      console.log(`Processing ${files.length} images for upload`);
-
-      // Add each file to the FormData with the same field name 'images'
-      files.forEach((file, index) => {
-        // Check if it's a valid File object
-        if (file instanceof File) {
-          // Ensure each file has a name
-          const fileName = file.name || `camera_image_${index}.jpg`;
-          formData.append('images', file, fileName);
-          console.log(`Added image: ${fileName}, size: ${file.size} bytes`);
-        } else {
-          console.error('Invalid file object:', file);
-        }
-      });
+      if (Array.isArray(request.images)) {
+        // Multiple images
+        request.images.forEach((file: any) => {
+          if (file instanceof File) {
+            formData.append('images', file);
+          }
+        });
+      } else if (request.images instanceof File) {
+        // Single image
+        formData.append('images', request.images);
+      }
     }
 
     return formData;
