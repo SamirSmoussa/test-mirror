@@ -56,6 +56,31 @@ export const errorInterceptor: HttpInterceptorFn = (
           }
         }
       }
+      if (error?.error) {
+        const errorData = error.error;
+
+        // Check for any validation error fields
+        if (typeof errorData === 'object') {
+          const allErrorMessages = [];
+
+          // Collect all error messages
+          for (const field in errorData) {
+            if (Array.isArray(errorData[field]) && errorData[field].length > 0) {
+              allErrorMessages.push(errorData[field][0]);
+            }
+          }
+
+          // If we found any error messages, join them and display
+          if (allErrorMessages.length > 0) {
+            const combinedErrorMessage = allErrorMessages.join(' | ');
+            sweetAlertService.error(
+              en === 'en' ? 'Error' : 'خطأ',
+              combinedErrorMessage,
+              en === 'en' ? 'OK' : 'موافق'
+            );
+          }
+        }
+      }
       if (error) {
         switch (error.status) {
           case 400:
