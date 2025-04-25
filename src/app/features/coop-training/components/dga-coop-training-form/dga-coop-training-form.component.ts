@@ -734,7 +734,6 @@ export class DgaCoopTrainingFormComponent {
               },
               error: (error) => {
                 this.errorAlert(error?.errors);
-                console.error('Error submitting form:', error);
                 this.showLogo = false;
               }
             });
