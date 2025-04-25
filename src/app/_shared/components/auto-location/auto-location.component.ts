@@ -1,5 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  PLATFORM_ID,
+  Inject,
+} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   IAddressNew,
   ILocationAddress,
@@ -49,7 +57,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             }}</span>
           </div>
           <button
-            *ngIf="!locationCollected"
+            *ngIf="!locationCollected && isBrowser"
             (click)="getLocation()"
             class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
           >
@@ -98,6 +106,7 @@ export class AutoLocationComponent implements OnInit {
 
   locationCollected = false;
   en = $localize`:@@en:en`;
+  isBrowser: boolean;
 
   // Map related properties
   mapData: any[] = [];
@@ -121,15 +130,19 @@ export class AutoLocationComponent implements OnInit {
     `;
   };
 
-  constructor() {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   ngOnInit(): void {
-    // Try to get location when component initializes
-    this.getLocation();
+    // Only try to get location when in browser environment
+    if (this.isBrowser) {
+      this.getLocation();
+    }
   }
 
   getLocation(): void {
-    if (navigator.geolocation) {
+    if (this.isBrowser && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           this.handleLocationSuccess(position);
@@ -139,7 +152,7 @@ export class AutoLocationComponent implements OnInit {
         },
         { enableHighAccuracy: true }
       );
-    } else {
+    } else if (this.isBrowser) {
       console.error('Geolocation is not supported by this browser.');
     }
   }
@@ -189,8 +202,11 @@ export class AutoLocationComponent implements OnInit {
         break;
     }
 
-    // Alert the user about the error
-    alert(errorMessage);
+    // Alert the user about the error - only in browser
+    if (this.isBrowser) {
+      alert(errorMessage);
+    }
+
     this.locationCollected = false;
     this.locationCollectedChange.emit(false);
   }
