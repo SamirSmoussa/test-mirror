@@ -737,7 +737,7 @@ server.post('/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
     
     if (error.response) {
       console.error(error.response.data.errors);
-      res.status(error.response.status).json({error: error.response.data.errors});
+      res.status(error.response.status).json(error.response.data);
     } else if (error.request) {
       res.status(500).json({ 
         error: 'No response from third-party API', 
