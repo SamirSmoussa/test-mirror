@@ -72,7 +72,7 @@ import { WaterIncidentReportService } from '../../services/water-incident-report
     DgaButtonComponent,
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
-    LocationSelectionComponent,
+    // LocationSelectionComponent,
     DgaLoaderComponent,
     AddressDetailsComponent,
     LeafletMapComponent,
