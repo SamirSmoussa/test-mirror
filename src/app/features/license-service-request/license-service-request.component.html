@@ -11,19 +11,16 @@
   <section class="my-8">
     <form [formGroup]="form" class="px-5 md:px-12 my-6">
 
-      <!-- <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3> -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-        <!-- Province -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+        <!-- License Type -->
         <app-dropdown-input 
           formControlName="licenseActivityId"
           [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'" 
-          [options]="provinces"
+          [options]="licenseTypes"
           [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" 
           [isRequired]="true">
         </app-dropdown-input>
       </div>
-
 
       <!-- Applicant Information Section -->
       <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
@@ -44,7 +41,7 @@
           [isRequired]="true">
         </app-text-input-modern-2>
 
-        <!-- Province -->
+        <!-- Region -->
         <app-dropdown-input 
           formControlName="region"
           [label]="en == 'en' ? 'Region' : 'المنطقة'" 
@@ -80,7 +77,6 @@
         </app-text-input-modern-2>
       </div>
 
-            
       <!-- Plant Information Section -->
       <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
       <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'الشيب أو المحطة' }} </h6>
@@ -91,7 +87,7 @@
             [formGroupName]="i" 
             class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
             [@fadeInOut]>
-          <div class="flex justify-between items-center mb-3 h-8"> <!-- Fixed height container -->
+          <div class="flex justify-between items-center mb-3 h-8">
             <h4 class="font-bold text-md">{{ en == 'en' ? 'Supplier' : 'المورد' }} #{{i + 1}}</h4>
             
             <!-- Button container with constant size -->
@@ -147,111 +143,101 @@
 
       <!-- Vehicle License Information Section -->
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }} </h3>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- <app-text-input-modern-2
-          [formControl]="$any(form.get('vehicleLicenseNumber'))"
-          [type]="'numeric'"
-          [label]="en == 'en' ? 'Vehicle License Number' : 'رقم رخصة السير'"
-          [placeholder]="en == 'en' ? 'Enter license number' : 'أدخل رقم الرخصة'"
-          [isRequired]="true">
-        </app-text-input-modern-2> -->
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('plateNumber'))"
-          [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
-          [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('chassisNumber'))"
-          [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
-          [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('serialNumber'))"
-          [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
-          [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('ownerName'))"
-          [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
-          [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('phoneNumber'))"
-          [type]="'numeric'"
-          [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
-          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('email'))"
-          [type]="'email'"
-          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
-          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('authorizedDriver'))"
-          [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
-          [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('authorizationReason'))"
-          [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
-          [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
+      
+      <!-- Vehicles List -->
+      <div formArrayName="vehicles">
+        <div *ngFor="let vehicle of vehicles.controls; let i = index" 
+            [formGroupName]="i" 
+            class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
+            [@fadeInOut]>
+          <div class="flex justify-between items-center mb-3 h-8">
+            <h4 class="font-bold text-md">{{ en == 'en' ? 'Vehicle' : 'المركبة' }} #{{i + 1}}</h4>
+            
+            <!-- Button container with constant size -->
+            <div class="w-5 h-5">
+              <button
+                *ngIf="vehicles.controls.length > 1"
+                type="button"
+                class="text-black hover:text-gray-700 transition-colors duration-200 p-1 flex items-center justify-center"
+                (click)="removeVehicle(i)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('plateNumber'))"
+              [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
+              [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('chassisNumber'))"
+              [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
+              [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('serialNumber'))"
+              [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
+              [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('ownerName'))"
+              [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
+              [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('phoneNumber'))"
+              [type]="'numeric'"
+              [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
+              [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('email'))"
+              [type]="'email'"
+              [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+              [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('authorizedDriver'))"
+              [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
+              [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <app-text-input-modern-2
+              [formControl]="$any(vehicle.get('authorizationReason'))"
+              [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
+              [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+          </div>
+        </div>
       </div>
 
-      <!-- Contact Information Section -->
-      <!-- <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Contact Information' : 'معلومات الاتصال' }} </h3>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('phoneNumber'))"
-          [type]="'numeric'"
-          [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
-          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('email'))"
-          [type]="'email'"
-          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
-          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-      </div> -->
-      
-      <!-- Tanker Operation Section -->
-      <!-- <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Tanker Operation Information' : 'معلومات تشغيل الصهريج' }} </h3>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('authorizedDriver'))"
-          [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
-          [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-        
-        <app-text-input-modern-2
-          [formControl]="$any(form.get('authorizationReason'))"
-          [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
-          [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
-          [isRequired]="true">
-        </app-text-input-modern-2>
-      </div> -->
+      <!-- Add Vehicle Button -->
+      <div class="flex justify-end mb-6">
+        <app-dga-button 
+          type="button" 
+          (click)="addVehicle()" 
+          [title]="en == 'en' ? 'Add' : 'إضافة'"
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+        </app-dga-button>
+      </div>
 
       <!-- Required Attachments Section -->
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Required Attachments' : 'المرفقات المطلوبة' }} </h3>
@@ -313,12 +299,13 @@
 
       <!-- Submit Button -->
       <div class="flex justify-center mt-8">
-        <!-- <app-dga-button 
-          [variant]="'primary'" 
-          [text]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
-          [isDisabled]="!form.valid"
-          (clicked)="onSubmit()">
-        </app-dga-button> -->
+        <app-dga-button 
+          type="button" 
+          [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
+          [disabled]="!form.valid"
+          (click)="onSubmit()"
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+        </app-dga-button>
       </div>
     </form>
   </section>
