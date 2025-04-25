@@ -60,6 +60,7 @@ import { DgaPatentsComponent } from './features/WTIIRA/components/dga-patents/dg
 import { DgaPilotPlantComponent } from './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component';
 import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component';
 import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
+import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
 
 
 export const routes: Routes = [
@@ -190,6 +191,9 @@ export const routes: Routes = [
   { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
   { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
   { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+
+  
+  { path: 'license-request', component: LicenseServiceRequestComponent },
 
 
   // archive routes

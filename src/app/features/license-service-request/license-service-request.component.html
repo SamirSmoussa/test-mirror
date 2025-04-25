@@ -1,0 +1,325 @@
+<div *ngIf="showLogo">
+  <app-dga-loader></app-dga-loader>
+</div>
+
+<app-dga-page-container 
+  [previousRoutes]="previousRoutes" 
+  [pageName]="pageName" 
+  [language]="en"
+  [isBodyOverlapped]="true">
+  
+  <section class="my-8">
+    <form [formGroup]="form" class="px-5 md:px-12 my-6">
+
+      <!-- <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3> -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Province -->
+        <app-dropdown-input 
+          formControlName="licenseActivityId"
+          [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'" 
+          [options]="provinces"
+          [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" 
+          [isRequired]="true">
+        </app-dropdown-input>
+      </div>
+
+
+      <!-- Applicant Information Section -->
+      <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <app-text-input-modern-2 
+          [formControl]="$any(form.get('requesterName'))"
+          [label]="en == 'en' ? 'Name' : 'الاسم '"
+          [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('unifiedNumber'))"
+          [exactLength]="10"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Unified Establishment Number' : 'الرقم الموحد للمنشأة'"
+          [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- Province -->
+        <app-dropdown-input 
+          formControlName="region"
+          [label]="en == 'en' ? 'Region' : 'المنطقة'" 
+          [options]="provinces"
+          [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'" 
+          [isRequired]="true">
+        </app-dropdown-input>
+
+        <!-- City -->
+        <app-dropdown-input 
+          [ngClass]="form.get('region')?.value ? '' : 'hidden'"
+          formControlName="city" 
+          [label]="en == 'en' ? 'City' : 'المدينة'"
+          [options]="cities" 
+          [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" 
+          [isRequired]="true">
+        </app-dropdown-input>
+
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('transportAuthorityPermitNumber'))"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح هيئة النقل'"
+          [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('tankerCapacity'))"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
+          [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+      </div>
+
+            
+      <!-- Plant Information Section -->
+      <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
+      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'الشيب أو المحطة' }} </h6>
+      
+      <!-- Suppliers List -->
+      <div formArrayName="plants">
+        <div *ngFor="let plant of plants.controls; let i = index" 
+            [formGroupName]="i" 
+            class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
+            [@fadeInOut]>
+          <div class="flex justify-between items-center mb-3 h-8"> <!-- Fixed height container -->
+            <h4 class="font-bold text-md">{{ en == 'en' ? 'Supplier' : 'المورد' }} #{{i + 1}}</h4>
+            
+            <!-- Button container with constant size -->
+            <div class="w-5 h-5">
+              <button
+                *ngIf="plants.controls.length > 1"
+                type="button"
+                class="text-black hover:text-gray-700 transition-colors duration-200 p-1 flex items-center justify-center"
+                (click)="removePlant(i)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <app-text-input-modern-2 
+              [formControl]="$any(plant.get('name'))"
+              [label]="en == 'en' ? 'Name' : 'الاسم'"
+              [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
+              [isRequired]="true">
+            </app-text-input-modern-2>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <app-text-input-modern-2 
+                [formControl]="$any(plant.get('latitude'))"
+                [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
+                [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
+                [isRequired]="true">
+              </app-text-input-modern-2>
+              
+              <app-text-input-modern-2 
+                [formControl]="$any(plant.get('longitude'))"
+                [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
+                [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
+                [isRequired]="true">
+              </app-text-input-modern-2>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Add Supplier Button -->
+      <div class="flex justify-end mb-6">
+        <app-dga-button 
+          type="button" 
+          (click)="addPlant()" 
+          [title]="en == 'en' ? 'Add' : 'إضافة'"
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+        </app-dga-button>
+      </div>
+
+      <!-- Vehicle License Information Section -->
+      <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }} </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- <app-text-input-modern-2
+          [formControl]="$any(form.get('vehicleLicenseNumber'))"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Vehicle License Number' : 'رقم رخصة السير'"
+          [placeholder]="en == 'en' ? 'Enter license number' : 'أدخل رقم الرخصة'"
+          [isRequired]="true">
+        </app-text-input-modern-2> -->
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('plateNumber'))"
+          [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
+          [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('chassisNumber'))"
+          [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
+          [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('serialNumber'))"
+          [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
+          [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('ownerName'))"
+          [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
+          [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('phoneNumber'))"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
+          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('email'))"
+          [type]="'email'"
+          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('authorizedDriver'))"
+          [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
+          [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('authorizationReason'))"
+          [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
+          [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+      </div>
+
+      <!-- Contact Information Section -->
+      <!-- <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Contact Information' : 'معلومات الاتصال' }} </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('phoneNumber'))"
+          [type]="'numeric'"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
+          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('email'))"
+          [type]="'email'"
+          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+      </div> -->
+      
+      <!-- Tanker Operation Section -->
+      <!-- <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Tanker Operation Information' : 'معلومات تشغيل الصهريج' }} </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('authorizedDriver'))"
+          [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
+          [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+        
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('authorizationReason'))"
+          [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
+          [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
+          [isRequired]="true">
+        </app-text-input-modern-2>
+      </div> -->
+
+      <!-- Required Attachments Section -->
+      <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Required Attachments' : 'المرفقات المطلوبة' }} </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- National ID -->
+        <app-file-dropzone 
+          [control]="$any(form.get('nationalIdFile'))"
+          [label]="en == 'en' ? 'National ID' : 'الهوية'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Commercial Register -->
+        <app-file-dropzone 
+          [control]="$any(form.get('commercialRegisterFile'))"
+          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Transport Authority Permit -->
+        <app-file-dropzone 
+          [control]="$any(form.get('transportAuthorityPermitFile'))"
+          [label]="en == 'en' ? 'Transport Authority Operating Card' : 'بطاقة تشغيل هيئة النقل'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Vehicle License -->
+        <app-file-dropzone 
+          [control]="$any(form.get('vehicleLicenseFile'))"
+          [label]="en == 'en' ? 'Vehicle License' : 'رخصة السير'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Tanker Image with Plate Number -->
+        <app-file-dropzone 
+          [control]="$any(form.get('tankerImageWithPlateNumber'))"
+          [label]="en == 'en' ? 'Tanker Image showing the Plate Number' : 'صورة الصهريج مع رقم اللوحة'" 
+          [maxFileSize]="5 * 1024 * 1024"
+          [allowedExtensions]="['jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Tanker Qualification Certificate -->
+        <app-file-dropzone 
+          [control]="$any(form.get('tankerQualificationCertificate'))"
+          [label]="en == 'en' ? 'Tanker Qualification Certificate' : 'شهادة تأهيل الصهريج'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-center mt-8">
+        <!-- <app-dga-button 
+          [variant]="'primary'" 
+          [text]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
+          [isDisabled]="!form.valid"
+          (clicked)="onSubmit()">
+        </app-dga-button> -->
+      </div>
+    </form>
+  </section>
+</app-dga-page-container>
