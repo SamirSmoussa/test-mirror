@@ -38,6 +38,7 @@ import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.ser
 import { AddressDetailsComponent } from '../../../../_shared/components/address-details/address-details.component';
 import { LeafletMapComponent } from '../../../../_shared/components/leaflet-map/leaflet-map.component';
 import { LocationSelectionComponent } from '../../../../_shared/components/location-selection/location-selection.component';
+import { AutoLocationComponent } from '../../../../_shared/components/auto-location/auto-location.component';
 import {
   IPreviousRoutes,
   ILink,
@@ -71,10 +72,11 @@ import { WaterIncidentReportService } from '../../services/water-incident-report
     DgaButtonComponent,
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
-    LocationSelectionComponent,
+    // LocationSelectionComponent,
     DgaLoaderComponent,
     AddressDetailsComponent,
     LeafletMapComponent,
+    AutoLocationComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -92,6 +94,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   showLogo: boolean = false;
   dataAccuracyChecked: boolean = false;
   isBodyOverlapped: boolean = true;
+  locationCollected: boolean = false; // Flag to track if location has been collected
 
   headerContent: ILocalizedItem = {
     en: 'Submit and track water incident reports, including leaks, overflows, quality issues, and more. Help us respond quickly to protect water resources.',
@@ -153,11 +156,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   private initForms(): void {
     this.form = this.fb.group({
       identityNumber: [
-        '',
+        '1097405326',
         [Validators.required, Validators.pattern('^[12]\\d{9}$')],
       ],
       mobileNumber: [
-        '',
+        '0595399393',
         [Validators.required, Validators.pattern('^05\\d{8}$')],
       ],
 
@@ -406,7 +409,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.form.invalid || !this.dataAccuracyChecked || !this.locationData) {
+    if (
+      this.form.invalid ||
+      !this.dataAccuracyChecked ||
+      (!this.locationData && !this.locationCollected)
+    ) {
       this.form.markAllAsTouched();
       this.locationTouched = true;
       return;
@@ -430,34 +437,36 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       images: this.form.value.images,
     };
 
-    // Nafath verification
-    this.nafathService
-      .startNafathAuthentication(report.reportedByUser.identityNumber)
-      .pipe(take(1))
-      .subscribe((status) => {
-        switch (status) {
-          case 'COMPLETED':
-            this.submitReport(report);
-            break;
-          case 'CANCELLED':
-            this.showLogo = false;
-            this.isSending = false;
-            this.onAuthenticationCancelled();
-            this.nafathService.showAuthenticationError(status);
-            break;
-          case 'EXPIRED':
-          case 'NOTFOUND':
-          case 'ERROR':
-            this.showLogo = false;
-            this.isSending = false;
-            this.nafathService.showAuthenticationError(status);
-            break;
-          default:
-            this.showLogo = false;
-            this.isSending = false;
-            break;
-        }
-      });
+    // Nafath verification - Disabled for testing purposes
+    // this.nafathService
+    //   .startNafathAuthentication(report.reportedByUser.identityNumber)
+    //   .pipe(take(1))
+    //   .subscribe((status) => {
+    //     switch (status) {
+    //       case 'COMPLETED':
+    //         this.submitReport(report);
+    //         break;
+    //       case 'CANCELLED':
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         this.onAuthenticationCancelled();
+    //         this.nafathService.showAuthenticationError(status);
+    //         break;
+    //       case 'EXPIRED':
+    //       case 'NOTFOUND':
+    //       case 'ERROR':
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         this.nafathService.showAuthenticationError(status);
+    //         break;
+    //       default:
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         break;
+    //     }
+    //   });
+
+    this.submitReport(report);
   }
 
   private submitReport(report: SubmitWaterIncidentReportDTO) {
@@ -480,7 +489,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
               : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
           this.resetForm();
-          this.router.navigate(['/services/water-incident-report']);
+          this.router.navigate(['/services/submit-citizens-violation-report2']);
         },
         error: (err) => {
           this.handleError(err);
@@ -512,6 +521,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.form.reset();
     this.locationData = null;
     this.localizedAddress = null;
+    this.locationCollected = false;
     this.dataAccuracyChecked = false;
   }
 
@@ -591,5 +601,49 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
 
     this.form.markAsDirty();
+  }
+
+  // New methods for automatic location
+  onAutoLocationCollectedChange(collected: boolean): void {
+    this.locationCollected = collected;
+  }
+
+  onAutoLocationChange(location: { lat: number; lng: number }): void {
+    if (!location) return;
+
+    // Update the form with latitude and longitude
+    this.form.patchValue({
+      latitude: location.lat,
+      longitude: location.lng,
+    });
+
+    // Use reverse geocoding service to get address (would need implementation)
+    // For now, just setting location details manually
+    this.fetchAddressDetails(location.lat, location.lng);
+  }
+
+  // Simple mock implementation - in a real app, you would use a geocoding service
+  private fetchAddressDetails(lat: number, lng: number): void {
+    // For demo purposes, let's create a simple address
+    // In a real app, you'd make an API call to a geocoding service
+    const mockAddress: IAddressNew = {
+      country: 'Saudi Arabia',
+      province: 'Riyadh Province',
+      city: 'Riyadh',
+      road: 'Main Street',
+      fullAddressText: `${lat.toFixed(6)}, ${lng.toFixed(
+        6
+      )} - Riyadh, Saudi Arabia`,
+    };
+
+    this.localizedAddress = mockAddress;
+
+    // Here you would normally update the form with the fetched address details
+    this.form.patchValue({
+      country: mockAddress.country || ' - ',
+      province: mockAddress.province || ' - ',
+      city: mockAddress.city || ' - ',
+      road: mockAddress.road || ' - ',
+    });
   }
 }

@@ -198,96 +198,108 @@
 
           <div class="mt-4">
             @if(!isInquiry){
-            <!-- Location Selection -->
-            <label
-              class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-1 mt-2 flex items-center"
-            >
-              {{ en == "en" ? "Incident Address" : "عنوان الحادث" }}
-              <span class="text-error-main opacity-50 ps-1">*</span>
-            </label>
+            <!-- Automatic Location Collection Component -->
+            <app-auto-location
+              [locationData]="locationData"
+              (locationCollectedChange)="onAutoLocationCollectedChange($event)"
+              (locationDataChange)="onAutoLocationChange($event)"
+            ></app-auto-location>
 
-            <div
-              class="w-full px-[14px] py-[10px] rounded-[6px] border text-[15px] font-normal disabled:bg-gray-50 text-start placeholder:text-gray-400 leading-none"
-              [ngClass]="
-                locationTouched && !locationData
-                  ? 'border-error-main'
-                  : 'border-[#2F2B3D38]'
-              "
-            >
-              @if (!locationData){
-              <!-- Select Location Button -->
-              <button
-                type="button"
-                class="flex flex-row gap-3 justify-center items-center justify-self-center w-full"
-                (click)="openMapModal()"
+            <!-- Manual Location Selection -->
+            <div class="mt-4">
+              <label
+                class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-1 mt-2 flex items-center"
               >
-                <svg
-                  width="25"
-                  height="24"
-                  viewBox="0 0 25 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g id="Outline / Map &#38; Location / GPS">
-                    <path
-                      id="Vector"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M12.5 1.25C12.9142 1.25 13.25 1.58579 13.25 2V3.28169C17.4842 3.64113 20.8589 7.01581 21.2183 11.25H22.5C22.9142 11.25 23.25 11.5858 23.25 12C23.25 12.4142 22.9142 12.75 22.5 12.75H21.2183C20.8589 16.9842 17.4842 20.3589 13.25 20.7183V22C13.25 22.4142 12.9142 22.75 12.5 22.75C12.0858 22.75 11.75 22.4142 11.75 22V20.7183C7.51581 20.3589 4.14113 16.9842 3.78169 12.75H2.5C2.08579 12.75 1.75 12.4142 1.75 12C1.75 11.5858 2.08579 11.25 2.5 11.25H3.78169C4.14113 7.01581 7.51581 3.64113 11.75 3.28169V2C11.75 1.58579 12.0858 1.25 12.5 1.25ZM12.5 4.75C8.49594 4.75 5.25 7.99594 5.25 12C5.25 16.0041 8.49594 19.25 12.5 19.25C16.5041 19.25 19.75 16.0041 19.75 12C19.75 7.99594 16.5041 4.75 12.5 4.75ZM12.5 9.75C11.2574 9.75 10.25 10.7574 10.25 12C10.25 13.2426 11.2574 14.25 12.5 14.25C13.7426 14.25 14.75 13.2426 14.75 12C14.75 10.7574 13.7426 9.75 12.5 9.75ZM8.75 12C8.75 9.92893 10.4289 8.25 12.5 8.25C14.5711 8.25 16.25 9.92893 16.25 12C16.25 14.0711 14.5711 15.75 12.5 15.75C10.4289 15.75 8.75 14.0711 8.75 12Z"
-                      fill="#161616"
-                    />
-                  </g>
-                </svg>
-                <span class="text-[#2F2B3DE5] font-medium text-sm">
-                  {{
-                    en == "en"
-                      ? "Locate address from map"
-                      : "حدد العنوان من الخريطة"
-                  }}
-                </span>
-              </button>
-              } @else {
-              <!-- Selected Location Display -->
-              <div class="flex flex-row justify-between items-center">
-                <p>
-                  {{
-                    localizedAddress?.fullAddressText!
-                      | replaceCommasWithHyphens
-                  }}
-                </p>
+                {{
+                  en == "en"
+                    ? "Or select address manually"
+                    : "أو اختر العنوان يدويًا"
+                }}
+              </label>
+
+              <div
+                class="w-full px-[14px] py-[10px] rounded-[6px] border text-[15px] font-normal disabled:bg-gray-50 text-start placeholder:text-gray-400 leading-none"
+                [ngClass]="
+                  locationTouched && !locationData && !locationCollected
+                    ? 'border-error-main'
+                    : 'border-[#2F2B3D38]'
+                "
+              >
+                @if (!locationData && !locationCollected){
+                <!-- Select Location Button -->
                 <button
                   type="button"
-                  class="flex -flex-row gap-3 justify-center items-center text-[#384250] text-base font-medium"
+                  class="flex flex-row gap-3 justify-center items-center justify-self-center w-full"
                   (click)="openMapModal()"
                 >
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="17"
-                    height="17"
-                    viewBox="0 0 17 17"
+                    width="25"
+                    height="24"
+                    viewBox="0 0 25 24"
                     fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <g clip-path="url(#clip0_416_42332)">
+                    <g id="Outline / Map &#38; Location / GPS">
                       <path
+                        id="Vector"
                         fill-rule="evenodd"
                         clip-rule="evenodd"
-                        d="M10.4527 1.8567C11.748 0.56144 13.848 0.56144 15.1432 1.8567C16.4385 3.15195 16.4385 5.25198 15.1432 6.54724L8.42448 13.266C8.04062 13.6499 7.81466 13.8759 7.56327 14.0719C7.26698 14.303 6.94639 14.5012 6.60717 14.6628C6.31938 14.8 6.0162 14.901 5.50116 15.0727L3.14162 15.8592L2.57348 16.0486C2.11266 16.2022 1.60461 16.0823 1.26114 15.7388C0.917671 15.3953 0.797737 14.8873 0.951342 14.4265L1.92723 11.4988C2.09889 10.9837 2.19994 10.6806 2.3371 10.3928C2.49876 10.0535 2.6969 9.73295 2.928 9.43666C3.12408 9.18527 3.35006 8.9593 3.73397 8.57543L10.4527 1.8567ZM3.11711 14.7474L5.12985 14.0765C5.69023 13.8897 5.92832 13.8094 6.15007 13.7037C6.41962 13.5752 6.67437 13.4178 6.90982 13.2341C7.10351 13.0831 7.28184 12.906 7.69952 12.4884L13.0612 7.12664C12.5026 6.92961 11.7829 6.56441 11.1092 5.8907C10.4355 5.21698 10.0703 4.49732 9.87329 3.9387L4.51158 9.30042C4.0939 9.71809 3.91687 9.89642 3.76579 10.0901C3.58215 10.3256 3.42471 10.5803 3.29624 10.8499C3.19056 11.0716 3.11023 11.3097 2.92344 11.8701L2.25253 13.8828L3.11711 14.7474ZM10.7351 3.07687C10.7593 3.2008 10.8003 3.36927 10.8686 3.56621C11.0224 4.00959 11.313 4.59188 11.8605 5.13939C12.4081 5.68691 12.9903 5.97749 13.4337 6.13131C13.6307 6.19964 13.7991 6.24058 13.9231 6.26481L14.3919 5.79593C15.2723 4.91561 15.2723 3.48832 14.3919 2.608C13.5116 1.72767 12.0843 1.72767 11.204 2.608L10.7351 3.07687Z"
-                        fill="#384250"
+                        d="M12.5 1.25C12.9142 1.25 13.25 1.58579 13.25 2V3.28169C17.4842 3.64113 20.8589 7.01581 21.2183 11.25H22.5C22.9142 11.25 23.25 11.5858 23.25 12C23.25 12.4142 22.9142 12.75 22.5 12.75H21.2183C20.8589 16.9842 17.4842 20.3589 13.25 20.7183V22C13.25 22.4142 12.9142 22.75 12.5 22.75C12.0858 22.75 11.75 22.4142 11.75 22V20.7183C7.51581 20.3589 4.14113 16.9842 3.78169 12.75H2.5C2.08579 12.75 1.75 12.4142 1.75 12C1.75 11.5858 2.08579 11.25 2.5 11.25H3.78169C4.14113 7.01581 7.51581 3.64113 11.75 3.28169V2C11.75 1.58579 12.0858 1.25 12.5 1.25ZM12.5 4.75C8.49594 4.75 5.25 7.99594 5.25 12C5.25 16.0041 8.49594 19.25 12.5 19.25C16.5041 19.25 19.75 16.0041 19.75 12C19.75 7.99594 16.5041 4.75 12.5 4.75ZM12.5 9.75C11.2574 9.75 10.25 10.7574 10.25 12C10.25 13.2426 11.2574 14.25 12.5 14.25C13.7426 14.25 14.75 13.2426 14.75 12C14.75 10.7574 13.7426 9.75 12.5 9.75ZM8.75 12C8.75 9.92893 10.4289 8.25 12.5 8.25C14.5711 8.25 16.25 9.92893 16.25 12C16.25 14.0711 14.5711 15.75 12.5 15.75C10.4289 15.75 8.75 14.0711 8.75 12Z"
+                        fill="#161616"
                       />
                     </g>
                   </svg>
-                  {{ en == "en" ? "Edit" : "تعديل" }}
+                  <span class="text-[#2F2B3DE5] font-medium text-sm">
+                    {{
+                      en == "en"
+                        ? "Locate address from map"
+                        : "حدد العنوان من الخريطة"
+                    }}
+                  </span>
                 </button>
+                } @else {
+                <!-- Selected Location Display -->
+                <div class="flex flex-row justify-between items-center">
+                  <p>
+                    {{
+                      localizedAddress?.fullAddressText!
+                        | replaceCommasWithHyphens
+                    }}
+                  </p>
+                  <button
+                    type="button"
+                    class="flex -flex-row gap-3 justify-center items-center text-[#384250] text-base font-medium"
+                    (click)="openMapModal()"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 17 17"
+                      fill="none"
+                    >
+                      <g clip-path="url(#clip0_416_42332)">
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M10.4527 1.8567C11.748 0.56144 13.848 0.56144 15.1432 1.8567C16.4385 3.15195 16.4385 5.25198 15.1432 6.54724L8.42448 13.266C8.04062 13.6499 7.81466 13.8759 7.56327 14.0719C7.26698 14.303 6.94639 14.5012 6.60717 14.6628C6.31938 14.8 6.0162 14.901 5.50116 15.0727L3.14162 15.8592L2.57348 16.0486C2.11266 16.2022 1.60461 16.0823 1.26114 15.7388C0.917671 15.3953 0.797737 14.8873 0.951342 14.4265L1.92723 11.4988C2.09889 10.9837 2.19994 10.6806 2.3371 10.3928C2.49876 10.0535 2.6969 9.73295 2.928 9.43666C3.12408 9.18527 3.35006 8.9593 3.73397 8.57543L10.4527 1.8567ZM3.11711 14.7474L5.12985 14.0765C5.69023 13.8897 5.92832 13.8094 6.15007 13.7037C6.41962 13.5752 6.67437 13.4178 6.90982 13.2341C7.10351 13.0831 7.28184 12.906 7.69952 12.4884L13.0612 7.12664C12.5026 6.92961 11.7829 6.56441 11.1092 5.8907C10.4355 5.21698 10.0703 4.49732 9.87329 3.9387L4.51158 9.30042C4.0939 9.71809 3.91687 9.89642 3.76579 10.0901C3.58215 10.3256 3.42471 10.5803 3.29624 10.8499C3.19056 11.0716 3.11023 11.3097 2.92344 11.8701L2.25253 13.8828L3.11711 14.7474ZM10.7351 3.07687C10.7593 3.2008 10.8003 3.36927 10.8686 3.56621C11.0224 4.00959 11.313 4.59188 11.8605 5.13939C12.4081 5.68691 12.9903 5.97749 13.4337 6.13131C13.6307 6.19964 13.7991 6.24058 13.9231 6.26481L14.3919 5.79593C15.2723 4.91561 15.2723 3.48832 14.3919 2.608C13.5116 1.72767 12.0843 1.72767 11.204 2.608L10.7351 3.07687Z"
+                          fill="#384250"
+                        />
+                      </g>
+                    </svg>
+                    {{ en == "en" ? "Edit" : "تعديل" }}
+                  </button>
+                </div>
+                }
               </div>
-              }
-            </div>
 
-            <!-- Error Message for Location -->
-            <div
-              *ngIf="locationTouched && !locationData"
-              class="text-error-main text-sm mt-1"
-            >
-              {{ en == "en" ? "Address is required" : "العنوان مطلوب" }}
+              <!-- Error Message for Location -->
+              <div
+                *ngIf="locationTouched && !locationData && !locationCollected"
+                class="text-error-main text-sm mt-1"
+              >
+                {{ en == "en" ? "Address is required" : "العنوان مطلوب" }}
+              </div>
             </div>
 
             <!-- Address Details Component -->
@@ -486,23 +498,16 @@
               [disabled]="
                 form.invalid ||
                 !dataAccuracyChecked ||
-                !locationData ||
+                (!locationData && !locationCollected) ||
                 isSending
               "
               class="text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] py-2 px-6 rounded-md mt-4 disabled:bg-gray-300 disabled:text-gray-500 transition-colors duration-300"
             >
               {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
             </button>
-          </div>
-        </ng-container>
-      </form>
-    </ng-container>
-  </section>
-</app-dga-page-container>
-
-<!-- Map Modal -->
-<app-location-selection
-  [selectedLocation]="selectedLocation"
-  (selectedLocationChangeNew)="onLocationChange($event)"
+          </div></ng-container
+        >
+      </form></ng-container
+    >
+  </section></app-dga-page-container
 >
-</app-location-selection>
