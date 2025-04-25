@@ -736,7 +736,8 @@ server.post('/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
     console.error('Error forwarding request to SWA', error);
     
     if (error.response) {
-      res.status(error.response.status).json(error.response.data);
+      console.error(error.response.data.errors);
+      res.status(error.response.status).json(error.response.data.errors);
     } else if (error.request) {
       res.status(500).json({ 
         error: 'No response from third-party API', 
