@@ -54,6 +54,7 @@ import {
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
 import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -77,6 +78,7 @@ import { HttpErrorResponse } from '@angular/common/http';
     LeafletMapComponent,
     AutoLocationComponent,
     CameraCaptureComponent,
+    FileDropzoneComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -200,9 +202,24 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
+  // Add these properties to the WaterIncidentReportSubmissionComponent class
+  showDebugPanel: boolean = true;
+  debugPanelExpanded: boolean = true;
+  formControlNames: string[] = [];
+  inquiryFormControlNames: string[] = [];
+
+  // Add this method to toggle the debug panel
+  toggleDebugPanel(): void {
+    this.debugPanelExpanded = !this.debugPanelExpanded;
+  }
+
   ngOnInit(): void {
     this.checkInquiry();
     this.loadIncidentTypes();
+
+    // Get all form control names for the debug panel
+    this.formControlNames = Object.keys(this.form.controls);
+    this.inquiryFormControlNames = Object.keys(this.inquiryForm.controls);
   }
 
   loadIncidentTypes(): void {

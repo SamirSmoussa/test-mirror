@@ -10,6 +10,307 @@
   [isBodyOverlapped]="true"
   [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
 >
+  <!-- Debug Panel inside form card, with normal website colors -->
+  <div
+    *ngIf="showDebugPanel"
+    class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 mb-6"
+    [dir]="en === 'ar' ? 'rtl' : 'ltr'"
+  >
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-base font-medium text-gray-800">Form Debug Panel</h3>
+      <button
+        (click)="toggleDebugPanel()"
+        class="bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors px-3 py-1 rounded text-sm border border-blue-200"
+      >
+        {{ debugPanelExpanded ? "Collapse" : "Expand" }}
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div *ngIf="debugPanelExpanded" class="text-sm">
+      <!-- Form Status -->
+      <div class="mb-4 p-3 bg-gray-50 rounded border border-gray-100">
+        <h4 class="text-sm font-medium text-gray-700 mb-2">Form Status</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Valid:</span>
+            <span
+              [class]="form.valid ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ form.valid }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Pristine:</span>
+            <span
+              [class]="form.pristine ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ form.pristine }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Touched:</span>
+            <span
+              [class]="form.touched ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ form.touched }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Dirty:</span>
+            <span
+              [class]="form.dirty ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ form.dirty }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Controls -->
+      <div class="mb-4 p-3 bg-gray-50 rounded border border-gray-100">
+        <h4 class="text-sm font-medium text-gray-700 mb-2">Form Controls</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <ng-container *ngFor="let control of formControlNames">
+            <div class="p-2 bg-white rounded border border-gray-100">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-medium text-gray-700 truncate max-w-[70%]">{{
+                  control
+                }}</span>
+                <div class="flex space-x-1">
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      form.get(control)?.valid
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ form.get(control)?.valid ? "V" : "I" }}
+                  </span>
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      form.get(control)?.touched
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ form.get(control)?.touched ? "T" : "U" }}
+                  </span>
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      form.get(control)?.dirty
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ form.get(control)?.dirty ? "D" : "P" }}
+                  </span>
+                </div>
+              </div>
+              <div class="mt-1 text-xs">
+                <div class="flex items-start mb-1">
+                  <span class="font-medium text-gray-600 mr-1">Value:</span>
+                  <span class="text-gray-800 break-all">{{
+                    form.get(control)?.value | json
+                  }}</span>
+                </div>
+                <div *ngIf="form.get(control)?.errors" class="flex items-start">
+                  <span class="font-medium text-red-600 mr-1">Errors:</span>
+                  <span class="text-red-600 break-all">{{
+                    form.get(control)?.errors | json
+                  }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- Inquiry Form Status (if applicable) -->
+      <div
+        *ngIf="isInquiry"
+        class="mb-4 p-3 bg-gray-50 rounded border border-gray-100"
+      >
+        <h4 class="text-sm font-medium text-gray-700 mb-2">
+          Inquiry Form Status
+        </h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Valid:</span>
+            <span
+              [class]="inquiryForm.valid ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ inquiryForm.valid }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Pristine:</span>
+            <span
+              [class]="inquiryForm.pristine ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ inquiryForm.pristine }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Touched:</span>
+            <span
+              [class]="inquiryForm.touched ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ inquiryForm.touched }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Dirty:</span>
+            <span
+              [class]="inquiryForm.dirty ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ inquiryForm.dirty }}
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+          <ng-container *ngFor="let control of inquiryFormControlNames">
+            <div class="p-2 bg-white rounded border border-gray-100">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-medium text-gray-700 truncate max-w-[70%]">{{
+                  control
+                }}</span>
+                <div class="flex space-x-1">
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      inquiryForm.get(control)?.valid
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ inquiryForm.get(control)?.valid ? "V" : "I" }}
+                  </span>
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      inquiryForm.get(control)?.touched
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ inquiryForm.get(control)?.touched ? "T" : "U" }}
+                  </span>
+                  <span
+                    class="flex items-center justify-center w-6 h-6 rounded-full text-xs font-medium"
+                    [class]="
+                      inquiryForm.get(control)?.dirty
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-red-100 text-red-700'
+                    "
+                  >
+                    {{ inquiryForm.get(control)?.dirty ? "D" : "P" }}
+                  </span>
+                </div>
+              </div>
+              <div class="mt-1 text-xs">
+                <div class="flex items-start mb-1">
+                  <span class="font-medium text-gray-600 mr-1">Value:</span>
+                  <span class="text-gray-800 break-all">{{
+                    inquiryForm.get(control)?.value | json
+                  }}</span>
+                </div>
+                <div
+                  *ngIf="inquiryForm.get(control)?.errors"
+                  class="flex items-start"
+                >
+                  <span class="font-medium text-red-600 mr-1">Errors:</span>
+                  <span class="text-red-600 break-all">{{
+                    inquiryForm.get(control)?.errors | json
+                  }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="p-3 bg-gray-50 rounded border border-gray-100">
+        <h4 class="text-sm font-medium text-gray-700 mb-2">Additional Info</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Data Accuracy:</span>
+            <span
+              [class]="dataAccuracyChecked ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ dataAccuracyChecked }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Location Collected:</span>
+            <span
+              [class]="locationCollected ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ locationCollected }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Location Touched:</span>
+            <span
+              [class]="locationTouched ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ locationTouched }}
+            </span>
+          </div>
+          <div
+            class="flex items-center justify-between p-2 bg-white rounded border border-gray-100"
+          >
+            <span class="font-medium text-gray-600">Location Data:</span>
+            <span
+              [class]="locationData != null ? 'text-green-600' : 'text-red-600'"
+              class="font-medium"
+            >
+              {{ locationData != null }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- Inquiry Form Section -->
   <section *ngIf="isInquiry" class="mb-6">
     <form
@@ -451,7 +752,7 @@
 
             <!-- Images Upload -->
             <ng-container *ngIf="!isInquiry">
-              <!-- <app-file-dropzone
+              <app-file-dropzone
                 [control]="$any(form.get('images'))"
                 [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
                 [maxFileSize]="5 * 1024 * 1024"
@@ -463,10 +764,10 @@
                 "
                 [isRequired]="true"
               >
-              </app-file-dropzone> -->
+              </app-file-dropzone>
 
               <!-- Images Capture -->
-              <app-camera-capture
+              <!-- <app-camera-capture
                 [control]="$any(form.get('images'))"
                 [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
                 [maxImages]="3"
@@ -478,7 +779,7 @@
                 "
                 [isRequired]="true"
                 (imagesChanged)="onImagesChanged($event)"
-              ></app-camera-capture>
+              ></app-camera-capture> -->
             </ng-container>
           </div>
         </div>
