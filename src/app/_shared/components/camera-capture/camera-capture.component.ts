@@ -150,8 +150,9 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
       canvas.toBlob(
         (blob) => {
           if (blob) {
-            // Create a file from the blob
-            const file = new File([blob], `camera-capture-${Date.now()}.jpg`, {
+            // Create a file from the blob with a timestamp to ensure uniqueness
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            const file = new File([blob], `camera-capture-${timestamp}.jpg`, {
               type: 'image/jpeg',
             });
 
@@ -186,7 +187,7 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
           }
         },
         'image/jpeg',
-        0.85 // Quality
+        0.85 // Quality (0.85 is a good balance between quality and file size)
       );
     }
   }
@@ -197,20 +198,25 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   private updateFormControl(): void {
+    // Extract all files from capturedImages
     const files = this.capturedImages.map((item) => item.file);
 
     if (files.length === 0) {
+      // No images selected
       this.control.setValue(null);
-    } else if (files.length === 1) {
-      // For backward compatibility with components expecting a single file
-      this.control.setValue(files[0]);
     } else {
-      // For components expecting an array of files
+      // Always set the raw array of files to the control
+      // This ensures consistent handling in the form submission
       this.control.setValue(files);
+
+      console.log(`Updated form control with ${files.length} images`);
     }
 
+    // Mark control as touched and validate
     this.control.markAsTouched();
     this.control.updateValueAndValidity();
+
+    // Emit the images changed event with the files
     this.imagesChanged.emit(files);
   }
 

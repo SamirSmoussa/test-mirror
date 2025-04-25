@@ -66,7 +66,7 @@ export class WaterIncidentReportService {
   private createFormData(request: any): FormData {
     const formData = new FormData();
 
-    // reportedByUser.*
+    // reportedByUser fields
     if (request.reportedByUser) {
       Object.keys(request.reportedByUser).forEach((key) => {
         const value = request.reportedByUser[key];
@@ -76,7 +76,7 @@ export class WaterIncidentReportService {
       });
     }
 
-    // latitude & longitude
+    // location fields
     if (request.latitude !== null && request.latitude !== undefined) {
       formData.append('latitude', request.latitude.toString());
     }
@@ -101,14 +101,26 @@ export class WaterIncidentReportService {
       formData.append('comments', request.comments);
     }
 
-    // images (with filename)
+    // Handle images properly from the camera-capture component
     if (request.images) {
-      // ensure we have an array of File
+      // Ensure we have an array of File objects
       const files: File[] = Array.isArray(request.images)
         ? request.images
         : [request.images];
-      files.forEach((file) => {
-        formData.append('images', file, file.name);
+
+      console.log(`Processing ${files.length} images for upload`);
+
+      // Add each file to the FormData with the same field name 'images'
+      files.forEach((file, index) => {
+        // Check if it's a valid File object
+        if (file instanceof File) {
+          // Ensure each file has a name
+          const fileName = file.name || `camera_image_${index}.jpg`;
+          formData.append('images', file, fileName);
+          console.log(`Added image: ${fileName}, size: ${file.size} bytes`);
+        } else {
+          console.error('Invalid file object:', file);
+        }
       });
     }
 
