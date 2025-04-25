@@ -11,6 +11,7 @@ import { NavigationExtras, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, Observable, throwError } from 'rxjs';
 import { DgaToasterService } from '../../_shared/_dga-toaster/services/dga-toaster.service';
+import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
 
 // This interceptor is used to catch errors from the API and display them to the user.
 export const errorInterceptor: HttpInterceptorFn = (
@@ -19,14 +20,42 @@ export const errorInterceptor: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const router = inject(Router);
   const toastr = inject(ToastrService);
+  const sweetAlertService = inject(SweetAlertService);
+
 
   const dga_toastr = inject(DgaToasterService);
   const en = $localize`:@@en:en`; // Define en as a constant inside the function body
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
+      console.log('Full error response:', error);
       let title = 'Error';
       let detail = 'Something unexpected went wrong';
+      if (error?.error?.error) {
+        const errorData = error.error.error;
+
+        // Check for any validation error fields
+        if (typeof errorData === 'object') {
+          const allErrorMessages = [];
+
+          // Collect all error messages
+          for (const field in errorData) {
+            if (Array.isArray(errorData[field]) && errorData[field].length > 0) {
+              allErrorMessages.push(errorData[field][0]);
+            }
+          }
+
+          // If we found any error messages, join them and display
+          if (allErrorMessages.length > 0) {
+            const combinedErrorMessage = allErrorMessages.join(' | ');
+            sweetAlertService.error(
+              en === 'en' ? 'Error' : 'خطأ',
+              combinedErrorMessage,
+              en === 'en' ? 'OK' : 'موافق'
+            );
+          }
+        }
+      }
       if (error) {
         switch (error.status) {
           case 400:
