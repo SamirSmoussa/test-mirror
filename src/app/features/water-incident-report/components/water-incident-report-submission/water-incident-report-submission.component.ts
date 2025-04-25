@@ -430,34 +430,36 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       images: this.form.value.images,
     };
 
-    // Nafath verification
-    this.nafathService
-      .startNafathAuthentication(report.reportedByUser.identityNumber)
-      .pipe(take(1))
-      .subscribe((status) => {
-        switch (status) {
-          case 'COMPLETED':
-            this.submitReport(report);
-            break;
-          case 'CANCELLED':
-            this.showLogo = false;
-            this.isSending = false;
-            this.onAuthenticationCancelled();
-            this.nafathService.showAuthenticationError(status);
-            break;
-          case 'EXPIRED':
-          case 'NOTFOUND':
-          case 'ERROR':
-            this.showLogo = false;
-            this.isSending = false;
-            this.nafathService.showAuthenticationError(status);
-            break;
-          default:
-            this.showLogo = false;
-            this.isSending = false;
-            break;
-        }
-      });
+    // Nafath verification - Disabled for testing purposes
+    // this.nafathService
+    //   .startNafathAuthentication(report.reportedByUser.identityNumber)
+    //   .pipe(take(1))
+    //   .subscribe((status) => {
+    //     switch (status) {
+    //       case 'COMPLETED':
+    //         this.submitReport(report);
+    //         break;
+    //       case 'CANCELLED':
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         this.onAuthenticationCancelled();
+    //         this.nafathService.showAuthenticationError(status);
+    //         break;
+    //       case 'EXPIRED':
+    //       case 'NOTFOUND':
+    //       case 'ERROR':
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         this.nafathService.showAuthenticationError(status);
+    //         break;
+    //       default:
+    //         this.showLogo = false;
+    //         this.isSending = false;
+    //         break;
+    //     }
+    //   });
+
+    this.submitReport(report);
   }
 
   private submitReport(report: SubmitWaterIncidentReportDTO) {
