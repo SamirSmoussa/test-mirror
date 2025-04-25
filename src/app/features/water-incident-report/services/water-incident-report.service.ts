@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { SubmitReportResponse } from '../../../_shared/_models/ICitizensViolationReport.interface';
 import {
   IncidentType,
   IWaterIncidentReport,
@@ -67,7 +66,7 @@ export class WaterIncidentReportService {
   private createFormData(request: any): FormData {
     const formData = new FormData();
 
-    // Handle reportedByUser object
+    // reportedByUser.*
     if (request.reportedByUser) {
       Object.keys(request.reportedByUser).forEach((key) => {
         const value = request.reportedByUser[key];
@@ -77,40 +76,40 @@ export class WaterIncidentReportService {
       });
     }
 
-    // Handle location data
+    // latitude & longitude
     if (request.latitude !== null && request.latitude !== undefined) {
       formData.append('latitude', request.latitude.toString());
     }
-
     if (request.longitude !== null && request.longitude !== undefined) {
       formData.append('longitude', request.longitude.toString());
     }
 
-    // Handle optional address fields
+    // optional address fields
     if (request.buildingNumber) {
       formData.append('buildingNumber', request.buildingNumber);
     }
-
     if (request.additionalNumber) {
       formData.append('additionalNumber', request.additionalNumber);
     }
-
     if (request.shortAddress) {
       formData.append('shortAddress', request.shortAddress);
     }
 
-    // Add other fields
+    // incident type & comments
     formData.append('incidentTypeCode', request.incidentTypeCode);
-
     if (request.comments) {
       formData.append('comments', request.comments);
     }
 
-    // Handle images (multiple files)
-    if (request.images && request.images.length > 0) {
-      for (let i = 0; i < request.images.length; i++) {
-        formData.append('images', request.images[i]);
-      }
+    // images (with filename)
+    if (request.images) {
+      // ensure we have an array of File
+      const files: File[] = Array.isArray(request.images)
+        ? request.images
+        : [request.images];
+      files.forEach((file) => {
+        formData.append('images', file, file.name);
+      });
     }
 
     return formData;
