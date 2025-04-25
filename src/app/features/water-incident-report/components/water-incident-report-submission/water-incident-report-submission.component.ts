@@ -202,67 +202,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
-  // Add these properties to the WaterIncidentReportSubmissionComponent class
-  showDebugPanel: boolean = true;
-  debugPanelExpanded: boolean = true;
-  formControlNames: string[] = [];
-  inquiryFormControlNames: string[] = [];
-
-  // Add this method to toggle the debug panel
-  toggleDebugPanel(): void {
-    this.debugPanelExpanded = !this.debugPanelExpanded;
-  }
-
   ngOnInit(): void {
     this.checkInquiry();
     this.loadIncidentTypes();
-
-    // Get all form control names for the debug panel
-    this.formControlNames = Object.keys(this.form.controls);
-    this.inquiryFormControlNames = Object.keys(this.inquiryForm.controls);
-  }
-
-  showFormPreview: boolean = false;
-
-  // Add this method to toggle the form preview
-  toggleFormPreview(): void {
-    this.showFormPreview = !this.showFormPreview;
-  }
-
-  // Add this method to get clean form values (including location data)
-  getFormValues(): any {
-    const formValues = { ...this.form.value };
-
-    // Add any non-form fields that you want to include in the preview
-    if (this.locationData) {
-      formValues.locationDataObject = this.locationData;
-    }
-
-    if (this.localizedAddress) {
-      formValues.localizedAddressObject = this.localizedAddress;
-    }
-
-    // Add other important flags
-    formValues.dataAccuracyChecked = this.dataAccuracyChecked;
-    formValues.locationCollected = this.locationCollected;
-    formValues.formValid = this.form.valid;
-
-    // Check if images exist and provide info about them
-    if (formValues.images) {
-      // If images is a FileList or array of Files
-      if (Array.isArray(formValues.images)) {
-        formValues.imagesInfo = formValues.images.map((file: File) => ({
-          name: file.name,
-          type: file.type,
-          size: `${Math.round(file.size / 1024)} KB`,
-        }));
-      }
-      // Remove the actual files to keep the JSON clean
-      delete formValues.images;
-      formValues.hasImages = true;
-    }
-
-    return formValues;
   }
 
   loadIncidentTypes(): void {
@@ -550,7 +492,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
               : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
           this.resetForm();
-          this.router.navigate(['/services/submit-citizens-violation-report2']);
+          this.router.navigate([
+            '/services/request-service/submit-citizens-violation-report2',
+          ]);
         },
         error: (err: HttpErrorResponse) => {
           // 1) Log everything locally
