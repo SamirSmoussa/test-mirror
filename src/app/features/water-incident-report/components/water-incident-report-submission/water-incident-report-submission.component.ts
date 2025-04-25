@@ -482,7 +482,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
               : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
           this.resetForm();
-          this.router.navigate(['/services/water-incident-report']);
+          this.router.navigate(['/services/submit-citizens-violation-report2']);
         },
         error: (err) => {
           this.handleError(err);
