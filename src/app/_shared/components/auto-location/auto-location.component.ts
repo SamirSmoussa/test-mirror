@@ -80,6 +80,15 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
         </div>
       </div>
 
+      <!-- Coordinates Debug Info (for testing) -->
+      <div
+        *ngIf="locationCollected && showDebugInfo"
+        class="mb-2 text-xs text-gray-500 p-2 bg-gray-100 rounded"
+      >
+        <div>Raw: {{ rawLatitude }}, {{ rawLongitude }}</div>
+        <div>Formatted: {{ formattedLatitude }}, {{ formattedLongitude }}</div>
+      </div>
+
       <!-- Map with current location pin -->
       <div *ngIf="locationCollected" class="map-container mb-4">
         <app-leaflet-map
@@ -118,12 +127,23 @@ export class AutoLocationComponent implements OnInit {
     lng: number;
   }>();
 
+  // Configuration for coordinate formatting
+  @Input() coordinatePrecision: number = 7; // Default precision (can be overridden from parent)
+  @Input() showDebugInfo: boolean = false; // For testing purposes
+
+  // Location state variables
   locationCollected = false;
   locationError = false;
   locationErrorMessage = '';
   isGettingLocation = false;
   en = $localize`:@@en:en`;
   isBrowser: boolean;
+
+  // Raw and formatted coordinates
+  rawLatitude: number = 0;
+  rawLongitude: number = 0;
+  formattedLatitude: number = 0;
+  formattedLongitude: number = 0;
 
   // Geolocation options with better defaults
   geoOptions: PositionOptions = {
@@ -160,7 +180,19 @@ export class AutoLocationComponent implements OnInit {
 
   ngOnInit(): void {
     // Don't automatically request on init - better to wait for user interaction
-    // This prevents premature permission dialogs that users might dismiss
+  }
+
+  /**
+   * Format coordinates to the specified precision
+   * @param value The raw coordinate value
+   * @returns The formatted coordinate with the specified precision
+   */
+  formatCoordinate(value: number): number {
+    if (typeof value !== 'number') return 0;
+
+    // Convert to a fixed number of decimal places, then back to a number
+    const formatted = Number(value.toFixed(this.coordinatePrecision));
+    return formatted;
   }
 
   getLocation(): void {
@@ -210,26 +242,39 @@ export class AutoLocationComponent implements OnInit {
   }
 
   private handleLocationSuccess(position: GeolocationPosition): void {
-    const lat = position.coords.latitude;
-    const lng = position.coords.longitude;
+    // Store raw coordinates
+    this.rawLatitude = position.coords.latitude;
+    this.rawLongitude = position.coords.longitude;
+
+    // Format coordinates to the specified precision
+    this.formattedLatitude = this.formatCoordinate(this.rawLatitude);
+    this.formattedLongitude = this.formatCoordinate(this.rawLongitude);
 
     // Log for debugging
-    console.log(`Location retrieved: ${lat}, ${lng}`);
+    console.log(
+      `Location retrieved (raw): ${this.rawLatitude}, ${this.rawLongitude}`
+    );
+    console.log(
+      `Location formatted: ${this.formattedLatitude}, ${this.formattedLongitude}`
+    );
 
-    // Update map data
+    // Update map data with formatted coordinates
     this.mapData = [
       {
         name: this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي',
-        coords: [lat, lng],
+        coords: [this.formattedLatitude, this.formattedLongitude],
       },
     ];
 
-    this.center = [lat, lng];
+    this.center = [this.formattedLatitude, this.formattedLongitude];
     this.locationCollected = true;
     this.locationError = false;
 
-    // Emit location data
-    this.locationDataChange.emit({ lat, lng });
+    // Emit formatted location data
+    this.locationDataChange.emit({
+      lat: this.formattedLatitude,
+      lng: this.formattedLongitude,
+    });
     this.locationCollectedChange.emit(true);
   }
 
