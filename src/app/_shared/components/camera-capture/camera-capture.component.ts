@@ -5,6 +5,7 @@ import {
   EventEmitter,
   ViewChild,
   ElementRef,
+  OnInit,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -15,15 +16,33 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './camera-capture.component.html',
 })
-export class CameraCaptureComponent {
+export class CameraCaptureComponent implements OnInit {
   @Input() control: FormControl = new FormControl();
   @Input() label: string = 'Capture Photo';
   @Output() fileCaptured = new EventEmitter<File>();
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
+  hasCamera = false;
   previewUrl: string | null = null;
 
+  ngOnInit() {
+    if (navigator.mediaDevices?.enumerateDevices) {
+      navigator.mediaDevices
+        .enumerateDevices()
+        .then((devices) => {
+          this.hasCamera = devices.some((d) => d.kind === 'videoinput');
+        })
+        .catch(() => {
+          this.hasCamera = false;
+        });
+    }
+  }
+
   triggerCamera() {
+    if (!this.hasCamera) {
+      alert('No camera found on this device.');
+      return;
+    }
     this.fileInput.nativeElement.click();
   }
 
