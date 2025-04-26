@@ -61,6 +61,8 @@ import { DgaPilotPlantComponent } from './features/WTIIRA/components/dga-pilot-p
 import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component';
 import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
 import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
+import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
+
 
 export const routes: Routes = [
   // pages
@@ -276,6 +278,13 @@ export const routes: Routes = [
     path: 'services/request-service/request-coop-training-program/coop-training',
     component: DgaCoopTrainingFormComponent,
   },
+  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
+  { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+
+  
+  { path: 'license-request', component: LicenseServiceRequestComponent },
+
 
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
