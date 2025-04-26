@@ -13,9 +13,9 @@
     <span [innerHTML]="description"></span>
   </div>
 
-  <!-- Camera not available warning -->
+  <!-- Camera not available warning (only shown in browser context) -->
   <div
-    *ngIf="!isCameraAvailable"
+    *ngIf="isBrowser && !isCameraAvailable"
     class="bg-yellow-50 border border-yellow-300 text-yellow-800 p-3 rounded mb-3"
   >
     <div class="flex items-start">
@@ -31,6 +31,32 @@
             en === "en"
               ? "Your device camera is not accessible. Please ensure camera permissions are granted or try using a different device."
               : "لا يمكن الوصول إلى كاميرا جهازك. يرجى التأكد من منح أذونات الكاميرا أو محاولة استخدام جهاز آخر."
+          }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SSR context warning (only shown during SSR) -->
+  <div
+    *ngIf="!isBrowser"
+    class="bg-gray-50 border border-gray-300 text-gray-800 p-3 rounded mb-3"
+  >
+    <div class="flex items-start">
+      <i class="fa-solid fa-info-circle text-gray-600 mt-0.5 mr-2"></i>
+      <div>
+        <p class="font-medium">
+          {{
+            en === "en"
+              ? "Camera will be available after page load"
+              : "ستكون الكاميرا متاحة بعد تحميل الصفحة"
+          }}
+        </p>
+        <p class="text-sm">
+          {{
+            en === "en"
+              ? "The camera component will be fully functional once the page has completely loaded."
+              : "سيكون مكون الكاميرا متاحًا بشكل كامل بمجرد تحميل الصفحة بالكامل."
           }}
         </p>
       </div>
@@ -78,8 +104,11 @@
     </div>
   </div>
 
-  <!-- Start camera button (shown when not capturing) -->
-  <div *ngIf="!isCapturing && isCameraAvailable" class="start-camera-section">
+  <!-- Start camera button (shown when not capturing in browser context) -->
+  <div
+    *ngIf="isBrowser && !isCapturing && isCameraAvailable"
+    class="start-camera-section"
+  >
     <button
       type="button"
       (click)="startCamera()"

@@ -3,13 +3,16 @@ import {
   Component,
   ElementRef,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
   OnInit,
   Output,
+  PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { isPlatformBrowser } from '@angular/common';
 import { DgaButtonComponent } from '../../dga-components/dga-button/dga-button.component';
 import { DgaLoaderComponent } from '../../dga-components/dga-loader/dga-loader.component';
 
@@ -46,16 +49,27 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   errorMessage: string = '';
   isCameraAvailable: boolean = true;
   isLoading: boolean = false;
+  isBrowser: boolean = false;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   ngOnInit(): void {
-    // Check if browser supports getUserMedia
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    // Only check for camera availability in browser environment
+    if (this.isBrowser) {
+      // Check if browser supports getUserMedia
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        this.isCameraAvailable = false;
+        this.showError(
+          this.en === 'en'
+            ? 'Camera access is not supported in this browser'
+            : 'الوصول إلى الكاميرا غير مدعوم في هذا المتصفح'
+        );
+      }
+    } else {
+      // In SSR, mark camera as not available
       this.isCameraAvailable = false;
-      this.showError(
-        this.en === 'en'
-          ? 'Camera access is not supported in this browser'
-          : 'الوصول إلى الكاميرا غير مدعوم في هذا المتصفح'
-      );
     }
   }
 
@@ -64,7 +78,7 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   startCamera(): void {
-    if (!this.isCameraAvailable) return;
+    if (!this.isBrowser || !this.isCameraAvailable) return;
 
     this.isLoading = true;
     this.errorMessage = '';
@@ -102,6 +116,8 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   stopCamera(): void {
+    if (!this.isBrowser) return;
+
     if (this.stream) {
       this.stream.getTracks().forEach((track) => track.stop());
       this.stream = null;
@@ -110,7 +126,13 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   captureImage(): void {
-    if (!this.isCapturing || !this.canvasElement || !this.videoElement) return;
+    if (
+      !this.isBrowser ||
+      !this.isCapturing ||
+      !this.canvasElement ||
+      !this.videoElement
+    )
+      return;
 
     const video = this.videoElement.nativeElement;
     const canvas = this.canvasElement.nativeElement;
@@ -128,8 +150,9 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
       canvas.toBlob(
         (blob) => {
           if (blob) {
-            // Create a file from the blob
-            const file = new File([blob], `camera-capture-${Date.now()}.jpg`, {
+            // Create a file from the blob with a timestamp to ensure uniqueness
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            const file = new File([blob], `camera-capture-${timestamp}.jpg`, {
               type: 'image/jpeg',
             });
 
@@ -164,7 +187,7 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
           }
         },
         'image/jpeg',
-        0.85 // Quality
+        0.85 // Quality (0.85 is a good balance between quality and file size)
       );
     }
   }
@@ -175,20 +198,25 @@ export class CameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   private updateFormControl(): void {
+    // Extract all files from capturedImages
     const files = this.capturedImages.map((item) => item.file);
 
     if (files.length === 0) {
+      // No images selected
       this.control.setValue(null);
-    } else if (files.length === 1) {
-      // For backward compatibility with components expecting a single file
-      this.control.setValue(files[0]);
     } else {
-      // For components expecting an array of files
+      // Always set the raw array of files to the control
+      // This ensures consistent handling in the form submission
       this.control.setValue(files);
+
+      console.log(`Updated form control with ${files.length} images`);
     }
 
+    // Mark control as touched and validate
     this.control.markAsTouched();
     this.control.updateValueAndValidity();
+
+    // Emit the images changed event with the files
     this.imagesChanged.emit(files);
   }
 

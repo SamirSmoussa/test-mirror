@@ -66,7 +66,7 @@ export class WaterIncidentReportService {
   private createFormData(request: any): FormData {
     const formData = new FormData();
 
-    // reportedByUser.*
+    // reportedByUser fields
     if (request.reportedByUser) {
       Object.keys(request.reportedByUser).forEach((key) => {
         const value = request.reportedByUser[key];
@@ -76,7 +76,7 @@ export class WaterIncidentReportService {
       });
     }
 
-    // latitude & longitude
+    // location fields
     if (request.latitude !== null && request.latitude !== undefined) {
       formData.append('latitude', request.latitude.toString());
     }
@@ -101,15 +101,19 @@ export class WaterIncidentReportService {
       formData.append('comments', request.comments);
     }
 
-    // images (with filename)
+    // Handle images - simplified approach (iOS Safari compatible)
     if (request.images) {
-      // ensure we have an array of File
-      const files: File[] = Array.isArray(request.images)
-        ? request.images
-        : [request.images];
-      files.forEach((file) => {
-        formData.append('images', file, file.name);
-      });
+      if (Array.isArray(request.images)) {
+        // Multiple images
+        request.images.forEach((file: any) => {
+          if (file instanceof File) {
+            formData.append('images', file);
+          }
+        });
+      } else if (request.images instanceof File) {
+        // Single image
+        formData.append('images', request.images);
+      }
     }
 
     return formData;

@@ -26,7 +26,6 @@ import { Router } from '@angular/router';
 import { take, finalize } from 'rxjs';
 import { CheckboxInputComponent } from '../../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
 import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import {
   IAddressNew,
@@ -54,6 +53,8 @@ import {
 } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
 import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -66,19 +67,18 @@ import { CameraCaptureComponent } from '../../../../_shared/components/camera-ca
     DgaPageContainerComponent,
     TextInputModernComponent2,
     DropdownInputComponent,
-    FileDropzoneComponent,
     CheckboxInputComponent,
     FormsModule,
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
     ReplaceCommasWithHyphensPipe,
-    // LocationSelectionComponent,
     DgaLoaderComponent,
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
-    CameraCaptureComponent,
+    // CameraCaptureComponent,
+    FileDropzoneComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -424,6 +424,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.showLogo = true;
     this.isSending = true;
 
+    // Create a FormData object for the server request
     const report: SubmitWaterIncidentReportDTO = {
       reportedByUser: {
         identityNumber: this.form.value.identityNumber,
@@ -491,10 +492,37 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
               : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
           this.resetForm();
-          this.router.navigate(['/services/submit-citizens-violation-report2']);
+          this.router.navigate([
+            '/services/request-service/submit-citizens-violation-report2',
+          ]);
         },
-        error: (err) => {
-          this.handleError(err);
+        error: (err: HttpErrorResponse) => {
+          // 1) Log everything locally
+          console.error('=== Submit Report Error ===');
+          console.error('Status:', err.status);
+          console.error('Headers:', err.headers);
+          console.error('Error body:', err.error);
+          console.error('Message:', err.message);
+
+          // 2) Build a concise detail string
+          let detail = '';
+          if (err.error) {
+            detail =
+              typeof err.error === 'string'
+                ? err.error
+                : JSON.stringify(err.error, null, 2);
+          } else {
+            detail = err.message;
+          }
+
+          // 3) Show it in SweetAlert so you can copy it off your phone
+          this.sweetAlertService.error(
+            this.en === 'en'
+              ? `Error ${err.status}`
+              : `خطأ ${err.status} ${err.headers} ${err.error} ${err.message}`,
+            detail,
+            this.en === 'en' ? 'Copy Details' : 'نسخ التفاصيل'
+          );
         },
       });
   }
@@ -606,8 +634,14 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   }
 
   onImagesChanged(files: File[]): void {
-    console.log('Images captured:', files);
-    // Any additional processing logic
+    console.log('Images selected:', files);
+
+    // Update the form control with the selected images
+    if (files && files.length > 0) {
+      this.form.get('images')?.setValue(files);
+      this.form.get('images')?.markAsDirty();
+      this.form.get('images')?.updateValueAndValidity();
+    }
   }
 
   // New methods for automatic location
