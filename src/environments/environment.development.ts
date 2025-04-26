@@ -7,6 +7,7 @@ export const environment = {
   // apiUrl: 'https://e-services-api.swa.gov.sa', // production
   // apiUrl: 'https://e-services-swa-api.atit.sa', // staging
   apiUrl: 'http://localhost:5000', // local
+  // apiUrl: 'https://localhost:5000', // local https
 
   url: 'http://localhost:4000',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
@@ -27,8 +28,7 @@ export const environment = {
   // clientId: 'df450ddb-1e58-44ad-8f1b-c609b7ce9fc1',
   // botId: '0ac2def5-744a-46b1-b50d-0bc42b188410',
 
-
-//Reports Summarizing AI Tool - in /reports
+  //Reports Summarizing AI Tool - in /reports
   aiSummarizationActive: true,
-  LLMEngineEndpoint: 'http://localhost:4200/api/chat'
+  LLMEngineEndpoint: 'http://localhost:4200/api/chat',
 };
