@@ -157,6 +157,27 @@ export class AutoLocationComponent implements OnInit {
   }
 
   /**
+   * Public method to reset location state and re-trigger location collection
+   * Can be called from parent component after form submission
+   */
+  public resetAndGetLocation(): void {
+    // Reset state
+    this.locationCollected = false;
+    this.locationError = false;
+    this.locationErrorMessage = '';
+    this.isGettingLocation = false;
+    this.mapData = [];
+
+    // Emit the reset state
+    this.locationCollectedChange.emit(false);
+
+    // Trigger location collection after a short delay
+    setTimeout(() => {
+      this.getLocation();
+    }, 300);
+  }
+
+  /**
    * Request user's geolocation
    */
   getLocation(): void {

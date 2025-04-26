@@ -500,12 +500,15 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
               ? `Your Water Incident Report #${res.incidentReferenceNumber} has been received. We will address it promptly.`
               : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
+
+          // Reset the form to allow for a new submission
           this.resetForm();
-          this.router.navigate([
-            '/services/request-service/submit-citizens-violation-report2',
-          ]);
+
+          // Remove the router navigation to stay on the same page
+          // this.router.navigate(['/services/request-service/submit-citizens-violation-report2']);
         },
         error: (err: HttpErrorResponse) => {
+          // Error handling code remains the same...
           // 1) Log everything locally
           console.error('=== Submit Report Error ===');
           console.error('Status:', err.status);
@@ -558,6 +561,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   @ViewChild(CameraCaptureComponent) cameraComponent!: CameraCaptureComponent;
 
+  @ViewChild(AutoLocationComponent)
+  autoLocationComponent!: AutoLocationComponent;
+
   resetForm() {
     this.form.reset();
     this.locationData = null;
@@ -565,9 +571,23 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.locationCollected = false;
     this.dataAccuracyChecked = false;
 
+    // Clear camera captured images if component exists
     if (this.cameraComponent) {
       this.cameraComponent.clear();
     }
+
+    // Re-trigger auto location collection using the new method
+    if (this.autoLocationComponent) {
+      this.autoLocationComponent.resetAndGetLocation();
+    }
+
+    // Initialize the form with default values if needed
+    this.form.patchValue({
+      // Add any default values you want to set after reset
+      // For example:
+      identityNumber: '1097405326',
+      mobileNumber: '0595399393',
+    });
   }
 
   // Input validation methods
