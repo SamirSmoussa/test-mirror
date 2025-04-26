@@ -25,15 +25,15 @@
       <!-- Applicant Information Section -->
       <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-2 
+        <app-text-input-modern-temp 
           [formControl]="$any(form.get('requesterName'))"
           [label]="en == 'en' ? 'Name' : 'الاسم '"
           [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
           [maxLength]="50"
           [isRequired]="true">
-        </app-text-input-modern-2>
+        </app-text-input-modern-temp>
 
-        <app-text-input-modern-2
+        <app-text-input-modern-temp
           [formControl]="$any(form.get('unifiedNumber'))"
           [type]="'numeric'"
           [startsWith]="'7'"
@@ -41,7 +41,7 @@
           [label]="en == 'en' ? 'National Unified Number' : 'الرقم الوطني الموحد للمنشأة'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [isRequired]="true">
-        </app-text-input-modern-2>
+        </app-text-input-modern-temp>
 
         <!-- Region -->
         <app-dropdown-input 
@@ -62,16 +62,17 @@
           [isRequired]="true">
         </app-dropdown-input>
 
-        <app-text-input-modern-2
+        <app-text-input-modern-temp
           [formControl]="$any(form.get('transportAuthorityPermitNumber'))"
           [type]="'text'"
           [maxLength]="25"
           [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [tooltip]="en == 'en' ? 'Permit number can contain letters, numbers, and hyphens. Example: ABC-123456' : 'يمكن أن يحتوي رقم التصريح على أحرف وأرقام وعلامات وصل. مثال: ABC-123456'"
           [isRequired]="true">
-        </app-text-input-modern-2>
+        </app-text-input-modern-temp>
 
-        <app-text-input-modern-2
+        <app-text-input-modern-temp
           [formControl]="$any(form.get('tankerCapacity'))" 
           [type]="'numeric'"
           [minValue]="1"
@@ -79,7 +80,7 @@
           [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
           [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
           [isRequired]="true">
-        </app-text-input-modern-2>
+        </app-text-input-modern-temp>
       </div>
 
       <!-- Plant Information Section -->
@@ -110,28 +111,30 @@
           </div>
           
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <app-text-input-modern-2 
+            <app-text-input-modern-temp 
               [formControl]="$any(plant.get('name'))"
               [label]="en == 'en' ? 'Name' : 'الاسم'"
               [maxLength]="150"
               [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp >
             
             <div class="grid grid-cols-2 gap-2">
-              <app-text-input-modern-2 
+              <app-text-input-modern-temp
                 [formControl]="$any(plant.get('latitude'))"
                 [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
                 [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
+                [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
                 [isRequired]="true">
-              </app-text-input-modern-2>
+              </app-text-input-modern-temp>
               
-              <app-text-input-modern-2 
+              <app-text-input-modern-temp 
                 [formControl]="$any(plant.get('longitude'))"
                 [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
                 [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
+                [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
                 [isRequired]="true">
-              </app-text-input-modern-2>
+              </app-text-input-modern-temp>
             </div>
           </div>
         </div>
@@ -174,36 +177,39 @@
           </div>
           
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('plateNumber'))"
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
+              [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-)'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
+              [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q)' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q)'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('serialNumber'))"
               [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
+              [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-)'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('ownerName'))"
               [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
               [maxLength]="25"
               [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('phoneNumber'))"
               [type]="'numeric'"
               [isNumericOnly]="true"
@@ -212,31 +218,31 @@
               [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
               [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp 
               [formControl]="$any(vehicle.get('email'))"
               [type]="'email'"
               [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
               [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('authorizedDriver'))"
               [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
               [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
               [maxLength]="250"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
             
-            <app-text-input-modern-2
+            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('authorizationReason'))"
               [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
               [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
               [maxLength]="250"
               [isRequired]="true">
-            </app-text-input-modern-2>
+            </app-text-input-modern-temp>
           </div>
         </div>
       </div>
