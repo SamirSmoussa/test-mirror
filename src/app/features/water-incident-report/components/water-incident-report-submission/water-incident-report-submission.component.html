@@ -370,8 +370,10 @@
               </app-file-dropzone> -->
               <app-camera-capture
                 [control]="$any(form.get('images'))"
-                label="Incident Photo"
-                (fileCaptured)="onImagesChanged([$event])"
+                label="Incident Photos"
+                [maxImages]="3"
+                [required]="true"
+                (fileCaptured)="onImagesChanged($event)"
               ></app-camera-capture>
             </ng-container>
           </div>
