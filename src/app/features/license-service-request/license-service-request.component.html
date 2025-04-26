@@ -16,7 +16,7 @@
         <app-dropdown-input 
           formControlName="licenseActivityId"
           [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'" 
-          [options]="licenseTypes"
+          [options]="en == 'ar' ? licenseTypes : licenseTypesEn"
           [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" 
           [isRequired]="true">
         </app-dropdown-input>
@@ -44,15 +44,15 @@
         <!-- Region -->
         <app-dropdown-input 
           formControlName="region"
+          (onSelect)="loadCities($event)"
           [label]="en == 'en' ? 'Region' : 'المنطقة'" 
-          [options]="provinces"
+          [options]="regions"
           [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'" 
           [isRequired]="true">
         </app-dropdown-input>
 
         <!-- City -->
         <app-dropdown-input 
-          [ngClass]="form.get('region')?.value ? '' : 'hidden'"
           formControlName="city" 
           [label]="en == 'en' ? 'City' : 'المدينة'"
           [options]="cities" 
@@ -199,6 +199,9 @@
             <app-text-input-modern-2
               [formControl]="$any(vehicle.get('phoneNumber'))"
               [type]="'numeric'"
+              [isNumericOnly]="true"
+              [startsWith]="'05'"
+              [exactLength]="10"
               [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
               [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
               [isRequired]="true">

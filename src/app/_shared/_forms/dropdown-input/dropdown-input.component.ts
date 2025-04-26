@@ -6,6 +6,8 @@ import {
   ElementRef,
   ViewChild,
   SimpleChange,
+  Output,
+  EventEmitter
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -135,6 +137,9 @@ export class DropdownInputComponent implements ControlValueAccessor {
   @Input() isRequired = false;
   @Input() isDisabled = false;
   en = $localize`:@@en:en`;
+  
+  // Add output event emitter
+  @Output() onSelect = new EventEmitter<any>();
 
   isOpen = false;
   searchTerm = '';
@@ -157,6 +162,12 @@ export class DropdownInputComponent implements ControlValueAccessor {
   ngOnInit() {
     this.updateDisabledState();
     this.setValidators();
+  }
+
+  ngOnChanges() {
+    if (this.options?.length) {
+      this.filteredOptions = [...this.options];
+    }
   }
 
   private setValidators(): void {
@@ -250,6 +261,8 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.control.setValue(option.value);
     this.onChange(option.value);
     this.onTouched();
+    // Emit the selected option
+    this.onSelect.emit(option);
     this.isOpen = false;
     this.searchTerm = '';
   }
