@@ -39,7 +39,7 @@
     (change)="onFileSelected($event)"
   />
 
-  <p *ngIf="!hasCamera" class="text-sm text-gray-500">
+  <p *ngIf="!hasCamera && isBrowser" class="text-sm text-gray-500">
     No camera found on this device.
   </p>
 

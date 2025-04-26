@@ -6,9 +6,11 @@ import {
   ViewChild,
   ElementRef,
   OnInit,
+  PLATFORM_ID,
+  Inject,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-camera-capture',
@@ -24,9 +26,15 @@ export class CameraCaptureComponent implements OnInit {
 
   hasCamera = false;
   previewUrl: string | null = null;
+  isBrowser: boolean;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   ngOnInit() {
-    if (navigator.mediaDevices?.enumerateDevices) {
+    // Only check for camera if running in browser
+    if (this.isBrowser && navigator.mediaDevices?.enumerateDevices) {
       navigator.mediaDevices
         .enumerateDevices()
         .then((devices) => {
