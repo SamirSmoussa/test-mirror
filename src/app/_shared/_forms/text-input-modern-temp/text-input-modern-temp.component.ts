@@ -52,8 +52,13 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
 
   @Input() tooltip: string | TemplateRef<any> | null = null;
 
+  private static idCounter = 0;
+  uniqueId: string;
+
   constructor(@Self() public ngControl: NgControl, private cdr: ChangeDetectorRef) {
     this.ngControl.valueAccessor = this;
+
+    this.uniqueId = `input_${this.label.replace(/\s+/g, '_')}_${TextInputModernTempComponent.idCounter++}`;
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -65,6 +70,11 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
       changes['minDate']
     ) {
       this.updateValidators();
+    }
+
+    // If label changes, update the uniqueId
+    if (changes['label']) {
+      this.uniqueId = `input_${this.label.replace(/\s+/g, '_')}_${TextInputModernTempComponent.idCounter}`;
     }
   }
 
