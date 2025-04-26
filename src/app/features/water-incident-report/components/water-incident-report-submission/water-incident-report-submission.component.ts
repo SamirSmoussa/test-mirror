@@ -52,7 +52,6 @@ import {
   SubmitWaterIncidentReportDTO,
 } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
-import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
 
@@ -77,7 +76,6 @@ import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
-    // CameraCaptureComponent,
     FileDropzoneComponent,
   ],
   animations: [
