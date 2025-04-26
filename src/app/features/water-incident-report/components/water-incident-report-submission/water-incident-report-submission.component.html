@@ -355,7 +355,7 @@
 
             <!-- Images Upload -->
             <ng-container *ngIf="!isInquiry">
-              <app-file-dropzone
+              <!-- <app-file-dropzone
                 [control]="$any(form.get('images'))"
                 [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
                 [maxFileSize]="5 * 1024 * 1024"
@@ -367,7 +367,12 @@
                 "
                 [isRequired]="true"
               >
-              </app-file-dropzone>
+              </app-file-dropzone> -->
+              <app-camera-capture
+                [control]="$any(form.get('images'))"
+                label="Incident Photo"
+                (fileCaptured)="onImagesChanged([$event])"
+              ></app-camera-capture>
             </ng-container>
           </div>
         </div>

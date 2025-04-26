@@ -54,6 +54,7 @@ import {
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -77,6 +78,7 @@ import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/
     LeafletMapComponent,
     AutoLocationComponent,
     FileDropzoneComponent,
+    CameraCaptureComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
