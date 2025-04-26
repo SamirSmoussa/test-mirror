@@ -77,7 +77,7 @@ import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
-    CameraCaptureComponent,
+    // CameraCaptureComponent,
     FileDropzoneComponent,
   ],
   animations: [

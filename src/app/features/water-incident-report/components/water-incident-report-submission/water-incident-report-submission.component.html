@@ -198,9 +198,10 @@
 
           <div class="mt-4">
             @if(!isInquiry){
-            <!-- Automatic Location Collection Component -->
+            <!-- Automatic Location Collection Component with auto-collect enabled -->
             <app-auto-location
               [locationData]="locationData"
+              [autoCollect]="true"
               (locationCollectedChange)="onAutoLocationCollectedChange($event)"
               (locationDataChange)="onAutoLocationChange($event)"
             ></app-auto-location>

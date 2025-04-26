@@ -8,10 +8,7 @@ import {
   Inject,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import {
-  IAddressNew,
-  ILocationAddress,
-} from '../../_models/IAddress.interface';
+import { ILocationAddress } from '../../_models/IAddress.interface';
 import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
 
 @Component({
@@ -21,11 +18,11 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
   template: `
     <div class="location-container">
       <!-- Geolocation Status -->
-      <div class="geolocation-status mb-4">
+      <div class="mb-4">
         <div
           class="flex items-center justify-between p-3 rounded-md"
           [ngClass]="{
-            'bg-yellow-100': !locationCollected,
+            'bg-yellow-100': !locationCollected && !locationError,
             'bg-green-100': locationCollected,
             'bg-red-100': locationError
           }"
@@ -80,17 +77,8 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
         </div>
       </div>
 
-      <!-- Coordinates Debug Info (for testing) -->
-      <div
-        *ngIf="locationCollected && showDebugInfo"
-        class="mb-2 text-xs text-gray-500 p-2 bg-gray-100 rounded"
-      >
-        <div>Raw: {{ rawLatitude }}, {{ rawLongitude }}</div>
-        <div>Formatted: {{ formattedLatitude }}, {{ formattedLongitude }}</div>
-      </div>
-
       <!-- Map with current location pin -->
-      <div *ngIf="locationCollected" class="map-container mb-4">
+      <div *ngIf="locationCollected" class="mb-4">
         <app-leaflet-map
           [mapData]="mapData"
           [center]="center"
@@ -112,203 +100,183 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
       .location-container {
         width: 100%;
       }
-      .map-container {
-        border-radius: 6px;
-        overflow: hidden;
-      }
     `,
   ],
 })
 export class AutoLocationComponent implements OnInit {
   @Input() locationData: ILocationAddress | null = null;
+  @Input() autoCollect = false; // New input to control auto-collection
   @Output() locationCollectedChange = new EventEmitter<boolean>();
   @Output() locationDataChange = new EventEmitter<{
     lat: number;
     lng: number;
   }>();
 
-  // Configuration for coordinate formatting
-  @Input() coordinatePrecision: number = 7; // Default precision (can be overridden from parent)
-  @Input() showDebugInfo: boolean = false; // For testing purposes
+  // Configuration
+  @Input() coordinatePrecision = 7;
+  en = $localize`:@@en:en`;
 
-  // Location state variables
+  // Status flags
   locationCollected = false;
   locationError = false;
   locationErrorMessage = '';
   isGettingLocation = false;
-  en = $localize`:@@en:en`;
   isBrowser: boolean;
 
-  // Raw and formatted coordinates
-  rawLatitude: number = 0;
-  rawLongitude: number = 0;
-  formattedLatitude: number = 0;
-  formattedLongitude: number = 0;
-
-  // Geolocation options with better defaults
-  geoOptions: PositionOptions = {
-    enableHighAccuracy: true,
-    timeout: 10000, // 10 second timeout
-    maximumAge: 0, // Don't use cached position
-  };
-
-  // Map related properties
+  // Map properties
   mapData: any[] = [];
   center: [number, number] = [24.0, 45.0]; // Default Saudi Arabia center
 
-  iconSelector = (entry: any): string => {
-    return 'red'; // Use red icon for current location
+  // Geolocation options
+  private geoOptions: PositionOptions = {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: 0,
   };
 
-  isDraggable = (entry: any): boolean => {
-    return false;
-  };
-
-  popupTemplate = (entry: any) => {
-    return `
-      <div class="p-2 text-center">
-        <div class="font-semibold text-lg mb-1 text-blue-main">
-          ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
-        </div>
+  // Map functions
+  iconSelector = () => 'red';
+  isDraggable = () => false;
+  popupTemplate = () => `
+    <div class="p-2 text-center">
+      <div class="font-semibold text-lg mb-1 text-blue-main">
+        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
       </div>
-    `;
-  };
+    </div>
+  `;
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
-    // Don't automatically request on init - better to wait for user interaction
+    if (this.autoCollect && this.isBrowser) {
+      // Slight delay to ensure component is fully initialized
+      setTimeout(() => this.getLocation(), 500);
+    }
   }
 
   /**
-   * Format coordinates to the specified precision
-   * @param value The raw coordinate value
-   * @returns The formatted coordinate with the specified precision
+   * Request user's geolocation
    */
-  formatCoordinate(value: number): number {
-    if (typeof value !== 'number') return 0;
-
-    // Convert to a fixed number of decimal places, then back to a number
-    const formatted = Number(value.toFixed(this.coordinatePrecision));
-    return formatted;
-  }
-
   getLocation(): void {
-    // Reset any previous errors
-    this.locationError = false;
-    this.locationErrorMessage = '';
-
-    if (!this.isBrowser) {
-      console.error('Not in browser environment, cannot access geolocation');
+    // Skip if not in browser or already getting location
+    if (!this.isBrowser || this.isGettingLocation) {
       return;
     }
 
+    // Check if geolocation is supported
     if (!navigator.geolocation) {
-      this.locationError = true;
-      this.locationErrorMessage =
-        this.en === 'en'
-          ? 'Geolocation is not supported by this browser.'
-          : 'خدمة تحديد الموقع غير مدعومة في هذا المتصفح.';
+      this.setError('Geolocation is not supported by this browser.');
       return;
     }
 
     this.isGettingLocation = true;
+    this.locationError = false;
 
-    // Use a more reliable approach with a timeout
+    // Set a timeout in case geolocation hangs
     const timeoutId = setTimeout(() => {
-      this.isGettingLocation = false;
-      this.locationError = true;
-      this.locationErrorMessage =
-        this.en === 'en'
-          ? 'Location request timed out. Please try again.'
-          : 'انتهت مهلة طلب الموقع. يرجى المحاولة مرة أخرى.';
-    }, 15000); // 15 seconds timeout as a fallback
+      if (this.isGettingLocation) {
+        this.isGettingLocation = false;
+        this.setError('Location request timed out. Please try again.');
+      }
+    }, 15000);
 
+    // Request position
     navigator.geolocation.getCurrentPosition(
       (position) => {
         clearTimeout(timeoutId);
-        this.isGettingLocation = false;
-        this.handleLocationSuccess(position);
+        this.handleSuccess(position);
       },
       (error) => {
         clearTimeout(timeoutId);
-        this.isGettingLocation = false;
-        this.handleLocationError(error);
+        this.handleError(error);
       },
       this.geoOptions
     );
   }
 
-  private handleLocationSuccess(position: GeolocationPosition): void {
-    // Store raw coordinates
-    this.rawLatitude = position.coords.latitude;
-    this.rawLongitude = position.coords.longitude;
+  /**
+   * Handle successful location retrieval
+   */
+  private handleSuccess(position: GeolocationPosition): void {
+    this.isGettingLocation = false;
 
-    // Format coordinates to the specified precision
-    this.formattedLatitude = this.formatCoordinate(this.rawLatitude);
-    this.formattedLongitude = this.formatCoordinate(this.rawLongitude);
+    // Format coordinates to specified precision
+    const lat = this.formatCoordinate(position.coords.latitude);
+    const lng = this.formatCoordinate(position.coords.longitude);
 
-    // Log for debugging
-    console.log(
-      `Location retrieved (raw): ${this.rawLatitude}, ${this.rawLongitude}`
-    );
-    console.log(
-      `Location formatted: ${this.formattedLatitude}, ${this.formattedLongitude}`
-    );
-
-    // Update map data with formatted coordinates
+    // Update map data
     this.mapData = [
       {
         name: this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي',
-        coords: [this.formattedLatitude, this.formattedLongitude],
+        coords: [lat, lng],
       },
     ];
 
-    this.center = [this.formattedLatitude, this.formattedLongitude];
+    this.center = [lat, lng];
     this.locationCollected = true;
-    this.locationError = false;
 
-    // Emit formatted location data
-    this.locationDataChange.emit({
-      lat: this.formattedLatitude,
-      lng: this.formattedLongitude,
-    });
+    // Emit location data
+    this.locationDataChange.emit({ lat, lng });
     this.locationCollectedChange.emit(true);
   }
 
-  private handleLocationError(error: GeolocationPositionError): void {
-    console.error('Error getting location:', error);
-    this.locationError = true;
+  /**
+   * Handle geolocation errors
+   */
+  private handleError(error: GeolocationPositionError): void {
+    this.isGettingLocation = false;
 
+    let message: string;
     switch (error.code) {
       case error.PERMISSION_DENIED:
-        this.locationErrorMessage =
+        message =
           this.en === 'en'
             ? 'Location permission denied. Please allow location access in your browser settings.'
             : 'تم رفض إذن الموقع. يرجى السماح بالوصول إلى الموقع في إعدادات المتصفح.';
         break;
       case error.POSITION_UNAVAILABLE:
-        this.locationErrorMessage =
+        message =
           this.en === 'en'
             ? 'Location information is unavailable. Please try again later.'
             : 'معلومات الموقع غير متوفرة. يرجى المحاولة مرة أخرى لاحقًا.';
         break;
       case error.TIMEOUT:
-        this.locationErrorMessage =
+        message =
           this.en === 'en'
             ? 'Location request timed out. Please try again.'
             : 'انتهت مهلة طلب الموقع. يرجى المحاولة مرة أخرى.';
         break;
       default:
-        this.locationErrorMessage =
+        message =
           this.en === 'en'
             ? 'An unknown error occurred while retrieving location.'
             : 'حدث خطأ غير معروف أثناء الحصول على الموقع.';
     }
 
+    this.setError(message);
+  }
+
+  /**
+   * Set error state with message
+   */
+  private setError(message: string): void {
+    this.locationError = true;
+    this.locationErrorMessage =
+      this.en === 'en'
+        ? message
+        : message === 'Geolocation is not supported by this browser.'
+        ? 'خدمة تحديد الموقع غير مدعومة في هذا المتصفح.'
+        : message;
     this.locationCollected = false;
     this.locationCollectedChange.emit(false);
+  }
+
+  /**
+   * Format coordinate to specified precision
+   */
+  private formatCoordinate(value: number): number {
+    return Number(value.toFixed(this.coordinatePrecision));
   }
 }
