@@ -62,7 +62,8 @@ export class LicenseServiceRequestComponent implements OnInit {
   form: FormGroup;
   
   showLogo = true;
-  useTestData = false;
+  useTestData = false; // test
+  isSubmitting = false;
 
   provinces: { value: string; label: string }[] = [];
   cities: { value: string; label: string }[] = [];
@@ -159,7 +160,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       licenseActivityId: [null, Validators.required],
       requesterName: [null, Validators.required],
       unifiedNumber: [null, Validators.required],
-      transportAuthorityPermitNumber: [null, Validators.required],
+      transportAuthorityPermitNumber: [null, [Validators.required, Validators.pattern(Pattern.TRANSPORT_AUTHORITY_PERMIT_PATTERN)]],
       region: [null, Validators.required],
       city: [null, Validators.required],
       tankerCapacity: [null, Validators.required],
@@ -181,50 +182,50 @@ export class LicenseServiceRequestComponent implements OnInit {
       id: 0,
       licenseActivityId: 'potable-water',
       requesterName: 'Test Company LLC',
-      unifiedNumber: '1234567890',
-      transportAuthorityPermitNumber: '98765432',
-      region: 'RD', // Riyadh
-      city: 'RUH', // Riyadh city
+      unifiedNumber: '7001234567',
+      transportAuthorityPermitNumber: 'ABC-123456', // يطابق نمط TRANSPORT_AUTHORITY_PERMIT_PATTERN
+      region: null,
+      city: null,
       tankerCapacity: 5000,
     });
-
+  
     // Add test plants
     this.addTestPlant({
       name: 'Main Supply Plant',
-      latitude: '24.7136',
-      longitude: '46.6753'
+      latitude: '24.7136', // يطابق نمط LATITUDE_PATTERN
+      longitude: '46.6753' // يطابق نمط LONGITUDE_PATTERN
     });
-
+  
     this.addTestPlant({
       name: 'Secondary Plant',
-      latitude: '24.6917',
-      longitude: '46.7169'
+      latitude: '24.6917', // يطابق نمط LATITUDE_PATTERN
+      longitude: '46.7169' // يطابق نمط LONGITUDE_PATTERN
     });
-
+  
     // Add test vehicles
     this.addTestVehicle({
-      plateNumber: 'ABC-1234',
-      chassisNumber: 'CH98765432101',
-      serialNumber: 'SN12345678',
+      plateNumber: 'ب ت س 1234', // يطابق نمط SAUDI_PLATE_NUMBER
+      chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
+      serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
       ownerName: 'Mohammed Ahmed',
       phoneNumber: '0501234567',
       email: 'driver1@example.com',
       authorizedDriver: 'Ahmed Mohammed',
       authorizationReason: 'Primary Driver'
     });
-
+  
     this.addTestVehicle({
-      plateNumber: 'XYZ-9876',
-      chassisNumber: 'CH12345678901',
-      serialNumber: 'SN98765432',
+      plateNumber: '9876 ص ع', // يطابق نمط SAUDI_PLATE_NUMBER
+      chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
+      serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
       ownerName: 'Ali Salem',
       phoneNumber: '0509876543',
       email: 'driver2@example.com',
       authorizedDriver: 'Salem Ali',
       authorizationReason: 'Backup Driver'
     });
-
-    // For file fields, we leave them as empty strings
+  
+    // For file fields, we leave them as null
     console.log('Test data initialized');
   }
 
@@ -242,9 +243,9 @@ export class LicenseServiceRequestComponent implements OnInit {
   // Helper method to add a test vehicle
   addTestVehicle(vehicleData: Vehicle) {
     const vehicle = this.fb.group({
-      plateNumber: [vehicleData.plateNumber, Validators.required],
-      chassisNumber: [vehicleData.chassisNumber, Validators.required],
-      serialNumber: [vehicleData.serialNumber, Validators.required],
+      plateNumber: [vehicleData.plateNumber, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
+      chassisNumber: [vehicleData.chassisNumber, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
+      serialNumber: [vehicleData.serialNumber, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
       ownerName: [vehicleData.ownerName, Validators.required],
       phoneNumber: [vehicleData.phoneNumber, Validators.required],
       email: [vehicleData.email, [Validators.required, Validators.email]],
@@ -326,8 +327,8 @@ export class LicenseServiceRequestComponent implements OnInit {
   addPlant() {
     const plant = this.fb.group({
       name: [null, Validators.required],
-      latitude: [null, Validators.required],
-      longitude: [null, Validators.required],
+      latitude: [null, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
+      longitude: [null, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
     });
 
     this.plants.push(plant);
@@ -367,6 +368,7 @@ export class LicenseServiceRequestComponent implements OnInit {
   onSubmit() {
     if (this.form.valid) {
 
+      this.isSubmitting = true;
       const formValue = this.form.value;
 
       // Handle form submission
@@ -385,11 +387,16 @@ export class LicenseServiceRequestComponent implements OnInit {
         };
       }) || [];
 
+      // Find the selected license type to get the name in both languages
+      const selectedLicenseId = formValue.licenseActivityId;
+      const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
+      const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
+
       // Prepare the request model
       const requestModel: CreateLicenseRequest = {
         ...formValue,
-        licenseActivityNameAr: null,
-        licenseActivityNameEn: null,
+        licenseActivityNameAr: licenseTypeAr,
+        licenseActivityNameEn: licenseTypeEn, 
         plantsJson: JSON.stringify(plants),
         vehiclesJson: JSON.stringify(vehicles)
       };
@@ -398,7 +405,7 @@ export class LicenseServiceRequestComponent implements OnInit {
 
       this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
         next: () => {
-          // this.router.navigate(['/dashboard/license-requests']);
+          this.isSubmitting = false;
 
           this.sweetAlertService.success(
             this.en === 'en' 
@@ -409,9 +416,12 @@ export class LicenseServiceRequestComponent implements OnInit {
               : 'تم تقديم طلب الترخيص بنجاح',
             this.en === 'en' ? 'Close' : 'اغلاق'
           );
+
+          this.router.navigate(['']);
             
         },
         error: (err) => {
+          this.isSubmitting = false;
             if (err.status === 400) {
                 this.sweetAlertService.warning(
                     this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
@@ -432,6 +442,8 @@ export class LicenseServiceRequestComponent implements OnInit {
     } else {
       // Mark all form controls as touched to show validation errors
       this.markFormGroupTouched(this.form);
+
+      console.log('Form else:', this.form);
       
       this.sweetAlertService.warning(
         this.en === 'en' 
@@ -569,3 +581,28 @@ interface Vehicle {
   authorizedDriver: string;
   authorizationReason: string;
 }
+
+export const Pattern = {
+  // Latitude: -90 to 90 degrees
+  LATITUDE_PATTERN: /^-?([1-8]?[0-9](\.[0-9]+)?|90(\.0+)?)$/,
+  
+  // Longitude: -180 to 180 degrees
+  LONGITUDE_PATTERN: /^-?((1[0-7]|[0-9])?[0-9](\.[0-9]+)?|180(\.0+)?)$/,
+  
+  // Transport Authority Permit - alphanumeric with hyphens
+  TRANSPORT_AUTHORITY_PERMIT_PATTERN: /^[a-zA-Z0-9\-]*$/,
+
+  // نمط رقم لوحة الصهاريج في السعودية
+  // يقبل شكل الأرقام والحروف العربية والإنجليزية
+  SAUDI_PLATE_NUMBER: /^[\u0621-\u064A\u0660-\u06690-9A-Za-z\s-]{3,10}$/,
+
+  // نمط رقم الهيكل (الشاسيه) - يسمح بأرقام تتراوح بين 8 و17 حرف/رقم
+  // عادة 17 حرف ورقم
+  CHASSIS_NUMBER_PATTERN: /^[A-HJ-NPR-Z0-9]{8,17}$/,
+
+  // نمط أكثر مرونة - يسمح بأطوال من 5 حروف/أرقام فأكثر حتى 25
+  CHASSIS_NUMBER_PATTERN_FLEXIBLE: /^[A-HJ-NPR-Z0-9]{5,25}$/,
+    
+  // نمط الرقم التسلسلي - أرقام وحروف
+  SERIAL_NUMBER_PATTERN: /^[A-Za-z0-9-]{1,30}$/,
+};

@@ -14,7 +14,7 @@ export class LicenseService {
 
   createExternalLicenseRequest(requestModel: CreateLicenseRequest): Observable<CreateLicenseRequest> {
     const formData = this.createFormData(requestModel);
-    return this.http.post<CreateLicenseRequest>(this.baseUrl + 'ExternalLicenseRequest', formData);
+    return this.http.post<CreateLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
   }
 
   private createFormData(request: CreateLicenseRequest): FormData {

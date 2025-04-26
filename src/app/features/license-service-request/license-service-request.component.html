@@ -29,14 +29,16 @@
           [formControl]="$any(form.get('requesterName'))"
           [label]="en == 'en' ? 'Name' : 'الاسم '"
           [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [maxLength]="50"
           [isRequired]="true">
         </app-text-input-modern-2>
 
         <app-text-input-modern-2
           [formControl]="$any(form.get('unifiedNumber'))"
-          [exactLength]="10"
           [type]="'numeric'"
-          [label]="en == 'en' ? 'Unified Establishment Number' : 'الرقم الموحد للمنشأة'"
+          [startsWith]="'7'"
+          [exactLength]="10"
+          [label]="en == 'en' ? 'National Unified Number' : 'الرقم الوطني الموحد للمنشأة'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [isRequired]="true">
         </app-text-input-modern-2>
@@ -62,15 +64,18 @@
 
         <app-text-input-modern-2
           [formControl]="$any(form.get('transportAuthorityPermitNumber'))"
-          [type]="'numeric'"
-          [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح هيئة النقل'"
+          [type]="'text'"
+          [maxLength]="25"
+          [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [isRequired]="true">
         </app-text-input-modern-2>
 
         <app-text-input-modern-2
-          [formControl]="$any(form.get('tankerCapacity'))"
+          [formControl]="$any(form.get('tankerCapacity'))" 
           [type]="'numeric'"
+          [minValue]="1"
+          [maxValue]="1000000000"
           [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
           [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
           [isRequired]="true">
@@ -108,6 +113,7 @@
             <app-text-input-modern-2 
               [formControl]="$any(plant.get('name'))"
               [label]="en == 'en' ? 'Name' : 'الاسم'"
+              [maxLength]="150"
               [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
               [isRequired]="true">
             </app-text-input-modern-2>
@@ -192,6 +198,7 @@
             <app-text-input-modern-2
               [formControl]="$any(vehicle.get('ownerName'))"
               [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
+              [maxLength]="25"
               [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
               [isRequired]="true">
             </app-text-input-modern-2>
@@ -219,6 +226,7 @@
               [formControl]="$any(vehicle.get('authorizedDriver'))"
               [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
               [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
+              [maxLength]="250"
               [isRequired]="true">
             </app-text-input-modern-2>
             
@@ -226,6 +234,7 @@
               [formControl]="$any(vehicle.get('authorizationReason'))"
               [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
               [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
+              [maxLength]="250"
               [isRequired]="true">
             </app-text-input-modern-2>
           </div>
@@ -305,7 +314,7 @@
         <app-dga-button 
           type="button" 
           [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
-          [disabled]="!form.valid"
+          [disabled]="isSubmitting"
           (click)="onSubmit()"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
