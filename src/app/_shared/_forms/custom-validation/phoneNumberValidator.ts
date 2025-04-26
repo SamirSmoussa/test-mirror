@@ -49,6 +49,20 @@ export function startsWithValidator(allowedStartValues: string[]): ValidatorFn {
   };
 }
 
+export function startsWithValidatorTemp(prefix: string): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value) {
+      const convertedValue = convertToEnglishNumbers(value);
+      const convertedPrefix = convertToEnglishNumbers(prefix);
+      if (!convertedValue.startsWith(convertedPrefix)) {
+        return { startsWith: { requiredPrefix: prefix } };
+      }
+    }
+    return null;
+  };
+}
+
 export function exactLengthValidator(length: number): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const value = control.value;
@@ -121,6 +135,19 @@ export function passwordValidator(): ValidatorFn {
       };
     }
 
+    return null;
+  };
+}
+
+export function startsWithInputPatternValidator(prefix: string): ValidatorFn {  // temp
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value) {
+      const regex = new RegExp(`^[${prefix}]`);
+      if(!regex.test(value)) {
+      return { startsWithInputPattern: {requiredPrefix: prefix.split("").join(",") }};
+      }
+    }
     return null;
   };
 }

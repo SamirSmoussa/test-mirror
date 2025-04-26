@@ -54,6 +54,8 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() isNumericOnly = false;
   @Input() isArabicOnly = false; // New Input
   @Input() isEnglishOnly = false; // New Input
+  @Input() maxValue: number | null = null;
+  @Input() minValue: number | null = null;
   @Input() customErrorMsg: string | null = null;
 
   en = $localize`:@@en:en`;
@@ -158,8 +160,8 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
-
-
+    if (this.maxValue !== null) validators.push(Validators.max(this.maxValue));
+    if (this.minValue !== null) validators.push(Validators.min(this.minValue));
 
 
     this.control.setValidators(validators);
@@ -259,6 +261,11 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
       return `يجب أن تحتوي كلمة المرور على ${errors.join('، ')}`;
     }
   }
+
+    // // Implement this method to properly handle error state
+    // shouldShowError(): boolean {
+    //   return this.control.invalid && (this.control.touched || this.control.dirty);
+    // }
 
   // ControlValueAccessor methods
   writeValue(obj: any): void { }

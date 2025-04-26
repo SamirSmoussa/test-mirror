@@ -60,11 +60,11 @@ import { DgaPatentsComponent } from './features/WTIIRA/components/dga-patents/dg
 import { DgaPilotPlantComponent } from './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component';
 import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component';
 import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
+import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
+import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
 
 
 export const routes: Routes = [
-
-
   // pages
 
   { path: '', component: DgaHomeComponent, pathMatch: 'full' },
@@ -78,13 +78,20 @@ export const routes: Routes = [
   { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
   { path: 'faq', component: DgaFAQComponent },
-  { path: 'organization-structure', component: DgaOrganizationStructureComponent },
+  {
+    path: 'organization-structure',
+    component: DgaOrganizationStructureComponent,
+  },
   { path: 'sustainability', component: DgaSustainabilityComponent },
   { path: 'community-page', component: DgaCommunityPageComponent },
   { path: 'reports', component: DgaReportsComponent },
   { path: 'vision', component: DgaVisionComponent },
   { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
-  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
+  {
+    path: 'open-data',
+    component: DgaOpenDataComponent,
+    canActivate: [SkipPrerenderGuard],
+  },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
   { path: 'terms-and-policies', component: DgaPoliciesComponent },
@@ -93,12 +100,18 @@ export const routes: Routes = [
   { path: 'intellectual-property-rights', component: DgaPoliciesComponent },
   { path: 'swa-strategy', component: DgaWaterAuthorityStrategyComponent },
   { path: 'communication-channels', component: CommunicationChannelsComponent },
-  { path: 'water-sector-governance', component: DgaWaterSectorGovernanceComponent },
+  {
+    path: 'water-sector-governance',
+    component: DgaWaterSectorGovernanceComponent,
+  },
   { path: 'wtiira', component: DgaWatiiraLayoutComponent },
   { path: 'about-institute', redirectTo: 'wtiira/about-institute' },
   { path: 'wtiira/about-institute', component: DgaWatiiraComponent },
   { path: 'laborateis-watiira', redirectTo: 'wtiira/laborateis-watiira' },
-  { path: 'wtiira/laborateis-watiira', component: DgaLaborateiesWatiiraComponent },
+  {
+    path: 'wtiira/laborateis-watiira',
+    component: DgaLaborateiesWatiiraComponent,
+  },
   { path: 'patents', redirectTo: 'wtiira/patents' },
   { path: 'wtiira/patents', component: DgaPatentsComponent },
   { path: 'research-areas', redirectTo: 'wtiira/research-areas' },
@@ -109,65 +122,134 @@ export const routes: Routes = [
   { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
   // --------------------------------------------------------------------------------------------------------------
 
-
   // news routes
   { path: 'news/:id', component: DgaSingleNewsComponent },
   { path: 'news', component: DgaAllNewsComponent },
   { path: 'all-news', component: DgaAllNewsWithoutPaginationComponent },
 
-
   // --------------------------------------------------------------------------------------------------------------
-
 
   // services routes
   { path: 'services', component: DgaServicesComponent },
   { path: 'services/:slug', component: DgaServiceDetailComponent },
 
   // تصعيد الشكوى
-  { path: 'escalate-complaints', redirectTo: '/services/request-service/escalate-complaints', pathMatch: 'full' },
-  { path: 'services/request-service/escalate-complaints', component: DgaComplaintComponent },
+  {
+    path: 'escalate-complaints',
+    redirectTo: '/services/request-service/escalate-complaints',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/escalate-complaints',
+    component: DgaComplaintComponent,
+  },
 
   // استعلام عن الشكوى v2
-  { path: 'inquiry-complaints', redirectTo: '/services/request-service/inquiry-complaints', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-complaints', component: DgaComplaintComponent },
+  {
+    path: 'inquiry-complaints',
+    redirectTo: '/services/request-service/inquiry-complaints',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-complaints',
+    component: DgaComplaintComponent,
+  },
 
-  { path: 'escalate-complaints', redirectTo: '/services/request-service/escalate-complaints-v2', pathMatch: 'full' },
-  { path: 'services/request-service/escalate-complaints-v2', component: DgaComplaintV2Component },
+  {
+    path: 'escalate-complaints',
+    redirectTo: '/services/request-service/escalate-complaints-v2',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/escalate-complaints-v2',
+    component: DgaComplaintV2Component,
+  },
 
   // استعلام عن الشكوى v2
-  { path: 'inquiry-complaints', redirectTo: '/services/request-service/inquiry-complaints-v2', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-complaints-v2', component: DgaComplaintV2Component },
-
+  {
+    path: 'inquiry-complaints',
+    redirectTo: '/services/request-service/inquiry-complaints-v2',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-complaints-v2',
+    component: DgaComplaintV2Component,
+  },
 
   // خدمة البلاغات
-  { path: 'submit-citizens-violation-report', redirectTo: '/services/request-service/submit-citizens-violation-report', pathMatch: 'full' },
-  { path: 'services/request-service/submit-citizens-violation-report', component: CitizensViolationReportsComponent },
+  {
+    path: 'submit-citizens-violation-report',
+    redirectTo: '/services/request-service/submit-citizens-violation-report',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report',
+    component: CitizensViolationReportsComponent,
+  },
 
   // استعلام عن بلاغ
-  { path: 'inquiry-citizens-violation-report', redirectTo: '/services/request-service/inquiry-citizens-violation-report', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-citizens-violation-report', component: CitizensViolationReportsComponent },
+  {
+    path: 'inquiry-citizens-violation-report',
+    redirectTo: '/services/request-service/inquiry-citizens-violation-report',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-citizens-violation-report',
+    component: CitizensViolationReportsComponent,
+  },
 
-
+  // خدمة البلاغات
+  {
+    path: 'submit-citizens-violation-report2',
+    redirectTo: '/services/request-service/submit-citizens-violation-report2',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report2',
+    component: WaterIncidentReportSubmissionComponent,
+  },
 
   // حاسبة الفاتورة
-  { path: 'services/service-calculator/water-bill-calculator', component: DgaBillCalculatorComponent },
+  {
+    path: 'services/service-calculator/water-bill-calculator',
+    component: DgaBillCalculatorComponent,
+  },
 
   // طلب الشكوى
-  { path: 'escalate-complaints-request', redirectTo: '/services/escalate-complaints-request' },
+  {
+    path: 'escalate-complaints-request',
+    redirectTo: '/services/escalate-complaints-request',
+  },
   { path: 'request-visit', component: DgaRequestVisitComponent },
   { path: 'request-open-data', component: DgaOpenDataRequestComponent },
 
   // الاستعلام عن معاملة
-  { path: 'request-transaction-inquiry', redirectTo: '/services/request-service/request-transaction-inquiry' },
-  { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
-  { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
-
-
+  {
+    path: 'request-transaction-inquiry',
+    redirectTo: '/services/request-service/request-transaction-inquiry',
+  },
+  {
+    path: 'services/request-service/request-transaction-inquiry',
+    component: DgaTransactionInqueryComponent,
+  },
+  {
+    path: 'services/request-service/request-transaction-inquiry/transaction-inquiry',
+    component: DgaTransactionInqueryFormComponent,
+  },
 
   // swaqi routes
-  { path: 'request-saudi-water-quality-index', redirectTo: '/services/request-service/request-saudi-water-quality-index' },
-  { path: 'services/request-service/request-saudi-water-quality-index', component: SawqiServiceRequestComponent },
-  { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
+  {
+    path: 'request-saudi-water-quality-index',
+    redirectTo: '/services/request-service/request-saudi-water-quality-index',
+  },
+  {
+    path: 'services/request-service/request-saudi-water-quality-index',
+    component: SawqiServiceRequestComponent,
+  },
+  {
+    path: 'services/request-service/request-saudi-water-quality-index/sawqi',
+    component: SawqiUiComponent,
+  },
 
   // investment chances
   { path: 'investment-chances', component: DgaInvestmentChancesComponent },
@@ -177,30 +259,39 @@ export const routes: Routes = [
   // satisfaction survey service
   { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
 
-
   // --------------------------------------------------------------------------------------------------------------
-
 
   // events routes
   { path: 'event/:id', component: DgaEventPageComponent },
   { path: ':community/registration', component: DgaEventFormComponent },
 
-
   // co-op transaction
+  {
+    path: 'request-coop-training-program',
+    redirectTo: '/services/request-service/request-coop-training-program',
+  },
+  {
+    path: 'services/request-service/request-coop-training-program',
+    component: DgaCoopTrainingComponent,
+  },
+  {
+    path: 'services/request-service/request-coop-training-program/coop-training',
+    component: DgaCoopTrainingFormComponent,
+  },
   { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
   { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
   { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+
+  
+  { path: 'license-request', component: LicenseServiceRequestComponent },
 
 
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 
-
   // --------------------------------------------------------------------------------------------------------------
-
 
   { path: 'tamkeen', component: TamkeenComponent },
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
-
 ];
