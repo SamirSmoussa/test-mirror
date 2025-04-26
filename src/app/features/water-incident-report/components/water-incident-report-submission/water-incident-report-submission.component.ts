@@ -473,6 +473,15 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   }
 
   private submitReport(report: SubmitWaterIncidentReportDTO) {
+    // If the report contains images, make sure they're properly named
+    if (report.images && Array.isArray(report.images)) {
+      // Log the files being sent to the API
+      console.log(`Submitting ${report.images.length} images to API:`);
+      report.images.forEach((file, i) => {
+        console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
+      });
+    }
+
     this.waterIncidentReportService
       .submitReport(report)
       .pipe(
@@ -547,12 +556,18 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     }
   }
 
+  @ViewChild(CameraCaptureComponent) cameraComponent!: CameraCaptureComponent;
+
   resetForm() {
     this.form.reset();
     this.locationData = null;
     this.localizedAddress = null;
     this.locationCollected = false;
     this.dataAccuracyChecked = false;
+
+    if (this.cameraComponent) {
+      this.cameraComponent.clear();
+    }
   }
 
   // Input validation methods
@@ -638,9 +653,18 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
     // Update the form control with the selected images
     if (files && files.length > 0) {
+      // Make sure we're sending all files to the backend
       this.form.get('images')?.setValue(files);
       this.form.get('images')?.markAsDirty();
       this.form.get('images')?.updateValueAndValidity();
+
+      // Log each file name for troubleshooting
+      files.forEach((file, index) => {
+        console.log(`Image ${index + 1} name:`, file.name);
+      });
+    } else {
+      // If no files, set to null so form validation can catch it
+      this.form.get('images')?.setValue(null);
     }
   }
 

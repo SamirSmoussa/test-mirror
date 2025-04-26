@@ -8,9 +8,11 @@ import {
   OnInit,
   PLATFORM_ID,
   Inject,
+  OnDestroy,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-camera-capture',
@@ -18,7 +20,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './camera-capture.component.html',
 })
-export class CameraCaptureComponent implements OnInit {
+export class CameraCaptureComponent implements OnInit, OnDestroy {
   @Input() control: FormControl = new FormControl();
   @Input() label: string = 'Capture Photo';
   @Input() maxImages: number = 3;
@@ -31,6 +33,7 @@ export class CameraCaptureComponent implements OnInit {
   images: { file: File; url: string }[] = [];
   isCapturing = false;
   errorMessage: string | null = null;
+  private valueChangesSubscription?: Subscription;
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -40,6 +43,23 @@ export class CameraCaptureComponent implements OnInit {
     // Only check for camera if running in browser
     if (this.isBrowser) {
       this.checkCameraAvailability();
+
+      // Watch for form resets
+      this.valueChangesSubscription = this.control.valueChanges.subscribe(
+        (value) => {
+          // If control is reset to null/undefined, also clear the local image array
+          if (value === null || value === undefined) {
+            this.images = [];
+          }
+        }
+      );
+    }
+  }
+
+  ngOnDestroy() {
+    // Clean up subscription
+    if (this.valueChangesSubscription) {
+      this.valueChangesSubscription.unsubscribe();
     }
   }
 
@@ -92,10 +112,18 @@ export class CameraCaptureComponent implements OnInit {
       return;
     }
 
+    // Create a new blob with a unique name based on index
+    const imageIndex = this.images.length + 1;
+    const fileExtension = file.name.split('.').pop() || 'jpg';
+    const uniqueFile = this.renameFile(
+      file,
+      `IncidentImage${imageIndex}.${fileExtension}`
+    );
+
     const reader = new FileReader();
     reader.onload = () => {
       this.images.push({
-        file: file,
+        file: uniqueFile,
         url: reader.result as string,
       });
 
@@ -112,8 +140,32 @@ export class CameraCaptureComponent implements OnInit {
     input.value = '';
   }
 
+  // Helper function to rename a file with a new name
+  private renameFile(file: File, newName: string): File {
+    return new File([file], newName, { type: file.type });
+  }
+
   removeImage(index: number) {
     this.images.splice(index, 1);
+
+    // Rename remaining files to maintain sequential naming
+    this.images = this.images.map((img, idx) => {
+      const fileExtension = img.file.name.split('.').pop() || 'jpg';
+      const renamedFile = this.renameFile(
+        img.file,
+        `IncidentImage${idx + 1}.${fileExtension}`
+      );
+      return {
+        file: renamedFile,
+        url: img.url,
+      };
+    });
+
+    this.updateFormControl();
+  }
+
+  clear() {
+    this.images = [];
     this.updateFormControl();
   }
 
