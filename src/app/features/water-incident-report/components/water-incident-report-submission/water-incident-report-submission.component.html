@@ -355,7 +355,7 @@
 
             <!-- Images Upload -->
             <ng-container *ngIf="!isInquiry">
-              <app-file-dropzone
+              <!-- <app-file-dropzone
                 [control]="$any(form.get('images'))"
                 [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
                 [maxFileSize]="5 * 1024 * 1024"
@@ -367,22 +367,12 @@
                 "
                 [isRequired]="true"
               >
-              </app-file-dropzone>
-
-              <!-- Images Capture -->
-              <!-- <app-camera-capture
+              </app-file-dropzone> -->
+              <app-camera-capture
                 [control]="$any(form.get('images'))"
-                [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
-                [maxImages]="3"
-                [maxFileSize]="5 * 1024 * 1024"
-                [description]="
-                  en == 'en'
-                    ? 'Use your device camera to take up to 3 photos of the incident. Max 5MB per image.'
-                    : 'استخدم كاميرا جهازك لالتقاط ما يصل إلى 3 صور للحادث. بحد أقصى 5 ميجابايت لكل صورة.'
-                "
-                [isRequired]="true"
-                (imagesChanged)="onImagesChanged($event)"
-              ></app-camera-capture> -->
+                label="Incident Photo"
+                (fileCaptured)="onImagesChanged([$event])"
+              ></app-camera-capture>
             </ng-container>
           </div>
         </div>
