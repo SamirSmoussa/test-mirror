@@ -18,6 +18,7 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
 import { LicenseService } from './license.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../core/services/url.service';
+import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
 
 @Component({
   selector: 'app-license-service-request',
@@ -34,7 +35,8 @@ import { UrlService } from '../../core/services/url.service';
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
+    TextInputModernTempComponent // temp input // has validation error fixes
   ],
   animations: [
     trigger('fadeInOut', [
@@ -346,9 +348,9 @@ export class LicenseServiceRequestComponent implements OnInit {
 
   addVehicle() {
     const vehicle = this.fb.group({
-      plateNumber: [null, Validators.required],
-      chassisNumber: [null, Validators.required],
-      serialNumber: [null, Validators.required],
+      plateNumber: [null, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
+      chassisNumber: [null, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
+      serialNumber: [null, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
       ownerName: [null, Validators.required],
       phoneNumber: [null, Validators.required],
       email: [null, [Validators.required, Validators.email]],
