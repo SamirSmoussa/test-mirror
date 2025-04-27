@@ -170,27 +170,27 @@ export class SawqiUiComponent implements OnInit {
 
   // Complete parameter list including LSI
   parameters: Parameter[] = [
-    { id: 1, name: 'pH', nameAr: 'الرقم الهيدروجيني', unit: 'pH units', min: 8.4, max: 8.5, isLSIRequired: true, wi: 4 },
+    { id: 1, name: 'pH', nameAr: 'الرقم الهيدروجيني', unit: 'pH units', min: 8.1, max: 8.5, isLSIRequired: true, wi: 4 },//Min was 8.4
 
     { id: 2, name: 'Temperature', nameAr: 'درجة الحرارة', unit: '°C', min: 0, max: 40, isLSIRequired: true, wi: 4 },
 
-    { id: 3, name: 'Calcium as Ca', nameAr: 'الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 34, isLSIRequired: true, wi: 4 },
+    { id: 3, name: 'Calcium as Ca', nameAr: 'الكالسيوم', unit: 'mg/L (ppm)', min: 12, max: 34, isLSIRequired: true, wi: 4 },//Min was 0
 
-    { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L (ppm)', min: 0, max: 85, wi: 4 },
+    { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L (ppm)', min: 30, max: 80, wi: 4 },//min was 0, max was 85
 
     { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L (ppm)', min: 0, max: 5, wi: 4 },
 
-    { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L (ppm)', min: 0, max: 85, isLSIRequired: true, wi: 4 },
+    { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L (ppm)', min: 0, max: 80, isLSIRequired: true, wi: 4 },//max was 85
 
-    { id: 7, name: 'Total Hardness', nameAr: 'العسر الكلي', unit: 'mg/L (ppm)', min: 0, max: 65, wi: 4 },
+    { id: 7, name: 'Total Hardness', nameAr: 'العسر الكلي', unit: 'mg/L (ppm)', min: 65, max: 1000000, wi: 4 },//min was 0 , max was 65
 
-    { id: 8, name: 'Chloride', nameAr: 'الكلوريد', unit: 'mg/L (ppm)', min: 0, max: 165, wi: 5 },
+    { id: 8, name: 'Chloride', nameAr: 'الكلوريد', unit: 'mg/L (ppm)', min: 0, max: 60, wi: 5 },//max was 165
 
     { id: 9, name: 'Sulfate', nameAr: 'الكبريتات', unit: 'mg/L (ppm)', min: 0, max: 30, wi: 3 },
 
     { id: 10, name: 'Residual Cl₂', nameAr: 'الكلور المتبقي', unit: 'mg/L (ppm)', min: 0.2, max: 0.5, wi: 5 },
 
-    { id: 11, name: 'R. Chlorine dioxide', nameAr: 'ثاني أكسيد الكلور', unit: 'mg/L (ppm)', min: 0.1, max: 0.4, wi: 5 },
+    { id: 11, name: 'R. Chlorine dioxide', nameAr: 'ثاني أكسيد الكلور', unit: 'mg/L (ppm)', min: 0.2, max: 0.5, wi: 5 },//min was 0.1, max was 0.4
 
     { id: 12, name: 'Bromate', nameAr: 'البرومات', unit: 'µg/L (ppb)', min: 0, max: 10, wi: 5 },
 
@@ -198,15 +198,15 @@ export class SawqiUiComponent implements OnInit {
 
     { id: 14, name: 'Boron', nameAr: 'البورون', unit: 'mg/L (ppm)', min: 0, max: 2.4, wi: 5 },
 
-    { id: 15, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L (ppm)', min: 0, max: 105, wi: 5 },
+    { id: 15, name: 'Sodium', nameAr: 'الصوديوم', unit: 'mg/L (ppm)', min: 0, max: 50, wi: 5 },//max was 105
 
     { id: 16, name: 'Iron', nameAr: 'الحديد', unit: 'mg/L (ppm)', min: 0, max: 0.3, wi: 3 },
 
-    { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU', min: 0, max: 5.0, wi: 1 },
+    { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU', min: 0, max: 5, wi: 1 },
 
     { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm', min: 0, max: 700, wi: 1 },
 
-    { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L (ppm)', min: 0, max: 400, isLSIRequired: true, wi: 5 },
+    { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L (ppm)', min: 100, max: 200, isLSIRequired: true, wi: 5 },//min was 0, max was 400
 
     { id: 20, name: 'TOC', nameAr: 'الكربون العضوي الكلي', unit: 'mg/L (ppm)', min: 0, max: 1, wi: 5 },
 
