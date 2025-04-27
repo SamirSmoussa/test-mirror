@@ -1,0 +1,56 @@
+<div class="space-y-2">
+  <label class="block text-sm font-medium text-gray-700">
+    <span *ngIf="control.invalid && control.touched" class="text-red-500 mr-1"
+      >*</span
+    >
+    {{ label }}
+  </label>
+
+  <button
+    type="button"
+    (click)="triggerCamera()"
+    [disabled]="!hasCamera"
+    class="w-full flex items-center justify-center px-4 py-2 border rounded-md focus:outline-none transition"
+    [ngClass]="{
+      'bg-white border-gray-300 hover:bg-gray-50 text-gray-700': hasCamera,
+      'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed': !hasCamera
+    }"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-5 w-5 mr-2"
+      [ngClass]="hasCamera ? 'text-gray-600' : 'text-gray-400'"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    >
+      <path
+        d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-3.172a2 2 0 01-1.414-.586L9.586 2.586A2 2 0 008.172 2H4z"
+      />
+    </svg>
+    Take Photo
+  </button>
+
+  <input
+    #fileInput
+    type="file"
+    accept="image/*"
+    capture="environment"
+    class="hidden"
+    (change)="onFileSelected($event)"
+  />
+
+  <p *ngIf="!hasCamera && isBrowser" class="text-sm text-gray-500">
+    No camera found on this device.
+  </p>
+
+  <img
+    *ngIf="previewUrl"
+    [src]="previewUrl"
+    alt="Preview"
+    class="w-full h-auto rounded-md border border-gray-200 mt-2"
+  />
+
+  <p *ngIf="control.touched && control.invalid" class="text-sm text-red-500">
+    {{ label }} is required.
+  </p>
+</div>

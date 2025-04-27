@@ -1,0 +1,108 @@
+.camera-capture-container {
+    position: relative;
+    width: 100%;
+    
+    .camera-interface {
+      position: relative;
+      width: 100%;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      
+      video {
+        background-color: #000;
+        border-radius: 0.5rem;
+      }
+      
+      .capture-btn {
+        transition: transform 0.2s ease-in-out;
+        
+        &:active {
+          transform: scale(0.95);
+        }
+      }
+    }
+    
+    .start-camera-section {
+      button {
+        min-height: 180px;
+        
+        &:hover:not([disabled]) {
+          transform: translateY(-2px);
+        }
+        
+        &:active:not([disabled]) {
+          transform: translateY(0);
+        }
+        
+        &:disabled {
+          cursor: not-allowed;
+        }
+      }
+    }
+    
+    .captured-images-gallery {
+      img {
+        transition: transform 0.2s ease;
+      }
+      
+      .group:hover img {
+        transform: scale(1.02);
+      }
+    }
+  }
+  
+  // Fullscreen mode styles
+  .fullscreen-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    .camera-interface {
+      flex: 1;
+      max-height: 80vh;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 800px;
+      
+      video {
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+      }
+    }
+    
+    .fullscreen-controls {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      
+      .exit-fullscreen {
+        color: white;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 0.25rem;
+        padding: 0.5rem 1rem;
+        
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .camera-capture-container {
+      .camera-interface {
+        video {
+          height: auto;
+          max-height: 50vh;
+        }
+      }
+    }
+  }

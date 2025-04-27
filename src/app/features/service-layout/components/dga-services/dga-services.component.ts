@@ -1,22 +1,34 @@
-import { trigger, state, style, transition, animate } from "@angular/animations";
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
-import { Component, OnInit, Inject, PLATFORM_ID, Renderer2 } from "@angular/core";
-import { FormsModule, ReactiveFormsModule, FormBuilder } from "@angular/forms";
-import { Meta, Title } from "@angular/platform-browser";
-import { RouterModule } from "@angular/router";
-import { Router } from "@angular/router";
-import { environment } from "../../../../../environments/environment";
-import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaCardServiceComponent } from "../../../../_shared/dga-components/dga-card-service/dga-card-service.component";
-import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { SkeletonCardComponent } from "../../../../_shared/dga-components/skeleton-card/skeleton-card.component";
-import { EServicesService } from "../../../../core/services/EServices.service";
-import { UrlService } from "../../../../core/services/url.service";
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import {
+  Component,
+  OnInit,
+  Inject,
+  PLATFORM_ID,
+  Renderer2,
+} from '@angular/core';
+import { FormsModule, ReactiveFormsModule, FormBuilder } from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+import { environment } from '../../../../../environments/environment';
+import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaCardServiceComponent } from '../../../../_shared/dga-components/dga-card-service/dga-card-service.component';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { SkeletonCardComponent } from '../../../../_shared/dga-components/skeleton-card/skeleton-card.component';
+import { EServicesService } from '../../../../core/services/EServices.service';
+import { UrlService } from '../../../../core/services/url.service';
 
 @Component({
   selector: 'app-dga-services',
@@ -125,7 +137,8 @@ export class DgaServicesComponent implements OnInit {
       console.log('data', data);
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
-          item.category == 'License' || ['18', '21', '22', '23', '24'].includes(item.id)
+          item.category == 'License' ||
+          ['18', '21', '22', '23', '24'].includes(item.id)
         //18 --> Escalating Complaints Request
         //21 --> Water Bill Calculator
         //22 --> Complaints Inquiry
@@ -155,26 +168,30 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
-      if (environment.staging) { // Active only in staging
+      if (environment.staging) {
+        // Active only in staging
         this.filterdService.push(
           {
-
             id: '255',
             serviceTitle: 'Document Status Inquiry',
             serviceTitleAr: 'الاستعلام عن المعاملات',
-            serviceDescription: 'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
-            serviceDescriptionAr: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+            serviceDescription:
+              'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+            serviceDescriptionAr:
+              'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
             beneficiariesAr: ['الأفراد'],
             beneficiaries: ['Individual'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
-          }
-          , {
+          },
+          {
             id: '26',
             serviceTitle: 'Saudi Water Quality Index',
             serviceTitleAr: 'مؤشر جودة المياه السعودي',
-            serviceDescription: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-            serviceDescriptionAr: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+            serviceDescription:
+              'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+            serviceDescriptionAr:
+              'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
             beneficiariesAr: ['الأفراد'],
             beneficiaries: ['Individual'],
             icon: '../../assets/images/dga-icons/calc.svg',
@@ -192,8 +209,9 @@ export class DgaServicesComponent implements OnInit {
           //   icon: '../../assets/images/dga-icons/droplet.svg',
           //   slug: 'request-coop-training-program',
           // }
+
           // show it
-        )
+        );
       }
       this.filterdService.push(
         {
