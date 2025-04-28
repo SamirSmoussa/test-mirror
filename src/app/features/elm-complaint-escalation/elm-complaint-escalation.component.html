@@ -1,0 +1,240 @@
+<!-- Loading overlay -->
+<div *ngIf="showLoader">
+    <app-dga-loader></app-dga-loader>
+</div>
+
+<!-- Main Container -->
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+    [isBodyOverlapped]="true" [headerContent]="headerContent">
+
+    <section>
+        <!-- Main form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+            <!-- Basic Information Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+                <!-- First Name -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryFirstName'))"
+                    [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+                    [placeholder]="en == 'en' ? 'First Name' : 'الاسم الأول'" [isRequired]="true"
+                    (input)="onNameInputChange($event, 'beneficiaryFirstName')">
+                </app-text-input-modern-2>
+
+                <!-- Last Name -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryLastName'))"
+                    [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+                    [placeholder]="en == 'en' ? 'Last Name' : 'اسم العائلة'" [isRequired]="true"
+                    (input)="onNameInputChange($event, 'beneficiaryLastName')">
+                </app-text-input-modern-2>
+
+                <!-- National ID/Iqama -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+                    [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+                    [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true"
+                    [exactLength]="10" [isNumericOnly]="true"
+                    (input)="onNumberInputChange($event, 'beneficiaryIdentityNumber')"
+                    [customErrorMsg]="en === 'en' ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+                    [startsWith]="['1', '2']">
+                </app-text-input-modern-2>
+
+                <!-- Phone Number -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
+                    [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+                    [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
+                    [exactLength]="10" [isNumericOnly]="true"
+                    (input)="onNumberInputChange($event, 'beneficiaryMobileNumber')"
+                    [customErrorMsg]="en === 'en' ? 'Please enter a valid Saudi mobile number' : 'يرجى إدخال رقم جوال سعودي صحيح'">
+                </app-text-input-modern-2>
+
+                <!-- Province/Region -->
+                <app-dropdown-input formControlName="beneficiaryRegion" [label]="en == 'en' ? 'Region' : 'المنطقة '"
+                    [options]="provinces" [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة '"
+                    [isRequired]="true">
+                </app-dropdown-input>
+
+                <!-- City -->
+                <app-dropdown-input [ngClass]="form.get('beneficiaryRegion')?.value ? '' : 'hidden'"
+                    formControlName="beneficiaryCity" [label]="en == 'en' ? 'City' : 'المدينة'" [options]="cities"
+                    [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
+                </app-dropdown-input>
+            </div>
+
+            <hr class="lg:col-span-2" />
+
+            <!-- Complaint Information Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+                <!-- Related Authority (NWC) -->
+                <app-dropdown-input formControlName="relatedAuthorityName"
+                    [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'"
+                    [options]="[{value: '1', label: en == 'en' ? 'National Water Company' : 'شركة المياه الوطنية'}]"
+                    [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'"
+                    [isRequired]="true">
+                </app-dropdown-input>
+
+                <!-- Complaint Number -->
+                <app-text-input-modern-2 [type]="'numeric'"
+                    [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
+                    [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+                    [placeholder]="en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'" [isRequired]="true"
+                    [exactLength]="10" [customErrorMsg]="getCustomErrorMsg(null, 10)"
+                    (input)="onNumberInputChange($event, 'relatedAuthorityComplaintNumber')">
+                </app-text-input-modern-2>
+
+                <!-- Complaint Classification -->
+                <app-dropdown-input formControlName="classification"
+                    [label]="en == 'en' ? 'Complaint Type' : 'نوع الشكوى'" [options]="classificationOptions"
+                    [placeholder]="en == 'en' ? 'Select complaint type' : 'اختر نوع الشكوى'" [isRequired]="true">
+                </app-dropdown-input>
+
+                <!-- Classification-specific fields -->
+
+                <!-- Invoicing Complaints fields -->
+                <ng-container *ngIf="showInvoiceFields">
+                    <app-dropdown-input formControlName="invoicingComplaintsType"
+                        [label]="en == 'en' ? 'Invoicing Complaint Type' : 'نوع شكوى الفواتير'"
+                        [options]="invoicingTypeOptions" [placeholder]="en == 'en' ? 'Select type' : 'اختر النوع'"
+                        [isRequired]="true">
+                    </app-dropdown-input>
+
+                    <app-text-input-modern-2 [formControl]="$any(form.get('invoiceNumber'))"
+                        [label]="en == 'en' ? 'Invoice Number (Optional)' : 'رقم الفاتورة (اختياري)'"
+                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'">
+                    </app-text-input-modern-2>
+                </ng-container>
+
+                <!-- Tanker fields -->
+                <ng-container *ngIf="showTankerFields">
+                    <app-dropdown-input formControlName="tankerComplaintType"
+                        [label]="en == 'en' ? 'Tanker Complaint Type' : 'نوع شكوى الصهاريج'"
+                        [options]="tankerTypeOptions" [placeholder]="en == 'en' ? 'Select type' : 'اختر النوع'"
+                        [isRequired]="true">
+                    </app-dropdown-input>
+
+                    <app-text-input-modern-2 [formControl]="$any(form.get('tankerRequestNumber'))"
+                        [label]="en == 'en' ? 'Tanker Request Number' : 'رقم طلب الصهريج'"
+                        [placeholder]="en == 'en' ? 'Enter tanker request number' : 'أدخل رقم طلب الصهريج'"
+                        [isRequired]="true">
+                    </app-text-input-modern-2>
+                </ng-container>
+
+                <!-- Quality of Service fields -->
+                <ng-container *ngIf="showQualityOfServiceFields">
+                    <app-dropdown-input formControlName="qualityOfServiceType"
+                        [label]="en == 'en' ? 'Service Quality Issue' : 'مشكلة جودة الخدمة'"
+                        [options]="qualityOfServiceTypeOptions"
+                        [placeholder]="en == 'en' ? 'Select issue' : 'اختر المشكلة'" [isRequired]="true">
+                    </app-dropdown-input>
+
+                    <app-text-input-modern-2 [formControl]="$any(form.get('serviceQualityNote'))"
+                        [label]="en == 'en' ? 'Additional Notes (Optional)' : 'ملاحظات إضافية (اختياري)'"
+                        [placeholder]="en == 'en' ? 'Enter additional notes' : 'أدخل ملاحظات إضافية'">
+                    </app-text-input-modern-2>
+                </ng-container>
+
+                <!-- Violation fields -->
+                <ng-container *ngIf="showViolationFields">
+                    <app-text-input-modern-2 [formControl]="$any(form.get('violationReason'))"
+                        [label]="en == 'en' ? 'Violation Reason' : 'سبب المخالفة'"
+                        [placeholder]="en == 'en' ? 'Enter violation reason' : 'أدخل سبب المخالفة'" [isRequired]="true">
+                    </app-text-input-modern-2>
+
+                    <app-text-input-modern-2 [formControl]="$any(form.get('violationNumber'))"
+                        [label]="en == 'en' ? 'Violation Number' : 'رقم المخالفة'"
+                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true">
+                    </app-text-input-modern-2>
+                </ng-container>
+
+                <!-- Water Quality fields -->
+                <ng-container *ngIf="showWaterQualityFields">
+                    <app-dropdown-input formControlName="waterQualityType"
+                        [label]="en == 'en' ? 'Water Quality Issue' : 'مشكلة جودة المياه'"
+                        [options]="waterQualityTypeOptions" [placeholder]="en == 'en' ? 'Select issue' : 'اختر المشكلة'"
+                        [isRequired]="true">
+                    </app-dropdown-input>
+                </ng-container>
+
+                <!-- Water Source fields -->
+                <ng-container *ngIf="showWaterSourceFields">
+                    <app-dropdown-input formControlName="waterSourceType"
+                        [label]="en == 'en' ? 'Water Source Issue' : 'مشكلة مصدر المياه'"
+                        [options]="waterSourceTypeOptions" [placeholder]="en == 'en' ? 'Select issue' : 'اختر المشكلة'"
+                        [isRequired]="true">
+                    </app-dropdown-input>
+
+                    <app-dropdown-input formControlName="waterOutageType"
+                        [label]="en == 'en' ? 'Water Outage Type' : 'نوع انقطاع المياه'"
+                        [options]="waterOutageTypeOptions" [placeholder]="en == 'en' ? 'Select type' : 'اختر النوع'"
+                        [isRequired]="true">
+                    </app-dropdown-input>
+                </ng-container>
+
+                <!-- Info message for NWC -->
+                <div class="lg:col-span-2 mt-2 p-4 bg-[#f0f8ff] border-b-2 border-[#71a8f5] transition-colors">
+                    <div class="flex items-center gap-2 text-[#225dd4]">
+                        <i class="fas fa-info-circle"></i>
+                        <p class="text-sm">
+                            {{ en === 'en'
+                            ? 'If you don\'t have a reference number for your complaint, please visit the National Water
+                            Company\'s e-branch '
+                            : 'في حال عدم وجود رقم مرجعي للشكوى، يرجى التوجه إلى الفرع الإلكتروني للمياه الوطنية '
+                            }}
+                            <a href="https://ebranch.nwc.com.sa" target="_blank"
+                                class="text-[#225dd4] hover:text-[#253d6f] underline font-medium">
+                                {{ en === 'en' ? 'here' : 'هنا' }}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Complaint Title -->
+                <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('title'))"
+                    [label]="en == 'en' ? 'Complaint Subject' : 'عنوان الشكوى'"
+                    [placeholder]="en == 'en' ? 'Subject' : 'العنوان'" [isRequired]="true" [minLength]="5"
+                    [maxLength]="300"
+                    [customErrorMsg]="en == 'en' ? 'Subject must be between 5 and 300 characters' : 'يجب ان يكون العنوان بين 5 و 300 حرف'">
+                </app-text-input-modern-2>
+
+                <!-- Complaint Message -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('description'))" [type]="'textarea'"
+                    [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
+                    [placeholder]="en == 'en' ? 'Please describe your complaint in detail...' : 'يرجى وصف شكواك بالتفصيل...'"
+                    [description]="en == 'en' ? 'Please provide a detailed description of your complaint' : 'يرجى تقديم وصف مفصل للشكوى'"
+                    [isRequired]="true" [rows]="6"
+                    [customErrorMsg]="en == 'en' ? 'Description must be between 20 and 2000 characters' : 'يجب أن يكون الوصف بين 20 و 2000 حرف'"
+                    [maxLength]="2000" [minLength]="20">
+                </app-text-input-modern-2>
+
+                <!-- File Upload -->
+                <app-file-dropzone [control]="$any(form.get('attachment'))"
+                    [label]="en == 'en' ? 'Upload File (Optional)' : 'إرفاق ملف (اختياري)'"
+                    [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf']"
+                    [description]="en == 'en' ? 'Combine all your files in 1 PDF document (max 2MB).' : 'قم بدمج جميع ملفاتك في مستند PDF واحد (الحد الأقصى 2 ميجابايت).'"
+                    [isRequired]="false" (change)="onFileChange($event)">
+                </app-file-dropzone>
+            </div>
+
+            <hr class="lg:col-span-2" />
+
+            <!-- Agreement and Submit Section -->
+            <div class="mt-4">
+                <!-- Data Accuracy Agreement -->
+                <div class="flex flex-col gap-5 lg:col-span-2 mb-4">
+                    <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
+                        [ngModelOptions]="{ standalone: true }" [label]="en == 'en'
+                ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'"
+                        [isRequiredTrue]="false" [customErrorMessage]="en == 'en'
+                ? 'You must confirm that all data is accurate'
+                : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'">
+                    </app-checkbox-input>
+                </div>
+
+                <!-- Submit Button -->
+                <app-dga-button [type]="'submit'" [disabled]="form.invalid || !dataAccuracyChecked || isSubmitting"
+                    [title]="en === 'ar' ? 'تصعيد الشكوى' : 'Escalate Complaint'"
+                    [color]="'bg-[var(--dga-primary-btn-color)] text-nowrap hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+                </app-dga-button>
+            </div>
+        </form>
+    </section>
+</app-dga-page-container>

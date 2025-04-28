@@ -62,6 +62,7 @@ import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-wati
 import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
 import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
 import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
+import { ElmComplaintEscalationComponent } from './features/elm-complaint-escalation/elm-complaint-escalation.component';
 
 
 export const routes: Routes = [
@@ -164,6 +165,16 @@ export const routes: Routes = [
     path: 'services/request-service/escalate-complaints-v2',
     component: DgaComplaintV2Component,
   },
+  {
+    path: 'escalate-complaints',
+    redirectTo: '/services/request-service/escalate-complaints-v3',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/escalate-complaints-v3',
+    component: ElmComplaintEscalationComponent,
+  },
+
 
   // استعلام عن الشكوى v2
   {
@@ -282,7 +293,7 @@ export const routes: Routes = [
   { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
   { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
 
-  
+
   { path: 'license-request', component: LicenseServiceRequestComponent },
 
 

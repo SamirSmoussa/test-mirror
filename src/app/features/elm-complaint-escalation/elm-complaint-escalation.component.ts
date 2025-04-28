@@ -1,0 +1,640 @@
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { finalize, take } from 'rxjs';
+import { trigger, state, style, transition, animate } from '@angular/animations';
+import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
+import { ElmComplaintEscalationService, ComplaintClassification } from '../../_shared/_services/elm-complaint-escalation.service';
+import { NafathService } from '../../_shared/_services/nafath.service';
+import { SaudiCitiesService } from '../../_shared/_services/saudi-cities.service';
+import { SaudiCityApiService } from '../../_shared/_services/saudi-city-api.service';
+import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
+import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { UrlService } from '../../core/services/url.service';
+
+@Component({
+  selector: 'app-elm-complaint-escalation',
+  templateUrl: './elm-complaint-escalation.component.html',
+  styleUrls: ['./elm-complaint-escalation.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    TextInputModernComponent2,
+    DropdownInputComponent,
+    FileDropzoneComponent,
+    CheckboxInputComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    DgaButtonComponent,
+    DgaLoaderComponent
+  ],
+  animations: [
+    trigger('fadeAnimation', [
+      state('void', style({ opacity: 0 })),
+      state('*', style({ opacity: 1 })),
+      transition(':enter', [animate('.5s ease-in', style({ opacity: 1 }))]),
+      transition(':leave', [animate('.5s ease-out', style({ opacity: 0 }))]),
+    ]),
+  ],
+})
+export class ElmComplaintEscalationComponent implements OnInit {
+  en = $localize`:@@en:en`; // Current language
+  form: FormGroup;
+  isSubmitting = false;
+  showLoader = false;
+  dataAccuracyChecked = false;
+
+  // Classification-specific controls visibility
+  showInvoiceFields = false;
+  showTankerFields = false;
+  showQualityOfServiceFields = false;
+  showViolationFields = false;
+  showWaterQualityFields = false;
+  showWaterSourceFields = false;
+
+  // Location data
+  provinces: { value: string; label: string }[] = [];
+  cities: { value: string; label: string }[] = [];
+  previousProvinceCode?: string;
+
+  // Required field validation
+  minLength: number | null = null;
+  maxLength: number | null = null;
+  exactLength: number | null = null;
+
+  // UI Configuration
+  headerContent: ILocalizedItem = {
+    en: 'This platform allows all beneficiaries to escalate water and sewage complaints to service providers in case of dissatisfaction with the service.',
+    ar: 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.',
+  };
+
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Services', ar: 'الخدمات الإلكترونية' },
+      link: { path: '/services' },
+    },
+  ];
+
+  pageName: ILocalizedItem = {
+    en: 'ELM Complaint Escalation Service',
+    ar: 'خدمة تصعيد الشكوى عبر ELM',
+  };
+
+  // Classification dropdown options and transformed type options for templates
+  classificationOptions: { value: string; label: string }[] = [];
+  invoicingTypeOptions: { value: string; label: string }[] = [];
+  tankerTypeOptions: { value: string; label: string }[] = [];
+  qualityOfServiceTypeOptions: { value: string; label: string }[] = [];
+  waterQualityTypeOptions: { value: string; label: string }[] = [];
+  waterSourceTypeOptions: { value: string; label: string }[] = [];
+  waterOutageTypeOptions: { value: string; label: string }[] = [];
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private fb: FormBuilder,
+    private elmService: ElmComplaintEscalationService,
+    private saudiCitiesService: SaudiCitiesService,
+    private saudiCityApiService: SaudiCityApiService,
+    private sweetAlertService: SweetAlertService,
+    private nafathService: NafathService,
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService,
+    private router: Router
+  ) {
+    // Initialize form with default values
+    this.form = this.fb.group({
+      // Beneficiary Information
+      beneficiaryFirstName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      beneficiaryLastName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      beneficiaryIdentityNumber: ['', [Validators.required, Validators.pattern(/^[12]\d{9}$/)]],
+      beneficiaryMobileNumber: ['', [Validators.required, Validators.pattern(/^(05\d{8})$/)]],
+      beneficiaryRegion: ['', Validators.required],
+      beneficiaryCity: ['', Validators.required],
+
+      // Complaint Information
+      relatedAuthorityName: [1, Validators.required], // Default to NWC (1)
+      relatedAuthorityComplaintNumber: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
+      title: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(300)]],
+      description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(2000)]],
+
+      // Classification
+      classification: [ComplaintClassification.GeneralComplaint, Validators.required],
+
+      // Classification-specific fields (optional, added conditionally)
+      invoicingComplaintsType: [null],
+      invoiceNumber: [''],
+      qualityOfServiceType: [null],
+      serviceQualityNote: [''],
+      tankerComplaintType: [null],
+      tankerRequestNumber: [''],
+      violationReason: [''],
+      violationNumber: [''],
+      waterQualityType: [null],
+      waterSourceType: [null],
+      waterOutageType: [null],
+
+      // Optional Attachment
+      attachment: [null]
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadLocations();
+    this.setupProvinceChangeListener();
+    this.setupClassificationListener();
+    this.initializeDropdownOptions();
+    this.setMetaTags();
+  }
+
+  // Initialize all dropdown options
+  initializeDropdownOptions(): void {
+    // Classification dropdown options
+    this.classificationOptions = [
+      { value: ComplaintClassification.InvoicingComplaints.toString(), label: this.en === 'en' ? 'Invoicing Complaints' : 'شكاوى الفواتير' },
+      { value: ComplaintClassification.Tanker.toString(), label: this.en === 'en' ? 'Tanker' : 'الصهاريج' },
+      { value: ComplaintClassification.GeneralComplaint.toString(), label: this.en === 'en' ? 'General Complaint' : 'شكوى عامة' },
+      { value: ComplaintClassification.QualityOfService.toString(), label: this.en === 'en' ? 'Quality of Service' : 'جودة الخدمة' },
+      { value: ComplaintClassification.Violation.toString(), label: this.en === 'en' ? 'Violation' : 'مخالفة' },
+      { value: ComplaintClassification.WaterQuality.toString(), label: this.en === 'en' ? 'Water Quality' : 'جودة المياه' },
+      { value: ComplaintClassification.WaterSource.toString(), label: this.en === 'en' ? 'Water Source' : 'مصدر المياه' }
+    ];
+
+    // Transform service arrays into options for dropdowns
+    this.invoicingTypeOptions = this.elmService.invoicingTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+
+    this.tankerTypeOptions = this.elmService.tankerTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+
+    this.qualityOfServiceTypeOptions = this.elmService.qualityOfServiceTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+
+    this.waterQualityTypeOptions = this.elmService.waterQualityTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+
+    this.waterSourceTypeOptions = this.elmService.waterSourceTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+
+    this.waterOutageTypeOptions = this.elmService.waterOutageTypes.map(t => ({
+      value: t.id.toString(),
+      label: t.title[this.en]
+    }));
+  }
+
+  // Load regions and cities
+  loadLocations(): void {
+    // Load provinces
+    this.saudiCityApiService.getProvincesForDropdown().subscribe(
+      provinces => {
+        this.provinces = provinces;
+      },
+      error => {
+        console.error('Error loading provinces:', error);
+        // Fallback to local service
+        const allProvinces = this.saudiCitiesService.getProvinces();
+        this.provinces = allProvinces.map((province) => ({
+          value: province.code,
+          label: this.en === 'en' ? province.nameEn : province.nameAr,
+        }));
+      }
+    );
+
+    // Load all cities
+    this.saudiCityApiService.getCitiesForDropdown().subscribe(
+      cities => {
+        this.cities = cities;
+      },
+      error => {
+        console.error('Error loading cities:', error);
+        // Fallback to local service
+        const allCities = this.saudiCitiesService.getAllCities();
+        this.cities = allCities.map((city) => ({
+          value: city.code,
+          label: this.en === 'en' ? city.nameEn : city.nameAr,
+        }));
+      }
+    );
+  }
+
+  // Update city dropdown when province changes
+  setupProvinceChangeListener(): void {
+    this.form.get('beneficiaryRegion')?.valueChanges.subscribe((provinceCode) => {
+      if (provinceCode !== this.previousProvinceCode) {
+        this.updateCities(provinceCode);
+        this.previousProvinceCode = provinceCode;
+      }
+    });
+  }
+
+  // Show/hide fields based on classification
+  setupClassificationListener(): void {
+    this.form.get('classification')?.valueChanges.subscribe((classification) => {
+      this.resetClassificationFields();
+      this.updateValidators(classification);
+
+      // Show relevant fields based on classification
+      switch (Number(classification)) {
+        case ComplaintClassification.InvoicingComplaints:
+          this.showInvoiceFields = true;
+          break;
+        case ComplaintClassification.Tanker:
+          this.showTankerFields = true;
+          break;
+        case ComplaintClassification.QualityOfService:
+          this.showQualityOfServiceFields = true;
+          break;
+        case ComplaintClassification.Violation:
+          this.showViolationFields = true;
+          break;
+        case ComplaintClassification.WaterQuality:
+          this.showWaterQualityFields = true;
+          break;
+        case ComplaintClassification.WaterSource:
+          this.showWaterSourceFields = true;
+          break;
+      }
+    });
+  }
+
+  // Update cities dropdown based on selected province
+  updateCities(provinceCode: string): void {
+    this.form.get('beneficiaryCity')?.setValue('');
+
+    this.saudiCityApiService.getCitiesForDropdown(provinceCode).subscribe(
+      cities => {
+        this.cities = cities;
+      },
+      error => {
+        console.error('Error loading cities for province:', error);
+        // Fallback to local service
+        const citiesInProvince = this.saudiCitiesService.getCitiesByProvince(provinceCode);
+        this.cities = citiesInProvince.map((city) => ({
+          value: city.code,
+          label: this.en === 'en' ? city.nameEn : city.nameAr,
+        }));
+      }
+    );
+  }
+
+  // Reset classification-specific fields
+  resetClassificationFields(): void {
+    this.showInvoiceFields = false;
+    this.showTankerFields = false;
+    this.showQualityOfServiceFields = false;
+    this.showViolationFields = false;
+    this.showWaterQualityFields = false;
+    this.showWaterSourceFields = false;
+
+    // Reset form values
+    this.form.patchValue({
+      invoicingComplaintsType: null,
+      invoiceNumber: '',
+      qualityOfServiceType: null,
+      serviceQualityNote: '',
+      tankerComplaintType: null,
+      tankerRequestNumber: '',
+      violationReason: '',
+      violationNumber: '',
+      waterQualityType: null,
+      waterSourceType: null,
+      waterOutageType: null
+    });
+  }
+
+  // Set validators based on classification
+  updateValidators(classification: number): void {
+    // Remove all validators from classification-specific fields
+    Object.keys(this.form.controls).forEach(key => {
+      if (['invoicingComplaintsType', 'invoiceNumber', 'qualityOfServiceType',
+        'serviceQualityNote', 'tankerComplaintType', 'tankerRequestNumber',
+        'violationReason', 'violationNumber', 'waterQualityType',
+        'waterSourceType', 'waterOutageType'].includes(key)) {
+        this.form.get(key)?.clearValidators();
+        this.form.get(key)?.updateValueAndValidity();
+      }
+    });
+
+    // Add validators based on classification
+    switch (Number(classification)) {
+      case ComplaintClassification.InvoicingComplaints:
+        this.form.get('invoicingComplaintsType')?.setValidators([Validators.required]);
+        break;
+      case ComplaintClassification.Tanker:
+        this.form.get('tankerComplaintType')?.setValidators([Validators.required]);
+        this.form.get('tankerRequestNumber')?.setValidators([Validators.required]);
+        break;
+      case ComplaintClassification.QualityOfService:
+        this.form.get('qualityOfServiceType')?.setValidators([Validators.required]);
+        break;
+      case ComplaintClassification.Violation:
+        this.form.get('violationReason')?.setValidators([Validators.required]);
+        this.form.get('violationNumber')?.setValidators([Validators.required]);
+        break;
+      case ComplaintClassification.WaterQuality:
+        this.form.get('waterQualityType')?.setValidators([Validators.required]);
+        break;
+      case ComplaintClassification.WaterSource:
+        this.form.get('waterSourceType')?.setValidators([Validators.required]);
+        this.form.get('waterOutageType')?.setValidators([Validators.required]);
+        break;
+    }
+
+    // Update validity
+    Object.keys(this.form.controls).forEach(key => {
+      if (['invoicingComplaintsType', 'invoiceNumber', 'qualityOfServiceType',
+        'serviceQualityNote', 'tankerComplaintType', 'tankerRequestNumber',
+        'violationReason', 'violationNumber', 'waterQualityType',
+        'waterSourceType', 'waterOutageType'].includes(key)) {
+        this.form.get(key)?.updateValueAndValidity();
+      }
+    });
+  }
+
+  // Handle form submission
+  async onSubmit(): Promise<void> {
+    if (this.form.invalid || !this.dataAccuracyChecked) {
+      this.markFormGroupTouched(this.form);
+      return;
+    }
+
+    this.showLoader = true;
+    this.isSubmitting = true;
+
+    try {
+      // Format the request
+      const formValues = this.form.value;
+
+      // Format mobile number
+      formValues.beneficiaryMobileNumber = this.elmService.formatMobileNumber(formValues.beneficiaryMobileNumber);
+
+      // Check if complaint already exists
+      this.elmService.checkComplaintExists(formValues.relatedAuthorityComplaintNumber)
+        .pipe(
+          finalize(() => {
+            // Only hide loader if we're not proceeding
+          })
+        )
+        .subscribe({
+          next: (exists) => {
+            if (exists) {
+              this.showLoader = false;
+              this.isSubmitting = false;
+              this.sweetAlertService.warning(
+                this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
+                this.en === 'en'
+                  ? `A Complaint with number #${formValues.relatedAuthorityComplaintNumber} has already been escalated.`
+                  : `تم تصعيد شكوى رقم ${formValues.relatedAuthorityComplaintNumber}# مسبقاً.`,
+                this.en === 'en' ? 'OK' : 'موافق'
+              );
+              return;
+            }
+
+            // Proceed with Nafath authentication
+            this.proceedWithNafathAuthentication(formValues);
+          },
+          error: (error) => {
+            this.showLoader = false;
+            this.isSubmitting = false;
+            this.handleError(error);
+          }
+        });
+    } catch (error: any) {
+      this.showLoader = false;
+      this.isSubmitting = false;
+      this.handleError(error);
+    }
+  }
+
+  // Process Nafath authentication
+  private proceedWithNafathAuthentication(formValues: any): void {
+    this.nafathService
+      .startNafathAuthentication(formValues.beneficiaryIdentityNumber)
+      .pipe(take(1))
+      .subscribe({
+        next: (status) => {
+          switch (status) {
+            case 'COMPLETED':
+              // Proceed with submission after successful authentication
+              this.submitEscalation(formValues);
+              break;
+            case 'CANCELLED':
+              this.showLoader = false;
+              this.isSubmitting = false;
+              this.nafathService.showAuthenticationError(status);
+              break;
+            case 'EXPIRED':
+            case 'NOTFOUND':
+            case 'ERROR':
+              this.showLoader = false;
+              this.isSubmitting = false;
+              this.nafathService.showAuthenticationError(status);
+              break;
+            default:
+              this.showLoader = false;
+              this.isSubmitting = false;
+              break;
+          }
+        },
+        error: (error) => {
+          this.showLoader = false;
+          this.isSubmitting = false;
+          this.handleError(error);
+        },
+      });
+  }
+
+  // Submit the escalation to the backend
+  private submitEscalation(formValues: any): void {
+    this.elmService.escalateComplaint(formValues)
+      .pipe(
+        finalize(() => {
+          this.showLoader = false;
+          this.isSubmitting = false;
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.sweetAlertService.successWithRating(
+              this.en == 'en'
+                ? 'Complaint Escalated Successfully'
+                : 'تم تصعيد الشكوى بنجاح',
+              this.en == 'en'
+                ? `Your complaint has been escalated successfully. Reference number: ${response.crmTicketNumber}`
+                : `تم تصعيد الشكوى بنجاح. رقم المرجع: ${response.crmTicketNumber}`
+            );
+            this.resetForm();
+            this.router.navigate(['/services']);
+          } else {
+            this.sweetAlertService.error(
+              this.en === 'en' ? 'Error' : 'خطأ',
+              response.message,
+              this.en === 'en' ? 'OK' : 'موافق'
+            );
+          }
+        },
+        error: (error) => {
+          this.handleError(error);
+        }
+      });
+  }
+
+  // Handle file upload event
+  onFileChange(event: any): void {
+    if (event.addedFiles && event.addedFiles.length > 0) {
+      const file = event.addedFiles[0];
+      this.form.patchValue({
+        attachment: file
+      });
+      this.form.get('attachment')?.updateValueAndValidity();
+    }
+  }
+
+  // Input sanitization for names (letters and spaces only)
+  onNameInputChange(event: any, controlName: string): void {
+    const input = event.target as HTMLInputElement;
+    const sanitized = input.value.replace(/[^a-zA-Z\s\u0600-\u06FF'-]/g, '');
+    if (sanitized !== input.value) {
+      input.value = sanitized;
+      this.form.get(controlName)?.setValue(sanitized);
+    }
+  }
+
+  // Input sanitization for numeric fields
+  onNumberInputChange(event: any, controlName: string): void {
+    const input = event.target as HTMLInputElement;
+    const sanitized = input.value.replace(/[^0-9]/g, '');
+    if (sanitized !== input.value) {
+      input.value = sanitized;
+      this.form.get(controlName)?.setValue(sanitized);
+    }
+  }
+
+  // Set meta tags for SEO
+  private setMetaTags(): void {
+    const title = this.en === 'en'
+      ? 'SWA | ELM Complaint Escalation Service'
+      : 'الهيئة السعودية للمياه | خدمة تصعيد الشكوى عبر ELM';
+
+    const description = this.en === 'en'
+      ? 'Escalate your water and sewage complaints to service providers through the ELM complaint escalation service.'
+      : 'تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة من خلال خدمة تصعيد الشكوى عبر ELM.';
+
+    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    this.titleService.setTitle(title);
+
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    this.metaService.updateTag({
+      name: 'keywords',
+      content: this.en === 'en'
+        ? 'Saudi Water Authority, SWA, Complaint, Escalation, ELM'
+        : 'الهيئة السعودية للمياه, تصعيد شكوى, ELM'
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Open Graph tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Twitter card tags
+    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({ name: 'twitter:description', content: description });
+    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
+  }
+
+  // Reset form to initial state
+  resetForm(): void {
+    this.form.reset();
+    this.dataAccuracyChecked = false;
+    this.form.patchValue({
+      relatedAuthorityName: 1,
+      classification: ComplaintClassification.GeneralComplaint
+    });
+
+    // Reset classification-specific fields
+    this.resetClassificationFields();
+  }
+
+  // Mark all form fields as touched to show validation
+  markFormGroupTouched(formGroup: FormGroup): void {
+    Object.keys(formGroup.controls).forEach(key => {
+      const control = formGroup.get(key);
+      control?.markAsTouched();
+      if (control instanceof FormGroup) {
+        this.markFormGroupTouched(control);
+      }
+    });
+  }
+
+  // Error handling
+  private handleError(error: any): void {
+    let errorMessage = this.en === 'en'
+      ? 'An error occurred while processing your request. Please try again later.'
+      : 'حدث خطأ أثناء معالجة طلبك. يرجى المحاولة مرة أخرى لاحقًا.';
+
+    if (typeof error === 'string') {
+      errorMessage = error;
+    } else if (error.message) {
+      errorMessage = error.message;
+    }
+
+    this.sweetAlertService.error(
+      this.en === 'en' ? 'Error' : 'خطأ',
+      errorMessage,
+      this.en === 'en' ? 'OK' : 'موافق'
+    );
+  }
+
+  // Custom error message for complaint number validation
+  getCustomErrorMsg(minLength: number | null, maxLength: number | null): string {
+    if (maxLength && !minLength) {
+      return this.en === 'ar'
+        ? ` الرقم يجب ان يكون من ${maxLength} خانات`
+        : `The number must be ${maxLength} digits`;
+    } else if (minLength && maxLength) {
+      return this.en === 'ar'
+        ? `الرقم يجب ان يكون من ${minLength} إلى ${maxLength} خانة`
+        : `The number must be between ${minLength} and ${maxLength} digits`;
+    }
+    return '';
+  }
+
+  // Navigation helper
+  navigateTo(link: ILink): void {
+    this.router.navigate([link.path], { fragment: link.fragment });
+  }
+}
