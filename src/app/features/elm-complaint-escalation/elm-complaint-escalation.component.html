@@ -80,6 +80,24 @@
                     (input)="onNumberInputChange($event, 'relatedAuthorityComplaintNumber')">
                 </app-text-input-modern-2>
 
+                <!-- Info message for NWC -->
+                <div class="lg:col-span-2 mt-2 p-4 bg-[#f0f8ff] border-b-2 border-[#71a8f5] transition-colors">
+                    <div class="flex items-center gap-2 text-[#225dd4]">
+                        <i class="fas fa-info-circle"></i>
+                        <p class="text-sm">
+                            {{ en === 'en'
+                            ? 'If you don\'t have a reference number for your complaint, please visit the National Water
+                            Company\'s e-branch '
+                            : 'في حال عدم وجود رقم مرجعي للشكوى، يرجى التوجه إلى الفرع الإلكتروني للمياه الوطنية '
+                            }}
+                            <a href="https://ebranch.nwc.com.sa" target="_blank"
+                                class="text-[#225dd4] hover:text-[#253d6f] underline font-medium">
+                                {{ en === 'en' ? 'here' : 'هنا' }}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
                 <!-- Complaint Classification -->
                 <app-dropdown-input formControlName="classification"
                     [label]="en == 'en' ? 'Complaint Type' : 'نوع الشكوى'" [options]="classificationOptions"
@@ -98,7 +116,7 @@
 
                     <app-text-input-modern-2 [formControl]="$any(form.get('invoiceNumber'))"
                         [label]="en == 'en' ? 'Invoice Number (Optional)' : 'رقم الفاتورة (اختياري)'"
-                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'">
+                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'" [maxLength]="15">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -113,7 +131,7 @@
                     <app-text-input-modern-2 [formControl]="$any(form.get('tankerRequestNumber'))"
                         [label]="en == 'en' ? 'Tanker Request Number' : 'رقم طلب الصهريج'"
                         [placeholder]="en == 'en' ? 'Enter tanker request number' : 'أدخل رقم طلب الصهريج'"
-                        [isRequired]="true">
+                        [isRequired]="true" [maxLength]="15">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -125,9 +143,11 @@
                         [placeholder]="en == 'en' ? 'Select issue' : 'اختر المشكلة'" [isRequired]="true">
                     </app-dropdown-input>
 
-                    <app-text-input-modern-2 [formControl]="$any(form.get('serviceQualityNote'))"
-                        [label]="en == 'en' ? 'Additional Notes (Optional)' : 'ملاحظات إضافية (اختياري)'"
-                        [placeholder]="en == 'en' ? 'Enter additional notes' : 'أدخل ملاحظات إضافية'">
+                    <app-text-input-modern-2 *ngIf="isQualityOfServiceOther"
+                        [formControl]="$any(form.get('serviceQualityNote'))"
+                        [label]="en == 'en' ? 'Service Quality Note' : 'ملاحظات حول جودة الخدمة'"
+                        [placeholder]="en == 'en' ? 'Enter details about service quality issue' : 'أدخل تفاصيل حول مشكلة جودة الخدمة'"
+                        [isRequired]="true">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -140,7 +160,8 @@
 
                     <app-text-input-modern-2 [formControl]="$any(form.get('violationNumber'))"
                         [label]="en == 'en' ? 'Violation Number' : 'رقم المخالفة'"
-                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true">
+                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true"
+                        [maxLength]="15">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -168,34 +189,8 @@
                     </app-dropdown-input>
                 </ng-container>
 
-                <!-- Info message for NWC -->
-                <div class="lg:col-span-2 mt-2 p-4 bg-[#f0f8ff] border-b-2 border-[#71a8f5] transition-colors">
-                    <div class="flex items-center gap-2 text-[#225dd4]">
-                        <i class="fas fa-info-circle"></i>
-                        <p class="text-sm">
-                            {{ en === 'en'
-                            ? 'If you don\'t have a reference number for your complaint, please visit the National Water
-                            Company\'s e-branch '
-                            : 'في حال عدم وجود رقم مرجعي للشكوى، يرجى التوجه إلى الفرع الإلكتروني للمياه الوطنية '
-                            }}
-                            <a href="https://ebranch.nwc.com.sa" target="_blank"
-                                class="text-[#225dd4] hover:text-[#253d6f] underline font-medium">
-                                {{ en === 'en' ? 'here' : 'هنا' }}
-                            </a>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Complaint Title -->
-                <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('title'))"
-                    [label]="en == 'en' ? 'Complaint Subject' : 'عنوان الشكوى'"
-                    [placeholder]="en == 'en' ? 'Subject' : 'العنوان'" [isRequired]="true" [minLength]="5"
-                    [maxLength]="300"
-                    [customErrorMsg]="en == 'en' ? 'Subject must be between 5 and 300 characters' : 'يجب ان يكون العنوان بين 5 و 300 حرف'">
-                </app-text-input-modern-2>
-
-                <!-- Complaint Message -->
-                <app-text-input-modern-2 [formControl]="$any(form.get('description'))" [type]="'textarea'"
+                <!-- Complaint Description -->
+                <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('description'))" [type]="'textarea'"
                     [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
                     [placeholder]="en == 'en' ? 'Please describe your complaint in detail...' : 'يرجى وصف شكواك بالتفصيل...'"
                     [description]="en == 'en' ? 'Please provide a detailed description of your complaint' : 'يرجى تقديم وصف مفصل للشكوى'"

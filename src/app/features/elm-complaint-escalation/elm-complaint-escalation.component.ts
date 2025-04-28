@@ -5,21 +5,20 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { finalize, take } from 'rxjs';
 import { trigger, state, style, transition, animate } from '@angular/animations';
+import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
 import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
-import { ElmComplaintEscalationService, ComplaintClassification } from '../../_shared/_services/elm-complaint-escalation.service';
+import { ElmComplaintEscalationService, ComplaintClassification, ELMComplaintEscalationRequest } from '../../_shared/_services/elm-complaint-escalation.service';
 import { NafathService } from '../../_shared/_services/nafath.service';
-import { SaudiCitiesService } from '../../_shared/_services/saudi-cities.service';
-import { SaudiCityApiService } from '../../_shared/_services/saudi-city-api.service';
 import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
 import { IPreviousRoutes, ILink } from '../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
-import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { UrlService } from '../../core/services/url.service';
+
 
 @Component({
   selector: 'app-elm-complaint-escalation',
@@ -63,6 +62,9 @@ export class ElmComplaintEscalationComponent implements OnInit {
   showWaterQualityFields = false;
   showWaterSourceFields = false;
 
+  // Quality of service type selection for conditional fields
+  isQualityOfServiceOther = false;
+
   // Location data
   provinces: { value: string; label: string }[] = [];
   cities: { value: string; label: string }[] = [];
@@ -92,7 +94,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
     ar: 'خدمة تصعيد الشكوى عبر ELM',
   };
 
-  // Classification dropdown options and transformed type options for templates
+  // Dropdown options
   classificationOptions: { value: string; label: string }[] = [];
   invoicingTypeOptions: { value: string; label: string }[] = [];
   tankerTypeOptions: { value: string; label: string }[] = [];
@@ -105,8 +107,6 @@ export class ElmComplaintEscalationComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
     private elmService: ElmComplaintEscalationService,
-    private saudiCitiesService: SaudiCitiesService,
-    private saudiCityApiService: SaudiCityApiService,
     private sweetAlertService: SweetAlertService,
     private nafathService: NafathService,
     private metaService: Meta,
@@ -127,11 +127,10 @@ export class ElmComplaintEscalationComponent implements OnInit {
       // Complaint Information
       relatedAuthorityName: [1, Validators.required], // Default to NWC (1)
       relatedAuthorityComplaintNumber: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
-      title: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(300)]],
       description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(2000)]],
 
       // Classification
-      classification: [ComplaintClassification.GeneralComplaint, Validators.required],
+      classification: [ComplaintClassification.GeneralComplaint.toString(), Validators.required],
 
       // Classification-specific fields (optional, added conditionally)
       invoicingComplaintsType: [null],
@@ -156,6 +155,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
     this.setupProvinceChangeListener();
     this.setupClassificationListener();
     this.initializeDropdownOptions();
+    this.setupQualityOfServiceListener();
     this.setMetaTags();
   }
 
@@ -163,13 +163,13 @@ export class ElmComplaintEscalationComponent implements OnInit {
   initializeDropdownOptions(): void {
     // Classification dropdown options
     this.classificationOptions = [
-      { value: ComplaintClassification.InvoicingComplaints.toString(), label: this.en === 'en' ? 'Invoicing Complaints' : 'شكاوى الفواتير' },
-      { value: ComplaintClassification.Tanker.toString(), label: this.en === 'en' ? 'Tanker' : 'الصهاريج' },
+      { value: ComplaintClassification.InvoicingComplaints.toString(), label: this.en === 'en' ? 'Invoicing Complaints' : 'الفوترة' },
+      { value: ComplaintClassification.Tanker.toString(), label: this.en === 'en' ? 'Tanker' : 'محطة ناقلة' },
       { value: ComplaintClassification.GeneralComplaint.toString(), label: this.en === 'en' ? 'General Complaint' : 'شكوى عامة' },
-      { value: ComplaintClassification.QualityOfService.toString(), label: this.en === 'en' ? 'Quality of Service' : 'جودة الخدمة' },
+      { value: ComplaintClassification.QualityOfService.toString(), label: this.en === 'en' ? 'Quality of Service' : 'جودة خدمة' },
       { value: ComplaintClassification.Violation.toString(), label: this.en === 'en' ? 'Violation' : 'مخالفة' },
-      { value: ComplaintClassification.WaterQuality.toString(), label: this.en === 'en' ? 'Water Quality' : 'جودة المياه' },
-      { value: ComplaintClassification.WaterSource.toString(), label: this.en === 'en' ? 'Water Source' : 'مصدر المياه' }
+      { value: ComplaintClassification.WaterQuality.toString(), label: this.en === 'en' ? 'Water Quality' : 'جودة مياه' },
+      { value: ComplaintClassification.WaterSource.toString(), label: this.en === 'en' ? 'Water Source' : 'مصدر مياه' }
     ];
 
     // Transform service arrays into options for dropdowns
@@ -206,37 +206,11 @@ export class ElmComplaintEscalationComponent implements OnInit {
 
   // Load regions and cities
   loadLocations(): void {
-    // Load provinces
-    this.saudiCityApiService.getProvincesForDropdown().subscribe(
-      provinces => {
-        this.provinces = provinces;
-      },
-      error => {
-        console.error('Error loading provinces:', error);
-        // Fallback to local service
-        const allProvinces = this.saudiCitiesService.getProvinces();
-        this.provinces = allProvinces.map((province) => ({
-          value: province.code,
-          label: this.en === 'en' ? province.nameEn : province.nameAr,
-        }));
-      }
-    );
+    // Load regions
+    this.provinces = this.elmService.getRegionsForDropdown(this.en);
 
     // Load all cities
-    this.saudiCityApiService.getCitiesForDropdown().subscribe(
-      cities => {
-        this.cities = cities;
-      },
-      error => {
-        console.error('Error loading cities:', error);
-        // Fallback to local service
-        const allCities = this.saudiCitiesService.getAllCities();
-        this.cities = allCities.map((city) => ({
-          value: city.code,
-          label: this.en === 'en' ? city.nameEn : city.nameAr,
-        }));
-      }
-    );
+    this.cities = this.elmService.getAllCitiesForDropdown(this.en);
   }
 
   // Update city dropdown when province changes
@@ -253,7 +227,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
   setupClassificationListener(): void {
     this.form.get('classification')?.valueChanges.subscribe((classification) => {
       this.resetClassificationFields();
-      this.updateValidators(classification);
+      this.updateValidators(Number(classification));
 
       // Show relevant fields based on classification
       switch (Number(classification)) {
@@ -279,24 +253,26 @@ export class ElmComplaintEscalationComponent implements OnInit {
     });
   }
 
+  // Monitor quality of service type for conditional fields
+  setupQualityOfServiceListener(): void {
+    this.form.get('qualityOfServiceType')?.valueChanges.subscribe((type) => {
+      this.isQualityOfServiceOther = Number(type) === 3;
+
+      // Add or remove validators for serviceQualityNote based on selection
+      const serviceQualityNoteControl = this.form.get('serviceQualityNote');
+      if (this.isQualityOfServiceOther) {
+        serviceQualityNoteControl?.setValidators([Validators.required, Validators.minLength(5)]);
+      } else {
+        serviceQualityNoteControl?.clearValidators();
+      }
+      serviceQualityNoteControl?.updateValueAndValidity();
+    });
+  }
+
   // Update cities dropdown based on selected province
   updateCities(provinceCode: string): void {
     this.form.get('beneficiaryCity')?.setValue('');
-
-    this.saudiCityApiService.getCitiesForDropdown(provinceCode).subscribe(
-      cities => {
-        this.cities = cities;
-      },
-      error => {
-        console.error('Error loading cities for province:', error);
-        // Fallback to local service
-        const citiesInProvince = this.saudiCitiesService.getCitiesByProvince(provinceCode);
-        this.cities = citiesInProvince.map((city) => ({
-          value: city.code,
-          label: this.en === 'en' ? city.nameEn : city.nameAr,
-        }));
-      }
-    );
+    this.cities = this.elmService.getCitiesByRegion(provinceCode, this.en);
   }
 
   // Reset classification-specific fields
@@ -307,6 +283,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
     this.showViolationFields = false;
     this.showWaterQualityFields = false;
     this.showWaterSourceFields = false;
+    this.isQualityOfServiceOther = false;
 
     // Reset form values
     this.form.patchValue({
@@ -338,20 +315,21 @@ export class ElmComplaintEscalationComponent implements OnInit {
     });
 
     // Add validators based on classification
-    switch (Number(classification)) {
+    switch (classification) {
       case ComplaintClassification.InvoicingComplaints:
         this.form.get('invoicingComplaintsType')?.setValidators([Validators.required]);
+        this.form.get('invoiceNumber')?.setValidators([Validators.maxLength(15)]);
         break;
       case ComplaintClassification.Tanker:
         this.form.get('tankerComplaintType')?.setValidators([Validators.required]);
-        this.form.get('tankerRequestNumber')?.setValidators([Validators.required]);
+        this.form.get('tankerRequestNumber')?.setValidators([Validators.required, Validators.maxLength(15)]);
         break;
       case ComplaintClassification.QualityOfService:
         this.form.get('qualityOfServiceType')?.setValidators([Validators.required]);
         break;
       case ComplaintClassification.Violation:
         this.form.get('violationReason')?.setValidators([Validators.required]);
-        this.form.get('violationNumber')?.setValidators([Validators.required]);
+        this.form.get('violationNumber')?.setValidators([Validators.required, Validators.maxLength(15)]);
         break;
       case ComplaintClassification.WaterQuality:
         this.form.get('waterQualityType')?.setValidators([Validators.required]);
@@ -468,7 +446,36 @@ export class ElmComplaintEscalationComponent implements OnInit {
 
   // Submit the escalation to the backend
   private submitEscalation(formValues: any): void {
-    this.elmService.escalateComplaint(formValues)
+    const request: ELMComplaintEscalationRequest = {
+      ...formValues,
+      classification: Number(formValues.classification)
+    };
+
+    if (formValues.invoicingComplaintsType) {
+      request.invoicingComplaintsType = Number(formValues.invoicingComplaintsType);
+    }
+
+    if (formValues.qualityOfServiceType) {
+      request.qualityOfServiceType = Number(formValues.qualityOfServiceType);
+    }
+
+    if (formValues.tankerComplaintType) {
+      request.tankerComplaintType = Number(formValues.tankerComplaintType);
+    }
+
+    if (formValues.waterQualityType) {
+      request.waterQualityType = Number(formValues.waterQualityType);
+    }
+
+    if (formValues.waterSourceType) {
+      request.waterSourceType = Number(formValues.waterSourceType);
+    }
+
+    if (formValues.waterOutageType) {
+      request.waterOutageType = Number(formValues.waterOutageType);
+    }
+
+    this.elmService.escalateComplaint(request)
       .pipe(
         finalize(() => {
           this.showLoader = false;
@@ -582,7 +589,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
     this.dataAccuracyChecked = false;
     this.form.patchValue({
       relatedAuthorityName: 1,
-      classification: ComplaintClassification.GeneralComplaint
+      classification: ComplaintClassification.GeneralComplaint.toString()
     });
 
     // Reset classification-specific fields
@@ -635,6 +642,10 @@ export class ElmComplaintEscalationComponent implements OnInit {
 
   // Navigation helper
   navigateTo(link: ILink): void {
-    this.router.navigate([link.path], { fragment: link.fragment });
+    if (link.fragment) {
+      this.router.navigate([link.path], { fragment: link.fragment });
+    } else {
+      this.router.navigate([link.path]);
+    }
   }
 }
