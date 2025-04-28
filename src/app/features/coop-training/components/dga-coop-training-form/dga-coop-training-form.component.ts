@@ -733,8 +733,8 @@ export class DgaCoopTrainingFormComponent {
                 this.showLogo = false;
               },
               error: (error) => {
-                this.errorAlert(error?.errors);
-                this.showLogo = false;
+                // In your component or service
+                this.errorAlert(error, this.sweetAlertService, this.en); this.showLogo = false;
               }
             });
 
@@ -803,43 +803,80 @@ export class DgaCoopTrainingFormComponent {
     // this.router.navigate(['/confirmation']);
   }
 
-  errorAlert(error: any) {
-
+  /**
+ * Unified error handler that processes various error response structures
+ * and displays appropriate alerts using SweetAlert
+ *
+ * @param error The error object from HTTP response
+ * @param sweetAlertService The sweet alert service instance
+ * @param en The current language code ('en' or 'ar')
+ */
+  errorAlert(error: any, sweetAlertService: any, en: string = 'en') {
     try {
-      // Handle the specific structure {error: {field: [messages]}}
-      if (error) {
-        const errorFields = error;
+      // Array to collect all error messages
+      const allErrorMessages: string[] = [];
 
-        // Loop through each field in the error object
-        for (const field in errorFields) {
-          if (Object.prototype.hasOwnProperty.call(errorFields, field)) {
-            const fieldErrors = errorFields[field];
+      // Process potential error structures in order of nesting depth
+      const errorObjects = [
+        error?.error?.error,  // Deeply nested: error.error.error
+        error?.error,         // Standard nesting: error.error
+        error                 // Direct error object
+      ];
 
-            // If field errors is an array, show each message
-            if (Array.isArray(fieldErrors)) {
-              fieldErrors.forEach(message => {
-                this.toastr.error(message, this.en === 'en' ? `${field} Error` : `خطأ في ${field}`);
-              });
-            }
-            // If it's a string, show it directly
-            else if (typeof fieldErrors === 'string') {
-              this.toastr.error(fieldErrors, this.en === 'en' ? `${field} Error` : `خطأ في ${field}`);
+      // Process each potential error structure
+      for (const errorObj of errorObjects) {
+        if (!errorObj) continue;
+
+        // Case 1: Object containing field-specific errors
+        if (typeof errorObj === 'object' && !Array.isArray(errorObj)) {
+          for (const field in errorObj) {
+            if (Object.prototype.hasOwnProperty.call(errorObj, field)) {
+              const fieldErrors = errorObj[field];
+
+              // Handle array of error messages
+              if (Array.isArray(fieldErrors) && fieldErrors.length > 0) {
+                // Only add the first error message from each field
+                allErrorMessages.push(fieldErrors[0]);
+              }
+              // Handle string error message
+              else if (typeof fieldErrors === 'string') {
+                allErrorMessages.push(fieldErrors);
+              }
             }
           }
         }
+        // Case 2: String error message
+        else if (typeof errorObj === 'string') {
+          allErrorMessages.push(errorObj);
+        }
+
+        // If we found any error messages, stop processing further error objects
+        if (allErrorMessages.length > 0) break;
       }
-      // Fallback error handling if the structure doesn't match
-      else {
-        this.toastr.error(
-          this.en === 'en' ? 'An unexpected error occurred' : 'حدث خطأ غير متوقع',
-          this.en === 'en' ? 'Error' : 'خطأ'
+
+      // Display error messages
+      if (allErrorMessages.length > 0) {
+        // Join all collected error messages with separator
+        const combinedErrorMessage = allErrorMessages.join(' | ');
+        sweetAlertService.error(
+          en === 'en' ? 'Error' : 'خطأ',
+          combinedErrorMessage,
+          en === 'en' ? 'OK' : 'موافق'
+        );
+      } else {
+        // Fallback error message if no specific messages were found
+        sweetAlertService.error(
+          en === 'en' ? 'Error' : 'خطأ',
+          en === 'en' ? 'An unexpected error occurred' : 'حدث خطأ غير متوقع',
+          en === 'en' ? 'OK' : 'موافق'
         );
       }
     } catch (e) {
       // Safety net in case anything goes wrong in the error handling itself
-      this.toastr.error(
-        this.en === 'en' ? 'Failed to process error message' : 'فشل في معالجة رسالة الخطأ',
-        this.en === 'en' ? 'Error' : 'خطأ'
+      sweetAlertService.error(
+        en === 'en' ? 'Error' : 'خطأ',
+        en === 'en' ? 'Failed to process error message' : 'فشل في معالجة رسالة الخطأ',
+        en === 'en' ? 'OK' : 'موافق'
       );
     }
   }
