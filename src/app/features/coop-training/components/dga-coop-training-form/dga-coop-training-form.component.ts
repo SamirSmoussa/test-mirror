@@ -733,7 +733,7 @@ export class DgaCoopTrainingFormComponent {
                 this.showLogo = false;
               },
               error: (error) => {
-                this.errorAlert(error?.errors);
+                // this.errorAlert(error?.errors);
                 this.showLogo = false;
               }
             });
