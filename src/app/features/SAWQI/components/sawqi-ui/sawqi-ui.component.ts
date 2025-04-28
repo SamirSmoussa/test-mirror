@@ -62,8 +62,6 @@ interface Values {
     TextInputModernComponent2
   ],
   templateUrl: './sawqi-ui.component.html',
-
-
 })
 export class SawqiUiComponent implements OnInit {
   // Language and localization properties
@@ -82,7 +80,6 @@ export class SawqiUiComponent implements OnInit {
     en: 'Saudi Water Quality Index',
     ar: 'مؤشر جودة المياه السعودي',
   };
-
 
   menuTab = [
     {
@@ -107,6 +104,7 @@ export class SawqiUiComponent implements OnInit {
     { en: 'Ensure all required columns are completed', ar: 'تأكد من إكمال جميع الأعمدة المطلوبة' },
     { en: 'Upload the completed Excel file (.xlsx)', ar: 'قم برفع ملف الإكسل المكتمل (.xlsx)' }
   ];
+
   downLoadExcel() {
     const filePath = 'assets/Excel/SAWQI.xlsx'; // Ensure this path is correct
 
@@ -140,14 +138,12 @@ export class SawqiUiComponent implements OnInit {
       });
   }
 
-
   selected(data: any) {
     this.chartData = null
     // this.analysisForm.reset()
     // this.xlsx.reset()
     // this.initForm()
     this.selctedType = data
-
   }
 
   // LSI-specific configuration
@@ -158,7 +154,6 @@ export class SawqiUiComponent implements OnInit {
     { id: 3, name: 'Calcium as Ca' }, // Ca
     { id: 6, name: 'Alkalinity as CaCO₃' } // Alk
   ];
-
 
   LSI_MIN = 0;
   LSI_MAX = 0.3;
@@ -334,6 +329,61 @@ export class SawqiUiComponent implements OnInit {
     event.target.value = input.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
   }
 
+  /**
+   * Sets up synchronization between Calcium and Ca-Hardness parameters
+   * for a specific record FormGroup
+   * @param recordGroup The FormGroup representing a record
+   * @param index The index of the record in the FormArray
+   */
+  private setupCalciumHardnessSync(recordGroup: FormGroup, index: number): void {
+    // Get the parameterSelection control
+    const parameterSelection = this.analysisForm.get('parameterSelection') as FormGroup;
+
+    // Get calcium and ca-hardness controls from the record
+    const calciumControl = recordGroup.get('3'); // Calcium as Ca
+    const caHardnessControl = recordGroup.get('4'); // Ca-Hardness as CaCO₃
+
+    if (calciumControl && caHardnessControl) {
+      // Subscribe to changes in Calcium value
+      calciumControl.valueChanges.subscribe(calciumValue => {
+        // Skip if the value is empty or not a number
+        if (calciumValue === '' || isNaN(parseFloat(calciumValue))) return;
+
+        // Ensure Ca-Hardness parameter is selected
+        if (!parameterSelection.get('4')?.value) {
+          parameterSelection.get('4')?.setValue(true);
+          this.onParameterChange();
+          return; // The function will be called again after form rebuild
+        }
+
+        // Calculate Ca-Hardness value (2.5 times Calcium value)
+        const hardnessValue = parseFloat(calciumValue) * 2.5;
+
+        // Set Ca-Hardness value without triggering its valueChanges event
+        caHardnessControl.setValue(hardnessValue.toFixed(2), { emitEvent: false });
+      });
+
+      // Subscribe to changes in Ca-Hardness value
+      caHardnessControl.valueChanges.subscribe(hardnessValue => {
+        // Skip if the value is empty or not a number
+        if (hardnessValue === '' || isNaN(parseFloat(hardnessValue))) return;
+
+        // Ensure Calcium parameter is selected
+        if (!parameterSelection.get('3')?.value) {
+          parameterSelection.get('3')?.setValue(true);
+          this.onParameterChange();
+          return; // The function will be called again after form rebuild
+        }
+
+        // Calculate Calcium value (Ca-Hardness divided by 2.5)
+        const calciumValue = parseFloat(hardnessValue) / 2.5;
+
+        // Set Calcium value without triggering its valueChanges event
+        calciumControl.setValue(calciumValue.toFixed(2), { emitEvent: false });
+      });
+    }
+  }
+
   addRecord(): void {
     const recordGroup = this.selectedParameters.reduce((acc, param) => {
       if (param.id === 23) {
@@ -366,6 +416,10 @@ export class SawqiUiComponent implements OnInit {
     }
 
     this.records.push(formGroup);
+
+    // Set up calcium-hardness sync for this record
+    const recordIndex = this.records.length - 1;
+    this.setupCalciumHardnessSync(formGroup, recordIndex);
   }
 
   removeRecord(index: number): void {
@@ -400,6 +454,17 @@ export class SawqiUiComponent implements OnInit {
       parameterSelection?.patchValue({ ...selection, 23: false });
     }
 
+    // Handle Calcium and Ca-Hardness selection sync
+    // If either calcium or ca-hardness is selected, ensure the other is selected too
+    if ((selection[3] && !selection[4]) || (!selection[3] && selection[4])) {
+      const parameterSelection = this.analysisForm.get('parameterSelection');
+      parameterSelection?.patchValue({
+        ...selection,
+        3: true,
+        4: true
+      });
+    }
+
     // Clear and rebuild the records FormArray
     this.records.clear();
 
@@ -425,6 +490,60 @@ export class SawqiUiComponent implements OnInit {
     // If no records were preserved, add a default one
     if (this.records.length === 0) {
       this.addRecord();
+    }
+  }
+
+  /**
+   * Function to auto-calculate calcium or ca-hardness in Excel data
+   * This is called from the processData method
+   */
+  private syncCalciumHardnessInExcelData(data: any[][]): void {
+    // Check if headers exist
+    if (!data || data.length < 4) return; // Need at least header, max, min, and one data row
+
+    // Find column indices for calcium and ca-hardness parameters
+    let calciumIdx = -1;
+    let hardnessIdx = -1;
+
+    // Get column headers
+    const headers = data[0];
+
+    // Find indices by comparing with parameter names
+    for (let i = 1; i < headers.length; i++) {
+      const header = headers[i]?.toString().toLowerCase() || '';
+
+      if (header.includes('calcium as ca')) {
+        calciumIdx = i;
+      } else if (header.includes('ca-hardness as caco')) {
+        hardnessIdx = i;
+      }
+    }
+
+    // If either parameter is not found, we can't sync
+    if (calciumIdx === -1 || hardnessIdx === -1) return;
+
+    // Process each data row (skip header, max, min rows)
+    for (let rowIdx = 3; rowIdx < data.length - 1; rowIdx++) { // Skip last row (weights)
+      const row = data[rowIdx];
+
+      if (!row) continue;
+
+      // Check if calcium has a value but ca-hardness doesn't
+      if (row[calciumIdx] && !isNaN(parseFloat(row[calciumIdx])) &&
+        (!row[hardnessIdx] || isNaN(parseFloat(row[hardnessIdx])))) {
+
+        // Calculate ca-hardness from calcium
+        const calciumValue = parseFloat(row[calciumIdx]);
+        row[hardnessIdx] = (calciumValue * 2.5).toFixed(2);
+      }
+      // Check if ca-hardness has a value but calcium doesn't
+      else if (row[hardnessIdx] && !isNaN(parseFloat(row[hardnessIdx])) &&
+        (!row[calciumIdx] || isNaN(parseFloat(row[calciumIdx])))) {
+
+        // Calculate calcium from ca-hardness
+        const hardnessValue = parseFloat(row[hardnessIdx]);
+        row[calciumIdx] = (hardnessValue / 2.5).toFixed(2);
+      }
     }
   }
 
@@ -513,6 +632,7 @@ export class SawqiUiComponent implements OnInit {
     // return resultData;
     this.processData(resultData);
   }
+
   // File handling and data processing
   onFileChange(event: any): void {
     // console.log(event);
@@ -546,7 +666,6 @@ export class SawqiUiComponent implements OnInit {
   private processData(data: any[][]): void {
     // console.log(data);
     try {
-
       this.parametersLogic = [];
       //Removing Sl.No
       let headers = data[0].slice(1);
@@ -604,28 +723,6 @@ export class SawqiUiComponent implements OnInit {
         }
       }
 
-
-      // if (lowerCaseHeaders.length < 6) {
-      //   this.toast.error(
-      //     this.en === "en" ? "Error" : "خطأ",
-      //     this.en === "en"
-      //       ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
-      //       : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
-      //     9000
-      //   )
-      //   throw new Error("Insufficient Input Parameters, Minimum 6 Parameters needs to be selected");
-      // }
-      // else if (lowerCaseHeaders.length > 22) {
-      //   this.toast.error(
-      //     this.en === "en" ? "Error" : "خطأ",
-      //     this.en === "en"
-      //       ? "Excess Input parameter. Maximum 22 parameters can be entered."
-      //       : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
-      //     9000
-      //   )
-      //   throw new Error("Excess Input parameter. Maximum 22 parameters can be entered.");
-      // }
-
       //Adding min, max, weight to the data
       const reorganizedData = [];
       reorganizedData.push(data[0]);
@@ -641,8 +738,10 @@ export class SawqiUiComponent implements OnInit {
         reorganizedData.push(data[i]);
       }
       reorganizedData.push(wiRow);
-      // console.log(reorganizedData);
       data = reorganizedData;
+
+      // Apply calcium-hardness sync to automatically calculate missing values
+      this.syncCalciumHardnessInExcelData(data);
 
       //LSI Logic
       if (this.hasRequiredParams) {
@@ -916,14 +1015,6 @@ export class SawqiUiComponent implements OnInit {
 
     const formData = [
       ['S.No', ...selectedParamNames.filter(param => param !== 'LSI')],
-      // ['Stand.max', ...selectedParamNames.map(param => {
-      //   if (param === 'LSI') return this.LSI_MAX;
-      //   return this.analysisForm.get(`max_${this.getParamIdByName(param)}`)?.value;
-      // })],
-      // ['min', ...selectedParamNames.map(param => {
-      //   if (param === 'LSI') return this.LSI_MIN;
-      //   return this.analysisForm.get(`min_${this.getParamIdByName(param)}`)?.value;
-      // })],
       ...this.records.controls.map((record, index) => [
         index + 1,
         ...selectedParamNames.map(param => {
@@ -933,10 +1024,6 @@ export class SawqiUiComponent implements OnInit {
           return record.get(this.getParamIdByName(param).toString())?.value;
         })
       ]),
-      // ['Wi', ...selectedParamNames.map(param => {
-      //   if (param === 'LSI') return this.LSI_WEIGHT;
-      //   return this.analysisForm.get(`wi_${this.getParamIdByName(param)}`)?.value;
-      // })]
     ];
 
     // console.log(formData)
@@ -966,7 +1053,6 @@ export class SawqiUiComponent implements OnInit {
     return 'Grade D';
   }
 
-
   resetForm() {
     // Reset main form
     this.analysisForm.reset();
@@ -975,10 +1061,8 @@ export class SawqiUiComponent implements OnInit {
     this.chartData = null;
     this.parametersLogic = [];
 
-
     // Reset result modal state
     this.showResultModal = false;
-
 
     // Re-initialize the form with default values
     this.initForm();
@@ -995,7 +1079,4 @@ export class SawqiUiComponent implements OnInit {
       3000
     );
   }
-
-
-
 }
