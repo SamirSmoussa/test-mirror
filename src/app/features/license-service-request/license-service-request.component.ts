@@ -88,7 +88,7 @@ export class LicenseServiceRequestComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Non-Networked Water Services License Request (Tanker)',
-    ar: 'طلب ترخيص خدمات المياه الاشبكية ( صهريج)',
+    ar: 'طلب ترخيص خدمات المياه اللاشبكية ( صهريج)',
   };
 
   previousRoutes: IPreviousRoutes[] = [
@@ -126,6 +126,8 @@ export class LicenseServiceRequestComponent implements OnInit {
   //   }
   // ];
 
+  requesterType: string = '';
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
@@ -152,25 +154,42 @@ export class LicenseServiceRequestComponent implements OnInit {
       this.addPlant();
       this.addVehicle();
     } else {
-    // Pre-populate with test data for convenience
-    this.initTestData();    }
+      // Pre-populate with test data for convenience
+      this.initTestData();    
+    }
   }
 
+  // Method to handle toggle button
+  selectEntityType(type: string) {
+    this.requesterType = type;
+    this.form.get('requesterType')?.setValue(type);
+    this.form.get('requesterType')?.markAsTouched();
+
+    this.updateFileValidation(type);
+  }
+  
   initForm() {
     return this.fb.group({
       id: [0],
       licenseActivityId: [null, Validators.required],
+      requesterType: [null, Validators.required],
+
       requesterName: [null, Validators.required],
-      unifiedNumber: [null, Validators.required],
+      nationalIdOrUnifiedNumber: [null, Validators.required],
       transportAuthorityPermitNumber: [null, [Validators.required, Validators.pattern(Pattern.TRANSPORT_AUTHORITY_PERMIT_PATTERN)]],
       region: [null, Validators.required],
       city: [null, Validators.required],
-      tankerCapacity: [null, Validators.required],
+
+      contactName: [null, Validators.required],
+      contactNationalId: [null, Validators.required], // todo ro
+      contactEmail: [null, Validators.required],
+      contactPhoneNumber: [null, Validators.required],
+      
       plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
       vehicles: this.fb.array([]), // Vehicle details
-      // Files - Note: We set these to empty strings initially to avoid validator errors with trim()
-      nationalIdFile: [null, Validators.required],
-      commercialRegisterFile: [null, Validators.required],
+
+      nationalIdFile: [null],
+      commercialRegisterFile: [null],
       transportAuthorityPermitFile: [null, Validators.required],
       vehicleLicenseFile: [null, Validators.required],
       tankerImageWithPlateNumber: [null, Validators.required],
@@ -182,13 +201,19 @@ export class LicenseServiceRequestComponent implements OnInit {
     // Set main form values
     this.form.patchValue({
       id: 0,
+      requesterType: 'person',
       licenseActivityId: 'potable-water',
+
       requesterName: 'Test Company LLC',
-      unifiedNumber: '7001234567',
+      nationalIdOrUnifiedNumber: '7001234567',
       transportAuthorityPermitNumber: 'ABC-123456', // يطابق نمط TRANSPORT_AUTHORITY_PERMIT_PATTERN
       region: null,
       city: null,
-      tankerCapacity: 5000,
+
+      contactName: 'Ahmad Ali',
+      contactNationalId: '1097405555',
+      contactPhoneNumber: '0565423373',
+      contactEmail: 'ro-saud@hotmail.com',
     });
   
     // Add test plants
@@ -210,10 +235,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
       serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
       ownerName: 'Mohammed Ahmed',
-      phoneNumber: '0501234567',
-      email: 'driver1@example.com',
       authorizedDriver: 'Ahmed Mohammed',
-      authorizationReason: 'Primary Driver'
+      authorizationReason: 'Primary Driver',
+      tankerCapacity: 4000
     });
   
     this.addTestVehicle({
@@ -221,10 +245,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
       serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
       ownerName: 'Ali Salem',
-      phoneNumber: '0509876543',
-      email: 'driver2@example.com',
       authorizedDriver: 'Salem Ali',
-      authorizationReason: 'Backup Driver'
+      authorizationReason: 'Backup Driver',
+      tankerCapacity: 5000
     });
   
     // For file fields, we leave them as null
@@ -249,10 +272,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       chassisNumber: [vehicleData.chassisNumber, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [vehicleData.serialNumber, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
       ownerName: [vehicleData.ownerName, Validators.required],
-      phoneNumber: [vehicleData.phoneNumber, Validators.required],
-      email: [vehicleData.email, [Validators.required, Validators.email]],
-      authorizedDriver: [vehicleData.authorizedDriver, Validators.required],
-      authorizationReason: [vehicleData.authorizationReason, Validators.required],
+      authorizedDriver: [vehicleData.authorizedDriver],
+      authorizationReason: [vehicleData.authorizationReason],
+      tankerCapacity: [vehicleData.tankerCapacity, Validators.required,],
     });
 
     this.vehicles.push(vehicle);
@@ -352,10 +374,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       chassisNumber: [null, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [null, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
       ownerName: [null, Validators.required],
-      phoneNumber: [null, Validators.required],
-      email: [null, [Validators.required, Validators.email]],
-      authorizedDriver: [null, Validators.required],
-      authorizationReason: [null, Validators.required],
+      authorizedDriver: [null],
+      authorizationReason: [null],
+      tankerCapacity: [null, Validators.required],
     });
 
     this.vehicles.push(vehicle);
@@ -366,6 +387,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       this.vehicles.removeAt(index);
     }
   }
+
 
   onSubmit() {
     if (this.form.valid) {
@@ -406,20 +428,22 @@ export class LicenseServiceRequestComponent implements OnInit {
       console.log('model data', requestModel);
 
       this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
-        next: () => {
+        next: (response: any) => {
           this.isSubmitting = false;
+
+          console.log('response', response)
 
           this.sweetAlertService.success(
             this.en === 'en' 
-              ? 'Success' 
-              : 'تم بنجاح',
+              ? 'Request Submitted' 
+              : 'تم تقديم الطلب',
             this.en === 'en' 
-              ? 'Your license request has been submitted successfully' 
-              : 'تم تقديم طلب الترخيص بنجاح',
+              ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ 0 
+              : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + 0 ,
             this.en === 'en' ? 'Close' : 'اغلاق'
           );
 
-          this.router.navigate(['']);
+          this.resetForm();
             
         },
         error: (err) => {
@@ -449,14 +473,70 @@ export class LicenseServiceRequestComponent implements OnInit {
       
       this.sweetAlertService.warning(
         this.en === 'en' 
-          ? 'Error' 
-          : 'خطأ',
+          ? 'Warning' 
+          : 'تنبيه',
         this.en === 'en' 
           ? 'Please fill in all required fields correctly' 
           : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
         this.en === 'en' ? 'OK' : 'موافق'
       );
     }
+  }
+
+  onSubmitTest() {
+
+    const formValue = this.form.value;
+
+    // Find the selected license type to get the name in both languages
+    const selectedLicenseId = formValue.licenseActivityId;
+    const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
+    const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
+    
+    
+    this.sweetAlertService.success(
+      this.en === 'en' 
+        ? 'Request Submitted' 
+        : 'تم تقديم الطلب',
+      this.en === 'en' 
+        ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ 0 
+        : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + 0 ,
+      this.en === 'en' ? 'Close' : 'اغلاق'
+    );
+
+    this.router.navigate(['/request-networked-water-license']);
+
+    this.resetForm();
+  }
+
+  resetForm() {
+    this.form = this.initForm();
+    this.addPlant();
+    this.addVehicle();
+    this.form.get('requesterType')?.setValue(null);
+  }
+
+  // Method to update file validation based on requesterType
+  updateFileValidation(requesterType: string) {
+    const nationalIdFileControl = this.form.get('nationalIdFile');
+    const commercialRegisterFileControl = this.form.get('commercialRegisterFile');
+    
+    // Reset validators first
+    nationalIdFileControl?.clearValidators();
+    commercialRegisterFileControl?.clearValidators();
+    
+    if (requesterType === 'person') {
+      // Person: National ID is required, Commercial Register is not
+      nationalIdFileControl?.setValidators(Validators.required);
+      commercialRegisterFileControl?.setValidators(null);
+    } else if (requesterType === 'establishment') {
+      // Establishment: Commercial Register is required, National ID is not
+      nationalIdFileControl?.setValidators(null);
+      commercialRegisterFileControl?.setValidators(Validators.required);
+    }
+    
+    // Update validation status
+    nationalIdFileControl?.updateValueAndValidity();
+    commercialRegisterFileControl?.updateValueAndValidity();
   }
   
   private markFormGroupTouched(formGroup: FormGroup) {
@@ -546,22 +626,33 @@ export class LicenseServiceRequestComponent implements OnInit {
 
 export interface CreateLicenseRequest {
   id?: number;
+  // activity info
   licenseActivityId: string;
   licenseActivityNameAr: string;
   licenseActivityNameEn: string;
+
+  // contact info
+  contactName: string;
+  contactNationalId: string;
+  contactPhoneNumber: string;
+  contactEmail: string;
+
+  // establishment info
   requesterName: string;
-  unifiedNumber: string;
-  transportAuthorityPermitNumber: string;
+  nationalIdOrUnifiedNumber: string;
   region: string;
   city: string;
-  tankerCapacity: number;
-  // Files will be handled separately
+  transportAuthorityPermitNumber: string;
+  tankerCapacity?: number;
+
+  // files
   nationalIdFile?: File;
   commercialRegisterFile?: File;
   transportAuthorityPermitFile?: File;
   vehicleLicenseFile?: File;
   tankerImageWithPlateNumber?: File;
   tankerQualificationCertificate?: File;
+
   // Json
   plantsJson?: string;
   vehiclesJson?: string;
@@ -578,10 +669,9 @@ interface Vehicle {
   chassisNumber: string;
   serialNumber: string;
   ownerName: string;
-  phoneNumber: string;
-  email: string;
   authorizedDriver: string;
   authorizationReason: string;
+  tankerCapacity: number,
 }
 
 export const Pattern = {

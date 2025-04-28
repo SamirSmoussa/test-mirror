@@ -283,7 +283,7 @@ export const routes: Routes = [
   { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
 
   
-  { path: 'license-request', component: LicenseServiceRequestComponent },
+  { path: 'request-networked-water-license', component: LicenseServiceRequestComponent },
 
 
   // archive routes

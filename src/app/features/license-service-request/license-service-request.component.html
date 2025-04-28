@@ -20,25 +20,83 @@
           [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" 
           [isRequired]="true">
         </app-dropdown-input>
+
+        <!-- Applicant Type -->
+        <div class="mb-4">
+          <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
+            <span *ngIf="true" class="text-[#b52218] pe-1">*</span>
+            {{ en === 'en' ? 'Applicant Type' : 'نوع مقدم الطلب' }}
+          </label>
+          <div class="inline-flex rounded-lg w-auto flex-grow-0 flex-shrink overflow-hidden justify-center bg-gray-100">
+            <button
+              type="button"
+              class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
+              [ngClass]="{
+                'bg-black text-white shadow-lg': requesterType === 'person',
+                'text-gray-700 hover:bg-gray-200': requesterType !== 'person'
+              }"
+              (click)="selectEntityType('person')"
+            >
+              {{ en === 'en' ? 'Person' : 'فرد' }}
+            </button>
+            <button
+              type="button"
+              class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
+              [ngClass]="{
+                'bg-black text-white shadow-lg': requesterType === 'establishment',
+                'text-gray-700 hover:bg-gray-200': requesterType !== 'establishment'
+              }"
+              (click)="selectEntityType('establishment')"
+            >
+              {{ en === 'en' ? 'Establishment' : 'منشأة' }}
+            </button>
+          </div>
+          
+          <!-- Error message if touched but none selected -->
+          <div *ngIf="form.get('requesterType')?.touched && !requesterType" class="text-[#b52218] text-sm mt-1">
+            {{ en === 'en' ? 'Please select an applicant type' : 'الرجاء اختيار نوع مقدم الطلب' }}
+          </div>
+          
+          <!-- Hidden input to hold the value in the form -->
+          <input type="hidden" [formControl]="$any(form.get('requesterType'))" />
+        </div>
+      </div>
+
+      <!-- Info message -->
+      <div *ngIf="requesterType" class="lg:col-span-2 mt-2 p-4 rounded-lg bg-[#1B8354] bg-opacity-5 border border-[#1B8354] hover:border-black transition-colors">
+        <div class="flex items-center gap-2 text-[#104631]">
+          <i class="fas fa-info-circle"></i>
+          <p class="text-sm">
+            <ng-container *ngIf="requesterType === 'person'">
+              {{ en === 'en' ? 
+                'For individual applicants, a National ID document will be required.' : 
+                'لمقدمي الطلب الأفراد، سيتم طلب وثيقة الهوية الوطنية.' }}
+            </ng-container>
+            <ng-container *ngIf="requesterType === 'establishment'">
+              {{ en === 'en' ? 
+                'For establishment applicants, a Commercial Register document will be required.' : 
+                'لمقدمي الطلب المنشآت، سيتم طلب وثيقة السجل التجاري.' }}
+            </ng-container>
+          </p>
+        </div>
       </div>
 
       <!-- Applicant Information Section -->
-      <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'License Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
+      <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <app-text-input-modern-temp 
           [formControl]="$any(form.get('requesterName'))"
-          [label]="en == 'en' ? 'Name' : 'الاسم '"
-          [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [label]="en == 'en' ? 'Name / Establishment Name' : 'الاسم / اسم المنشأة'"
+          [placeholder]="en == 'en' ? 'Enter name' : 'أدخل اسم'"
           [maxLength]="50"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
         <app-text-input-modern-temp
-          [formControl]="$any(form.get('unifiedNumber'))"
+          [formControl]="$any(form.get('nationalIdOrUnifiedNumber'))"
           [type]="'numeric'"
-          [startsWith]="'7'"
           [exactLength]="10"
-          [label]="en == 'en' ? 'National Unified Number' : 'الرقم الوطني الموحد للمنشأة'"
+          [label]="en == 'en' ? 'National Unified Number / National Id' : 'الرقم الوطني الموحد للمنشأة / الهوية الوطنية'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [isRequired]="true">
         </app-text-input-modern-temp>
@@ -71,14 +129,44 @@
           [tooltip]="en == 'en' ? 'Permit number can contain letters, numbers, and hyphens. Example: ABC-123456' : 'يمكن أن يحتوي رقم التصريح على أحرف وأرقام وعلامات وصل. مثال: ABC-123456'"
           [isRequired]="true">
         </app-text-input-modern-temp>
+      </div>
+
+      <!-- Contact Information Section -->
+      <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'Contact Information' : 'معلومات الاتصال' }} </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <app-text-input-modern-temp 
+          [formControl]="$any(form.get('contactName'))"
+          [label]="en == 'en' ? 'Name' : 'الاسم '"
+          [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [maxLength]="50"
+          [isRequired]="true">
+        </app-text-input-modern-temp>
 
         <app-text-input-modern-temp
-          [formControl]="$any(form.get('tankerCapacity'))" 
+          [formControl]="$any(form.get('contactNationalId'))"
           [type]="'numeric'"
-          [minValue]="1"
-          [maxValue]="1000000000"
-          [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
-          [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
+          [exactLength]="10"
+          [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [isRequired]="true">
+        </app-text-input-modern-temp>
+
+        <app-text-input-modern-temp
+          [formControl]="$any(form.get('contactPhoneNumber'))"
+          [type]="'numeric'"
+          [isNumericOnly]="true"
+          [startsWith]="'05'"
+          [exactLength]="10"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
+          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
+          [isRequired]="true">
+        </app-text-input-modern-temp>
+        
+        <app-text-input-modern-temp 
+          [formControl]="$any(form.get('contactEmail'))"
+          [type]="'email'"
+          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
           [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
@@ -86,7 +174,7 @@
       <!-- Plant Information Section -->
       <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
       <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'الشيب أو المحطة' }} </h6>
-      
+
       <!-- Suppliers List -->
       <div formArrayName="plants">
         <div *ngFor="let plant of plants.controls; let i = index" 
@@ -152,7 +240,7 @@
 
       <!-- Vehicle License Information Section -->
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }} </h3>
-      
+
       <!-- Vehicles List -->
       <div formArrayName="vehicles">
         <div *ngFor="let vehicle of vehicles.controls; let i = index" 
@@ -210,37 +298,26 @@
             </app-text-input-modern-temp>
             
             <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('phoneNumber'))"
-              [type]="'numeric'"
-              [isNumericOnly]="true"
-              [startsWith]="'05'"
-              [exactLength]="10"
-              [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
-              [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
-              [isRequired]="true">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp 
-              [formControl]="$any(vehicle.get('email'))"
-              [type]="'email'"
-              [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
-              [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
-              [isRequired]="true">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('authorizedDriver'))"
-              [label]="en == 'en' ? 'Authorized Driver' : 'المصرح له بقيادة الصهريج'"
-              [placeholder]="en == 'en' ? 'Enter authorized driver name' : 'أدخل اسم المصرح له بقيادة الصهريج'"
-              [maxLength]="250"
-              [isRequired]="true">
+              [label]="en == 'en' ? 'Authorized driver if not the onwner' : 'المفوض بقيادة الصهريج في حال كان غير المالك'"
+              [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
+              [maxLength]="50">
             </app-text-input-modern-temp>
             
             <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('authorizationReason'))"
               [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
               [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
-              [maxLength]="250"
+              [maxLength]="250">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp
+              [formControl]="$any(vehicle.get('tankerCapacity'))" 
+              [type]="'numeric'"
+              [minValue]="1"
+              [maxValue]="1000000000"
+              [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
+              [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
               [isRequired]="true">
             </app-text-input-modern-temp>
           </div>
@@ -266,7 +343,7 @@
           [label]="en == 'en' ? 'National ID' : 'الهوية'" 
           [maxFileSize]="2 * 1024 * 1024"
           [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [isRequired]="requesterType === 'person'">
         </app-file-dropzone>
 
         <!-- Commercial Register -->
@@ -275,7 +352,7 @@
           [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" 
           [maxFileSize]="2 * 1024 * 1024"
           [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [isRequired]="requesterType === 'establishment'">
         </app-file-dropzone>
 
         <!-- Transport Authority Permit -->
