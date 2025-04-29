@@ -559,7 +559,7 @@ export class SawqiUiComponent implements OnInit {
           : "تنسيق Excel غير صالح. الأعمدة المتوقعة: المعلمة ، الوحدة ، القيمة.",
         9000
       );
-      throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
+      // throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
     }
 
     // Check header names (case insensitive)
@@ -659,12 +659,12 @@ export class SawqiUiComponent implements OnInit {
   }
 
   private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {
-    const index = lowerCaseHeaders.findIndex(h => h.includes(param.toLowerCase()));
+    const index = lowerCaseHeaders.findIndex(h => h.includes(param.toLowerCase()));//Not stable
     return index !== -1 ? parseFloat(row[index + 1]) : NaN;
   }
 
   private processData(data: any[][]): void {
-    // console.log(data);
+    console.log(data);
     try {
       this.parametersLogic = [];
       //Removing Sl.No
@@ -692,7 +692,7 @@ export class SawqiUiComponent implements OnInit {
 
       //LSI Eligible check
       this.hasRequiredParams = requiredParams.every(param =>
-        lowerCaseHeaders.some(header => header.includes(param))
+        lowerCaseHeaders.some(header => header.includes(param))//Not stable
       );
 
       if (data.length < 2) {
@@ -723,6 +723,21 @@ export class SawqiUiComponent implements OnInit {
         }
       }
 
+      const residualCl2Index = lowerCaseHeaders.findIndex(h => h.includes('residual cl₂') || h.includes('residual cl₂'));
+      const chlorineDioxideIndex = lowerCaseHeaders.findIndex(h => h.includes('r. chlorine dioxide'));
+      
+      if (residualCl2Index !== -1 && chlorineDioxideIndex !== -1) {
+        // Both parameters exist, so remove R. Chlorine dioxide
+        const actualIndex = chlorineDioxideIndex + 1; // Add 1 because lowerCaseHeaders doesn't include the first column (S.No)
+  
+        // Remove the column from lowerCaseHeaders
+        lowerCaseHeaders.splice(chlorineDioxideIndex, 1);
+        // Remove the column from all rows in data
+        for (let i = 0; i < data.length; i++) {
+        data[i].splice(actualIndex, 1);
+      }
+    }
+
       //Adding min, max, weight to the data
       const reorganizedData = [];
       reorganizedData.push(data[0]);
@@ -740,8 +755,79 @@ export class SawqiUiComponent implements OnInit {
       reorganizedData.push(wiRow);
       data = reorganizedData;
 
-      // Apply calcium-hardness sync to automatically calculate missing values
-      this.syncCalciumHardnessInExcelData(data);
+      // Check if calcium or calcium-hardness is present in the headers and handle their relationship
+      const calciumIndex = lowerCaseHeaders.findIndex(h => h.includes('calcium as ca'));
+      const hardnessIndex = lowerCaseHeaders.findIndex(h => h.includes('ca-hardness as caco'));
+      console.log(calciumIndex, hardnessIndex);
+
+      if (calciumIndex !== -1 && hardnessIndex !== -1) {
+        // Verify the relationship for each data row
+        for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+          const calciumValue = Number(data[rowIndex][calciumIndex + 1]);
+          const hardnessValue = Number(data[rowIndex][hardnessIndex + 1]);
+          
+          // If both values are present, check if the ratio is approximately 1:2.5
+          if (!isNaN(calciumValue) && !isNaN(hardnessValue)) {
+            const expectedHardness = calciumValue * 2.5;
+            
+            if (Math.abs(expectedHardness- hardnessValue)>0.01) {
+              this.toast.error(
+                this.en === "en" ? "Error" : "خطأ",
+                this.en === "en"
+                  ? "Inconsistent Calcium and Ca-Hardness values. Ca-Hardness should be about 2.5 times the Calcium."
+                  : "قيم الكالسيوم وصلابة الكالسيوم غير متسقة؛ يجب أن تكون صلابة الكالسيوم حوالي 2.5 ضعف الكالسيوم",
+                9000
+              );
+              // throw new Error(`Inconsistent values for Calcium and Ca-Hardness`);
+            }
+          }
+        }
+      }
+
+      // Only calcium is present, add calcium-hardness
+      else if (calciumIndex !== -1 && hardnessIndex === -1) {
+        // Add Ca-Hardness column
+        lowerCaseHeaders.push('ca-hardness as caco₃');
+        const newColumnIndex = lowerCaseHeaders.length;
+        data[0][newColumnIndex] = 'Ca-Hardness as CaCO₃';
+        // Set min, max, and weight values for Ca-Hardness
+        const caHardnessParam = this.parameters.find(p => p.id === 4);
+        if (caHardnessParam) {
+          data[1][newColumnIndex] = caHardnessParam.max; // Max
+          data[2][newColumnIndex] = caHardnessParam.min; // Min
+          data[data.length - 1][newColumnIndex] = caHardnessParam.wi; // Weight
+          }
+          // Calculate Ca-Hardness values for each row
+          for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+            const calciumValue = Number(data[rowIndex][calciumIndex + 1]);
+            if (!isNaN(calciumValue)) {
+              data[rowIndex][newColumnIndex] = Number((calciumValue * 2.5).toFixed(2));
+            }
+          }
+        }
+        
+        // Only calcium-hardness is present, add calcium
+        else if (calciumIndex === -1 && hardnessIndex !== -1) {
+          // Add Calcium column
+          lowerCaseHeaders.push('calcium as ca');
+          const newColumnIndex = lowerCaseHeaders.length;
+          data[0][newColumnIndex] = 'Calcium as Ca';
+          // Set min, max, and weight values for Calcium
+          const calciumParam = this.parameters.find(p => p.id === 3);
+          if (calciumParam) {
+            data[1][newColumnIndex] = calciumParam.max; // Max
+            data[2][newColumnIndex] = calciumParam.min; // Min
+            data[data.length - 1][newColumnIndex] = calciumParam.wi; // Weight
+            }
+  
+            // Calculate Calcium values for each row
+            for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+              const hardnessValue = Number(data[rowIndex][hardnessIndex + 1]);
+              if (!isNaN(hardnessValue)) {
+                data[rowIndex][newColumnIndex] = Number((hardnessValue / 2.5).toFixed(2));
+              }
+            }
+}
 
       //LSI Logic
       if (this.hasRequiredParams) {
@@ -793,11 +879,11 @@ export class SawqiUiComponent implements OnInit {
       for (let colIndex = 1; colIndex < lowerCaseHeaders.length + 1; colIndex++) {
         const headerName = lowerCaseHeaders[colIndex - 1];
         const matchingParam = this.parameters.find(param => {
-          return headerName.toLowerCase().includes(param.name.toLowerCase())
+          return headerName.toLowerCase().trim()=== param.name.toLowerCase().trim();
         }
         );
 
-        if (!matchingParam) {
+        if (!matchingParam) {                                                                                              
           this.toast.error(
             this.en === "en" ? "Error" : "خطأ",
             this.en === "en"
@@ -867,6 +953,22 @@ export class SawqiUiComponent implements OnInit {
               9000
             );
           }
+          //Raise error if certain parameters exceed the max value
+          if(paramName.toLowerCase().includes('bromate') ||
+          paramName.toLowerCase().includes('gross alpha') ||
+          paramName.toLowerCase().includes('gross beta') ||
+          paramName.toLowerCase().includes('toc')){
+            if(!isNaN(value) && value > maxValue){
+              this.toast.error(
+                this.en === "en" ? "Error" : "خطأ",
+                this.en === "en"
+                  ? `${paramName} value ${value} ${matchingParam.unit} exceeds maximum allowable limit ${maxValue} ${matchingParam.unit}`
+                  : `قيمة ${paramName} ${value} ${matchingParam.unit} تتجاوز الحد الأقصى المسموح به ${maxValue} ${matchingParam.unit}`,
+                9000
+              );
+              // throw new Error(`${paramName} value (${value} ${matchingParam.unit}) exceeds maximum allowable limit (${maxValue} ${matchingParam.unit})`);
+            }
+          }
           const isOutsideRange = value > maxValue || value < minValue;
           const result = isOutsideRange ? 0 : 1;
           const vn = result === 1 ? 0 : value > maxValue ? maxValue : minValue;
@@ -920,6 +1022,8 @@ export class SawqiUiComponent implements OnInit {
     let sumwi = 0;
     let D = 0;
     let AAD_wr = 0;
+
+    console.log(this.parametersLogic)
 
     // Calculate total weight
     this.parametersLogic.map(a => {
