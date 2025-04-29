@@ -115,8 +115,11 @@
                     </app-dropdown-input>
 
                     <app-text-input-modern-2 [formControl]="$any(form.get('invoiceNumber'))"
-                        [label]="en == 'en' ? 'Invoice Number (Optional)' : 'رقم الفاتورة (اختياري)'"
-                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'" [maxLength]="15">
+                        [label]="en == 'en' ? 'Invoice Number (Optional)' : 'رقم الفاتورة (اختياري)'" [minLength]="10"
+                        [maxLength]="15" [isNumericOnly]="true"
+                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'"
+                        [customErrorMsg]="getCustomErrorMsg(10, 15)"
+                        (input)="onNumberInputChange($event, 'invoiceNumber', 10, 15)">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -131,7 +134,9 @@
                     <app-text-input-modern-2 [formControl]="$any(form.get('tankerRequestNumber'))"
                         [label]="en == 'en' ? 'Tanker Request Number' : 'رقم طلب الصهريج'"
                         [placeholder]="en == 'en' ? 'Enter tanker request number' : 'أدخل رقم طلب الصهريج'"
-                        [isRequired]="true" [maxLength]="15">
+                        [isRequired]="true" [minLength]="10" [maxLength]="15" [isNumericOnly]="true"
+                        [customErrorMsg]="getCustomErrorMsg(10, 15)"
+                        (input)="onNumberInputChange($event, 'tankerRequestNumber', 10, 15)">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -147,21 +152,29 @@
                         [formControl]="$any(form.get('serviceQualityNote'))"
                         [label]="en == 'en' ? 'Service Quality Note' : 'ملاحظات حول جودة الخدمة'"
                         [placeholder]="en == 'en' ? 'Enter details about service quality issue' : 'أدخل تفاصيل حول مشكلة جودة الخدمة'"
-                        [isRequired]="true">
+                        [isRequired]="true" [rows]="6" [type]="'textarea'"
+                        [customErrorMsg]="en == 'en' ? 'Note must be between 10 and 200 characters' : 'يجب أن تكون الملاحظة بين 10 و 200 حرف'"
+                        [maxLength]="200" [minLength]="10"
+                        (input)="onTextInputChange($event, 'serviceQualityNote', 10, 200)">
                     </app-text-input-modern-2>
                 </ng-container>
 
                 <!-- Violation fields -->
                 <ng-container *ngIf="showViolationFields">
+                    <app-text-input-modern-2 [formControl]="$any(form.get('violationNumber'))"
+                        [label]="en == 'en' ? 'Violation Number' : 'رقم المخالفة'" [isRequired]="true"
+                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true"
+                        [maxLength]="15" [minLength]="10" [isNumericOnly]="true"
+                        [customErrorMsg]="getCustomErrorMsg(10, 15)"
+                        (input)="onNumberInputChange($event, 'violationNumber', 10, 15)">
+                    </app-text-input-modern-2>
                     <app-text-input-modern-2 [formControl]="$any(form.get('violationReason'))"
                         [label]="en == 'en' ? 'Violation Reason' : 'سبب المخالفة'"
-                        [placeholder]="en == 'en' ? 'Enter violation reason' : 'أدخل سبب المخالفة'" [isRequired]="true">
-                    </app-text-input-modern-2>
-
-                    <app-text-input-modern-2 [formControl]="$any(form.get('violationNumber'))"
-                        [label]="en == 'en' ? 'Violation Number' : 'رقم المخالفة'"
-                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true"
-                        [maxLength]="15">
+                        [placeholder]="en == 'en' ? 'Enter violation reason' : 'أدخل سبب المخالفة'" [isRequired]="true"
+                        [isRequired]="true" [rows]="6" [type]="'textarea'"
+                        [customErrorMsg]="en == 'en' ? 'Reason must be between 10 and 200 characters' : 'يجب أن يكون السبب بين 10 و 200 حرف'"
+                        [maxLength]="200" [minLength]="10"
+                        (input)="onTextInputChange($event, 'violationReason', 10, 200)">
                     </app-text-input-modern-2>
                 </ng-container>
 
@@ -190,25 +203,65 @@
                 </ng-container>
 
                 <!-- Complaint Description -->
-                <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('description'))" [type]="'textarea'"
-                    [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
+                <!-- <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('description'))"
+                    [type]="'textarea'" [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
                     [placeholder]="en == 'en' ? 'Please describe your complaint in detail...' : 'يرجى وصف شكواك بالتفصيل...'"
                     [description]="en == 'en' ? 'Please provide a detailed description of your complaint' : 'يرجى تقديم وصف مفصل للشكوى'"
                     [isRequired]="true" [rows]="6"
                     [customErrorMsg]="en == 'en' ? 'Description must be between 20 and 2000 characters' : 'يجب أن يكون الوصف بين 20 و 2000 حرف'"
-                    [maxLength]="2000" [minLength]="20">
-                </app-text-input-modern-2>
+                    [maxLength]="2000" [minLength]="20" (input)="onTextInputChange($event, 'description', 20, 2000)">
+                </app-text-input-modern-2> -->
+                <!-- Add this after your component -->
+                <!-- <div class="lg:col-span-2" style="margin-top: -42px">
+                    <p [style.text-align]="en == 'en' ? 'right' : 'left'"
+                        [ngClass]="getCounterClass('description', 20, 2000)">
+                        {{ getCharacterCount('description', 2000) }}
+                    </p>
+                </div> -->
 
                 <!-- File Upload -->
-                <app-file-dropzone [control]="$any(form.get('attachment'))"
+                <!-- <app-file-dropzone [control]="$any(form.get('attachment'))"
                     [label]="en == 'en' ? 'Upload File (Optional)' : 'إرفاق ملف (اختياري)'"
                     [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf']"
                     [description]="en == 'en' ? 'Combine all your files in 1 PDF document (max 2MB).' : 'قم بدمج جميع ملفاتك في مستند PDF واحد (الحد الأقصى 2 ميجابايت).'"
                     [isRequired]="false" (change)="onFileChange($event)">
-                </app-file-dropzone>
+                </app-file-dropzone> -->
             </div>
 
-            <hr class="lg:col-span-2" />
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left column: Complaint Description -->
+                <div class="w-full">
+                    <app-text-input-modern-2 [formControl]="$any(form.get('description'))" [type]="'textarea'"
+                        [label]="en == 'en' ? 'Complaint Purpose' : 'موضوع الشكوى'"
+                        [placeholder]="en == 'en' ? 'Please describe your complaint in detail...' : 'يرجى وصف شكواك بالتفصيل...'"
+                        [description]="en == 'en' ? 'Please provide a detailed description of your complaint' : 'يرجى تقديم وصف مفصل للشكوى'"
+                        [isRequired]="true" [rows]="6"
+                        [customErrorMsg]="en == 'en' ? 'Description must be between 20 and 2000 characters' : 'يجب أن يكون الوصف بين 20 و 2000 حرف'"
+                        [maxLength]="2000" [minLength]="20"
+                        (input)="onTextInputChange($event, 'description', 20, 2000)">
+                    </app-text-input-modern-2>
+
+                    <!-- Character counter for description -->
+                    <div style="margin-top: -42px">
+                        <p [style.text-align]="en == 'en' ? 'right' : 'left'"
+                            [ngClass]="getCounterClass('description', 20, 2000)">
+                            {{ getCharacterCount('description', 2000) }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right column: File Upload -->
+                <div class="w-full mt-6 lg:mt-0"> <!-- Added margin top for mobile only -->
+                    <app-file-dropzone [control]="$any(form.get('attachment'))"
+                        [label]="en == 'en' ? 'Upload File (Optional)' : 'إرفاق ملف (اختياري)'"
+                        [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf']"
+                        [description]="en == 'en' ? 'Combine all your files in 1 PDF document (max 2MB).' : 'قم بدمج جميع ملفاتك في مستند PDF واحد (الحد الأقصى 2 ميجابايت).'"
+                        [isRequired]="false" (change)="onFileChange($event)">
+                    </app-file-dropzone>
+                </div>
+            </div>
+
+            <hr class="mt-2 lg:col-span-2" />
 
             <!-- Agreement and Submit Section -->
             <div class="mt-4">

@@ -89,9 +89,14 @@ export class ElmComplaintEscalationComponent implements OnInit {
     },
   ];
 
+  // pageName: ILocalizedItem = {
+  //   en: 'ELM Complaint Escalation Service',
+  //   ar: 'خدمة تصعيد الشكوى عبر ELM',
+  // };
+
   pageName: ILocalizedItem = {
-    en: 'ELM Complaint Escalation Service',
-    ar: 'خدمة تصعيد الشكوى عبر ELM',
+    en: 'Complaint escalation service',
+    ar: 'خدمة تصعيد الشكوى',
   };
 
   // Dropdown options
@@ -530,57 +535,186 @@ export class ElmComplaintEscalationComponent implements OnInit {
     }
   }
 
-  // Input sanitization for numeric fields
-  onNumberInputChange(event: any, controlName: string): void {
+  // // Input sanitization for numeric fields
+  // onNumberInputChange(event: any, controlName: string): void {
+  //   const input = event.target as HTMLInputElement;
+  //   const sanitized = input.value.replace(/[^0-9]/g, '');
+  //   if (sanitized !== input.value) {
+  //     input.value = sanitized;
+  //     this.form.get(controlName)?.setValue(sanitized);
+  //   }
+  // }
+
+  onNumberInputChange(event: any, controlName: string, minLength?: number, maxLength?: number): void {
     const input = event.target as HTMLInputElement;
-    const sanitized = input.value.replace(/[^0-9]/g, '');
+    const control = this.form.get(controlName);
+
+    // Remove non-numeric characters
+    let sanitized = input.value.replace(/[^0-9]/g, '');
+
+    // Apply maximum length constraint if provided
+    if (maxLength && sanitized.length > maxLength) {
+      sanitized = sanitized.slice(0, maxLength);
+
+      // Important fix: set selection range to the end to prevent cursor jumping
+      // This must happen in the next event cycle
+      setTimeout(() => {
+        input.value = sanitized;
+        input.setSelectionRange(sanitized.length, sanitized.length);
+      }, 0);
+    }
+
+    // Update input value if needed
     if (sanitized !== input.value) {
       input.value = sanitized;
-      this.form.get(controlName)?.setValue(sanitized);
+    }
+
+    // Update form control value
+    if (control && control.value !== sanitized) {
+      control.setValue(sanitized);
+
+      // Check if value is valid after sanitization
+      if (sanitized.length >= (minLength || 0) &&
+        sanitized.length <= (maxLength || Number.MAX_SAFE_INTEGER)) {
+        // Value is now valid, so we need to clear any previous validation errors
+        // that might have been triggered during typing
+        control.updateValueAndValidity();
+      }
+    }
+  }
+
+  onTextInputChange(event: any, controlName: string, minLength?: number, maxLength?: number): void {
+    const input = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const control = this.form.get(controlName);
+    if (!control) return;
+
+    let text = input.value;
+
+    // Apply maximum length constraint if provided
+    if (maxLength && text.length > maxLength) {
+      text = text.slice(0, maxLength);
+
+      // Update the input value and maintain cursor position
+      setTimeout(() => {
+        input.value = text;
+        input.setSelectionRange(text.length, text.length);
+      }, 0);
+    }
+
+    // Update form control
+    control.setValue(text);
+
+    // Handle validation cleanup similar to the number input
+    if (maxLength && text.length <= maxLength &&
+      text.length >= (minLength || 0)) {
+      control.updateValueAndValidity();
+
+      const errors = control.errors;
+      if (errors && errors['maxlength']) {
+        const newErrors = { ...errors };
+        delete newErrors['maxlength'];
+
+        if (Object.keys(newErrors).length === 0) {
+          control.setErrors(null);
+        } else {
+          control.setErrors(newErrors);
+        }
+      }
+    }
+  }
+
+  /**
+ * Get the character count display for text fields
+ * @param controlName - The name of the form control
+ * @param maxLength - The maximum allowed length
+ * @returns A string showing current/max character count
+ */
+  getCharacterCount(controlName: string, maxLength: number): string {
+    const control = this.form.get(controlName);
+    const currentLength = control?.value?.length || 0;
+
+    return this.en === 'en'
+      ? `${currentLength}/${maxLength} characters`
+      : `${currentLength}/${maxLength} حرف`;
+  }
+
+  getCounterClass(controlName: string, minLength: number, maxLength: number): string {
+    const control = this.form.get(controlName);
+    const currentLength = control?.value?.length || 0;
+
+    if (currentLength < minLength) {
+      return 'text-[#b52218] text-xs';  // Error color
+    } else if (currentLength > maxLength * 0.8) {
+      return 'text-amber-500 text-xs';  // Warning color
+    } else {
+      return 'text-gray-500 text-xs';   // Normal color
     }
   }
 
   // Set meta tags for SEO
-  private setMetaTags(): void {
-    const title = this.en === 'en'
-      ? 'SWA | ELM Complaint Escalation Service'
-      : 'الهيئة السعودية للمياه | خدمة تصعيد الشكوى عبر ELM';
+  setMetaTags() {
+    const title =
+      this.en === 'en'
+        ? 'SWA | Request to escalate complaints'
+        : 'الهيئة السعودية للمياه | طلب تصعيد الشكاوى';
+    const description =
+      this.en === 'en'
+        ? 'This platform allows all beneficiaries to escalate water and sanitation complaints against service providers in the event of dissatisfaction with the service.'
+        : 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    const description = this.en === 'en'
-      ? 'Escalate your water and sewage complaints to service providers through the ELM complaint escalation service.'
-      : 'تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة من خلال خدمة تصعيد الشكوى عبر ELM.';
-
-    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
-
+    // Set the page title
     this.titleService.setTitle(title);
 
+    // Update the canonical URL
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
     });
 
+    // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content: this.en === 'en'
-        ? 'Saudi Water Authority, SWA, Complaint, Escalation, ELM'
-        : 'الهيئة السعودية للمياه, تصعيد شكوى, ELM'
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Escalate ,complaints'
+          : 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم',
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
 
-    // Open Graph tags
+    // Set Open Graph meta tags
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
-    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ property: 'og:title', content: title });
-    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
     this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
-    // Twitter card tags
-    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ name: 'twitter:title', content: description });
-    this.metaService.updateTag({ name: 'twitter:description', content: description });
-    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 
   // Reset form to initial state
