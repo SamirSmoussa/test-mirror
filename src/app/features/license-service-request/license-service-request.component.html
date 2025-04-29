@@ -88,7 +88,9 @@
           [formControl]="$any(form.get('requesterName'))"
           [label]="en == 'en' ? 'Name / Establishment Name' : 'الاسم / اسم المنشأة'"
           [placeholder]="en == 'en' ? 'Enter name' : 'أدخل اسم'"
+          [minLength]="3"
           [maxLength]="50"
+          [patternKey]="patternKeys.TEXT_ONLY"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
@@ -127,6 +129,7 @@
           [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [tooltip]="en == 'en' ? 'Permit number can contain letters, numbers, and hyphens. Example: ABC-123456' : 'يمكن أن يحتوي رقم التصريح على أحرف وأرقام وعلامات وصل. مثال: ABC-123456'"
+          [patternKey]="patternKeys.TRANSPORT_AUTHORITY_PERMIT"
           [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
@@ -138,7 +141,9 @@
           [formControl]="$any(form.get('contactName'))"
           [label]="en == 'en' ? 'Name' : 'الاسم '"
           [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [minLength]="3"
           [maxLength]="50"
+          [patternKey]="patternKeys.TEXT_ONLY"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
@@ -165,6 +170,7 @@
         <app-text-input-modern-temp 
           [formControl]="$any(form.get('contactEmail'))"
           [type]="'email'"
+          [maxLength]="50"
           [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
           [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
           [isRequired]="true">
@@ -202,8 +208,10 @@
             <app-text-input-modern-temp 
               [formControl]="$any(plant.get('name'))"
               [label]="en == 'en' ? 'Name' : 'الاسم'"
+              [minLength]="3"
               [maxLength]="150"
               [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
+              [patternKey]="patternKeys.TEXT"
               [isRequired]="true">
             </app-text-input-modern-temp >
             
@@ -213,6 +221,7 @@
                 [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
                 [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
                 [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
+                [patternKey]="patternKeys.LATITUDE"
                 [isRequired]="true">
               </app-text-input-modern-temp>
               
@@ -221,6 +230,7 @@
                 [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
                 [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
                 [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
+                [patternKey]="patternKeys.LONGITUDE"
                 [isRequired]="true">
               </app-text-input-modern-temp>
             </div>
@@ -270,6 +280,7 @@
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
               [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-)'"
+              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
             
@@ -278,6 +289,7 @@
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
               [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q)' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q)'"
+              [patternKey]="patternKeys.CHASSIS_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
             
@@ -286,14 +298,17 @@
               [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
               [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-)'"
+              [patternKey]="patternKeys.SERIAL_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
             
             <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('ownerName'))"
               [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
+              [minLength]="3"
               [maxLength]="25"
               [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
+              [patternKey]="patternKeys.TEXT_ONLY"
               [isRequired]="true">
             </app-text-input-modern-temp>
             
@@ -301,13 +316,15 @@
               [formControl]="$any(vehicle.get('authorizedDriver'))"
               [label]="en == 'en' ? 'Authorized driver if not the onwner' : 'المفوض بقيادة الصهريج في حال كان غير المالك'"
               [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
+              [patternKey]="patternKeys.TEXT_ONLY"
               [maxLength]="50">
             </app-text-input-modern-temp>
             
             <app-text-input-modern-temp
               [formControl]="$any(vehicle.get('authorizationReason'))"
-              [label]="en == 'en' ? 'Authorization Reason' : 'سبب التصريح'"
-              [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التصريح'"
+              [label]="en == 'en' ? 'Authorization Reason' : 'سبب التفويض'"
+              [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التفويض'"
+              [patternKey]="patternKeys.TEXT"
               [maxLength]="250">
             </app-text-input-modern-temp>
 

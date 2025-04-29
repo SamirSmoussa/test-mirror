@@ -19,6 +19,7 @@ import { LicenseService } from './license.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../core/services/url.service';
 import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
+import { Pattern, PATTERN_KEYS } from '../../_shared/_helpers/pattern-validator';
 
 @Component({
   selector: 'app-license-service-request',
@@ -61,6 +62,7 @@ import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-mo
 })
 export class LicenseServiceRequestComponent implements OnInit {
   en = $localize`:@@en:en`;
+  patternKeys = PATTERN_KEYS;
   form: FormGroup;
   
   showLogo = true;
@@ -174,13 +176,13 @@ export class LicenseServiceRequestComponent implements OnInit {
       licenseActivityId: [null, Validators.required],
       requesterType: [null, Validators.required],
 
-      requesterName: [null, Validators.required],
+      requesterName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       nationalIdOrUnifiedNumber: [null, Validators.required],
       transportAuthorityPermitNumber: [null, [Validators.required, Validators.pattern(Pattern.TRANSPORT_AUTHORITY_PERMIT_PATTERN)]],
       region: [null, Validators.required],
       city: [null, Validators.required],
 
-      contactName: [null, Validators.required],
+      contactName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       contactNationalId: [null, Validators.required], // todo ro
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
@@ -257,9 +259,9 @@ export class LicenseServiceRequestComponent implements OnInit {
   // Helper method to add a test plant
   addTestPlant(plantData: Plant) {
     const plant = this.fb.group({
-      name: [plantData.name, Validators.required],
-      latitude: [plantData.latitude, Validators.required],
-      longitude: [plantData.longitude, Validators.required],
+      name: [plantData.name, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
+      latitude: [plantData.latitude, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
+      longitude: [plantData.longitude, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
     });
 
     this.plants.push(plant);
@@ -271,9 +273,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: [vehicleData.plateNumber, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
       chassisNumber: [vehicleData.chassisNumber, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [vehicleData.serialNumber, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
-      ownerName: [vehicleData.ownerName, Validators.required],
-      authorizedDriver: [vehicleData.authorizedDriver],
-      authorizationReason: [vehicleData.authorizationReason],
+      ownerName: [vehicleData.ownerName, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
+      authorizedDriver: [vehicleData.authorizedDriver, [Validators.pattern(Pattern.TEXT_PATTERN)]],
+      authorizationReason: [vehicleData.authorizationReason, [Validators.pattern(Pattern.TEXT_PATTERN)]],
       tankerCapacity: [vehicleData.tankerCapacity, Validators.required,],
     });
 
@@ -350,7 +352,7 @@ export class LicenseServiceRequestComponent implements OnInit {
 
   addPlant() {
     const plant = this.fb.group({
-      name: [null, Validators.required],
+      name: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       latitude: [null, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
       longitude: [null, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
     });
@@ -373,9 +375,9 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: [null, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
       chassisNumber: [null, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [null, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
-      ownerName: [null, Validators.required],
-      authorizedDriver: [null],
-      authorizationReason: [null],
+      ownerName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
+      authorizedDriver: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
+      authorizationReason: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
       tankerCapacity: [null, Validators.required],
     });
 
@@ -673,28 +675,3 @@ interface Vehicle {
   authorizationReason: string;
   tankerCapacity: number,
 }
-
-export const Pattern = {
-  // Latitude: -90 to 90 degrees
-  LATITUDE_PATTERN: /^-?([1-8]?[0-9](\.[0-9]+)?|90(\.0+)?)$/,
-  
-  // Longitude: -180 to 180 degrees
-  LONGITUDE_PATTERN: /^-?((1[0-7]|[0-9])?[0-9](\.[0-9]+)?|180(\.0+)?)$/,
-  
-  // Transport Authority Permit - alphanumeric with hyphens
-  TRANSPORT_AUTHORITY_PERMIT_PATTERN: /^[a-zA-Z0-9\-]*$/,
-
-  // نمط رقم لوحة الصهاريج في السعودية
-  // يقبل شكل الأرقام والحروف العربية والإنجليزية
-  SAUDI_PLATE_NUMBER: /^[\u0621-\u064A\u0660-\u06690-9A-Za-z\s-]{3,10}$/,
-
-  // نمط رقم الهيكل (الشاسيه) - يسمح بأرقام تتراوح بين 8 و17 حرف/رقم
-  // عادة 17 حرف ورقم
-  CHASSIS_NUMBER_PATTERN: /^[A-HJ-NPR-Z0-9]{8,17}$/,
-
-  // نمط أكثر مرونة - يسمح بأطوال من 5 حروف/أرقام فأكثر حتى 25
-  CHASSIS_NUMBER_PATTERN_FLEXIBLE: /^[A-HJ-NPR-Z0-9]{5,25}$/,
-    
-  // نمط الرقم التسلسلي - أرقام وحروف
-  SERIAL_NUMBER_PATTERN: /^[A-Za-z0-9-]{1,30}$/,
-};

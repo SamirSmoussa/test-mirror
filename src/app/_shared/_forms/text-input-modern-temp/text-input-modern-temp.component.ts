@@ -4,6 +4,7 @@ import { ReactiveFormsModule, ControlValueAccessor, NgControl, FormControl, Vali
 import { convertToEnglishNumbers } from "../../_helpers/number-utils";
 import { TooltipComponent } from "../../components/tooltip/tooltip.component";
 import { startsWithValidatorTemp, numericOnlyValidator, arabicOnlyValidator, englishOnlyValidator, exactLengthValidator, passwordValidator, startsWithInputPatternValidator } from "../custom-validation/phoneNumberValidator";
+import { PATTERN_KEYS, PatternDescriptions } from "../../_helpers/pattern-validator";
 
 @Component({
   selector: 'app-text-input-modern-temp',
@@ -38,6 +39,9 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
   today = new Date().toISOString().split('T')[0];
   isPasswordVisible = false;
 
+  @Input() patternKey: typeof PATTERN_KEYS[keyof typeof PATTERN_KEYS] | null = null;
+
+
   // Tooltip related
   // @Input() tooltip: string | TemplateRef<any> | null = null;
   // @ContentChild('tooltipContent') tooltipContentTemplate: TemplateRef<any> | undefined;
@@ -67,7 +71,8 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
       changes['maxValue'] ||
       changes['minValue'] ||
       changes['maxDate'] ||
-      changes['minDate']
+      changes['minDate'] ||
+      changes['patternKey']
     ) {
       this.updateValidators();
     }
@@ -163,10 +168,18 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
   }
 
   getErrorMessage(errorKey: string, errorValue: any): string {
+
+    // Special handling for pattern errors
+    if (errorKey === 'pattern' && this.patternKey) {
+      const language = this.en === 'en' ? 'en' : 'ar';
+      
+      // TypeScript knows patternKey is a valid key for PatternDescriptions
+      return PatternDescriptions[language][this.patternKey];
+    }
+
     const errorMessages: { [key: string]: string } = {
       required: this.en === 'en' ? `${this.label} is required` : `${this.label} مطلوب`,
       invalidPassword: this.getPasswordErrorMessage(errorValue),
-
       minLength:
         this.en === 'en'
           ? `${this.label} must be at least ${errorValue.requiredLength} characters`
@@ -269,16 +282,25 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
   maxLengthValidator(maxLength: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const value = control.value;
-
-      // Check if value exists and is a valid string or can be converted to a string
+      
+      // Check if value exists
       if (value === null || value === undefined) {
         return null; // No validation error for empty values
       }
-
-      console.log('value.length > maxLength', value.length > maxLength)
-      if (value && typeof value === 'string' && value.length > maxLength) {
-        return { maxLength: { requiredLength: maxLength, actualLength: value.length } };
+      
+      // Convert to string if needed
+      const stringValue = typeof value === 'string' ? value : String(value);
+      
+      // Simply check if the string length exceeds max length
+      if (stringValue.length > maxLength) {
+        return { 
+          maxLength: { 
+            requiredLength: maxLength, 
+            actualLength: stringValue.length 
+          } 
+        };
       }
+      
       return null;
     };
   }
@@ -286,16 +308,73 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
   minLengthValidator(minLength: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const value = control.value;
-
-      // Check if value exists and is a valid string or can be converted to a string
+      
       if (value === null || value === undefined) {
-        return null; // No validation error for empty values
+        return null;
       }
-
-      if (value && typeof value === 'string' && value.length < minLength) {
-        return { minLength: { requiredLength: minLength, actualLength: value.length } };
+      
+      const stringValue = typeof value === 'string' ? value : String(value);
+      const trimmedLength = stringValue.trim().length;
+      
+      // If only spaces, fail validation if min length > 0
+      if (trimmedLength === 0) {
+        if (minLength > 0) {
+          return { 
+            minLength: { 
+              requiredLength: minLength, 
+              actualLength: 0,
+              isEmpty: true  // Special flag for spaces-only strings
+            } 
+          };
+        } else {
+          return null;
+        }
       }
+      
+      // Check trimmed length against min length
+      if (trimmedLength < minLength) {
+        return { 
+          minLength: { 
+            requiredLength: minLength, 
+            actualLength: trimmedLength 
+          } 
+        };
+      }
+      
       return null;
     };
   }
+
+  // maxLengthValidator(maxLength: number): ValidatorFn {
+  //   return (control: AbstractControl): { [key: string]: any } | null => {
+  //     const value = control.value;
+
+  //     // Check if value exists and is a valid string or can be converted to a string
+  //     if (value === null || value === undefined) {
+  //       return null; // No validation error for empty values
+  //     }
+
+  //     console.log('value.length > maxLength', value.length > maxLength)
+  //     if (value && typeof value === 'string' && value.length > maxLength) {
+  //       return { maxLength: { requiredLength: maxLength, actualLength: value.length } };
+  //     }
+  //     return null;
+  //   };
+  // }
+
+  // minLengthValidator(minLength: number): ValidatorFn {
+  //   return (control: AbstractControl): { [key: string]: any } | null => {
+  //     const value = control.value;
+
+  //     // Check if value exists and is a valid string or can be converted to a string
+  //     if (value === null || value === undefined) {
+  //       return null; // No validation error for empty values
+  //     }
+
+  //     if (value && typeof value === 'string' && value.length < minLength) {
+  //       return { minLength: { requiredLength: minLength, actualLength: value.length } };
+  //     }
+  //     return null;
+  //   };
+  // }
 }
