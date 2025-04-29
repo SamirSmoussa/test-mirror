@@ -23,7 +23,14 @@
 
           </h2>
 
-          <a *ngIf="service.category === 'License'" [href]="service.serviceLink" target="_blank">
+          <a *ngIf="service.category === 'License' && service.id != 26" [href]="service.serviceLink" target="_blank">
+
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request Service'" [color]="
+                'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+              "></app-dga-button>
+          </a>
+
+          <a *ngIf="service.category === 'License' && service.id == 26" [routerLink]="service.serviceLink">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'طلب الخدمة' : 'Request Service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'

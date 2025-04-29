@@ -94,6 +94,11 @@ export class LicenseServiceRequestComponent implements OnInit {
     en: 'Non-Networked Water Services License Request (Tanker)',
     ar: 'طلب ترخيص خدمات المياه اللاشبكية ( صهريج)',
   };
+  
+  headerContent: ILocalizedItem = {
+    en: 'This service allows applicants to request a license for non-networked water services using tankers, including potable water, non-potable water, treated water, and wastewater collection.',
+    ar: 'تتيح هذه الخدمة لمقدمي الطلبات طلب ترخيص لخدمات المياه اللاشبكية باستخدام الصهاريج، بما في ذلك المياه الصالحة للشرب، والمياه غير الصالحة للشرب، والمياه المعالجة، وتجميع مياه الصرف.',
+  };
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
