@@ -221,8 +221,8 @@ export class LicenseServiceRequestComponent implements OnInit {
       region: null,
       city: null,
 
-      contactName: 'Ahmad Ali',
-      contactNationalId: '1097405555',
+      contactName: 'Roaa Saud',
+      contactNationalId: '1097405276',
       contactPhoneNumber: '0565423373',
       contactEmail: 'ro-saud@hotmail.com',
     });
@@ -522,7 +522,8 @@ export class LicenseServiceRequestComponent implements OnInit {
           this.en === 'en' ? 'Close' : 'اغلاق'
         );
 
-        this.resetForm();
+        // this.resetForm();
+        this.router.navigate(['/services/request-networked-water-license']);
           
       },
       error: (err) => {
