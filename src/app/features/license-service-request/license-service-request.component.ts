@@ -168,6 +168,7 @@ export class LicenseServiceRequestComponent implements OnInit {
     this.form.get('requesterType')?.markAsTouched();
 
     this.updateFileValidation(type);
+    this.updateNationalIdOrUnifiedNumberPattern(type);
   }
   
   initForm() {
@@ -183,7 +184,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       city: [null, Validators.required],
 
       contactName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
-      contactNationalId: [null, Validators.required], // todo ro
+      contactNationalId: [null, Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)],
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
       
@@ -539,6 +540,25 @@ export class LicenseServiceRequestComponent implements OnInit {
     // Update validation status
     nationalIdFileControl?.updateValueAndValidity();
     commercialRegisterFileControl?.updateValueAndValidity();
+  }
+
+  updateNationalIdOrUnifiedNumberPattern(requesterType: string) {
+    // Update the nationalIdOrUnifiedNumber field validation based on requester type
+    const nationalIdControl = this.form.get('nationalIdOrUnifiedNumber');
+    if (nationalIdControl) {
+      if (requesterType === 'person') {
+        nationalIdControl.setValidators([
+          Validators.required,
+          Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)
+        ]);
+      } else if (requesterType === 'establishment') {
+        nationalIdControl.setValidators([
+          Validators.required,
+          Validators.pattern(Pattern.UNIFIED_NUMBER_START_PATTERN)
+        ]);
+      }
+      nationalIdControl.updateValueAndValidity();
+    }
   }
   
   private markFormGroupTouched(formGroup: FormGroup) {

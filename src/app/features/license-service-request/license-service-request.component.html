@@ -100,6 +100,7 @@
           [exactLength]="10"
           [label]="en == 'en' ? 'National Unified Number / National Id' : 'الرقم الوطني الموحد للمنشأة / الهوية الوطنية'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [patternKey]="requesterType === 'person' ? patternKeys.NATIONAL_ID_START : patternKeys.UNIFIED_NUMBER_START"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
@@ -153,6 +154,7 @@
           [exactLength]="10"
           [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+          [patternKey]="patternKeys.NATIONAL_ID_START"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
@@ -279,7 +281,7 @@
               [formControl]="$any(vehicle.get('plateNumber'))"
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
-              [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-)'"
+              [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens. Example: ب ت س 1234' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ب ت س 1234'"
               [patternKey]="patternKeys.SAUDI_PLATE_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
@@ -288,7 +290,7 @@
               [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
-              [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q)' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q)'"
+              [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q). مثال: ABC123456789012'"
               [patternKey]="patternKeys.CHASSIS_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
@@ -297,7 +299,7 @@
               [formControl]="$any(vehicle.get('serialNumber'))"
               [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
-              [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-)'"
+              [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-). مثال: SN12345678'"
               [patternKey]="patternKeys.SERIAL_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
@@ -335,6 +337,7 @@
               [maxValue]="1000000000"
               [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
               [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
+              [tooltip]="en == 'en' ? 'Must be a positive number between 1 and 1,000,000,000.' : 'يجب أن يكون رقمًا موجبًا بين 1 و 1,000,000,000.'"
               [isRequired]="true">
             </app-text-input-modern-temp>
           </div>
