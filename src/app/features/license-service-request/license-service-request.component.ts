@@ -20,6 +20,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../core/services/url.service';
 import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
 import { Pattern, PATTERN_KEYS } from '../../_shared/_helpers/pattern-validator';
+import { NafathService } from '../../_shared/_services/nafath.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-license-service-request',
@@ -65,7 +67,7 @@ export class LicenseServiceRequestComponent implements OnInit {
   patternKeys = PATTERN_KEYS;
   form: FormGroup;
   
-  showLogo = true;
+  showLoadingLogo = false;
   useTestData = false; // test
   isSubmitting = false;
 
@@ -133,6 +135,7 @@ export class LicenseServiceRequestComponent implements OnInit {
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
+    private nafathService: NafathService,
     private saudiCityApiService: SaudiCityApiService,
     private saudiCitiesService: SaudiCitiesService,
     private sweetAlertService: SweetAlertService,
@@ -147,7 +150,7 @@ export class LicenseServiceRequestComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.showLogo = false;
+    this.showLoadingLogo = false;
     this.setMetaTags();
     this.loadRegions();
 
@@ -391,82 +394,12 @@ export class LicenseServiceRequestComponent implements OnInit {
     }
   }
 
-
   onSubmit() {
     if (this.form.valid) {
 
+      this.showLoadingLogo = true;
       this.isSubmitting = true;
-      const formValue = this.form.value;
-
-      // Handle form submission
-      console.log('Form submitted:', this.form.value);
-
-      // Handle plants and vehicles data
-      const plants = formValue.plants?.map((plant: Plant) => {
-        return {
-          ...plant,
-        };
-      }) || [];
-      
-      const vehicles = formValue.vehicles?.map((vehicle: Vehicle) => {
-        return {
-          ...vehicle,
-        };
-      }) || [];
-
-      // Find the selected license type to get the name in both languages
-      const selectedLicenseId = formValue.licenseActivityId;
-      const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
-      const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
-
-      // Prepare the request model
-      const requestModel: CreateLicenseRequest = {
-        ...formValue,
-        licenseActivityNameAr: licenseTypeAr,
-        licenseActivityNameEn: licenseTypeEn, 
-        plantsJson: JSON.stringify(plants),
-        vehiclesJson: JSON.stringify(vehicles)
-      };
-
-      console.log('model data', requestModel);
-
-      this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
-        next: (response: any) => {
-          this.isSubmitting = false;
-
-          console.log('response', response)
-
-          this.sweetAlertService.success(
-            this.en === 'en' 
-              ? 'Request Submitted' 
-              : 'تم تقديم الطلب',
-            this.en === 'en' 
-              ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ 0 
-              : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + 0 ,
-            this.en === 'en' ? 'Close' : 'اغلاق'
-          );
-
-          this.resetForm();
-            
-        },
-        error: (err) => {
-          this.isSubmitting = false;
-            if (err.status === 400) {
-                this.sweetAlertService.warning(
-                    this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
-                    this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
-                    this.en == 'en' ? 'Ok' : 'موافق'
-                );
-                // this.router.navigate(['/dashboard/license-requests']);
-            } else {
-                this.sweetAlertService.error(
-                    this.en === 'en' ? 'Alert' : 'تنبيه',
-                    this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
-                    this.en === 'en' ? 'Ok' : 'موافق'
-                );
-            }
-        }
-      });
+      this.startAuth();
 
     } else {
       // Mark all form controls as touched to show validation errors
@@ -484,6 +417,128 @@ export class LicenseServiceRequestComponent implements OnInit {
         this.en === 'en' ? 'OK' : 'موافق'
       );
     }
+  }
+
+  startAuth() {
+    this.nafathService
+    .startNafathAuthentication('1097405276')
+    .pipe(take(1))
+    .subscribe((status) => {
+      switch (status) {
+        case 'COMPLETED':
+          console.log('Nafath verification completed ---');
+          console.log('1 ---');
+          this.showLoadingLogo = false;
+          this.onAuthenticationSuccess();
+
+          break;
+        case 'CANCELLED':
+          this.showLoadingLogo = false;
+          this.isSubmitting = false;
+          console.log('2 ---');
+          this.nafathService.showAuthenticationError(status);
+
+          break;
+        case 'EXPIRED':
+        case 'NOTFOUND':
+        case 'ERROR':
+          this.showLoadingLogo = false;
+          this.isSubmitting = false;
+          this.nafathService.showAuthenticationError(status);
+          console.log('3 ---');
+          break;
+
+        default:
+          this.showLoadingLogo = false;
+          this.isSubmitting = false;
+          console.log('4 ---');
+          break;
+      }
+    });
+  }
+
+  onAuthenticationSuccess() {
+    // Handle successful authentication
+    console.log('Authentication successful');
+    this.postRequest();
+  }
+
+  postRequest() {
+    // this.isSubmitting = true;
+    this.showLoadingLogo = true;
+    const formValue = this.form.value;
+
+    // Handle form submission
+    console.log('Form submitted:', this.form.value);
+
+    // Handle plants and vehicles data
+    const plants = formValue.plants?.map((plant: Plant) => {
+      return {
+        ...plant,
+      };
+    }) || [];
+    
+    const vehicles = formValue.vehicles?.map((vehicle: Vehicle) => {
+      return {
+        ...vehicle,
+      };
+    }) || [];
+
+    // Find the selected license type to get the name in both languages
+    const selectedLicenseId = formValue.licenseActivityId;
+    const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
+    const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
+
+    // Prepare the request model
+    const requestModel: CreateLicenseRequest = {
+      ...formValue,
+      licenseActivityNameAr: licenseTypeAr,
+      licenseActivityNameEn: licenseTypeEn, 
+      plantsJson: JSON.stringify(plants),
+      vehiclesJson: JSON.stringify(vehicles)
+    };
+
+    console.log('model data', requestModel);
+
+    this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
+      next: (response: any) => {
+        this.isSubmitting = false;
+        this.showLoadingLogo = false;
+
+        console.log('response', response)
+
+        this.sweetAlertService.success(
+          this.en === 'en' 
+            ? 'Request Submitted' 
+            : 'تم تقديم الطلب',
+          this.en === 'en' 
+            ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ response
+            : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + response ,
+          this.en === 'en' ? 'Close' : 'اغلاق'
+        );
+
+        this.resetForm();
+          
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        this.showLoadingLogo = false;
+          if (err.status === 400) {
+              this.sweetAlertService.warning(
+                  this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
+                  this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
+                  this.en == 'en' ? 'Ok' : 'موافق'
+              );
+              // this.router.navigate(['/dashboard/license-requests']);
+          } else {
+              this.sweetAlertService.error(
+                  this.en === 'en' ? 'Alert' : 'تنبيه',
+                  this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
+                  this.en === 'en' ? 'Ok' : 'موافق'
+              );
+          }
+      }
+    });
   }
 
   onSubmitTest() {
