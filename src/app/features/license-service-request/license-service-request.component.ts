@@ -425,8 +425,12 @@ export class LicenseServiceRequestComponent implements OnInit {
   }
 
   startAuth() {
+
+    const formValue = this.form.value;
+    const contactNationalId = formValue.contactNationalId;
+
     this.nafathService
-    .startNafathAuthentication('1097405276')
+    .startNafathAuthentication(contactNationalId)
     .pipe(take(1))
     .subscribe((status) => {
       switch (status) {
