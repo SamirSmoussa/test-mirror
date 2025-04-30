@@ -27,6 +27,8 @@ import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.inter
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { NafathService } from '../../../../_shared/_services/nafath.service';
+import { finalize, take } from 'rxjs';
 
 @Component({
   selector: 'app-dga-open-data-request',
@@ -85,7 +87,8 @@ export class DgaOpenDataRequestComponent implements OnInit {
     private router: Router,
     private metaService: Meta,
     private opendDtaServices: OpenDataService,
-    private sweetAlertService: SweetAlertService
+    private sweetAlertService: SweetAlertService,
+    private nafathService: NafathService
   ) {
     this.openDataForm = this.fb.group({
       entityName: ['', [Validators.required, Validators.maxLength(50)]],
@@ -156,38 +159,84 @@ export class DgaOpenDataRequestComponent implements OnInit {
         typeof value === 'string' ? value.trim() : value,
       ])
     );
-
     const openDataRequest: OpenDataRequest = {
       ...trimmedFormValues,
     };
-    this.opendDtaServices.addNewRequest(openDataRequest).subscribe(
-      (response) => {
-        this.showLogo = true;
-        setTimeout(() => {
+    if (!openDataRequest.identityNumber) {
+      this.sweetAlertService.error(
+        this.en == 'en' ? 'Error' : 'خطأ',
+        this.en == 'en'
+          ? 'Please enter your identity number'
+          : 'يرجى إدخال رقم الهوية',
+        this.en == 'en' ? 'Ok' : 'حسنا'
+      );
+    }
+    this.showLogo = true;
+    // Nafath verification
+    this.nafathService
+      .startNafathAuthentication(openDataRequest.identityNumber!)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            console.log('Nafath verification completed ---');
+            this.submitRequest(openDataRequest);
+            console.log('1 ---');
+
+            break;
+          case 'CANCELLED':
+            console.log('2 ---');
+            this.nafathService.showAuthenticationError(status);
+            this.showLogo = false;
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.nafathService.showAuthenticationError(status);
+            console.log('3 ---');
+            this.showLogo = false;
+            break;
+
+          default:
+            console.log('4 ---');
+            break;
+        }
+      });
+  }
+  submitRequest(openDataRequest: OpenDataRequest) {
+    this.opendDtaServices
+      .addNewRequest(openDataRequest)
+      .pipe(
+        finalize(() => {
           this.showLogo = false;
-          this.sweetAlertService
-            .successWithRating(
-              this.en == 'en'
-                ? 'Request Submitted Successfully'
-                : 'تم تقديم الطلب بنجاح',
-              this.en == 'en'
-                ? `Your request has been received. We will contact you shortly.`
-                : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
-            )
-            .then(() => {
-              this.router.navigate(['/open-data']);
-            });
-        }, 2000); // 2000ms = 2 seconds
-      },
-      (error) => {
-        console.error('Error creating request:', error);
-        this.sweetAlertService.error(
-          error.error.title,
-          error.error.detail,
-          this.en == 'en' ? 'Ok' : 'حسنا'
-        );
-      }
-    );
+        })
+      )
+      .subscribe(
+        (response) => {
+          setTimeout(() => {
+            this.sweetAlertService
+              .successWithRating(
+                this.en == 'en'
+                  ? 'Request Submitted Successfully'
+                  : 'تم تقديم الطلب بنجاح',
+                this.en == 'en'
+                  ? `Your request has been received. We will contact you shortly.`
+                  : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
+              )
+              .then(() => {
+                this.router.navigate(['/open-data']);
+              });
+          }, 2000); // 2000ms = 2 seconds
+        },
+        (error) => {
+          console.error('Error creating request:', error);
+          this.sweetAlertService.error(
+            error.error.title,
+            error.error.detail,
+            this.en == 'en' ? 'Ok' : 'حسنا'
+          );
+        }
+      );
   }
 
   check() {}
