@@ -24,4 +24,9 @@ export class TarasulDocumentStatusService {
     const endpoint = `${this.baseUrl}/api/GetDocumentStatus`;
     return this.http.post<TarasulDocumentResponse>(endpoint, requestBody);
   }
+
+  tarasulGetExternalDepartmentList(): Observable<any> {
+    const endpoint = `${this.baseUrl}/api/GetExternalDepartmentList`;
+    return this.http.get<any>(endpoint);
+  }
 }

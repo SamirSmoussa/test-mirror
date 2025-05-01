@@ -170,6 +170,7 @@ export class DgaTransactionInqueryFormComponent {
       this.keywords,
       this.language
     );
+    this.tarasulDocumentStatus.tarasulGetExternalDepartmentList();
   }
 
   navigateTo(link: ILink) {
