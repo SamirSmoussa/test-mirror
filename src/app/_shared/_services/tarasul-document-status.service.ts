@@ -39,7 +39,6 @@ export class TarasulDocumentStatusService {
 
   tarasulGetExternalDepartmentList(): Observable<any> {
     const endpoint = `${this.baseUrl}/api/GetExternalDepartmentList`;
-
     if (environment.url === 'https://tst.swa.gov.sa') {
       const observable = this.http.get<any>(endpoint,{
         headers: this.headers,
