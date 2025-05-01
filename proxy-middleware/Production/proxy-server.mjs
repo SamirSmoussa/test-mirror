@@ -10,7 +10,6 @@ import cors from 'cors';
 // import ReportsController from './Controllers/ReportsController.mjs';
 import { getGeminiResponse } from './Gemini/gemini-helper.mjs';
 // import CoopTraining from './Controllers/CoopTraining.mjs';
-import TarasulController from './Controllers/TarasulController.mjs';
 
 import multer from 'multer';
 import FormData from 'form-data';
@@ -169,7 +168,6 @@ const run = async () => {
   server.use(cookieParser());
   // server.use(ReportsController);
   // server.use('/coop',CoopTraining);
-  server.use(TarasulController);
 
   // Route for robots.txt
   server.get('/robots.txt', (req, res) => {
@@ -361,6 +359,8 @@ const run = async () => {
     }
   });
 
+  //Tarasul Begins here
+
   server.post('/api/GetDocumentStatus', async (req, res) => {
     const thirdPartyUrl = environment.tarasulUrl;
     try {
@@ -390,6 +390,44 @@ const run = async () => {
       }
     }
   });
+
+  server.get('/api/GetExternalDepartmentList', async (req, res) => {
+    const cabId=11601 //Incoming to SWA, 11602 - Outgoing from SWA and 11603- Within SWA
+    const UserId= "U983318";
+  
+    const thirdPartyUrl = environment.tarasuldepartmentListUrl+`?cabId=${cabId}&UserId=${UserId}`;
+    try {
+      const response = await axios({
+        method: 'get',
+        url: thirdPartyUrl,
+        headers: {
+          Authorization: environment.tarasulKey,
+          'Content-Type': 'application/json',
+        },
+        transformRequest: [(data, headers) => {
+          if (data) {
+            const jsonData = JSON.stringify(data);
+            headers['Content-Length'] = jsonData.length;
+            return jsonData;
+             }
+            return data;
+        }],
+      });
+      res.status(200).send(response.data);
+    } catch (error) {
+      if (error.response) {
+        res.status(error.response.status).send({
+          error: error.response.data || 'Error from third-party API',
+        });
+      } else if (error.request) {
+        res.status(500).send({ error: 'No response from third-party API', details: error.message });
+      } else {
+        res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+      }
+    }
+  });
+
+  //Tarasul Ends Here
 
     ///CoopTraining controller starts - has to be segregated into a different file later
 //1.
