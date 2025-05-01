@@ -8,6 +8,7 @@ export default {
 
   tarasulUrl: 'https://tarasul2.swcc.gov.sa/ECM7/api/Integration/GetDocumentStatus',
   tarasulKey: '1OnyrjfJgqyYPc2Vz5KzLB4y9WjhhGmYBb6+n0RoX+8=',
+  tarasuldepartmentListUrl: 'https://tarasul2.swcc.gov.sa/ecm7/api/Integration/GetFcntctLkData',
 
   coopTrainingUrl: 'https://apiext.swcc.gov.sa/K2Intgration',
   coopTrainingKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv'

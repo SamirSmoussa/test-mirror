@@ -10,6 +10,7 @@ import cors from 'cors';
 // import ReportsController from './Controllers/ReportsController.mjs';
 import { getGeminiResponse } from './Gemini/gemini-helper.mjs';
 // import CoopTraining from './Controllers/CoopTraining.mjs';
+import TarasulController from './Controllers/TarasulController.mjs';
 
 import multer from 'multer';
 import FormData from 'form-data';
@@ -168,6 +169,7 @@ const run = async () => {
   server.use(cookieParser());
   // server.use(ReportsController);
   // server.use('/coop',CoopTraining);
+server.use(TarasulController);
 
   // Route for robots.txt
   server.get('/robots.txt', (req, res) => {
