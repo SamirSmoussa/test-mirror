@@ -12,6 +12,7 @@ import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/
 import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 import { TarasulDocumentRequest } from "../../../../_shared/_models/tarasul-document-request.interface";
+import { TarasulDocumentIncomingRequest } from "../../../../_shared/_models/tarasul-document-incoming-request.interface";
 import { CompaniesService } from "../../../../_shared/_services/companies.service";
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 import { NafathService } from "../../../../_shared/_services/nafath.service";
@@ -170,8 +171,34 @@ export class DgaTransactionInqueryFormComponent {
       this.keywords,
       this.language
     );
-    this.tarasulDocumentStatus.tarasulGetExternalDepartmentList();
-  }
+
+    //To list out all the external Departments
+    this.tarasulDocumentStatus.tarasulGetExternalDepartmentList().subscribe(
+      {
+        next: (response) =>{
+          console.log(response);
+        },
+        error: (error) => console.error('Error fetching Sectors:', error)
+      }
+    );
+
+    const reqBody: TarasulDocumentIncomingRequest = {
+      cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+      docNo: "5000", //534656
+      docYear: "1446", //1444
+      docOrgnSrc: "null", //Optional
+      bSysDocNo: false, // False to pass InDocNo
+      fcntctId: "777001367",//From External Department List
+      lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+      userId: "name"
+    }
+    this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+      next: (response) => {
+        console.log(response);
+      },
+      error: (err) =>{}
+  });
+}
 
   navigateTo(link: ILink) {
     this.router.navigate([link.path], { fragment: link.fragment });
