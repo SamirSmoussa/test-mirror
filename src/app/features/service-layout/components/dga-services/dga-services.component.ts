@@ -226,6 +226,23 @@ export class DgaServicesComponent implements OnInit {
           slug: 'request-coop-training-program',
         }
       )
+
+      this.filterdService.sort((a, b) => {
+        // Check if service has beneficiaries array
+        const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
+        const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+
+        // Sort logic: Individual services first
+        if (hasIndividualA && !hasIndividualB) {
+          return -1; // a comes before b
+        } else if (!hasIndividualA && hasIndividualB) {
+          return 1;  // b comes before a
+        } else {
+          // If both have or don't have Individual, maintain original order
+          return 0;
+        }
+      });
+
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call
