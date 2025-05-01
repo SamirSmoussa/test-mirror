@@ -179,8 +179,8 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
         ar: 'سعادة م. ماجد بن عبدالله المبدل',
       },
       title: {
-        en: 'Ministry of Municipalities and Housing',
-        ar: 'وزارة البلديات والإسكان',
+        en: 'Assistant Minister of Municipalities and Housing for Planning and Development',
+        ar: 'مساعد وزير البلديات والإسكان للتخطيط والتطوير',
       },
       role: {
         en: 'Board Member',
