@@ -55,6 +55,7 @@ import { WaterIncidentReportService } from '../../services/water-incident-report
 import { HttpErrorResponse } from '@angular/common/http';
 import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
 import { AICameraCaptureComponent } from '../../../../_shared/components/ai-camera-capture/ai-camera-capture.component';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -150,7 +151,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     private titleService: Title,
     private urlService: UrlService,
     private waterIncidentReportService: WaterIncidentReportService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient
   ) {
     this.initForms();
   }
@@ -202,9 +204,41 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
+  // Add these properties to your component class
+  apiValues: string[] = [];
+  apiTestError: string | null = null;
+  isTestingApi: boolean = false;
+
+  // Add this method to your component
+  testApiConnection(): void {
+    this.isTestingApi = true;
+    this.apiValues = [];
+    this.apiTestError = null;
+
+    this.http
+      .get<string[]>('https://atit.sa/ar/api/values')
+      .pipe(
+        finalize(() => {
+          this.isTestingApi = false;
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          this.apiValues = response;
+          console.log('API response:', response);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.apiTestError = `Error: ${error.status} - ${error.statusText}`;
+          console.error('API connection error:', error);
+        },
+      });
+  }
+
+  // Call this in ngOnInit() to test on page load
   ngOnInit(): void {
     this.checkInquiry();
     this.loadIncidentTypes();
+    this.testApiConnection(); // Test API connection on initialization
   }
 
   loadIncidentTypes(): void {
