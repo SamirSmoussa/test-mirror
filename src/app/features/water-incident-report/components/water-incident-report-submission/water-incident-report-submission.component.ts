@@ -215,7 +215,16 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.checkInquiry();
     this.loadIncidentTypes();
 
-    // Subscribe to processing state changes from the AICameraComponent
+    // Subscribe to processing state changes from the AICameraComponent when it's available
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
+        this.isProcessingImage = isProcessing;
+      });
+    }
+  }
+
+  ngAfterViewInit() {
+    // Now that the view is initialized, we can safely subscribe to the component
     if (this.aiCameraComponent) {
       this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
         this.isProcessingImage = isProcessing;

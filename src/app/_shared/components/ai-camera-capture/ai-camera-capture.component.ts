@@ -206,7 +206,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
 
     this.isProcessing = true;
-    // Emit processing state change
+    // Emit processing state change - this is crucial
     this.processingStateChange.emit(true);
     this.errorMessage = null;
 
@@ -219,14 +219,14 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.http.post<AIImageAnalysisResult>(this.aiApiUrl, formData).subscribe({
       next: (result) => {
         this.isProcessing = false;
-        // Emit processing state change
+        // Emit processing state change is complete
         this.processingStateChange.emit(false);
         this.currentAIResult = result;
         this.showAIVerificationModal = true;
       },
       error: (error) => {
         this.isProcessing = false;
-        // Emit processing state change
+        // Emit processing state change is complete
         this.processingStateChange.emit(false);
         console.error('AI verification error:', error);
 

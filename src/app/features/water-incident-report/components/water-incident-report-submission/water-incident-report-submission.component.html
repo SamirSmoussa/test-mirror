@@ -314,9 +314,9 @@
               </app-dropdown-input>
             </div>
 
-            <!--  a hint message when incident type is locked -->
+            <!-- Add a hint message when incident type is locked during processing -->
             <div
-              *ngIf="isIncidentTypeLocked"
+              *ngIf="isProcessingImage"
               class="mt-2 text-sm text-amber-600 flex items-center p-2 bg-amber-50 rounded-md"
             >
               <svg
@@ -335,8 +335,8 @@
               </svg>
               <span>{{
                 en === "en"
-                  ? "Incident type cannot be changed after uploading images. Delete all images to change."
-                  : "لا يمكن تغيير نوع الحادث بعد تحميل الصور. احذف جميع الصور للتغيير."
+                  ? "Incident type cannot be changed while analyzing image."
+                  : "لا يمكن تغيير نوع الحادث أثناء تحليل الصورة."
               }}</span>
             </div>
 
