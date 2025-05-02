@@ -1,35 +1,47 @@
-<div class="space-y-2">
-  <label class="block text-sm font-medium text-gray-700">
-    <span *ngIf="control.invalid && control.touched" class="text-red-500 mr-1"
-      >*</span
-    >
+<div class="flex flex-col space-y-3 w-full">
+  <!-- Component Label -->
+  <label class="text-sm font-medium text-gray-700 flex items-center gap-1">
     {{ label }}
+    <span *ngIf="required" class="text-red-500">*</span>
   </label>
 
-  <button
-    type="button"
-    (click)="triggerCamera()"
-    [disabled]="!hasCamera"
-    class="w-full flex items-center justify-center px-4 py-2 border rounded-md focus:outline-none transition"
-    [ngClass]="{
-      'bg-white border-gray-300 hover:bg-gray-50 text-gray-700': hasCamera,
-      'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed': !hasCamera
-    }"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-5 w-5 mr-2"
-      [ngClass]="hasCamera ? 'text-gray-600' : 'text-gray-400'"
-      viewBox="0 0 20 20"
-      fill="currentColor"
+  <!-- Camera Trigger Button -->
+  <div class="flex gap-2">
+    <button
+      type="button"
+      (click)="triggerCamera()"
+      [disabled]="!hasCamera || images.length >= maxImages || isCapturing"
+      class="flex items-center justify-center gap-2 py-2 px-4 rounded-md border text-sm font-medium w-full relative transition-colors duration-200"
+      [ngClass]="{
+        'bg-white border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500':
+          hasCamera && images.length < maxImages && !isCapturing,
+        'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed':
+          !hasCamera || images.length >= maxImages || isCapturing
+      }"
     >
-      <path
-        d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-3.172a2 2 0 01-1.414-.586L9.586 2.586A2 2 0 008.172 2H4z"
-      />
-    </svg>
-    Take Photo
-  </button>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="w-5 h-5"
+      >
+        <path
+          d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+        />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+      <span>{{ images.length === 0 ? "Take Photo" : "Add Photo" }}</span>
+      <span *ngIf="maxImages > 1" class="absolute right-3 text-xs text-gray-500"
+        >{{ images.length }}/{{ maxImages }}</span
+      >
+    </button>
+  </div>
 
+  <!-- File Input (Hidden) -->
   <input
     #fileInput
     type="file"
@@ -39,18 +51,72 @@
     (change)="onFileSelected($event)"
   />
 
-  <p *ngIf="!hasCamera && isBrowser" class="text-sm text-gray-500">
+  <!-- Error Messages -->
+  <p *ngIf="errorMessage" class="text-xs text-red-500 mt-1">
+    {{ errorMessage }}
+  </p>
+
+  <!-- No Camera Warning -->
+  <p *ngIf="!hasCamera && isBrowser" class="text-xs text-amber-500 mt-1">
     No camera found on this device.
   </p>
 
-  <img
-    *ngIf="previewUrl"
-    [src]="previewUrl"
-    alt="Preview"
-    class="w-full h-auto rounded-md border border-gray-200 mt-2"
-  />
+  <!-- Capturing Indicator -->
+  <div
+    *ngIf="isCapturing"
+    class="flex items-center gap-2 text-sm text-gray-600"
+  >
+    <div
+      class="w-4 h-4 border-2 border-gray-200 border-t-blue-500 rounded-full animate-spin"
+    ></div>
+    <span>Preparing camera...</span>
+  </div>
 
-  <p *ngIf="control.touched && control.invalid" class="text-sm text-red-500">
-    {{ label }} is required.
+  <!-- Image Previews -->
+  <div
+    *ngIf="images.length > 0"
+    class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-2"
+  >
+    <div
+      *ngFor="let image of images; let i = index"
+      class="relative aspect-square rounded-md overflow-hidden"
+    >
+      <div class="relative w-full h-full overflow-hidden">
+        <img
+          [src]="image.url"
+          alt="Preview"
+          class="w-full h-full object-cover rounded-md border border-gray-300 transition-transform duration-200 hover:scale-105"
+        />
+        <button
+          type="button"
+          class="absolute top-1 right-1 w-6 h-6 rounded-full bg-white/80 flex items-center justify-center border-none cursor-pointer transition-all duration-200 hover:bg-white/95 hover:scale-110"
+          (click)="removeImage(i)"
+          title="Remove image"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="w-4 h-4 text-red-500"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="15" y1="9" x2="9" y2="15" />
+            <line x1="9" y1="9" x2="15" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Validation Message -->
+  <p
+    *ngIf="control.touched && control.invalid && required"
+    class="text-xs text-red-500 mt-1"
+  >
+    Please capture at least one image.
   </p>
 </div>
