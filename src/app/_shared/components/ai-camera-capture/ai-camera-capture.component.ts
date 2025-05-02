@@ -15,10 +15,18 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
+// Define interfaces for better type safety
 interface AIImageAnalysisResult {
   isMatch: boolean;
   confidence: number;
   description: string;
+}
+
+interface CapturedImage {
+  file: File;
+  url: string;
+  aiVerified: boolean;
+  description?: string;
 }
 
 @Component({
@@ -33,17 +41,13 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   @Input() maxImages: number = 3;
   @Input() required: boolean = true;
   @Input() incidentTypeCode: string = '';
+
   @Output() fileCaptured = new EventEmitter<File[]>();
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   hasCamera = false;
   isBrowser: boolean;
-  images: {
-    file: File;
-    url: string;
-    aiVerified: boolean;
-    description?: string;
-  }[] = [];
+  images: CapturedImage[] = [];
   isCapturing = false;
   isProcessing = false;
   errorMessage: string | null = null;
@@ -57,6 +61,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   showAIVerificationModal = false;
   currentAIResult: AIImageAnalysisResult | null = null;
   currentImagePreview: string | null = null;
+
+  @Output() processingStateChange = new EventEmitter<boolean>();
 
   private valueChangesSubscription?: Subscription;
 
@@ -109,6 +115,10 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   triggerCamera() {
+    // Clear any previous error messages
+    this.errorMessage = null;
+
+    // Check if incident type is selected
     if (!this.incidentTypeCode) {
       this.errorMessage =
         this.en === 'en'
@@ -117,6 +127,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Check if camera exists
     if (!this.hasCamera) {
       this.errorMessage =
         this.en === 'en'
@@ -125,6 +136,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Check if we've reached maximum images
     if (this.images.length >= this.maxImages) {
       this.errorMessage =
         this.en === 'en'
@@ -133,8 +145,17 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Check if an image is already being processed
+    if (this.isProcessing) {
+      this.errorMessage =
+        this.en === 'en'
+          ? 'Already analyzing an image. Please wait until the process completes.'
+          : 'يتم بالفعل تحليل صورة. يرجى الانتظار حتى تكتمل العملية.';
+      return;
+    }
+
+    // All checks passed, trigger camera
     this.isCapturing = true;
-    this.errorMessage = null;
     this.fileInput.nativeElement.click();
   }
 
@@ -185,6 +206,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
 
     this.isProcessing = true;
+    // Emit processing state change - this is crucial
+    this.processingStateChange.emit(true);
     this.errorMessage = null;
 
     // Create form data for API request
@@ -196,37 +219,32 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.http.post<AIImageAnalysisResult>(this.aiApiUrl, formData).subscribe({
       next: (result) => {
         this.isProcessing = false;
+        // Emit processing state change is complete
+        this.processingStateChange.emit(false);
         this.currentAIResult = result;
         this.showAIVerificationModal = true;
-
-        // If it's a match, prepare the image for addition but wait for user confirmation
-        if (result.isMatch) {
-          // Preparation only - we'll add it when user confirms
-          const imageIndex = this.images.length + 1;
-          const fileExtension = file.name.split('.').pop() || 'jpg';
-          const uniqueFile = this.renameFile(
-            file,
-            `IncidentImage${imageIndex}.${fileExtension}`
-          );
-
-          // Wait for user confirmation in the modal
-        }
       },
       error: (error) => {
         this.isProcessing = false;
+        // Emit processing state change is complete
+        this.processingStateChange.emit(false);
         console.error('AI verification error:', error);
+
+        // Construct a detailed error message
+        let errorDetails = '';
+        if (error.message) errorDetails += error.message;
+        if (error.error)
+          errorDetails +=
+            ' ' +
+            (typeof error.error === 'string'
+              ? error.error
+              : JSON.stringify(error.error));
+        if (error.status) errorDetails += ' (Status: ' + error.status + ')';
+
         this.errorMessage =
           this.en === 'en'
-            ? 'Error verifying image. Please try again.' +
-              error.message +
-              error.error +
-              error.status +
-              error.details
-            : 'خطأ في التحقق من الصورة. يرجى المحاولة مرة أخرى.' +
-              error.message +
-              error.error +
-              error.status +
-              error.details;
+            ? `Error verifying image. ${errorDetails}`
+            : `خطأ في التحقق من الصورة. ${errorDetails}`;
       },
     });
   }
@@ -279,11 +297,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.currentImagePreview = null;
   }
 
-  // Helper function to rename a file with a new name
-  private renameFile(file: File, newName: string): File {
-    return new File([file], newName, { type: file.type });
-  }
-
   removeImage(index: number) {
     this.images.splice(index, 1);
 
@@ -305,6 +318,11 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.updateFormControl();
   }
 
+  // Helper function to rename a file with a new name
+  private renameFile(file: File, newName: string): File {
+    return new File([file], newName, { type: file.type });
+  }
+
   clear() {
     this.images = [];
     this.updateFormControl();
@@ -317,5 +335,27 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.control.updateValueAndValidity();
     this.fileCaptured.emit(files);
     this.errorMessage = null;
+  }
+
+  // Helper method to get incident type label for display
+  getIncidentTypeLabel(): string {
+    // This would normally connect to the service, but for now just show the code
+    const incidentTypes: { [key: string]: { en: string; ar: string } } = {
+      MAIN_LEAK: { en: 'Main Network Leak', ar: 'تسريب من الشبكة الرئيسية' },
+      METER_LEAK: { en: 'Meter Leak', ar: 'تسريب من العداد' },
+      PROPERTY_OVERFLOW: { en: 'Property Overflow', ar: 'طفح من عقار' },
+      NETWORK_OVERFLOW: { en: 'Network Overflow', ar: 'طفح من الشبكة' },
+      MISUSE: { en: 'Water Misuse', ar: 'سوء استخدام' },
+      TANKERS: { en: 'Water Tankers', ar: 'صهاريج' },
+      QUALITY: { en: 'Water Quality', ar: 'جودة المياه' },
+    };
+
+    if (this.incidentTypeCode && incidentTypes[this.incidentTypeCode]) {
+      return this.en === 'en'
+        ? incidentTypes[this.incidentTypeCode].en
+        : incidentTypes[this.incidentTypeCode].ar;
+    }
+
+    return this.incidentTypeCode;
   }
 }
