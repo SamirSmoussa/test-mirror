@@ -54,7 +54,7 @@ import {
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
+import { AICameraCaptureComponent } from '../../../../_shared/components/ai-camera-capture/ai-camera-capture.component';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -78,7 +78,7 @@ import { CameraCaptureComponent } from '../../../../_shared/components/camera-ca
     LeafletMapComponent,
     AutoLocationComponent,
     FileDropzoneComponent,
-    CameraCaptureComponent,
+    AICameraCaptureComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -180,10 +180,10 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       shortAddress: [null],
       locationDescription: [''],
 
-      incidentTypeCode: ['', Validators.required],
+      incidentTypeCode: ['MAIN_LEAK', Validators.required],
       comments: [''],
 
-      images: [undefined, Validators.required],
+      images: [null, Validators.required],
 
       // Fields for UI display
       province: [null],
@@ -230,9 +230,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   popupTemplate = (entry: any) => {
     return `
-      <div class="p-2 text-center">
-        <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
-      </div>
+       <div class="p-2 text-center">
+         <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
+       </div>
     `;
   };
 
@@ -559,7 +559,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     }
   }
 
-  @ViewChild(CameraCaptureComponent) cameraComponent!: CameraCaptureComponent;
+  @ViewChild(AICameraCaptureComponent)
+  aiCameraComponent!: AICameraCaptureComponent;
 
   @ViewChild(AutoLocationComponent)
   autoLocationComponent!: AutoLocationComponent;
@@ -572,8 +573,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.dataAccuracyChecked = false;
 
     // Clear camera captured images if component exists
-    if (this.cameraComponent) {
-      this.cameraComponent.clear();
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.clear();
     }
 
     // Re-trigger auto location collection using the new method
@@ -605,7 +606,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   onQueryRefNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
-    input.value = input.value.replace(/[^A-Za-z0-9\-]/g, '');
+    input.value = input.value.replace(/[^A-Za-z0-9-]/g, '');
     this.inquiryForm.get('incidentReferenceNumber')?.setValue(input.value);
   }
 
