@@ -204,67 +204,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
-  // Add these properties to your component class
-  apiValues: string[] = [];
-  apiTestError: string | null = null;
-  isTestingApi: boolean = false;
-
-  // Add this method to your component
-  testApiConnection(): void {
-    this.isTestingApi = true;
-    this.apiValues = [];
-    this.apiTestError = null;
-
-    this.http
-      .get<string[]>('https://atit.sa/ar/api/values')
-      .pipe(
-        finalize(() => {
-          this.isTestingApi = false;
-        })
-      )
-      .subscribe({
-        next: (response) => {
-          this.apiValues = response;
-          console.log('API response:', response);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.apiTestError = `Error: ${error.status} - ${error.statusText}`;
-          console.error('API connection error:', error);
-        },
-      });
-  }
-
-  testPostApiConnection(): void {
-    this.isTestingApi = true;
-    this.apiValues = [];
-    this.apiTestError = null;
-
-    const formData = new FormData();
-    formData.append('value', 'test');
-
-    this.http
-      .post<string[]>('https://atit.sa/ar/api/values', formData)
-      .pipe(finalize(() => (this.isTestingApi = false)))
-      .subscribe({
-        next: (response) => {
-          console.log('POST response:', response);
-          this.apiValues = response;
-        },
-        error: (error: HttpErrorResponse) => {
-          console.error('POST error:', error);
-          // status 0 usually means CORS or network issue
-          this.apiTestError = `Error: ${error.status} – ${
-            error.statusText || 'Network/CORS error'
-          }`;
-        },
-      });
-  }
-
-  // Call this in ngOnInit() to test on page load
   ngOnInit(): void {
     this.checkInquiry();
     this.loadIncidentTypes();
-    this.testApiConnection(); // Test API connection on initialization
   }
 
   loadIncidentTypes(): void {
