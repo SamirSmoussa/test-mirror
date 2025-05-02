@@ -182,7 +182,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       shortAddress: [null],
       locationDescription: [''],
 
-      incidentTypeCode: ['MAIN_LEAK', Validators.required],
+      incidentTypeCode: ['', Validators.required],
       comments: [''],
 
       images: [null, Validators.required],
