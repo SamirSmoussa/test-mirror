@@ -132,6 +132,13 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   center: [number, number] = [24.0, 45.0];
   zoom: number = 15;
 
+  // AI Image Processing related
+  isIncidentTypeLocked: boolean = false;
+  isProcessingImage: boolean = false;
+
+  @ViewChild(AICameraCaptureComponent)
+  aiCameraComponent!: AICameraCaptureComponent;
+
   iconSelector = (entry: any): string => {
     return 'blue';
   };
@@ -204,9 +211,16 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.checkInquiry();
     this.loadIncidentTypes();
+
+    // Subscribe to processing state changes from the AICameraComponent
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
+        this.isProcessingImage = isProcessing;
+      });
+    }
   }
 
   loadIncidentTypes(): void {
@@ -426,6 +440,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.showLogo = true;
     this.isSending = true;
 
+    // Ensure incidentTypeCode is included regardless of the locked state
+    const incidentTypeCode = this.isIncidentTypeLocked
+      ? this.form.getRawValue().incidentTypeCode // Get value even if control is "visually disabled"
+      : this.form.value.incidentTypeCode;
+
     // Create a FormData object for the server request
     const report: SubmitWaterIncidentReportDTO = {
       reportedByUser: {
@@ -437,7 +456,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
-      incidentTypeCode: this.form.value.incidentTypeCode,
+      incidentTypeCode: incidentTypeCode, // Use the value we extracted above
       comments: this.form.value.comments,
       images: this.form.value.images,
     };
@@ -561,9 +580,6 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     }
   }
 
-  @ViewChild(AICameraCaptureComponent)
-  aiCameraComponent!: AICameraCaptureComponent;
-
   @ViewChild(AutoLocationComponent)
   autoLocationComponent!: AutoLocationComponent;
 
@@ -573,6 +589,10 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.localizedAddress = null;
     this.locationCollected = false;
     this.dataAccuracyChecked = false;
+
+    // Reset the incident type lock and processing states
+    this.isIncidentTypeLocked = false;
+    this.isProcessingImage = false;
 
     // Clear camera captured images if component exists
     if (this.aiCameraComponent) {
@@ -685,9 +705,16 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       files.forEach((file, index) => {
         console.log(`Image ${index + 1} name:`, file.name);
       });
+
+      // Lock the incident type dropdown when images are present
+      // (but don't actually disable the form control)
+      this.isIncidentTypeLocked = true;
     } else {
       // If no files, set to null so form validation can catch it
       this.form.get('images')?.setValue(null);
+
+      // Unlock the incident type dropdown when no images are present
+      this.isIncidentTypeLocked = false;
     }
   }
 
