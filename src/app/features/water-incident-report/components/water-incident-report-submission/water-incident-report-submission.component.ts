@@ -234,6 +234,32 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       });
   }
 
+  testPostApiConnection(): void {
+    this.isTestingApi = true;
+    this.apiValues = [];
+    this.apiTestError = null;
+
+    const formData = new FormData();
+    formData.append('value', 'test');
+
+    this.http
+      .post<string[]>('https://atit.sa/ar/api/values', formData)
+      .pipe(finalize(() => (this.isTestingApi = false)))
+      .subscribe({
+        next: (response) => {
+          console.log('POST response:', response);
+          this.apiValues = response;
+        },
+        error: (error: HttpErrorResponse) => {
+          console.error('POST error:', error);
+          // status 0 usually means CORS or network issue
+          this.apiTestError = `Error: ${error.status} – ${
+            error.statusText || 'Network/CORS error'
+          }`;
+        },
+      });
+  }
+
   // Call this in ngOnInit() to test on page load
   ngOnInit(): void {
     this.checkInquiry();

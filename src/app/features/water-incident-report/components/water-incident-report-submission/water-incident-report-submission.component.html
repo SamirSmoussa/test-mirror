@@ -197,6 +197,33 @@
         </div>
       </div>
 
+      <!-- Test POST API Button -->
+      <button
+        (click)="testPostApiConnection()"
+        [disabled]="isTestingApi"
+        class="mt-2 px-2 py-1 bg-green-100 text-green-800 rounded hover:bg-green-200"
+      >
+        {{ en === "en" ? "Test POST API" : "اختبار POST للـ API" }}
+      </button>
+
+      <!-- POST Success -->
+      <div
+        *ngIf="!isTestingApi && apiValues.length"
+        class="text-green-600 mt-2"
+      >
+        <p>
+          {{ en === "en" ? "POST API Response:" : "استجابة POST للـ API:" }}
+        </p>
+        <ul class="list-disc list-inside">
+          <li *ngFor="let v of apiValues">{{ v }}</li>
+        </ul>
+      </div>
+
+      <!-- POST Error -->
+      <div *ngIf="apiTestError" class="text-red-600 mt-2">
+        {{ apiTestError }}
+      </div>
+
       <form [formGroup]="form" (ngSubmit)="onSubmit()">
         <!-- Personal Information Section -->
         <div class="mb-6">
