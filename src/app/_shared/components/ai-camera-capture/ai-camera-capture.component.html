@@ -1,0 +1,353 @@
+<div class="w-full">
+  <!-- Component Label -->
+  <div class="flex justify-between items-center mb-2">
+    <label class="text-sm font-medium text-gray-700 flex items-center">
+      {{ label }}
+      <span *ngIf="required" class="text-red-500 ml-1">*</span>
+    </label>
+    <span *ngIf="images.length > 0" class="text-xs text-gray-500">
+      {{ images.length }}/{{ maxImages }} {{ en === "en" ? "images" : "صور" }}
+    </span>
+  </div>
+
+  <!-- Camera Button -->
+  <div class="mb-4">
+    <button
+      type="button"
+      (click)="triggerCamera()"
+      [disabled]="images.length >= maxImages || !incidentTypeCode"
+      class="flex items-center justify-center w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+      [ngClass]="{
+        'bg-gray-100': images.length >= maxImages || !incidentTypeCode
+      }"
+    >
+      <!-- Camera Icon -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+        />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+        />
+      </svg>
+      {{ en === "en" ? "Capture Photo" : "التقاط صورة" }}
+    </button>
+
+    <!-- Incident Type Warning - shown when button is disabled due to no incident type -->
+    <p
+      *ngIf="!incidentTypeCode"
+      class="mt-1 text-sm text-amber-600 flex items-center"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4 mr-1"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+        />
+      </svg>
+      {{
+        en === "en"
+          ? "Please select an incident type first"
+          : "يرجى تحديد نوع الحادث أولا"
+      }}
+    </p>
+
+    <!-- Hidden File Input -->
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      class="hidden"
+      [multiple]="false"
+      capture="environment"
+    />
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="errorMessage"
+    class="mt-2 mb-4 p-2 bg-red-50 text-red-700 rounded-md text-sm"
+  >
+    {{ errorMessage }}
+  </div>
+
+  <!-- Processing Indicator -->
+  <div
+    *ngIf="isProcessing"
+    class="mt-2 mb-4 p-2 bg-blue-50 text-blue-700 rounded-md text-sm flex items-center"
+  >
+    <svg
+      class="animate-spin h-4 w-4 mr-2"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        stroke-width="4"
+      ></circle>
+      <path
+        class="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+      ></path>
+    </svg>
+    {{
+      en === "en"
+        ? "Analyzing image with AI..."
+        : "تحليل الصورة بالذكاء الاصطناعي..."
+    }}
+  </div>
+
+  <!-- Image Preview Grid -->
+  <div
+    *ngIf="images.length > 0"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4"
+  >
+    <div
+      *ngFor="let image of images; let i = index"
+      class="relative rounded-lg overflow-hidden border border-gray-200 shadow-sm group"
+    >
+      <!-- Image Preview -->
+      <div class="relative pb-3/4 h-40">
+        <img
+          [src]="image.url"
+          alt="Captured image"
+          class="absolute h-full w-full object-cover"
+        />
+      </div>
+
+      <!-- Image Info Bar -->
+      <div class="px-2 py-1 bg-white border-t border-gray-200">
+        <!-- AI Verified Badge -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <span
+              class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800"
+            >
+              <svg
+                class="mr-1 h-3 w-3"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              {{ en === "en" ? "AI Verified" : "تم التحقق بالذكاء الاصطناعي" }}
+            </span>
+          </div>
+
+          <!-- Delete Button -->
+          <button
+            type="button"
+            (click)="removeImage(i)"
+            class="text-red-500 hover:text-red-700 focus:outline-none"
+            aria-label="Remove image"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- AI Description -->
+        <p
+          *ngIf="image.description"
+          class="text-xs text-gray-600 truncate mt-1"
+        >
+          {{ image.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Verification Modal -->
+  <div
+    *ngIf="showAIVerificationModal"
+    class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  >
+    <div
+      class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden"
+    >
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-gray-200">
+        <h3 class="text-lg font-medium text-gray-900">
+          {{
+            en === "en"
+              ? "AI Image Verification"
+              : "التحقق من الصورة بالذكاء الاصطناعي"
+          }}
+        </h3>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4">
+        <!-- Image Preview -->
+        <div
+          *ngIf="currentImagePreview"
+          class="mb-4 rounded-lg overflow-hidden shadow-sm"
+        >
+          <img
+            [src]="currentImagePreview"
+            alt="Image preview"
+            class="w-full object-contain max-h-60"
+          />
+        </div>
+
+        <!-- AI Result -->
+        <div *ngIf="currentAIResult" class="mb-4">
+          <!-- Result badge - success or error -->
+          <div class="flex justify-center mb-4">
+            <div
+              *ngIf="currentAIResult.isMatch"
+              class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800"
+            >
+              <svg
+                class="mr-1.5 h-4 w-4"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              {{ en === "en" ? "Image Verified" : "تم التحقق من الصورة" }}
+            </div>
+
+            <div
+              *ngIf="!currentAIResult.isMatch"
+              class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800"
+            >
+              <svg
+                class="mr-1.5 h-4 w-4"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              {{
+                en === "en" ? "Image Not Verified" : "لم يتم التحقق من الصورة"
+              }}
+            </div>
+          </div>
+
+          <!-- Confidence level -->
+          <div class="mb-3">
+            <p class="text-sm text-gray-600 mb-1 text-center">
+              {{ en === "en" ? "Confidence level:" : "مستوى الثقة:" }}
+              {{ (currentAIResult.confidence * 100).toFixed(0) }}%
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div
+                class="bg-blue-600 h-2 rounded-full"
+                [style.width.%]="currentAIResult.confidence * 100"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div
+            *ngIf="currentAIResult.description"
+            class="mb-4 p-3 bg-gray-50 rounded-md"
+          >
+            <p class="text-sm text-gray-800">
+              {{ currentAIResult.description }}
+            </p>
+          </div>
+
+          <!-- Message based on result -->
+          <p
+            *ngIf="currentAIResult.isMatch"
+            class="text-sm text-gray-700 text-center"
+          >
+            {{
+              en === "en"
+                ? "This image matches the selected incident type."
+                : "هذه الصورة تتطابق مع نوع الحادث المحدد."
+            }}
+          </p>
+
+          <p
+            *ngIf="!currentAIResult.isMatch"
+            class="text-sm text-gray-700 text-center"
+          >
+            {{
+              en === "en"
+                ? "This image does not match the selected incident type. Please try again with a different image."
+                : "هذه الصورة لا تتطابق مع نوع الحادث المحدد. يرجى المحاولة مرة أخرى بصورة مختلفة."
+            }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div
+        class="px-4 py-3 bg-gray-50 flex justify-end space-x-3 border-t border-gray-200"
+      >
+        <button
+          type="button"
+          (click)="closeAIVerificationModal()"
+          class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        >
+          {{ en === "en" ? "Cancel" : "إلغاء" }}
+        </button>
+
+        <button
+          *ngIf="currentAIResult?.isMatch"
+          type="button"
+          (click)="confirmAIVerifiedImage()"
+          class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        >
+          {{ en === "en" ? "Use Image" : "استخدام الصورة" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
