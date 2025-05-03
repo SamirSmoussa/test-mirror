@@ -22,6 +22,8 @@ import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-mo
 import { Pattern, PATTERN_KEYS } from '../../_shared/_helpers/pattern-validator';
 import { NafathService } from '../../_shared/_services/nafath.service';
 import { take } from 'rxjs';
+import { LeafletMapChooseComponent } from '../../_shared/components/leaflet-map-choose/leaflet-map-choose.component';
+import { LeafletMapComponent } from '../../_shared/components/leaflet-map/leaflet-map.component';
 
 @Component({
   selector: 'app-license-service-request',
@@ -39,7 +41,9 @@ import { take } from 'rxjs';
     DgaButtonComponent,
     DropdownInputComponent,
     DgaLoaderComponent,
-    TextInputModernTempComponent // temp input // has validation error fixes
+    TextInputModernTempComponent, // temp input // has validation error fixes
+    LeafletMapComponent,
+    LeafletMapChooseComponent
   ],
   animations: [
     trigger('fadeInOut', [
@@ -136,6 +140,11 @@ export class LicenseServiceRequestComponent implements OnInit {
   // ];
 
   requesterType: string = '';
+
+  // Map related properties
+  showMap: boolean = false;
+  currentPlantIndex: number | null = null;
+  currentMarkerPosition: { lat: number; lng: number } | null = null;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -575,6 +584,61 @@ export class LicenseServiceRequestComponent implements OnInit {
 
     this.resetForm();
   }
+
+  // map starts
+
+  // Open map modal for a specific plant
+  openMapModal(index: number) {
+    this.currentPlantIndex = index;
+    const plantFormGroup = this.plants.at(index) as FormGroup;
+    
+    const lat = Number(plantFormGroup.get('latitude')?.value);
+    const lng = Number(plantFormGroup.get('longitude')?.value);
+
+    if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+      this.currentMarkerPosition = { lat, lng };
+    } else {
+      // Default to Riyadh coordinates if no valid coordinates exist
+      this.currentMarkerPosition = { lat: 24.7136, lng: 46.6753 };
+    }
+
+    this.showMap = true;
+  }
+
+  // Handle map modal close
+  onMapClose() {
+    this.showMap = false;
+    this.currentPlantIndex = null;
+    this.currentMarkerPosition = null;
+  }
+
+  // Handle marker position change from the map component
+  onMarkerPositionChange(position: { lat: number; lng: number }) {
+    this.currentMarkerPosition = position;
+  }
+
+  // Handle location selection confirmation
+  onLocationChoose() {
+    if (this.currentPlantIndex !== null && this.currentMarkerPosition) {
+      const plantFormGroup = this.plants.at(this.currentPlantIndex) as FormGroup;
+      
+      plantFormGroup.patchValue({
+        latitude: this.formatCoordinate(this.currentMarkerPosition.lat),
+        longitude: this.formatCoordinate(this.currentMarkerPosition.lng)
+      });
+      
+      // Mark form as dirty to enable submit button
+      this.form.markAsDirty();
+    }
+    this.onMapClose();
+  }
+
+  // Helper method to format coordinate to 8 decimal places
+  private formatCoordinate(coord: number): string {
+    return coord.toFixed(8);
+  }
+
+  // map ends
 
   resetForm() {
     this.form = this.initForm();

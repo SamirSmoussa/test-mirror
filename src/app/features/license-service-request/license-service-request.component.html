@@ -184,7 +184,7 @@
       <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
       <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'الشيب أو المحطة' }} </h6>
 
-      <!-- Suppliers List -->
+      <!-- Supplier/Plant Section -->
       <div formArrayName="plants">
         <div *ngFor="let plant of plants.controls; let i = index" 
             [formGroupName]="i" 
@@ -216,26 +216,49 @@
               [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
               [patternKey]="patternKeys.TEXT"
               [isRequired]="true">
-            </app-text-input-modern-temp >
+            </app-text-input-modern-temp>
             
-            <div class="grid grid-cols-2 gap-2">
-              <app-text-input-modern-temp
-                [formControl]="$any(plant.get('latitude'))"
-                [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
-                [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
-                [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
-                [patternKey]="patternKeys.LATITUDE"
-                [isRequired]="true">
-              </app-text-input-modern-temp>
+            <div class="grid grid-cols-1 gap-2">
+              <!-- Location Coordinates with Map Button -->
+              <div class="grid grid-cols-2 gap-2">
+                <app-text-input-modern-temp
+                  [formControl]="$any(plant.get('latitude'))"
+                  [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
+                  [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
+                  [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
+                  [patternKey]="patternKeys.LATITUDE"
+                  [isRequired]="true">
+                </app-text-input-modern-temp>
+                
+                <app-text-input-modern-temp 
+                  [formControl]="$any(plant.get('longitude'))"
+                  [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
+                  [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
+                  [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
+                  [patternKey]="patternKeys.LONGITUDE"
+                  [isRequired]="true">
+                </app-text-input-modern-temp>
+              </div>
               
-              <app-text-input-modern-temp 
-                [formControl]="$any(plant.get('longitude'))"
-                [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
-                [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
-                [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
-                [patternKey]="patternKeys.LONGITUDE"
-                [isRequired]="true">
-              </app-text-input-modern-temp>
+              <!-- Map Button -->
+              <div>
+                <!-- <button type="button" (click)="openMapModal(i)" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                  </svg>
+                  {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
+                </button> -->
+                <button type="button" (click)="openMapModal(i)" 
+                  class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white 
+                  bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
+                  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)]
+                  transition-all duration-200 ease-in-out">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                  </svg>
+                  {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -426,3 +449,55 @@
     </form>
   </section>
 </app-dga-page-container>
+
+
+<!-- Map Modal  -->
+<div *ngIf="showMap" class="fixed inset-0 z-50 overflow-y-auto">
+  <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+    <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+      <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+    </div>
+
+    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">
+      &#8203;
+    </span>
+
+    <div class="inline-block w-full align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+      <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
+          {{ en == "en" ? "Choose Location" : "اختر الموقع" }}
+        </h3>
+        <div class="mt-2">
+          <app-leaflet-map-choose
+            [mapId]="'supplier-location-map'"
+            [center]="
+              currentMarkerPosition
+                ? [currentMarkerPosition.lat, currentMarkerPosition.lng]
+                : [24.7136, 46.6753]
+            "
+            [zoom]="6"
+            [initialMarker]="currentMarkerPosition"
+            (markerPositionChange)="onMarkerPositionChange($event)">
+          </app-leaflet-map-choose>
+        </div>
+      </div>
+      <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+        <button
+          type="button"
+          (click)="onLocationChoose()"
+          class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 text-base font-medium text-white 
+          bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
+          focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)] sm:ml-3 sm:w-auto sm:text-sm">
+          {{ en == "en" ? "Choose" : "اختيار" }}
+        </button>
+        
+        <button
+          type="button"
+          (click)="onMapClose()"
+          class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-all duration-200 ease-in-out">
+          {{ en == "en" ? "Cancel" : "إلغاء" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
