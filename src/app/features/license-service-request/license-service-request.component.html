@@ -208,6 +208,7 @@
           </div>
           
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Name on its own column -->
             <app-text-input-modern-temp 
               [formControl]="$any(plant.get('name'))"
               [label]="en == 'en' ? 'Name' : 'الاسم'"
@@ -218,38 +219,35 @@
               [isRequired]="true">
             </app-text-input-modern-temp>
             
-            <div class="grid grid-cols-1 gap-2">
-              <!-- Location Coordinates with Map Button -->
-              <div class="grid grid-cols-2 gap-2">
-                <app-text-input-modern-temp
-                  [formControl]="$any(plant.get('latitude'))"
-                  [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
-                  [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
-                  [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
-                  [patternKey]="patternKeys.LATITUDE"
-                  [isRequired]="true">
-                </app-text-input-modern-temp>
-                
-                <app-text-input-modern-temp 
-                  [formControl]="$any(plant.get('longitude'))"
-                  [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
-                  [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
-                  [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
-                  [patternKey]="patternKeys.LONGITUDE"
-                  [isRequired]="true">
-                </app-text-input-modern-temp>
-              </div>
+            <!-- Coordinates and Map Button -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <!-- Latitude -->
+              <app-text-input-modern-temp
+                [formControl]="$any(plant.get('latitude'))"
+                [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
+                [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
+                [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
+                [patternKey]="patternKeys.LATITUDE"
+                [isRequired]="true">
+              </app-text-input-modern-temp>
+              
+              <!-- Longitude -->
+              <app-text-input-modern-temp 
+                [formControl]="$any(plant.get('longitude'))"
+                [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
+                [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
+                [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
+                [patternKey]="patternKeys.LONGITUDE"
+                [isRequired]="true">
+              </app-text-input-modern-temp>
               
               <!-- Map Button -->
-              <div>
-                <!-- <button type="button" (click)="openMapModal(i)" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
-                  </svg>
-                  {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
-                </button> -->
+              <div class="flex flex-col">
+                <!-- Empty label to maintain alignment on desktop -->
+                <label class="hidden sm:block text-[13px] font-medium leading-[14px] text-transparent mb-2 flex items-center">&nbsp;</label>
+                <!-- Button aligned with inputs -->
                 <button type="button" (click)="openMapModal(i)" 
-                  class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white 
+                  class="inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white 
                   bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
                   focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)]
                   transition-all duration-200 ease-in-out">
@@ -257,13 +255,15 @@
                     <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                   </svg>
                   {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
+                  <!-- <span class="hidden sm:inline">{{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}</span>
+                  <span class="sm:hidden">{{ en == "en" ? "Map" : "الخريطة" }}</span> -->
                 </button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      
+            
       <!-- Add Supplier Button -->
       <div class="flex justify-end mb-6">
         <app-dga-button 
