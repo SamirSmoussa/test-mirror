@@ -527,7 +527,7 @@ export class LicenseServiceRequestComponent implements OnInit {
         );
 
         // this.resetForm();
-        this.router.navigate(['/services/request-networked-water-license']);
+        this.router.navigate(['/services/request-non-networked-water-license']);
           
       },
       error: (err) => {
@@ -571,7 +571,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       this.en === 'en' ? 'Close' : 'اغلاق'
     );
 
-    this.router.navigate(['/request-networked-water-license']);
+    this.router.navigate(['/request-non-networked-water-license']);
 
     this.resetForm();
   }
