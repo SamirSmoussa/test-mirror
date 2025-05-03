@@ -28,7 +28,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
           }"
         >
           <div class="flex items-center">
-            <span class="mr-2">
+            <span class="me-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
