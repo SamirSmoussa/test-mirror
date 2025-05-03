@@ -48,7 +48,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
               locationCollected
                 ? en === 'en'
                   ? 'Location collected successfully'
-                  : 'تم جمع الموقع بنجاح'
+                  : 'تم تحديد موقعك بنجاح'
                 : en === 'en'
                 ? 'Location access is required to submit this form'
                 : 'إذن الموقع مطلوب لتقديم هذا النموذج'
@@ -64,7 +64,11 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             [disabled]="isGettingLocation"
           >
             <span *ngIf="!isGettingLocation">
-              {{ en === 'en' ? 'Allow Location' : 'السماح بالموقع' }}
+              {{
+                en === 'en'
+                  ? 'Allow Location Acess'
+                  : 'السماح بإذن الوصول إلى الموقع'
+              }}
             </span>
             <span *ngIf="isGettingLocation">
               {{

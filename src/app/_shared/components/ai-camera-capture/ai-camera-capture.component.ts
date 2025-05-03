@@ -123,7 +123,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       this.errorMessage =
         this.en === 'en'
           ? 'Please select an incident type before capturing images.'
-          : 'يرجى تحديد نوع الحادث قبل التقاط الصور.';
+          : 'يرجى تحديد نوع البلاغ قبل التقاط الصور.';
       return;
     }
 
@@ -150,7 +150,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       this.errorMessage =
         this.en === 'en'
           ? 'Already analyzing an image. Please wait until the process completes.'
-          : 'يتم بالفعل تحليل صورة. يرجى الانتظار حتى تكتمل العملية.';
+          : 'يتم حالياً تحليل صورة. يرجى الانتظار حتى تكتمل العملية.';
       return;
     }
 
@@ -175,12 +175,12 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
+    // Validate file size (max 6MB) - We tried 5MB but iphone 15 pro sometimes takes 5MB+
+    if (file.size > 6 * 1024 * 1024) {
       this.errorMessage =
         this.en === 'en'
-          ? 'Image size should not exceed 5MB.'
-          : 'يجب ألا يتجاوز حجم الصورة 5 ميجابايت.';
+          ? 'Image size should not exceed 6MB.'
+          : 'يجب ألا يتجاوز حجم الصورة 6 ميجابايت.';
       return;
     }
 
@@ -201,7 +201,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       this.errorMessage =
         this.en === 'en'
           ? 'No incident type selected for AI verification.'
-          : 'لم يتم تحديد نوع الحادث للتحقق من الذكاء الاصطناعي.';
+          : 'لم يتم تحديد نوع البلاغ للتحقق من الذكاء الاصطناعي.';
       return;
     }
 
