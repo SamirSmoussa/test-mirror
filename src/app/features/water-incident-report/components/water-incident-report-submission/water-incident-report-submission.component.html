@@ -113,7 +113,7 @@
       class="flex items-center justify-start gap-2 px-4 mt-2"
     >
       <p class="font-semibold text-gray-700">
-        {{ en === "en" ? "Incident Type" : "نوع الحادث" }}
+        {{ en === "en" ? "Incident Type" : "نوع البلاغ" }}
       </p>
       <span class="text-gray-500">:</span>
       <p class="text-lg font-medium text-gray-800">
@@ -193,7 +193,7 @@
         <!-- Location Information Section -->
         <div class="mb-6">
           <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
-            {{ en === "en" ? "Incident Location" : "موقع الحادث" }}
+            {{ en === "en" ? "Incident Location" : "موقع البلاغ" }}
           </h3>
 
           <div class="mt-4">
@@ -290,7 +290,7 @@
         <!-- Incident Details Section -->
         <div class="mb-6">
           <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
-            {{ en === "en" ? "Incident Details" : "تفاصيل الحادث" }}
+            {{ en === "en" ? "Incident Details" : "تفاصيل البلاغ" }}
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
@@ -303,10 +303,10 @@
             >
               <app-dropdown-input
                 formControlName="incidentTypeCode"
-                [label]="en == 'en' ? 'Incident Type' : 'نوع الحادث'"
+                [label]="en == 'en' ? 'Incident Type' : 'نوع البلاغ'"
                 [options]="incidentTypes"
                 [placeholder]="
-                  en == 'en' ? 'Select Incident Type' : 'اختر نوع الحادث'
+                  en == 'en' ? 'Select Incident Type' : 'اختر نوع البلاغ'
                 "
                 [isRequired]="true"
                 [isDisabled]="isInquiry"
@@ -336,7 +336,7 @@
               <span>{{
                 en === "en"
                   ? "Incident type cannot be changed while analyzing image."
-                  : "لا يمكن تغيير نوع الحادث أثناء تحليل الصورة."
+                  : "لا يمكن تغيير نوع البلاغ أثناء تحليل الصورة."
               }}</span>
             </div>
 
@@ -349,7 +349,7 @@
               [placeholder]="
                 en == 'en'
                   ? 'Provide any additional details about the incident...'
-                  : 'أضف أي تفاصيل إضافية عن الحادث...'
+                  : 'أضف أي تفاصيل إضافية عن البلاغ...'
               "
               [description]="
                 isInquiry
@@ -374,7 +374,7 @@
               <!-- Use AI Camera Capture Component -->
               <app-ai-camera-capture
                 [control]="$any(form.get('images'))"
-                [label]="en == 'en' ? 'Incident Photos' : 'صور الحادث'"
+                [label]="en == 'en' ? 'Incident Photos' : 'صور البلاغ'"
                 [maxImages]="3"
                 [required]="true"
                 [incidentTypeCode]="form.get('incidentTypeCode')?.value"
