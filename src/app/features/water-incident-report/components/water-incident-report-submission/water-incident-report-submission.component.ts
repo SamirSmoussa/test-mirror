@@ -114,7 +114,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Water Incident Reporting Service',
-    ar: 'خدمة الإبلاغ عن حوادث المياه',
+    ar: 'خدمة البلاغات عن حوادث المياه',
   };
 
   form!: FormGroup;
@@ -246,7 +246,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
           this.en === 'en' ? 'Error' : 'خطأ',
           this.en === 'en'
             ? 'Failed to load incident types'
-            : 'فشل في تحميل أنواع الحوادث',
+            : 'فشل في تحميل أنواع البلاغات',
           this.en === 'en' ? 'OK' : 'موافق'
         );
       },
@@ -270,7 +270,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       this.isInquiry = true;
       this.isLoading = true;
       this.pageName = {
-        ar: 'خدمة الاستعلام عن بلاغ حوادث المياه',
+        ar: 'خدمة الاستعلام عن بلاغات المياه',
         en: 'Water Incident Report Inquiry',
       };
       this.form.disable();
@@ -282,8 +282,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Water Incident Report'
-        : 'الهيئة السعودية للمياه | بلاغ حوادث المياه';
+        ? 'SWA | Water Incident Report Service'
+        : 'الهيئة السعودية للمياه | خدمة بلاغات المياه';
 
     const description =
       this.en === 'en' ? this.headerContent.en : this.headerContent.ar;
@@ -396,7 +396,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       this.report.incidentAddress.longitude
     ) {
       this.mapData.push({
-        name: this.en === 'en' ? 'Incident Location' : 'موقع الحادث',
+        name: this.en === 'en' ? 'Incident Location' : 'موقع البلاغ',
         coords: [
           this.report.incidentAddress.latitude,
           this.report.incidentAddress.longitude,
@@ -525,10 +525,10 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
           this.sweetAlertService.successWithRating(
             this.en === 'en'
               ? 'Water Incident Report Submitted Successfully'
-              : 'تم تقديم بلاغ حادث المياه بنجاح',
+              : 'تم تقديم البلاغ بنجاح',
             this.en === 'en'
               ? `Your Water Incident Report #${res.incidentReferenceNumber} has been received. We will address it promptly.`
-              : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
+              : `تم استلام بلاغ المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
 
           // Reset the form to allow for a new submission
@@ -575,7 +575,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
         this.en === 'en' ? 'Duplicate Report' : 'بلاغ مكرر',
         this.en === 'en'
           ? 'A similar incident has already been reported in this area and is still active.'
-          : 'تم بالفعل الإبلاغ عن حادث مماثل في هذه المنطقة ولا يزال نشطًا.',
+          : 'تم تقديم بلاغ مماثل في هذه المنطقة ولا يزال نشطًا.',
         this.en === 'en' ? 'OK' : 'موافق'
       );
     } else {
