@@ -43,7 +43,8 @@ import { LeafletMapComponent } from '../../_shared/components/leaflet-map/leafle
     DgaLoaderComponent,
     TextInputModernTempComponent, // temp input // has validation error fixes
     LeafletMapComponent,
-    LeafletMapChooseComponent
+    LeafletMapChooseComponent,
+    CheckboxInputComponent
   ],
   animations: [
     trigger('fadeInOut', [
@@ -78,7 +79,11 @@ export class LicenseServiceRequestComponent implements OnInit {
   provinces: { value: string; label: string }[] = [];
   cities: { value: string; label: string }[] = [];
   regions: { value: string; label: string }[] = [];
-
+  dataAccuracyChecked: boolean = false;
+  dataAccuracyLabel: ILocalizedItem = {
+     en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to responding to all requests submitted via the "Miyah" application in connection with the provision of non-networked services, whether rendered to individuals or corporate entities. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
+     ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بالاستجابة للطلبات الواردة عن طريق تطبيق مياه في حال ممارسة النشاط للخدمات اللاشبكية، سواءً كانت للأفراد أو الشركات، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
+   };
 
   licenseTypes: { value: string; label: string }[] = [
     { value: 'potable-water', label: 'مياه صالحة للشرب' },
