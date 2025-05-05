@@ -5,6 +5,7 @@ import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
 import AOS from 'aos';
 import { GaAnalyticsService } from './app/_shared/_services/ga-analytics.service';
+import { environment } from './environments/environment';
 
 AOS.init();
 
@@ -14,7 +15,12 @@ const bootstrap = async () => {
     
     // Get the analytics service and initialize GA4
     const analyticsService = appRef.injector.get(GaAnalyticsService);
+    if(environment.production){
+      analyticsService.initialize('G-BQS9GWVTEZ'); 
+    }
+    else if(environment.staging){
     analyticsService.initialize('G-K6C630W71F'); 
+    }
   } catch (err) {
     console.error(err);
   }
