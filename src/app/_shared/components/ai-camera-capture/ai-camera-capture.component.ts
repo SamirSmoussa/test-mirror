@@ -1,4 +1,4 @@
-// ai-camera-capture.component.ts
+// ai-camera-capture.component.ts (updated with image optimization)
 
 import {
   Component,
@@ -16,6 +16,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { ImageOptimizationService } from '../../../core/services/image-optmization.service';
 
 // Define interfaces for better type safety
 interface AIImageAnalysisResult {
@@ -60,6 +61,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   images: CapturedImage[] = [];
   isCapturing = false;
   isProcessing = false;
+  isOptimizing = false; // New state for optimization process
   errorMessage: string | null = null;
   aiApiUrl =
     'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
@@ -87,7 +89,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: object,
-    private http: HttpClient
+    private http: HttpClient,
+    private imageOptimizationService: ImageOptimizationService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -226,11 +229,54 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
     if (!this.validateFile(file)) return;
 
-    // Create a preview for AI verification
-    this.createFilePreview(file);
+    // Start optimization process
+    this.optimizeAndProcessImage(file);
 
     // Reset file input to allow selecting the same file again
     input.value = '';
+  }
+
+  /**
+   * Optimize image and then process it with AI
+   */
+  private async optimizeAndProcessImage(file: File): Promise<void> {
+    try {
+      // Set optimizing state flag
+      this.isOptimizing = true;
+
+      // Create a simple preview for the original image
+      const originalPreview = URL.createObjectURL(file);
+      this.currentImagePreview = originalPreview;
+
+      console.log(`Original image size: ${(file.size / 1024).toFixed(2)}KB`);
+
+      // Optimize the image
+      const optimizedFile = await this.imageOptimizationService.optimizeImage(
+        file
+      );
+
+      // Revoke the original preview URL to free memory
+      URL.revokeObjectURL(originalPreview);
+
+      // Create a new preview for the optimized image
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.currentImagePreview = reader.result as string;
+        this.isOptimizing = false;
+
+        // Process optimized image with AI
+        this.verifyImageWithAI(optimizedFile);
+      };
+      reader.readAsDataURL(optimizedFile);
+    } catch (error) {
+      console.error('Image optimization error:', error);
+      this.isOptimizing = false;
+      this.setError(
+        this.en === 'en'
+          ? 'Failed to optimize the image. Please try again.'
+          : 'فشل في تحسين الصورة. يرجى المحاولة مرة أخرى.'
+      );
+    }
   }
 
   /**
@@ -258,18 +304,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
 
     return true;
-  }
-
-  /**
-   * Create a preview for the selected file
-   */
-  private createFilePreview(file: File): void {
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.currentImagePreview = reader.result as string;
-      this.verifyImageWithAI(file);
-    };
-    reader.readAsDataURL(file);
   }
 
   /**
