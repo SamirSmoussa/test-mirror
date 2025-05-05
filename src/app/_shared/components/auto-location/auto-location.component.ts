@@ -18,6 +18,8 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
   standalone: true,
   imports: [CommonModule, LeafletMapComponent],
   template: `
+    <!-- auto-location.component.html -->
+
     <div class="location-container">
       <!-- Geolocation Status -->
       <div class="mb-4">
@@ -68,7 +70,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             <span *ngIf="!isGettingLocation">
               {{
                 en === 'en'
-                  ? 'Allow Location Acess'
+                  ? 'Allow Location Access'
                   : 'السماح بإذن الوصول إلى الموقع'
               }}
             </span>
@@ -111,15 +113,16 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
 })
 export class AutoLocationComponent implements OnInit {
   @Input() locationData: ILocationAddress | null = null;
-  @Input() autoCollect = false; // New input to control auto-collection
+  @Input() autoCollect = false;
+  @Input() coordinatePrecision = 7;
+
   @Output() locationCollectedChange = new EventEmitter<boolean>();
   @Output() locationDataChange = new EventEmitter<{
     lat: number;
     lng: number;
   }>();
 
-  // Configuration
-  @Input() coordinatePrecision = 7;
+  // Language
   en = $localize`:@@en:en`;
 
   // Status flags
@@ -133,23 +136,16 @@ export class AutoLocationComponent implements OnInit {
   mapData: any[] = [];
   center: [number, number] = [24.0, 45.0]; // Default Saudi Arabia center
 
+  // Map functions
+  iconSelector = () => 'red';
+  isDraggable = () => false;
+
   // Geolocation options
   private geoOptions: PositionOptions = {
     enableHighAccuracy: true,
     timeout: 10000,
     maximumAge: 0,
   };
-
-  // Map functions
-  iconSelector = () => 'red';
-  isDraggable = () => false;
-  popupTemplate = () => `
-    <div class="p-2 text-center">
-      <div class="font-semibold text-lg mb-1 text-blue-main">
-        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
-      </div>
-    </div>
-  `;
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -163,10 +159,20 @@ export class AutoLocationComponent implements OnInit {
   }
 
   /**
-   * Public method to reset location state and re-trigger location collection
-   * Can be called from parent component after form submission
+   * Popup template for the map marker
    */
-  public resetAndGetLocation(): void {
+  popupTemplate = () => `
+    <div class="p-2 text-center">
+      <div class="font-semibold text-lg mb-1 text-blue-main">
+        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
+      </div>
+    </div>
+  `;
+
+  /**
+   * Public method to reset location state and re-trigger location collection
+   */
+  resetAndGetLocation(): void {
     // Reset state
     this.locationCollected = false;
     this.locationError = false;

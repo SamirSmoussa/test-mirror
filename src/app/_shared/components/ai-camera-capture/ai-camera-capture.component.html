@@ -1,4 +1,4 @@
-<!-- AI Camera Capture Component -->
+<!-- ai-camera-capture.component.html -->
 
 <ng-container>
   <div class="w-full">
@@ -109,7 +109,7 @@
         }}
       </button>
 
-      <!-- Incident Type Warning - shown when button is disabled due to no incident type -->
+      <!-- Incident Type Warning -->
       <div
         *ngIf="!incidentTypeCode"
         class="mt-2 text-sm text-amber-600 flex items-center p-2 bg-amber-50 rounded-md"
@@ -169,7 +169,7 @@
       <span>{{ errorMessage }}</span>
     </div>
 
-    <!-- Processing Status - when analyzing is in progress -->
+    <!-- Processing Status -->
     <div
       *ngIf="isProcessing"
       class="mt-2 mb-4 p-3 bg-blue-50 border border-blue-100 text-blue-700 rounded-md flex items-center justify-between animate-pulse"
@@ -219,7 +219,7 @@
       </svg>
     </div>
 
-    <!-- Empty State - when no images are present -->
+    <!-- Empty State -->
     <div
       *ngIf="images.length === 0 && !isProcessing"
       class="border-2 border-dashed border-gray-300 rounded-lg p-6 my-4 flex flex-col items-center justify-center text-center text-gray-500"
@@ -406,7 +406,7 @@
 
           <!-- AI Result -->
           <div *ngIf="currentAIResult" class="mb-4">
-            <!-- Result badge - success or error -->
+            <!-- Result badge -->
             <div class="flex justify-center mb-5">
               <div
                 *ngIf="currentAIResult.isMatch"

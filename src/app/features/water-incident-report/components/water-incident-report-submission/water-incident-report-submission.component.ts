@@ -1,19 +1,12 @@
 // water-incident-report-submission.component.ts
 import {
-  trigger,
-  state,
-  style,
-  transition,
-  animate,
-} from '@angular/animations';
-import { CommonModule } from '@angular/common';
-import {
   Component,
   OnInit,
   ViewChild,
   Inject,
   PLATFORM_ID,
 } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -22,65 +15,80 @@ import {
   Validators,
 } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { take, finalize } from 'rxjs';
+
+// Components
 import { CheckboxInputComponent } from '../../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { AddressDetailsComponent } from '../../../../_shared/components/address-details/address-details.component';
+import { LeafletMapComponent } from '../../../../_shared/components/leaflet-map/leaflet-map.component';
+import { LocationSelectionComponent } from '../../../../_shared/components/location-selection/location-selection.component';
+import { AutoLocationComponent } from '../../../../_shared/components/auto-location/auto-location.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ReplaceCommasWithHyphensPipe } from '../../../../_shared/pipes/replace-commas-with-hyphens.pipe';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { AICameraCaptureComponent } from '../../../../_shared/components/ai-camera-capture/ai-camera-capture.component';
+
+// Services
+import { NafathService } from '../../../../_shared/_services/nafath.service';
+import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
+import { UrlService } from '../../../../core/services/url.service';
+import { WaterIncidentReportService } from '../../services/water-incident-report.service';
+
+// Models
+import {
+  IWaterIncidentReport,
+  SubmitWaterIncidentReportDTO,
+  IncidentStatus,
+} from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import {
   IAddressNew,
   ILocationAddress,
 } from '../../../../_shared/_models/IAddress.interface';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
-import { NafathService } from '../../../../_shared/_services/nafath.service';
-import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
-import { AddressDetailsComponent } from '../../../../_shared/components/address-details/address-details.component';
-import { LeafletMapComponent } from '../../../../_shared/components/leaflet-map/leaflet-map.component';
-import { LocationSelectionComponent } from '../../../../_shared/components/location-selection/location-selection.component';
-import { AutoLocationComponent } from '../../../../_shared/components/auto-location/auto-location.component';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+
+// Animations
 import {
-  IPreviousRoutes,
-  ILink,
-} from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
-import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
-import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
-import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ReplaceCommasWithHyphensPipe } from '../../../../_shared/pipes/replace-commas-with-hyphens.pipe';
-import { UrlService } from '../../../../core/services/url.service';
-import {
-  IWaterIncidentReport,
-  SubmitWaterIncidentReportDTO,
-} from '../../../../_shared/_models/IWaterIncidentReport.interface';
-import { WaterIncidentReportService } from '../../services/water-incident-report.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { AICameraCaptureComponent } from '../../../../_shared/components/ai-camera-capture/ai-camera-capture.component';
-import { HttpClient } from '@angular/common/http';
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-water-incident-report',
   standalone: true,
   templateUrl: './water-incident-report-submission.component.html',
-  styleUrl: './water-incident-report-submission.component.scss',
+  styleUrls: ['./water-incident-report-submission.component.scss'],
   imports: [
     CommonModule,
     RouterModule,
-    DgaPageContainerComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    // Form components
     TextInputModernComponent2,
     DropdownInputComponent,
     CheckboxInputComponent,
-    FormsModule,
-    ReactiveFormsModule,
+    FileDropzoneComponent,
+    // DGA components
+    DgaPageContainerComponent,
     DgaButtonComponent,
-    DropdownInputComponent,
-    ReplaceCommasWithHyphensPipe,
     DgaLoaderComponent,
+    // Map/location components
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
-    FileDropzoneComponent,
+    // AI components
     AICameraCaptureComponent,
+    // Pipes
+    ReplaceCommasWithHyphensPipe,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -92,14 +100,18 @@ import { HttpClient } from '@angular/common/http';
   ],
 })
 export class WaterIncidentReportSubmissionComponent implements OnInit {
+  // Language settings
   en = $localize`:@@en:en`;
-  isSending: boolean = false;
-  isLoading: boolean = false;
-  showLogo: boolean = false;
-  dataAccuracyChecked: boolean = false;
-  isBodyOverlapped: boolean = true;
-  locationCollected: boolean = false; // Flag to track if location has been collected
 
+  // UI state
+  isSending = false;
+  isLoading = false;
+  showLogo = false;
+  dataAccuracyChecked = false;
+  isBodyOverlapped = true;
+  locationCollected = false;
+
+  // Component text content
   headerContent: ILocalizedItem = {
     en: 'Submit and track water incident reports, including leaks, overflows, quality issues, and more. Help us respond quickly to protect water resources.',
     ar: 'تقديم وتتبع بلاغات حوادث المياه، بما في ذلك التسربات والفيضانات ومشكلات الجودة وغيرها. ساعدنا على الاستجابة بسرعة لحماية موارد المياه.',
@@ -118,37 +130,43 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     ar: 'خدمة البلاغات عن حوادث المياه',
   };
 
+  // Forms
   form!: FormGroup;
   inquiryForm!: FormGroup;
+
+  // Data
   incidentTypes: { value: string; label: string }[] = [];
-  isInquiry: boolean = false;
+  isInquiry = false;
   report: IWaterIncidentReport | null = null;
 
   // Map-related properties
   selectedLocation: { lat: number; lng: number } | null = null;
   localizedAddress: IAddressNew | null = null;
-  locationTouched: boolean = false;
+  locationTouched = false;
   locationData: ILocationAddress | null = null;
   mapData: any[] = [];
-  center: [number, number] = [24.0, 45.0];
-  zoom: number = 15;
+  center: [number, number] = [24.0, 45.0]; // Default Saudi Arabia center
+  zoom = 15;
 
   // AI Image Processing related
-  isIncidentTypeLocked: boolean = false;
-  isProcessingImage: boolean = false;
+  isIncidentTypeLocked = false;
+  isProcessingImage = false;
 
+  // ViewChild components
   @ViewChild(AICameraCaptureComponent)
   aiCameraComponent!: AICameraCaptureComponent;
-
-  iconSelector = (entry: any): string => {
-    return 'blue';
-  };
-
-  isDraggable = (entry: any): boolean => {
-    return false;
-  };
-
   @ViewChild(LocationSelectionComponent) map!: LocationSelectionComponent;
+  @ViewChild(AutoLocationComponent)
+  autoLocationComponent!: AutoLocationComponent;
+
+  // Map configuration functions
+  iconSelector = () => 'blue';
+  isDraggable = () => false;
+  popupTemplate = (entry: any) => `
+    <div class="p-2 text-center">
+      <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
+    </div>
+  `;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -165,6 +183,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.initForms();
   }
 
+  /**
+   * Initialize form groups with validators
+   */
   private initForms(): void {
     this.form = this.fb.group({
       identityNumber: [
@@ -176,6 +197,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
         [Validators.required, Validators.pattern('^05\\d{8}$')],
       ],
 
+      // Location
       latitude: [
         null,
         [Validators.required, Validators.min(-90), Validators.max(90)],
@@ -184,18 +206,17 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
         null,
         [Validators.required, Validators.min(-180), Validators.max(180)],
       ],
-
       buildingNumber: [null],
       additionalNumber: [null],
       shortAddress: [null],
       locationDescription: [''],
 
+      // Incident details
       incidentTypeCode: ['', Validators.required],
       comments: [''],
-
       images: [null, Validators.required],
 
-      // Fields for UI display
+      // UI display fields
       province: [null],
       city: [null],
       suburb: [null],
@@ -215,17 +236,17 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   ngOnInit() {
     this.checkInquiry();
     this.loadIncidentTypes();
-
-    // Subscribe to processing state changes from the AICameraComponent when it's available
-    if (this.aiCameraComponent) {
-      this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
-        this.isProcessingImage = isProcessing;
-      });
-    }
+    this.subscribeToAICameraProcessingState();
   }
 
   ngAfterViewInit() {
-    // Now that the view is initialized, we can safely subscribe to the component
+    this.subscribeToAICameraProcessingState();
+  }
+
+  /**
+   * Subscribe to the AI camera component's processing state
+   */
+  private subscribeToAICameraProcessingState(): void {
     if (this.aiCameraComponent) {
       this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
         this.isProcessingImage = isProcessing;
@@ -233,6 +254,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     }
   }
 
+  /**
+   * Load incident types from the service
+   */
   loadIncidentTypes(): void {
     this.waterIncidentReportService.getIncidentTypes().subscribe({
       next: (types) => {
@@ -243,29 +267,14 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error loading incident types', err);
-        this.sweetAlertService.error(
-          this.en === 'en' ? 'Error' : 'خطأ',
-          this.en === 'en'
-            ? 'Failed to load incident types'
-            : 'فشل في تحميل أنواع البلاغات',
-          this.en === 'en' ? 'OK' : 'موافق'
-        );
+        this.showErrorAlert('Failed to load incident types');
       },
     });
   }
 
-  popupTemplate = (entry: any) => {
-    return `
-       <div class="p-2 text-center">
-         <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
-       </div>
-    `;
-  };
-
-  navigateTo(link: ILink) {
-    this.router.navigate([link.path], { fragment: link.fragment });
-  }
-
+  /**
+   * Check if we're in inquiry mode
+   */
   checkInquiry() {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
@@ -280,6 +289,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.setMetaTags();
   }
 
+  /**
+   * Set meta tags for SEO
+   */
   setMetaTags() {
     const title =
       this.en === 'en'
@@ -288,14 +300,13 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
     const description =
       this.en === 'en' ? this.headerContent.en : this.headerContent.ar;
-
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    // Set the page title
+    // Page title
     this.titleService.setTitle(title);
 
-    // Update the canonical URL
+    // Update canonical URL
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
@@ -345,6 +356,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
+  /**
+   * Handle inquiry form submission
+   */
   inquiryReport() {
     if (this.inquiryForm.invalid) return;
 
@@ -363,19 +377,16 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
           this.loadMapData();
           this.patchFormWithReport();
         },
-        error: (err) => {
+        error: () => {
           this.report = null;
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Error' : 'خطأ',
-            this.en === 'en'
-              ? 'No report found with the provided information'
-              : 'لم يتم العثور على بلاغ بالمعلومات المقدمة',
-            this.en === 'en' ? 'OK' : 'موافق'
-          );
+          this.showErrorAlert('No report found with the provided information');
         },
       });
   }
 
+  /**
+   * Populate form with report data from inquiry
+   */
   patchFormWithReport(): void {
     if (!this.report) return;
 
@@ -389,6 +400,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
+  /**
+   * Load map data from report
+   */
   loadMapData() {
     if (!this.report || !this.report.incidentAddress) return;
 
@@ -410,8 +424,16 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       ];
     }
 
-    const location = this.report.incidentAddress;
-    this.localizedAddress = {
+    this.localizedAddress = this.getLocalizedAddress(
+      this.report.incidentAddress
+    );
+  }
+
+  /**
+   * Extract localized address from geographical location
+   */
+  private getLocalizedAddress(location: any): IAddressNew {
+    return {
       iSO3166_2_lvl4: location.iSO3166_2_lvl4,
       country_code: location.country_code,
       postcode: location.postcode,
@@ -436,6 +458,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     };
   }
 
+  /**
+   * Handle main form submission
+   */
   onSubmit() {
     if (
       this.form.invalid ||
@@ -450,12 +475,12 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.showLogo = true;
     this.isSending = true;
 
-    // Ensure incidentTypeCode is included regardless of the locked state
+    // Get incident type code regardless of locked state
     const incidentTypeCode = this.isIncidentTypeLocked
-      ? this.form.getRawValue().incidentTypeCode // Get value even if control is "visually disabled"
+      ? this.form.getRawValue().incidentTypeCode
       : this.form.value.incidentTypeCode;
 
-    // Create a FormData object for the server request
+    // Create report DTO
     const report: SubmitWaterIncidentReportDTO = {
       reportedByUser: {
         identityNumber: this.form.value.identityNumber,
@@ -466,47 +491,53 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
-      incidentTypeCode: incidentTypeCode, // Use the value we extracted above
+      incidentTypeCode: incidentTypeCode,
       comments: this.form.value.comments,
       images: this.form.value.images,
     };
 
-    // Nafath verification - Disabled for testing purposes
-    // this.nafathService
-    //   .startNafathAuthentication(report.reportedByUser.identityNumber)
-    //   .pipe(take(1))
-    //   .subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         this.submitReport(report);
-    //         break;
-    //       case 'CANCELLED':
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         this.onAuthenticationCancelled();
-    //         this.nafathService.showAuthenticationError(status);
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         this.nafathService.showAuthenticationError(status);
-    //         break;
-    //       default:
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         break;
-    //     }
-    //   });
+    // In a production environment, we would use Nafath authentication
+    // Currently disabled for testing purposes
+    /*
+    this.nafathService
+      .startNafathAuthentication(report.reportedByUser.identityNumber)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            this.submitReport(report);
+            break;
+          case 'CANCELLED':
+            this.showLogo = false;
+            this.isSending = false;
+            this.onAuthenticationCancelled();
+            this.nafathService.showAuthenticationError(status);
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          default:
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+        }
+      });
+    */
 
+    // Directly submit report for testing
     this.submitReport(report);
   }
 
+  /**
+   * Submit report to the API
+   */
   private submitReport(report: SubmitWaterIncidentReportDTO) {
-    // If the report contains images, make sure they're properly named
+    // Log image information for debugging
     if (report.images && Array.isArray(report.images)) {
-      // Log the files being sent to the API
       console.log(`Submitting ${report.images.length} images to API:`);
       report.images.forEach((file, i) => {
         console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
@@ -523,107 +554,232 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       )
       .subscribe({
         next: (res) => {
-          this.sweetAlertService.successWithRating(
-            this.en === 'en'
-              ? 'Water Incident Report Submitted Successfully'
-              : 'تم تقديم البلاغ بنجاح',
-            this.en === 'en'
-              ? `Your Water Incident Report #${res.incidentReferenceNumber} has been received. We will address it promptly.`
-              : `تم استلام بلاغ المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
-          );
-
+          this.showSuccessAlert(res.incidentReferenceNumber);
           // Reset the form to allow for a new submission
           this.resetForm();
-
-          // Remove the router navigation to stay on the same page
-          // this.router.navigate(['/services/request-service/submit-citizens-violation-report2']);
         },
         error: (err: HttpErrorResponse) => {
-          // Error handling code remains the same...
-          // 1) Log everything locally
-          console.error('=== Submit Report Error ===');
-          console.error('Status:', err.status);
-          console.error('Headers:', err.headers);
-          console.error('Error body:', err.error);
-          console.error('Message:', err.message);
-
-          // 2) Build a concise detail string
-          let detail = '';
-          if (err.error) {
-            detail =
-              typeof err.error === 'string'
-                ? err.error
-                : JSON.stringify(err.error, null, 2);
-          } else {
-            detail = err.message;
-          }
-
-          // 3) Show it in SweetAlert so you can copy it off your phone
-          this.sweetAlertService.error(
-            this.en === 'en'
-              ? `Error ${err.status}`
-              : `خطأ ${err.status} ${err.headers} ${err.error} ${err.message}`,
-            detail,
-            this.en === 'en' ? 'Copy Details' : 'نسخ التفاصيل'
-          );
+          this.handleSubmissionError(err);
         },
       });
   }
 
-  private handleError(error: any) {
-    if (error.status === 400 && error.error?.title === 'Duplicate incident') {
-      this.sweetAlertService.error(
-        this.en === 'en' ? 'Duplicate Report' : 'بلاغ مكرر',
-        this.en === 'en'
-          ? 'A similar incident has already been reported in this area and is still active.'
-          : 'تم تقديم بلاغ مماثل في هذه المنطقة ولا يزال نشطًا.',
-        this.en === 'en' ? 'OK' : 'موافق'
-      );
-    } else {
-      this.sweetAlertService.error(
-        this.en === 'en' ? 'Error' : 'خطأ',
-        this.en === 'en'
-          ? 'An error occurred while submitting your report. Please try again later.'
-          : 'حدث خطأ أثناء تقديم بلاغك. يرجى المحاولة مرة أخرى لاحقًا.',
-        this.en === 'en' ? 'OK' : 'موافق'
-      );
-    }
+  /**
+   * Show success alert for submission
+   */
+  private showSuccessAlert(referenceNumber: string): void {
+    this.sweetAlertService.successWithRating(
+      this.en === 'en'
+        ? 'Water Incident Report Submitted Successfully'
+        : 'تم تقديم البلاغ بنجاح',
+      this.en === 'en'
+        ? `Your Water Incident Report #${referenceNumber} has been received. We will address it promptly.`
+        : `تم استلام بلاغ المياه رقم #${referenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
+    );
   }
 
-  @ViewChild(AutoLocationComponent)
-  autoLocationComponent!: AutoLocationComponent;
+  /**
+   * Handle error in API submission
+   */
+  private handleSubmissionError(err: HttpErrorResponse): void {
+    // Log error details for debugging
+    console.error('=== Submit Report Error ===');
+    console.error('Status:', err.status);
+    console.error('Headers:', err.headers);
+    console.error('Error body:', err.error);
+    console.error('Message:', err.message);
 
+    // Build error message
+    let detail = '';
+    if (err.error) {
+      detail =
+        typeof err.error === 'string'
+          ? err.error
+          : JSON.stringify(err.error, null, 2);
+    } else {
+      detail = err.message;
+    }
+
+    // Show error alert
+    this.sweetAlertService.error(
+      this.en === 'en' ? `Error ${err.status}` : `خطأ ${err.status}`,
+      detail,
+      this.en === 'en' ? 'Copy Details' : 'نسخ التفاصيل'
+    );
+  }
+
+  /**
+   * Generic error alert
+   */
+  private showErrorAlert(messageKey: string): void {
+    const messages = {
+      'Failed to load incident types': {
+        en: 'Failed to load incident types',
+        ar: 'فشل في تحميل أنواع البلاغات',
+      },
+      'No report found with the provided information': {
+        en: 'No report found with the provided information',
+        ar: 'لم يتم العثور على بلاغ بالمعلومات المقدمة',
+      },
+      'Duplicate Report': {
+        en: 'A similar incident has already been reported in this area and is still active.',
+        ar: 'تم تقديم بلاغ مماثل في هذه المنطقة ولا يزال نشطًا.',
+      },
+      'General Error': {
+        en: 'An error occurred while submitting your report. Please try again later.',
+        ar: 'حدث خطأ أثناء تقديم بلاغك. يرجى المحاولة مرة أخرى لاحقًا.',
+      },
+    };
+
+    const titleText = this.en === 'en' ? 'Error' : 'خطأ';
+    const message =
+      messages[messageKey as keyof typeof messages] ||
+      messages['General Error'];
+    const buttonText = this.en === 'en' ? 'OK' : 'موافق';
+
+    this.sweetAlertService.error(
+      titleText,
+      this.en === 'en' ? message.en : message.ar,
+      buttonText
+    );
+  }
+
+  /**
+   * Reset form to initial state
+   */
   resetForm() {
+    // Reset form and state
     this.form.reset();
     this.locationData = null;
     this.localizedAddress = null;
     this.locationCollected = false;
     this.dataAccuracyChecked = false;
-
-    // Reset the incident type lock and processing states
     this.isIncidentTypeLocked = false;
     this.isProcessingImage = false;
 
-    // Clear camera captured images if component exists
+    // Clear camera captured images
     if (this.aiCameraComponent) {
       this.aiCameraComponent.clear();
     }
 
-    // Re-trigger auto location collection using the new method
+    // Re-trigger auto location collection
     if (this.autoLocationComponent) {
       this.autoLocationComponent.resetAndGetLocation();
     }
 
-    // Initialize the form with default values if needed
+    // Set default values
     this.form.patchValue({
-      // Add any default values you want to set after reset
-      // For example:
       identityNumber: '1097405326',
       mobileNumber: '0595399393',
     });
   }
 
-  // Input validation methods
+  // UI Handlers
+
+  /**
+   * Open map modal for location selection
+   */
+  openMapModal() {
+    this.map.openMapModal();
+  }
+
+  /**
+   * Handle location description update
+   */
+  getLocationDescription(value: string) {
+    this.form.patchValue({
+      locationDescription: value,
+    });
+  }
+
+  /**
+   * Handle location change from map component
+   */
+  onLocationChange(locationData: ILocationAddress) {
+    if (!locationData) return;
+
+    this.locationData = locationData;
+    this.selectedLocation = {
+      lat: this.locationData.latitude,
+      lng: this.locationData.longitude,
+    };
+
+    this.localizedAddress =
+      this.en === 'en' ? locationData.addressEn : locationData.addressAr;
+
+    this.updateFormWithLocation(locationData);
+  }
+
+  /**
+   * Update form with location data
+   */
+  private updateFormWithLocation(locationData: ILocationAddress): void {
+    this.form.patchValue({
+      latitude: locationData.latitude,
+      longitude: locationData.longitude,
+      country: this.localizedAddress?.country || ' - ',
+      state: this.localizedAddress?.state || ' - ',
+      province: this.localizedAddress?.province || ' - ',
+      city: this.localizedAddress?.city || ' - ',
+      municipality: this.localizedAddress?.municipality || ' - ',
+      neighbourhood: this.localizedAddress?.neighbourhood || ' - ',
+      road: this.localizedAddress?.road || ' - ',
+      postcode: this.localizedAddress?.postcode || ' - ',
+    });
+
+    this.form.markAsDirty();
+  }
+
+  /**
+   * Handle image selection
+   */
+  onImagesChanged(files: File[]): void {
+    if (files && files.length > 0) {
+      // Update form control
+      this.form.get('images')?.setValue(files);
+      this.form.get('images')?.markAsDirty();
+      this.form.get('images')?.updateValueAndValidity();
+
+      // Log files for troubleshooting
+      files.forEach((file, index) => {
+        console.log(`Image ${index + 1} name:`, file.name);
+      });
+
+      // Lock incident type when images are present
+      this.isIncidentTypeLocked = true;
+    } else {
+      // Clear images
+      this.form.get('images')?.setValue(null);
+      this.isIncidentTypeLocked = false;
+    }
+  }
+
+  /**
+   * Track auto location collection status
+   */
+  onAutoLocationCollectedChange(collected: boolean): void {
+    this.locationCollected = collected;
+  }
+
+  /**
+   * Handle auto location coordinates
+   */
+  onAutoLocationChange(location: { lat: number; lng: number }): void {
+    if (!location) return;
+
+    // Update form with coordinates
+    this.form.patchValue({
+      latitude: location.lat,
+      longitude: location.lng,
+    });
+
+    // Get address details for the coordinates
+    this.fetchAddressDetails(location.lat, location.lng);
+  }
+
+  /**
+   * Input validation helpers
+   */
   onIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
@@ -648,7 +804,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.inquiryForm.get('identityNumber')?.setValue(input.value);
   }
 
-  // Authentication handlers
+  /**
+   * Authentication event handlers
+   */
   onAuthenticationSuccess() {
     console.log('Authentication successful');
   }
@@ -659,98 +817,15 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   onAuthenticationFailure(reason: string) {
     console.log('Authentication failed:', reason);
-    this.handleError(reason);
+    this.showErrorAlert('General Error');
   }
 
-  // Map methods
-  openMapModal() {
-    this.map.openMapModal();
-  }
-
-  getLocationDescription(value: string) {
-    this.form.patchValue({
-      locationDescription: value,
-    });
-  }
-
-  onLocationChange(locationData: ILocationAddress) {
-    if (!locationData) return;
-
-    this.locationData = locationData;
-    this.selectedLocation = {
-      lat: this.locationData.latitude,
-      lng: this.locationData.longitude,
-    };
-
-    this.localizedAddress =
-      this.en === 'en' ? locationData.addressEn : locationData.addressAr;
-
-    this.form.patchValue({
-      latitude: locationData.latitude,
-      longitude: locationData.longitude,
-      country: this.localizedAddress?.country || ' - ',
-      state: this.localizedAddress?.state || ' - ',
-      province: this.localizedAddress?.province || ' - ',
-      city: this.localizedAddress?.city || ' - ',
-      municipality: this.localizedAddress?.municipality || ' - ',
-      neighbourhood: this.localizedAddress?.neighbourhood || ' - ',
-      road: this.localizedAddress?.road || ' - ',
-      postcode: this.localizedAddress?.postcode || ' - ',
-    });
-
-    this.form.markAsDirty();
-  }
-
-  onImagesChanged(files: File[]): void {
-    console.log('Images selected:', files);
-
-    // Update the form control with the selected images
-    if (files && files.length > 0) {
-      // Make sure we're sending all files to the backend
-      this.form.get('images')?.setValue(files);
-      this.form.get('images')?.markAsDirty();
-      this.form.get('images')?.updateValueAndValidity();
-
-      // Log each file name for troubleshooting
-      files.forEach((file, index) => {
-        console.log(`Image ${index + 1} name:`, file.name);
-      });
-
-      // Lock the incident type dropdown when images are present
-      // (but don't actually disable the form control)
-      this.isIncidentTypeLocked = true;
-    } else {
-      // If no files, set to null so form validation can catch it
-      this.form.get('images')?.setValue(null);
-
-      // Unlock the incident type dropdown when no images are present
-      this.isIncidentTypeLocked = false;
-    }
-  }
-
-  // New methods for automatic location
-  onAutoLocationCollectedChange(collected: boolean): void {
-    this.locationCollected = collected;
-  }
-
-  onAutoLocationChange(location: { lat: number; lng: number }): void {
-    if (!location) return;
-
-    // Update the form with latitude and longitude
-    this.form.patchValue({
-      latitude: location.lat,
-      longitude: location.lng,
-    });
-
-    // Use reverse geocoding service to get address (would need implementation)
-    // For now, just setting location details manually
-    this.fetchAddressDetails(location.lat, location.lng);
-  }
-
-  // Simple mock implementation - in a real app, you would use a geocoding service
+  /**
+   * Geocode coordinates to address (simplified implementation)
+   */
   private fetchAddressDetails(lat: number, lng: number): void {
-    // For demo purposes, let's create a simple address
-    // In a real app, you'd make an API call to a geocoding service
+    // In a real app, you would call a geocoding service API
+    // This is a mock implementation
     const mockAddress: IAddressNew = {
       country: 'Saudi Arabia',
       province: 'Riyadh Province',
@@ -763,7 +838,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
     this.localizedAddress = mockAddress;
 
-    // Here you would normally update the form with the fetched address details
+    // Update the form with address details
     this.form.patchValue({
       country: mockAddress.country || ' - ',
       province: mockAddress.province || ' - ',

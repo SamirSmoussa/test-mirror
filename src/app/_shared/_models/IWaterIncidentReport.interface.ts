@@ -3,21 +3,26 @@
 import { IAddressNew } from './IAddress.interface';
 
 /**
- * Represents a water incident report
+ * Classification of incident types with localized names
  */
-export interface IWaterIncidentReport {
-  id: number;
-  incidentReferenceNumber: string;
-  externalReferenceNumber?: string;
-  incidentTypeCode: string;
-  createdAt: Date;
-  updatedAt: Date;
-  reportedByUser?: IReportedByUser;
-  reportedByOrg?: IReportedByOrg;
-  status: IncidentStatus;
-  incidentAddress: IGeographicalLocation;
-  images: IAttachmentNew[];
-  comments: string;
+export interface IncidentType {
+  code: string;
+  nameAr: string;
+  nameEn: string;
+  order: number;
+  isActive: boolean;
+}
+
+/**
+ * Possible states of a water incident report
+ */
+export enum IncidentStatus {
+  NEW = 'NEW',
+  PENDING = 'PENDING',
+  IN_PROGRESS = 'IN_PROGRESS',
+  REQUIRE_UPDATE = 'REQUIRE_UPDATE',
+  RESOLVED = 'RESOLVED',
+  REJECTED = 'REJECTED',
 }
 
 /**
@@ -39,14 +44,15 @@ export interface IReportedByOrg {
 }
 
 /**
- * Classification of incident types with localized names
+ * Information about an attached file
  */
-export interface IncidentType {
-  code: string;
-  nameAr: string;
-  nameEn: string;
-  order: number;
-  isActive: boolean;
+export interface IAttachmentNew {
+  id?: number;
+  fileName: string;
+  objectKey: string;
+  fileUrl: string;
+  contentType: string;
+  fileSize: number;
 }
 
 /**
@@ -58,6 +64,12 @@ export interface IGeographicalLocation {
   // Coordinates
   latitude: number;
   longitude: number;
+
+  // Common fields
+  iSO3166_2_lvl4?: string;
+  country_code?: string;
+  postcode?: string;
+  locationDescription?: string;
 
   // English address fields
   cityEn?: string;
@@ -84,36 +96,24 @@ export interface IGeographicalLocation {
   industrialAr?: string;
   neighbourhoodAr?: string;
   fullAddressTextAr?: string;
-
-  // Common fields
-  iSO3166_2_lvl4?: string;
-  country_code?: string;
-  postcode?: string;
-  locationDescription?: string;
 }
 
 /**
- * Information about an attached file
+ * Represents a water incident report
  */
-export interface IAttachmentNew {
-  id?: number;
-  fileName: string;
-  objectKey: string;
-  fileUrl: string;
-  contentType: string;
-  fileSize: number;
-}
-
-/**
- * Possible states of a water incident report
- */
-export enum IncidentStatus {
-  NEW = 'NEW',
-  PENDING = 'PENDING',
-  IN_PROGRESS = 'IN_PROGRESS',
-  REQUIRE_UPDATE = 'REQUIRE_UPDATE',
-  RESOLVED = 'RESOLVED',
-  REJECTED = 'REJECTED',
+export interface IWaterIncidentReport {
+  id: number;
+  incidentReferenceNumber: string;
+  externalReferenceNumber?: string;
+  incidentTypeCode: string;
+  createdAt: Date;
+  updatedAt: Date;
+  reportedByUser?: IReportedByUser;
+  reportedByOrg?: IReportedByOrg;
+  status: IncidentStatus;
+  incidentAddress: IGeographicalLocation;
+  images: IAttachmentNew[];
+  comments: string;
 }
 
 /**
