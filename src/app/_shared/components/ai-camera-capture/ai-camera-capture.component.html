@@ -1,3 +1,5 @@
+<!-- ai-camera-capture.component.html (updated) -->
+
 <ng-container>
   <div class="w-full">
     <!-- Component Label with Badge -->
@@ -40,17 +42,26 @@
         type="button"
         (click)="triggerCamera()"
         [disabled]="
-          images.length >= maxImages || !incidentTypeCode || isProcessing
+          images.length >= maxImages ||
+          !incidentTypeCode ||
+          isProcessing ||
+          isOptimizing
         "
         class="w-full relative flex items-center justify-center transition-all duration-300 py-3 px-4 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         [ngClass]="
-          incidentTypeCode && images.length < maxImages && !isProcessing
+          incidentTypeCode &&
+          images.length < maxImages &&
+          !isProcessing &&
+          !isOptimizing
             ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
             : 'bg-gray-100 text-gray-500 cursor-not-allowed'
         "
       >
-        <!-- Loading spinner for processing state -->
-        <div *ngIf="isProcessing" class="absolute left-4 flex items-center">
+        <!-- Loading spinner for processing/optimizing state -->
+        <div
+          *ngIf="isProcessing || isOptimizing"
+          class="absolute left-4 flex items-center"
+        >
           <svg
             class="animate-spin h-5 w-5 text-white"
             xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +86,7 @@
 
         <!-- Camera Icon -->
         <svg
-          *ngIf="!isProcessing"
+          *ngIf="!isProcessing && !isOptimizing"
           xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5 me-2"
           fill="none"
@@ -97,7 +108,11 @@
         </svg>
 
         {{
-          isProcessing
+          isOptimizing
+            ? en === "en"
+              ? "Optimizing..."
+              : "جاري التحسين..."
+            : isProcessing
             ? en === "en"
               ? "Analyzing..."
               : "جاري التحليل..."
@@ -107,7 +122,7 @@
         }}
       </button>
 
-      <!-- Incident Type Warning - shown when button is disabled due to no incident type -->
+      <!-- Incident Type Warning -->
       <div
         *ngIf="!incidentTypeCode"
         class="mt-2 text-sm text-amber-600 flex items-center p-2 bg-amber-50 rounded-md"
@@ -167,7 +182,53 @@
       <span>{{ errorMessage }}</span>
     </div>
 
-    <!-- Processing Status - when analyzing is in progress -->
+    <!-- Optimizing Status -->
+    <div
+      *ngIf="isOptimizing"
+      class="mt-2 mb-4 p-3 bg-blue-50 border border-blue-100 text-blue-700 rounded-md flex items-center justify-between animate-pulse"
+    >
+      <div class="flex items-center">
+        <svg
+          class="animate-spin h-5 w-5 me-3 text-blue-600"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+        <span class="text-sm font-medium">
+          {{ en === "en" ? "Optimizing image..." : "جاري تحسين الصورة..." }}
+        </span>
+      </div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 text-blue-600"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+        />
+      </svg>
+    </div>
+
+    <!-- Processing Status -->
     <div
       *ngIf="isProcessing"
       class="mt-2 mb-4 p-3 bg-blue-50 border border-blue-100 text-blue-700 rounded-md flex items-center justify-between animate-pulse"
@@ -217,9 +278,9 @@
       </svg>
     </div>
 
-    <!-- Empty State - when no images are present -->
+    <!-- Empty State -->
     <div
-      *ngIf="images.length === 0 && !isProcessing"
+      *ngIf="images.length === 0 && !isProcessing && !isOptimizing"
       class="border-2 border-dashed border-gray-300 rounded-lg p-6 my-4 flex flex-col items-center justify-center text-center text-gray-500"
     >
       <svg
@@ -404,7 +465,7 @@
 
           <!-- AI Result -->
           <div *ngIf="currentAIResult" class="mb-4">
-            <!-- Result badge - success or error -->
+            <!-- Result badge -->
             <div class="flex justify-center mb-5">
               <div
                 *ngIf="currentAIResult.isMatch"
