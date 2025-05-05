@@ -32,7 +32,7 @@
       <form [formGroup]="form" (ngSubmit)="submitForm()">
         <div>
           <!-- type1 -->
-          <div *ngIf="requestType == 'created'" class=" px-5 md:px-12 my-6 ">
+          <div class=" px-5 md:px-12 my-6 ">
             <!-- National ID/Iqama -->
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
@@ -63,7 +63,7 @@
             <hr class="lg:col-span-3 my-4" />
 
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div *ngIf="requestType == 'created'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <!-- Document Number -->
               <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('transition_number'))"
                 [type]="'tel'" [label]="en == 'en' ? 'Document Number' : 'رقم المعاملة'"
@@ -71,10 +71,65 @@
                 (input)="onNumberInput($event)">
               </app-text-input-modern-2>
 
-              <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('transition_date'))"
-                [type]="'numeric'" [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 2023' : ' مثال :1445'"
-                [label]="en == 'en' ? 'Document Created Year' : 'تاريخ المعاملة'" [isRequired]="true">
+              <div>
+                <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('transition_date'))"
+                  [type]="'numeric'" [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 1445' : ' مثال :1445'"
+                  [label]="en == 'en' ? 'Document Created Hijri Year' : 'تاريخ المعاملة (هجري)'" [isRequired]="true">
+                </app-text-input-modern-2>
+                <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
+                  <i class="fa-solid fa-exclamation-circle text-gray-500"></i>
+                  <span>
+                    {{ en == "en" ?
+                    "Warning: The year must be entered in Hijri (Islamic) calendar format" :
+                    "تنبيه: يجب إدخال السنة بالتقويم الهجري"
+                    }}
+                  </span>
+                </div>
+              </div>
+
+
+            </div>
+
+            <div *ngIf="requestType == 'received'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+
+              <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('received_ID'))"
+                [type]="'tel'"
+                [label]="en == 'en' ? 'The export number of the entity from which the Document was received' : 'رقم صادر الجهة الوارد منها المعاملة'"
+                [placeholder]="en == 'en' ? '123456' : '123456'" [isRequired]="true" [isNumericOnly]="true"
+                (input)="onNumberInput($event)">
               </app-text-input-modern-2>
+
+
+
+              <div>
+                <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('received_date'))"
+                  [type]="'numeric'" [exactLength]="4 " [placeholder]="en == 'en' ? 'eg : 1445' : ' مثال :1445'"
+                  [label]="en == 'en' ? 'Document Created Hijri Year' : 'تاريخ المعاملة (هجري)'" [isRequired]="true">
+                </app-text-input-modern-2>
+
+                <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
+                  <i class="fa-solid fa-exclamation-circle text-gray-500"></i>
+                  <span>
+                    {{ en == "en" ?
+                    "Warning: The year must be entered in Hijri (Islamic) calendar format" :
+                    "تنبيه: يجب إدخال السنة بالتقويم الهجري"
+                    }}
+                  </span>
+                </div>
+              </div>
+
+
+
+
+
+              <app-dropdown-input formControlName="received_company"
+                [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="depList"
+                [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'">
+              </app-dropdown-input>
+
+
+
             </div>
 
 
@@ -114,11 +169,11 @@
               <!-- Document Number -->
               <div class="flex flex-col">
                 <label class="text-sm font-medium text-gray-700">
-                  {{ language == "en" ? "Document Number" : "رقم المعاملة" }}
+                  {{ language == "en" ? "incoming Document Number" : "رقم الوارد" }}
                 </label>
                 <input type="text"
                   class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
-                  [value]="result?.DocNo" disabled />
+                  [value]="result?.InDocNo" disabled />
               </div>
 
               <!-- Received Number -->
@@ -199,6 +254,8 @@
       </div>
     </div>
 
+
+
     <div *ngIf="noResult != null && requestType == 'created'   " class="px-5 md:px-12 my-6 ">
       <div class="mx-auto w-full mb-6 ">
         <h2
@@ -207,7 +264,118 @@
         </h2>
       </div>
       <div class="flex items-center justify-center mx-auto w-full px-4">
-        <h3 class="text-sm text-[var(--dga-black-text-color)]">{{ noResult }}</h3>
+        <h3 class="text-sm text-[var(--dga-black-text-color)]">{{ en == 'en' ? 'No Results' : 'لا توجد نتائج' }}</h3>
+        <p class="text-gray-500 mt-1">{{ en == 'en' ? 'No transactions match the entered data' : 'لا توجد معاملة حسب
+          البيانات المدخلة' }}</p>
+      </div>
+    </div>
+
+
+    <div *ngIf="result !== null && requestType !== 'created' ">
+      <div class="mx-auto w-full mb-6 ">
+        <h2
+          class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+          {{ requestTypeOptions[1].label}}
+        </h2>
+      </div>
+
+      <div class="mx-auto w-full ">
+
+        <div>
+          <div class="mx-auto w-full">
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 border border-[#D2D6DB] transition-all ease-linear duration-300 rounded-xl p-6 bg-white">
+
+              <!-- Document Number -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Incoming Document Number " : "رقم الوارد" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.InDocNo" disabled />
+              </div>
+
+
+              <!-- Status -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Document Status" : "حالة المعاملة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.StatusDesc" disabled />
+              </div>
+
+              <!-- Document Date -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Document created year" : "تاريخ المعاملة" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.DocDate" disabled />
+              </div>
+
+              <!-- Referred Department -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Referred Department" : "الإدارة المحال إليها" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.AssignToDeptDesc" disabled />
+              </div>
+
+              <!-- Issued Number -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Number" : "رقم الصادر" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.ExtDocNo" disabled />
+              </div>
+
+              <!-- Issued Date -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Date" : "تاريخ الصادر" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.OutDocDate" disabled />
+              </div>
+
+              <!-- Issued To -->
+              <div class="flex flex-col">
+                <label class="text-sm font-medium text-gray-700">
+                  {{ language == "en" ? "Issued Entity" : "الجهة الصادر إليها" }}
+                </label>
+                <input type="text"
+                  class="mt-1 block w-full rounded-md border border-[#D2D6DB] shadow-sm focus:ring focus:ring-gray-200 focus:ring-opacity-50"
+                  [value]="result?.SelDesc" disabled />
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="noResult != null && requestType !== 'created'   " class="px-5 md:px-12 my-6 ">
+      <div class="mx-auto w-full mb-6 ">
+        <h2
+          class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+          {{ requestTypeOptions[0].label}}
+        </h2>
+      </div>
+      <div class="flex items-center justify-center mx-auto w-full px-4">
+        <h3 class="text-sm text-[var(--dga-black-text-color)]">{{ en == 'en' ? 'No Results' : 'لا توجد نتائج' }}</h3>
+        <p class="text-gray-500 mt-1">{{ en == 'en' ? 'No transactions match the entered data' : 'لا توجد معاملة حسب
+          البيانات المدخلة' }}</p>
       </div>
     </div>
 

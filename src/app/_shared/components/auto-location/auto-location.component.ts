@@ -28,7 +28,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
           }"
         >
           <div class="flex items-center">
-            <span class="mr-2">
+            <span class="me-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -48,7 +48,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
               locationCollected
                 ? en === 'en'
                   ? 'Location collected successfully'
-                  : 'تم جمع الموقع بنجاح'
+                  : 'تم تحديد موقعك بنجاح'
                 : en === 'en'
                 ? 'Location access is required to submit this form'
                 : 'إذن الموقع مطلوب لتقديم هذا النموذج'
@@ -64,7 +64,11 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             [disabled]="isGettingLocation"
           >
             <span *ngIf="!isGettingLocation">
-              {{ en === 'en' ? 'Allow Location' : 'السماح بالموقع' }}
+              {{
+                en === 'en'
+                  ? 'Allow Location Acess'
+                  : 'السماح بإذن الوصول إلى الموقع'
+              }}
             </span>
             <span *ngIf="isGettingLocation">
               {{
@@ -154,6 +158,27 @@ export class AutoLocationComponent implements OnInit {
       // Slight delay to ensure component is fully initialized
       setTimeout(() => this.getLocation(), 500);
     }
+  }
+
+  /**
+   * Public method to reset location state and re-trigger location collection
+   * Can be called from parent component after form submission
+   */
+  public resetAndGetLocation(): void {
+    // Reset state
+    this.locationCollected = false;
+    this.locationError = false;
+    this.locationErrorMessage = '';
+    this.isGettingLocation = false;
+    this.mapData = [];
+
+    // Emit the reset state
+    this.locationCollectedChange.emit(false);
+
+    // Trigger location collection after a short delay
+    setTimeout(() => {
+      this.getLocation();
+    }, 300);
   }
 
   /**

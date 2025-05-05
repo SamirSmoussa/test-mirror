@@ -54,7 +54,8 @@ import {
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { CameraCaptureComponent } from '../../../../_shared/components/camera-capture/camera-capture.component';
+import { AICameraCaptureComponent } from '../../../../_shared/components/ai-camera-capture/ai-camera-capture.component';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -78,7 +79,7 @@ import { CameraCaptureComponent } from '../../../../_shared/components/camera-ca
     LeafletMapComponent,
     AutoLocationComponent,
     FileDropzoneComponent,
-    CameraCaptureComponent,
+    AICameraCaptureComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -113,7 +114,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Water Incident Reporting Service',
-    ar: 'خدمة الإبلاغ عن حوادث المياه',
+    ar: 'خدمة البلاغات عن حوادث المياه',
   };
 
   form!: FormGroup;
@@ -130,6 +131,13 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   mapData: any[] = [];
   center: [number, number] = [24.0, 45.0];
   zoom: number = 15;
+
+  // AI Image Processing related
+  isIncidentTypeLocked: boolean = false;
+  isProcessingImage: boolean = false;
+
+  @ViewChild(AICameraCaptureComponent)
+  aiCameraComponent!: AICameraCaptureComponent;
 
   iconSelector = (entry: any): string => {
     return 'blue';
@@ -150,7 +158,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     private titleService: Title,
     private urlService: UrlService,
     private waterIncidentReportService: WaterIncidentReportService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient
   ) {
     this.initForms();
   }
@@ -183,7 +192,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       incidentTypeCode: ['', Validators.required],
       comments: [''],
 
-      images: [undefined, Validators.required],
+      images: [null, Validators.required],
 
       // Fields for UI display
       province: [null],
@@ -202,9 +211,25 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.checkInquiry();
     this.loadIncidentTypes();
+
+    // Subscribe to processing state changes from the AICameraComponent when it's available
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
+        this.isProcessingImage = isProcessing;
+      });
+    }
+  }
+
+  ngAfterViewInit() {
+    // Now that the view is initialized, we can safely subscribe to the component
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
+        this.isProcessingImage = isProcessing;
+      });
+    }
   }
 
   loadIncidentTypes(): void {
@@ -221,7 +246,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
           this.en === 'en' ? 'Error' : 'خطأ',
           this.en === 'en'
             ? 'Failed to load incident types'
-            : 'فشل في تحميل أنواع الحوادث',
+            : 'فشل في تحميل أنواع البلاغات',
           this.en === 'en' ? 'OK' : 'موافق'
         );
       },
@@ -230,9 +255,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   popupTemplate = (entry: any) => {
     return `
-      <div class="p-2 text-center">
-        <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
-      </div>
+       <div class="p-2 text-center">
+         <div class="font-semibold text-lg mb-4 text-blue-main">${entry.name}</div>
+       </div>
     `;
   };
 
@@ -245,7 +270,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       this.isInquiry = true;
       this.isLoading = true;
       this.pageName = {
-        ar: 'خدمة الاستعلام عن بلاغ حوادث المياه',
+        ar: 'خدمة الاستعلام عن بلاغات المياه',
         en: 'Water Incident Report Inquiry',
       };
       this.form.disable();
@@ -257,8 +282,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Water Incident Report'
-        : 'الهيئة السعودية للمياه | بلاغ حوادث المياه';
+        ? 'SWA | Water Incident Report Service'
+        : 'الهيئة السعودية للمياه | خدمة بلاغات المياه';
 
     const description =
       this.en === 'en' ? this.headerContent.en : this.headerContent.ar;
@@ -371,7 +396,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       this.report.incidentAddress.longitude
     ) {
       this.mapData.push({
-        name: this.en === 'en' ? 'Incident Location' : 'موقع الحادث',
+        name: this.en === 'en' ? 'Incident Location' : 'موقع البلاغ',
         coords: [
           this.report.incidentAddress.latitude,
           this.report.incidentAddress.longitude,
@@ -424,6 +449,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.showLogo = true;
     this.isSending = true;
 
+    // Ensure incidentTypeCode is included regardless of the locked state
+    const incidentTypeCode = this.isIncidentTypeLocked
+      ? this.form.getRawValue().incidentTypeCode // Get value even if control is "visually disabled"
+      : this.form.value.incidentTypeCode;
+
     // Create a FormData object for the server request
     const report: SubmitWaterIncidentReportDTO = {
       reportedByUser: {
@@ -435,7 +465,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
-      incidentTypeCode: this.form.value.incidentTypeCode,
+      incidentTypeCode: incidentTypeCode, // Use the value we extracted above
       comments: this.form.value.comments,
       images: this.form.value.images,
     };
@@ -473,6 +503,15 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   }
 
   private submitReport(report: SubmitWaterIncidentReportDTO) {
+    // If the report contains images, make sure they're properly named
+    if (report.images && Array.isArray(report.images)) {
+      // Log the files being sent to the API
+      console.log(`Submitting ${report.images.length} images to API:`);
+      report.images.forEach((file, i) => {
+        console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
+      });
+    }
+
     this.waterIncidentReportService
       .submitReport(report)
       .pipe(
@@ -486,17 +525,20 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
           this.sweetAlertService.successWithRating(
             this.en === 'en'
               ? 'Water Incident Report Submitted Successfully'
-              : 'تم تقديم بلاغ حادث المياه بنجاح',
+              : 'تم تقديم البلاغ بنجاح',
             this.en === 'en'
               ? `Your Water Incident Report #${res.incidentReferenceNumber} has been received. We will address it promptly.`
-              : `تم استلام بلاغ حادث المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
+              : `تم استلام بلاغ المياه رقم #${res.incidentReferenceNumber} الخاص بك. سنعالجه في أقرب وقت.`
           );
+
+          // Reset the form to allow for a new submission
           this.resetForm();
-          this.router.navigate([
-            '/services/request-service/submit-citizens-violation-report2',
-          ]);
+
+          // Remove the router navigation to stay on the same page
+          // this.router.navigate(['/services/request-service/submit-citizens-violation-report2']);
         },
         error: (err: HttpErrorResponse) => {
+          // Error handling code remains the same...
           // 1) Log everything locally
           console.error('=== Submit Report Error ===');
           console.error('Status:', err.status);
@@ -533,7 +575,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
         this.en === 'en' ? 'Duplicate Report' : 'بلاغ مكرر',
         this.en === 'en'
           ? 'A similar incident has already been reported in this area and is still active.'
-          : 'تم بالفعل الإبلاغ عن حادث مماثل في هذه المنطقة ولا يزال نشطًا.',
+          : 'تم تقديم بلاغ مماثل في هذه المنطقة ولا يزال نشطًا.',
         this.en === 'en' ? 'OK' : 'موافق'
       );
     } else {
@@ -547,12 +589,37 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     }
   }
 
+  @ViewChild(AutoLocationComponent)
+  autoLocationComponent!: AutoLocationComponent;
+
   resetForm() {
     this.form.reset();
     this.locationData = null;
     this.localizedAddress = null;
     this.locationCollected = false;
     this.dataAccuracyChecked = false;
+
+    // Reset the incident type lock and processing states
+    this.isIncidentTypeLocked = false;
+    this.isProcessingImage = false;
+
+    // Clear camera captured images if component exists
+    if (this.aiCameraComponent) {
+      this.aiCameraComponent.clear();
+    }
+
+    // Re-trigger auto location collection using the new method
+    if (this.autoLocationComponent) {
+      this.autoLocationComponent.resetAndGetLocation();
+    }
+
+    // Initialize the form with default values if needed
+    this.form.patchValue({
+      // Add any default values you want to set after reset
+      // For example:
+      identityNumber: '1097405326',
+      mobileNumber: '0595399393',
+    });
   }
 
   // Input validation methods
@@ -570,7 +637,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
   onQueryRefNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
-    input.value = input.value.replace(/[^A-Za-z0-9\-]/g, '');
+    input.value = input.value.replace(/[^A-Za-z0-9-]/g, '');
     this.inquiryForm.get('incidentReferenceNumber')?.setValue(input.value);
   }
 
@@ -638,9 +705,25 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
     // Update the form control with the selected images
     if (files && files.length > 0) {
+      // Make sure we're sending all files to the backend
       this.form.get('images')?.setValue(files);
       this.form.get('images')?.markAsDirty();
       this.form.get('images')?.updateValueAndValidity();
+
+      // Log each file name for troubleshooting
+      files.forEach((file, index) => {
+        console.log(`Image ${index + 1} name:`, file.name);
+      });
+
+      // Lock the incident type dropdown when images are present
+      // (but don't actually disable the form control)
+      this.isIncidentTypeLocked = true;
+    } else {
+      // If no files, set to null so form validation can catch it
+      this.form.get('images')?.setValue(null);
+
+      // Unlock the incident type dropdown when no images are present
+      this.isIncidentTypeLocked = false;
     }
   }
 

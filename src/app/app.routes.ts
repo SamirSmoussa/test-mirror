@@ -284,11 +284,11 @@ export const routes: Routes = [
 
   
   {
-    path: 'request-networked-water-license',
-    redirectTo: 'services/request-networked-water-license', // services / :slug
+    path: 'request-non-networked-water-license',
+    redirectTo: 'services/request-non-networked-water-license', // services / :slug
   },
   {
-    path: 'request-service/request-networked-water-license',
+    path: 'request-service/request-non-networked-water-license',
     component: LicenseServiceRequestComponent,
   },
 
