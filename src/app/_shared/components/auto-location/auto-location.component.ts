@@ -1,3 +1,5 @@
+// auto-location.component.ts
+
 import {
   Component,
   EventEmitter,

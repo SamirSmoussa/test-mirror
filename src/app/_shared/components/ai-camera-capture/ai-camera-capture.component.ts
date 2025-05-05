@@ -1,3 +1,5 @@
+// ai-camera-capture.component.ts
+
 import {
   Component,
   Input,
