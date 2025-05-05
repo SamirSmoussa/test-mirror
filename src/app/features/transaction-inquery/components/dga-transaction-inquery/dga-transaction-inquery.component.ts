@@ -59,7 +59,7 @@ export class DgaTransactionInqueryComponent {
 
     {
       en: 'Enter your National ID or Iqama number (10 digits) and verify through Nafath',
-      ar: 'أدخل رقم الهوية / الإقامة الوطنية أو الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
+      ar: 'أدخل رقم الهوية / الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
     },
     {
       en: 'Enter the document number',
