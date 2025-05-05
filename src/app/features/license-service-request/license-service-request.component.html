@@ -436,12 +436,26 @@
         </app-file-dropzone>
       </div>
 
+      <div class="flex justify-start flex-col gap-5 lg:col-span-2 mt-8">
+        <app-checkbox-input
+          class="lg:col-span-2"
+          [(ngModel)]="dataAccuracyChecked"
+          [ngModelOptions]="{ standalone: true }"
+          [label]="dataAccuracyLabel[en]"
+          [isRequiredTrue]="false"
+          [customErrorMessage]="
+            en == 'en'
+              ? 'You must confirm that all data is accurate'
+              : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+          "
+        ></app-checkbox-input>
+      </div>
       <!-- Submit Button -->
       <div class="flex justify-center mt-8">
         <app-dga-button 
           type="button" 
           [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
-          [disabled]="isSubmitting"
+          [disabled]="isSubmitting || !dataAccuracyChecked"
           (click)="onSubmit()"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
