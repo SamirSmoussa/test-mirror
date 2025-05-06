@@ -1,7 +1,7 @@
 import { Component, HostListener, ElementRef, QueryList, ViewChildren, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-
+import { environment } from '../../../../../environments/environment';
 @Component({
   selector: 'app-journey-swa',
   standalone: true,
@@ -16,6 +16,9 @@ export class JourneySwaComponent {
   en = $localize`:@@en:en`;
   language: string = $localize`:@@en:en`;
 
+  cdn = environment.cdnUrl
+
+
   safeIframeUrl: SafeResourceUrl | null = null;
   FLIPHTML_URL = "";
   FALLBACK_URL = "";
@@ -28,13 +31,13 @@ export class JourneySwaComponent {
     if (this.en === 'ar') {
       this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/waqu/';
       // this.FALLBACK_URL = '/assets/Journey_of_Desalination_ar.pdf';//Fallback URL
-      this.FALLBACK_URL = 'https://swa-cdn.swa.gov.sa/Reports/Journey_of_Desalination_ar.pdf';//Fallback URL
+      this.FALLBACK_URL = this.cdn + 'Reports/Journey_of_Desalination_ar.pdf';//Fallback URL
 
     }
     else {
       this.FLIPHTML_URL = 'https://swa-book.atit.sa/wrdyl/xyrf/';
       // this.FALLBACK_URL = '/assets/Journey_of_Desalination_en.pdf';//Fallback URL
-      this.FALLBACK_URL = 'https://swa-cdn.swa.gov.sa/Reports/Journey_of_Desalination_en.pdf';//Fallback URL
+      this.FALLBACK_URL = this.cdn + 'Reports/Journey_of_Desalination_en.pdf';//Fallback URL
     }
     this.checkUrlAccessibility();
   }
