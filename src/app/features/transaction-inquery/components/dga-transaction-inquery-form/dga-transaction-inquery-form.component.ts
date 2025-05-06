@@ -491,6 +491,9 @@ export class DgaTransactionInqueryFormComponent {
   resetForm() {
     this.form.get('transition_number')?.reset();
     this.form.get('transition_date')?.reset();
+    this.form.get('received_ID')?.reset();
+    this.form.get('received_date')?.reset();
+    this.form.get('received_company')?.reset();
   }
   onNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
@@ -500,7 +503,7 @@ export class DgaTransactionInqueryFormComponent {
   onIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
-    this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
+    this.form.get('id')?.setValue(input.value);
   }
 
 
