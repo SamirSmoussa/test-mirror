@@ -7,11 +7,10 @@
           {{ language == "ar" ? "الجمهور المستهدف" : "Concerned Party" }}
         </p>
 
-        <p class="text-[--dga-black-text-color] font-bold">
+        <p *ngFor="let item of language == 'en' ? service.beneficiaries : service.beneficiariesAr"
+          class="text-[--dga-black-text-color] font-bold">
           {{
-          language == "ar"
-          ? service.concernedPartiesAr
-          : service.concernedParties
+          item
           }}
         </p>
       </div>
