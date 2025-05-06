@@ -530,15 +530,14 @@ export class LicenseServiceRequestComponent implements OnInit {
 
         console.log('response', response)
 
-        this.sweetAlertService.success(
-          this.en === 'en' 
-            ? 'Request Submitted' 
-            : 'تم تقديم الطلب',
-          this.en === 'en' 
-            ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ response
-            : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + response ,
-          this.en === 'en' ? 'Close' : 'اغلاق'
-        );
+        this.sweetAlertService.successWithRating(
+          this.en === 'en'
+         ? 'Request Submitted Successfully'
+         : 'تم تقديم الطلب بنجاح',
+         this.en === 'en'
+         ? 'Your license request of non-networked water services for '+ licenseTypeEn +' has been received, request number is: '+ response
+         : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع '+ licenseTypeAr +'، رقم الطلب هو: ' + response
+          );
 
         // this.resetForm();
         this.router.navigate(['/services/request-non-networked-water-license']);
@@ -565,29 +564,20 @@ export class LicenseServiceRequestComponent implements OnInit {
     });
   }
 
-  onSubmitTest() {
-
+  onSubmitTestAlert() {
     const formValue = this.form.value;
-
-    // Find the selected license type to get the name in both languages
     const selectedLicenseId = formValue.licenseActivityId;
     const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
     const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
-    
-    
-    this.sweetAlertService.success(
-      this.en === 'en' 
-        ? 'Request Submitted' 
-        : 'تم تقديم الطلب',
-      this.en === 'en' 
-        ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ 0 
-        : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + 0 ,
-      this.en === 'en' ? 'Close' : 'اغلاق'
+
+    this.sweetAlertService.successWithRating(
+    this.en === 'en'
+      ? 'Request Submitted Successfully'
+      : 'تم تقديم الطلب بنجاح',
+    this.en === 'en'
+      ? 'Your license request of non-networked water services for '+ licenseTypeEn +' has been received, request number is: '+ 0
+      : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع '+ licenseTypeAr +'، رقم الطلب هو: ' + 0
     );
-
-    this.router.navigate(['/request-non-networked-water-license']);
-
-    this.resetForm();
   }
 
   // map starts
