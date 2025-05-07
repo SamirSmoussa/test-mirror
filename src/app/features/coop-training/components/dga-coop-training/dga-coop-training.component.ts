@@ -98,8 +98,8 @@ export class DgaCoopTrainingComponent {
     console.log('loadInitialData')
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
-      this.serviceData.durationAr = '5 أيام'
-      this.serviceData.duration = '5 days'
+      this.serviceData.durationAr = '20 يوم'
+      this.serviceData.duration = '20 days'
       this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
       this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
       console.log(this.serviceData);

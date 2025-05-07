@@ -7,7 +7,11 @@ import {
   ViewChild,
   SimpleChange,
   Output,
-  EventEmitter
+  EventEmitter,
+  OnInit,
+  OnChanges,
+  SimpleChanges,
+  AfterViewInit
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -87,8 +91,9 @@ import {
           <ng-container *ngIf="filteredOptions.length > 0; else noData">
           <li
             *ngFor="let option of filteredOptions; let i = index"
-            (click)="!option.disabled && selectOption(option)"
+            (click)="!option.disabled && handleOptionClick(option)"
             (mouseover)="!option.disabled && (highlightedIndex = i)"
+            (mouseout)="!option.disabled && (highlightedIndex = -1)"
             class="p-2"
             [ngClass]="{
               'cursor-pointer hover:bg-gray-100': !option.disabled,
@@ -105,10 +110,17 @@ import {
                   ( {{ option.disabledMsg }} )
                 </span>
               </div>
-              <!-- Check icon for selected option -->
-              <svg *ngIf="option.value === selectedOption?.value" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-              </svg>
+              <!-- Check icon or X icon for selected option -->
+              <ng-container *ngIf="option.value === selectedOption?.value">
+                <!-- X icon when hovering over the selected item -->
+                <svg *ngIf="i === highlightedIndex" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                </svg>
+                <!-- Check icon when not hovering -->
+                <svg *ngIf="i !== highlightedIndex" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </ng-container>
             </div>
           </li>
           </ng-container>
@@ -130,16 +142,17 @@ import {
     </div>
   `,
 })
-export class DropdownInputComponent implements ControlValueAccessor {
+export class DropdownInputComponent implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit {
   @Input() label = '';
   @Input() placeholder = '';
   @Input() options: any[] = [];
   @Input() isRequired = false;
   @Input() isDisabled = false;
   en = $localize`:@@en:en`;
-  
+
   // Add output event emitter
   @Output() onSelect = new EventEmitter<any>();
+  @Output() onUnselect = new EventEmitter<void>();
 
   isOpen = false;
   searchTerm = '';
@@ -160,13 +173,40 @@ export class DropdownInputComponent implements ControlValueAccessor {
   }
 
   ngOnInit() {
-    this.updateDisabledState();
     this.setValidators();
+    // Update disabled state from input property
+    this.disabled = this.isDisabled;
   }
 
-  ngOnChanges() {
+  ngAfterViewInit() {
+    // Apply the disabled state after view is initialized
+    if (this.isDisabled) {
+      // Use a microtask to avoid ExpressionChangedAfterItHasBeenCheckedError
+      Promise.resolve().then(() => {
+        this.applyDisabledState();
+      });
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
     if (this.options?.length) {
       this.filteredOptions = [...this.options];
+    }
+
+    // Handle isDisabled property changes
+    if (changes['isDisabled']) {
+      this.disabled = this.isDisabled;
+      this.applyDisabledState();
+    }
+  }
+
+  private applyDisabledState() {
+    if (this.ngControl && this.ngControl.control) {
+      if (this.isDisabled) {
+        this.ngControl.control.disable();
+      } else {
+        this.ngControl.control.enable();
+      }
     }
   }
 
@@ -191,19 +231,12 @@ export class DropdownInputComponent implements ControlValueAccessor {
       this.selectedOption = this.options.find(
         (option) => option.value === value
       );
-    }
-    this.updateDisabledState();
-  }
-
-  updateDisabledState() {
-    if (this.ngControl && this.ngControl.control) {
-      this.disabled = this.ngControl.control.disabled;
     } else {
-      this.disabled = false;
+      this.selectedOption = null;
     }
   }
 
-  setDisabledState?(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
 
@@ -256,6 +289,15 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.highlightedIndex = -1;
   }
 
+  handleOptionClick(option: any) {
+    // If this option is already selected, unselect it
+    if (this.selectedOption && option.value === this.selectedOption.value) {
+      this.unselectOption();
+    } else {
+      this.selectOption(option);
+    }
+  }
+
   selectOption(option: any) {
     this.selectedOption = option;
     this.control.setValue(option.value);
@@ -267,7 +309,20 @@ export class DropdownInputComponent implements ControlValueAccessor {
     this.searchTerm = '';
   }
 
+  unselectOption() {
+    this.selectedOption = null;
+    this.control.setValue(null);
+    this.onChange(null);
+    this.onTouched();
+    // Emit unselect event
+    this.onUnselect.emit();
+    this.isOpen = false;
+    this.searchTerm = '';
+  }
+
   onKeyDown(event: KeyboardEvent) {
+    if (this.disabled) return;
+
     switch (event.key) {
       case ' ':
       case 'Enter':
@@ -299,7 +354,12 @@ export class DropdownInputComponent implements ControlValueAccessor {
           this.highlightedIndex >= 0 &&
           this.highlightedIndex < this.filteredOptions.length
         ) {
-          this.selectOption(this.filteredOptions[this.highlightedIndex]);
+          const selectedOption = this.filteredOptions[this.highlightedIndex];
+          if (this.selectedOption && selectedOption.value === this.selectedOption.value) {
+            this.unselectOption();
+          } else {
+            this.selectOption(selectedOption);
+          }
         }
         break;
       case 'Escape':

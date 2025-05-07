@@ -17,7 +17,7 @@ export class ServiceBoxDetailComponent {
   constructor() { }
 
   ngOnInit(): void {
-    // console.log(this.service.category)
+    console.log(this.service)
   }
 
 }
