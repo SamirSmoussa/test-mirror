@@ -387,7 +387,11 @@
                 [maxImages]="3"
                 [required]="true"
                 [incidentTypeCode]="form.get('incidentTypeCode')?.value"
+                [nationalId]="form.get('identityNumber')?.value"
+                [longitude]="form.get('longitude')?.value"
+                [latitude]="form.get('latitude')?.value"
                 (fileCaptured)="onImagesChanged($event)"
+                (transactionIdReceived)="onTransactionIdReceived($event)"
               ></app-ai-camera-capture>
             </ng-container>
           </div>

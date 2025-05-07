@@ -1,4 +1,4 @@
-<!-- ai-camera-capture.component.html (updated) -->
+<!-- ai-camera-capture.component.html -->
 
 <ng-container>
   <div class="w-full">
@@ -45,11 +45,15 @@
           images.length >= maxImages ||
           !incidentTypeCode ||
           isProcessing ||
-          isOptimizing
+          isOptimizing ||
+          !nationalId ||
+          !clientName
         "
         class="w-full relative flex items-center justify-center transition-all duration-300 py-3 px-4 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         [ngClass]="
           incidentTypeCode &&
+          nationalId &&
+          clientName &&
           images.length < maxImages &&
           !isProcessing &&
           !isOptimizing
@@ -384,6 +388,16 @@
             {{ en === "en" ? "Image " + (i + 1) : "صورة " + (i + 1) }}
           </h4>
 
+          <!-- Transaction ID (if available) -->
+          <p *ngIf="image.transactionId" class="mt-1 text-xs text-blue-600">
+            <span class="font-medium">{{
+              en === "en" ? "ID: " : "المعرف: "
+            }}</span>
+            <span class="font-mono"
+              >{{ image.transactionId.substring(0, 8) }}...</span
+            >
+          </p>
+
           <!-- AI Description -->
           <p
             *ngIf="image.description"
@@ -509,6 +523,18 @@
                 {{
                   en === "en" ? "Image Not Verified" : "لم يتم التحقق من الصورة"
                 }}
+              </div>
+            </div>
+
+            <!-- Transaction ID -->
+            <div *ngIf="currentAIResult.transactionId" class="mb-4 text-center">
+              <div class="flex items-center justify-center">
+                <span class="text-sm font-medium text-gray-600">
+                  {{ en === "en" ? "Transaction ID: " : "معرف المعاملة: " }}
+                </span>
+                <span class="text-sm font-mono text-blue-600 ml-1">
+                  {{ currentAIResult.transactionId }}
+                </span>
               </div>
             </div>
 
