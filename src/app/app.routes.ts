@@ -62,6 +62,7 @@ import { DgaWatiiraLayoutComponent } from './features/WTIIRA/components/dga-wati
 import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dga-watiira.component';
 import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
 import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
+import { ServiceLvlComponent } from './features/static-pages/components/service-lvl/service-lvl.component';
 
 
 export const routes: Routes = [
@@ -120,6 +121,8 @@ export const routes: Routes = [
   { path: 'wtiira/pilot-plant', component: DgaPilotPlantComponent },
   { path: 'licensed-entities', component: LicensedEntitiesComponent },
   { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
+
+  { path: 'service-level-agreement', component: ServiceLvlComponent },
   // --------------------------------------------------------------------------------------------------------------
 
   // news routes
@@ -282,9 +285,15 @@ export const routes: Routes = [
   { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
   { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
 
-  
-  { path: 'license-request', component: LicenseServiceRequestComponent },
 
+  {
+    path: 'request-non-networked-water-license',
+    redirectTo: 'services/request-non-networked-water-license', // services / :slug
+  },
+  {
+    path: 'request-service/request-non-networked-water-license',
+    component: LicenseServiceRequestComponent,
+  },
 
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },

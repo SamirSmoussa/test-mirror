@@ -59,11 +59,11 @@ export class DgaTransactionInqueryComponent {
 
     {
       en: 'Enter your National ID or Iqama number (10 digits) and verify through Nafath',
-      ar: 'أدخل رقم الهوية / الإقامة الوطنية أو الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
+      ar: 'أدخل رقم الهوية / الإقامة (10 أرقام) وقم بالتسجيل عبر نفاذ'
     },
     {
       en: 'Enter the document number',
-      ar: 'أدخل رقم المعاملة'
+      ar: 'أدخل رقم الوارد'
     },
     {
       en: 'Provide the document created year (e.g., 2023 or 1445)',
@@ -94,10 +94,13 @@ export class DgaTransactionInqueryComponent {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
       this.serviceData.durationAr = 'استعلام فوري'
-      this.serviceData.duration = 'Immediate Inquiry'
+      this.serviceData.beneficiariesAr = ['الأفراد', 'القطاع الخاص و القطاع العام'],
+        this.serviceData.beneficiaries = ['Individual', 'Public sector and private sector'],
+        this.serviceData.duration = 'Immediate Inquiry'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
       this.serviceData.serviceDescription = 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
       console.log(this.serviceData);
+
       this.showLogo = false
     });
   }

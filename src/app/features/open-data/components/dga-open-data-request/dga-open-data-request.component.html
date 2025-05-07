@@ -1,6 +1,6 @@
-<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+<div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
-</div> -->
+</div>
 <app-dga-page-container [isBodyOverlapped]="isBodyOverlapped" [previousRoutes]="previousRoutes" [pageName]="pageName"
   [headerContent]="headerContent" [language]="language">
 
@@ -51,9 +51,9 @@
 
       </div>
 
-      <hr class="border-gray-300 ">
+      <hr class="border-gray-300 my-6 ">
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6  py-7">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
         <h4 class="text-[var(--dga-black-text-color)] md:col-span-2 dga-text-24"> {{ en == 'en' ? 'Request Information'
           :
           'بيانات الطلب' }}</h4>

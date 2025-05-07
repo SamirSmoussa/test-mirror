@@ -391,7 +391,12 @@ export class DgaAllNewsComponent implements OnInit {
    * Sort news data client-side
    */
   sortData(): void {
+
     const sortOrder = this.filter.value.sort;
+
+    if (!sortOrder && this.selectedOrder !== null) {
+      this.loadNewsPage(1);
+    };
 
     // Return if no change in sort order
     if (this.selectedOrder === sortOrder) return;

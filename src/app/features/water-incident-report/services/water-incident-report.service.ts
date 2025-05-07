@@ -1,3 +1,5 @@
+// water-incident-report.service.ts
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -63,20 +65,40 @@ export class WaterIncidentReportService {
    * Helper method to convert the DTO to FormData for file uploads
    * @param request The request object to convert
    */
-  private createFormData(request: any): FormData {
+  private createFormData(request: SubmitWaterIncidentReportDTO): FormData {
     const formData = new FormData();
 
-    // reportedByUser fields
-    if (request.reportedByUser) {
-      Object.keys(request.reportedByUser).forEach((key) => {
-        const value = request.reportedByUser[key];
-        if (value !== null && value !== undefined) {
-          formData.append(`reportedByUser.${key}`, value.toString());
-        }
-      });
+    // Add user information
+    this.addUserInfoToFormData(formData, request.reportedByUser);
+
+    // Add location coordinates
+    this.addLocationToFormData(formData, request);
+
+    // Add incident details
+    formData.append('incidentTypeCode', request.incidentTypeCode);
+    if (request.comments) {
+      formData.append('comments', request.comments);
     }
 
-    // location fields
+    // Add images
+    this.addImagesToFormData(formData, request.images);
+
+    return formData;
+  }
+
+  private addUserInfoToFormData(formData: FormData, userInfo: any): void {
+    if (!userInfo) return;
+
+    Object.keys(userInfo).forEach((key) => {
+      const value = userInfo[key];
+      if (value !== null && value !== undefined) {
+        formData.append(`reportedByUser.${key}`, value.toString());
+      }
+    });
+  }
+
+  private addLocationToFormData(formData: FormData, request: any): void {
+    // Add coordinates
     if (request.latitude !== null && request.latitude !== undefined) {
       formData.append('latitude', request.latitude.toString());
     }
@@ -84,38 +106,32 @@ export class WaterIncidentReportService {
       formData.append('longitude', request.longitude.toString());
     }
 
-    // optional address fields
-    if (request.buildingNumber) {
-      formData.append('buildingNumber', request.buildingNumber);
-    }
-    if (request.additionalNumber) {
-      formData.append('additionalNumber', request.additionalNumber);
-    }
-    if (request.shortAddress) {
-      formData.append('shortAddress', request.shortAddress);
-    }
-
-    // incident type & comments
-    formData.append('incidentTypeCode', request.incidentTypeCode);
-    if (request.comments) {
-      formData.append('comments', request.comments);
-    }
-
-    // Handle images - simplified approach (iOS Safari compatible)
-    if (request.images) {
-      if (Array.isArray(request.images)) {
-        // Multiple images
-        request.images.forEach((file: any) => {
-          if (file instanceof File) {
-            formData.append('images', file);
-          }
-        });
-      } else if (request.images instanceof File) {
-        // Single image
-        formData.append('images', request.images);
+    // Add optional address fields
+    const addressFields = [
+      'buildingNumber',
+      'additionalNumber',
+      'shortAddress',
+    ];
+    addressFields.forEach((field) => {
+      if (request[field]) {
+        formData.append(field, request[field]);
       }
-    }
+    });
+  }
 
-    return formData;
+  private addImagesToFormData(formData: FormData, images: any): void {
+    if (!images) return;
+
+    if (Array.isArray(images)) {
+      // Multiple images
+      images.forEach((file: any) => {
+        if (file instanceof File) {
+          formData.append('images', file);
+        }
+      });
+    } else if (images instanceof File) {
+      // Single image
+      formData.append('images', images);
+    }
   }
 }

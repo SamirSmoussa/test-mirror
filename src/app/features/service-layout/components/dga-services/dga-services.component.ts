@@ -179,8 +179,8 @@ export class DgaServicesComponent implements OnInit {
               'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
             serviceDescriptionAr:
               'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-            beneficiariesAr: ['الأفراد'],
-            beneficiaries: ['Individual'],
+            beneficiariesAr: ['الأفراد', 'القطاع الخاص و القطاع العام'],
+            beneficiaries: ['Individual', 'Public sector and private sector'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
@@ -198,35 +198,51 @@ export class DgaServicesComponent implements OnInit {
             slug: 'request-saudi-water-quality-index',
           },
 
-          {
-            id: '270',
-            serviceTitle: 'Co-op Training Program',
-            serviceTitleAr: 'برنامج التدريب التعاوني',
-            serviceDescription:
-              'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-            serviceDescriptionAr:
-              'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-            beneficiariesAr: ['الأفراد'],
-            beneficiaries: ['Individual'],
-            icon: '../../assets/images/dga-icons/droplet.svg',
-            slug: 'request-coop-training-program',
-          }
+          // {
+          //   id: '270',
+          //   serviceTitle: 'Co-op Training Program',
+          //   serviceTitleAr: 'برنامج التدريب التعاوني',
+          //   serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+          //   serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+          //   beneficiariesAr: ['الأفراد'],
+          //   beneficiaries: ['Individual'],
+          //   icon: '../../assets/images/dga-icons/droplet.svg',
+          //   slug: 'request-coop-training-program',
+          // }
+
           // show it
         );
       }
-      // this.filterdService.push(
-      //   {
-      //     id: '270',
-      //     serviceTitle: 'Co-op Training Program',
-      //     serviceTitleAr: 'برنامج التدريب التعاوني',
-      //     serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-      //     serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-      //     beneficiariesAr: ['الأفراد'],
-      //     beneficiaries: ['Individual'],
-      //     icon: '../../assets/images/dga-icons/droplet.svg',
-      //     slug: 'request-coop-training-program',
-      //   }
-      // )
+      this.filterdService.push(
+        {
+          id: '270',
+          serviceTitle: 'Co-op Training Program',
+          serviceTitleAr: 'برنامج التدريب التعاوني',
+          serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+          serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'request-coop-training-program',
+        }
+      )
+
+      this.filterdService.sort((a, b) => {
+        // Check if service has beneficiaries array
+        const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
+        const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+
+        // Sort logic: Individual services first
+        if (hasIndividualA && !hasIndividualB) {
+          return -1; // a comes before b
+        } else if (!hasIndividualA && hasIndividualB) {
+          return 1;  // b comes before a
+        } else {
+          // If both have or don't have Individual, maintain original order
+          return 0;
+        }
+      });
+
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call

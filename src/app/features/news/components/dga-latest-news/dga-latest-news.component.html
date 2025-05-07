@@ -3,12 +3,13 @@
     autoplay-delay="4000" loadPrevNext="true" autoplay-disable-on-interaction="false" pagination-clickable="true"
     [navigation]="false" [breakpoints]="{
       '600': { slidesPerView: 1, spaceBetween: 0},
-      '768': { slidesPerView: 2, spaceBetween: 20 , speed : 500},
-      '1025': { slidesPerView: 3, spaceBetween: 20 , speed : 2000}
-    }" [autoplay]="{ pauseOnMouseEnter: true , pauseOnTouch : true }" [allowTouchMove]="true">
-    <swiper-slide *ngFor="let item of news" class="aos-init aos-animate mb-16 px-1 py-4 h-auto">
-      <div class="mb-16 h-full">
-        <app-dga-news-card [news]="item"></app-dga-news-card>
+      '768': { slidesPerView: 2, spaceBetween: 20, speed: 500},
+      '1025': { slidesPerView: 3, spaceBetween: 20, speed: 2000}
+    }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
+
+    <swiper-slide *ngFor="let item of news" class="h-full mb-16">
+      <div class="h-full">
+        <app-dga-news-card [news]="item" class="h-full block"></app-dga-news-card>
       </div>
     </swiper-slide>
   </swiper-container>

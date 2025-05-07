@@ -1,3 +1,5 @@
+// ai-camera-capture.component.ts (updated with image optimization)
+
 import {
   Component,
   Input,
@@ -6,14 +8,15 @@ import {
   ViewChild,
   ElementRef,
   OnInit,
+  OnDestroy,
   PLATFORM_ID,
   Inject,
-  OnDestroy,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { ImageOptimizationService } from '../../../core/services/image-optmization.service';
 
 // Define interfaces for better type safety
 interface AIImageAnalysisResult {
@@ -27,6 +30,11 @@ interface CapturedImage {
   url: string;
   aiVerified: boolean;
   description?: string;
+}
+
+// Incident type mapping for display
+interface IncidentTypeMap {
+  [key: string]: { en: string; ar: string };
 }
 
 @Component({
@@ -43,61 +51,81 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   @Input() incidentTypeCode: string = '';
 
   @Output() fileCaptured = new EventEmitter<File[]>();
+  @Output() processingStateChange = new EventEmitter<boolean>();
+
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
+  // Component state
   hasCamera = false;
   isBrowser: boolean;
   images: CapturedImage[] = [];
   isCapturing = false;
   isProcessing = false;
+  isOptimizing = false; // New state for optimization process
   errorMessage: string | null = null;
   aiApiUrl =
     'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
 
-  // Language setting
+  // Language
   en = $localize`:@@en:en`;
 
-  // UI state for AI verification modal
+  // AI verification modal state
   showAIVerificationModal = false;
   currentAIResult: AIImageAnalysisResult | null = null;
   currentImagePreview: string | null = null;
 
-  @Output() processingStateChange = new EventEmitter<boolean>();
+  // Incident type mapping
+  private incidentTypes: IncidentTypeMap = {
+    MAIN_LEAK: { en: 'Main Network Leak', ar: 'تسريب من الشبكة الرئيسية' },
+    METER_LEAK: { en: 'Meter Leak', ar: 'تسريب من العداد' },
+    PROPERTY_OVERFLOW: { en: 'Property Overflow', ar: 'طفح من عقار' },
+    NETWORK_OVERFLOW: { en: 'Network Overflow', ar: 'طفح من الشبكة' },
+    MISUSE: { en: 'Water Misuse', ar: 'سوء استخدام' },
+    TANKERS: { en: 'Water Tankers', ar: 'صهاريج' },
+    QUALITY: { en: 'Water Quality', ar: 'جودة المياه' },
+  };
 
   private valueChangesSubscription?: Subscription;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: object,
-    private http: HttpClient
+    private http: HttpClient,
+    private imageOptimizationService: ImageOptimizationService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit() {
-    // Only check for camera if running in browser
     if (this.isBrowser) {
       this.checkCameraAvailability();
-
-      // Watch for form resets
-      this.valueChangesSubscription = this.control.valueChanges.subscribe(
-        (value) => {
-          // If control is reset to null/undefined, also clear the local image array
-          if (value === null || value === undefined) {
-            this.images = [];
-          }
-        }
-      );
+      this.subscribeToValueChanges();
     }
   }
 
   ngOnDestroy() {
-    // Clean up subscription
     if (this.valueChangesSubscription) {
       this.valueChangesSubscription.unsubscribe();
     }
   }
 
-  checkCameraAvailability() {
+  /**
+   * Subscribe to form control value changes
+   */
+  private subscribeToValueChanges(): void {
+    this.valueChangesSubscription = this.control.valueChanges.subscribe(
+      (value) => {
+        // Clear images array when control is reset
+        if (value === null || value === undefined) {
+          this.images = [];
+        }
+      }
+    );
+  }
+
+  /**
+   * Check if device has camera capabilities
+   */
+  checkCameraAvailability(): void {
     if (navigator.mediaDevices?.enumerateDevices) {
       navigator.mediaDevices
         .enumerateDevices()
@@ -106,109 +134,192 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         })
         .catch(() => {
           this.hasCamera = false;
-          this.errorMessage =
+          this.setError(
             this.en === 'en'
               ? 'Unable to access device cameras.'
-              : 'غير قادر على الوصول إلى كاميرات الجهاز.';
+              : 'غير قادر على الوصول إلى كاميرات الجهاز.'
+          );
         });
     }
   }
 
-  triggerCamera() {
-    // Clear any previous error messages
-    this.errorMessage = null;
+  /**
+   * Set error message
+   */
+  private setError(message: string): void {
+    this.errorMessage = message;
+  }
 
+  /**
+   * Clear error message
+   */
+  private clearError(): void {
+    this.errorMessage = null;
+  }
+
+  /**
+   * Trigger camera/file input
+   */
+  triggerCamera(): void {
+    this.clearError();
+
+    // Validate requirements before capture
+    if (this.validateBeforeCapture()) {
+      this.isCapturing = true;
+      this.fileInput.nativeElement.click();
+    }
+  }
+
+  /**
+   * Validate conditions before camera capture
+   */
+  private validateBeforeCapture(): boolean {
     // Check if incident type is selected
     if (!this.incidentTypeCode) {
-      this.errorMessage =
+      this.setError(
         this.en === 'en'
           ? 'Please select an incident type before capturing images.'
-          : 'يرجى تحديد نوع الحادث قبل التقاط الصور.';
-      return;
+          : 'يرجى تحديد نوع البلاغ قبل التقاط الصور.'
+      );
+      return false;
     }
 
     // Check if camera exists
     if (!this.hasCamera) {
-      this.errorMessage =
+      this.setError(
         this.en === 'en'
           ? 'No camera found on this device.'
-          : 'لم يتم العثور على كاميرا على هذا الجهاز.';
-      return;
+          : 'لم يتم العثور على كاميرا على هذا الجهاز.'
+      );
+      return false;
     }
 
     // Check if we've reached maximum images
     if (this.images.length >= this.maxImages) {
-      this.errorMessage =
+      this.setError(
         this.en === 'en'
           ? `Maximum of ${this.maxImages} images allowed. Please delete an image first.`
-          : `الحد الأقصى ${this.maxImages} من الصور مسموح به. يرجى حذف صورة أولاً.`;
-      return;
+          : `الحد الأقصى ${this.maxImages} من الصور مسموح به. يرجى حذف صورة أولاً.`
+      );
+      return false;
     }
 
     // Check if an image is already being processed
     if (this.isProcessing) {
-      this.errorMessage =
+      this.setError(
         this.en === 'en'
           ? 'Already analyzing an image. Please wait until the process completes.'
-          : 'يتم بالفعل تحليل صورة. يرجى الانتظار حتى تكتمل العملية.';
-      return;
+          : 'يتم حالياً تحليل صورة. يرجى الانتظار حتى تكتمل العملية.'
+      );
+      return false;
     }
 
-    // All checks passed, trigger camera
-    this.isCapturing = true;
-    this.fileInput.nativeElement.click();
+    return true;
   }
 
-  onFileSelected(event: Event) {
+  /**
+   * Handle selected file from input
+   */
+  onFileSelected(event: Event): void {
     this.isCapturing = false;
     const input = event.target as HTMLInputElement;
-    if (!input.files || input.files.length === 0) return;
 
+    if (!input.files || input.files.length === 0) return;
     const file = input.files[0];
 
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      this.errorMessage =
-        this.en === 'en'
-          ? 'Only image files are accepted.'
-          : 'يتم قبول ملفات الصور فقط.';
-      return;
-    }
+    if (!this.validateFile(file)) return;
 
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      this.errorMessage =
-        this.en === 'en'
-          ? 'Image size should not exceed 5MB.'
-          : 'يجب ألا يتجاوز حجم الصورة 5 ميجابايت.';
-      return;
-    }
-
-    // Create a preview for AI verification
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.currentImagePreview = reader.result as string;
-      this.verifyImageWithAI(file);
-    };
-    reader.readAsDataURL(file);
+    // Start optimization process
+    this.optimizeAndProcessImage(file);
 
     // Reset file input to allow selecting the same file again
     input.value = '';
   }
 
-  verifyImageWithAI(file: File) {
+  /**
+   * Optimize image and then process it with AI
+   */
+  private async optimizeAndProcessImage(file: File): Promise<void> {
+    try {
+      // Set optimizing state flag
+      this.isOptimizing = true;
+
+      // Create a simple preview for the original image
+      const originalPreview = URL.createObjectURL(file);
+      this.currentImagePreview = originalPreview;
+
+      console.log(`Original image size: ${(file.size / 1024).toFixed(2)}KB`);
+
+      // Optimize the image
+      const optimizedFile = await this.imageOptimizationService.optimizeImage(
+        file
+      );
+
+      // Revoke the original preview URL to free memory
+      URL.revokeObjectURL(originalPreview);
+
+      // Create a new preview for the optimized image
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.currentImagePreview = reader.result as string;
+        this.isOptimizing = false;
+
+        // Process optimized image with AI
+        this.verifyImageWithAI(optimizedFile);
+      };
+      reader.readAsDataURL(optimizedFile);
+    } catch (error) {
+      console.error('Image optimization error:', error);
+      this.isOptimizing = false;
+      this.setError(
+        this.en === 'en'
+          ? 'Failed to optimize the image. Please try again.'
+          : 'فشل في تحسين الصورة. يرجى المحاولة مرة أخرى.'
+      );
+    }
+  }
+
+  /**
+   * Validate file type and size
+   */
+  private validateFile(file: File): boolean {
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      this.setError(
+        this.en === 'en'
+          ? 'Only image files are accepted.'
+          : 'يتم قبول ملفات الصور فقط.'
+      );
+      return false;
+    }
+
+    // Validate file size (max 6MB)
+    if (file.size > 6 * 1024 * 1024) {
+      this.setError(
+        this.en === 'en'
+          ? 'Image size should not exceed 6MB.'
+          : 'يجب ألا يتجاوز حجم الصورة 6 ميجابايت.'
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
+   * Verify image using AI API
+   */
+  verifyImageWithAI(file: File): void {
     if (!this.incidentTypeCode) {
-      this.errorMessage =
+      this.setError(
         this.en === 'en'
           ? 'No incident type selected for AI verification.'
-          : 'لم يتم تحديد نوع الحادث للتحقق من الذكاء الاصطناعي.';
+          : 'لم يتم تحديد نوع البلاغ للتحقق من الذكاء الاصطناعي.'
+      );
       return;
     }
 
-    this.isProcessing = true;
-    // Emit processing state change - this is crucial
-    this.processingStateChange.emit(true);
-    this.errorMessage = null;
+    this.startProcessing();
 
     // Create form data for API request
     const formData = new FormData();
@@ -218,63 +329,73 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     // Call the AI verification API
     this.http.post<AIImageAnalysisResult>(this.aiApiUrl, formData).subscribe({
       next: (result) => {
-        this.isProcessing = false;
-        // Emit processing state change is complete
-        this.processingStateChange.emit(false);
-        this.currentAIResult = result;
-        this.showAIVerificationModal = true;
+        this.handleAISuccess(result);
       },
       error: (error) => {
-        this.isProcessing = false;
-        // Emit processing state change is complete
-        this.processingStateChange.emit(false);
-        console.error('AI verification error:', error);
-
-        // Construct a detailed error message
-        let errorDetails = '';
-        if (error.message) errorDetails += error.message;
-        if (error.error)
-          errorDetails +=
-            ' ' +
-            (typeof error.error === 'string'
-              ? error.error
-              : JSON.stringify(error.error));
-        if (error.status) errorDetails += ' (Status: ' + error.status + ')';
-
-        this.errorMessage =
-          this.en === 'en'
-            ? `Error verifying image. ${errorDetails}`
-            : `خطأ في التحقق من الصورة. ${errorDetails}`;
+        this.handleAIError(error);
       },
     });
   }
 
-  confirmAIVerifiedImage() {
+  /**
+   * Start processing state
+   */
+  private startProcessing(): void {
+    this.isProcessing = true;
+    this.processingStateChange.emit(true);
+    this.clearError();
+  }
+
+  /**
+   * End processing state
+   */
+  private endProcessing(): void {
+    this.isProcessing = false;
+    this.processingStateChange.emit(false);
+  }
+
+  /**
+   * Handle AI verification success
+   */
+  private handleAISuccess(result: AIImageAnalysisResult): void {
+    this.endProcessing();
+    this.currentAIResult = result;
+    this.showAIVerificationModal = true;
+  }
+
+  /**
+   * Handle AI verification error
+   */
+  private handleAIError(error: any): void {
+    this.endProcessing();
+    console.error('AI verification error:', error);
+
+    // Construct a detailed error message
+    let errorDetails = '';
+    if (error.message) errorDetails += error.message;
+    if (error.error)
+      errorDetails +=
+        ' ' +
+        (typeof error.error === 'string'
+          ? error.error
+          : JSON.stringify(error.error));
+    if (error.status) errorDetails += ' (Status: ' + error.status + ')';
+
+    this.setError(
+      this.en === 'en'
+        ? `Error verifying image. ${errorDetails}`
+        : `خطأ في التحقق من الصورة. ${errorDetails}`
+    );
+  }
+
+  /**
+   * Confirm and add AI verified image
+   */
+  confirmAIVerifiedImage(): void {
     if (!this.currentImagePreview || !this.currentAIResult) return;
 
-    // Extract the file from the preview
-    const base64Data = this.currentImagePreview.split(',')[1];
-    const byteCharacters = atob(base64Data);
-    const byteArrays = [];
-
-    for (let offset = 0; offset < byteCharacters.length; offset += 512) {
-      const slice = byteCharacters.slice(offset, offset + 512);
-      const byteNumbers = new Array(slice.length);
-      for (let i = 0; i < slice.length; i++) {
-        byteNumbers[i] = slice.charCodeAt(i);
-      }
-      const byteArray = new Uint8Array(byteNumbers);
-      byteArrays.push(byteArray);
-    }
-
-    // Create a unique name for the file
-    const imageIndex = this.images.length + 1;
-    const fileExtension = 'jpg'; // Assuming JPEG for base64 images
-    const fileName = `IncidentImage${imageIndex}.${fileExtension}`;
-
-    // Create a File object
-    const blob = new Blob(byteArrays, { type: 'image/jpeg' });
-    const file = new File([blob], fileName, { type: 'image/jpeg' });
+    const file = this.createFileFromImage();
+    if (!file) return;
 
     // Add the image to our collection
     this.images.push({
@@ -291,16 +412,64 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.closeAIVerificationModal();
   }
 
-  closeAIVerificationModal() {
+  /**
+   * Create a File object from the current image preview
+   */
+  private createFileFromImage(): File | null {
+    if (!this.currentImagePreview) return null;
+
+    try {
+      // Extract the file from the preview
+      const base64Data = this.currentImagePreview.split(',')[1];
+      const byteCharacters = atob(base64Data);
+      const byteArrays = [];
+
+      for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+        const slice = byteCharacters.slice(offset, offset + 512);
+        const byteNumbers = new Array(slice.length);
+        for (let i = 0; i < slice.length; i++) {
+          byteNumbers[i] = slice.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        byteArrays.push(byteArray);
+      }
+
+      // Create a unique name for the file
+      const imageIndex = this.images.length + 1;
+      const fileExtension = 'jpg'; // Assuming JPEG for base64 images
+      const fileName = `IncidentImage${imageIndex}.${fileExtension}`;
+
+      // Create a File object
+      const blob = new Blob(byteArrays, { type: 'image/jpeg' });
+      return new File([blob], fileName, { type: 'image/jpeg' });
+    } catch (error) {
+      console.error('Error creating file:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Close the AI verification modal
+   */
+  closeAIVerificationModal(): void {
     this.showAIVerificationModal = false;
     this.currentAIResult = null;
     this.currentImagePreview = null;
   }
 
-  removeImage(index: number) {
+  /**
+   * Remove image at the specified index
+   */
+  removeImage(index: number): void {
     this.images.splice(index, 1);
+    this.renameRemainingImages();
+    this.updateFormControl();
+  }
 
-    // Rename remaining files to maintain sequential naming
+  /**
+   * Rename remaining files to maintain sequential naming
+   */
+  private renameRemainingImages(): void {
     this.images = this.images.map((img, idx) => {
       const fileExtension = img.file.name.split('.').pop() || 'jpg';
       const renamedFile = this.renameFile(
@@ -314,48 +483,44 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         description: img.description,
       };
     });
-
-    this.updateFormControl();
   }
 
-  // Helper function to rename a file with a new name
+  /**
+   * Rename a file with a new name
+   */
   private renameFile(file: File, newName: string): File {
     return new File([file], newName, { type: file.type });
   }
 
-  clear() {
+  /**
+   * Clear all images
+   */
+  clear(): void {
     this.images = [];
     this.updateFormControl();
   }
 
-  private updateFormControl() {
+  /**
+   * Update form control with current image files
+   */
+  private updateFormControl(): void {
     const files = this.images.map((img) => img.file);
     this.control.setValue(files.length > 0 ? files : null);
     this.control.markAsTouched();
     this.control.updateValueAndValidity();
     this.fileCaptured.emit(files);
-    this.errorMessage = null;
+    this.clearError();
   }
 
-  // Helper method to get incident type label for display
+  /**
+   * Get incident type label for display
+   */
   getIncidentTypeLabel(): string {
-    // This would normally connect to the service, but for now just show the code
-    const incidentTypes: { [key: string]: { en: string; ar: string } } = {
-      MAIN_LEAK: { en: 'Main Network Leak', ar: 'تسريب من الشبكة الرئيسية' },
-      METER_LEAK: { en: 'Meter Leak', ar: 'تسريب من العداد' },
-      PROPERTY_OVERFLOW: { en: 'Property Overflow', ar: 'طفح من عقار' },
-      NETWORK_OVERFLOW: { en: 'Network Overflow', ar: 'طفح من الشبكة' },
-      MISUSE: { en: 'Water Misuse', ar: 'سوء استخدام' },
-      TANKERS: { en: 'Water Tankers', ar: 'صهاريج' },
-      QUALITY: { en: 'Water Quality', ar: 'جودة المياه' },
-    };
-
-    if (this.incidentTypeCode && incidentTypes[this.incidentTypeCode]) {
+    if (this.incidentTypeCode && this.incidentTypes[this.incidentTypeCode]) {
       return this.en === 'en'
-        ? incidentTypes[this.incidentTypeCode].en
-        : incidentTypes[this.incidentTypeCode].ar;
+        ? this.incidentTypes[this.incidentTypeCode].en
+        : this.incidentTypes[this.incidentTypeCode].ar;
     }
-
     return this.incidentTypeCode;
   }
 }
