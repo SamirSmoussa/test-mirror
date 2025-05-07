@@ -1,8 +1,11 @@
+// auto-location.component.ts
+
 import {
   Component,
   EventEmitter,
   Input,
   OnInit,
+  OnDestroy,
   Output,
   PLATFORM_ID,
   Inject,
@@ -16,6 +19,8 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
   standalone: true,
   imports: [CommonModule, LeafletMapComponent],
   template: `
+    <!-- auto-location.component.html -->
+
     <div class="location-container">
       <!-- Geolocation Status -->
       <div class="mb-4">
@@ -28,7 +33,7 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
           }"
         >
           <div class="flex items-center">
-            <span class="mr-2">
+            <span class="me-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -47,8 +52,12 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             <span *ngIf="!locationError">{{
               locationCollected
                 ? en === 'en'
-                  ? 'Location collected successfully'
-                  : 'تم جمع الموقع بنجاح'
+                  ? continuousTracking
+                    ? 'Continuously tracking your location'
+                    : 'Location collected successfully'
+                  : continuousTracking
+                  ? 'يتم تتبع موقعك باستمرار'
+                  : 'تم تحديد موقعك بنجاح'
                 : en === 'en'
                 ? 'Location access is required to submit this form'
                 : 'إذن الموقع مطلوب لتقديم هذا النموذج'
@@ -57,23 +66,29 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
               locationErrorMessage
             }}</span>
           </div>
-          <button
-            *ngIf="!locationCollected && isBrowser"
-            (click)="getLocation()"
-            class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-            [disabled]="isGettingLocation"
-          >
-            <span *ngIf="!isGettingLocation">
-              {{ en === 'en' ? 'Allow Location' : 'السماح بالموقع' }}
-            </span>
-            <span *ngIf="isGettingLocation">
-              {{
-                en === 'en'
-                  ? 'Getting Location...'
-                  : 'جاري الحصول على الموقع...'
-              }}
-            </span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              *ngIf="!locationCollected && isBrowser"
+              (click)="getLocation()"
+              class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+              [disabled]="isGettingLocation"
+            >
+              <span *ngIf="!isGettingLocation">
+                {{
+                  en === 'en'
+                    ? 'Allow Location Access'
+                    : 'السماح بإذن الوصول إلى الموقع'
+                }}
+              </span>
+              <span *ngIf="isGettingLocation">
+                {{
+                  en === 'en'
+                    ? 'Getting Location...'
+                    : 'جاري الحصول على الموقع...'
+                }}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -93,6 +108,17 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
         >
         </app-leaflet-map>
       </div>
+
+      <!-- Show location update info when continuous tracking is enabled -->
+      <div
+        *ngIf="continuousTracking && showLastUpdateTime && locationCollected"
+        class="text-xs text-gray-600 mb-2 text-right"
+      >
+        <span>
+          {{ en === 'en' ? 'Last updated: ' : 'آخر تحديث: ' }}
+          {{ lastUpdateTime | date : 'medium' }}
+        </span>
+      </div>
     </div>
   `,
   styles: [
@@ -103,17 +129,19 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
     `,
   ],
 })
-export class AutoLocationComponent implements OnInit {
+export class AutoLocationComponent implements OnInit, OnDestroy {
   @Input() locationData: ILocationAddress | null = null;
-  @Input() autoCollect = false; // New input to control auto-collection
+  @Input() autoCollect = false;
+  @Input() coordinatePrecision = 7;
+  @Input() updateIntervalMs = 20000; // Default to update every 20 seconds
+
   @Output() locationCollectedChange = new EventEmitter<boolean>();
   @Output() locationDataChange = new EventEmitter<{
     lat: number;
     lng: number;
   }>();
 
-  // Configuration
-  @Input() coordinatePrecision = 7;
+  // Language
   en = $localize`:@@en:en`;
 
   // Status flags
@@ -123,9 +151,19 @@ export class AutoLocationComponent implements OnInit {
   isGettingLocation = false;
   isBrowser: boolean;
 
+  // Continuous tracking - enabled by default
+  continuousTracking = true;
+  watchId: number | null = null;
+  lastUpdateTime: Date | null = null;
+  showLastUpdateTime = true;
+
   // Map properties
   mapData: any[] = [];
   center: [number, number] = [24.0, 45.0]; // Default Saudi Arabia center
+
+  // Map functions
+  iconSelector = () => 'red';
+  isDraggable = () => false;
 
   // Geolocation options
   private geoOptions: PositionOptions = {
@@ -134,16 +172,12 @@ export class AutoLocationComponent implements OnInit {
     maximumAge: 0,
   };
 
-  // Map functions
-  iconSelector = () => 'red';
-  isDraggable = () => false;
-  popupTemplate = () => `
-    <div class="p-2 text-center">
-      <div class="font-semibold text-lg mb-1 text-blue-main">
-        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
-      </div>
-    </div>
-  `;
+  // Continuous tracking options
+  private watchOptions: PositionOptions = {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: 0,
+  };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -152,21 +186,46 @@ export class AutoLocationComponent implements OnInit {
   ngOnInit(): void {
     if (this.autoCollect && this.isBrowser) {
       // Slight delay to ensure component is fully initialized
-      setTimeout(() => this.getLocation(), 500);
+      setTimeout(() => {
+        this.getLocation();
+        // Start continuous tracking automatically if browser supports it
+        if (navigator.geolocation) {
+          this.startContinuousTracking();
+        }
+      }, 500);
     }
   }
 
+  ngOnDestroy(): void {
+    // Clean up any location watchers when component is destroyed
+    this.stopContinuousTracking();
+  }
+
+  /**
+   * Popup template for the map marker
+   */
+  popupTemplate = () => `
+    <div class="p-2 text-center">
+      <div class="font-semibold text-lg mb-1 text-blue-main">
+        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
+      </div>
+    </div>
+  `;
+
   /**
    * Public method to reset location state and re-trigger location collection
-   * Can be called from parent component after form submission
    */
-  public resetAndGetLocation(): void {
+  resetAndGetLocation(): void {
+    // Stop continuous tracking if it's running
+    this.stopContinuousTracking();
+
     // Reset state
     this.locationCollected = false;
     this.locationError = false;
     this.locationErrorMessage = '';
     this.isGettingLocation = false;
     this.mapData = [];
+    this.lastUpdateTime = null;
 
     // Emit the reset state
     this.locationCollectedChange.emit(false);
@@ -174,7 +233,54 @@ export class AutoLocationComponent implements OnInit {
     // Trigger location collection after a short delay
     setTimeout(() => {
       this.getLocation();
+      // Restart continuous tracking
+      if (navigator.geolocation) {
+        this.startContinuousTracking();
+      }
     }, 300);
+  }
+
+  /**
+   * Start continuous location tracking
+   */
+  startContinuousTracking(): void {
+    if (!this.isBrowser || !navigator.geolocation) {
+      this.setError('Geolocation is not supported by this browser.');
+      return;
+    }
+
+    // Stop any existing tracking first
+    this.stopContinuousTracking();
+
+    // Set flag and start watching position
+    this.continuousTracking = true;
+
+    this.watchId = navigator.geolocation.watchPosition(
+      (position) => this.handleSuccess(position),
+      (error) => this.handleError(error),
+      this.watchOptions
+    );
+
+    console.log(
+      'Started continuous location tracking with watchId:',
+      this.watchId
+    );
+  }
+
+  /**
+   * Stop continuous location tracking
+   */
+  stopContinuousTracking(): void {
+    if (this.watchId !== null && this.isBrowser && navigator.geolocation) {
+      navigator.geolocation.clearWatch(this.watchId);
+      console.log(
+        'Stopped continuous location tracking with watchId:',
+        this.watchId
+      );
+      this.watchId = null;
+    }
+
+    this.continuousTracking = false;
   }
 
   /**
@@ -237,6 +343,7 @@ export class AutoLocationComponent implements OnInit {
 
     this.center = [lat, lng];
     this.locationCollected = true;
+    this.lastUpdateTime = new Date();
 
     // Emit location data
     this.locationDataChange.emit({ lat, lng });
@@ -277,6 +384,18 @@ export class AutoLocationComponent implements OnInit {
     }
 
     this.setError(message);
+
+    // If we get an error during continuous tracking, try to restart it after a delay
+    if (this.continuousTracking) {
+      this.stopContinuousTracking();
+
+      // Try to restart tracking after a 5-second delay
+      setTimeout(() => {
+        if (navigator.geolocation) {
+          this.startContinuousTracking();
+        }
+      }, 20000);
+    }
   }
 
   /**
