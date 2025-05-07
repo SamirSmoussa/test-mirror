@@ -1,4 +1,4 @@
-// water-incident-report-submission.component.ts
+// water-incident-report-submission.component.ts (updated with transaction ID handling)
 import {
   Component,
   OnInit,
@@ -139,6 +139,9 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   isInquiry = false;
   report: IWaterIncidentReport | null = null;
 
+  // Transaction IDs from AI verification
+  imageTransactionIds: string[] = [];
+
   // Map-related properties
   selectedLocation: { lat: number; lng: number } | null = null;
   localizedAddress: IAddressNew | null = null;
@@ -251,6 +254,19 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       this.aiCameraComponent.processingStateChange.subscribe((isProcessing) => {
         this.isProcessingImage = isProcessing;
       });
+
+      // Subscribe to transaction ID events
+      this.aiCameraComponent.transactionIdReceived.subscribe(
+        (transactionId) => {
+          if (
+            transactionId &&
+            !this.imageTransactionIds.includes(transactionId)
+          ) {
+            this.imageTransactionIds.push(transactionId);
+            console.log(`Transaction ID received: ${transactionId}`);
+          }
+        }
+      );
     }
   }
 
@@ -494,6 +510,11 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       incidentTypeCode: incidentTypeCode,
       comments: this.form.value.comments,
       images: this.form.value.images,
+      // Add transaction IDs if available
+      imageTransactionIds:
+        this.imageTransactionIds.length > 0
+          ? this.imageTransactionIds
+          : undefined,
     };
 
     // In a production environment, we would use Nafath authentication
@@ -542,6 +563,14 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       report.images.forEach((file, i) => {
         console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
       });
+    }
+
+    // Log transaction IDs if available
+    if (report.imageTransactionIds && report.imageTransactionIds.length > 0) {
+      console.log(
+        `Submitting ${report.imageTransactionIds.length} transaction IDs:`,
+        report.imageTransactionIds
+      );
     }
 
     this.waterIncidentReportService
@@ -656,6 +685,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.dataAccuracyChecked = false;
     this.isIncidentTypeLocked = false;
     this.isProcessingImage = false;
+    this.imageTransactionIds = []; // Reset transaction IDs
 
     // Clear camera captured images
     if (this.aiCameraComponent) {
@@ -747,10 +777,27 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
       // Lock incident type when images are present
       this.isIncidentTypeLocked = true;
+
+      // Collect transaction IDs from AI camera component
+      if (this.aiCameraComponent) {
+        this.imageTransactionIds = this.aiCameraComponent.getTransactionIds();
+        console.log('Transaction IDs collected:', this.imageTransactionIds);
+      }
     } else {
       // Clear images
       this.form.get('images')?.setValue(null);
       this.isIncidentTypeLocked = false;
+      this.imageTransactionIds = [];
+    }
+  }
+
+  /**
+   * Handle transaction ID received from AI camera
+   */
+  onTransactionIdReceived(transactionId: string): void {
+    if (transactionId && !this.imageTransactionIds.includes(transactionId)) {
+      this.imageTransactionIds.push(transactionId);
+      console.log(`Transaction ID added: ${transactionId}`);
     }
   }
 
