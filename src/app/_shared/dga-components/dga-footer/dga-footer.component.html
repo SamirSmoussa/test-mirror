@@ -45,6 +45,17 @@
           </li>
 
           <li>
+            <a [routerLink]="['/', 'service-level-agreement']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "اتفاقية مستوى الخدمات"
+              : "Service Level Agreement"
+              }}
+            </a>
+          </li>
+
+          <li>
             <a [routerLink]="['/', 'site-map']"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
