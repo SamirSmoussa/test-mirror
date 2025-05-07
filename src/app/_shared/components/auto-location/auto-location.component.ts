@@ -52,12 +52,8 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             <span *ngIf="!locationError">{{
               locationCollected
                 ? en === 'en'
-                  ? continuousTracking
-                    ? 'Continuously tracking your location'
-                    : 'Location collected successfully'
-                  : continuousTracking
-                  ? 'يتم تتبع موقعك باستمرار'
-                  : 'تم تحديد موقعك بنجاح'
+                  ? 'Location tracking enabled (updates every 20s)'
+                  : 'تم تمكين تتبع الموقع (يتم التحديث كل 20 ثانية)'
                 : en === 'en'
                 ? 'Location access is required to submit this form'
                 : 'إذن الموقع مطلوب لتقديم هذا النموذج'
@@ -109,9 +105,9 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
         </app-leaflet-map>
       </div>
 
-      <!-- Show location update info when continuous tracking is enabled -->
+      <!-- Show location update info -->
       <div
-        *ngIf="continuousTracking && showLastUpdateTime && locationCollected"
+        *ngIf="showLastUpdateTime && locationCollected"
         class="text-xs text-gray-600 mb-2 text-right"
       >
         <span>
@@ -133,7 +129,7 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   @Input() locationData: ILocationAddress | null = null;
   @Input() autoCollect = false;
   @Input() coordinatePrecision = 7;
-  @Input() updateIntervalMs = 20000; // Default to update every 20 seconds
+  @Input() updateIntervalMs = 20000; // Update every 20 seconds
 
   @Output() locationCollectedChange = new EventEmitter<boolean>();
   @Output() locationDataChange = new EventEmitter<{
@@ -151,9 +147,8 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   isGettingLocation = false;
   isBrowser: boolean;
 
-  // Continuous tracking - enabled by default
-  continuousTracking = true;
-  watchId: number | null = null;
+  // Update tracking
+  private updateIntervalId: any = null;
   lastUpdateTime: Date | null = null;
   showLastUpdateTime = true;
 
@@ -165,18 +160,11 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   iconSelector = () => 'red';
   isDraggable = () => false;
 
-  // Geolocation options
+  // Geolocation options with battery optimization
   private geoOptions: PositionOptions = {
     enableHighAccuracy: true,
-    timeout: 10000,
-    maximumAge: 0,
-  };
-
-  // Continuous tracking options
-  private watchOptions: PositionOptions = {
-    enableHighAccuracy: true,
-    timeout: 10000,
-    maximumAge: 0,
+    timeout: 15000,
+    maximumAge: 10000, // Allow cached positions up to 10 seconds old
   };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
@@ -188,17 +176,14 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
       // Slight delay to ensure component is fully initialized
       setTimeout(() => {
         this.getLocation();
-        // Start continuous tracking automatically if browser supports it
-        if (navigator.geolocation) {
-          this.startContinuousTracking();
-        }
+        this.startPeriodicUpdates();
       }, 500);
     }
   }
 
   ngOnDestroy(): void {
-    // Clean up any location watchers when component is destroyed
-    this.stopContinuousTracking();
+    // Clean up interval when component is destroyed
+    this.stopPeriodicUpdates();
   }
 
   /**
@@ -216,8 +201,8 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
    * Public method to reset location state and re-trigger location collection
    */
   resetAndGetLocation(): void {
-    // Stop continuous tracking if it's running
-    this.stopContinuousTracking();
+    // Stop updates if they're running
+    this.stopPeriodicUpdates();
 
     // Reset state
     this.locationCollected = false;
@@ -233,54 +218,39 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
     // Trigger location collection after a short delay
     setTimeout(() => {
       this.getLocation();
-      // Restart continuous tracking
-      if (navigator.geolocation) {
-        this.startContinuousTracking();
-      }
+      this.startPeriodicUpdates();
     }, 300);
   }
 
   /**
-   * Start continuous location tracking
+   * Start periodic location updates using setInterval
    */
-  startContinuousTracking(): void {
-    if (!this.isBrowser || !navigator.geolocation) {
-      this.setError('Geolocation is not supported by this browser.');
-      return;
-    }
+  private startPeriodicUpdates(): void {
+    // Clean up any existing interval first
+    this.stopPeriodicUpdates();
 
-    // Stop any existing tracking first
-    this.stopContinuousTracking();
-
-    // Set flag and start watching position
-    this.continuousTracking = true;
-
-    this.watchId = navigator.geolocation.watchPosition(
-      (position) => this.handleSuccess(position),
-      (error) => this.handleError(error),
-      this.watchOptions
-    );
+    // Set up new interval for location updates
+    this.updateIntervalId = setInterval(() => {
+      console.log('Getting periodic location update...');
+      this.getLocation();
+    }, this.updateIntervalMs);
 
     console.log(
-      'Started continuous location tracking with watchId:',
-      this.watchId
+      `Started periodic location updates every ${
+        this.updateIntervalMs / 1000
+      } seconds`
     );
   }
 
   /**
-   * Stop continuous location tracking
+   * Stop periodic location updates
    */
-  stopContinuousTracking(): void {
-    if (this.watchId !== null && this.isBrowser && navigator.geolocation) {
-      navigator.geolocation.clearWatch(this.watchId);
-      console.log(
-        'Stopped continuous location tracking with watchId:',
-        this.watchId
-      );
-      this.watchId = null;
+  private stopPeriodicUpdates(): void {
+    if (this.updateIntervalId !== null) {
+      clearInterval(this.updateIntervalId);
+      this.updateIntervalId = null;
+      console.log('Stopped periodic location updates');
     }
-
-    this.continuousTracking = false;
   }
 
   /**
@@ -307,7 +277,7 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
         this.isGettingLocation = false;
         this.setError('Location request timed out. Please try again.');
       }
-    }, 15000);
+    }, 16000); // Slightly longer than the geoOptions timeout
 
     // Request position
     navigator.geolocation.getCurrentPosition(
@@ -363,39 +333,33 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
           this.en === 'en'
             ? 'Location permission denied. Please allow location access in your browser settings.'
             : 'تم رفض إذن الموقع. يرجى السماح بالوصول إلى الموقع في إعدادات المتصفح.';
+        // Stop updates if permission denied
+        this.stopPeriodicUpdates();
         break;
       case error.POSITION_UNAVAILABLE:
         message =
           this.en === 'en'
             ? 'Location information is unavailable. Please try again later.'
             : 'معلومات الموقع غير متوفرة. يرجى المحاولة مرة أخرى لاحقًا.';
+        // Continue updates - might be temporary
         break;
       case error.TIMEOUT:
         message =
           this.en === 'en'
             ? 'Location request timed out. Please try again.'
             : 'انتهت مهلة طلب الموقع. يرجى المحاولة مرة أخرى.';
+        // Continue updates - might be temporary
         break;
       default:
         message =
           this.en === 'en'
             ? 'An unknown error occurred while retrieving location.'
             : 'حدث خطأ غير معروف أثناء الحصول على الموقع.';
+        // Continue updates - might be temporary
+        break;
     }
 
     this.setError(message);
-
-    // If we get an error during continuous tracking, try to restart it after a delay
-    if (this.continuousTracking) {
-      this.stopContinuousTracking();
-
-      // Try to restart tracking after a 5-second delay
-      setTimeout(() => {
-        if (navigator.geolocation) {
-          this.startContinuousTracking();
-        }
-      }, 20000);
-    }
   }
 
   /**
