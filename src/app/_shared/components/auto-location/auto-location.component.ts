@@ -52,10 +52,8 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
             <span *ngIf="!locationError">{{
               locationCollected
                 ? en === 'en'
-
                   ? 'Location tracking enabled (updates every 20s)'
                   : 'تم تمكين تتبع الموقع (يتم التحديث كل 20 ثانية)'
-
                 : en === 'en'
                 ? 'Location access is required to submit this form'
                 : 'إذن الموقع مطلوب لتقديم هذا النموذج'
@@ -64,7 +62,6 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
               locationErrorMessage
             }}</span>
           </div>
-
           <div class="flex items-center gap-2">
             <button
               *ngIf="!locationCollected && isBrowser"
@@ -88,7 +85,6 @@ import { LeafletMapComponent } from '../leaflet-map/leaflet-map.component';
               </span>
             </button>
           </div>
-
         </div>
       </div>
 
@@ -133,9 +129,7 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   @Input() locationData: ILocationAddress | null = null;
   @Input() autoCollect = false;
   @Input() coordinatePrecision = 7;
-
   @Input() updateIntervalMs = 20000; // Update every 20 seconds
-
 
   @Output() locationCollectedChange = new EventEmitter<boolean>();
   @Output() locationDataChange = new EventEmitter<{
@@ -166,13 +160,11 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   iconSelector = () => 'red';
   isDraggable = () => false;
 
-
   // Geolocation options with battery optimization
   private geoOptions: PositionOptions = {
     enableHighAccuracy: true,
     timeout: 15000,
     maximumAge: 10000, // Allow cached positions up to 10 seconds old
-
   };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
@@ -206,24 +198,11 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
   `;
 
   /**
-   * Popup template for the map marker
-   */
-  popupTemplate = () => `
-    <div class="p-2 text-center">
-      <div class="font-semibold text-lg mb-1 text-blue-main">
-        ${this.en === 'en' ? 'Your Current Location' : 'موقعك الحالي'}
-      </div>
-    </div>
-  `;
-
-  /**
    * Public method to reset location state and re-trigger location collection
    */
   resetAndGetLocation(): void {
-
     // Stop updates if they're running
     this.stopPeriodicUpdates();
-
 
     // Reset state
     this.locationCollected = false;
