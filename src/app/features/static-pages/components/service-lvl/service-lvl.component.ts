@@ -142,8 +142,8 @@ export class ServiceLvlComponent {
         "en": "Co-op Training Program"
       },
       "expectedTime": {
-        "ar": "5 أيام",
-        "en": "5 days"
+        "ar": "20 يوم",
+        "en": "20 days"
       },
       "serviceAvailability": {
         "ar": "24/7",

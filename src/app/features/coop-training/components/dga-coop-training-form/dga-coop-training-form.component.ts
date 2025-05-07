@@ -788,8 +788,8 @@ export class DgaCoopTrainingFormComponent {
 
     // Use template literals to properly include the code variable
     const message = isEnglish
-      ? `Request #${code} has been successfully received, you will be notified of the request result on the email attached to the request within 5 days`
-      : `تم استلام الطلب رقم #${code} بنجاح، سيتم إعلامك بنتيجة الطلب على البريد الإلكتروني المرفق في الطلب خلال 5 أيام`;
+      ? `Request #${code} has been successfully received, you will be notified of the request result on the email attached to the request within 20 days`
+      : `تم استلام الطلب رقم #${code} بنجاح، سيتم إعلامك بنتيجة الطلب على البريد الإلكتروني المرفق في الطلب خلال 20 يوم`;
 
     const confirmButtonText = isEnglish ? 'OK' : 'حسناً';
 
