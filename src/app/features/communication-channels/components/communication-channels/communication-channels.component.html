@@ -10,7 +10,12 @@
                 language == 'en' ? '-left-[2%]' : '-right-[2%]'
               }} w-[4px] h-[62px] bg-[var(--dga-green-border-color)] rounded"></div>
             <!-- Icon -->
-            <img [src]="item.icon" [alt]="item.title[language]" class="w-[24px] h-[24px]" />
+
+            <div
+              class="w-12 h-12  p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+              <img [src]="item.icon" [alt]="item.title[language]" class="w-[24px] h-[24px]" />
+
+            </div>
 
             <!-- Title -->
             <h1 class="text-center  text-base md:text-lg font-bold leading-4 md:leading-7">

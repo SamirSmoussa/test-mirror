@@ -84,7 +84,7 @@ import {
           [(ngModel)]="searchTerm"
           (input)="onSearch()"
           (keydown)="onInputKeyDown($event)"
-          class="w-full px-3 py-2 text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-[#161616]  transition-colors duration-200  focus:ring-0 focus:border-[#161616]"
+          class="w-full px-3 py-2 text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-[#161616]  transition-colors duration-200  focus:ring-0 focus:outline-0 focus:border-gray-300"
           [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">

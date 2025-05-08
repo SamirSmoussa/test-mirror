@@ -10,13 +10,14 @@ import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
 import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";
 import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
+import { AcceptPolicyComponent } from "../accept-policy/accept-policy.component";
 
 @Component({
   selector: 'app-dga-navbar',
   templateUrl: './dga-navbar.component.html',
   styleUrls: ['./dga-navbar.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective],
+  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective, AcceptPolicyComponent],
 
 })
 export class DgaNavbarComponent implements OnInit {
@@ -42,6 +43,8 @@ export class DgaNavbarComponent implements OnInit {
   isLoaded = false;
   imageSource2: string = '../../assets/images/swa logo.png';
   currentUrl: string;
+
+  Verify = false;
 
   get authoritySection() {
     return this.sharedService.getAuthoritySection();
@@ -431,6 +434,11 @@ export class DgaNavbarComponent implements OnInit {
     }
 
     return false; // Not active if no match found
+  }
+
+
+  openvVerify() {
+    this.Verify = !this.Verify
   }
 
 }

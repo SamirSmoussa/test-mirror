@@ -10,6 +10,84 @@
   "
   class="text-base sm:text-sm top-0 w-full z-50 border-b border-[var(--dga-gray-border-color)] transition-all ease-linear duration-100">
   <!-- Desktop Version .-->
+
+  <!-- Verify  -->
+  <div class="w-full flex flex-col justify-center bg-[#F3F4F6] px-4 xl:px-12 py-2 border-b border-gray-300 ">
+    <div
+      class="flex flex-wrap gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold ">
+      <p class="flex items-center gap-1">
+        <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" />
+        {{en == 'en' ? 'Official website of the Kingdom of Saudi Arabia' : 'موقع حكومي رسمي تابع لحكومة المملكة العربية
+        السعودية'}}
+      </p>
+
+      <div>
+        <p (click)="openvVerify()"
+          class="flex gap-2 hover:cursor-pointer items-center justify-center link-DGA font-normal">
+          {{ en == 'en' ? 'How to verify' : 'كيف تتحقق'}}
+          <i class="fa fa-solid" [ngClass]="Verify ? 'fa-angle-up' : 'fa-angle-down'"></i>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verification Content with Bilingual Support -->
+  <div class="verify-content bg-[#F3F4F6] overflow-hidden transition-all duration-300 ease-in-out px-4 xl:px-12 "
+    [ngStyle]="{'max-height': Verify ? '700px' : '0', 'opacity': Verify ? '1' : '0'}"
+    [ngClass]="Verify ? ' py-10' : ''">
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out ">
+      <div class="flex items-start gap-4">
+        <img src="../../../../assets/svg/https.svg" alt="https" />
+
+        <div class="flex flex-col gap-2 leading-relaxed">
+          <h2 class="text-[18px] font-semibold">
+            {{ en == 'en' ? 'Government websites use HTTPS protocol for encryption and security.' : 'المواقع الإلكترونية
+            الحكومية تستخدم بروتوكول HTTPS للتشفير والأمان.' }}
+          </h2>
+          <p class="text-[16px] font-normal text-[#6C737F]">
+            {{ en == 'en' ? 'Secure websites in the Kingdom of Saudi Arabia use HTTPS protocol for encryption.' :
+            'المواقع الإلكترونية الآمنة في المملكة العربية السعودية تستخدم بروتوكول HTTPS للتشفير.' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <img src="../../../../assets/svg/link-04.svg" alt="link" />
+
+        <div class="flex flex-col gap-2 leading-relaxed">
+          <h2 class="text-[18px] font-semibold">
+            {{ en == 'en' ? 'Official Saudi websites end with ' : 'روابط المواقع الإلكترونية الرسمية السعودية تنتهي بـ '
+            }}
+            <span class="text-[#1B8354]">.gov.sa</span>
+          </h2>
+          <p class="text-[16px] font-normal text-[#6C737F]">
+            {{ en == 'en' ? 'All official websites belonging to government entities in the Kingdom of Saudi Arabia end
+            with gov.sa.' : 'جميع روابط المواقع الرسمية التابعة للجهات الحكومية في المملكة العربية السعودية تنتهي بـ
+            gov.sa.' }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+    <div class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3">
+      <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" />
+
+      <h2 class="text-[16px] font-normal leading-relaxed">
+        {{ en == 'en' ? 'Registered with the Digital Government Authority with number:' : 'مسجل لدى هيئة الحكومة الرقمية
+        برقم:' }}
+      </h2>
+      <a href="https://raqmi.dga.gov.sa/platforms/platforms/6a163eb1-59b2-4334-bf9d-7e4c9014b166/platform-license"
+        target="_blank" rel="noopener noreferrer" class="link-DGA hover:underline">
+        20241113603
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ------------------ -->
+
   <div class="mx-auto max-w-[1500px] px-4 xl:px-12">
     <div class="items-center justify-between text-center relative h-[72px] transition-all ease-in-out duration-300">
       <!-- Desktop Logo -->
