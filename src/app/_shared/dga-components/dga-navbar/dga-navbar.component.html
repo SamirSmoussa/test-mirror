@@ -14,7 +14,7 @@
   <!-- Verify  -->
   <div class="w-full flex flex-col justify-center bg-[#F3F4F6] px-4 xl:px-12 py-2 border-b border-gray-300 ">
     <div
-      class="flex flex-wrap gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold ">
+      class="flex flex-wrap gap-1 md:gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold ">
       <p class="flex items-center gap-1">
         <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" />
         {{en == 'en' ? 'Official website of the Kingdom of Saudi Arabia' : 'موقع حكومي رسمي تابع لحكومة المملكة العربية
@@ -43,8 +43,12 @@
 
         <div class="flex flex-col gap-2 leading-relaxed">
           <h2 class="text-[18px] font-semibold">
-            {{ en == 'en' ? 'Government websites use HTTPS protocol for encryption and security.' : 'المواقع الإلكترونية
-            الحكومية تستخدم بروتوكول HTTPS للتشفير والأمان.' }}
+            <ng-container *ngIf="en == 'en'">
+              Government websites use <span class="text-[#1B8354]">HTTPS</span> protocol for encryption and security.
+            </ng-container>
+            <ng-container *ngIf="en != 'en'">
+              المواقع الإلكترونية الحكومية تستخدم بروتوكول <span class="text-[#1B8354]">HTTPS</span> للتشفير والأمان.
+            </ng-container>
           </h2>
           <p class="text-[16px] font-normal text-[#6C737F]">
             {{ en == 'en' ? 'Secure websites in the Kingdom of Saudi Arabia use HTTPS protocol for encryption.' :
