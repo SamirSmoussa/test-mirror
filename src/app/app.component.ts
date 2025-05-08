@@ -674,11 +674,13 @@ export class AppComponent implements OnInit {
     }
 
     if (userwayElement) {
+      console.log("Userway Element present");
       if (
         this.router.url !== '/' &&
         this.router.url !== '/home' &&
         this.router.url !== '/dga-home'
       ) {
+        console.log("True");
         // Show the widget by default on other pages
         userwayElement.classList.add('show');
         userwayElement.classList.remove('pointer-events-none');
