@@ -819,6 +819,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   onAutoLocationChange(location: { lat: number; lng: number }): void {
     if (!location) return;
 
+    console.log(`Location update received: ${location.lat}, ${location.lng}`);
+
     // Update form with coordinates
     this.form.patchValue({
       latitude: location.lat,
