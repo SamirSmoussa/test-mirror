@@ -720,6 +720,7 @@ export class AppComponent implements OnInit {
         // }
       }
     } else {
+      console.log("Userway element missing");
       // If the widget is not yet loaded, try again after a short delay
       setTimeout(() => {
         this.updateUserWayWidgetVisibility();
