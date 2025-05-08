@@ -165,6 +165,7 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
     enableHighAccuracy: true,
     timeout: 15000,
     maximumAge: 10000, // Allow cached positions up to 10 seconds old
+    // maximumAge: 0, // Don't use cached location for more accurate updates
   };
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
@@ -315,7 +316,7 @@ export class AutoLocationComponent implements OnInit, OnDestroy {
     this.locationCollected = true;
     this.lastUpdateTime = new Date();
 
-    // Emit location data
+    // Emit location data for parent component to process
     this.locationDataChange.emit({ lat, lng });
     this.locationCollectedChange.emit(true);
   }

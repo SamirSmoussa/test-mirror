@@ -1,4 +1,4 @@
-// water-incident-report-submission.component.ts (updated with transaction ID handling)
+// water-incident-report-submission.component.ts (updated with proper address handling)
 import {
   Component,
   OnInit,
@@ -38,6 +38,7 @@ import { NafathService } from '../../../../_shared/_services/nafath.service';
 import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
 import { UrlService } from '../../../../core/services/url.service';
 import { WaterIncidentReportService } from '../../services/water-incident-report.service';
+import { MapService } from '../../../../_shared/_services/map.service';
 
 // Models
 import {
@@ -61,6 +62,7 @@ import {
   animate,
 } from '@angular/animations';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { forkJoin, catchError, EMPTY, map } from 'rxjs';
 
 @Component({
   selector: 'app-water-incident-report',
@@ -76,7 +78,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
     TextInputModernComponent2,
     DropdownInputComponent,
     CheckboxInputComponent,
-    FileDropzoneComponent,
+    // FileDropzoneComponent,
     // DGA components
     DgaPageContainerComponent,
     DgaButtonComponent,
@@ -85,10 +87,11 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
     AddressDetailsComponent,
     LeafletMapComponent,
     AutoLocationComponent,
+    // LocationSelectionComponent,
     // AI components
     AICameraCaptureComponent,
     // Pipes
-    ReplaceCommasWithHyphensPipe,
+    // ReplaceCommasWithHyphensPipe,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -181,7 +184,8 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     private urlService: UrlService,
     private waterIncidentReportService: WaterIncidentReportService,
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+    private mapService: MapService
   ) {
     this.initForms();
   }
@@ -686,6 +690,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
     this.isIncidentTypeLocked = false;
     this.isProcessingImage = false;
     this.imageTransactionIds = []; // Reset transaction IDs
+    this.mapData = [];
 
     // Clear camera captured images
     if (this.aiCameraComponent) {
@@ -814,14 +819,117 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   onAutoLocationChange(location: { lat: number; lng: number }): void {
     if (!location) return;
 
+    console.log(`Location update received: ${location.lat}, ${location.lng}`);
+
     // Update form with coordinates
     this.form.patchValue({
       latitude: location.lat,
       longitude: location.lng,
     });
 
-    // Get address details for the coordinates
+    // Update map data for visualization
+    this.mapData = [
+      {
+        name: this.en === 'en' ? 'Incident Location' : 'موقع البلاغ',
+        coords: [location.lat, location.lng],
+      },
+    ];
+    this.center = [location.lat, location.lng];
+
+    // Fetch location details using MapService (similar to CitizensViolationReportsComponent)
     this.fetchAddressDetails(location.lat, location.lng);
+  }
+
+  /**
+   * Properly fetch address details from coordinates using MapService
+   * This is the key fix to ensure addresses are loaded correctly in both languages
+   */
+  private fetchAddressDetails(lat: number, lng: number): void {
+    // Format coordinates to fixed precision
+    const latitude = this.formatCoordinate(lat);
+    const longitude = this.formatCoordinate(lng);
+
+    // Create observables for both language requests (English and Arabic)
+    const enRequest$ = this.mapService.getLocationDetailsNew(
+      longitude,
+      latitude,
+      'en'
+    );
+    const arRequest$ = this.mapService.getLocationDetailsNew(
+      longitude,
+      latitude,
+      'ar'
+    );
+
+    // Combine both requests using forkJoin to get both language versions
+    forkJoin({
+      en: enRequest$,
+      ar: arRequest$,
+    })
+      .pipe(
+        map(({ en: enResponse, ar: arResponse }) => ({
+          latitude: latitude,
+          longitude: longitude,
+          // English address data
+          addressEn: {
+            iSO3166_2_lvl4: enResponse.address['ISO3166-2-lvl4'],
+            country_code: enResponse.address.country_code,
+            postcode: enResponse.address.postcode,
+            city: enResponse.address.city,
+            country: enResponse.address.country,
+            province: enResponse.address.province,
+            road: enResponse.address.road,
+            state: enResponse.address.state,
+            suburb: enResponse.address.suburb,
+            residential: enResponse.address.residential,
+            municipality: enResponse.address.municipality,
+            industrial: enResponse.address.industrial,
+            neighbourhood: enResponse.address.neighbourhood,
+            fullAddressText: enResponse.display_name,
+          },
+          // Arabic address data
+          addressAr: {
+            iSO3166_2_lvl4: arResponse.address['ISO3166-2-lvl4'],
+            country_code: arResponse.address.country_code,
+            postcode: arResponse.address.postcode,
+            city: arResponse.address.city,
+            country: arResponse.address.country,
+            province: arResponse.address.province,
+            road: arResponse.address.road,
+            state: arResponse.address.state,
+            suburb: arResponse.address.suburb,
+            residential: arResponse.address.residential,
+            municipality: arResponse.address.municipality,
+            industrial: arResponse.address.industrial,
+            neighbourhood: arResponse.address.neighbourhood,
+            fullAddressText: arResponse.display_name,
+          },
+        })),
+        catchError((error) => {
+          console.error('Error fetching location details:', error);
+          return EMPTY;
+        })
+      )
+      .subscribe((locationData) => {
+        // Save the full location data
+        this.locationData = locationData;
+
+        // Set localized address based on current language
+        this.localizedAddress =
+          this.en === 'en' ? locationData.addressEn : locationData.addressAr;
+
+        // Update form with the address details
+        this.updateFormWithLocation(locationData);
+
+        console.log('Address details fetched successfully:', locationData);
+      });
+  }
+
+  /**
+   * Format coordinate to the specified precision for API calls
+   */
+  private formatCoordinate(value: number): number {
+    return Number(value.toFixed(8));
   }
 
   /**
@@ -865,32 +973,5 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
   onAuthenticationFailure(reason: string) {
     console.log('Authentication failed:', reason);
     this.showErrorAlert('General Error');
-  }
-
-  /**
-   * Geocode coordinates to address (simplified implementation)
-   */
-  private fetchAddressDetails(lat: number, lng: number): void {
-    // In a real app, you would call a geocoding service API
-    // This is a mock implementation
-    const mockAddress: IAddressNew = {
-      country: 'Saudi Arabia',
-      province: 'Riyadh Province',
-      city: 'Riyadh',
-      road: 'Main Street',
-      fullAddressText: `${lat.toFixed(6)}, ${lng.toFixed(
-        6
-      )} - Riyadh, Saudi Arabia`,
-    };
-
-    this.localizedAddress = mockAddress;
-
-    // Update the form with address details
-    this.form.patchValue({
-      country: mockAddress.country || ' - ',
-      province: mockAddress.province || ' - ',
-      city: mockAddress.city || ' - ',
-      road: mockAddress.road || ' - ',
-    });
   }
 }
