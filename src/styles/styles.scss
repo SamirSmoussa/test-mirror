@@ -989,3 +989,7 @@ input[type="radio"]:active {
 //   border-width: 2px !important;
 //   box-shadow: none !important;
 // }
+
+:focus:not(input) {
+  outline-color: black !important;
+}
