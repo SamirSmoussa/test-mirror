@@ -259,6 +259,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: 'ب ت س 1234', // يطابق نمط SAUDI_PLATE_NUMBER
       chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
       serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
+      accessPointNumber: 'ABC12345678',
       ownerName: 'Mohammed Ahmed',
       authorizedDriver: 'Ahmed Mohammed',
       authorizationReason: 'Primary Driver',
@@ -269,6 +270,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: '9876 ص ع', // يطابق نمط SAUDI_PLATE_NUMBER
       chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
       serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
+      accessPointNumber: 'ABC12344321',
       ownerName: 'Ali Salem',
       authorizedDriver: 'Salem Ali',
       authorizationReason: 'Backup Driver',
@@ -296,6 +298,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: [vehicleData.plateNumber, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
       chassisNumber: [vehicleData.chassisNumber, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [vehicleData.serialNumber, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
+      accessPointNumber: [vehicleData.accessPointNumber, [Validators.required, Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN)]],
       ownerName: [vehicleData.ownerName, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       authorizedDriver: [vehicleData.authorizedDriver, [Validators.pattern(Pattern.TEXT_PATTERN)]],
       authorizationReason: [vehicleData.authorizationReason, [Validators.pattern(Pattern.TEXT_PATTERN)]],
@@ -398,6 +401,7 @@ export class LicenseServiceRequestComponent implements OnInit {
       plateNumber: [null, [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)]],
       chassisNumber: [null, [Validators.required, Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN)]],
       serialNumber: [null, [Validators.required, Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN)]],
+      accessPointNumber: [null, [Validators.required, Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN)]],
       ownerName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       authorizedDriver: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
       authorizationReason: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
@@ -530,15 +534,14 @@ export class LicenseServiceRequestComponent implements OnInit {
 
         console.log('response', response)
 
-        this.sweetAlertService.success(
-          this.en === 'en' 
-            ? 'Request Submitted' 
-            : 'تم تقديم الطلب',
-          this.en === 'en' 
-            ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ response
-            : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + response ,
-          this.en === 'en' ? 'Close' : 'اغلاق'
-        );
+        this.sweetAlertService.successWithRating(
+          this.en === 'en'
+         ? 'Request Submitted Successfully'
+         : 'تم تقديم الطلب بنجاح',
+         this.en === 'en'
+         ? 'Your license request of non-networked water services for '+ licenseTypeEn +' has been received, request number is: '+ response
+         : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع '+ licenseTypeAr +'، رقم الطلب هو: ' + response
+          );
 
         // this.resetForm();
         this.router.navigate(['/services/request-non-networked-water-license']);
@@ -565,29 +568,20 @@ export class LicenseServiceRequestComponent implements OnInit {
     });
   }
 
-  onSubmitTest() {
-
+  onSubmitTestAlert() {
     const formValue = this.form.value;
-
-    // Find the selected license type to get the name in both languages
     const selectedLicenseId = formValue.licenseActivityId;
     const licenseTypeAr = this.licenseTypes.find(type => type.value === selectedLicenseId)?.label || null;
     const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
-    
-    
-    this.sweetAlertService.success(
-      this.en === 'en' 
-        ? 'Request Submitted' 
-        : 'تم تقديم الطلب',
-      this.en === 'en' 
-        ? 'Your license request of'+ licenseTypeEn +' has been submitted successfully, request number is: '+ 0 
-        : 'تم تقديم طلب ترخيص '+ licenseTypeAr +' بنجاح، رقم الطلب هو: ' + 0 ,
-      this.en === 'en' ? 'Close' : 'اغلاق'
+
+    this.sweetAlertService.successWithRating(
+    this.en === 'en'
+      ? 'Request Submitted Successfully'
+      : 'تم تقديم الطلب بنجاح',
+    this.en === 'en'
+      ? 'Your license request of non-networked water services for '+ licenseTypeEn +' has been received, request number is: '+ 0
+      : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع '+ licenseTypeAr +'، رقم الطلب هو: ' + 0
     );
-
-    this.router.navigate(['/request-non-networked-water-license']);
-
-    this.resetForm();
   }
 
   // map starts
@@ -824,6 +818,7 @@ interface Vehicle {
   plateNumber: string;
   chassisNumber: string;
   serialNumber: string;
+  accessPointNumber: string;
   ownerName: string;
   authorizedDriver: string;
   authorizationReason: string;

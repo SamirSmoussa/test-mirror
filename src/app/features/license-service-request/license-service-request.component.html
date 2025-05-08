@@ -314,7 +314,7 @@
               [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
-              [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q). مثال: ABC123456789012'"
+              [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012'"
               [patternKey]="patternKeys.CHASSIS_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
@@ -323,8 +323,17 @@
               [formControl]="$any(vehicle.get('serialNumber'))"
               [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
-              [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-). مثال: SN12345678'"
+              [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678'"
               [patternKey]="patternKeys.SERIAL_NUMBER"
+              [isRequired]="true">
+            </app-text-input-modern-temp>
+            
+            <app-text-input-modern-temp
+              [formControl]="$any(vehicle.get('accessPointNumber'))"
+              [label]="en == 'en' ? 'Access point number (APN)' : 'رقم التتبع (APN)'"
+              [placeholder]="en == 'en' ? 'Enter access point number (APN)' : 'أدخل رقم التتبع (APN)'"
+              [tooltip]="en == 'en' ? 'Access point number must be 1-50 alphanumeric characters or hyphens.' : 'يجب أن يكون رقم التتبع من 1 إلى 50 حروف وأرقام وعلامة الواصلة (-).'"
+              [patternKey]="patternKeys.ACCESS_POINT_NUMBER"
               [isRequired]="true">
             </app-text-input-modern-temp>
             
