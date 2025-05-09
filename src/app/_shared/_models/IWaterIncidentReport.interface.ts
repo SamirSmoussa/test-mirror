@@ -138,7 +138,8 @@ export interface SubmitWaterIncidentReportDTO {
   incidentTypeCode: string;
   comments?: string;
   images: File[] | any; // Using any to accommodate form control value
-  imageTransactionIds?: string[]; // Added transaction IDs array
+  imageTransactionIds?: string[];
+  imageHashes?: string[];
 }
 
 /**
@@ -169,6 +170,8 @@ export interface IncidentFilterDto {
 export interface AIImageAnalysisResult {
   isMatch: boolean;
   confidence: number;
-  description: string;
+  descriptionEn: string;
+  descriptionAr: string;
   transactionId: string; // Transaction ID from AI verification
+  imageHash: string; // to validate the image before uploading to storage and saving to database
 }
