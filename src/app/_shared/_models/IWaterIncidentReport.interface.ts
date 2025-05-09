@@ -138,7 +138,8 @@ export interface SubmitWaterIncidentReportDTO {
   incidentTypeCode: string;
   comments?: string;
   images: File[] | any; // Using any to accommodate form control value
-  imageTransactionIds?: string[]; // Added transaction IDs array
+  imageTransactionIds?: string[];
+  imageHashes?: string[];
 }
 
 /**

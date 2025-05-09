@@ -514,11 +514,14 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       incidentTypeCode: incidentTypeCode,
       comments: this.form.value.comments,
       images: this.form.value.images,
-      // Add transaction IDs if available
+      // transaction IDs if available
       imageTransactionIds:
         this.imageTransactionIds.length > 0
           ? this.imageTransactionIds
           : undefined,
+      imageHashes: this.aiCameraComponent
+        ? this.aiCameraComponent.images.map((img) => img.imageHash)
+        : undefined,
     };
 
     // In a production environment, we would use Nafath authentication

@@ -74,7 +74,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
   aiApiUrl =
     environment.apiUrl +
-    '/water-incident-reports/detect-possible-water-incident';
+    '/api/water-incident-reports/detect-possible-water-incident';
 
   // Language
   en = $localize`:@@en:en`;
@@ -205,14 +205,14 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
 
     // Check if camera exists
-    if (!this.hasCamera) {
-      this.setError(
-        this.en === 'en'
-          ? 'No camera found on this device.'
-          : 'لم يتم العثور على كاميرا على هذا الجهاز.'
-      );
-      return false;
-    }
+    // if (!this.hasCamera) {
+    //   this.setError(
+    //     this.en === 'en'
+    //       ? 'No camera found on this device.'
+    //       : 'لم يتم العثور على كاميرا على هذا الجهاز.'
+    //   );
+    //   return false;
+    // }
 
     // Check if we've reached maximum images
     if (this.images.length >= this.maxImages) {

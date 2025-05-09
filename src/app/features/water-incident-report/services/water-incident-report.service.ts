@@ -1,4 +1,4 @@
-// water-incident-report.service.ts
+// water-incident-report.service.ts (with fixes for image transaction IDs and hashes)
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -83,16 +83,36 @@ export class WaterIncidentReportService {
     // Add images
     this.addImagesToFormData(formData, request.images);
 
+    // Fix #1: Add image transaction IDs with proper capitalization
+    if (request.imageTransactionIds && request.imageTransactionIds.length > 0) {
+      // Using correct capitalization as shown in the Postman example
+      request.imageTransactionIds.forEach((transactionId) => {
+        formData.append('ImageTransactionIds', transactionId);
+      });
+    }
+
+    // Fix #2: Update image hashes with proper capitalization
+    if (request.imageHashes && request.imageHashes.length > 0) {
+      // Using correct capitalization as shown in the Postman example
+      request.imageHashes.forEach((hash) => {
+        formData.append('ImageHashes', hash);
+      });
+    }
+
     return formData;
   }
 
   private addUserInfoToFormData(formData: FormData, userInfo: any): void {
     if (!userInfo) return;
 
+    // Fix #3: Update user info field capitalization to match Postman example
     Object.keys(userInfo).forEach((key) => {
       const value = userInfo[key];
       if (value !== null && value !== undefined) {
-        formData.append(`reportedByUser.${key}`, value.toString());
+        // Change from reportedByUser.identityNumber to ReportedByUser.IdentityNumber
+        const formKey =
+          'ReportedByUser.' + key.charAt(0).toUpperCase() + key.slice(1);
+        formData.append(formKey, value.toString());
       }
     });
   }
