@@ -18,6 +18,7 @@ import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { ImageOptimizationService } from '../../../core/services/image-optmization.service';
 import { AIImageAnalysisResult } from '../../_models/IWaterIncidentReport.interface';
+import { environment } from '../../../../environments/environment';
 
 // Define interfaces for better type safety
 
@@ -68,8 +69,12 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   isProcessing = false;
   isOptimizing = false; // New state for optimization process
   errorMessage: string | null = null;
+  // aiApiUrl =
+  //   'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
+
   aiApiUrl =
-    'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
+    environment.apiUrl +
+    '/water-incident-reports/detect-possible-water-incident';
 
   // Language
   en = $localize`:@@en:en`;
