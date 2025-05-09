@@ -17,21 +17,18 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { ImageOptimizationService } from '../../../core/services/image-optmization.service';
+import { AIImageAnalysisResult } from '../../_models/IWaterIncidentReport.interface';
 
 // Define interfaces for better type safety
-interface AIImageAnalysisResult {
-  isMatch: boolean;
-  confidence: number;
-  description: string;
-  transactionId: string; // Added transaction ID
-}
 
 interface CapturedImage {
   file: File;
   url: string;
   aiVerified: boolean;
-  description?: string;
-  transactionId?: string; // Added transaction ID
+  descriptionEn: string;
+  descriptionAr: string;
+  transactionId: string; // Added transaction ID
+  imageHash: string; // Hash for image validation
 }
 
 // Incident type mapping for display
@@ -435,8 +432,10 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       file,
       url: this.currentImagePreview,
       aiVerified: true,
-      description: this.currentAIResult.description,
+      descriptionEn: this.currentAIResult.descriptionEn,
+      descriptionAr: this.currentAIResult.descriptionAr,
       transactionId: this.currentAIResult.transactionId, // Store transaction ID with image
+      imageHash: this.currentAIResult.imageHash, // Store image hash for validation
     });
 
     // Update form control
@@ -514,8 +513,10 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         file: renamedFile,
         url: img.url,
         aiVerified: img.aiVerified,
-        description: img.description,
+        descriptionEn: img.descriptionEn,
+        descriptionAr: img.descriptionAr,
         transactionId: img.transactionId, // Preserve the transaction ID
+        imageHash: img.imageHash, // Preserve the image hash
       };
     });
   }
