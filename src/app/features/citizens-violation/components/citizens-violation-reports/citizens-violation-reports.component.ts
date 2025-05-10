@@ -120,7 +120,7 @@ export class CitizensViolationReportsComponent implements OnInit {
 
   form: FormGroup;
   inquiryForm: FormGroup;
-  types: { value: string; label: string }[] = [];
+  types: { value: any; label: string }[] = [];
   leakAmount: { value: string; label: string }[] = [];
 
   statuses: any[] = [];
@@ -229,7 +229,7 @@ export class CitizensViolationReportsComponent implements OnInit {
     this.waterIncidentReportService.getIncidentTypes().subscribe({
       next: (types) => {
         this.types = types.map((type) => ({
-          value: type.code,
+          value: type.order,
           label: this.en === 'en' ? type.nameEn : type.nameAr,
         }));
       },
@@ -243,7 +243,7 @@ export class CitizensViolationReportsComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       },
-    });
+      });
   }
   onSubmit() {
     if (this.form.valid) {
