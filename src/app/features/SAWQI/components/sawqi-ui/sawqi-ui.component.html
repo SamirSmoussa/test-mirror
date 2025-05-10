@@ -20,13 +20,17 @@
                 class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
                 {{ en == "en" ? "First Step: Select Parameters" : "الخطوة الاولى : اختر المعايير" }}
               </h3>
+              <!-- Updated help text with Chlorine instruction -->
               <p class="text-sm text-gray-500">
-                {{ en == "en" ? "Choose at least 6 parameters" : "اختر 6 معايير على الأقل" }}
+                {{ en == "en" ? "Choose at least 18 parameters. Must include either Residual Cl₂ or R. Chlorine
+                dioxide." :
+                "اختر 18 معايير على الأقل. يجب أن يتضمن الكلور المتبقي (Residual Cl₂) أو ثاني أكسيد الكلور (R. Chlorine
+                dioxide)" }}
               </p>
             </div>
             <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-md self-start sm:self-auto">
               <span class="text-gray-600">{{selectedParametersCount}}</span>
-              <span class="text-gray-400">/ 23</span>
+              <span class="text-gray-400">/ {{parameters.length}}</span>
             </div>
           </div>
 
@@ -39,7 +43,8 @@
                 [class.cursor-pointer]="param.id !== 23 || canSelectLSI()"
                 [class.opacity-50]="param.id === 23 && !canSelectLSI()"
                 [class.cursor-not-allowed]="param.id === 23 && !canSelectLSI()">
-                <input type="checkbox" [formControlName]="param.id.toString()" (change)="onParameterChange()"
+                <input type="checkbox" [formControlName]="param.id.toString()"
+                  (change)="onParameterChange() ; onParameterCheckboxChange(param.id)"
                   [disabled]="param.id === 23 && !canSelectLSI()" class="h-5 w-5 rounded border-gray-300 text-blue-600">
                 <div class="flex flex-col justify-center">
                   <p class="text-sm text-gray-700">
@@ -47,12 +52,12 @@
 
                   </p>
                   <!-- LSI Required Badge -->
-                  <small class="text-xs text-[#b52218]" *ngIf="param.isLSIRequired">
+                  <!-- <small class="text-xs text-[#b52218]" *ngIf="param.isLSIRequired">
                     {{ en == "en" ? "(Required for LSI)" : "(مطلوب لحساب LSI)" }}
                   </small>
                   <small class="text-xs text-[#b52218]" *ngIf="param.id === 23">
                     {{ en == "en" ? "(Automatically calculated)" : "(يتم حسابه تلقائيا)" }}
-                  </small>
+                  </small> -->
                 </div>
               </label>
             </div>
@@ -60,7 +65,7 @@
         </div>
 
         <!-- Values Section -->
-        <div *ngIf="selectedParametersCount >= 6" class="space-y-6">
+        <div *ngIf="selectedParametersCount >= maxLimit" class="space-y-6">
           <div class="flex flex-col sm:flex-row justify-between items-center">
             <div class="mb-3 sm:mb-0">
               <h3
@@ -236,8 +241,9 @@
       </div>
 
       <!-- Results Section -->
-      <div class="mt-8"
-        *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined">
+      <div
+        *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined"
+        class="mt-8">
         <div class="">
           <div class="overflow-hidden">
             <!-- Results Header -->
@@ -258,22 +264,37 @@
                 }}
               </p>
 
+              <!-- Result Values -->
+              <div style="direction: ltr !important" class="flex items-center justify-center gap-12 my-6">
+                <!-- LSI Value -->
+                <div class="text-center">
+                  <span class="text-gray-500 text-md font-bold block mb-1">LSI</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
+                    {{ LSI_Value | number:'1.2-2'}}
+                  </span>
+                </div>
 
+                <!-- D Value -->
+                <div class="text-center">
+                  <span class="text-gray-500 text-md font-bold block mb-1">D</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
+                    {{ D | number:'1.2-2'}}
+                  </span>
+                </div>
 
-              <!-- Result Value -->
-              <div class="flex items-center justify-center gap-2 ">
-                <span class="text-gray-500 text-xs sm:text-sm mb-0 sm:mb-1">
-                  {{ en == "en" ? "Result" : "النتيجة" }} =
-                </span>
-                <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
-                  {{(A - D) | number:'1.2-2'}}
-                </span>
+                <!-- Final Result -->
+                <div class="text-center">
+                  <span class="text-gray-500 text-md font-bold block mb-1">{{ en == "en" ? "Result" : "النتيجة"
+                    }}</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
+                    {{(A - D) < 0 ? 0 : (A - D) | number:'1.0-0'}} </span>
+                </div>
               </div>
-            </div>
 
-            <!-- Chart Section -->
-            <div class="my-4">
-              <app-sawqi-chart [data]="chartData"></app-sawqi-chart>
+              <!-- Chart Section -->
+              <div class="my-4">
+                <app-sawqi-chart [data]="chartData < 0 ? 0 : chartData"></app-sawqi-chart>
+              </div>
             </div>
           </div>
         </div>
