@@ -163,6 +163,23 @@ jobs:
       - name: Build Angular project
         run: |
           ng build -c staging
+      - name: Clean destination folders
+        run: |
+          $browserPath = Join-Path $env:DEST_DIR "browser"
+          $serverPath = Join-Path $env:DEST_DIR "server"
+          if (Test-Path $browserPath) {
+            Remove-Item -Path $browserPath -Recurse -Force
+            echo "Deleted 'browser' folder."
+          } else {
+            echo "'browser' folder not found."
+          }
+          if (Test-Path $serverPath) {
+            Remove-Item -Path $serverPath -Recurse -Force
+            echo "Deleted 'server' folder."
+          } else {
+            echo "'server' folder not found."
+          }
+        shell: powershell
       - name: Copy files locally
         run: |
           echo "Copying files..."
