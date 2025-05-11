@@ -993,3 +993,7 @@ input[type="radio"]:active {
 :focus:not(input) {
   outline-color: black !important;
 }
+
+:host ::ng-deep :focus:not(input) {
+  outline-color: black !important;
+}
