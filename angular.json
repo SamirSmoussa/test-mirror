@@ -37,7 +37,6 @@
               "swiper",
               "aos"
             ],
-            "deleteOutputPath": false,
             "outputPath": "dist/client",
             "index": "src/index.html",
             "browser": "src/main.ts",
