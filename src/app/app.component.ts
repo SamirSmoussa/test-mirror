@@ -674,13 +674,13 @@ export class AppComponent implements OnInit {
     }
 
     if (userwayElement) {
-      console.log("Userway Element present");
+      // console.log("Userway Element present");
       if (
         this.router.url !== '/' &&
         this.router.url !== '/home' &&
         this.router.url !== '/dga-home'
       ) {
-        console.log("True");
+        // console.log("True");
         // Show the widget by default on other pages
         userwayElement.classList.add('show');
         userwayElement.classList.remove('pointer-events-none');
@@ -720,7 +720,7 @@ export class AppComponent implements OnInit {
         // }
       }
     } else {
-      console.log("Userway element missing");
+      // console.log("Userway element missing");
       // If the widget is not yet loaded, try again after a short delay
       setTimeout(() => {
         this.updateUserWayWidgetVisibility();
