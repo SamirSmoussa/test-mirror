@@ -18,6 +18,7 @@ export interface SubmitReportDTO {
 }
 export interface ICitizensViolationReport {
   id: number;
+  version:number
   beneficiaryFirstName: string;
   beneficiaryLastName: string;
   beneficiaryIdentityNumber: string;

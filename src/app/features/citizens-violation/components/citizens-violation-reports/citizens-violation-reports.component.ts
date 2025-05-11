@@ -1,30 +1,58 @@
-import { trigger, state, style, transition, animate } from "@angular/animations";
-import { CommonModule } from "@angular/common";
-import { Component, OnInit, ViewChild, Inject, PLATFORM_ID } from "@angular/core";
-import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { Meta, Title } from "@angular/platform-browser";
-import { RouterModule } from "@angular/router";
-import { Router } from "@angular/router";
-import { take, finalize } from "rxjs";
-import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
-import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
-import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
-import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { IAddressNew, ILocationAddress } from "../../../../_shared/_models/IAddress.interface";
-import { ICitizensViolationReport, SubmitReportDTO } from "../../../../_shared/_models/ICitizensViolationReport.interface";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { CitizensViolationReportsService } from "../../services/citizens-violation-reports.service";
-import { NafathService } from "../../../../_shared/_services/nafath.service";
-import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
-import { AddressDetailsComponent } from "../../../../_shared/components/address-details/address-details.component";
-import { LeafletMapComponent } from "../../../../_shared/components/leaflet-map/leaflet-map.component";
-import { LocationSelectionComponent } from "../../../../_shared/components/location-selection/location-selection.component";
-import { IPreviousRoutes, ILink } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
-import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ReplaceCommasWithHyphensPipe } from "../../../../_shared/pipes/replace-commas-with-hyphens.pipe";
-import { UrlService } from "../../../../core/services/url.service";
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  Inject,
+  PLATFORM_ID,
+} from '@angular/core';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormGroup,
+  FormBuilder,
+  Validators,
+} from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+import { take, finalize } from 'rxjs';
+import { CheckboxInputComponent } from '../../../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import {
+  IAddressNew,
+  ILocationAddress,
+} from '../../../../_shared/_models/IAddress.interface';
+import {
+  ICitizensViolationReport,
+  SubmitReportDTO,
+} from '../../../../_shared/_models/ICitizensViolationReport.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { CitizensViolationReportsService } from '../../services/citizens-violation-reports.service';
+import { NafathService } from '../../../../_shared/_services/nafath.service';
+import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
+import { AddressDetailsComponent } from '../../../../_shared/components/address-details/address-details.component';
+import { LeafletMapComponent } from '../../../../_shared/components/leaflet-map/leaflet-map.component';
+import { LocationSelectionComponent } from '../../../../_shared/components/location-selection/location-selection.component';
+import {
+  IPreviousRoutes,
+  ILink,
+} from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ReplaceCommasWithHyphensPipe } from '../../../../_shared/pipes/replace-commas-with-hyphens.pipe';
+import { UrlService } from '../../../../core/services/url.service';
+import { WaterIncidentReportService } from '../../../water-incident-report/services/water-incident-report.service';
 
 @Component({
   selector: 'app-citizens-violation-reports',
@@ -47,7 +75,7 @@ import { UrlService } from "../../../../core/services/url.service";
     LocationSelectionComponent,
     DgaLoaderComponent,
     AddressDetailsComponent,
-    LeafletMapComponent
+    LeafletMapComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -92,7 +120,7 @@ export class CitizensViolationReportsComponent implements OnInit {
 
   form: FormGroup;
   inquiryForm: FormGroup;
-  types: { value: string; label: string }[] = [];
+  types: { value: any; label: string }[] = [];
   leakAmount: { value: string; label: string }[] = [];
 
   statuses: any[] = [];
@@ -127,7 +155,8 @@ export class CitizensViolationReportsComponent implements OnInit {
     private titleService: Title,
     private urlService: UrlService,
     private citizensViolationReportsService: CitizensViolationReportsService,
-    private router: Router
+    private router: Router,
+    private waterIncidentReportService: WaterIncidentReportService
   ) {
     this.form = this.fb.group({
       beneficiaryFirstName: [''],
@@ -160,8 +189,8 @@ export class CitizensViolationReportsComponent implements OnInit {
 
   ngOnInit(): void {
     this.checkInquiry();
+    this.loadIncidentTypes();
     this.statuses = this.citizensViolationReportsService.status;
-    this.types = this.citizensViolationReportsService.types;
     this.leakAmount = this.citizensViolationReportsService.leakAmount;
   }
   popupTemplate = (entry: any) => {
@@ -196,6 +225,26 @@ export class CitizensViolationReportsComponent implements OnInit {
     });
   }
 
+  loadIncidentTypes(): void {
+    this.waterIncidentReportService.getIncidentTypes().subscribe({
+      next: (types) => {
+        this.types = types.map((type) => ({
+          value: type.order,
+          label: this.en === 'en' ? type.nameEn : type.nameAr,
+        }));
+      },
+      error: (err) => {
+        console.error('Error loading incident types', err);
+        this.sweetAlertService.error(
+          this.en === 'en' ? 'Error' : 'خطأ',
+          this.en === 'en'
+            ? 'Failed to load incident types'
+            : 'فشل تحميل أنواع الحوادث',
+          this.en === 'en' ? 'OK' : 'موافق'
+        );
+      },
+      });
+  }
   onSubmit() {
     if (this.form.valid) {
       this.showLogo = true;
@@ -277,8 +326,6 @@ export class CitizensViolationReportsComponent implements OnInit {
         });
       this.showLogo = false;
       this.isSending = false;
-
-
     }
   }
   inquiryReport() {
@@ -293,13 +340,15 @@ export class CitizensViolationReportsComponent implements OnInit {
       .getById(query.id, query.beneficiaryId)
       .pipe(
         finalize(() => {
-          console.log('isSending false');
           this.isSending = false;
         })
       )
       .subscribe({
         next: (res) => {
           this.report = res;
+          if (this.report.version == 0) {
+            this.types = this.citizensViolationReportsService.types;
+          }
           console.log('report', this.report);
           this.loadMapData();
           this.form.patchValue(this.report);
@@ -342,11 +391,20 @@ export class CitizensViolationReportsComponent implements OnInit {
         road: this.en === 'en' ? location.roadEn : location.roadAr,
         state: this.en === 'en' ? location.stateEn : location.stateAr,
         suburb: this.en === 'en' ? location.suburbEn : location.suburbAr,
-        residential: this.en === 'en' ? location.residentialEn : location.residentialAr,
-        municipality: this.en === 'en' ? location.municipalityEn : location.municipalityAr,
-        industrial: this.en === 'en' ? location.industrialEn : location.industrialAr,
-        neighbourhood: this.en === 'en' ? location.neighbourhoodEn : location.neighbourhoodAr,
-        fullAddressText: this.en === 'en' ? location.fullAddressTextEn : location.fullAddressTextAr,
+        residential:
+          this.en === 'en' ? location.residentialEn : location.residentialAr,
+        municipality:
+          this.en === 'en' ? location.municipalityEn : location.municipalityAr,
+        industrial:
+          this.en === 'en' ? location.industrialEn : location.industrialAr,
+        neighbourhood:
+          this.en === 'en'
+            ? location.neighbourhoodEn
+            : location.neighbourhoodAr,
+        fullAddressText:
+          this.en === 'en'
+            ? location.fullAddressTextEn
+            : location.fullAddressTextAr,
       };
     }
   }

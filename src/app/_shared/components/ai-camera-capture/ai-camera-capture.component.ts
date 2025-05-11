@@ -1,4 +1,4 @@
-// ai-camera-capture.component.ts (updated with image optimization)
+// ai-camera-capture.component.ts
 
 import {
   Component,
@@ -17,19 +17,19 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { ImageOptimizationService } from '../../../core/services/image-optmization.service';
+import { AIImageAnalysisResult } from '../../_models/IWaterIncidentReport.interface';
+import { environment } from '../../../../environments/environment';
 
 // Define interfaces for better type safety
-interface AIImageAnalysisResult {
-  isMatch: boolean;
-  confidence: number;
-  description: string;
-}
 
 interface CapturedImage {
   file: File;
   url: string;
   aiVerified: boolean;
-  description?: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  transactionId: string; // Added transaction ID
+  imageHash: string; // Hash for image validation
 }
 
 // Incident type mapping for display
@@ -49,11 +49,17 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   @Input() maxImages: number = 3;
   @Input() required: boolean = true;
   @Input() incidentTypeCode: string = '';
+  @Input() nationalId: string = ''; // Added national ID input
+  @Input() longitude: number | null = null; // Added longitude input
+  @Input() latitude: number | null = null; // Added latitude input
 
   @Output() fileCaptured = new EventEmitter<File[]>();
   @Output() processingStateChange = new EventEmitter<boolean>();
+  @Output() transactionIdReceived = new EventEmitter<string>(); // Added transaction ID output
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  clientName = 'SWA'; // Added client name input
 
   // Component state
   hasCamera = false;
@@ -63,8 +69,12 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   isProcessing = false;
   isOptimizing = false; // New state for optimization process
   errorMessage: string | null = null;
+  // aiApiUrl =
+  //   'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
+
   aiApiUrl =
-    'https://atit.sa/ar/api/ATITImageProcessing/detect-possible-water-incident';
+    environment.apiUrl +
+    '/api/water-incident-reports/detect-possible-water-incident';
 
   // Language
   en = $localize`:@@en:en`;
@@ -184,15 +194,25 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return false;
     }
 
-    // Check if camera exists
-    if (!this.hasCamera) {
+    // Check if national ID and client name are provided
+    if (!this.nationalId) {
       this.setError(
         this.en === 'en'
-          ? 'No camera found on this device.'
-          : 'لم يتم العثور على كاميرا على هذا الجهاز.'
+          ? 'National ID is required.'
+          : 'رقم الهوية الوطنية مطلوب.'
       );
       return false;
     }
+
+    // Check if camera exists
+    // if (!this.hasCamera) {
+    //   this.setError(
+    //     this.en === 'en'
+    //       ? 'No camera found on this device.'
+    //       : 'لم يتم العثور على كاميرا على هذا الجهاز.'
+    //   );
+    //   return false;
+    // }
 
     // Check if we've reached maximum images
     if (this.images.length >= this.maxImages) {
@@ -325,11 +345,26 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('Image', file);
     formData.append('IncidentTypeCode', this.incidentTypeCode);
+    formData.append('NationalId', this.nationalId); // Add national ID
+    formData.append('ClientName', this.clientName); // Add client name
+
+    // Add optional location data if available
+    if (this.latitude !== null) {
+      formData.append('Latitude', this.latitude.toString());
+    }
+
+    if (this.longitude !== null) {
+      formData.append('Longitude', this.longitude.toString());
+    }
 
     // Call the AI verification API
     this.http.post<AIImageAnalysisResult>(this.aiApiUrl, formData).subscribe({
       next: (result) => {
         this.handleAISuccess(result);
+        // Emit the transaction ID
+        if (result.transactionId) {
+          this.transactionIdReceived.emit(result.transactionId);
+        }
       },
       error: (error) => {
         this.handleAIError(error);
@@ -397,12 +432,15 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     const file = this.createFileFromImage();
     if (!file) return;
 
-    // Add the image to our collection
+    // Add the image to our collection with the transaction ID
     this.images.push({
       file,
       url: this.currentImagePreview,
       aiVerified: true,
-      description: this.currentAIResult.description,
+      descriptionEn: this.currentAIResult.descriptionEn,
+      descriptionAr: this.currentAIResult.descriptionAr,
+      transactionId: this.currentAIResult.transactionId, // Store transaction ID with image
+      imageHash: this.currentAIResult.imageHash, // Store image hash for validation
     });
 
     // Update form control
@@ -480,7 +518,10 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         file: renamedFile,
         url: img.url,
         aiVerified: img.aiVerified,
-        description: img.description,
+        descriptionEn: img.descriptionEn,
+        descriptionAr: img.descriptionAr,
+        transactionId: img.transactionId, // Preserve the transaction ID
+        imageHash: img.imageHash, // Preserve the image hash
       };
     });
   }
@@ -522,5 +563,14 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         : this.incidentTypes[this.incidentTypeCode].ar;
     }
     return this.incidentTypeCode;
+  }
+
+  /**
+   * Get transaction IDs for all captured images
+   */
+  getTransactionIds(): string[] {
+    return this.images
+      .filter((img) => img.transactionId)
+      .map((img) => img.transactionId as string);
   }
 }

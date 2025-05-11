@@ -12,7 +12,8 @@ export const PATTERN_KEYS = {
   NATIONAL_ID: 'NATIONAL_ID_PATTERN',
   UNIFIED_NUMBER: 'UNIFIED_NUMBER_PATTERN',
   NATIONAL_ID_START: 'NATIONAL_ID_START_PATTERN',
-  UNIFIED_NUMBER_START: 'UNIFIED_NUMBER_START_PATTERN'
+  UNIFIED_NUMBER_START: 'UNIFIED_NUMBER_START_PATTERN',
+  ACCESS_POINT_NUMBER: 'ACCESS_POINT_NUMBER_PATTERN'
 } as const;
 
 export const Pattern = {
@@ -56,7 +57,11 @@ export const Pattern = {
   [PATTERN_KEYS.NATIONAL_ID]: /^[12]\d{9}$/,
 
   // Starts with 7, followed by 9 digits
-  [PATTERN_KEYS.UNIFIED_NUMBER]: /^7\d{9}$/ 
+  [PATTERN_KEYS.UNIFIED_NUMBER]: /^7\d{9}$/,
+
+  // نمط رقم التتبع - يسمح بأرقام تتراوح بين 1 و50 حرف/رقم
+  [PATTERN_KEYS.ACCESS_POINT_NUMBER]: /^[A-Za-z0-9-]{1,50}$/,
+  
 };
 
 // Pattern descriptions 
@@ -74,21 +79,23 @@ export const PatternDescriptions = {
     [PATTERN_KEYS.NATIONAL_ID_START]: 'Must start with 1 or 2. Example: 1097405555',
     [PATTERN_KEYS.UNIFIED_NUMBER_START]: 'Must start with 7. Example: 7001234567',
     [PATTERN_KEYS.NATIONAL_ID]: 'Must be exactly 10 digits and start with 1 or 2. Example: 1097405555',
-    [PATTERN_KEYS.UNIFIED_NUMBER]: 'Must be exactly 10 digits and start with 7. Example: 7001234567'
+    [PATTERN_KEYS.UNIFIED_NUMBER]: 'Must be exactly 10 digits and start with 7. Example: 7001234567',
+    [PATTERN_KEYS.ACCESS_POINT_NUMBER]: 'Must be 1-50 alphanumeric characters or hyphens',
   },
   ar: {
     [PATTERN_KEYS.LATITUDE]: 'يجب أن يكون خط عرض صالح بين -90 و 90 درجة. مثال: 24.7136',
     [PATTERN_KEYS.LONGITUDE]: 'يجب أن يكون خط طول صالح بين -180 و 180 درجة. مثال: 46.6753',
     [PATTERN_KEYS.TRANSPORT_AUTHORITY_PERMIT]: 'يجب أن يحتوي على أحرف وأرقام وشرطات فقط. مثال: ABC-123456',
     [PATTERN_KEYS.SAUDI_PLATE_NUMBER]: 'يجب أن يكون من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ب ت س 1234',
-    [PATTERN_KEYS.CHASSIS_NUMBER]: 'يجب أن يكون من 8 إلى 17 حرفًا رقميًا (باستثناء I و O و Q). مثال: ABC123456789012',
-    [PATTERN_KEYS.CHASSIS_NUMBER_FLEXIBLE]: 'يجب أن يكون من 5 إلى 25 حرفًا رقميًا (باستثناء I و O و Q). مثال: XYZ9876543210',
-    [PATTERN_KEYS.SERIAL_NUMBER]: 'يجب أن يكون من 1 إلى 30 حرفًا رقميًا أو علامة الواصلة (-). مثال: SN12345678',
+    [PATTERN_KEYS.CHASSIS_NUMBER]: 'يجب أن يكون من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012',
+    [PATTERN_KEYS.CHASSIS_NUMBER_FLEXIBLE]: 'يجب أن يكون من 5 إلى 25 حروف وأرقام (باستثناء I و O و Q). مثال: XYZ9876543210',
+    [PATTERN_KEYS.SERIAL_NUMBER]: 'يجب أن يكون من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678',
     [PATTERN_KEYS.TEXT]: 'يجب أن يحتوي على الحروف العربية/الإنجليزية والمسافات والنقاط والفواصل فقط.',
     [PATTERN_KEYS.TEXT_ONLY]: 'يجب أن يحتوي على الحروف العربية/الإنجليزية والمسافات فقط.',
     [PATTERN_KEYS.NATIONAL_ID_START]: 'يجب أن يبدأ بـ 1 أو 2. مثال: 1097405555',
     [PATTERN_KEYS.UNIFIED_NUMBER_START]: 'يجب أن يبدأ بـ 7. مثال: 7001234567',
     [PATTERN_KEYS.NATIONAL_ID]: 'يجب أن يكون 10 أرقام وتبدأ بـ 1 أو 2. مثال: 1097405555',
-    [PATTERN_KEYS.UNIFIED_NUMBER]: 'يجب أن يكون 10 أرقام وتبدأ بـ 7. مثال: 7001234567'
+    [PATTERN_KEYS.UNIFIED_NUMBER]: 'يجب أن يكون 10 أرقام وتبدأ بـ 7. مثال: 7001234567',
+    [PATTERN_KEYS.ACCESS_POINT_NUMBER]: 'يجب أن يكون من 1 إلى 50 حروف وأرقام وعلامة الواصلة (-).',
   }
 };

@@ -53,6 +53,7 @@ export interface IAttachmentNew {
   fileUrl: string;
   contentType: string;
   fileSize: number;
+  transactionId?: string; // Added transaction ID field
 }
 
 /**
@@ -114,6 +115,7 @@ export interface IWaterIncidentReport {
   incidentAddress: IGeographicalLocation;
   images: IAttachmentNew[];
   comments: string;
+  imageTransactionIds?: string[]; // Added transaction IDs array
 }
 
 /**
@@ -131,10 +133,13 @@ export interface SubmitWaterIncidentReportDTO {
   buildingNumber?: string;
   additionalNumber?: string;
   shortAddress?: string;
+  locationDescription?: string; // Not Needed ?
 
   incidentTypeCode: string;
   comments?: string;
   images: File[] | any; // Using any to accommodate form control value
+  imageTransactionIds?: string[];
+  imageHashes?: string[];
 }
 
 /**
@@ -157,4 +162,16 @@ export interface IncidentFilterDto {
   dateFrom?: Date;
   dateTo?: Date;
   status?: IncidentStatus;
+}
+
+/**
+ * AI Image Analysis Result interface
+ */
+export interface AIImageAnalysisResult {
+  isMatch: boolean;
+  confidence: number;
+  descriptionEn: string;
+  descriptionAr: string;
+  transactionId: string; // Transaction ID from AI verification
+  imageHash: string; // to validate the image before uploading to storage and saving to database
 }

@@ -63,8 +63,8 @@ export class SawqiServiceRequestComponent {
       ar: 'اختر طريقة الإدخال اليدوي'
     },
     {
-      en: 'Select Minimum 6 Critical Water Quality Parameters',
-      ar: 'اختر 6 معايير أساسية لجودة المياه على الأقل'
+      en: 'Select Minimum 18 Critical Water Quality Parameters',
+      ar: 'اختر 18 معيار اساسي لجودة المياه على الأقل'
     },
     {
       en: 'Input Accurate Measurement Values for Selected Parameters',
