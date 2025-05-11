@@ -1,14 +1,13 @@
-<div
-  *ngIf="isOpen"
-  class="fixed top-[72px] w-full h-auto bg-white border-t-2 rounded-b-lg p-4 transition-all duration-300 dga-shadow-sm"
-  style="z-index: 150"
->
-  <div
-    class="max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 mx-auto flex flex-col items-center gap-8 relative"
-    data-aos="fade-down"
-    data-aos-duration="300"
-    data-aos-easing="ease-in-out"
-  >
+<!-- Overlay background that closes the panel when clicked -->
+<div *ngIf="isOpen" class="fixed inset-0  transition-opacity duration-300" style="z-index: 140" (click)="close()">
+</div>
+
+<!-- Search panel -->
+<div *ngIf="isOpen"
+  class="fixed top-[140px] md:top-[114px]  w-full h-auto bg-white border-t-2 rounded-b-lg p-4 transition-all duration-300 dga-shadow-sm"
+  style="z-index: 150">
+  <div class="max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 mx-auto flex flex-col items-center gap-8 relative"
+    data-aos="fade-down" data-aos-duration="300" data-aos-easing="ease-in-out">
     <!-- Close button -->
     <div class="w-full flex items-end justify-end">
       <i (click)="close()" class="fa-solid fa-xmark cursor-pointer"></i>
@@ -16,50 +15,21 @@
 
     <!-- Main Content -->
     <div class="w-full flex flex-col items-center gap-6 md:gap-8">
-      <!-- Title
-      <div class="w-full text-center mb-2 md:mb-4">
-        <h2
-          class="text-[#fdfdfd] text-2xl sm:text-3xl md:text-4xl font-semibold font-['IBM Plex Sans Arabic'] leading-tight md:leading-[43.25px]">
-          {{ currentLang === "en" ? "What are you looking for?" : "ماذا تريد أن تبحث عنه؟" }}
-        </h2>
-      </div> -->
-
       <!-- Search Bar -->
       <div class="w-full flex flex-col sm:flex-row gap-4 items-center mt-7">
-        <form
-          class="w-full flex gap-4"
-          [formGroup]="form"
-          (ngSubmit)="search()"
-        >
+        <form class="w-full flex gap-4" [formGroup]="form" (ngSubmit)="search()">
           <div class="w-full">
-            <app-search-input
-              [placeholder]="
+            <app-search-input [placeholder]="
                 en == 'en'
                   ? 'Enter the search term'
                   : 'اكتب الكلمة التي تبحث عنها'
-              "
-              [formControl]="$any(form.get('search'))"
-            ></app-search-input>
+              " [formControl]="$any(form.get('search'))"></app-search-input>
           </div>
-          <app-dga-button
-            type="submit"
-            [title]="en == 'en' ? 'Search' : 'بحث'"
-            [color]="
+          <app-dga-button type="submit" [title]="en == 'en' ? 'Search' : 'بحث'" [color]="
               'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
-            "
-          >
+            ">
           </app-dga-button>
         </form>
-        <!--
-          <input id="search" type="text" (keyup.enter)="search()" [(ngModel)]="searchText"
-            [placeholder]="currentLang === 'en' ? 'Enter the search term...' : 'ادخل كلمة البحث...'"
-            class="w-full text-[#000000] text-xl font-normal font-['IBM Plex Sans Arabic'] bg-transparent outline-none border-none px-4" />
-          <button (click)="search()" class="h-full w-[100px] bg-[#1971e5] flex items-center justify-center">
-            <div class="text-[#e8f1fc] text-xl font-normal font-['IBM Plex Sans Arabic']">
-              {{ currentLang === "en" ? "Search" : "بحث" }}
-            </div>
-          </button>
-        </div> -->
       </div>
     </div>
 
@@ -70,13 +40,9 @@
       </div>
       <div class="w-full flex flex-wrap items-center gap-3 md:gap-4">
         <a *ngFor="let item of Suggestions" [routerLink]="item.route">
-          <button
-            (click)="close()"
-            class="border border-[#D2D6DB] hover:bg-[#D2D6DB] px-3 py-2 rounded flex items-center justify-center transition duration-200"
-          >
-            <div
-              class="text-sm sm:text-base font-medium font-['IBM Plex Sans Arabic'] whitespace-nowrap"
-            >
+          <button (click)="close()"
+            class="border border-[#D2D6DB] hover:bg-[#D2D6DB] px-3 py-2 rounded flex items-center justify-center transition duration-200">
+            <div class="text-sm sm:text-base font-medium font-['IBM Plex Sans Arabic'] whitespace-nowrap">
               {{ currentLang === "en" ? item.title : item.titleAr }}
             </div>
           </button>
