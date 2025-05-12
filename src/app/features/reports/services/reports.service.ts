@@ -451,19 +451,7 @@ export class ReportsService {
       img: '/assets/images/reports/Environmental-Compliance-in-the-Water.webp',
       color: '#1848a8'
     },
-    {
-      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
-      description:
-        this.en === 'ar'
-          ? 'التميز التشغيلي في سلسلة قيمة المياه في المملكة العربية السعودية'
-          : 'Operational Excellence in the Water Value Chain in the Kingdom of Saudi Arabia',
-      fileUrl: this.cdn +
-        'Reports/Operational_Excellence_Report.pdf',
-      date: '2025',
-      img: '/assets/images/reports/report-2025.webp',
-      color: '#1B8354'
-    }
-    ,
+
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
@@ -479,3 +467,17 @@ export class ReportsService {
 
   ];
 }
+
+// hide this report
+// {
+//   title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+//   description:
+//     this.en === 'ar'
+//       ? 'التميز التشغيلي في سلسلة قيمة المياه في المملكة العربية السعودية'
+//       : 'Operational Excellence in the Water Value Chain in the Kingdom of Saudi Arabia',
+//   fileUrl: this.cdn +
+//     'Reports/Operational_Excellence_Report.pdf',
+//   date: '2025',
+//   img: '/assets/images/reports/report-2025.webp',
+//   color: '#1B8354'
+// }
