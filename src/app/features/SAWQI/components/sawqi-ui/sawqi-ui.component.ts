@@ -518,10 +518,11 @@ export class SawqiUiComponent implements OnInit {
       this.toast.info(
         this.en === "en" ? "Parameter Conflict" : "تعارض المعايير",
         this.en === "en"
-          ? "Only one of the two parameters, either Residual Cl₂ or R. Chlorine Dioxide, can be selected."
-          : "يمكن اختيار أحد المعيارين فقط، إما الكلور المتبقي (Cl₂) أو ثاني أكسيد الكلور (R. Chlorine Dioxide)",
+          ? "At least one parameter must be included: either Residual Cl₂ or R. Chlorine Dioxide."
+          : "يجب تضمين معيار واحد على الأقل: إما الكلور المتبقي (Cl₂) أو ثاني أكسيد الكلور (R. Chlorine Dioxide)",
         6000
       );
+
     }
 
 
@@ -694,7 +695,101 @@ export class SawqiUiComponent implements OnInit {
     }
 
     // return resultData;
-    this.processData(resultData);
+    this.processData(resultData, jsonData);
+
+  }
+
+  private autoFillFormFromExcel(excelData: any[][]): void {
+    try {
+      // Reset form first
+      // this.resetForm();
+
+      // Skip header row (row 0) and process parameter rows
+      for (let i = 1; i < excelData.length; i++) {
+        const row = excelData[i];
+
+        // If row is null or empty, skip
+        if (!row || !row[0] || row[0] === null) continue;
+
+        const paramName = row[0].toString().trim();
+        const paramValue = row[2]; // Value is in the third column
+
+        // Skip if no value is provided
+        if (paramValue === null || paramValue === undefined || paramValue === '') continue;
+
+        // Find the parameter in our parameter list
+        const param = this.parameters.find(p =>
+          p.name.toLowerCase() === paramName.toLowerCase() ||
+          p.nameAr.toLowerCase() === paramName.toLowerCase()
+        );
+
+        if (param) {
+          // Update parameter selection to checked/true
+          const parameterSelection = this.analysisForm.get('parameterSelection') as FormGroup;
+          parameterSelection.get(param.id.toString())?.setValue(true);
+
+          // If it's R. Chlorine dioxide, make sure to uncheck Residual Cl₂ as they can't both be selected
+          if (param.id === 11) {
+            parameterSelection.get('10')?.setValue(false);
+          } else if (param.id === 10) {
+            parameterSelection.get('11')?.setValue(false);
+          }
+        }
+      }
+
+      // Apply parameter selection changes
+      this.onParameterChange();
+
+      // Now fill in the values for the first record
+      const record = this.records.at(0);
+
+      for (let i = 1; i < excelData.length; i++) {
+        const row = excelData[i];
+
+        // Skip empty rows
+        if (!row || !row[0] || row[0] === null) continue;
+
+        const paramName = row[0].toString().trim();
+        const paramValue = row[2]; // Value is in the third column
+
+        // Skip if no value is provided
+        if (paramValue === null || paramValue === undefined || paramValue === '') continue;
+
+        // Find parameter
+        const param = this.parameters.find(p =>
+          p.name.toLowerCase() === paramName.toLowerCase() ||
+          p.nameAr.toLowerCase() === paramName.toLowerCase()
+        );
+
+        if (param && record) {
+          const control = record.get(param.id.toString());
+          if (control) {
+            // Convert to 2 decimal places if it's a number
+            const formattedValue = typeof paramValue === 'number' ?
+              paramValue.toFixed(2) : paramValue;
+            control.setValue(formattedValue);
+            control.markAsDirty();
+          }
+        }
+      }
+
+      // Update LSI calculation if needed
+      if (this.canSelectLSI() && this.hasAllLSIValues(record)) {
+        const lsiValue = this.getLSIValue(record.value);
+        record.patchValue({ 23: lsiValue }, { emitEvent: false });
+      }
+
+      // Show success message
+    } catch (error) {
+      console.error('Error auto-filling form:', error);
+      this.toast.error(
+        this.language === 'en' ? 'Error' : 'خطأ',
+        this.language === 'en'
+          ? 'Failed to auto-fill form with Excel data'
+          : 'فشل في ملء النموذج تلقائيًا ببيانات Excel',
+        9000
+      );
+    }
   }
 
   // File handling and data processing
@@ -727,7 +822,7 @@ export class SawqiUiComponent implements OnInit {
     return index !== -1 ? parseFloat(row[index + 1]) : NaN;
   }
 
-  private processData(data: any[][]): void {
+  private processData(data: any[][], jsonData?: any[][]): void {
     console.log(data);
     try {
       let lsivalue = 0;
@@ -1069,11 +1164,12 @@ export class SawqiUiComponent implements OnInit {
               this.toast.error(
                 this.en === "en" ? "Error" : "خطأ",
                 this.en === "en"
-                  ? `${paramName} value ${value} ${matchingParam.unit} exceeds maximum allowable limit ${maxValue} ${matchingParam.unit}`
-                  : `قيمة ${paramName} ${value} ${matchingParam.unit} تتجاوز الحد الأقصى المسموح به ${maxValue} ${matchingParam.unit}`,
+                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}.`
+                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue}).`,
                 9000
+
               );
-              throw new Error(`${paramName} value (${value} ${matchingParam.unit}) exceeds maximum allowable limit (${maxValue} ${matchingParam.unit})`);
+              throw new Error(`${paramName} value (${value}) exceeds maximum allowable limit (${maxValue}`);
             }
           }
           const isOutsideRange = value > maxValue || value < minValue;
@@ -1116,6 +1212,20 @@ export class SawqiUiComponent implements OnInit {
       //   (error as Error).message,
       //   9000
       // );
+    }
+    if (jsonData !== undefined) {
+      this.autoFillFormFromExcel(jsonData);
+      this.selctedType = 'parameters';
+
+      if (this.isBrowser) {
+        setTimeout(() => {
+          const specificDiv = document.getElementById('values');
+          if (specificDiv) {
+            specificDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100); // slight delay to ensure DOM update
+      }
+
     }
   }
 
@@ -1288,12 +1398,6 @@ export class SawqiUiComponent implements OnInit {
     this.showLogo = false;
 
     // Show a success message
-    this.toast.success(
-      this.en === 'en' ? 'Form Reset' : 'إعادة تعيين النموذج',
-      this.en === 'en'
-        ? 'The form has been reset successfully.'
-        : 'تم إعادة تعيين النموذج بنجاح.',
-      3000
-    );
+
   }
 }

@@ -4,7 +4,7 @@
 
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
   [isBodyOverlapped]="true">
-  <section class="px-6 relative">
+  <section class=" relative">
     <!-- Header Section -->
     <div class="border-b pb-6 mb-6">
       <app-dga-toggle-button-group [options]="menuTab" [(selectedValue)]="selctedType"
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Values Section -->
-        <div *ngIf="selectedParametersCount >= maxLimit" class="space-y-6">
+        <div id="values" *ngIf="selectedParametersCount >= maxLimit" class="space-y-6">
           <div class="flex flex-col sm:flex-row justify-between items-center">
             <div class="mb-3 sm:mb-0">
               <h3
@@ -241,13 +241,12 @@
       </div>
 
       <!-- Results Section -->
-      <div
-        *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined"
-        class="mt-8">
-        <div class="">
+      <div class="mt-8"
+        *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined">
+        <div class="container mx-auto px-2 sm:px-4">
           <div class="overflow-hidden">
             <!-- Results Header -->
-            <div class="">
+            <div class="mb-4">
               <h3
                 class="dga-text-24 text-[var(--dga-black-text-color)] mb-2 border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
                 {{ en == "en" ? "Results" : "النتائج" }}
@@ -255,45 +254,62 @@
             </div>
 
             <!-- Results Description -->
-            <div class="">
+            <div class="mb-5">
               <p class="text-sm sm:text-base text-gray-600 my-4">
                 {{ en == "en"
                 ? "Based on the selected parameters and the calculated indicator value, you can view your analysis
                 results:"
-                : "بناء علي المعايير التي تم اختيارها والقيمة التي تم ادخالها هذه نتايج التحليل الخاصة بك:"
+                : "بناء علي المعايير التي تم اختيارها والقيم التي تم ادخالها هذه نتايج التحليل الخاصة بك:"
                 }}
               </p>
 
-              <!-- Result Values -->
-              <div style="direction: ltr !important" class="flex items-center justify-center gap-12 my-6">
-                <!-- LSI Value -->
-                <div class="text-center">
-                  <span class="text-gray-500 text-md font-bold block mb-1">LSI</span>
-                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
-                    {{ LSI_Value | number:'1.2-2'}}
-                  </span>
+              <!-- Chart Section with Responsive Layout -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <!-- Chart with Better Responsiveness -->
+                <div class="w-full">
+                  <app-sawqi-chart [data]="chartData < 0 ? 0 : chartData"></app-sawqi-chart>
                 </div>
 
-                <!-- D Value -->
-                <div class="text-center">
-                  <span class="text-gray-500 text-md font-bold block mb-1">D</span>
-                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
-                    {{ D | number:'1.2-2'}}
-                  </span>
-                </div>
+                <!-- Results Data Section -->
+                <div class="w-full">
+                  <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 h-full">
+                    <h4 class="text-center text-lg font-semibold text-[var(--dga-black-text-color)] mb-4">
+                      {{ en == "en" ? "Analysis Values" : "قيم التحليل" }}
+                    </h4>
 
-                <!-- Final Result -->
-                <div class="text-center">
-                  <span class="text-gray-500 text-md font-bold block mb-1">{{ en == "en" ? "Result" : "النتيجة"
-                    }}</span>
-                  <span class="text-2xl sm:text-3xl font-bold text-[var(--dga-primary-btn-color)]">
-                    {{(A - D) < 0 ? 0 : (A - D) | number:'1.0-0'}} </span>
-                </div>
-              </div>
+                    <!-- Values in Cards with Improved Styling -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <!-- LSI Value Card -->
+                      <div class="bg-gray-50 rounded-md p-3 transition-all hover:bg-gray-100">
+                        <div class="flex flex-col justify-center items-center">
+                          <span class="text-gray-600 font-semibold">LSI</span>
+                          <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
+                            {{ LSI_Value | number:'1.2-2'}}
+                          </span>
+                        </div>
+                      </div>
 
-              <!-- Chart Section -->
-              <div class="my-4">
-                <app-sawqi-chart [data]="chartData < 0 ? 0 : chartData"></app-sawqi-chart>
+                      <!-- D Value Card -->
+                      <div class="bg-gray-50 rounded-md p-3 transition-all hover:bg-gray-100">
+                        <div class="flex flex-col justify-center items-center">
+                          <span class="text-gray-600 font-semibold">D</span>
+                          <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
+                            {{ D | number:'1.2-2'}}
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Result Value Card -->
+                      <div class="bg-gray-50 md:col-span-2 rounded-md p-3 transition-all hover:bg-gray-100">
+                        <div class="flex flex-col justify-center items-center">
+                          <span class="text-gray-600 font-semibold">{{ en == "en" ? "Result" : "النتيجة" }}</span>
+                          <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
+                            {{(A - D) < 0 ? 0 : (A - D) | number:'1.0-0'}} </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
