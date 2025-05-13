@@ -2,24 +2,17 @@
   <app-dga-loader></app-dga-loader>
 </div>
 
-<app-dga-page-container 
-  [previousRoutes]="previousRoutes" 
-  [pageName]="pageName" 
-  [headerContent]="headerContent" 
-  [language]="en"
-  [isBodyOverlapped]="true">
-  
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [headerContent]="headerContent"
+  [language]="en" [isBodyOverlapped]="true">
+
   <section class="my-8">
     <form [formGroup]="form" class="px-5 md:px-12 my-6">
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
         <!-- License Type -->
-        <app-dropdown-input 
-          formControlName="licenseActivityId"
-          [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'" 
+        <app-dropdown-input formControlName="licenseActivityId" [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'"
           [options]="en == 'ar' ? licenseTypes : licenseTypesEn"
-          [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" 
-          [isRequired]="true">
+          [placeholder]="en == 'en' ? 'License Type' : 'اختر نوع الرخصة'" [isRequired]="true">
         </app-dropdown-input>
 
         <!-- Applicant Type -->
@@ -29,54 +22,49 @@
             {{ en === 'en' ? 'Applicant Type' : 'نوع مقدم الطلب' }}
           </label>
           <div class="inline-flex rounded-lg w-auto flex-grow-0 flex-shrink overflow-hidden justify-center bg-gray-100">
-            <button
-              type="button"
+            <button type="button"
               class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
               [ngClass]="{
                 'bg-black text-white shadow-lg': requesterType === 'person',
                 'text-gray-700 hover:bg-gray-200': requesterType !== 'person'
-              }"
-              (click)="selectEntityType('person')"
-            >
+              }" (click)="selectEntityType('person')">
               {{ en === 'en' ? 'Person' : 'فرد' }}
             </button>
-            <button
-              type="button"
+            <button type="button"
               class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
               [ngClass]="{
                 'bg-black text-white shadow-lg': requesterType === 'establishment',
                 'text-gray-700 hover:bg-gray-200': requesterType !== 'establishment'
-              }"
-              (click)="selectEntityType('establishment')"
-            >
+              }" (click)="selectEntityType('establishment')">
               {{ en === 'en' ? 'Establishment' : 'منشأة' }}
             </button>
           </div>
-          
+
           <!-- Error message if touched but none selected -->
           <div *ngIf="form.get('requesterType')?.touched && !requesterType" class="text-[#b52218] text-sm mt-1">
             {{ en === 'en' ? 'Please select an applicant type' : 'الرجاء اختيار نوع مقدم الطلب' }}
           </div>
-          
+
           <!-- Hidden input to hold the value in the form -->
           <input type="hidden" [formControl]="$any(form.get('requesterType'))" />
         </div>
       </div>
 
       <!-- Info message -->
-      <div *ngIf="requesterType" class="lg:col-span-2 mt-2 p-4 rounded-lg bg-[#1B8354] bg-opacity-5 border border-[#1B8354] hover:border-black transition-colors">
+      <div *ngIf="requesterType"
+        class="lg:col-span-2 mt-2 p-4 rounded-lg bg-[#1B8354] bg-opacity-5 border border-[#1B8354] hover:border-black transition-colors">
         <div class="flex items-center gap-2 text-[#104631]">
           <i class="fas fa-info-circle"></i>
           <p class="text-sm">
             <ng-container *ngIf="requesterType === 'person'">
-              {{ en === 'en' ? 
-                'For individual applicants, a National ID document will be required.' : 
-                'لمقدمي الطلب الأفراد، سيتم طلب وثيقة الهوية الوطنية.' }}
+              {{ en === 'en' ?
+              'For individual applicants, a National ID document will be required.' :
+              'لمقدمي الطلب الأفراد، سيتم طلب وثيقة الهوية الوطنية.' }}
             </ng-container>
             <ng-container *ngIf="requesterType === 'establishment'">
-              {{ en === 'en' ? 
-                'For establishment applicants, a Commercial Register document will be required.' : 
-                'لمقدمي الطلب المنشآت، سيتم طلب وثيقة السجل التجاري.' }}
+              {{ en === 'en' ?
+              'For establishment applicants, a Commercial Register document will be required.' :
+              'لمقدمي الطلب المنشآت، سيتم طلب وثيقة السجل التجاري.' }}
             </ng-container>
           </p>
         </div>
@@ -85,19 +73,13 @@
       <!-- Applicant Information Section -->
       <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'Applicant Information' : 'معلومات طالب الرخصة' }} </h3>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-temp 
-          [formControl]="$any(form.get('requesterName'))"
+        <app-text-input-modern-temp [formControl]="$any(form.get('requesterName'))"
           [label]="en == 'en' ? 'Name / Establishment Name' : 'الاسم / اسم المنشأة'"
-          [placeholder]="en == 'en' ? 'Enter name' : 'أدخل اسم'"
-          [minLength]="3"
-          [maxLength]="50"
-          [patternKey]="patternKeys.TEXT_ONLY"
-          [isRequired]="true">
+          [placeholder]="en == 'en' ? 'Enter name' : 'أدخل اسم'" [minLength]="3" [maxLength]="50"
+          [patternKey]="patternKeys.TEXT_ONLY" [isRequired]="true">
         </app-text-input-modern-temp>
 
-        <app-text-input-modern-temp
-          [formControl]="$any(form.get('nationalIdOrUnifiedNumber'))"
-          [type]="'numeric'"
+        <app-text-input-modern-temp [formControl]="$any(form.get('nationalIdOrUnifiedNumber'))" [type]="'numeric'"
           [exactLength]="10"
           [label]="en == 'en' ? 'National Unified Number / National Id' : 'الرقم الوطني الموحد للمنشأة / الهوية الوطنية'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
@@ -106,77 +88,47 @@
         </app-text-input-modern-temp>
 
         <!-- Region -->
-        <app-dropdown-input 
-          formControlName="region"
-          (onSelect)="loadCities($event)"
-          [label]="en == 'en' ? 'Region' : 'المنطقة'" 
-          [options]="regions"
-          [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'" 
-          [isRequired]="true">
+        <app-dropdown-input formControlName="region" (onSelect)="loadCities($event)"
+          [label]="en == 'en' ? 'Region' : 'المنطقة'" [options]="regions"
+          [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'" [isRequired]="true">
         </app-dropdown-input>
 
         <!-- City -->
-        <app-dropdown-input 
-          formControlName="city" 
-          [label]="en == 'en' ? 'City' : 'المدينة'"
-          [options]="cities" 
-          [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" 
-          [isRequired]="true">
+        <app-dropdown-input formControlName="city" [label]="en == 'en' ? 'City' : 'المدينة'" [options]="cities"
+          [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
         </app-dropdown-input>
 
-        <app-text-input-modern-temp
-          [formControl]="$any(form.get('transportAuthorityPermitNumber'))"
-          [type]="'text'"
-          [maxLength]="25"
-          [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
+        <app-text-input-modern-temp [formControl]="$any(form.get('transportAuthorityPermitNumber'))" [type]="'text'"
+          [maxLength]="25" [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [tooltip]="en == 'en' ? 'Permit number can contain letters, numbers, and hyphens. Example: ABC-123456' : 'يمكن أن يحتوي رقم التصريح على أحرف وأرقام وعلامات وصل. مثال: ABC-123456'"
-          [patternKey]="patternKeys.TRANSPORT_AUTHORITY_PERMIT"
-          [isRequired]="true">
+          [patternKey]="patternKeys.TRANSPORT_AUTHORITY_PERMIT" [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
 
       <!-- Contact Information Section -->
       <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'Contact Information' : 'معلومات الاتصال' }} </h3>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-temp 
-          [formControl]="$any(form.get('contactName'))"
-          [label]="en == 'en' ? 'Name' : 'الاسم '"
-          [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
-          [minLength]="3"
-          [maxLength]="50"
-          [patternKey]="patternKeys.TEXT_ONLY"
+        <app-text-input-modern-temp [formControl]="$any(form.get('contactName'))"
+          [label]="en == 'en' ? 'Name' : 'الاسم '" [placeholder]="en == 'en' ? 'Enter your name' : 'أدخل الاسم'"
+          [minLength]="3" [maxLength]="50" [patternKey]="patternKeys.TEXT_ONLY" [isRequired]="true">
+        </app-text-input-modern-temp>
+
+        <app-text-input-modern-temp [formControl]="$any(form.get('contactNationalId'))" [type]="'numeric'"
+          [exactLength]="10" [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'" [patternKey]="patternKeys.NATIONAL_ID_START"
           [isRequired]="true">
         </app-text-input-modern-temp>
 
-        <app-text-input-modern-temp
-          [formControl]="$any(form.get('contactNationalId'))"
-          [type]="'numeric'"
-          [exactLength]="10"
-          [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
-          [patternKey]="patternKeys.NATIONAL_ID_START"
-          [isRequired]="true">
-        </app-text-input-modern-temp>
-
-        <app-text-input-modern-temp
-          [formControl]="$any(form.get('contactPhoneNumber'))"
-          [type]="'numeric'"
-          [isNumericOnly]="true"
-          [startsWith]="'05'"
-          [exactLength]="10"
+        <app-text-input-modern-temp [formControl]="$any(form.get('contactPhoneNumber'))" [type]="'numeric'"
+          [isNumericOnly]="true" [startsWith]="'05'" [exactLength]="10"
           [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
-          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'"
-          [isRequired]="true">
+          [placeholder]="en == 'en' ? 'Enter phone number' : 'أدخل رقم التواصل'" [isRequired]="true">
         </app-text-input-modern-temp>
-        
-        <app-text-input-modern-temp 
-          [formControl]="$any(form.get('contactEmail'))"
-          [type]="'email'"
-          [maxLength]="50"
+
+        <app-text-input-modern-temp [formControl]="$any(form.get('contactEmail'))" [type]="'email'" [maxLength]="50"
           [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
-          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'"
-          [isRequired]="true">
+          [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'" [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
 
@@ -186,73 +138,65 @@
 
       <!-- Supplier/Plant Section -->
       <div formArrayName="plants">
-        <div *ngFor="let plant of plants.controls; let i = index" 
-            [formGroupName]="i" 
-            class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
-            [@fadeInOut]>
+        <div *ngFor="let plant of plants.controls; let i = index" [formGroupName]="i"
+          class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
+          [@fadeInOut]>
           <div class="flex justify-between items-center mb-3 h-8">
             <h4 class="font-bold text-md">{{ en == 'en' ? 'Supplier' : 'المورد' }} #{{i + 1}}</h4>
-            
+
             <!-- Button container with constant size -->
             <div class="w-5 h-5">
-              <button
-                *ngIf="plants.controls.length > 1"
-                type="button"
+              <button *ngIf="plants.controls.length > 1" type="button"
                 class="text-black hover:text-gray-700 transition-colors duration-200 p-1 flex items-center justify-center"
                 (click)="removePlant(i)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  <path fill-rule="evenodd"
+                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                    clip-rule="evenodd" />
                 </svg>
               </button>
             </div>
           </div>
-          
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Name on its own column -->
-            <app-text-input-modern-temp 
-              [formControl]="$any(plant.get('name'))"
-              [label]="en == 'en' ? 'Name' : 'الاسم'"
-              [minLength]="3"
-              [maxLength]="150"
-              [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
-              [patternKey]="patternKeys.TEXT"
-              [isRequired]="true">
+            <app-text-input-modern-temp [formControl]="$any(plant.get('name'))" [label]="en == 'en' ? 'Name' : 'الاسم'"
+              [minLength]="3" [maxLength]="150" [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
+              [patternKey]="patternKeys.TEXT" [isRequired]="true">
             </app-text-input-modern-temp>
-            
+
             <!-- Coordinates and Map Button -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <!-- Latitude -->
-              <app-text-input-modern-temp
-                [formControl]="$any(plant.get('latitude'))"
+              <app-text-input-modern-temp [formControl]="$any(plant.get('latitude'))"
                 [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
                 [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
                 [tooltip]="en == 'en' ? 'Latitude must be between -90 and 90 degrees. Example: 24.7136' : 'يجب أن تكون قيمة خط العرض بين -90 و 90 درجة. مثال: 24.7136'"
-                [patternKey]="patternKeys.LATITUDE"
-                [isRequired]="true">
+                [patternKey]="patternKeys.LATITUDE" [isRequired]="true">
               </app-text-input-modern-temp>
-              
+
               <!-- Longitude -->
-              <app-text-input-modern-temp 
-                [formControl]="$any(plant.get('longitude'))"
+              <app-text-input-modern-temp [formControl]="$any(plant.get('longitude'))"
                 [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
                 [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
                 [tooltip]="en == 'en' ? 'Longitude must be between -180 and 180 degrees. Example: 46.6753' : 'يجب أن تكون قيمة خط الطول بين -180 و 180 درجة. مثال: 46.6753'"
-                [patternKey]="patternKeys.LONGITUDE"
-                [isRequired]="true">
+                [patternKey]="patternKeys.LONGITUDE" [isRequired]="true">
               </app-text-input-modern-temp>
-              
+
               <!-- Map Button -->
               <div class="flex flex-col">
                 <!-- Empty label to maintain alignment on desktop -->
-                <label class="hidden sm:block text-[13px] font-medium leading-[14px] text-transparent mb-2 flex items-center">&nbsp;</label>
+                <label
+                  class="hidden sm:block text-[13px] font-medium leading-[14px] text-transparent mb-2 flex items-center">&nbsp;</label>
                 <!-- Button aligned with inputs -->
-                <button type="button" (click)="openMapModal(i)" 
-                  class="inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white 
+                <button type="button" (click)="openMapModal(i)" class="inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white
                   bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
                   focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)]
                   transition-all duration-200 ease-in-out">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd"
+                      d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                      clip-rule="evenodd" />
                   </svg>
                   {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
                   <!-- <span class="hidden sm:inline">{{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}</span>
@@ -263,112 +207,89 @@
           </div>
         </div>
       </div>
-            
+
       <!-- Add Supplier Button -->
       <div class="flex justify-end mb-6">
-        <app-dga-button 
-          type="button" 
-          (click)="addPlant()" 
-          [title]="en == 'en' ? 'Add' : 'إضافة'"
+        <app-dga-button type="button" (click)="addPlant()" [title]="en == 'en' ? 'Add' : 'إضافة'"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
       </div>
 
       <!-- Vehicle License Information Section -->
-      <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }} </h3>
+      <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }}
+      </h3>
 
       <!-- Vehicles List -->
       <div formArrayName="vehicles">
-        <div *ngFor="let vehicle of vehicles.controls; let i = index" 
-            [formGroupName]="i" 
-            class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
-            [@fadeInOut]>
+        <div *ngFor="let vehicle of vehicles.controls; let i = index" [formGroupName]="i"
+          class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
+          [@fadeInOut]>
           <div class="flex justify-between items-center mb-3 h-8">
             <h4 class="font-bold text-md">{{ en == 'en' ? 'Vehicle' : 'المركبة' }} #{{i + 1}}</h4>
-            
+
             <!-- Button container with constant size -->
             <div class="w-5 h-5">
-              <button
-                *ngIf="vehicles.controls.length > 1"
-                type="button"
+              <button *ngIf="vehicles.controls.length > 1" type="button"
                 class="text-black hover:text-gray-700 transition-colors duration-200 p-1 flex items-center justify-center"
                 (click)="removeVehicle(i)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  <path fill-rule="evenodd"
+                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                    clip-rule="evenodd" />
                 </svg>
               </button>
             </div>
           </div>
-          
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('plateNumber'))"
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('plateNumber'))"
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
               [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens. Example: ب ت س 1234' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ب ت س 1234'"
-              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER"
-              [isRequired]="true">
+              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER" [isRequired]="true">
             </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('chassisNumber'))"
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
               [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012'"
-              [patternKey]="patternKeys.CHASSIS_NUMBER"
-              [isRequired]="true">
+              [patternKey]="patternKeys.CHASSIS_NUMBER" [isRequired]="true">
             </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('serialNumber'))"
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('serialNumber'))"
               [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
               [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678'"
-              [patternKey]="patternKeys.SERIAL_NUMBER"
-              [isRequired]="true">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('accessPointNumber'))"
-              [label]="en == 'en' ? 'Access point number (APN)' : 'رقم التتبع (APN)'"
-              [placeholder]="en == 'en' ? 'Enter access point number (APN)' : 'أدخل رقم التتبع (APN)'"
-              [tooltip]="en == 'en' ? 'Access point number must be 1-50 alphanumeric characters or hyphens.' : 'يجب أن يكون رقم التتبع من 1 إلى 50 حروف وأرقام وعلامة الواصلة (-).'"
-              [patternKey]="patternKeys.ACCESS_POINT_NUMBER"
-              [isRequired]="true">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('ownerName'))"
-              [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'"
-              [minLength]="3"
-              [maxLength]="25"
-              [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'"
-              [patternKey]="patternKeys.TEXT_ONLY"
-              [isRequired]="true">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('authorizedDriver'))"
-              [label]="en == 'en' ? 'Authorized driver if not the onwner' : 'المفوض بقيادة الصهريج في حال كان غير المالك'"
-              [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
-              [patternKey]="patternKeys.TEXT_ONLY"
-              [maxLength]="50">
-            </app-text-input-modern-temp>
-            
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('authorizationReason'))"
-              [label]="en == 'en' ? 'Authorization Reason' : 'سبب التفويض'"
-              [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التفويض'"
-              [patternKey]="patternKeys.TEXT"
-              [maxLength]="250">
+              [patternKey]="patternKeys.SERIAL_NUMBER" [isRequired]="true">
             </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp
-              [formControl]="$any(vehicle.get('tankerCapacity'))" 
-              [type]="'numeric'"
-              [minValue]="1"
-              [maxValue]="1000000000"
-              [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('accessPointNumber'))"
+              [label]="en == 'en' ? 'Tracking Device Serial Number' : 'الرقم التسلسلي لجهاز التتبع'"
+              [placeholder]="en == 'en' ? 'Enter Tracking Device Serial Number' : 'أدخل الرقم التسلسلي لجهاز التتبع'"
+              [tooltip]="en == 'en' ? 'Access point number must be 1-50 alphanumeric characters or hyphens.' : 'يجب أن يكون رقم التتبع من 1 إلى 50 حروف وأرقام وعلامة الواصلة (-).'"
+              [patternKey]="patternKeys.ACCESS_POINT_NUMBER" [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('ownerName'))"
+              [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'" [minLength]="3" [maxLength]="25"
+              [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'" [patternKey]="patternKeys.TEXT_ONLY"
+              [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('authorizedDriver'))"
+              [label]="en == 'en' ? 'Authorized driver if not the onwner' : 'المفوض بقيادة الصهريج في حال كان غير المالك'"
+              [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'" [patternKey]="patternKeys.TEXT_ONLY"
+              [maxLength]="50">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('authorizationReason'))"
+              [label]="en == 'en' ? 'Authorization Reason' : 'سبب التفويض'"
+              [placeholder]="en == 'en' ? 'Enter authorization reason' : 'أدخل سبب التفويض'"
+              [patternKey]="patternKeys.TEXT" [maxLength]="250">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('tankerCapacity'))" [type]="'numeric'"
+              [minValue]="1" [maxValue]="1000000000" [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
               [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
               [tooltip]="en == 'en' ? 'Must be a positive number between 1 and 1,000,000,000.' : 'يجب أن يكون رقمًا موجبًا بين 1 و 1,000,000,000.'"
               [isRequired]="true">
@@ -379,10 +300,7 @@
 
       <!-- Add Vehicle Button -->
       <div class="flex justify-end mb-6">
-        <app-dga-button 
-          type="button" 
-          (click)="addVehicle()" 
-          [title]="en == 'en' ? 'Add' : 'إضافة'"
+        <app-dga-button type="button" (click)="addVehicle()" [title]="en == 'en' ? 'Add' : 'إضافة'"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
       </div>
@@ -391,81 +309,55 @@
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Required Attachments' : 'المرفقات المطلوبة' }} </h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- National ID -->
-        <app-file-dropzone 
-          [control]="$any(form.get('nationalIdFile'))"
-          [label]="en == 'en' ? 'National ID' : 'الهوية'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+        <app-file-dropzone [control]="$any(form.get('nationalIdFile'))" [label]="en == 'en' ? 'National ID' : 'الهوية'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']"
           [isRequired]="requesterType === 'person'">
         </app-file-dropzone>
 
         <!-- Commercial Register -->
-        <app-file-dropzone 
-          [control]="$any(form.get('commercialRegisterFile'))"
-          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="requesterType === 'establishment'">
+        <app-file-dropzone [control]="$any(form.get('commercialRegisterFile'))"
+          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="requesterType === 'establishment'">
         </app-file-dropzone>
 
         <!-- Transport Authority Permit -->
-        <app-file-dropzone 
-          [control]="$any(form.get('transportAuthorityPermitFile'))"
-          [label]="en == 'en' ? 'Transport Authority Operating Card' : 'بطاقة تشغيل هيئة النقل'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+        <app-file-dropzone [control]="$any(form.get('transportAuthorityPermitFile'))"
+          [label]="en == 'en' ? 'Transport Authority Operating Card' : 'بطاقة تشغيل هيئة النقل'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
         <!-- Vehicle License -->
-        <app-file-dropzone 
-          [control]="$any(form.get('vehicleLicenseFile'))"
-          [label]="en == 'en' ? 'Vehicle License' : 'رخصة السير'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+        <app-file-dropzone [control]="$any(form.get('vehicleLicenseFile'))"
+          [label]="en == 'en' ? 'Vehicle License' : 'رخصة السير'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
         <!-- Tanker Image with Plate Number -->
-        <app-file-dropzone 
-          [control]="$any(form.get('tankerImageWithPlateNumber'))"
-          [label]="en == 'en' ? 'Tanker Image showing the Plate Number' : 'صورة الصهريج مع رقم اللوحة'" 
-          [maxFileSize]="5 * 1024 * 1024"
-          [allowedExtensions]="['jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+        <app-file-dropzone [control]="$any(form.get('tankerImageWithPlateNumber'))"
+          [label]="en == 'en' ? 'Tanker Image showing the Plate Number' : 'صورة الصهريج مع رقم اللوحة'"
+          [maxFileSize]="5 * 1024 * 1024" [allowedExtensions]="['jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
         <!-- Tanker Qualification Certificate -->
-        <app-file-dropzone 
-          [control]="$any(form.get('tankerQualificationCertificate'))"
-          [label]="en == 'en' ? 'Tanker Qualification Certificate' : 'شهادة تأهيل الصهريج'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+        <app-file-dropzone [control]="$any(form.get('tankerQualificationCertificate'))"
+          [label]="en == 'en' ? 'Tanker Qualification Certificate' : 'شهادة تأهيل الصهريج'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
       </div>
 
       <div class="flex justify-start flex-col gap-5 lg:col-span-2 mt-8">
-        <app-checkbox-input
-          class="lg:col-span-2"
-          [(ngModel)]="dataAccuracyChecked"
-          [ngModelOptions]="{ standalone: true }"
-          [label]="dataAccuracyLabel[en]"
-          [isRequiredTrue]="false"
+        <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
+          [ngModelOptions]="{ standalone: true }" [label]="dataAccuracyLabel[en]" [isRequiredTrue]="false"
           [customErrorMessage]="
             en == 'en'
               ? 'You must confirm that all data is accurate'
               : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
-          "
-        ></app-checkbox-input>
+          "></app-checkbox-input>
       </div>
       <!-- Submit Button -->
       <div class="flex justify-center mt-8">
-        <app-dga-button 
-          type="button" 
-          [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
-          [disabled]="isSubmitting || !dataAccuracyChecked"
-          (click)="onSubmit()"
+        <app-dga-button type="button" [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
+          [disabled]="isSubmitting || !dataAccuracyChecked" (click)="onSubmit()"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
       </div>
@@ -485,38 +377,31 @@
       &#8203;
     </span>
 
-    <div [ngClass]="{'text-left': en === 'en', 'text-right': en === 'ar'}" 
-         class="inline-block w-full align-bottom bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">      <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+    <div [ngClass]="{'text-left': en === 'en', 'text-right': en === 'ar'}"
+      class="inline-block w-full align-bottom bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+      <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
         <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
           {{ en == "en" ? "Choose Location" : "اختر الموقع" }}
         </h3>
         <div class="mt-2">
-          <app-leaflet-map-choose
-            [mapId]="'supplier-location-map'"
-            [center]="
+          <app-leaflet-map-choose [mapId]="'supplier-location-map'" [center]="
               currentMarkerPosition
                 ? [currentMarkerPosition.lat, currentMarkerPosition.lng]
                 : [24.7136, 46.6753]
-            "
-            [zoom]="6"
-            [initialMarker]="currentMarkerPosition"
+            " [zoom]="6" [initialMarker]="currentMarkerPosition"
             (markerPositionChange)="onMarkerPositionChange($event)">
           </app-leaflet-map-choose>
         </div>
       </div>
       <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-        <button
-          type="button"
-          (click)="onLocationChoose()"
-          class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 text-base font-medium text-white 
+        <button type="button" (click)="onLocationChoose()"
+          class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 text-base font-medium text-white
           bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)] sm:ml-3 sm:w-auto sm:text-sm">
           {{ en == "en" ? "Choose" : "اختيار" }}
         </button>
-        
-        <button
-          type="button"
-          (click)="onMapClose()"
+
+        <button type="button" (click)="onMapClose()"
           class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-all duration-200 ease-in-out">
           {{ en == "en" ? "Cancel" : "إلغاء" }}
         </button>
