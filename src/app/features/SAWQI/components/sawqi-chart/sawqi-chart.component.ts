@@ -68,7 +68,7 @@ export class SawqiChartComponent implements OnInit {
           type: 'gauge',
           startAngle: 180,
           endAngle: 0,
-          center: ['50%', '50%'],
+          center: ['50%', '65%'],
           radius: '100%',
           min: 0,
           max: 1,
