@@ -794,7 +794,8 @@ export class SawqiUiComponent implements OnInit {
 
   // File handling and data processing
   onFileChange(event: any): void {
-    // console.log(event);
+
+
     const file = event;
     const reader = new FileReader();
     reader.onload = (e: any) => {
@@ -815,6 +816,10 @@ export class SawqiUiComponent implements OnInit {
       // this.processData(jsonData);
     };
     reader.readAsArrayBuffer(file);
+  }
+  onRemoveFile() {
+    console.log("remove file")
+    this.resetForm()
   }
 
   private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {

@@ -234,9 +234,9 @@
           </li>
         </ul>
 
-        <app-file-dropzone class="lg:col-span-2" (fileChanged)="onFileChange($event)" [control]="$any(xlsx.get('file'))"
-          [isRequired]="false" [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['xlsx', 'xls']">
+        <app-file-dropzone class="lg:col-span-2" (fileChanged)="onFileChange($event)" (fileRemoved)="onRemoveFile()"
+          [control]="$any(xlsx.get('file'))" [isRequired]="false" [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['xlsx', 'xls']">
         </app-file-dropzone>
       </div>
 
