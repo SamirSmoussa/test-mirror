@@ -794,8 +794,7 @@ export class SawqiUiComponent implements OnInit {
 
   // File handling and data processing
   onFileChange(event: any): void {
-
-
+    this.resetForm()
     const file = event;
     const reader = new FileReader();
     reader.onload = (e: any) => {
