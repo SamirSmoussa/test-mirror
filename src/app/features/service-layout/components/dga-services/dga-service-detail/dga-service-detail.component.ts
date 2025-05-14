@@ -17,6 +17,7 @@ import { ServiceBoxDetailComponent } from "../../../../../_shared/dga-components
 import { SkeletonComponent } from "../../../../../_shared/dga-components/skeleton/skeleton.component";
 import { EServicesService } from "../../../../../core/services/EServices.service";
 import { UrlService } from "../../../../../core/services/url.service";
+import { environment } from '../../../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-service-detail',
@@ -44,6 +45,9 @@ import { UrlService } from "../../../../../core/services/url.service";
 })
 export class DgaServiceDetailComponent implements OnInit {
   en = $localize`:@@en:en`;
+
+  cdn = environment.cdnUrl
+
   isSmallScreen = false;
   isBrowser?: boolean;
   service: Service = {} as Service;
