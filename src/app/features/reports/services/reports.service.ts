@@ -465,6 +465,17 @@ export class ReportsService {
       color: '#1B8354'
     },
 
+    {
+      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
+      description: this.en === 'ar'
+        ? 'الدليل الإرشادي لخدمة تصعيد الشكاوى'
+        : 'Complaints Escalation Service Guide',
+      fileUrl: this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf',
+      date: '2025',
+      img: '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
+      color: '#1848a8'
+    },
+
   ];
 }
 
