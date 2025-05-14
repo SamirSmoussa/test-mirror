@@ -56,7 +56,18 @@
         </p>
       </div>
     </div>
+
+
+    <div *ngIf="!showLogo && service.serviceLink == '/escalate-complaints' " class="mt-2 w-fit">
+      <a class="link-DGA font-normal hover:underline flex items-center gap-1"
+        [href]="this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf'" target="_blank">
+        {{en == 'en' ? 'View the Service Guide' : 'الاطلاع على الدليل الارشادي للخدمة'}}
+
+        <i class="fa-solid fa-file-pdf"></i> </a>
+    </div>
   </div>
+
+
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-12 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 gap-8 relative">
@@ -115,6 +126,8 @@
 
         </div>
       </div>
+
+
 
     </div>
 
