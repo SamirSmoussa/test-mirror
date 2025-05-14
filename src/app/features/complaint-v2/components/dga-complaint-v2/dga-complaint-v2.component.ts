@@ -26,7 +26,7 @@ import {
 } from '@angular/forms';
 import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { finalize, take } from 'rxjs';
+import { catchError, finalize, take, throwError } from 'rxjs';
 import { validators } from 'sitemap';
 import { VisitPresidentRequest } from '../../../../_shared/_models/visit-president-request';
 import {
@@ -117,8 +117,8 @@ export class DgaComplaintV2Component implements OnInit {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Complaint escalation service (v2)',
-    ar: '(v2) خدمة تصعيد الشكوى',
+    en: 'Complaint escalation service',
+    ar: 'خدمة تصعيد الشكوى',
   };
 
   serviceData: any[] = [];
@@ -213,8 +213,8 @@ export class DgaComplaintV2Component implements OnInit {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
       this.pageName = {
-        ar: 'خدمة الاستعلام عن الشكوى (v2)',
-        en: 'Complaint inquiry service (v2)',
+        ar: 'خدمة الاستعلام عن الشكوى',
+        en: 'Complaint inquiry service',
       };
       this.form.get('beneficiaryRegion')?.disable();
       this.form.get('beneficiaryCity')?.disable();
@@ -250,55 +250,112 @@ export class DgaComplaintV2Component implements OnInit {
       return;
     }
 
+    // Set loading states at the beginning
     this.isSending = true;
     this.showLogo = true;
 
-    const complaint: CreateComplaintDTO = {
-      ...this.form.value,
-    };
+    const complaint: CreateComplaintDTO = { ...this.form.value };
+    this.proceedWithNafathAuthentication(complaint);
+  }
 
-    this.escalationsService.addComplaint(complaint)
+  private proceedWithNafathAuthentication(complaint: CreateComplaintDTO): void {
+    this.nafathService
+      .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
       .pipe(
-        finalize(() => {
-          this.isSending = false;
-          this.showLogo = false;
+        take(1),
+        // Handle any errors in the authentication step
+        catchError(error => {
+          this.resetLoadingState();
+          this.handleError(error);
+          return throwError(() => error);
         })
       )
       .subscribe({
-        next: () => {
-          this.sweetAlertService.success(
-            this.en === 'en' ? 'Operation Successful' : 'عملية ناجحة',
-            this.en === 'en'
-              ? 'Your complaint has been escalated successfully'
-              : 'تم تصعيد شكوتك بنجاح',
-            this.en === 'en' ? 'Close' : 'اغلاق'
-          );
-          this.form.reset();
-        },
-        error: (error: HttpErrorResponse) => {
-          const errorDetail = error.error?.detail || error.error?.message;
-          const isRateLimit = error.status === 429 || error.error?.status === 429;
-          const isNetworkError = error instanceof HttpErrorResponse && !error.status;
-
-          if (isNetworkError) {
-            this.sweetAlertService.error(
-              'خطأ في الاتصال | Connection Error',
-              'يرجى التحقق من اتصالك بالإنترنت | Please check your internet connection',
-              this.en === 'en' ? 'Close' : 'اغلاق'
-            );
-            return;
-          }
-
-          this.sweetAlertService.error(
-            isRateLimit
-              ? 'تجاوز الحد المسموح | Rate Limit Exceeded'
-              : 'خطأ | Error',
-            errorDetail || (this.en === 'en' ? 'Something went wrong' : 'حدث خطأ ما'),
-            this.en === 'en' ? 'Close' : 'اغلاق'
-          );
-        }
+        next: (status) => this.handleNafathStatus(status, complaint),
       });
   }
+
+  private handleNafathStatus(status: string, complaint: CreateComplaintDTO): void {
+    switch (status) {
+      case 'COMPLETED':
+        // Maintain loading state while submitting
+        this.submitRequest(complaint);
+        break;
+      case 'CANCELLED':
+        this.resetLoadingState();
+        this.onAuthenticationCancelled();
+        this.nafathService.showAuthenticationError(status);
+        break;
+      case 'EXPIRED':
+      case 'NOTFOUND':
+      case 'ERROR':
+        this.resetLoadingState();
+        this.nafathService.showAuthenticationError(status);
+        break;
+      default:
+        this.resetLoadingState();
+        break;
+    }
+  }
+
+  private submitRequest(complaint: CreateComplaintDTO): void {
+    this.escalationsService
+      .addComplaint(complaint)
+      .pipe(
+        finalize(() => this.resetLoadingState())
+      )
+      .subscribe({
+        next: (res) => this.handleSuccessfulSubmission(res),
+        error: (err) => this.handleValidationError(err),
+      });
+  }
+
+  private handleSuccessfulSubmission(res: any): void {
+    this.sweetAlertService.successWithRating(
+      this.en == 'en' ? 'Request Submitted Successfully' : 'تم تقديم الطلب بنجاح',
+      this.en == 'en'
+        ? `Your Complaint # ${res?.data?.id} has been received. We will contact you shortly with further details.`
+        : `تم استلام الشكوى رقم # ${res?.data?.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
+    );
+
+    this.resetForm();
+    this.router.navigate(['/escalate-complaints-request']);
+  }
+
+  private handleSubmissionError(err: any): void {
+    this.sweetAlertService.error(
+      this.en === 'en' ? 'Alert' : 'تنبيه',
+      err.detail || this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
+      this.en === 'en' ? 'Ok' : 'موافق'
+    );
+  }
+
+  private resetLoadingState(): void {
+    this.isSending = false;
+    this.showLogo = false;
+  }
+
+
+  // onSubmit(): void {
+  //   // If form is invalid, show error and return
+  //   if (!this.form.valid) {
+  //     this.sweetAlertService.error(
+  //       'خطأ في النموذج | Form Error',
+  //       'يرجى ملء جميع الحقول المطلوبة | Please fill all required fields',
+  //       this.en === 'en' ? 'Close' : 'اغلاق'
+  //     );
+  //     return;
+  //   }
+
+  //   this.isSending = true;
+  //   this.showLogo = true;
+
+  //   const complaint: CreateComplaintDTO = {
+  //     ...this.form.value,
+  //   };
+
+  //   this.proceedWithNafathAuthentication(complaint);
+  // }
 
 
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
@@ -333,86 +390,50 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   // Add these helper methods
-  private proceedWithNafathAuthentication(complaint: CreateComplaintDTO) {
-    this.showLogo = true;
-    this.nafathService
-      .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
-      .pipe(take(1))
-      .subscribe({
-        next: (status) => {
-          switch (status) {
-            case 'COMPLETED':
-              this.submitRequest(complaint);
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              this.onAuthenticationCancelled();
-              this.nafathService.showAuthenticationError(status);
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.nafathService.showAuthenticationError(status);
-              break;
-            default:
-              this.showLogo = false;
-              break;
-          }
-        },
-        error: (error) => {
-          this.showLogo = false;
-          this.handleError(error);
-        },
-      });
-  }
+  // private proceedWithNafathAuthentication(complaint: CreateComplaintDTO) {
+  //   this.showLogo = true;
+  //   this.nafathService
+  //     .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
+  //     .pipe(take(1))
+  //     .subscribe({
+  //       next: (status) => {
+  //         switch (status) {
+  //           case 'COMPLETED':
+  //             this.submitRequest(complaint);
+  //             break;
+  //           case 'CANCELLED':
+  //             this.showLogo = false;
+  //             this.onAuthenticationCancelled();
+  //             this.nafathService.showAuthenticationError(status);
+  //             break;
+  //           case 'EXPIRED':
+  //           case 'NOTFOUND':
+  //           case 'ERROR':
+  //             this.showLogo = false;
+  //             this.nafathService.showAuthenticationError(status);
+  //             break;
+  //           default:
+  //             this.showLogo = false;
+  //             break;
+  //         }
+  //       },
+  //       error: (error) => {
+  //         this.showLogo = false;
+  //         this.handleError(error);
+  //       },
+  //     });
+  // }
 
   private handleValidationError(error: any) {
     const errorResponse = error.error;
 
     if (errorResponse && errorResponse.title) {
-      switch (errorResponse.title) {
-        case 'Ineligible Complaint':
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Invalid Complaint' : 'شكوى غير صالحة',
-            this.en === 'en'
-              ? 'The complaint type is not eligible for escalation'
-              : 'نوع الشكوى غير مؤهل للتصعيد',
-            this.en === 'en' ? 'OK' : 'موافق'
-          );
-          break;
+      this.sweetAlertService.error(
+        errorResponse.title,
+        errorResponse.detail,
+        this.en === 'en' ? 'OK' : 'موافق'
+      );
 
-        case 'Invalid Data':
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Invalid Data' : 'بيانات غير صحيحة',
-            this.en === 'en'
-              ? errorResponse.detail ||
-              'Complaint number or National ID is invalid'
-              : 'رقم الشكوى أو رقم الهوية غير صحيح',
-            this.en === 'en' ? 'OK' : 'موافق'
-          );
-          break;
-
-        case 'Timeframe Exceeded':
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Time Limit Exceeded' : 'تجاوز المدة المسموحة',
-            this.en === 'en'
-              ? 'The complaint is outside the allowed 30-day window'
-              : 'تجاوزت الشكوى المدة المسموحة (30 يوم)',
-            this.en === 'en' ? 'OK' : 'موافق'
-          );
-          break;
-
-        default:
-          this.sweetAlertService.error(
-            this.en === 'en' ? errorResponse.title : 'خطأ في التحقق',
-            this.en === 'en'
-              ? errorResponse.detail ||
-              'An error occurred while validating the complaint'
-              : 'حدث خطأ أثناء التحقق من الشكوى',
-            this.en === 'en' ? 'OK' : 'موافق'
-          );
-      }
     } else {
       this.sweetAlertService.error(
         this.en === 'en' ? 'Error' : 'خطأ',
@@ -493,37 +514,37 @@ export class DgaComplaintV2Component implements OnInit {
 
   }
 
-  private submitRequest(complaint: CreateComplaintDTO) {
-    this.escalationsService
-      .addComplaint(complaint)
-      .pipe(
-        finalize(() => {
-          this.isSending = false;
-        })
-      )
-      .subscribe({
-        next: (res) => {
-          this.sweetAlertService.successWithRating(
-            this.en == 'en'
-              ? 'Request Submitted Successfully'
-              : 'تم تقديم الطلب بنجاح',
-            this.en == 'en'
-              ? `Your Complaint  # ${res.id} has been received. We will contact you shortly with further details.`
-              : `تم استلام  الشكوى رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
-          );
+  // private submitRequest(complaint: CreateComplaintDTO) {
+  //   this.escalationsService
+  //     .addComplaint(complaint)
+  //     .pipe(
+  //       finalize(() => {
+  //         this.isSending = false;
+  //       })
+  //     )
+  //     .subscribe({
+  //       next: (res) => {
+  //         this.sweetAlertService.successWithRating(
+  //           this.en == 'en'
+  //             ? 'Request Submitted Successfully'
+  //             : 'تم تقديم الطلب بنجاح',
+  //           this.en == 'en'
+  //             ? `Your Complaint  # ${res.id} has been received. We will contact you shortly with further details.`
+  //             : `تم استلام  الشكوى رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
+  //         );
 
-          this.resetForm();
-          this.router.navigate(['/escalate-complaints-request']);
-        },
-        error: (err) => {
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Alert' : 'تنبيه',
-            this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
-            this.en === 'en' ? 'Ok' : 'موافق'
-          );
-        },
-      });
-  }
+  //         this.resetForm();
+  //         this.router.navigate(['/escalate-complaints-request']);
+  //       },
+  //       error: (err) => {
+  //         this.sweetAlertService.error(
+  //           this.en === 'en' ? 'Alert' : 'تنبيه',
+  //           this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
+  //           this.en === 'en' ? 'Ok' : 'موافق'
+  //         );
+  //       },
+  //     });
+  // }
   onReopen() {
     if (this.form.invalid) return;
     if (
