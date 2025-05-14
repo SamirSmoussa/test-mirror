@@ -6,7 +6,7 @@
   [isBodyOverlapped]="true" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
   <!-- overlapped page -->
   <section *ngIf="isInquiry" class="my-8 ">
-    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5"
+    <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6"
       [ngClass]="
         inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
           ? 'items-center'
@@ -116,9 +116,12 @@
                     <td class="px-4 py-2">{{ item.title }}</td>
                     <td class="px-4 py-2">
                       <span class="border py-1 px-2 rounded text-sm relative" [ngClass]="{
-                          'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]': item.status !== 3 && item.status !== 4,
-                          'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]':  item.status === 3 || item.status === 4
-                        }">
+                        'text-[#5a699b] bg-[#555e921a] border-[#555e9240]': item.status === 0,
+                        'text-[#fe9f43] bg-[#fe9f431a] border-[#fe9f4340]': item.status === 1,
+                        'text-[#219354] bg-[#29c7701a] border-[#29c77040]': item.status === 2 || item.status === 5,
+                        'text-[#ff4b51] bg-[#ff4b511a] border-[#ff4b5140]': item.status === 3,
+                        'text-[#0a84ff] bg-[#ecf2fc] border-[#0a84ff40]': item.status === 4,
+                      }">
                         {{ statuses[item.status]?.title[language] }}
                       </span>
                     </td>
@@ -146,7 +149,7 @@
     <div class="">
       <ng-container *ngIf="!isInquiry">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6 ">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6  my-6 ">
             <!-- First Name -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryFirstName'))"
               [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -195,7 +198,7 @@
           </div>
           <hr class="lg:col-span-2" />
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 md:px-12 my-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6  my-6">
             <!-- Related Authority Name -->
             <app-dropdown-input formControlName="relatedAuthorityName"
               [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies" [placeholder]="
@@ -279,7 +282,7 @@
           <ng-container *ngIf="!isInquiry">
             <hr class="lg:col-span-2" />
 
-            <div class="px-5 md:px-12 mt-4">
+            <div class=" mt-4">
               <!-- Agreement and Certification -->
               <div class="flex flex-col gap-5 lg:col-span-2">
                 <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
@@ -302,7 +305,7 @@
         </form>
       </ng-container>
       <ng-container *ngIf="isInquiry && complaint && complaint.canReOpen">
-        <div class="grid grid-cols-1 px-5 md:px-12 my-6">
+        <div class="grid grid-cols-1  my-6">
           <button [disabled]="isSending" (click)="onReopen()"
             class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Reopen the complaint" : "إعادة فتح الشكوى" }}
