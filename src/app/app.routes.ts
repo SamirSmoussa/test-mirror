@@ -73,8 +73,8 @@ export const routes: Routes = [
   { path: 'about-us', component: DgaAboutUsComponent },
   { path: 'local-content', component: DgaLocalContentComponent },
   { path: 'regulations-rules', component: DgaRegulationsRulesComponent },
-  { path: 'request-visit/visit-president', component: DgaVisitComponent },
-  { path: 'request-visit/visit-president-v2', component: DgaVisitV2Component }, // test
+  // { path: 'request-visit/visit-president', component: DgaVisitComponent }, v1
+  { path: 'request-visit/visit-president', component: DgaVisitV2Component }, // v2
   { path: 'components', component: ComponentsListComponent },
   { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
@@ -136,7 +136,31 @@ export const routes: Routes = [
   { path: 'services', component: DgaServicesComponent },
   { path: 'services/:slug', component: DgaServiceDetailComponent },
 
-  // تصعيد الشكوى
+  // تصعيد الشكوى v1
+  // {
+  //   path: 'escalate-complaints',
+  //   redirectTo: '/services/request-service/escalate-complaints',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'services/request-service/escalate-complaints',
+  //   component: DgaComplaintComponent,
+  // },
+
+
+  // v1
+  // {
+  //   path: 'inquiry-complaints',
+  //   redirectTo: '/services/request-service/inquiry-complaints',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'services/request-service/inquiry-complaints',
+  //   component: DgaComplaintComponent,
+  // },
+
+  // استعلام عن الشكوى v2
+
   {
     path: 'escalate-complaints',
     redirectTo: '/services/request-service/escalate-complaints',
@@ -144,7 +168,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/escalate-complaints',
-    component: DgaComplaintComponent,
+    component: DgaComplaintV2Component,
   },
 
   // استعلام عن الشكوى v2
@@ -155,27 +179,6 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/inquiry-complaints',
-    component: DgaComplaintComponent,
-  },
-
-  {
-    path: 'escalate-complaints',
-    redirectTo: '/services/request-service/escalate-complaints-v2',
-    pathMatch: 'full',
-  },
-  {
-    path: 'services/request-service/escalate-complaints-v2',
-    component: DgaComplaintV2Component,
-  },
-
-  // استعلام عن الشكوى v2
-  {
-    path: 'inquiry-complaints',
-    redirectTo: '/services/request-service/inquiry-complaints-v2',
-    pathMatch: 'full',
-  },
-  {
-    path: 'services/request-service/inquiry-complaints-v2',
     component: DgaComplaintV2Component,
   },
 
