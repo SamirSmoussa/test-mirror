@@ -473,6 +473,17 @@ export class ReportsService {
       img: '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
       color: '#1848a8'
     },
+    {
+      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
+      description: this.en === 'ar'
+        ? 'دليل مصطلحات قطاع المياه'
+        : 'Water Sector Terminology Guide',
+      fileUrl: 'https://swa-book.swa.gov.sa/books/sgrk/#p=1',
+      date: '2025',
+      img: '/assets/images/reports/fliphtml-report.webp',
+      color: '#1848a8'
+    }
+    ,
 
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
