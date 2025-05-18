@@ -20,6 +20,7 @@ const bootstrap = async () => {
     }
     else if(environment.staging){
     analyticsService.initialize('G-K6C630W71F'); 
+    analyticsService.initialize('G-NZV83LMJZ7');//SWA
     }
   } catch (err) {
     console.error(err);
