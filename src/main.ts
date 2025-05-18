@@ -17,6 +17,7 @@ const bootstrap = async () => {
     const analyticsService = appRef.injector.get(GaAnalyticsService);
     if(environment.production){
       analyticsService.initialize('G-BQS9GWVTEZ'); 
+      analyticsService.initialize('G-W84DEBD9E0');//SWA
     }
     else if(environment.staging){
     analyticsService.initialize('G-K6C630W71F'); 
