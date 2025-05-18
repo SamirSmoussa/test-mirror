@@ -455,7 +455,7 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
-          ? 'التميز التشغيلي في سلسلة قيمة المياه في المملكة العربية السعودية'
+          ? 'التميز التشغيلي لقطاع المياه في المملكة العربية السعودية'
           : 'Operational Excellence in the Water Value Chain in the Kingdom of Saudi Arabia',
       fileUrl: this.cdn +
         'Reports/Operational_Excellence_Report.pdf',
