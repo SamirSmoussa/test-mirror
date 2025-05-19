@@ -168,6 +168,21 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      this.filterdService.push(
+        {
+          id: '26',
+          serviceTitle: 'Saudi Water Quality Index',
+          serviceTitleAr: 'مؤشر جودة المياه السعودي',
+          serviceDescription:
+            'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+          serviceDescriptionAr:
+            'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/calc.svg',
+          slug: 'request-saudi-water-quality-index',
+        },
+      )
       if (environment.staging) {
         // Active only in staging
         this.filterdService.push(
@@ -184,19 +199,7 @@ export class DgaServicesComponent implements OnInit {
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
-          {
-            id: '26',
-            serviceTitle: 'Saudi Water Quality Index',
-            serviceTitleAr: 'مؤشر جودة المياه السعودي',
-            serviceDescription:
-              'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-            serviceDescriptionAr:
-              'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
-            beneficiariesAr: ['الأفراد'],
-            beneficiaries: ['Individual'],
-            icon: '../../assets/images/dga-icons/calc.svg',
-            slug: 'request-saudi-water-quality-index',
-          },
+
 
           // {
           //   id: '270',
