@@ -243,7 +243,7 @@
       <!-- Results Section -->
       <div class="mt-8"
         *ngIf="chartData && chartData !== number.POSITIVE_INFINITY && chartData !== number.NEGATIVE_INFINITY && chartData !== null && chartData !== undefined">
-        <div class="container mx-auto px-2 sm:px-4">
+        <div class="">
           <div class="overflow-hidden">
             <!-- Results Header -->
             <div class="mb-4">
@@ -264,9 +264,9 @@
               </p>
 
               <!-- Chart Section with Responsive Layout -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                 <!-- Chart with Better Responsiveness -->
-                <div class="w-full">
+                <div class="w-full order-2 md:order-1">
                   <app-sawqi-chart [data]="chartData < 0 ? 0 : chartData"></app-sawqi-chart>
                 </div>
 
