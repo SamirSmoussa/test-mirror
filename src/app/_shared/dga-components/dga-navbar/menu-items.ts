@@ -20,6 +20,8 @@ export interface MenuItem {
   }[];
 }
 
+const cdn = environment.cdnUrl
+
 // Create the base menu items array
 export const menuItems: MenuItem[] = [
   {
@@ -247,7 +249,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'الهوية البصرية',
             titleEn: 'Visual Identity',
-            url: 'https://swa-cdn.swa.gov.sa/Reports/SWA_Brand_Guideline.pdf',
+            url: cdn + 'Reports/SWA_Brand_Guideline.pdf',
             external: true,
           },
         ],

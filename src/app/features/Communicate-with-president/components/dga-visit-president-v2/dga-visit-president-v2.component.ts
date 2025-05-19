@@ -79,8 +79,8 @@ export class DgaVisitV2Component implements OnInit {
   onOthers: boolean = false;
   title: string =
     this.en === 'en'
-      ? 'Request an Appointment with the President of the Saudi Water Authority (v2)'
-      : 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه (v2)';
+      ? 'Request an Appointment with the President of the Saudi Water Authority '
+      : 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه ';
   showLogo = false;
 
   headerContent: ILocalizedItem = {
@@ -101,8 +101,8 @@ export class DgaVisitV2Component implements OnInit {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Request an Appointment with the President of the Saudi Water Authority (v2)',
-    ar: 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه (v2)',
+    en: 'Request an Appointment with the President of the Saudi Water Authority ',
+    ar: 'طلب موعد لمقابلة معالي رئيس الهيئة السعودية للمياه ',
   };
 
   serviceData: any[] = [];
@@ -406,6 +406,8 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   private handleError(error: any) {
+    const errorResponse = error.error;
+
     if (error.status === 401) {
       this.sweetAlertService.error(
         this.en == 'en' ? 'Unauthorized' : 'غير مصرح',
@@ -414,7 +416,15 @@ export class DgaVisitV2Component implements OnInit {
           : `لا يمكنك تقديم طلب جديد، يمكنك تقديم طلب مرة أخرى بعد مضي 30 يوم من الطلب السابق.`,
         this.en == 'en' ? `OK` : `موافق`
       );
-    } else {
+    }
+    else if (errorResponse && errorResponse.title) {
+      this.sweetAlertService.error(
+        errorResponse.title,
+        errorResponse.detail,
+        this.en === 'en' ? 'OK' : 'موافق'
+      );
+    }
+    else {
       // Handle other types of errors
       this.sweetAlertService.error(
         this.en == 'en' ? 'Error' : 'خطأ',
@@ -780,30 +790,23 @@ export class DgaVisitV2Component implements OnInit {
   private fetchUserComplaints(id: any) {
     this.escalationsService.getByNID(id).subscribe({
       next: (res: any) => {
-        // Store raw complaints first
+        // Store raw complaints
         let data = res;
         this.complaintList = data.data.map((item: any) => {
-          let complaintDate = new Date(item.creationDate);
-          let now = new Date();
-          let timeDiff = Math.abs(now.getTime() - complaintDate.getTime());
-          let diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
-
-          if (diffDays < 30) {
-            item.disabledMsg = this.en === 'en' ? 'This complaint has not exceeded 30 days' : 'هذه الشكوى  لم تتجاوز 30 يوم';
-            item.disabled = true;
-          }
-          else {
-            item.disabledMsg = '';
-            item.disabled = false;
-          }
-
-          return { value: item.id, label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''), creationDate: item.creationDate, disabled: item.disabled, disabledMsg: item.disabledMsg };
-
+          // Transform each complaint into the required format
+          // No time difference calculation or disabled state based on days
+          return {
+            value: item.id,
+            label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''),
+            creationDate: item.creationDate,
+            disabled: false,  // All complaints are now enabled
+            disabledMsg: ''   // No disabled message
+          };
         });
+        console.log(this.complaintList);
       },
       error: (error) => {
         this.complaintList = [];
-
         console.error('Error fetching complaints:', error);
       },
     });

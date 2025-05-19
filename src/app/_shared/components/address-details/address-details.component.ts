@@ -1,5 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormGroup,
+  FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { TextInputModernComponent2 } from '../../_forms/text-input-modern2/text-input-modern.component2';
 import { IAddressNew } from '../../_models/IAddress.interface';
 

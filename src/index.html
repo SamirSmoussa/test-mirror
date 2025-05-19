@@ -13,11 +13,11 @@
 
   <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' https://cdnjs.cloudflare.com https://cdn.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' 'unsafe-eval';
+      script-src 'self' https://cdnjs.cloudflare.com https://cdn.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';
       style-src 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' data:;
       img-src 'self' data: upload.wikimedia.org *.atit.sa https://*.swa.gov.sa https://*.swcc.gov.sa https://files.bpcontent.cloud https://cdn.userway.org https://raqmi.dga.gov.sa https://cdnjs.cloudflare.com https://raw.githubusercontent.com *.openstreetmap.org ;
       font-src 'self' data: https://cdn.userway.org;
-      connect-src 'self' *.swa.gov.sa *.atit.sa *.botpress.cloud https://localhost:5000 http://localhost:5000 http://localhost:4200 https://mediafiles.botpress.cloud https://webchat.botpress.cloud *.userway.org https://api.ipify.org https://nominatim.openstreetmap.org https://apitest.swcc.gov.sa;
+      connect-src 'self' *.swa.gov.sa *.atit.sa https://atit.sa/ *.botpress.cloud https://localhost:5000 http://localhost:5000 http://localhost:4200 https://mediafiles.botpress.cloud https://webchat.botpress.cloud *.userway.org https://api.ipify.org https://nominatim.openstreetmap.org https://apitest.swcc.gov.sa https://region1.google-analytics.com https://*.google-analytics.com;
       media-src 'self' https://swcc-cdn.swcc.gov.sa https://swa-cdn.swa.gov.sa;
       style-src-elem 'self' https://cdnjs.cloudflare.com https://mediafiles.botpress.cloud https://cdn.userway.org http://static.fliphtml5.com 'unsafe-inline' data:;
       frame-src 'self' https://cdn.userway.org https://swa-book.atit.sa https://swa-cdn.swa.gov.sa/ http://online.fliphtml5.com/;
@@ -78,8 +78,8 @@
       type="font/ttf"
       crossorigin="anonymous"
     /> -->
-    
-    <!-- <link
+
+  <!-- <link
     rel="preload"
     href="assets/fonts/IBMPlexSansArabic-Medium.ttf"
     as="font"
@@ -100,11 +100,11 @@ as="font"
 type="font/ttf"
 crossorigin="anonymous"
 />
-<link 
-  rel="preload" 
-  href="assets/fontawesome/webfonts/fa-solid-900.woff2" 
-  as="font" 
-  type="font/woff2" 
+<link
+  rel="preload"
+  href="assets/fontawesome/webfonts/fa-solid-900.woff2"
+  as="font"
+  type="font/woff2"
   crossorigin="anonymous"
 />
 <link
@@ -137,29 +137,21 @@ crossorigin="anonymous"
   <!-- <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css" />
   <link rel="stylesheet" href="assets/fontawesome/css/brands.min.css" />
   <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css" /> -->
-  <link
-  rel="stylesheet"
-  href="assets/fontawesome/css/fontawesome.min.css"
-  media="print" 
-  onload="this.media='all'"
-   />
-  <link 
-  rel="stylesheet" 
-  href="assets/fontawesome/css/brands.min.css" 
-  media="print" 
-  onload="this.media='all'"
-  />
-  <link 
-  rel="stylesheet" 
-  href="assets/fontawesome/css/solid.min.css" 
-  media="print" 
-  onload="this.media='all'"
-  />
-
+  <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/fontawesome/css/brands.min.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css" media="print" onload="this.media='all'" />
 
   <!-- <meta name="description" content="الهيئة السعودية للمياه" /> -->
 
   <style>
+    :focus:not(input) {
+      outline-color: black !important;
+    }
+
+    :host ::ng-deep :focus:not(input) {
+      outline-color: black !important;
+    }
+
     :has(.menu-open, .search-open) {
       overflow: hidden;
     }
@@ -212,7 +204,6 @@ crossorigin="anonymous"
       font-display: swap;
     }
 
-
     @font-face {
       font-family: "IBM-Plex-Sans-Arabic";
       src: url("assets/fonts/IBMPlexSansArabic-Thin.ttf") format("truetype");
@@ -222,15 +213,16 @@ crossorigin="anonymous"
     }
 
     body {
-      font-family: 'IBM-Plex-Sans-Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Scheherazade', 'Al Bayan', 'Geeza Pro', sans-serif;
+      font-family: "IBM-Plex-Sans-Arabic", "Traditional Arabic",
+        "Simplified Arabic", "Scheherazade", "Al Bayan", "Geeza Pro",
+        sans-serif;
     }
   </style>
 </head>
 <!-- <script></script> -->
-  
+
 <body>
   <app-root></app-root>
-
 
   <style>
     body .uwy {
@@ -238,7 +230,7 @@ crossorigin="anonymous"
     }
   </style>
 
-<script src="https://cdn.botpress.cloud/webchat/v2.1/inject.js" defer></script>
+  <script src="https://cdn.botpress.cloud/webchat/v2.1/inject.js" defer></script>
 </body>
 
 </html>

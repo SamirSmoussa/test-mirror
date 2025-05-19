@@ -12,6 +12,7 @@ import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/
 import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 import { TarasulDocumentRequest } from "../../../../_shared/_models/tarasul-document-request.interface";
+import { TarasulDocumentIncomingRequest } from "../../../../_shared/_models/tarasul-document-incoming-request.interface";
 import { CompaniesService } from "../../../../_shared/_services/companies.service";
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 import { NafathService } from "../../../../_shared/_services/nafath.service";
@@ -106,11 +107,11 @@ export class DgaTransactionInqueryFormComponent {
           ? 'Document of an establishment with the Authority'
           : 'معاملة منشأة من الهيئة',
     },
-    // {
-    //   value: 'received',
-    //   label:
-    //     this.en === 'en' ? 'Treatment received by the Authority' : 'معاملة واردة للهيئة',
-    // },
+    {
+      value: 'received',
+      label:
+        this.en === 'en' ? 'Treatment received by the Authority' : 'معاملة واردة للهيئة',
+    },
   ];
   result: any = null
   noResult: any = null
@@ -129,6 +130,13 @@ export class DgaTransactionInqueryFormComponent {
           : 'تصاعدي',
     },
   ];
+
+  depList = [
+    {
+      value: '1',
+      label: ''
+    }
+  ]
 
   checkNafath = false
   checkNafathText = this.en == 'en' ? 'Check Nafath' : 'تحقق من نفاذ'
@@ -170,6 +178,52 @@ export class DgaTransactionInqueryFormComponent {
       this.keywords,
       this.language
     );
+
+    //To list out all the external Departments
+    // Initialize your depList with a default empty option
+
+    // Subscribe to the API call and transform the response
+    this.tarasulDocumentStatus.tarasulGetExternalDepartmentList().subscribe({
+      next: (response) => {
+        console.log("response", response);
+
+        // Check if response has DEPTLIST
+        if (response && response.DEPTLIST && Array.isArray(response.DEPTLIST)) {
+          // Transform the data into the format you need
+          const transformedDepts = response.DEPTLIST.map((dept: any) => {
+            return {
+              value: dept.DEPT_NO,
+              label: dept.DEPT_DSCR_AR // or DEPT_DSCR based on language preference
+            };
+          });
+
+          // Append the transformed departments to your existing depList
+          this.depList = [...transformedDepts];
+
+          console.log("Transformed department list:", this.depList);
+        } else {
+          console.warn("Response doesn't contain DEPTLIST or it's not an array", response);
+        }
+      },
+      error: (error) => console.error('Error fetching Sectors:', error)
+    });
+
+    const reqBody: TarasulDocumentIncomingRequest = {
+      cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+      docNo: "5000", //534656
+      docYear: "1446", //1444
+      docOrgnSrc: "null", //Optional
+      bSysDocNo: false, // False to pass InDocNo
+      fcntctId: "777001367",//From External Department List
+      lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+      userId: "name"
+    }
+    this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+      next: (response) => {
+        console.log(response);
+      },
+      error: (err) => { }
+    });
   }
 
   navigateTo(link: ILink) {
@@ -313,20 +367,60 @@ export class DgaTransactionInqueryFormComponent {
   submitForm() {
     this.noResult = null
     this.result = null
-    // this.showLogo = true
-    const date = this.form.get('transition_date')?.value
-    const docNo = this.form.get('transition_number')?.value
-    const reqBody: TarasulDocumentRequest = {
+    let DocumentRequestBody: TarasulDocumentRequest = {
       cabId: "11603",
-      docNo: docNo, //534656
-      docYear: date, //1444
+      docNo: "", //534656
+      docYear: "", //1444
       docOrgnSrc: "null", //Optional
       bSysDocNo: false,
       lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
       userId: "name"
     }
+    let DocumentIncomingRequestBody: TarasulDocumentIncomingRequest = {
+      cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+      docNo: "", //534656
+      docYear: "", //1444
+      docOrgnSrc: "null", //Optional
+      bSysDocNo: false, // False to pass InDocNo
+      fcntctId: "777001367",//From External Department List
+      lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+      userId: "name"
+    }
+    // this.showLogo = true
+    if (this.requestType === 'created') {
+      const date = this.form.get('transition_date')?.value
+      const docNo = this.form.get('transition_number')?.value
+
+      DocumentRequestBody = {
+        cabId: "11603",
+        docNo: docNo, //534656
+        docYear: date, //1444
+        docOrgnSrc: "null", //Optional
+        bSysDocNo: false,
+        lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+        userId: "name"
+      }
+    }
+    else {
+      const date = this.form.get('received_date')?.value
+      const docNo = this.form.get('received_ID')?.value
+      const dep = this.form.get('received_company')?.value
+      DocumentIncomingRequestBody = {
+        cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+        docNo: docNo, //534656
+        docYear: date, //1444
+        docOrgnSrc: "null", //Optional
+        bSysDocNo: false, // False to pass InDocNo
+        fcntctId: dep,//From External Department List
+        lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+        userId: "name"
+      }
+    }
+
+
+
     this.showLogo = true
-    this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+    this.tarasulDocumentStatus.tarasulGetDocumentStatus(this.requestType === 'created' ? DocumentRequestBody : DocumentIncomingRequestBody).subscribe({
       next: (response) => {
         if (response.ErrorCode == null) {
 
@@ -370,34 +464,36 @@ export class DgaTransactionInqueryFormComponent {
     this.updateFormControls();
   }
   updateFormControls() {
-    // if (this.requestType === 'created') {
-    //   this.form = this.fb.group({
-    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-    //     transition_number: [''],
-    //     transition_date: ['']
+    if (this.requestType === 'created') {
+      this.form = this.fb.group({
+        id: [this.form.get('id')?.value || '', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+        transition_number: [''],
+        transition_date: ['']
 
 
-    //   });
+      });
 
-    // } else if (this.requestType === 'received') {
-    //   this.form = this.fb.group({
-    //     id: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-    //     received_ID: [''],
-    //     received_date: [''],
-    //     received_company: ['']
+    } else if (this.requestType === 'received') {
+      this.form = this.fb.group({
+        id: [this.form.get('id')?.value || '', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+        received_ID: [''],
+        received_date: [''],
+        received_company: ['']
 
 
-    //   });
+      });
 
-    // }
-    // this.result = null
-    // this.noResult = null
-    // this.resetCounter()
+    }
+    this.result = null
+    this.noResult = null
   }
 
   resetForm() {
     this.form.get('transition_number')?.reset();
     this.form.get('transition_date')?.reset();
+    this.form.get('received_ID')?.reset();
+    this.form.get('received_date')?.reset();
+    this.form.get('received_company')?.reset();
   }
   onNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
@@ -407,7 +503,7 @@ export class DgaTransactionInqueryFormComponent {
   onIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
-    this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
+    this.form.get('id')?.setValue(input.value);
   }
 
 

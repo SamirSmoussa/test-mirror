@@ -105,6 +105,8 @@ export class SawqiUiComponent implements OnInit {
     { en: 'Upload the completed Excel file (.xlsx)', ar: 'قم برفع ملف الإكسل المكتمل (.xlsx)' }
   ];
 
+  maxLimit = 18
+
   downLoadExcel() {
     const filePath = 'assets/Excel/SAWQI.xlsx'; // Ensure this path is correct
 
@@ -173,7 +175,7 @@ export class SawqiUiComponent implements OnInit {
 
     { id: 4, name: 'Ca-Hardness as CaCO₃', nameAr: 'عسر الكالسيوم', unit: 'mg/L (ppm)', min: 30, max: 85, wi: 4 },//min was 0, max was 85
 
-    { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L (ppm)', min: 0, max: 5, wi: 4 },
+    // { id: 5, name: 'Magnesium', nameAr: 'المغنيسيوم', unit: 'mg/L (ppm)', min: 0, max: 5, wi: 4 },
 
     { id: 6, name: 'Alkalinity as CaCO₃', nameAr: 'القلوية', unit: 'mg/L (ppm)', min: 30, max: 85, isLSIRequired: true, wi: 4 },//max was 85
 
@@ -199,7 +201,7 @@ export class SawqiUiComponent implements OnInit {
 
     { id: 17, name: 'Turbidity', nameAr: 'العكارة', unit: 'NTU', min: 0, max: 5, wi: 1 },
 
-    { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm', min: 0, max: 700, wi: 1 },
+    // { id: 18, name: 'Conductivity', nameAr: 'الموصلية', unit: 'µS/cm', min: 0, max: 700, wi: 1 },
 
     { id: 19, name: 'TDS', nameAr: 'المواد الصلبة الذائبة', unit: 'mg/L (ppm)', min: 100, max: 400, isLSIRequired: true, wi: 4 },//min was 0, max was 400, Anamoly and weight was 5
 
@@ -209,7 +211,8 @@ export class SawqiUiComponent implements OnInit {
 
     { id: 22, name: 'Gross beta (β)', nameAr: 'بيتا الإجمالي', unit: 'Bq/L', min: 0, max: 1, wi: 5 },
 
-    { id: 23, name: 'LSI', nameAr: 'مؤشر التشبع', unit: '-', min: 0, max: 0.3, wi: 4 }
+    //** LSI doesn't need min, max and weight, since it is not included for the calculation **
+    // { id: 23, name: 'LSI', nameAr: 'مؤشر التشبع', unit: '-', min: 0, max: 0.3, wi: 4 }
   ];
 
   // Component state properties
@@ -219,6 +222,9 @@ export class SawqiUiComponent implements OnInit {
   preAAD = 0;
   hasRequiredParams!: Boolean;
   chartData: any = null;
+
+  private calciumPrevState = true;
+  private hardnessPrevState = true;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -274,7 +280,8 @@ export class SawqiUiComponent implements OnInit {
 
     const parameterControls = this.parameters.reduce((acc, param) => ({
       ...acc,
-      [param.id]: [false]
+      [param.id]: param.id === 11 ? false : true,
+
     }), {});
 
     const limitControls = this.parameters.reduce((acc, param) => ({
@@ -428,13 +435,27 @@ export class SawqiUiComponent implements OnInit {
     }
   }
 
+  /**
+  * This method is called whenever a parameter selection changes
+  * It handles the synchronization between Calcium and Ca-Hardness
+  */
+  private lastChangedParam: number | null = null;
+
+
+  onParameterCheckboxChange(paramId: number): void {
+    this.lastChangedParam = paramId;
+    this.onParameterChange();
+  }
+
   onParameterChange(): void {
     this.chartData = null;
 
     const selection = this.analysisForm.get('parameterSelection')?.value;
+    const parameterSelection = this.analysisForm.get('parameterSelection');
+
+    // Store current record values before rebuilding
     const currentRecords = this.records.controls;
     const currentValues = currentRecords.map(record => {
-      // Store all current parameter values
       const values: { [key: string]: any } = {};
       this.parameters.forEach(param => {
         const control = record.get(param.id.toString());
@@ -447,26 +468,70 @@ export class SawqiUiComponent implements OnInit {
 
     // Handle LSI selection logic
     if (this.canSelectLSI() && !selection[23]) {
-      const parameterSelection = this.analysisForm.get('parameterSelection');
       parameterSelection?.patchValue({ ...selection, 23: true });
     } else if (!this.canSelectLSI() && selection[23]) {
-      const parameterSelection = this.analysisForm.get('parameterSelection');
       parameterSelection?.patchValue({ ...selection, 23: false });
     }
 
-    // Handle Calcium and Ca-Hardness selection sync
-    // If either calcium or ca-hardness is selected, ensure the other is selected too
-    if ((selection[3] && !selection[4]) || (!selection[3] && selection[4])) {
-      const parameterSelection = this.analysisForm.get('parameterSelection');
+    // TWO-WAY CALCIUM AND CA-HARDNESS SYNC WITH UNSELECTION SUPPORT
+
+    // Get current states
+    const calciumIsSelected = selection[3];
+    const hardnessIsSelected = selection[4];
+
+    // Check if Calcium changed from previous state
+    if (calciumIsSelected !== this.calciumPrevState) {
+      // Calcium changed - update Ca-Hardness to match
       parameterSelection?.patchValue({
         ...selection,
-        3: true,
-        4: true
+        4: calciumIsSelected
+      });
+    }
+    // Check if Ca-Hardness changed from previous state
+    else if (hardnessIsSelected !== this.hardnessPrevState) {
+      // Ca-Hardness changed - update Calcium to match
+      parameterSelection?.patchValue({
+        ...selection,
+        3: hardnessIsSelected
       });
     }
 
+    // Update previous states for next time
+    this.calciumPrevState = !!parameterSelection?.value[3];
+    this.hardnessPrevState = !!parameterSelection?.value[4];
+
+    const residualCl2Selected = selection[10]; // ID for Residual Cl₂
+    const chlorineDioxideSelected = selection[11]; // ID for R. Chlorine dioxide
+
+    // If both are selected, disable the most recently selected one
+    if (residualCl2Selected && chlorineDioxideSelected) {
+      console.log(this.lastChangedParam)
+      // Determine which parameter was most recently changed and deselect it
+      if (this.lastChangedParam === 11) {
+        parameterSelection?.patchValue({ ...selection, 11: false });
+      } else {
+        parameterSelection?.patchValue({ ...selection, 10: false });
+
+      }
+
+      // Show a toast notification to explain why one was deselected
+      this.toast.info(
+        this.en === "en" ? "Parameter Conflict" : "تعارض المعايير",
+        this.en === "en"
+          ? "At least one parameter must be included: either Residual Cl₂ or R. Chlorine Dioxide."
+          : "يجب تضمين معيار واحد على الأقل: إما الكلور المتبقي (Cl₂) أو ثاني أكسيد الكلور (R. Chlorine Dioxide)",
+        6000
+      );
+
+    }
+
+
+
     // Clear and rebuild the records FormArray
     this.records.clear();
+
+    // Get the updated selection after our changes
+    const updatedSelection = parameterSelection?.value;
 
     // Add back the same number of records
     currentValues.forEach(storedValues => {
@@ -480,7 +545,7 @@ export class SawqiUiComponent implements OnInit {
         if (control && storedValues[paramId] !== undefined && storedValues[paramId] !== '') {
           // Only restore value if the parameter is still selected
           const paramIdNum = parseInt(paramId);
-          if (paramIdNum === 23 || selection[paramIdNum]) {
+          if (paramIdNum === 23 || updatedSelection[paramIdNum]) {
             control.setValue(storedValues[paramId]);
           }
         }
@@ -559,7 +624,7 @@ export class SawqiUiComponent implements OnInit {
           : "تنسيق Excel غير صالح. الأعمدة المتوقعة: المعلمة ، الوحدة ، القيمة.",
         9000
       );
-      throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
+      // throw new Error("Invalid Excel format. Expected columns: Parameter, Unit, Value.");
     }
 
     // Check header names (case insensitive)
@@ -630,12 +695,106 @@ export class SawqiUiComponent implements OnInit {
     }
 
     // return resultData;
-    this.processData(resultData);
+    this.processData(resultData, jsonData);
+
+  }
+
+  private autoFillFormFromExcel(excelData: any[][]): void {
+    try {
+      // Reset form first
+      // this.resetForm();
+
+      // Skip header row (row 0) and process parameter rows
+      for (let i = 1; i < excelData.length; i++) {
+        const row = excelData[i];
+
+        // If row is null or empty, skip
+        if (!row || !row[0] || row[0] === null) continue;
+
+        const paramName = row[0].toString().trim();
+        const paramValue = row[2]; // Value is in the third column
+
+        // Skip if no value is provided
+        if (paramValue === null || paramValue === undefined || paramValue === '') continue;
+
+        // Find the parameter in our parameter list
+        const param = this.parameters.find(p =>
+          p.name.toLowerCase() === paramName.toLowerCase() ||
+          p.nameAr.toLowerCase() === paramName.toLowerCase()
+        );
+
+        if (param) {
+          // Update parameter selection to checked/true
+          const parameterSelection = this.analysisForm.get('parameterSelection') as FormGroup;
+          parameterSelection.get(param.id.toString())?.setValue(true);
+
+          // If it's R. Chlorine dioxide, make sure to uncheck Residual Cl₂ as they can't both be selected
+          if (param.id === 11) {
+            parameterSelection.get('10')?.setValue(false);
+          } else if (param.id === 10) {
+            parameterSelection.get('11')?.setValue(false);
+          }
+        }
+      }
+
+      // Apply parameter selection changes
+      this.onParameterChange();
+
+      // Now fill in the values for the first record
+      const record = this.records.at(0);
+
+      for (let i = 1; i < excelData.length; i++) {
+        const row = excelData[i];
+
+        // Skip empty rows
+        if (!row || !row[0] || row[0] === null) continue;
+
+        const paramName = row[0].toString().trim();
+        const paramValue = row[2]; // Value is in the third column
+
+        // Skip if no value is provided
+        if (paramValue === null || paramValue === undefined || paramValue === '') continue;
+
+        // Find parameter
+        const param = this.parameters.find(p =>
+          p.name.toLowerCase() === paramName.toLowerCase() ||
+          p.nameAr.toLowerCase() === paramName.toLowerCase()
+        );
+
+        if (param && record) {
+          const control = record.get(param.id.toString());
+          if (control) {
+            // Convert to 2 decimal places if it's a number
+            const formattedValue = typeof paramValue === 'number' ?
+              paramValue.toFixed(2) : paramValue;
+            control.setValue(formattedValue);
+            control.markAsDirty();
+          }
+        }
+      }
+
+      // Update LSI calculation if needed
+      if (this.canSelectLSI() && this.hasAllLSIValues(record)) {
+        const lsiValue = this.getLSIValue(record.value);
+        record.patchValue({ 23: lsiValue }, { emitEvent: false });
+      }
+
+      // Show success message
+    } catch (error) {
+      console.error('Error auto-filling form:', error);
+      this.toast.error(
+        this.language === 'en' ? 'Error' : 'خطأ',
+        this.language === 'en'
+          ? 'Failed to auto-fill form with Excel data'
+          : 'فشل في ملء النموذج تلقائيًا ببيانات Excel',
+        9000
+      );
+    }
   }
 
   // File handling and data processing
   onFileChange(event: any): void {
-    // console.log(event);
+    this.resetForm()
     const file = event;
     const reader = new FileReader();
     reader.onload = (e: any) => {
@@ -657,15 +816,20 @@ export class SawqiUiComponent implements OnInit {
     };
     reader.readAsArrayBuffer(file);
   }
+  onRemoveFile() {
+    console.log("remove file")
+    this.resetForm()
+  }
 
   private getParameterValue(row: any[], lowerCaseHeaders: string[], param: string): number {
-    const index = lowerCaseHeaders.findIndex(h => h.includes(param.toLowerCase()));
+    const index = lowerCaseHeaders.findIndex(h => h.includes(param.toLowerCase()));//Not stable
     return index !== -1 ? parseFloat(row[index + 1]) : NaN;
   }
 
-  private processData(data: any[][]): void {
-    // console.log(data);
+  private processData(data: any[][], jsonData?: any[][]): void {
+    console.log(data);
     try {
+      let lsivalue = 0;
       this.parametersLogic = [];
       //Removing Sl.No
       let headers = data[0].slice(1);
@@ -690,10 +854,10 @@ export class SawqiUiComponent implements OnInit {
       const lowerCaseHeaders = headers.map(header => header?.toLowerCase())
         .filter(header => header !== 'none' && header != null);
 
-      //LSI Eligible check
-      this.hasRequiredParams = requiredParams.every(param =>
-        lowerCaseHeaders.some(header => header.includes(param))
-      );
+      //LSI Eligible check //Moved below after addition of calcium as ca or cah
+      // this.hasRequiredParams = requiredParams.every(param =>
+      //   lowerCaseHeaders.some(header => header.includes(param))//Not stable
+      // );
 
       if (data.length < 2) {
         this.toast.error(
@@ -723,6 +887,39 @@ export class SawqiUiComponent implements OnInit {
         }
       }
 
+      const residualCl2Index = lowerCaseHeaders.findIndex(h => h.includes('residual cl₂') || h.includes('residual cl₂'));
+      const chlorineDioxideIndex = lowerCaseHeaders.findIndex(h => h.includes('r. chlorine dioxide'));
+
+      if (residualCl2Index !== -1 && chlorineDioxideIndex !== -1) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Only one of the two parameters, either Residual Cl₂ or R. Chlorine Dioxide, can be filled or selected."
+            : "يمكن تعبئة أو اختيار أحد المعلمين فقط، إما الكلور المتبقي (Cl₂) أو ثاني أكسيد الكلور (R. Chlorine Dioxide)",
+          9000
+        );
+        throw new Error("Only one of the two parameters, either Residual Cl₂ or R. Chlorine Dioxide, can be filled or selected.");
+        //   // Both parameters exist, so remove R. Chlorine dioxide
+        //   const actualIndex = chlorineDioxideIndex + 1; // Add 1 because lowerCaseHeaders doesn't include the first column (S.No)
+
+        //   // Remove the column from lowerCaseHeaders
+        //   lowerCaseHeaders.splice(chlorineDioxideIndex, 1);
+        //   // Remove the column from all rows in data
+        //   for (let i = 0; i < data.length; i++) {
+        //   data[i].splice(actualIndex, 1);
+        // }
+      }
+      else if (residualCl2Index == -1 && chlorineDioxideIndex == -1) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "At least one parameter between 'Residual Cl₂' and 'R. Chlorine Dioxide' must be included."
+            : "يجب تضمين معلمة واحدة على الأقل بين 'الكلور المتبقي' و 'ثاني أكسيد الكلور'",
+          9000
+        );
+        throw new Error("At least one parameter between 'Residual Cl₂' and 'R. Chlorine Dioxide' must be included.");
+      }
+
       //Adding min, max, weight to the data
       const reorganizedData = [];
       reorganizedData.push(data[0]);
@@ -740,20 +937,132 @@ export class SawqiUiComponent implements OnInit {
       reorganizedData.push(wiRow);
       data = reorganizedData;
 
-      // Apply calcium-hardness sync to automatically calculate missing values
-      this.syncCalciumHardnessInExcelData(data);
+      // Check if calcium or calcium-hardness is present in the headers and handle their relationship
+      const calciumIndex = lowerCaseHeaders.findIndex(h => h.includes('calcium as ca'));
+      const hardnessIndex = lowerCaseHeaders.findIndex(h => h.includes('ca-hardness as caco'));
+      console.log(calciumIndex, hardnessIndex);
+
+      if (calciumIndex !== -1 && hardnessIndex !== -1) {
+        // Verify the relationship for each data row
+        for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+          const calciumValue = Number(data[rowIndex][calciumIndex + 1]);
+          const hardnessValue = Number(data[rowIndex][hardnessIndex + 1]);
+
+          // If both values are present, check if the ratio is approximately 1:2.5
+          if (!isNaN(calciumValue) && !isNaN(hardnessValue)) {
+            const expectedHardness = calciumValue * 2.5;
+
+            if (Math.abs(expectedHardness - hardnessValue) > 0.01) {
+              this.toast.error(
+                this.en === "en" ? "Error" : "خطأ",
+                this.en === "en"
+                  ? "Inconsistent Calcium and Ca-Hardness values. Ca-Hardness should be about 2.5 times the Calcium."
+                  : "قيم الكالسيوم وصلابة الكالسيوم غير متسقة؛ يجب أن تكون صلابة الكالسيوم حوالي 2.5 ضعف الكالسيوم",
+                9000
+              );
+              throw new Error(`Inconsistent values for Calcium and Ca-Hardness`);
+            }
+          }
+        }
+      }
+
+      // Only calcium is present, add calcium-hardness
+      else if (calciumIndex !== -1 && hardnessIndex === -1) {
+        // Add Ca-Hardness column
+        lowerCaseHeaders.push('ca-hardness as caco₃');
+        const newColumnIndex = lowerCaseHeaders.length;
+        data[0][newColumnIndex] = 'Ca-Hardness as CaCO₃';
+        // Set min, max, and weight values for Ca-Hardness
+        const caHardnessParam = this.parameters.find(p => p.id === 4);
+        if (caHardnessParam) {
+          data[1][newColumnIndex] = caHardnessParam.max; // Max
+          data[2][newColumnIndex] = caHardnessParam.min; // Min
+          data[data.length - 1][newColumnIndex] = caHardnessParam.wi; // Weight
+        }
+        // Calculate Ca-Hardness values for each row
+        for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+          const calciumValue = Number(data[rowIndex][calciumIndex + 1]);
+          if (!isNaN(calciumValue)) {
+            data[rowIndex][newColumnIndex] = Number((calciumValue * 2.5).toFixed(2));
+            console.log("Ca-Hardness as CaCO₃ is auto calculated using Calcium as Ca") //Ahmed - Insert info toast here
+          }
+        }
+      }
+
+      // Only calcium-hardness is present, add calcium
+      else if (calciumIndex === -1 && hardnessIndex !== -1) {
+        // Add Calcium column
+        lowerCaseHeaders.push('calcium as ca');
+        const newColumnIndex = lowerCaseHeaders.length;
+        data[0][newColumnIndex] = 'Calcium as Ca';
+        // Set min, max, and weight values for Calcium
+        const calciumParam = this.parameters.find(p => p.id === 3);
+        if (calciumParam) {
+          data[1][newColumnIndex] = calciumParam.max; // Max
+          data[2][newColumnIndex] = calciumParam.min; // Min
+          data[data.length - 1][newColumnIndex] = calciumParam.wi; // Weight
+        }
+
+        // Calculate Calcium values for each row
+        for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
+          const hardnessValue = Number(data[rowIndex][hardnessIndex + 1]);
+          if (!isNaN(hardnessValue)) {
+            data[rowIndex][newColumnIndex] = Number((hardnessValue / 2.5).toFixed(2));
+            console.log("Calcium as Ca is auto calculated using Ca-Hardness as CaCO₃") // Ahmed - Insert info toast here
+          }
+        }
+      }
+
+      else if (calciumIndex == -1 && hardnessIndex == -1) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "At least one of the two parameters must be included: Calcium as Ca or Ca-Hardness as CaCO₃"
+            : "يجب تضمين أحد العنصرين على الأقل: Calcium as Ca أو Ca-Hardness as CaCO₃",
+          9000
+        );
+        throw new Error(`At least one of the two parameters must be included: Calcium as Ca or Ca-Hardness as CaCO₃`);
+      }
+
+      this.hasRequiredParams = requiredParams.every(param =>
+        lowerCaseHeaders.some(header => header.includes(param))//Not stable
+      );
+
+      if (lowerCaseHeaders.length < 18) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Insufficient Input Parameters, Atleast 18 parameters should be Entered/Selected"
+            : "عدد المُدخلات غير كافٍ، يجب إدخال أو اختيار 18 معطى على الأقل",
+          9000
+        )
+      }
+      else if (lowerCaseHeaders.length > 19) {
+        this.toast.error(
+          this.en === "en" ? "Error" : "خطأ",
+          this.en === "en"
+            ? "Excess Input parameter. Maximum 19 parameters can be entered."
+            : "معلمة إدخال زائدة. يمكن إدخال 19 معلمة كحد أقصى.",
+          9000
+        )
+        return
+      }
 
       //LSI Logic
       if (this.hasRequiredParams) {
         //  console.log(lowerCaseHeaders);
-        lowerCaseHeaders.push('lsi');
-        data[0][lowerCaseHeaders.length] = 'LSI';
-        data[1][lowerCaseHeaders.length] = this.LSI_MAX;
-        data[2][lowerCaseHeaders.length] = this.LSI_MIN;
-        data[data.length - 1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
+
+        //** Reason of not using the below lines is due to the change of requirement:
+        // lowerCaseHeaders.push('lsi');
+        // data[0][lowerCaseHeaders.length] = 'LSI';
+        // data[1][lowerCaseHeaders.length] = this.LSI_MAX;
+        // data[2][lowerCaseHeaders.length] = this.LSI_MIN;
+        // data[data.length - 1][lowerCaseHeaders.length] = this.LSI_WEIGHT;
 
         // console.log(data);
+
         // Calculate LSI for each data row
+        // Since we have only 1 row of data mandate, only 1 row will be calculated
         for (let rowIndex = 3; rowIndex < data.length - 1; rowIndex++) {
           const row = data[rowIndex];
           const ph = this.getParameterValue(row, lowerCaseHeaders, 'ph');
@@ -761,39 +1070,22 @@ export class SawqiUiComponent implements OnInit {
           const tds = this.getParameterValue(row, lowerCaseHeaders, 'tds');
           const calcium = this.getParameterValue(row, lowerCaseHeaders, 'calcium');
           const alkalinity = this.getParameterValue(row, lowerCaseHeaders, 'alkalinity');
-          const lsiValue = this.calculateLSI(ph, tds, temp, calcium, alkalinity);
-          if (isNaN(lsiValue)) {
-            throw new Error(`LSI Value leads to infinity in row number ${rowIndex + 1}`);
+          lsivalue = this.calculateLSI(ph, tds, temp, calcium, alkalinity);
+          if (isNaN(lsivalue)) {
+            throw new Error(`LSI Value leads to infinity`);
             return
           }
-          data[rowIndex][lowerCaseHeaders.length] = lsiValue;
+          //LSI Value is not added to the main data array
+          // data[rowIndex][lowerCaseHeaders.length] = lsiValue;
         }
       }
 
-      if (lowerCaseHeaders.length < 6) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "Insufficient Input Parameters, Minimum 6 Parameters needs to be selected"
-            : "معلمات الإدخال غير كافية، يجب تحديد حد أدنى 6 معلمات.",
-          9000
-        )
-      }
-      else if (lowerCaseHeaders.length > 22) {
-        this.toast.error(
-          this.en === "en" ? "Error" : "خطأ",
-          this.en === "en"
-            ? "Excess Input parameter. Maximum 22 parameters can be entered."
-            : "مدخلات زائدة عن الحد. يمكن إدخال حد أقصى 22 معلمة.",
-          9000
-        )
-      }
 
       //Setting up min, max, weight as per the header Name
       for (let colIndex = 1; colIndex < lowerCaseHeaders.length + 1; colIndex++) {
         const headerName = lowerCaseHeaders[colIndex - 1];
         const matchingParam = this.parameters.find(param => {
-          return headerName.toLowerCase().includes(param.name.toLowerCase())
+          return headerName.toLowerCase().trim() === param.name.toLowerCase().trim();
         }
         );
 
@@ -867,11 +1159,28 @@ export class SawqiUiComponent implements OnInit {
               9000
             );
           }
+          //Raise error if certain parameters exceed the max value
+          if (paramName.toLowerCase().includes('bromate') ||
+            paramName.toLowerCase().includes('gross alpha') ||
+            paramName.toLowerCase().includes('gross beta') ||
+            paramName.toLowerCase().includes('toc')) {
+            if (!isNaN(value) && value > maxValue) {
+              this.toast.error(
+                this.en === "en" ? "Error" : "خطأ",
+                this.en === "en"
+                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}.`
+                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue}).`,
+                9000
+
+              );
+              throw new Error(`${paramName} value (${value}) exceeds maximum allowable limit (${maxValue}`);
+            }
+          }
           const isOutsideRange = value > maxValue || value < minValue;
           const result = isOutsideRange ? 0 : 1;
           const vn = result === 1 ? 0 : value > maxValue ? maxValue : minValue;
           if (result === 1) success++;
-          const subCal = result === 1 ? 0 : (value - vn) / vn;
+          const subCal = result === 1 ? 0 : Math.abs((value - vn) / vn);
           preAAD += subCal;
 
           return {
@@ -896,30 +1205,48 @@ export class SawqiUiComponent implements OnInit {
       }
       // console.log(data);
 
-      this.calculateAQI();
+      this.calculateAQI(lsivalue);
     } catch (error) {
       console.error('Error processing data:', error);
       this.parametersLogic = [];
       this.rowLength = 0;
       this.preAAD = 0;
-      this.toast.error(
-        this.en === "en" ? "Error" : "خطأ",
-        (error as Error).message,
-        9000
-      );
+      // this.toast.error(
+      //   this.en === "en" ? "Error" : "خطأ",
+      //   (error as Error).message,
+      //   9000
+      // );
+    }
+    if (jsonData !== undefined) {
+      this.autoFillFormFromExcel(jsonData);
+      this.selctedType = 'parameters';
+
+      if (this.isBrowser) {
+        setTimeout(() => {
+          const specificDiv = document.getElementById('values');
+          if (specificDiv) {
+            specificDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100); // slight delay to ensure DOM update
+      }
+
     }
   }
 
   // AQI Calculation
   A = 0;
   D = 0;
-  calculateAQI() {
+  LSI_Value = 0;
+
+  calculateAQI(lsivalue: number) {
     this.showLogo = true;
     let A = 0;
     let sum = 0;
     let sumwi = 0;
     let D = 0;
     let AAD_wr = 0;
+
+    console.log(this.parametersLogic)
 
     // Calculate total weight
     this.parametersLogic.map(a => {
@@ -942,12 +1269,13 @@ export class SawqiUiComponent implements OnInit {
 
     console.log("A : " + A + " D : " + D)
     console.log("aqi = " + (A - D))
-
+    console.log(lsivalue);
     if (this.isBrowser) {
       setTimeout(() => {
         this.A = A;
         this.D = D;
-        this.chartData = A - D;
+        this.chartData = (A - D);
+        this.LSI_Value = lsivalue;
         if (this.chartData == Infinity || this.chartData == -Infinity) {
           this.toast.error(
             this.en === "en" ? "Error" : "خطأ",
@@ -1061,22 +1389,19 @@ export class SawqiUiComponent implements OnInit {
     this.chartData = null;
     this.parametersLogic = [];
 
+
     // Reset result modal state
     this.showResultModal = false;
 
     // Re-initialize the form with default values
     this.initForm();
+    this.calciumPrevState = true;
+    this.hardnessPrevState = true;
 
     // Reset loading state
     this.showLogo = false;
 
     // Show a success message
-    this.toast.success(
-      this.en === 'en' ? 'Form Reset' : 'إعادة تعيين النموذج',
-      this.en === 'en'
-        ? 'The form has been reset successfully.'
-        : 'تم إعادة تعيين النموذج بنجاح.',
-      3000
-    );
+
   }
 }

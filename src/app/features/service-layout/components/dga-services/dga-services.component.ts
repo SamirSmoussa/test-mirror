@@ -168,6 +168,21 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      this.filterdService.push(
+        {
+          id: '26',
+          serviceTitle: 'Saudi Water Quality Index',
+          serviceTitleAr: 'مؤشر جودة المياه السعودي',
+          serviceDescription:
+            'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+          serviceDescriptionAr:
+            'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/calc.svg',
+          slug: 'request-saudi-water-quality-index',
+        },
+      )
       if (environment.staging) {
         // Active only in staging
         this.filterdService.push(
@@ -179,24 +194,12 @@ export class DgaServicesComponent implements OnInit {
               'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
             serviceDescriptionAr:
               'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-            beneficiariesAr: ['الأفراد'],
-            beneficiaries: ['Individual'],
+            beneficiariesAr: ['الأفراد', 'القطاع الخاص و القطاع العام'],
+            beneficiaries: ['Individual', 'Public sector and private sector'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
-          {
-            id: '26',
-            serviceTitle: 'Saudi Water Quality Index',
-            serviceTitleAr: 'مؤشر جودة المياه السعودي',
-            serviceDescription:
-              'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-            serviceDescriptionAr:
-              'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
-            beneficiariesAr: ['الأفراد'],
-            beneficiaries: ['Individual'],
-            icon: '../../assets/images/dga-icons/calc.svg',
-            slug: 'request-saudi-water-quality-index',
-          },
+
 
           // {
           //   id: '270',
@@ -214,18 +217,39 @@ export class DgaServicesComponent implements OnInit {
         );
       }
       this.filterdService.push(
-        {
-          id: '270',
-          serviceTitle: 'Co-op Training Program',
-          serviceTitleAr: 'برنامج التدريب التعاوني',
-          serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-          beneficiariesAr: ['الأفراد'],
-          beneficiaries: ['Individual'],
-          icon: '../../assets/images/dga-icons/droplet.svg',
-          slug: 'request-coop-training-program',
-        }
+
+        // hide it
+
+
+        // {
+        //   id: '270',
+        //   serviceTitle: 'Co-op Training Program',
+        //   serviceTitleAr: 'برنامج التدريب التعاوني',
+        //   serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+        //   serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+        //   beneficiariesAr: ['الأفراد'],
+        //   beneficiaries: ['Individual'],
+        //   icon: '../../assets/images/dga-icons/droplet.svg',
+        //   slug: 'request-coop-training-program',
+        // }
       )
+
+      this.filterdService.sort((a, b) => {
+        // Check if service has beneficiaries array
+        const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
+        const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+
+        // Sort logic: Individual services first
+        if (hasIndividualA && !hasIndividualB) {
+          return -1; // a comes before b
+        } else if (!hasIndividualA && hasIndividualB) {
+          return 1;  // b comes before a
+        } else {
+          // If both have or don't have Individual, maintain original order
+          return 0;
+        }
+      });
+
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call

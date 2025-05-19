@@ -16,7 +16,8 @@ import { MapService } from '../../_services/map.service';
   standalone: true,
   imports: [CommonModule],
   template:
-    '<div [id]="mapId" class="h-[300px] lg:h-[500px] w-full  shadow-dashboard-card rounded-br rounded-bl ring-1 ring-blue-500 z-0"></div>',
+    // '<div [id]="mapId" class="h-[300px] lg:h-[500px] w-full  shadow-dashboard-card rounded-br rounded-bl ring-1 ring-blue-500 z-0"></div>',
+    '<div [id]="mapId" class="h-[300px] lg:h-[500px] w-full  shadow-dashboard-card rounded-br rounded-bl ring-1 ring-black z-0"></div>',
 })
 export class LeafletMapChooseComponent implements OnInit, AfterViewInit {
   @Input() mapId: string = 'map';

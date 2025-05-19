@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 export interface MenuItem {
   title: string;
   titleEn: string;
@@ -18,6 +19,7 @@ export interface MenuItem {
   }[];
 }
 
+export const cdn = environment.cdnUrl
 export const menuItems: MenuItem[] = [
   {
     title: 'عن الهيئة',
@@ -366,7 +368,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'الهوية البصرية',
             titleEn: 'Visual Identity',
-            url: 'https://swa-cdn.swa.gov.sa/Reports/SWA_Brand_Guideline.pdf',
+            url: cdn + 'Reports/SWA_Brand_Guideline.pdf',
             external: true,
           },
         ],

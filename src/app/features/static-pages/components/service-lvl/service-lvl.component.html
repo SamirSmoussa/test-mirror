@@ -1,0 +1,170 @@
+<!-- header -->
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="true">
+
+
+  <!-- Main -->
+  <div class="mx-auto max-w-[1500px]">
+    <div class="flex flex-col gap-10 " data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+
+      <!-- content -->
+      <!-- اتفاقية مستوى الخدمات -->
+      <div class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{en == 'en' ? 'Service Level Agreement' : 'اتفاقية مستوى الخدمات'}}
+            </h2>
+
+          </div>
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{en == 'en' ? ServiceLevelTitle.en : ServiceLevelTitle.ar}}
+          </p>
+        </div>
+      </div>
+
+      <hr>
+      <!-- الخصوصية وسرية المعلومات -->
+      <div class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{en == 'en' ? 'Privacy and confidentiality of information' : 'الخصوصية وسرية المعلومات'}}
+            </h2>
+
+          </div>
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{en == 'en' ? Privacy.en : Privacy.ar}}
+          </p>
+        </div>
+      </div>
+
+      <hr>
+      <!-- المساعدة والدعم-->
+      <div class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{en == 'en' ? 'Help and support' : 'المساعدة والدعم'}}
+            </h2>
+
+          </div>
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{en == 'en' ? Support.en : Support.ar}} <a [routerLink]="['/communication-channels']"
+              class="link-DGA font-normal mt-1 hover:underline">{{en == 'en' ? 'link' : 'الرابط'}}</a>
+          </p>
+        </div>
+      </div>
+
+      <hr>
+      <!-- مستوى تقديم الخدمات الالكترونية-->
+      <div class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{en == 'en' ? 'Levels of E-Services' : 'مستوى تقديم الخدمات الالكترونية'}}
+            </h2>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- Mobile-Responsive Table -->
+
+      <div>
+        <!-- Desktop View (hidden on small screens) -->
+        <div class="hidden sm:block w-full">
+          <div class="mx-auto" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+            <div class="overflow-x-auto no-scrollbar">
+              <div class="overflow-auto border border-[#D2D6DB] rounded-xl shadow-sm">
+                <table class="w-full text-nowrap overflow-hidden table-fixed md:table-auto">
+                  <!-- Table Header -->
+                  <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
+                    <tr class="text-md font-bold">
+                      <th class="text-start border-l border-[#D2D6DB] px-3 py-3 sm:px-4 w-2/5 md:w-auto">
+                        {{ en == "en" ? "Main Service" : "الخدمة الرئيسية" }}
+                      </th>
+                      <th class="text-start border-l border-[#D2D6DB] px-3 py-3 sm:px-4 w-1/4 md:w-auto">
+                        {{ en == "en" ? "Expected Time" : "وقت التنفيذ" }}
+                      </th>
+                      <th class="text-start px-3 py-3 sm:px-4 w-1/4 md:w-auto">
+                        {{ en == "en" ? "Service Availability" : "توافر الخدمة" }}
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <!-- Table Body -->
+                  <tbody>
+                    <tr *ngFor="let service of services; let i = index; let even = even"
+                      class="dga-text-title-desc hover:bg-gray-50 transition-colors {{ even ? 'bg-gray-50/30' : '' }}">
+                      <td class="text-wrap px-3 py-3 sm:px-4 align-top border-t border-[#D2D6DB]">
+                        {{ en == "en" ? service.mainService.en : service.mainService.ar }}
+                      </td>
+                      <td class="px-3 py-3 sm:px-4 align-top border-t border-[#D2D6DB]">
+                        {{ en == "en" ? service.expectedTime.en : service.expectedTime.ar }}
+                      </td>
+                      <td class="px-3 py-3 sm:px-4 align-top border-t border-[#D2D6DB]">
+                        {{ en == "en" ? service.serviceAvailability.en : service.serviceAvailability.ar }}
+                      </td>
+                    </tr>
+                    <!-- Empty state row -->
+                    <tr *ngIf="services.length === 0">
+                      <td colspan="3" class="text-center py-10 text-gray-500">
+                        {{ en == "en" ? "No services available" : "لا توجد خدمات متاحة" }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile View (card-based layout for small screens) -->
+        <div class="sm:hidden w-full">
+          <div class="mx-auto" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+            <div *ngIf="services.length === 0" class="text-center py-10 text-gray-500">
+              {{ en == "en" ? "No services available" : "لا توجد خدمات متاحة" }}
+            </div>
+
+            <div *ngFor="let service of services; let i = index; let even = even"
+              class="mb-4 border border-[#D2D6DB] rounded-lg shadow-sm {{ even ? 'bg-gray-50/30' : 'bg-white' }}">
+              <div class="p-4">
+                <!-- Service Name Header -->
+                <div class="font-bold text-lg mb-3 pb-2 border-b border-[#D2D6DB]">
+                  {{ en == "en" ? service.mainService.en : service.mainService.ar }}
+                </div>
+
+                <!-- Service Details -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Expected Time" : "وقت التنفيذ" }}:
+                  </div>
+                  <div>
+                    {{ en == "en" ? service.expectedTime.en : service.expectedTime.ar }}
+                  </div>
+
+                  <div class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Availability" : "توافر الخدمة" }}:
+                  </div>
+                  <div>
+                    {{ en == "en" ? service.serviceAvailability.en : service.serviceAvailability.ar }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</app-dga-page-container>

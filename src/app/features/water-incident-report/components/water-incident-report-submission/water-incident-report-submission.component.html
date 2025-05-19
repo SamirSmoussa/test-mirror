@@ -1,3 +1,5 @@
+<!-- water-incident-report-submission.component.html -->
+
 <!-- Loading Overlay -->
 <div *ngIf="showLogo">
   <app-dga-loader></app-dga-loader>
@@ -73,7 +75,7 @@
     </form>
   </section>
 
-  <!-- Report Status Section (when report exists) -->
+  <!-- Report Status Section (when report exists.) -->
   <section *ngIf="report" class="py-4 bg-gray-50 rounded-lg shadow-md mb-6">
     <div class="flex items-center justify-start gap-2 px-4">
       <p class="font-semibold text-gray-700">
@@ -113,11 +115,11 @@
       class="flex items-center justify-start gap-2 px-4 mt-2"
     >
       <p class="font-semibold text-gray-700">
-        {{ en === "en" ? "Incident Type" : "نوع الحادث" }}
+        {{ en === "en" ? "Incident Type" : "نوع البلاغ" }}
       </p>
       <span class="text-gray-500">:</span>
       <p class="text-lg font-medium text-gray-800">
-        <!-- {{ en === "en" ?  incidentTypes.find(t => t.value === report.incidentTypeCode)?.label :   incidentTypes.find(t => t.value === report.incidentTypeCode)?.label }} -->
+        <!-- {{ incidentTypes.find(t => t.value === report.incidentTypeCode)?.label || report.incidentTypeCode }} -->
       </p>
     </div>
 
@@ -193,136 +195,160 @@
         <!-- Location Information Section -->
         <div class="mb-6">
           <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
-            {{ en === "en" ? "Incident Location" : "موقع الحادث" }}
+            {{ en === "en" ? "Incident Location" : "موقع البلاغ" }}
           </h3>
 
           <div class="mt-4">
-            @if(!isInquiry){
-            <!-- Automatic Location Collection Component with auto-collect enabled -->
-            <app-auto-location
-              [locationData]="locationData"
-              [autoCollect]="true"
-              (locationCollectedChange)="onAutoLocationCollectedChange($event)"
-              (locationDataChange)="onAutoLocationChange($event)"
-            ></app-auto-location>
-
-            <!-- Address Details Component -->
-            <app-address-details
-              [isEditable]="true"
-              [localizedAddress]="localizedAddress"
-              [locationDescription]="form.get('locationDescription')?.value"
-              (locationDescriptionChange)="getLocationDescription($event)"
-            >
-            </app-address-details>
-            } @else {
-            <!-- Display Map for Inquiry Results -->
-            @if(report && report.incidentAddress){
-            <div class="flex flex-row gap-3 items-center justify-between my-2">
-              <label
-                class="text-[13px] font-normal leading-[15px] text-[#2F2B3DE5] mb-2 mt-2 flex items-center"
-              >
-                {{ en == "en" ? "Location" : "الموقع" }}
-                <span class="text-error-main opacity-50 ps-1">*</span>
-              </label>
-
-              <!-- Google Maps Link -->
-              <a
-                [href]="
-                  'https://www.google.com/maps?q=' +
-                  report.incidentAddress.latitude +
-                  ',' +
-                  report.incidentAddress.longitude
+            <!-- For Report Submission -->
+            <ng-container *ngIf="!isInquiry">
+              <!-- Auto Location Component -->
+              <app-auto-location
+                [locationData]="locationData"
+                [autoCollect]="true"
+                (locationCollectedChange)="
+                  onAutoLocationCollectedChange($event)
                 "
-                target="_blank"
-                class="flex items-center px-2 py-1 text-black bg-[#dbefff] hover:bg-black hover:text-white rounded-lg shadow-sm transition-all duration-300"
-                title="Open Google Maps"
-              >
-                <!-- Map Icon -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 48 48"
-                  width="35px"
-                  height="35px"
-                >
-                  <path
-                    fill="#48b564"
-                    d="M35.76,26.36h0.01c0,0-3.77,5.53-6.94,9.64c-2.74,3.55-3.54,6.59-3.77,8.06	C24.97,44.6,24.53,45,24,45s-0.97-0.4-1.06-0.94c-0.23-1.47-1.03-4.51-3.77-8.06c-0.42-0.55-0.85-1.12-1.28-1.7L28.24,22l8.33-9.88	C37.49,14.05,38,16.21,38,18.5C38,21.4,37.17,24.09,35.76,26.36z"
-                  />
-                  <path
-                    fill="#fcc60e"
-                    d="M28.24,22L17.89,34.3c-2.82-3.78-5.66-7.94-5.66-7.94h0.01c-0.3-0.48-0.57-0.97-0.8-1.48L19.76,15	c-0.79,0.95-1.26,2.17-1.26,3.5c0,3.04,2.46,5.5,5.5,5.5C25.71,24,27.24,23.22,28.24,22z"
-                  />
-                  <path
-                    fill="#2c85eb"
-                    d="M28.4,4.74l-8.57,10.18L13.27,9.2C15.83,6.02,19.69,4,24,4C25.54,4,27.02,4.26,28.4,4.74z"
-                  />
-                  <path
-                    fill="#ed5748"
-                    d="M19.83,14.92L19.76,15l-8.32,9.88C10.52,22.95,10,20.79,10,18.5c0-3.54,1.23-6.79,3.27-9.3	L19.83,14.92z"
-                  />
-                  <path
-                    fill="#5695f6"
-                    d="M28.24,22c0.79-0.95,1.26-2.17,1.26-3.5c0-3.04-2.46-5.5-5.5-5.5c-1.71,0-3.24,0.78-4.24,2L28.4,4.74	c3.59,1.22,6.53,3.91,8.17,7.38L28.24,22z"
-                  />
-                </svg>
+                (locationDataChange)="onAutoLocationChange($event)"
+              ></app-auto-location>
 
-                <!-- Button Text -->
-                <span class="ml-2">
-                  {{ en == "en" ? "Open In Google Maps" : "فتح في خرائط جوجل" }}
-                </span>
-              </a>
-            </div>
-
-            <!-- Map Component -->
-            <div class="px-[1.3px]">
-              <app-leaflet-map
-                [mapData]="mapData"
-                [center]="center"
-                [zoom]="zoom"
-                [popupTemplate]="popupTemplate"
-                [iconSelector]="iconSelector"
-                [isDraggable]="isDraggable"
-                [mapClass]="
-                  'h-[250px] w-full shadow-dashboard-card rounded-br rounded-bl ring-1 ring-blue-500 z-0'
-                "
-                mapId="water-incident-map"
-              >
-              </app-leaflet-map>
-            </div>
-
-            <!-- Address Details -->
-            <div class="my-3">
+              <!-- Address Details Component -->
               <app-address-details
+                [isEditable]="true"
                 [localizedAddress]="localizedAddress"
-                [locationDescription]="
-                  report.incidentAddress.locationDescription || ''
-                "
+                [locationDescription]="form.get('locationDescription')?.value"
+                (locationDescriptionChange)="getLocationDescription($event)"
               >
               </app-address-details>
-            </div>
-            } }
+            </ng-container>
+
+            <!-- For Inquiry Results -->
+            <ng-container *ngIf="isInquiry && report && report.incidentAddress">
+              <div
+                class="flex flex-row gap-3 items-center justify-between my-2"
+              >
+                <label
+                  class="text-sm font-normal leading-tight text-gray-700 mb-2 mt-2 flex items-center"
+                >
+                  {{ en == "en" ? "Location" : "الموقع" }}
+                  <span class="text-red-500 ms-1">*</span>
+                </label>
+
+                <!-- Google Maps Link -->
+                <a
+                  [href]="
+                    'https://www.google.com/maps?q=' +
+                    report.incidentAddress.latitude +
+                    ',' +
+                    report.incidentAddress.longitude
+                  "
+                  target="_blank"
+                  class="flex items-center px-2 py-1 text-black bg-blue-100 hover:bg-blue-600 hover:text-white rounded-lg shadow-sm transition-all duration-300"
+                  title="Open Google Maps"
+                >
+                  <!-- Map Icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5 me-1"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    />
+                  </svg>
+
+                  <!-- Button Text -->
+                  <span class="ms-1 text-sm font-medium">
+                    {{
+                      en == "en" ? "Open In Google Maps" : "فتح في خرائط جوجل"
+                    }}
+                  </span>
+                </a>
+              </div>
+
+              <!-- Map Component -->
+              <div class="p-1">
+                <app-leaflet-map
+                  [mapData]="mapData"
+                  [center]="center"
+                  [zoom]="zoom"
+                  [popupTemplate]="popupTemplate"
+                  [iconSelector]="iconSelector"
+                  [isDraggable]="isDraggable"
+                  [mapClass]="
+                    'h-60 w-full shadow-md rounded-md ring-1 ring-blue-500 z-0'
+                  "
+                  mapId="water-incident-map"
+                >
+                </app-leaflet-map>
+              </div>
+
+              <!-- Address Details -->
+              <div class="my-3">
+                <app-address-details
+                  [localizedAddress]="localizedAddress"
+                  [locationDescription]="
+                    report.incidentAddress.locationDescription || ''
+                  "
+                >
+                </app-address-details>
+              </div>
+            </ng-container>
           </div>
         </div>
 
         <!-- Incident Details Section -->
         <div class="mb-6">
           <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
-            {{ en === "en" ? "Incident Details" : "تفاصيل الحادث" }}
+            {{ en === "en" ? "Incident Details" : "تفاصيل البلاغ" }}
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
             <!-- Incident Type Dropdown -->
-            <app-dropdown-input
-              formControlName="incidentTypeCode"
-              [label]="en == 'en' ? 'Incident Type' : 'نوع الحادث'"
-              [options]="incidentTypes"
-              [placeholder]="
-                en == 'en' ? 'Select Incident Type' : 'اختر نوع الحادث'
+            <div
+              [class.pointer-events-none]="
+                isIncidentTypeLocked || isProcessingImage || isInquiry
               "
-              [isRequired]="true"
-              [isDisabled]="isInquiry"
+              [class.opacity-70]="isIncidentTypeLocked || isProcessingImage"
             >
-            </app-dropdown-input>
+              <app-dropdown-input
+                formControlName="incidentTypeCode"
+                [label]="en == 'en' ? 'Incident Type' : 'نوع البلاغ'"
+                [options]="incidentTypes"
+                [placeholder]="
+                  en == 'en' ? 'Select Incident Type' : 'اختر نوع البلاغ'
+                "
+                [isRequired]="true"
+                [isDisabled]="isInquiry"
+              >
+              </app-dropdown-input>
+            </div>
+
+            <!-- Processing hint message -->
+            <div
+              *ngIf="isProcessingImage"
+              class="mt-2 text-sm text-amber-600 flex items-center p-2 bg-amber-50 rounded-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 me-2 flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span>{{
+                en === "en"
+                  ? "Incident type cannot be changed while analyzing image."
+                  : "لا يمكن تغيير نوع البلاغ أثناء تحليل الصورة."
+              }}</span>
+            </div>
 
             <!-- Comments/Description Field -->
             <app-text-input-modern-2
@@ -333,7 +359,7 @@
               [placeholder]="
                 en == 'en'
                   ? 'Provide any additional details about the incident...'
-                  : 'أضف أي تفاصيل إضافية عن الحادث...'
+                  : 'أضف أي تفاصيل إضافية عن البلاغ...'
               "
               [description]="
                 isInquiry
@@ -353,26 +379,20 @@
             >
             </app-text-input-modern-2>
 
-            <!-- Images Upload -->
+            <!-- AI Images Upload (only for non-inquiry mode) -->
             <ng-container *ngIf="!isInquiry">
-              <!-- <app-file-dropzone
+              <app-ai-camera-capture
                 [control]="$any(form.get('images'))"
-                [label]="en == 'en' ? 'Incident Images' : 'صور الحادث'"
-                [maxFileSize]="5 * 1024 * 1024"
-                [allowedExtensions]="['jpg', 'jpeg', 'png', 'HEIC']"
-                [description]="
-                  en == 'en'
-                    ? 'Upload 1-3 images of the incident. Max 5MB per image.'
-                    : 'قم بتحميل 1-3 صور للحادث. بحد أقصى 5 ميجابايت لكل صورة.'
-                "
-                [isRequired]="true"
-              >
-              </app-file-dropzone> -->
-              <app-camera-capture
-                [control]="$any(form.get('images'))"
-                label="Incident Photo"
-                (fileCaptured)="onImagesChanged([$event])"
-              ></app-camera-capture>
+                [label]="en == 'en' ? 'Incident Photos' : 'صور البلاغ'"
+                [maxImages]="3"
+                [required]="true"
+                [incidentTypeCode]="form.get('incidentTypeCode')?.value"
+                [nationalId]="form.get('identityNumber')?.value"
+                [longitude]="form.get('longitude')?.value"
+                [latitude]="form.get('latitude')?.value"
+                (fileCaptured)="onImagesChanged($event)"
+                (transactionIdReceived)="onTransactionIdReceived($event)"
+              ></app-ai-camera-capture>
             </ng-container>
           </div>
         </div>
@@ -409,13 +429,13 @@
                 (!locationData && !locationCollected) ||
                 isSending
               "
-              class="text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] py-2 px-6 rounded-md mt-4 disabled:bg-gray-300 disabled:text-gray-500 transition-colors duration-300"
+              class="text-white bg-blue-600 hover:bg-blue-700 py-2 px-6 rounded-md mt-4 disabled:bg-gray-300 disabled:text-gray-500 transition-colors duration-300"
             >
               {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
             </button>
-          </div></ng-container
-        >
-      </form></ng-container
-    >
-  </section></app-dga-page-container
->
+          </div>
+        </ng-container>
+      </form>
+    </ng-container>
+  </section>
+</app-dga-page-container>
