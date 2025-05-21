@@ -133,7 +133,7 @@
 
 
     <div
-      *ngIf="service.category !== 'License' && service.id.toString() !== '22' && service.id.toString() !== '23' && service.id.toString() !== '24'">
+      *ngIf="service.category !== 'License' && service?.id?.toString() !== '22' && service?.id?.toString() !== '23' && service?.id?.toString() !== '24'">
 
       <div class="max-w-5xl mx-auto py-1">
 
@@ -192,7 +192,7 @@
 
 
     <div
-      *ngIf="service.category !== 'License' && (service.id.toString() == '22' || service.id.toString() == '23' || service.id.toString() == '24')">
+      *ngIf="service.category !== 'License' && (service?.id?.toString() == '22' || service?.id?.toString() == '23' || service?.id?.toString() == '24')">
 
       <div class="max-w-5xl mx-auto py-1">
 
