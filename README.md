@@ -1,5 +1,3 @@
-I'll add more detail to the Design Pattern section in your guidelines. Here's an expanded version focusing on design patterns used in the project:
-
 # SWA External Website Project
 
 This project is hosted on **Alibaba Cloud (ECS)** and requires the following prerequisites and setup to run successfully.
