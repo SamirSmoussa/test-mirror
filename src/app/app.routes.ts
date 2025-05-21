@@ -268,8 +268,9 @@ export const routes: Routes = [
   // --------------------------------------------------------------------------------------------------------------
 
   // events routes
-  { path: 'event/:id', component: DgaEventPageComponent },
-  { path: ':community/registration', component: DgaEventFormComponent },
+  // { path: 'event/:id', component: DgaEventPageComponent },
+  // { path: 'event/:community/registration', component: DgaEventFormComponent },
+
 
   // co-op transaction
   // {
