@@ -18,6 +18,7 @@ import { SkeletonComponent } from "../../../../../_shared/dga-components/skeleto
 import { EServicesService } from "../../../../../core/services/EServices.service";
 import { UrlService } from "../../../../../core/services/url.service";
 import { environment } from '../../../../../../environments/environment';
+import { finalize } from "rxjs";
 
 @Component({
   selector: 'app-dga-service-detail',
@@ -183,21 +184,23 @@ export class DgaServiceDetailComponent implements OnInit {
     if (this.isBrowser) {
       this.checkScreenSize(window.innerWidth);
     }
+
   }
+
 
   ngOnInit() {
     // if (this.isBrowser) {
     this.updatePreviousRoutes();
-
     this.route.paramMap.subscribe((params) => {
+      this.showLogo = true;
       const slug = params.get('slug');
       this.loadInitialData(slug);
+      this.loadInitialDataLicense();
+
+
+
+
     });
-    this.loadInitialDataLicense();
-    setTimeout(() => {
-      this.showLogo = false;
-    }, 2000);
-    // }
   }
 
   private updatePreviousRoutes() {
@@ -221,21 +224,57 @@ export class DgaServiceDetailComponent implements OnInit {
   ngAfterContentInit() { }
 
   ngOnDestroy() { }
+
+  checkRoute() {
+    let checker: any = null
+    checker = this.filterdService.find((item: any) => item.slug == this.service.slug);
+    if (checker === undefined) {
+      this.router.navigateByUrl('/404', { skipLocationChange: false });
+      return
+    }
+    this.showLogo = false;
+
+  }
+
+  filterdService: any
+  loadAllServices(): void {
+    this.eService.loadAllServices().pipe(
+      finalize(() => {
+        this.checkRoute();
+      })
+    ).subscribe({
+      next: (data: any) => {
+        this.filterdService = data;
+      },
+      error: (err) => {
+        console.error("Error loading services:", err);
+      },
+      complete: () => {
+        // The finalize operator ensures checkRoute is called even in case of error
+      }
+    });
+  }
+
+
+
   loadInitialData(slug: string | null) {
     if (slug && slug !== 'null') {
       this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
         this.updateServiceData(data);
+        this.loadAllServices();
+
       });
     } else {
       this.eService.getEservice().subscribe((data: any) => {
         this.updateServiceData(data[0]);
+        this.loadAllServices();
+
       });
     }
   }
 
   loadInitialDataLicense() {
     this.eService.getEservice().subscribe((data: any) => {
-      // console.log(data);
       this.serviceData = data;
       this.filterServiceData();
       // this.makeRealHttpCall(); // Make the fake HTTP call
@@ -244,7 +283,6 @@ export class DgaServiceDetailComponent implements OnInit {
 
   updateServiceData(data: any) {
     this.service = data;
-    console.log(this.service);
     if (this.service.steps != null || this.service.steps != undefined) {
 
       this.stepsLicense = this.service.steps;
@@ -254,8 +292,6 @@ export class DgaServiceDetailComponent implements OnInit {
     else {
       this.stepsLicense = this.stepsLicense;
     }
-    // console.log(this.service.category);
-    // console.log(this.service);
     this.service.serviceLink = this.transformServiceLink(
       this.service.serviceLink
     );
@@ -269,6 +305,7 @@ export class DgaServiceDetailComponent implements OnInit {
       ar: `${this.service.serviceTitleAr}`,
     };
     this.setMetaTags();
+
   }
 
   onCategoryChange(event: any) {
