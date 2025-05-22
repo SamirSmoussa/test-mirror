@@ -192,7 +192,6 @@ export class DgaServiceDetailComponent implements OnInit {
     // if (this.isBrowser) {
     this.updatePreviousRoutes();
     this.route.paramMap.subscribe((params) => {
-      this.showLogo = true;
       const slug = params.get('slug');
       this.loadInitialData(slug);
       this.loadInitialDataLicense();
@@ -223,33 +222,38 @@ export class DgaServiceDetailComponent implements OnInit {
 
   ngAfterContentInit() { }
 
-  ngOnDestroy() { }
+  ngOnDestroy() {
+
+  }
+
+  checker: any = null
 
   checkRoute() {
-    let checker: any = null
-    checker = this.filterdService.find((item: any) => item.slug == this.service.slug);
-    if (checker === undefined) {
+    console.log("checker", this.checker);
+    if (this.checker === undefined) {
       this.router.navigateByUrl('/404', { skipLocationChange: false });
       return
     }
     this.showLogo = false;
 
+
   }
 
   filterdService: any
   loadAllServices(): void {
-    this.eService.loadAllServices().pipe(
-      finalize(() => {
-        this.checkRoute();
-      })
-    ).subscribe({
+    this.eService.loadAllServices().subscribe({
       next: (data: any) => {
         this.filterdService = data;
+        this.checker = this.filterdService.find((item: any) => item.slug == this.service.slug);
+
       },
       error: (err) => {
         console.error("Error loading services:", err);
       },
       complete: () => {
+        this.checkRoute();
+
+
         // The finalize operator ensures checkRoute is called even in case of error
       }
     });
@@ -258,12 +262,16 @@ export class DgaServiceDetailComponent implements OnInit {
 
 
   loadInitialData(slug: string | null) {
-    if (slug && slug !== 'null') {
+    if (slug && slug !== null) {
       this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
+
         this.updateServiceData(data);
         this.loadAllServices();
 
-      });
+      },
+        (error: any) => {
+          this.router.navigate(['/404']);
+        });
     } else {
       this.eService.getEservice().subscribe((data: any) => {
         this.updateServiceData(data[0]);
