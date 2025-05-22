@@ -1165,17 +1165,46 @@ export class SawqiUiComponent implements OnInit {
             paramName.toLowerCase().includes('gross beta') ||
             paramName.toLowerCase().includes('toc')) {
             if (!isNaN(value) && value > maxValue) {
-              this.toast.error(
-                this.en === "en" ? "Error" : "خطأ",
-                this.en === "en"
-                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}.`
-                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue}).`,
-                9000
+              console.log(paramName)
+              if (paramName.toLowerCase() == 'bromate') {
+                this.toast.error(
+                  this.en === "en" ? "Warning" : "تحذير",
+                  this.en === "en"
+                    ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}.`
+                    : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue}).`,
+                  9000
 
-              );
+                );
+              }
+              if (paramName.toLowerCase() === 'toc') {
+                const title = this.en === "en" ? "Warning" : "تحذير";
+                const message = this.en === "en"
+                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}. Please conduct tests for organic compounds in accordance with the approved specifications for non-bottled drinking water.`
+                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue})، يرجى إجراء التحاليل الخاصة بالمواد العضوية والمعتمدة في مواصفات مياه الشرب غير المعبأة.`;
+
+                this.toast.error(title, message, 9000);
+              }
+              if (paramName.toLowerCase() === 'gross beta (β)') {
+                const title = this.en === "en" ? "Warning" : "تحذير";
+                const message = this.en === "en"
+                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}. Please conduct tests for radioactive isotopes in accordance with the approved specifications for non-bottled drinking water.`
+                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue})، الرجاء إجراء التحاليل الخاصة بالنظائر المشعة والمعتمدة في مواصفات مياه الشرب غير المعبأة.`;
+
+                this.toast.error(title, message, 9000);
+              }
+              if (paramName.toLowerCase() === 'gross alpha (α)') {
+                const title = this.en === "en" ? "Warning" : "تحذير";
+                const message = this.en === "en"
+                  ? `${paramName} value (${value}) exceeds the allowed maximum of ${maxValue}. Please conduct tests for radioactive isotopes in accordance with the approved specifications for non-bottled drinking water.`
+                  : `قيمة ${paramName} (${value}) تتجاوز الحد الأقصى المسموح به (${maxValue})، الرجاء إجراء التحاليل الخاصة بالنظائر المشعة والمعتمدة في مواصفات مياه الشرب غير المعبأة.`;
+
+                this.toast.error(title, message, 9000);
+              }
               throw new Error(`${paramName} value (${value}) exceeds maximum allowable limit (${maxValue}`);
             }
           }
+
+
           const isOutsideRange = value > maxValue || value < minValue;
           const result = isOutsideRange ? 0 : 1;
           const vn = result === 1 ? 0 : value > maxValue ? maxValue : minValue;
