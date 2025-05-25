@@ -65,10 +65,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
                 <!-- Related Authority (NWC) -->
                 <app-dropdown-input formControlName="relatedAuthorityName"
-                    [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'"
+                    [label]="en == 'en' ? 'Service Provider' : 'مقدم الخدمة'"
                     [options]="[{value: '1', label: en == 'en' ? 'National Water Company' : 'شركة المياه الوطنية'}]"
-                    [placeholder]="en == 'en' ? 'Select related authority' : 'اختر الجهة ذات الصلة'"
-                    [isRequired]="true">
+                    [placeholder]="en == 'en' ? 'Select service provider' : 'اختر مقدم الخدمة'" [isRequired]="true">
                 </app-dropdown-input>
 
                 <!-- Complaint Number -->
@@ -80,14 +79,23 @@
                     (input)="onNumberInputChange($event, 'relatedAuthorityComplaintNumber')">
                 </app-text-input-modern-2>
 
+                <!-- Account ID -->
+                <app-text-input-modern-2 [formControl]="$any(form.get('relatedAuthorityAccountId'))"
+                    [label]="en == 'en' ? 'Service Provider Account ID' : 'رقم الحساب لدى مقدم الخدمة'"
+                    [placeholder]="en == 'en' ? 'Enter Service Provider Account ID' : 'أدخل رقم الحساب لدى مقدم الخدمة'"
+                    [isRequired]="true" [minLength]="1" [maxLength]="15" [isNumericOnly]="true"
+                    (input)="onNumberInputChange($event, 'relatedAuthorityAccountId', 1, 15)"
+                    [customErrorMsg]="en === 'en' ? 'Please enter a valid ID number' : 'يرجى إدخال رقم صحيح'">
+                </app-text-input-modern-2>
+
                 <!-- Info message for NWC -->
                 <div class="lg:col-span-2 mt-2 p-4 bg-[#f0f8ff] border-b-2 border-[#71a8f5] transition-colors">
                     <div class="flex items-center gap-2 text-[#225dd4]">
                         <i class="fas fa-info-circle"></i>
                         <p class="text-sm">
                             {{ en === 'en'
-                            ? 'If you don\'t have a reference number for your complaint, please visit the National Water
-                            Company\'s e-branch '
+                            ? 'If you don\'t have a reference number for your complaint,'+
+                            'please visit the National Water Company\'s e-branch '
                             : 'في حال عدم وجود رقم مرجعي للشكوى، يرجى التوجه إلى الفرع الإلكتروني للمياه الوطنية '
                             }}
                             <a href="https://ebranch.nwc.com.sa" target="_blank"

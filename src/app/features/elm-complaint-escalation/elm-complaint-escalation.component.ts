@@ -132,6 +132,7 @@ export class ElmComplaintEscalationComponent implements OnInit {
       // Complaint Information
       relatedAuthorityName: [1, Validators.required], // Default to NWC (1)
       relatedAuthorityComplaintNumber: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
+      relatedAuthorityAccountId: ['', Validators.required],
       description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(2000)]],
 
       // Classification
@@ -373,37 +374,9 @@ export class ElmComplaintEscalationComponent implements OnInit {
       // Format mobile number
       formValues.beneficiaryMobileNumber = this.elmService.formatMobileNumber(formValues.beneficiaryMobileNumber);
 
-      // Check if complaint already exists
-      this.elmService.checkComplaintExists(formValues.relatedAuthorityComplaintNumber)
-        .pipe(
-          finalize(() => {
-            // Only hide loader if we're not proceeding
-          })
-        )
-        .subscribe({
-          next: (exists) => {
-            if (exists) {
-              this.showLoader = false;
-              this.isSubmitting = false;
-              this.sweetAlertService.warning(
-                this.en === 'en' ? 'Duplicate Complaint' : 'شكوى مكررة',
-                this.en === 'en'
-                  ? `A Complaint with number #${formValues.relatedAuthorityComplaintNumber} has already been escalated.`
-                  : `تم تصعيد شكوى رقم ${formValues.relatedAuthorityComplaintNumber}# مسبقاً.`,
-                this.en === 'en' ? 'OK' : 'موافق'
-              );
-              return;
-            }
+      // Proceed with Nafath authentication
+      this.proceedWithNafathAuthentication(formValues);
 
-            // Proceed with Nafath authentication
-            this.proceedWithNafathAuthentication(formValues);
-          },
-          error: (error) => {
-            this.showLoader = false;
-            this.isSubmitting = false;
-            this.handleError(error);
-          }
-        });
     } catch (error: any) {
       this.showLoader = false;
       this.isSubmitting = false;

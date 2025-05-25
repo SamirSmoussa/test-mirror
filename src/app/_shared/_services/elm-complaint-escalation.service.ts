@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { ComplaintStatus } from '../_models/IEscalations.interface';
 
 export interface ELMComplaintEscalationRequest {
   // Beneficiary Information
@@ -16,6 +17,7 @@ export interface ELMComplaintEscalationRequest {
   // Complaint Information
   relatedAuthorityName: number;
   relatedAuthorityComplaintNumber: string;
+  relatedAuthorityAccountId: number;
   description: string;
 
   // Classification
@@ -74,6 +76,39 @@ export interface City {
 })
 export class ElmComplaintEscalationService {
   private apiUrl = environment.apiUrl + '/api/ELM_CRM_ComplaintEscalation';
+
+  status: any[] = [
+    {
+      id: ComplaintStatus.New,
+      title: { en: 'New', ar: 'جديد' },
+      class: 'new',
+    },
+    {
+      id: ComplaintStatus.UnderReview,
+      title: { en: 'In Progress', ar: 'قيد المراجعة' },
+      class: 'under-review',
+    },
+    {
+      id: ComplaintStatus.Accepted,
+      title: { en: 'Accepted', ar: 'مقبول' },
+      class: 'accepted',
+    },
+    {
+      id: ComplaintStatus.Rejected,
+      title: { en: 'Rejected', ar: 'مرفوض' },
+      class: 'rejected',
+    },
+    {
+      id: ComplaintStatus.Processed,
+      title: { en: 'Resolved', ar: 'تمت المعالجة' },
+      class: 'processed',
+    },
+    {
+      id: ComplaintStatus.Completed,
+      title: { en: 'Completed', ar: 'مكتمل' },
+      class: 'completed',
+    }
+  ];
 
   // Classification options for dropdowns
   invoicingTypes: any[] = [
@@ -302,26 +337,17 @@ export class ElmComplaintEscalationService {
 
   // Submit complaint escalation
   escalateComplaint(request: ELMComplaintEscalationRequest): Observable<ELMComplaintEscalationResponse> {
-    // Log the request object to console for debugging as formatted JSON
-    console.log('Complaint Escalation Request:', JSON.stringify(request, null, 2));
-
     const formData = this.createFormData(request);
-
-    // Log FormData entries for debugging
-    console.log('FormData entries:');
-    formData.forEach((value, key) => {
-      console.log(`${key}: ${value instanceof File ? value.name : value}`);
-    });
-
     return this.http.post<ELMComplaintEscalationResponse>(this.apiUrl, formData)
       .pipe(
         catchError(this.handleError)
       );
   }
 
-  // Check if complaint exists (to prevent duplicates)
-  checkComplaintExists(complaintNumber: string): Observable<boolean> {
-    return this.http.get<boolean>(`${environment.apiUrl}/api/complaints/exists/${complaintNumber}`);
+  getByIdAndPhone(phone: string, nid: string): Observable<any> {
+    return this.http.get<any>(
+      `${this.apiUrl}/user-complaints?mobile=${phone}&nid=${nid}`
+    );
   }
 
   // Convert request to FormData for file upload

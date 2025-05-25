@@ -63,6 +63,9 @@ import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dg
 import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
 import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
 import { ServiceLvlComponent } from './features/static-pages/components/service-lvl/service-lvl.component';
+import { ElmComplaintEscalationComponent } from './features/elm-complaint-escalation/elm-complaint-escalation.component';
+import { ElmComplaintInquiryComponent } from './features/elm-complaint-inquiry/elm-complaint-inquiry.component';
+import { ElmDgaVisitPresidentComponentComponent } from './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component';
 
 
 export const routes: Routes = [
@@ -75,6 +78,7 @@ export const routes: Routes = [
   { path: 'regulations-rules', component: DgaRegulationsRulesComponent },
   // { path: 'request-visit/visit-president', component: DgaVisitComponent }, v1
   { path: 'request-visit/visit-president', component: DgaVisitV2Component }, // v2
+  { path: 'request-visit/elm-visit-president', component: ElmDgaVisitPresidentComponentComponent }, // elm
   { path: 'components', component: ComponentsListComponent },
   { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
   { path: 'site-map', component: DgaSiteMapComponent },
@@ -180,6 +184,29 @@ export const routes: Routes = [
   {
     path: 'services/request-service/inquiry-complaints',
     component: DgaComplaintV2Component,
+  },
+
+  // استعلام عن الشكوى elm
+
+  {
+    path: 'elm-complaint-escalation',
+    redirectTo: '/services/request-service/elm-complaint-escalation',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/elm-complaint-escalation',
+    component: ElmComplaintEscalationComponent,
+  },
+
+  // استعلام عن الشكوى elm
+  {
+    path: 'elm-complaint-inquiry',
+    redirectTo: '/services/request-service/elm-complaint-inquiry',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/elm-complaint-inquiry',
+    component: ElmComplaintInquiryComponent,
   },
 
   // خدمة البلاغات
