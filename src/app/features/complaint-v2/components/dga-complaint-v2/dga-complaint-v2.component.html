@@ -42,11 +42,10 @@
       <!-- </button> -->
     </form>
   </section>
-
   <div *ngIf="complaint" class="overflow-x-auto">
     <!-- Main Container -->
     <div>
-      <div class="mx-auto w-full overflow-x-auto px-4">
+      <div class="mx-auto w-full overflow-x-auto">
         <div>
           <div class="overflow-x-auto no-scrollbar">
             <!-- Mobile View -->
@@ -55,8 +54,6 @@
                 class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm p-4">
                 <div class="mb-4">
                   <p class="font-semibold">
-
-
                     {{ language == "en" ? 'Complaint Number' : 'رقم الشكوى' }} : {{ complaint.id }}</p>
                 </div>
                 <div class="mb-4">
@@ -75,8 +72,32 @@
                     {{ statuses[complaint.status]?.title[language] }}
                   </span>
                 </div>
-                <div class="mb-4" *ngIf="complaint.status !== 0 && complaint.comment">
-                  <p class="text-gray-600">{{ complaint.comment }}</p>
+                <div class="mb-4">
+                  <p class="font-medium mb-1">
+                    {{ language == "en" ? 'Comment' : 'التعليق' }}:
+                  </p>
+                  <div class="relative">
+                    <ng-container *ngIf="!complaint.comment">
+                      <p class="text-gray-700">{{ language == "en" ? 'No Comment' : 'لا يوجد تعليق' }}</p>
+                    </ng-container>
+                    <ng-container *ngIf="complaint.comment">
+                      <p *ngIf="!complaint.showFullComment && complaint.comment.length > 100"
+                        class="text-gray-700 break-words">
+                        {{ complaint.comment.substring(0, 100) + '...' }}
+                        <span class="link-DGA cursor-pointer" (click)="complaint.showFullComment = true">
+                          {{ language == "en" ? '(more)' : '(المزيد)' }}
+                        </span>
+                      </p>
+                      <p *ngIf="complaint.showFullComment || complaint.comment.length <= 100"
+                        class="text-gray-700 break-words">
+                        {{ complaint.comment }}
+                        <span *ngIf="complaint.showFullComment" class="link-DGA cursor-pointer"
+                          (click)="complaint.showFullComment = false">
+                          {{ language == "en" ? '(less)' : '(أقل)' }}
+                        </span>
+                      </p>
+                    </ng-container>
+                  </div>
                 </div>
                 <div class="text-sm text-gray-500">
                   {{ complaint.creationDate | date:'medium' }}
@@ -85,24 +106,24 @@
             </div>
 
             <!-- Desktop View -->
-            <div class="hidden md:block min-w-[600px] overflow-auto border border-[#D2D6DB] rounded-xl">
-              <table class="w-full text-nowrap overflow-hidden">
+            <div class="hidden md:block overflow-auto border border-[#D2D6DB] rounded-xl">
+              <table class="w-full overflow-hidden">
                 <!-- Table Header -->
                 <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                   <tr class="text-md font-bold">
-                    <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
+                    <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
                       {{ language === "en" ? "Complaint Number" : "رقم الشكوى" }}
                     </th>
-                    <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
+                    <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
                       {{ language === "en" ? "Complaint Title" : "عنوان الشكوى" }}
                     </th>
-                    <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
+                    <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
                       {{ language === "en" ? "Status" : "الحالة" }}
                     </th>
-                    <!-- <th class="text-start border-l border-[#D2D6DB] px-4 py-2">
+                    <th class="text-start border-e border-[#D2D6DB] px-4 py-2 min-w-[200px] max-w-md">
                       {{ language === "en" ? "Comment" : "التعليق" }}
-                    </th> -->
-                    <th class="text-start px-4 py-2">
+                    </th>
+                    <th class="text-start  px-4 py-2 whitespace-nowrap">
                       {{ language === "en" ? "Creation Date" : "تاريخ الشكوى" }}
                     </th>
                   </tr>
@@ -112,9 +133,9 @@
                 <tbody>
                   <tr *ngFor="let item of complaint.data; let i = index" class="dga-text-title-desc"
                     [ngClass]="complaint.data.length - 1 !== i ? 'border-b-2 border-[#EDEDED]' : ''">
-                    <td class="px-4 py-2">{{ item.id }}</td>
-                    <td class="px-4 py-2">{{ item.title }}</td>
-                    <td class="px-4 py-2">
+                    <td class="px-4 py-2 whitespace-nowrap">{{ item.id }}</td>
+                    <td class="px-4 py-2 whitespace-nowrap">{{ item.title }}</td>
+                    <td class="px-4 py-2 whitespace-nowrap">
                       <span class="border py-1 px-2 rounded text-sm relative" [ngClass]="{
                         'text-[#5a699b] bg-[#555e921a] border-[#555e9240]': item.status === 0,
                         'text-[#fe9f43] bg-[#fe9f431a] border-[#fe9f4340]': item.status === 1,
@@ -125,19 +146,31 @@
                         {{ statuses[item.status]?.title[language] }}
                       </span>
                     </td>
-                    <!-- <td class="px-4 py-2 text-wrap">
-                      <span *ngIf="item.status !== 0 && item.comment">{{ item.comment }}</span>
-
-                    </td> -->
-                    <td class="px-4 py-2">{{ item.creationDate | date:'medium' }}</td>
+                    <td class="px-4 py-2 max-w-md">
+                      <div class="relative w-full break-words">
+                        <span *ngIf="!item.comment">{{ language === "en" ? "No Comment" : 'لا يوجد تعليق' }}</span>
+                        <ng-container *ngIf="item.comment">
+                          <div *ngIf="!item.showFullComment && item.comment.length > 100" class="break-words">
+                            {{ item.comment.substring(0, 100) + '...' }}
+                            <span class="link-DGA cursor-pointer" (click)="item.showFullComment = true">
+                              {{ language === "en" ? '(more)' : '(المزيد)' }}
+                            </span>
+                          </div>
+                          <div *ngIf="item.showFullComment || item.comment.length <= 100" class="break-words">
+                            {{ item.comment }}
+                            <span *ngIf="item.showFullComment" class="link-DGA cursor-pointer"
+                              (click)="item.showFullComment = false">
+                              {{ language === "en" ? '(less)' : '(أقل)' }}
+                            </span>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </td>
+                    <td class="px-4 py-2 whitespace-nowrap">{{ item.creationDate | date:'medium' }}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-
-
-
-
           </div>
         </div>
       </div>

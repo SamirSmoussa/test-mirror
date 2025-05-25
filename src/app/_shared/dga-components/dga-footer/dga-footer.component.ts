@@ -16,6 +16,8 @@ export class DgaFooterComponent {
   isServer: boolean;
   en = $localize`:@@en:en`;
 
+  year = new Date().getFullYear();
+
   fullUrlWithoutPath = '';
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,

@@ -126,7 +126,7 @@ export class SawqiChartComponent implements OnInit {
           detail: {
             valueAnimation: true,
             formatter: (value: number) => {
-              const percentage = (value * 100).toFixed(0);
+              const percentage = (value * 100).toFixed(2);
               const status = this.getQualityStatus(value * 100);
               return `${percentage}\n${status}`;
             },

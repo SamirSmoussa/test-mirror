@@ -150,10 +150,11 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div *ngFor="let param of selectedParameters">
                   <ng-container *ngIf="param.id !== 23; else lsiValue">
-                    <app-text-input-modern-2 [label]="param.name + '-' + param.nameAr" [isRequired]="true"
-                      [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
+                    <app-text-input-modern-2
+                      [label]="param.name + '-' + param.nameAr + ' (' + param.min + ' - ' + param.max + ')'"
+                      [isRequired]="true" [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
                    ? (language === 'ar' ? 'القيمة يجب أن تكون أكبر من الصفر' : 'Value must be greater than zero')
-                   : ''" (input)="onlyNumbersAndDecimal($event)"
+                   : ''" (change)="onlyNumbersAndDecimal($event)"
                       [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
                     </app-text-input-modern-2>
                   </ng-container>
@@ -281,8 +282,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <!-- LSI Value Card -->
                       <div class="bg-gray-50 rounded-md p-3 transition-all hover:bg-gray-100">
-                        <div class="flex flex-col justify-center items-center">
-                          <span class="text-gray-600 font-semibold">LSI</span>
+                        <div class="flex flex-col justify-center items-center text-center">
+                          <span class="text-gray-600 font-semibold">
+
+                            {{ en == "en" ? "Langelier Saturation Index" : "قيمة معامل التشبع" }} (LSI)
+
+                          </span>
                           <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
                             {{ LSI_Value | number:'1.2-2'}}
                           </span>
@@ -291,10 +296,12 @@
 
                       <!-- D Value Card -->
                       <div class="bg-gray-50 rounded-md p-3 transition-all hover:bg-gray-100">
-                        <div class="flex flex-col justify-center items-center">
-                          <span class="text-gray-600 font-semibold">D</span>
-                          <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
-                            {{ D | number:'1.2-2'}}
+                        <div class="flex flex-col justify-center items-center text-center">
+                          <span class="text-gray-600 font-semibold">
+                            {{en == "en" ? "Relative Deviation Value %" : "قيمة الحيود النسبي %"}} (D)
+                          </span>
+                          <span style="direction: ltr;" class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
+                            {{ D | number:'1.2-2'}} %
                           </span>
                         </div>
                       </div>
@@ -302,9 +309,10 @@
                       <!-- Result Value Card -->
                       <div class="bg-gray-50 md:col-span-2 rounded-md p-3 transition-all hover:bg-gray-100">
                         <div class="flex flex-col justify-center items-center">
-                          <span class="text-gray-600 font-semibold">{{ en == "en" ? "Result" : "النتيجة" }}</span>
+                          <span class="text-gray-600 font-semibold">{{ en == "en" ? "Saudi Water Quality Index Result" :
+                            "نتيجة مؤشر جودة المياه السعودي" }}</span>
                           <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
-                            {{(A - D) < 0 ? 0 : (A - D) | number:'1.0-0'}} </span>
+                            {{(A - D) < 0 ? 0 : (A - D) | number:'1.2-2'}} </span>
                         </div>
                       </div>
                     </div>
