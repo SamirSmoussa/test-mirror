@@ -479,7 +479,7 @@ export class ReportsService {
         ? 'دليل مصطلحات قطاع المياه'
         : 'Water Sector Terminology Guide',
       // fileUrl: 'https://swa-book.swa.gov.sa/books/sgrk/#p=1',
-      fileUrl: 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
+      fileUrl:  this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
       date: '2025',
       img: '/assets/images/reports/fliphtml-report.webp',
       color: '#1848a8'
