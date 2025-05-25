@@ -154,7 +154,7 @@
                       [label]="param.name + '-' + param.nameAr + ' (' + param.min + ' - ' + param.max + ')'"
                       [isRequired]="true" [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
                    ? (language === 'ar' ? 'القيمة يجب أن تكون أكبر من الصفر' : 'Value must be greater than zero')
-                   : ''" (input)="onlyNumbersAndDecimal($event)"
+                   : ''" (change)="onlyNumbersAndDecimal($event)"
                       [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
                     </app-text-input-modern-2>
                   </ng-container>
@@ -309,7 +309,8 @@
                       <!-- Result Value Card -->
                       <div class="bg-gray-50 md:col-span-2 rounded-md p-3 transition-all hover:bg-gray-100">
                         <div class="flex flex-col justify-center items-center">
-                          <span class="text-gray-600 font-semibold">{{ en == "en" ? "Result" : "النتيجة" }}</span>
+                          <span class="text-gray-600 font-semibold">{{ en == "en" ? "Water Quality Index Result" :
+                            "نتيجة مؤشر جودة المياه السعودي" }}</span>
                           <span class="text-xl font-bold text-[var(--dga-primary-btn-color)]">
                             {{(A - D) < 0 ? 0 : (A - D) | number:'1.2-2'}} </span>
                         </div>
