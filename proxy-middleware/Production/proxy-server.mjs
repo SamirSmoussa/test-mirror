@@ -18,6 +18,7 @@ import { Readable } from 'stream';
 let SitemapCrawler;
 let environment;
 let sitemapBuffer = null;
+let sitemapBufferSecondary = null;
 let isSitemapGenerating = false;
 let lastGeneratedTime = null;
 let sitemapError = null;
@@ -82,6 +83,13 @@ async function generateSitemap(hostname) {
 
     await crawler.crawl();
     sitemapBuffer = await crawler.generateSitemap();
+
+    if(config.secondaryDomainSitemapGeneration){
+    const crawler2 = new SitemapCrawler("https://swaprd.atit.sa", languages);
+    await crawler2.crawl();
+    sitemapBufferSecondary = await crawler.generateSitemap();
+    }
+
     lastGeneratedTime = new Date();
     console.log('Sitemap generated successfully');
     if(config.searchIndexing){
@@ -183,7 +191,7 @@ const run = async () => {
   // Sitemap route
   server.get('/sitemap.xml', (req, res) => {
     if (isSitemapGenerating) {
-      res.status(202).type('text/plain').send('Sitemap is currently being generated. Please check back in a few minutes.');
+      res.status(202).type('text/plain').send(`Sitemap is currently being generated. Please check back in a few minutes. ${req.hostname}`);
     } else if (sitemapError) {
       res.status(500).type('text/plain').send(`An error occurred while generating the sitemap: ${sitemapError}. Please try again later.`);
     } else if (!sitemapBuffer) {
@@ -191,7 +199,12 @@ const run = async () => {
     } else {
       res.header('Content-Type', 'application/xml');
       res.header('Content-Encoding', 'gzip');
+      if(config.secondaryDomainSitemapGeneration && req.hostname==='swaprd.atit.sa'){
+        res.send(sitemapBufferSecondary);
+      }
+      else{
       res.send(sitemapBuffer);
+      }
     }
   });
 
