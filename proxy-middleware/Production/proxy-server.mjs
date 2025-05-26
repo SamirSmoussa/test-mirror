@@ -87,7 +87,7 @@ async function generateSitemap(hostname) {
     if(config.secondaryDomainSitemapGeneration){
     const crawler2 = new SitemapCrawler("https://swaprd.atit.sa", languages);
     await crawler2.crawl();
-    sitemapBufferSecondary = await crawler.generateSitemap();
+    sitemapBufferSecondary = await crawler2.generateSitemap();
     }
 
     lastGeneratedTime = new Date();
