@@ -426,27 +426,25 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   /**
    * Confirm and add AI verified image
    */
+
+
   confirmAIVerifiedImage(): void {
     if (!this.currentImagePreview || !this.currentAIResult) return;
 
     const file = this.createFileFromImage();
     if (!file) return;
 
-    // Add the image to our collection with the transaction ID
     this.images.push({
       file,
       url: this.currentImagePreview,
       aiVerified: true,
       descriptionEn: this.currentAIResult.descriptionEn,
       descriptionAr: this.currentAIResult.descriptionAr,
-      transactionId: this.currentAIResult.transactionId, // Store transaction ID with image
-      imageHash: this.currentAIResult.imageHash, // Store image hash for validation
+      transactionId: this.currentAIResult.transactionId,
+      imageHash: this.currentAIResult.imageHash,
     });
 
-    // Update form control
     this.updateFormControl();
-
-    // Reset modal state
     this.closeAIVerificationModal();
   }
 

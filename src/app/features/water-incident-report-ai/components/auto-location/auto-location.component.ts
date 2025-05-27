@@ -1,150 +1,157 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, EventEmitter, Inject, Input, Output, PLATFORM_ID } from '@angular/core';
 import { ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
+import { LeafletMapComponent } from '../../../../_shared/components/leaflet-map/leaflet-map.component';
 
 @Component({
   selector: 'app-auto-location',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LeafletMapComponent],
   template: `
     <!-- auto-location.component.html -->
 
-    <div class="location-container">
-      <!-- Geolocation Status -->
-      <div class="mb-4">
-        <div
-          class="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 sm:p-5 rounded-2xl border transition-all duration-300 backdrop-blur-sm touch-none"
-          [ngClass]="{
-            'bg-amber-500/10 border-amber-500/30 shadow-lg shadow-amber-500/10': !locationCollected && !locationError,
-            'bg-emerald-500/10 border-emerald-500/30 shadow-lg shadow-emerald-500/10': locationCollected,
-            'bg-red-500/10 border-red-500/30 shadow-lg shadow-red-500/10': locationError
-          }"
-        >
-          <div class="flex items-start sm:items-center space-x-3 mb-4 sm:mb-0">
-            <div class="relative flex-shrink-0">
-              <div
-                class="p-3 sm:p-2 rounded-xl sm:rounded-lg transition-all duration-300"
-                [ngClass]="{
-                  'bg-amber-500/20 text-amber-400': !locationCollected && !locationError,
-                  'bg-emerald-500/20 text-emerald-400': locationCollected,
-                  'bg-red-500/20 text-red-400': locationError
-                }"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  class="sm:w-5 sm:h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  [class.animate-pulse]="isGettingLocation"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div
-                *ngIf="locationCollected"
-                class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full animate-ping"
-              ></div>
-            </div>
+   <!-- Compact Fancy auto-location.component.html -->
 
-            <div class="flex flex-col flex-1 min-w-0">
-              <span
-                *ngIf="!locationError"
-                class="text-gray-200 font-semibold text-sm leading-tight break-words"
-                [ngClass]="{
-                  'text-emerald-300': locationCollected,
-                  'text-amber-300': !locationCollected
-                }"
-              >
-                {{
-                  locationCollected
-                    ? en === 'en'
-                      ? 'Location tracking enabled'
-                      : 'تم تمكين تتبع الموقع'
-                    : en === 'en'
-                    ? 'Location access required'
-                    : 'إذن الموقع مطلوب'
-                }}
-              </span>
-              <div class="flex flex-col gap-1 mt-1">
-                <span
-                  *ngIf="locationCollected"
-                  class="text-xs text-gray-400"
-                >
-                  {{ en === 'en' ? 'Updates every 20 seconds' : 'يتم التحديث كل 20 ثانية' }}
-                </span>
-                <div
-                  *ngIf="locationCollected && showLastUpdateTime"
-                  class="flex items-center space-x-1 text-xs text-gray-500"
-                >
-                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-60">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12,6 12,12 16,14"></polyline>
-                  </svg>
-                  <span>
-                    {{ en === 'en' ? 'Last updated:' : 'آخر تحديث:' }}
-                    <span class="text-gray-400 font-medium">
-                      {{ lastUpdateTime | date : (en === 'en' ? 'short' : 'medium') }}
-                    </span>
-                  </span>
-                </div>
-              </div>
-              <span
-                *ngIf="locationError"
-                class="text-red-300 font-semibold text-sm leading-tight break-words"
-              >
-                {{ locationErrorMessage }}
-              </span>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-center sm:justify-end">
-            <button
-              *ngIf="!locationCollected && isBrowser"
-              (click)="getLocation()"
-              class="relative w-full sm:w-auto px-6 py-3 sm:px-4 sm:py-2 text-base sm:text-sm font-semibold text-white rounded-xl sm:rounded-lg transition-all duration-300 overflow-hidden group touch-manipulation"
-              [class]="isGettingLocation
-                ? 'bg-blue-600/50 cursor-not-allowed'
-                : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 hover:shadow-xl hover:shadow-blue-500/30 active:scale-95 active:duration-75'"
-              [disabled]="isGettingLocation"
+   <div class="location-container">
+  <!-- Compact Geolocation Status -->
+  <div class="w-full">
+    <div
+      class="flex items-center justify-between p-4 rounded-lg border transition-all duration-300 backdrop-blur-sm"
+      [ngClass]="{
+        'bg-amber-500/10 border-amber-500/30 shadow-lg shadow-amber-500/10': !locationCollected && !locationError,
+        'bg-emerald-500/10 border-emerald-500/30 shadow-lg shadow-emerald-500/10': locationCollected,
+        'bg-red-500/10 border-red-500/30 shadow-lg shadow-red-500/10': locationError
+      }"
+    >
+      <!-- Left Side: Icon + Status -->
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <div class="relative flex-shrink-0">
+          <div
+            class="p-2 rounded-lg transition-all duration-300"
+            [ngClass]="{
+              'bg-amber-500/20 text-amber-400': !locationCollected && !locationError,
+              'bg-emerald-500/20 text-emerald-400': locationCollected,
+              'bg-red-500/20 text-red-400': locationError
+            }"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              [class.animate-pulse]="isGettingLocation"
             >
-              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-              <span class="relative flex items-center justify-center space-x-2">
-                <svg
-                  *ngIf="isGettingLocation"
-                  class="w-5 h-5 sm:w-4 sm:h-4 animate-spin"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span class="whitespace-nowrap">
-                  {{
-                    isGettingLocation
-                      ? en === 'en'
-                        ? 'Getting Location...'
-                        : 'جاري الحصول على الموقع...'
-                      : en === 'en'
-                      ? 'Allow Access'
-                      : 'السماح بالوصول'
-                  }}
-                </span>
-              </span>
-            </button>
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
           </div>
+          <div
+            *ngIf="locationCollected"
+            class="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"
+          ></div>
+        </div>
+
+        <!-- Status Text -->
+        <div class="flex flex-col flex-1 min-w-0">
+          <span
+            *ngIf="!locationError"
+            class="text-gray-200 font-medium text-sm leading-tight truncate"
+            [ngClass]="{
+              'text-emerald-300': locationCollected,
+              'text-amber-300': !locationCollected
+            }"
+          >
+            {{
+              locationCollected
+                ? en === 'en' ? 'Location enabled' : 'الموقع مفعل'
+                : en === 'en' ? 'Location required' : 'الموقع مطلوب'
+            }}
+          </span>
+
+          <span
+            *ngIf="locationCollected"
+            class="text-xs text-gray-400 truncate"
+          >
+            {{ en === 'en' ? 'Auto-updates' : 'تحديث تلقائي' }}
+          </span>
+
+          <span
+            *ngIf="locationError"
+            class="text-red-300 font-medium text-sm leading-tight truncate"
+          >
+            {{ en === 'en' ? 'Access denied' : 'تم رفض الوصول' }}
+          </span>
         </div>
       </div>
 
-      <!-- Remove separate last updated section since it's now in the green box -->
-      <!-- The last updated info is now integrated within the main status box -->
+      <!-- Right Side: Action Button -->
+      <div class="flex items-center ms-3">
+        <button
+          *ngIf="!locationCollected && isBrowser"
+          (click)="getLocation()"
+          class="relative px-4 py-2 text-xs font-semibold text-white rounded-lg transition-all duration-300 overflow-hidden group"
+          [class]="isGettingLocation
+            ? 'bg-blue-600/50 cursor-not-allowed'
+            : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 hover:shadow-lg hover:shadow-blue-500/30 active:scale-95'"
+          [disabled]="isGettingLocation"
+        >
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+          <span class="relative flex items-center gap-1.5">
+            <svg
+              *ngIf="isGettingLocation"
+              class="w-3 h-3 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span class="whitespace-nowrap">
+              {{
+                isGettingLocation
+                  ? en === 'en' ? 'Getting...' : 'جاري...'
+                  : en === 'en' ? 'Allow' : 'سماح'
+              }}
+            </span>
+          </span>
+        </button>
+
+        <!-- Success Indicator -->
+        <div
+          *ngIf="locationCollected"
+          class="flex items-center gap-1 text-emerald-400"
+        >
+          <span class="text-xs font-medium">
+            {{ en === 'en' ? 'Active' : 'نشط' }}
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+        </div>
+      </div>
     </div>
+
+    <!-- Optional: Last Update Time (Compact) -->
+    <div
+      *ngIf="locationCollected && showLastUpdateTime"
+      class="flex items-center mt-2 text-xs text-[#949599] gap-1"
+    >
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-60">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12,6 12,12 16,14"></polyline>
+      </svg>
+      <span>
+        {{ en === 'en' ? 'Updated' : 'تحديث' }}
+        {{ lastUpdateTime | date : (en === 'en' ? 'short' : 'medium') }}
+      </span>
+    </div>
+  </div>
+</div>
   `,
   styles: [
     `

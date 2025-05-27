@@ -1,4 +1,4 @@
-// ai-camera-capture.component.ts (camera-only version)
+// ai-camera-capture.component.ts (Enhanced version)
 
 import {
   Component,
@@ -19,6 +19,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
 import { AIImageAnalysisResult } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { ImageOptimizationService } from '../../../../core/services/image-optmization.service';
+import { trigger, transition, style, animate } from '@angular/animations';
 
 // Define interfaces for better type safety
 interface CapturedImage {
@@ -41,6 +42,15 @@ interface IncidentTypeMap {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './ai-camera-capture.component.html',
+  styleUrls: ['./ai-camera-capture.component.scss'],
+  animations: [
+    trigger('slideIn', [
+      transition(':enter', [
+        style({ transform: 'translateX(-20px)', opacity: 0 }),
+        animate('300ms ease-in-out', style({ transform: 'translateX(0)', opacity: 1 }))
+      ])
+    ])
+  ]
 })
 export class AICameraCaptureComponent implements OnInit, OnDestroy {
   @Input() control: FormControl = new FormControl();
@@ -123,6 +133,13 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
     // Clean up camera stream
     this.stopCameraStream();
+
+    // Clean up any object URLs
+    this.images.forEach(image => {
+      if (image.url.startsWith('blob:')) {
+        URL.revokeObjectURL(image.url);
+      }
+    });
   }
 
   /**
@@ -132,6 +149,11 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.valueChangesSubscription = this.control.valueChanges.subscribe(
       (value) => {
         if (value === null || value === undefined) {
+          this.images.forEach(image => {
+            if (image.url.startsWith('blob:')) {
+              URL.revokeObjectURL(image.url);
+            }
+          });
           this.images = [];
         }
       }
@@ -160,10 +182,16 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Set error message
+   * Set error message with auto-clear
    */
   private setError(message: string): void {
     this.errorMessage = message;
+    // Auto-clear error after 5 seconds
+    setTimeout(() => {
+      if (this.errorMessage === message) {
+        this.clearError();
+      }
+    }, 5000);
   }
 
   /**
@@ -194,6 +222,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       setTimeout(() => {
         if (this.videoElement && this.videoStream) {
           this.videoElement.nativeElement.srcObject = this.videoStream;
+          // Ensure video plays on mobile devices
+          this.videoElement.nativeElement.play().catch(console.error);
         }
       }, 100);
 
@@ -243,6 +273,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       // Update video element
       if (this.videoElement && this.videoStream) {
         this.videoElement.nativeElement.srcObject = this.videoStream;
+        this.videoElement.nativeElement.play().catch(console.error);
       }
     } catch (error) {
       console.error('Camera flip error:', error);
@@ -252,6 +283,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         await this.startCameraStream();
         if (this.videoElement && this.videoStream) {
           this.videoElement.nativeElement.srcObject = this.videoStream;
+          this.videoElement.nativeElement.play().catch(console.error);
         }
       } catch (fallbackError) {
         this.setError(
@@ -278,6 +310,9 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         await track.applyConstraints({
           advanced: [{ torch: this.flashEnabled } as any]
         });
+      } else {
+        // Flash not supported on this device
+        console.log('Flash/torch not supported on this device');
       }
     } catch (error) {
       console.error('Flash toggle error:', error);
@@ -406,11 +441,11 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     }
 
     // Check if an image is already being processed
-    if (this.isProcessing) {
+    if (this.isProcessing || this.isOptimizing) {
       this.setError(
         this.en === 'en'
-          ? 'Already analyzing an image. Please wait until the process completes.'
-          : 'يتم حالياً تحليل صورة. يرجى الانتظار حتى تكتمل العملية.'
+          ? 'Already processing an image. Please wait until the process completes.'
+          : 'يتم حالياً معالجة صورة. يرجى الانتظار حتى تكتمل العملية.'
       );
       return false;
     }
@@ -432,6 +467,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
       const optimizedFile = await this.imageOptimizationService.optimizeImage(file);
 
+      // Clean up the original preview URL
       URL.revokeObjectURL(originalPreview);
 
       const reader = new FileReader();
@@ -563,6 +599,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       imageHash: this.currentAIResult.imageHash,
     });
 
+    console.log('Images after adding:', this.images.length);
+
     this.updateFormControl();
     this.closeAIVerificationModal();
   }
@@ -606,16 +644,36 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   closeAIVerificationModal(): void {
     this.showAIVerificationModal = false;
     this.currentAIResult = null;
+    if (this.currentImagePreview && this.currentImagePreview.startsWith('blob:')) {
+      URL.revokeObjectURL(this.currentImagePreview);
+    }
     this.currentImagePreview = null;
+  }
+
+  /**
+   * View image in new tab/window
+   */
+  viewImage(url: string): void {
+    window.open(url, '_blank');
   }
 
   /**
    * Remove image at the specified index
    */
   removeImage(index: number): void {
-    this.images.splice(index, 1);
-    this.renameRemainingImages();
-    this.updateFormControl();
+    if (index >= 0 && index < this.images.length) {
+      const imageToRemove = this.images[index];
+
+      // Clean up the blob URL if it's a blob
+      if (imageToRemove.url.startsWith('blob:')) {
+        URL.revokeObjectURL(imageToRemove.url);
+      }
+
+      this.images.splice(index, 1);
+      this.renameRemainingImages();
+      this.updateFormControl();
+      this.clearError();
+    }
   }
 
   /**
@@ -629,13 +687,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         `IncidentImage${idx + 1}.${fileExtension}`
       );
       return {
-        file: renamedFile,
-        url: img.url,
-        aiVerified: img.aiVerified,
-        descriptionEn: img.descriptionEn,
-        descriptionAr: img.descriptionAr,
-        transactionId: img.transactionId,
-        imageHash: img.imageHash,
+        ...img,
+        file: renamedFile
       };
     });
   }
@@ -644,15 +697,35 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
    * Rename a file with a new name
    */
   private renameFile(file: File, newName: string): File {
-    return new File([file], newName, { type: file.type });
+    return new File([file], newName, {
+      type: file.type,
+      lastModified: file.lastModified
+    });
   }
 
   /**
    * Clear all images
    */
   clear(): void {
+    // Clean up all blob URLs
+    this.images.forEach(image => {
+      if (image.url.startsWith('blob:')) {
+        URL.revokeObjectURL(image.url);
+      }
+    });
+
     this.images = [];
     this.updateFormControl();
+    this.clearError();
+  }
+
+  /**
+   * Get image hashes for all captured images
+   */
+  getImageHashes(): string[] {
+    return this.images
+      .filter((img) => img.imageHash)
+      .map((img) => img.imageHash);
   }
 
   /**
@@ -664,7 +737,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     this.control.markAsTouched();
     this.control.updateValueAndValidity();
     this.fileCaptured.emit(files);
-    this.clearError();
   }
 
   /**
@@ -676,7 +748,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         ? this.incidentTypes[this.incidentTypeCode].en
         : this.incidentTypes[this.incidentTypeCode].ar;
     }
-    return this.incidentTypeCode;
+    return this.incidentTypeCode || '';
   }
 
   /**
@@ -685,6 +757,147 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   getTransactionIds(): string[] {
     return this.images
       .filter((img) => img.transactionId)
-      .map((img) => img.transactionId as string);
+      .map((img) => img.transactionId);
+  }
+
+  /**
+   * Get current capture button state
+   */
+  get captureButtonDisabled(): boolean {
+    return this.isProcessing || this.isOptimizing || this.isCapturing || this.images.length >= this.maxImages;
+  }
+
+  /**
+   * Get progress percentage for processing
+   */
+  get processingProgress(): number {
+    if (this.isOptimizing) return 30;
+    if (this.isProcessing) return 70;
+    return 0;
+  }
+
+  /**
+   * Handle keyboard events for accessibility
+   */
+  onKeyDown(event: KeyboardEvent, action: string): void {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      switch (action) {
+        case 'capture':
+          this.openCamera();
+          break;
+        case 'closeCamera':
+          this.closeCameraModal();
+          break;
+        case 'capturePhoto':
+          this.capturePhoto();
+          break;
+        case 'flipCamera':
+          this.flipCamera();
+          break;
+        case 'toggleFlash':
+          this.toggleFlash();
+          break;
+        case 'toggleGrid':
+          this.toggleGrid();
+          break;
+      }
+    }
+  }
+
+  /**
+   * Handle window resize for camera modal
+   */
+  onWindowResize(): void {
+    if (this.showCameraModal && this.videoElement && this.videoStream) {
+      // Refresh video element on window resize
+      setTimeout(() => {
+        if (this.videoElement?.nativeElement) {
+          this.videoElement.nativeElement.play().catch(console.error);
+        }
+      }, 100);
+    }
+  }
+
+  /**
+   * Check if device supports flash
+   */
+  checkFlashSupport(): boolean {
+    if (!this.videoStream) return false;
+
+    try {
+      const track = this.videoStream.getVideoTracks()[0];
+      const capabilities = track.getCapabilities();
+      return 'torch' in capabilities;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /**
+   * Get file size in human readable format
+   */
+  getFileSize(file: File): string {
+    const size = file.size;
+    if (size < 1024) return size + ' B';
+    if (size < 1024 * 1024) return (size / 1024).toFixed(1) + ' KB';
+    return (size / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  /**
+   * Format timestamp for display
+   */
+  formatTimestamp(timestamp: string): string {
+    try {
+      const date = new Date(timestamp);
+      return date.toLocaleString();
+    } catch (error) {
+      return timestamp;
+    }
+  }
+
+  /**
+   * Check if component is in a valid state
+   */
+  get isValid(): boolean {
+    return this.images.length > 0 && this.images.length <= this.maxImages;
+  }
+
+  /**
+   * Get validation error message
+   */
+  get validationError(): string | null {
+    if (this.required && this.images.length === 0) {
+      return this.en === 'en'
+        ? 'At least one photo is required'
+        : 'مطلوب صورة واحدة على الأقل';
+    }
+
+    if (this.images.length > this.maxImages) {
+      return this.en === 'en'
+        ? `Maximum ${this.maxImages} photos allowed`
+        : `الحد الأقصى ${this.maxImages} صور مسموح`;
+    }
+
+    return null;
+  }
+
+  /**
+   * Export component state for debugging
+   */
+  exportState(): any {
+    return {
+      images: this.images.length,
+      hasCamera: this.hasCamera,
+      isProcessing: this.isProcessing,
+      isOptimizing: this.isOptimizing,
+      isCapturing: this.isCapturing,
+      incidentType: this.incidentTypeCode,
+      nationalId: this.nationalId,
+      maxImages: this.maxImages,
+      currentFacingMode: this.currentFacingMode,
+      flashEnabled: this.flashEnabled,
+      gridEnabled: this.gridEnabled
+    };
   }
 }

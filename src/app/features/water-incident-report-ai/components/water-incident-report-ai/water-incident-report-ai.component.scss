@@ -4,7 +4,7 @@
   left: 0;
   z-index: 9999999;
   width: 100%;
-  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: radial-gradient(
     61.85% 61.85% at 50% 38.15%,
@@ -25,7 +25,7 @@
   left: 0;
   z-index: 9999999;
   width: 100%;
-  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   background: radial-gradient(
     61.85% 61.85% at 50% 38.15%,
@@ -35,41 +35,6 @@
 }
 
 /* Animated Border for Section - Enhanced */
-.bg-color::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 220%;
-  height: 220%;
-  background: conic-gradient(
-    transparent,
-    transparent,
-    transparent,
-    #1971e5,
-    #00ff88,
-    #1971e5,
-    transparent,
-    transparent,
-    transparent
-  );
-  animation: spin 4s linear infinite;
-  z-index: -1;
-  will-change: transform;
-}
-
-/* Inner background to create border effect - Enhanced */
-.bg-color::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  background: radial-gradient(
-    61.85% 61.85% at 50% 38.15%,
-    #2b303c 0.38%,
-    #191c23 100%
-  );
-  z-index: -1;
-}
 
 @keyframes spin {
   0% {
@@ -263,12 +228,11 @@
   animation: btnFadeIn 0.4s ease-out forwards;
 }
 
-/* Add this to your component.scss or global styles.scss */
-
+/* Clean gradient border with radial gradient background */
 .custom-input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  background: #1c2029;
+  border: 1px solid transparent;
+  border-radius: 8px;
   padding: 16px;
   color: #ffffff;
   font-size: 16px;
@@ -278,6 +242,18 @@
   transition: all 0.3s ease;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  background-image: radial-gradient(61.85% 61.85% at 50% 38.15%, #1c2029 100%),
+    linear-gradient(
+      145deg,
+      #1971e5 2.15%,
+      rgba(23, 101, 203, 0) 15.37%,
+      rgba(23, 101, 203, 0) 38.37%,
+      rgba(26, 217, 199, 0) 85.54%,
+      #1ad9c7 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
 }
 
 .custom-input::placeholder {
@@ -287,7 +263,15 @@
 
 .custom-input:focus {
   box-shadow: 0 0 20px rgba(25, 113, 229, 0.3);
-  transform: scale(1.02);
+  background-image: radial-gradient(61.85% 61.85% at 50% 38.15%, #1c2029 100%),
+    linear-gradient(
+      145deg,
+      #1971e5 2.15%,
+      rgba(23, 101, 203, 0) 15.37%,
+      rgba(23, 101, 203, 0) 38.37%,
+      rgba(26, 217, 199, 0) 85.54%,
+      #1ad9c7 100%
+    );
 }
 
 .custom-input:hover {
@@ -300,14 +284,220 @@ textarea.custom-input {
   min-height: 120px;
 }
 
-/* If you want different heights for mobile */
-@media (max-width: 768px) {
-  .custom-input {
-    padding: 14px;
-    font-size: 14px;
-  }
+/* Alternative approach using pseudo-element (more compatible) */
+.custom-input-alt {
+  background: radial-gradient(61.85% 61.85% at 50% 38.15%, #1c2029 100%);
+  border-radius: 8px;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  border: none;
+}
 
-  textarea.custom-input {
-    min-height: 100px;
+.custom-input-alt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    #1971e5 2.15%,
+    rgba(23, 101, 203, 0) 15.37%,
+    rgba(23, 101, 203, 0) 38.37%,
+    rgba(26, 217, 199, 0) 85.54%,
+    #1ad9c7 100%
+  );
+  border-radius: 12px;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  z-index: -1;
+}
+
+@keyframes breathe {
+  0% {
+    transform: scale(1);
   }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+::ng-deep input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: 1px solid #9ca3af; /* border-gray-400 */
+  border-radius: 0.25rem; /* rounded */
+  background: linear-gradient(63.44deg, #1a66c9 16.72%, #21b371 83.39%);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.25rem; /* mt-1 */
+}
+
+::ng-deep input[type="checkbox"]:checked {
+  background: linear-gradient(63.44deg, #1a66c9 16.72%, #21b371 83.39%);
+  border-color: transparent;
+}
+
+::ng-deep input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+::ng-deep input[type="checkbox"]:not(:checked) {
+  background: transparent;
+  border: 1px solid #9ca3af;
+}
+
+::ng-deep input[type="checkbox"]:hover {
+  border-color: #21b371;
+}
+
+::ng-deep input[type="checkbox"]:focus {
+  outline: 2px solid #21b371;
+  outline-offset: 2px;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.8;
+    filter: blur(3px) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(2px) brightness(1.2);
+  }
+}
+
+@keyframes innerPulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.3),
+      inset 0 0 80px rgba(0, 255, 255, 0.15),
+      inset 0 0 120px rgba(25, 113, 229, 0.1);
+  }
+  50% {
+    box-shadow: inset 0 0 60px rgba(0, 255, 255, 0.4),
+      inset 0 0 100px rgba(0, 255, 255, 0.2),
+      inset 0 0 140px rgba(25, 113, 229, 0.15);
+  }
+}
+
+.conic {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100lvh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+}
+
+/* Outer rotating animated border */
+.conic::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: -50%;
+  top: -50%;
+  width: 10000px;
+  height: 1000px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: conic-gradient(
+    from 0deg,
+    #1971e5 0deg,
+    #1dc780 72deg,
+    #498eea 144deg,
+    #1574f2 216deg,
+    #1dc780 288deg,
+    #1971e5 360deg
+  );
+  animation: rotate 8s linear infinite, pulseGlow 4s ease-in-out infinite;
+}
+
+/* Inner content box with enhanced inner shadow */
+.conic::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8px;
+  top: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+  border-radius: 8px;
+  animation: innerPulse 6s ease-in-out infinite;
+}
+
+/* Enhanced version with extra effects */
+.conic.enhanced::before {
+  background-image: conic-gradient(
+    from 0deg,
+    #1971e5 0deg,
+    #1dc780 60deg,
+    #498eea 120deg,
+    #1574f2 180deg,
+    #ff6b9d 240deg,
+    #1dc780 300deg,
+    #1971e5 360deg
+  );
+  filter: blur(2px) brightness(1.1);
+}
+
+.conic.enhanced::after {
+  box-shadow: inset 0 0 60px rgba(0, 255, 255, 0.4),
+    inset 0 0 100px rgba(25, 113, 229, 0.2),
+    inset 0 0 140px rgba(29, 199, 128, 0.1), 0 0 100px rgba(25, 113, 229, 0.1);
+}
+
+/* Additional utility classes */
+.conic.slow {
+  animation-duration: 12s;
+}
+
+.conic.fast {
+  animation-duration: 4s;
+}
+
+.conic.no-blur::before {
+  filter: none;
 }
