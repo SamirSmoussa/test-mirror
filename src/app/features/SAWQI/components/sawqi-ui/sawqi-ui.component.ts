@@ -13,6 +13,7 @@ import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dg
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { SawqiChartComponent } from "../sawqi-chart/sawqi-chart.component";
 import * as XLSX from 'xlsx';
+import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 
 // Interface defining the structure of a parameter
 interface Parameter {
@@ -79,6 +80,16 @@ export class SawqiUiComponent implements OnInit {
   pageName: ILocalizedItem = {
     en: 'Saudi Water Quality Index',
     ar: 'مؤشر جودة المياه السعودي',
+  };
+
+  // Start Meta Data
+  description: ILocalizedItem = {
+    en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+  };
+  keywords: ILocalizedItem = {
+    en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.'
   };
 
   menuTab = [
@@ -229,13 +240,21 @@ export class SawqiUiComponent implements OnInit {
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
-    private toast: DgaToasterService
+    private toast: DgaToasterService,
+    private metaService: MetaTagsService,
+
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
     this.initForm();
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.language
+    );
   }
 
   // LSI-related methods
