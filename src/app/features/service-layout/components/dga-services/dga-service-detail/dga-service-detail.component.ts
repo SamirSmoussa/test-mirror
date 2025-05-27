@@ -137,35 +137,23 @@ export class DgaServiceDetailComponent implements OnInit {
 
   steepNotLicense = [
     {
-      en: 'Access the official website of the Saudi Water Authority',
-      ar: 'الدخول إلى الموقع الرسمي للهيئة السعودية للمياه',
+      en: 'Click on "Start Service"',
+      ar: 'الضغط على خيار بدء الخدمة',
     },
     {
-      en: 'Select the "Escalate Complaint" service',
-      ar: 'اختيار خدمة "طلب تصعيد الشكوى"',
+      en: 'Log in via the National Single Sign-On (Nafath)',
+      ar: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
     },
     {
-      en: 'Enter the details of the original complaint and reason for escalation',
-      ar: 'إدخال تفاصيل الشكوى الأصلية وسبب التصعيد',
+      en: 'Fill in the complaint escalation form',
+      ar: 'قم بتعبئة نموذج تصعيد الشكوى',
     },
     {
-      en: 'Enter the complaint number that is not closed for more than 30 days',
-      ar: 'إدخال رقم الشكوى غير المغلقة لأكثر من 30 يوماً',
-    },
-    {
-      en: 'Attach any supporting documents if needed',
-      ar: 'إرفاق المستندات الداعمة إذا لزم الأمر',
-    },
-    {
-      en: "Must acknowledge the accuracy of the provided information.",
-      ar: "يجب الإقرار على صحة البيانات."
-    },
-    { en: 'Submit the escalation request', ar: 'إرسال طلب التصعيد' },
-    {
-      en: 'Follow up on the escalation request through the provided channels',
-      ar: 'متابعة طلب التصعيد عبر القنوات المتاحة',
+      en: 'Optionally, share your feedback on the service',
+      ar: 'شاركنا تقييم الخدمة (اختياري)',
     },
   ];
+
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -414,20 +402,21 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsNotLicense = [
-    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    { titleAr: 'خطوات تقديم الخدمة', titleEn: 'Service Steps', isActive: true, value: 'steps' },
     {
-      titleAr: 'سياسة التعامل مع الشكوى',
-      titleEn: 'Complaint handling policy',
+      titleAr: 'شروط الحصول على الخدمة',
+      titleEn: 'Eligibility Criteria',
       isActive: false,
       value: 'policy',
     },
     {
-      titleAr: 'المتطلبات والضوابط',
-      titleEn: 'Required Information',
+      titleAr: 'الوثائق المطلوبة',
+      titleEn: 'Required Documents',
       isActive: false,
       value: 'required-information',
     },
   ];
+
 
   tabsNotLicenseId22 = [
     { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
