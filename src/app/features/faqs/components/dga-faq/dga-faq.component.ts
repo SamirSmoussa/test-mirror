@@ -99,20 +99,19 @@ export class DgaFAQComponent implements OnInit {
       },
       answer: {
         en: `<p>Please ensure that the following conditions are met:</p>
-            <ol class="list-decimal list-inside">
-                <li class="my-2">The complaint submitted to the "service provider" has exceeded (30) working days without action.</li>
-                <li class="my-2">The complaint must be escalated to the regulator within (30) working days from the date it was closed by the "service provider."</li>
-                <li class="my-2">The complainant must be the consumer or the owner.</li>
-                <li class="my-2">A account number for the complainant must be available with the service provider.</li>
-            </ol>`,
-        ar: ` <p >يجب التأكد من توافر الشروط التالية: </p>
-        <ol class="list-decimal list-inside" >
-         <li class="my-2">تجاوز الشكوى المقدمة لـ “مقدم الخدمة" (30) يوم عمل دون اتخاذ إجراء. </li>
-         <li class="my-2">تصعد الشكوى للمنظم خلال (30) يوم عمل من تاريخ إغلاقها من قبل "مقدم الخدمة.</li>
-         <li class="my-2">ان يكون مقدم الشكوى هو المستهلك او المالك.</li>
-         <li class="my-2">توفر رقم حساب لصاحب الشكوى لدى مقدم الخدمة.</li>
-        </ol>`,
-      },
+              <ol class="list-decimal list-inside">
+                  <li class="my-2">Submit a complaint to the service provider first through the available channels.</li>
+                  <li class="my-2">You may escalate the complaint to the Saudi Water Authority if the service provider exceeds 30 working days without action.</li>
+                  <li class="my-2">The escalation must not exceed 30 working days from the date the complaint was closed by the service provider.</li>
+              </ol>`,
+        ar: `<p>يجب التأكد من توافر الشروط التالية:</p>
+              <ul class="list-disc list-inside">
+                  <li class="my-2">التقدم بشكوى لمقدم الخدمة أولاً عبر القنوات المتاحة لمقدم الخدمة.</li>
+                  <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (30) يوم عمل دون اتخاذ إجراء.</li>
+                  <li class="my-2">ألا تتجاوز فترة التصعيد عن (30) يوم من تاريخ إغلاق الشكوى من مقدم الخدمة.</li>
+              </ul>`
+      }
+
     },
     {
       //5
