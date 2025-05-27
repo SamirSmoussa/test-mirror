@@ -63,6 +63,7 @@ import { DgaWatiiraComponent } from './features/WTIIRA/components/dga-watiira/dg
 import { WaterIncidentReportSubmissionComponent } from './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component';
 import { LicenseServiceRequestComponent } from './features/license-service-request/license-service-request.component';
 import { ServiceLvlComponent } from './features/static-pages/components/service-lvl/service-lvl.component';
+import { WaterIncidentReportAiComponent } from './features/water-incident-report-ai/components/water-incident-report-ai/water-incident-report-ai.component';
 
 
 export const routes: Routes = [
@@ -213,6 +214,17 @@ export const routes: Routes = [
   {
     path: 'services/request-service/submit-citizens-violation-report2',
     component: WaterIncidentReportSubmissionComponent,
+  },
+
+  // ai
+  {
+    path: 'submit-citizens-violation-report-ai',
+    redirectTo: '/services/request-service/submit-citizens-violation-report-ai',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report-ai',
+    component: WaterIncidentReportAiComponent,
   },
 
   // حاسبة الفاتورة

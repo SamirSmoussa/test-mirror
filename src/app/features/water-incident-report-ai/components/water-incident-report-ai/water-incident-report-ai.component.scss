@@ -1,0 +1,313 @@
+.bg-color-static {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+
+  // Remove pseudo-element effects
+  &::before,
+  &::after {
+    display: none !important;
+  }
+}
+
+.bg-color {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+}
+
+/* Animated Border for Section - Enhanced */
+.bg-color::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 220%;
+  height: 220%;
+  background: conic-gradient(
+    transparent,
+    transparent,
+    transparent,
+    #1971e5,
+    #00ff88,
+    #1971e5,
+    transparent,
+    transparent,
+    transparent
+  );
+  animation: spin 4s linear infinite;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* Inner background to create border effect - Enhanced */
+.bg-color::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+  z-index: -1;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Enhanced fancy blur effect centered with shadow */
+.blur-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 30%;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(25, 113, 229, 0.35) 0%,
+    rgba(25, 113, 229, 0.25) 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(25, 113, 229, 0.25) 70%,
+    rgba(25, 113, 229, 0.35) 100%
+  );
+  filter: blur(50px);
+  animation: pulse 4s ease-in-out infinite;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 0 80px rgba(25, 113, 229, 0.5),
+    0 0 120px rgba(25, 113, 229, 0.4), inset 0 0 40px rgba(25, 113, 229, 0.3);
+  will-change: transform, opacity;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Enhanced content styling */
+.content {
+  position: relative;
+  z-index: 999;
+  height: 100%;
+  color: white;
+}
+
+/* Enhanced slower, thicker border */
+.slow-border::before {
+  animation-duration: 6s;
+  background: conic-gradient(
+    transparent,
+    transparent,
+    #1971e5,
+    #00ff88,
+    #ff0066,
+    #1971e5,
+    transparent,
+    transparent
+  );
+}
+
+/* Enhanced corner sweep effect */
+.corner-sweep::before {
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    transparent 40%,
+    #1971e5 45%,
+    #00ff88 50%,
+    #1971e5 55%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 300% 300%;
+  animation: cornerMove 3s linear infinite;
+}
+
+@keyframes cornerMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 400% 400%;
+  }
+}
+
+/* Enhanced pulsing border */
+.pulsing-border::before {
+  background: conic-gradient(from 0deg, #1971e5, #00ff88, #1971e5);
+  animation: spinPulse 3s ease-in-out infinite;
+}
+
+@keyframes spinPulse {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* Performance and accessibility enhancements */
+@media (prefers-reduced-motion: reduce) {
+  .bg-color::before,
+  .blur-effect {
+    animation-duration: 8s;
+  }
+}
+
+@media (max-width: 768px) {
+  .blur-effect {
+    width: 70%;
+    height: 40%;
+  }
+}
+
+.selectBtn {
+  background: linear-gradient(
+    125.56deg,
+    rgba(153, 153, 153, 0.04) 0%,
+    rgba(255, 255, 255, 0.04) 48.5%,
+    rgba(153, 153, 153, 0.04) 100%
+  );
+  min-height: 90px;
+  min-width: 90px;
+
+  cursor: pointer;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+/* Intro animation: fade-in with scale, then move up */
+@keyframes introFadeScaleMoveUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(-30px);
+  }
+}
+
+/* Buttons: simple fade-in after intro */
+@keyframes btnsFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-intro-opacity-scale {
+  animation: introFadeScaleMoveUp 2.4s ease forwards;
+  animation-delay: 0s;
+}
+
+.animate-btns-fade-in {
+  animation: btnsFadeIn 0.5s ease forwards;
+  animation-delay: 2.6s;
+}
+
+@keyframes btnFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-btn-fade-in {
+  animation: btnFadeIn 0.4s ease-out forwards;
+}
+
+/* Add this to your component.scss or global styles.scss */
+
+.custom-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.custom-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+}
+
+.custom-input:focus {
+  box-shadow: 0 0 20px rgba(25, 113, 229, 0.3);
+  transform: scale(1.02);
+}
+
+.custom-input:hover {
+  box-shadow: 0 0 15px rgba(25, 113, 229, 0.2);
+}
+
+/* For textarea specific styling */
+textarea.custom-input {
+  resize: none;
+  min-height: 120px;
+}
+
+/* If you want different heights for mobile */
+@media (max-width: 768px) {
+  .custom-input {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  textarea.custom-input {
+    min-height: 100px;
+  }
+}
