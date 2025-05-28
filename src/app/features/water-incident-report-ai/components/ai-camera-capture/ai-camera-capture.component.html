@@ -81,15 +81,94 @@
 
         </ng-container>
       </div>
+
+      <!-- Enhanced Info Section -->
+      <div class="flex items-center justify-center gap-2 w-full">
+        <img src="../../../../../assets/images/info-ai.svg" alt="info" class="w-5 h-5 mt-1" />
+        <p class="text-sm text-[#949599]">
+          {{ en === "ar" ? 'يمكنك التقاط وإرفاق 1 إلى 3 صور لموقع البلاغ' : 'You can capture and attach 1 to 3 photos of
+          the incident location' }}
+        </p>
+      </div>
+
+
     </div>
 
-    <!-- Hidden File Input for Camera -->
-    <input #fileInput type="file" accept="image/*" capture="environment" style="display: none;"
-      (change)="onFileSelected($event)" />
+    <!-- Simple Desktop Camera Interface - Full Screen -->
+    <div *ngIf="showDesktopCamera && !isAnalyzing "
+      class="fixed inset-0 w-screen h-screen bg-black z-[999999] flex flex-col overflow-hidden">
 
-    <!-- FULL-SCREEN IMAGE ANALYSIS OVERLAY WITH CONIC BORDER -->
+      <!-- Camera Header -->
+      <div class="h-16 bg-black/80 relative flex items-center justify-between px-6 flex-shrink-0">
+        <button type="button" (click)="closeDesktopCamera()"
+          class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <h3 class="text-white text-lg font-semibold">
+          {{ en === "ar" ? "التقاط صورة جديدة" : "Capture New Photo" }}
+        </h3>
+
+        <div class="w-12"></div> <!-- Spacer for centering -->
+      </div>
+
+      <!-- Camera Viewfinder -->
+      <div class="flex-1 relative overflow-hidden bg-black min-h-0">
+        <video id="desktopVideoElement" class="w-full h-full object-cover" autoplay playsinline muted>
+        </video>
+
+        <!-- Instructions Overlay -->
+        <div class="absolute top-4 left-4 right-4 z-10">
+          <div class="bg-black/60 backdrop-blur-sm rounded-lg p-3">
+            <p class="text-white text-sm text-center">
+              {{ en === "ar"
+              ? "وجه الكاميرا نحو موقع البلاغ واضغط زر التقاط الصورة"
+              : "Point the camera at the incident location and press the capture button" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Controls -->
+      <div class="h-24 bg-black/80 flex items-center justify-center px-8 flex-shrink-0 relative">
+
+        <!-- Cancel Button -->
+        <button type="button" (click)="closeDesktopCamera()" class="absolute left-8 px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30
+          transition-colors">
+          {{ en === "ar" ? "إلغاء" : "Cancel" }}
+        </button>
+
+        <!-- Capture Button -->
+        <button type="button" (click)="captureDesktopPhoto()"
+          class="w-16 h-16 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg">
+          <div class="w-12 h-12 rounded-full bg-black flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+        </button>
+
+        <!-- Instructions -->
+        <div class="absolute right-8">
+          <p class="text-white/70 text-sm">
+            {{ en === "ar" ? "اضغط للالتقاط" : "Click to capture" }}
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Hidden File Input for Mobile Camera -->
+    <input #fileInput type="file" accept="image/*" style="display: none;" (change)="onFileSelected($event)" />
+
     <div *ngIf="isAnalyzing"
-      class="fixed inset-0 z-[999999] flex items-center justify-center text-white overflow-hidden">
+      class="fixed inset-0 z-[9999999] flex items-center justify-center text-white overflow-hidden">
 
       <!-- Full Screen Background Image with Blur and Opacity -->
       <div class="absolute inset-0 w-full h-full">
@@ -107,8 +186,10 @@
         </div>
 
         <!-- Title -->
-        <h2 class="text-xl font-semibold mb-4">
-          {{ en === "ar" ? "جاري تحليل الصورة الخاصة بموقع الحادث" : "Analyzing Incident Location Image" }}
+        <h2 class="text-xl font-semibold mb-4 text-center text-[#333]">
+          {{ en === "ar"
+          ? "بواسطة الذكاء الاصطناعي (نهلة) جاري تحليل الصورة الخاصة بموقع البلاغ"
+          : "AI Assistant (Nahla) is analyzing the image of the incident location" }}
         </h2>
 
         <!-- Loading Dots -->
@@ -121,12 +202,16 @@
       </div>
     </div>
 
+
+
+
+
+
+
     <!-- AI Verification Modal -->
     <div *ngIf="showAIVerificationModal && currentImagePreview" class="fixed inset-0 bg-black z-[999999] flex flex-col">
-
       <!-- Fullscreen Image with Overlay -->
       <div class="flex-1 relative overflow-hidden bg-black flex items-center justify-center p-4">
-
         <!-- Fullscreen Background Image -->
         <img [src]="currentImagePreview" alt="Analysis result"
           class="absolute inset-0 w-full h-full object-cover z-0" />
@@ -150,7 +235,7 @@
           </div>
 
           <!-- Description -->
-          <div *ngIf="currentAIResult.descriptionEn" class="my-6 ">
+          <div *ngIf="currentAIResult.descriptionEn" class="my-6">
             <div class="flex mb-1 items-center font-medium text-sm text-white/90"
               style="text-shadow: 0 1px 2px rgba(0,0,0,0.8)">
               {{ en === "en"
@@ -182,17 +267,16 @@
           <!-- Action Buttons -->
           <div class="flex gap-3 mt-4">
             <button type="button" (click)="closeAIVerificationModal()"
-              class="flex-1 py-3 px-4 bg-white text-black rounded font-medium  transition-colors duration-200">
+              class="flex-1 py-3 px-4 bg-white text-black rounded font-medium transition-colors duration-200">
               {{ en === "ar" ? "إلغاء" : "Cancel" }}
             </button>
 
-            <button *ngIf="currentAIResult?.isMatch" type="button" (click)="confirmAIVerifiedImage()"
-              class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white  font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg">
+            <button type="button" *ngIf="currentAIResult?.isMatch" type="button" (click)="confirmAIVerifiedImage()"
+              class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg">
               {{ en === "ar" ? "استخدام الصورة" : "Use Image" }}
             </button>
           </div>
         </div>
-
       </div>
     </div>
 
@@ -227,6 +311,685 @@
       </svg>
       <span>{{ en === "ar" ? "يرجى تحديد نوع البلاغ أولا" : "Please select an incident type first" }}</span>
     </div>
-
   </div>
+
+  <!-- Simple AI Camera Styles -->
+  <style>
+    /* AI Camera Container */
+    .ai-camera-container {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    /* Simple Background */
+    .ai-background {
+      overflow: hidden;
+    }
+
+    .particles-container {
+      display: none;
+      /* Removed complex particles */
+    }
+
+    .grid-overlay {
+      display: none;
+      /* Removed moving grid */
+    }
+
+    /* Simple scanning line */
+    .scan-line {
+      position: absolute;
+      background: rgba(59, 130, 246, 0.3);
+      opacity: 0.4;
+      animation: simpleScan 4s ease-in-out infinite;
+    }
+
+    .scan-line-horizontal {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+      left: 0;
+    }
+
+    .scan-line-vertical {
+      display: none;
+      /* Remove vertical line */
+    }
+
+    @keyframes simpleScan {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* Simple Status Display */
+    .ai-status-display {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-icon {
+      position: relative;
+      width: 40px;
+      height: 40px;
+    }
+
+    .neural-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: simpleGlow 3s ease-in-out infinite;
+    }
+
+    .neural-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .neural-ring-1 {
+      width: 20px;
+      height: 20px;
+    }
+
+    .neural-ring-2 {
+      width: 30px;
+      height: 30px;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .neural-ring-3 {
+      width: 40px;
+      height: 40px;
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    @keyframes simpleGlow {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Remove complex text effects */
+    .glitch-text {
+      color: #e2e8f0;
+    }
+
+    .typing-effect {
+      color: #94a3b8;
+      border-right: none;
+    }
+
+    /* Simple Power Indicator */
+    .ai-power-indicator {
+      position: relative;
+      width: 60px;
+      height: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .power-bar {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.5s ease;
+      border-radius: 6px;
+    }
+
+    .power-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 500;
+      color: white;
+    }
+
+    /* Simple Camera Frame */
+    .camera-viewfinder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .camera-frame-container {
+      position: relative;
+      width: 80%;
+      max-width: 700px;
+      aspect-ratio: 16/9;
+    }
+
+    .hexagon-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .corner-indicator {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #10b981;
+    }
+
+    .corner-tl {
+      top: 8px;
+      left: 8px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: 8px;
+      right: 8px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: 8px;
+      left: 8px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: 8px;
+      right: 8px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .camera-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Simplified Analysis Overlay */
+    .ai-analysis-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .detection-grid {
+      display: none;
+      /* Remove complex grid */
+    }
+
+    /* Simple Focus Reticle */
+    .focus-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+    }
+
+    .reticle-ring {
+      position: absolute;
+      border: 1px solid;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .reticle-ring-outer {
+      width: 80px;
+      height: 80px;
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .reticle-ring-middle {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .reticle-ring-inner {
+      width: 20px;
+      height: 20px;
+      border-color: rgba(239, 68, 68, 0.7);
+    }
+
+    .reticle-crosshair-h,
+    .reticle-crosshair-v {
+      position: absolute;
+      background: rgba(16, 185, 129, 0.8);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .reticle-crosshair-h {
+      width: 30px;
+      height: 1px;
+    }
+
+    .reticle-crosshair-v {
+      width: 1px;
+      height: 30px;
+    }
+
+    /* Simple Quality Indicators */
+    .quality-indicators {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quality-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .quality-bar span {
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 500;
+      min-width: 50px;
+    }
+
+    .bar-fill {
+      width: 32px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quality-bar.active .bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #10b981;
+      animation: simpleFillUp 0.5s ease-out;
+    }
+
+    @keyframes simpleFillUp {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    /* Simple Instructions Panel */
+    .ai-instructions-panel {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .panel-glow {
+      position: absolute;
+      inset: -1px;
+      background: rgba(59, 130, 246, 0.3);
+      border-radius: 16px;
+      z-index: -1;
+    }
+
+    .panel-content {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .instruction-icon {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rotating-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      border-top: 1px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 4s linear infinite;
+    }
+
+    .instruction-text {
+      color: #e2e8f0;
+      font-size: 13px;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    /* Simple Control Panel */
+    .control-panel {
+      position: relative;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 20;
+    }
+
+    .control-panel-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-grid {
+      display: none;
+      /* Remove grid pattern */
+    }
+
+    .panel-glow-effect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(59, 130, 246, 0.5);
+    }
+
+    /* Simple Control Buttons */
+    .ai-control-btn {
+      position: relative;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #3b82f6;
+      border-radius: 20px;
+      color: #3b82f6;
+      font-weight: 500;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .ai-control-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-ripple {
+      display: none;
+      /* Remove ripple effect */
+    }
+
+    /* Simple Capture Button */
+    .capture-button-container {
+      position: relative;
+      z-index: 10;
+    }
+
+    .ai-capture-btn {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ai-capture-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .ai-capture-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .energy-ring {
+      position: absolute;
+      border: 1px solid;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .energy-ring-1 {
+      width: 80px;
+      height: 80px;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .energy-ring-2 {
+      width: 65px;
+      height: 65px;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .energy-ring-3 {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    .capture-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      transform: translate(-50%, -50%);
+      background: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.5);
+    }
+
+    .core-inner {
+      color: white;
+      z-index: 2;
+    }
+
+    .core-pulse {
+      display: none;
+      /* Remove pulse effect */
+    }
+
+    .capture-label {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #3b82f6;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    /* Simple AI Mode Indicator */
+    .ai-mode-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-symbol {
+      width: 12px;
+      height: 12px;
+      background: #8b5cf6;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .ai-symbol::before,
+    .ai-symbol::after {
+      content: '';
+      position: absolute;
+      background: #10b981;
+      border-radius: 1px;
+    }
+
+    .ai-symbol::before {
+      width: 3px;
+      height: 3px;
+      top: 1px;
+      left: 1px;
+    }
+
+    .ai-symbol::after {
+      width: 3px;
+      height: 3px;
+      bottom: 1px;
+      right: 1px;
+    }
+
+    .mode-text {
+      color: #8b5cf6;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Simple Close Button */
+    .ai-close-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4444;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .ai-close-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .ai-btn-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .control-panel {
+        padding: 0 16px;
+      }
+
+      .ai-capture-btn {
+        width: 70px;
+        height: 70px;
+      }
+
+      .energy-ring-1 {
+        width: 70px;
+        height: 70px;
+      }
+
+      .energy-ring-2 {
+        width: 55px;
+        height: 55px;
+      }
+
+      .energy-ring-3 {
+        width: 40px;
+        height: 40px;
+      }
+
+      .capture-core {
+        width: 32px;
+        height: 32px;
+      }
+
+      .camera-frame-container {
+        width: 95%;
+      }
+
+      .ai-instructions-panel {
+        bottom: 110px;
+      }
+    }
+
+    /* Utility Classes */
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
 </ng-container>
