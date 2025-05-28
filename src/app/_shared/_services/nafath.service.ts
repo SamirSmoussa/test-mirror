@@ -82,7 +82,7 @@ export class NafathService {
       allowOutsideClick: false,
       allowEscapeKey: false,
       customClass: {
-        container: 'swal2-container-custom',
+        container: 'swal2-container-custom z-[999999999]',
         popup: 'swal2-popup-custom',
         actions: 'w-full px-3',
         confirmButton:

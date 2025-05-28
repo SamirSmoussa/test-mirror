@@ -1,5 +1,3 @@
-// ai-camera-capture.component.ts (Enhanced version)
-
 import {
   Component,
   Input,
@@ -140,6 +138,11 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         URL.revokeObjectURL(image.url);
       }
     });
+
+    // Clean up current image preview
+    if (this.currentImagePreview && this.currentImagePreview.startsWith('blob:')) {
+      URL.revokeObjectURL(this.currentImagePreview);
+    }
   }
 
   /**
@@ -204,7 +207,10 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   /**
    * Open camera modal and start video stream
    */
-  async openCamera(): Promise<void> {
+  currentCaptureIndex: number | undefined = 0;
+  async openCamera(index?: number): Promise<void> {
+    this.currentCaptureIndex = index;
+
     this.clearError();
 
     if (!this.validateBeforeCapture()) {
@@ -330,7 +336,12 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   /**
    * Capture photo from video stream
    */
+
+  isAnalyzing = false;
   capturePhoto(): void {
+    this.isAnalyzing = true
+
+
     if (!this.videoElement || !this.canvasElement || !this.videoStream) {
       return;
     }
@@ -363,8 +374,9 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         const fileName = `CameraCapture${imageIndex}.jpg`;
         const file = new File([blob], fileName, { type: 'image/jpeg' });
 
-        // Close camera modal
         this.closeCameraModal();
+
+        // Close camera modal first
 
         // Process the captured image
         this.optimizeAndProcessImage(file);
@@ -458,28 +470,37 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
    */
   private async optimizeAndProcessImage(file: File): Promise<void> {
     try {
+      // Start optimization phase
       this.isOptimizing = true;
+      this.processingStateChange.emit(true);
 
+      // Create preview URL for the original image
       const originalPreview = URL.createObjectURL(file);
       this.currentImagePreview = originalPreview;
 
       console.log(`Original image size: ${(file.size / 1024).toFixed(2)}KB`);
 
+      // Optimize the image
       const optimizedFile = await this.imageOptimizationService.optimizeImage(file);
 
       // Clean up the original preview URL
       URL.revokeObjectURL(originalPreview);
 
+      // Create preview for optimized image
       const reader = new FileReader();
       reader.onload = () => {
         this.currentImagePreview = reader.result as string;
+        // Transition from optimization to AI processing
         this.isOptimizing = false;
         this.verifyImageWithAI(optimizedFile);
       };
       reader.readAsDataURL(optimizedFile);
+
     } catch (error) {
       console.error('Image optimization error:', error);
       this.isOptimizing = false;
+      this.processingStateChange.emit(false);
+      this.cleanupCurrentImage();
       this.setError(
         this.en === 'en'
           ? 'Failed to optimize the image. Please try again.'
@@ -501,7 +522,9 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.startProcessing();
+    // Start AI processing phase
+    this.isProcessing = true;
+    this.clearError();
 
     const formData = new FormData();
     formData.append('Image', file);
@@ -519,39 +542,27 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
     this.http.post<AIImageAnalysisResult>(this.aiApiUrl, formData).subscribe({
       next: (result) => {
+        this.isAnalyzing = false;
         this.handleAISuccess(result);
         if (result.transactionId) {
           this.transactionIdReceived.emit(result.transactionId);
         }
       },
       error: (error) => {
+        this.isAnalyzing = false;
+
         this.handleAIError(error);
       },
     });
   }
 
   /**
-   * Start processing state
-   */
-  private startProcessing(): void {
-    this.isProcessing = true;
-    this.processingStateChange.emit(true);
-    this.clearError();
-  }
-
-  /**
-   * End processing state
-   */
-  private endProcessing(): void {
-    this.isProcessing = false;
-    this.processingStateChange.emit(false);
-  }
-
-  /**
    * Handle AI verification success
    */
   private handleAISuccess(result: AIImageAnalysisResult): void {
-    this.endProcessing();
+    this.isProcessing = false;
+    this.isAnalyzing = false;
+    this.processingStateChange.emit(false);
     this.currentAIResult = result;
     this.showAIVerificationModal = true;
   }
@@ -560,7 +571,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
    * Handle AI verification error
    */
   private handleAIError(error: any): void {
-    this.endProcessing();
+    this.isProcessing = false;
+    this.processingStateChange.emit(false);
     console.error('AI verification error:', error);
 
     let errorDetails = '';
@@ -578,6 +590,20 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         ? `Error verifying image. ${errorDetails}`
         : `خطأ في التحقق من الصورة. ${errorDetails}`
     );
+
+    // Clean up current image since processing failed
+    this.cleanupCurrentImage();
+  }
+
+  /**
+   * Clean up current image preview
+   */
+  private cleanupCurrentImage(): void {
+    if (this.currentImagePreview && this.currentImagePreview.startsWith('blob:')) {
+      URL.revokeObjectURL(this.currentImagePreview);
+    }
+    this.currentImagePreview = null;
+    this.currentAIResult = null;
   }
 
   /**
@@ -591,7 +617,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
     this.images.push({
       file,
-      url: this.currentImagePreview,
+      url: this.currentImagePreview, // Keep the preview URL for display
       aiVerified: true,
       descriptionEn: this.currentAIResult.descriptionEn,
       descriptionAr: this.currentAIResult.descriptionAr,
@@ -643,9 +669,15 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
    */
   closeAIVerificationModal(): void {
     this.showAIVerificationModal = false;
+    this.isAnalyzing = false;
     this.currentAIResult = null;
-    if (this.currentImagePreview && this.currentImagePreview.startsWith('blob:')) {
-      URL.revokeObjectURL(this.currentImagePreview);
+
+    // Don't cleanup currentImagePreview here if we're keeping it for the gallery
+    // Only cleanup if the image was rejected
+    if (this.currentImagePreview && !this.images.some(img => img.url === this.currentImagePreview)) {
+      if (this.currentImagePreview.startsWith('blob:')) {
+        URL.revokeObjectURL(this.currentImagePreview);
+      }
     }
     this.currentImagePreview = null;
   }
@@ -745,8 +777,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   getIncidentTypeLabel(): string {
     if (this.incidentTypeCode && this.incidentTypes[this.incidentTypeCode]) {
       return this.en === 'en'
-        ? this.incidentTypes[this.incidentTypeCode].en
-        : this.incidentTypes[this.incidentTypeCode].ar;
+        ? this.incidentTypes[this.incidentTypeCode].ar
+        : this.incidentTypes[this.incidentTypeCode].en;
     }
     return this.incidentTypeCode || '';
   }
@@ -869,14 +901,14 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   get validationError(): string | null {
     if (this.required && this.images.length === 0) {
       return this.en === 'en'
-        ? 'At least one photo is required'
-        : 'مطلوب صورة واحدة على الأقل';
+        ? 'مطلوب صورة واحدة على الأقل'
+        : 'At least one photo is required';
     }
 
     if (this.images.length > this.maxImages) {
       return this.en === 'en'
-        ? `Maximum ${this.maxImages} photos allowed`
-        : `الحد الأقصى ${this.maxImages} صور مسموح`;
+        ? `الحد الأقصى ${this.maxImages} صور مسموح`
+        : `Maximum ${this.maxImages} photos allowed`;
     }
 
     return null;
