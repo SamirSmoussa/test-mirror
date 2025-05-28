@@ -51,10 +51,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 80vw;
-  max-width: 480px;
-  height: 40vh;
-  max-height: 360px;
+  width: 50%;
+  height: 30%;
   border-radius: 50%;
   background: linear-gradient(
     135deg,
@@ -67,17 +65,9 @@
   filter: blur(50px);
   animation: pulse 4s ease-in-out infinite;
   backdrop-filter: blur(25px);
-  box-shadow: 0 0 80px rgba(25, 113, 229, 0.4),
-    0 0 120px rgba(25, 113, 229, 0.3), inset 0 0 40px rgba(25, 113, 229, 0.2);
+  box-shadow: 0 0 80px rgba(25, 113, 229, 0.5),
+    0 0 120px rgba(25, 113, 229, 0.4), inset 0 0 40px rgba(25, 113, 229, 0.3);
   will-change: transform, opacity;
-  pointer-events: none;
-  z-index: 1;
-}
-@media (max-width: 768px) {
-  .blur-effect {
-    width: 90vw;
-    height: 35vh;
-  }
 }
 
 @keyframes pulse {
@@ -389,10 +379,10 @@ textarea.custom-input {
 
 @keyframes rotate {
   0% {
-    transform: rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   100% {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -435,47 +425,49 @@ textarea.custom-input {
     #2b303c 0.38%,
     #191c23 100%
   );
-}
 
-/* Outer rotating animated border */
-.conic::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  left: -50%;
-  top: -50%;
-  width: 250%;
-  height: 250%;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-image: conic-gradient(
-    from 0deg,
-    #1971e5 0deg,
-    #1dc780 72deg,
-    #498eea 144deg,
-    #1574f2 216deg,
-    #1dc780 288deg,
-    #1971e5 360deg
-  );
-  animation: rotate 8s linear infinite, pulseGlow 4s ease-in-out infinite;
-}
+  // Outer rotating animated border
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 300%;
+    height: 300%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: conic-gradient(
+      from 0deg,
+      #1971e5 0deg,
+      #1dc780 72deg,
+      #498eea 144deg,
+      #1574f2 216deg,
+      #1dc780 288deg,
+      #1971e5 360deg
+    );
+    animation: rotate 8s linear infinite, pulseGlow 4s ease-in-out infinite;
+    will-change: transform;
+  }
 
-/* Inner content box with enhanced inner shadow */
-.conic::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 8px;
-  top: 8px;
-  width: calc(100% - 16px);
-  height: calc(100% - 16px);
-  background: radial-gradient(
-    61.85% 61.85% at 50% 38.15%,
-    #2b303c 0.38%,
-    #191c23 100%
-  );
-  border-radius: 8px;
-  animation: innerPulse 6s ease-in-out infinite;
+  // Inner content box
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 8px;
+    top: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    background: radial-gradient(
+      61.85% 61.85% at 50% 38.15%,
+      #2b303c 0.38%,
+      #191c23 100%
+    );
+    border-radius: 8px;
+    animation: innerPulse 6s ease-in-out infinite;
+  }
 }
 
 /* Enhanced version with extra effects */
