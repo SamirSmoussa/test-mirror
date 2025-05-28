@@ -1,0 +1,18 @@
+<div class="flex flex-col items-center w-full" dir="rtl">
+  <!-- Stars -->
+  <div class="flex justify-center items-center space-x-reverse space-x-2 mb-1">
+    <span *ngFor="let star of stars; let i = index"
+      class="text-4xl cursor-pointer transition-transform duration-200 hover:scale-110" [ngClass]="{
+        'text-gray-600': i >= (hoverValue || value),
+        'text-yellow-400 drop-shadow-md': i < (hoverValue || value)
+      }" (click)="rate(i + 1)" (mouseenter)="hoverValue = i + 1" (mouseleave)="hoverValue = 0">
+      ★
+    </span>
+  </div>
+
+  <!-- Labels under stars -->
+  <div class="flex justify-between w-full  text-sm text-white/60 font-medium">
+    <span>{{en == 'en' ? 'Bad' : 'سيء'}}</span>
+    <span>{{en == 'en' ? 'Good' : 'ممتاز' }}</span>
+  </div>
+</div>

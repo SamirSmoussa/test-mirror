@@ -1,0 +1,320 @@
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 2s linear infinite;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hide-scrollbar {
+    overflow-x: visible;
+  }
+}
+
+/* Custom animations for AI processing */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-vertical {
+  0% {
+    top: -4px;
+  }
+
+  50% {
+    top: 50%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes scan-horizontal {
+  0% {
+    left: -4px;
+  }
+
+  50% {
+    left: 50%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-scan-vertical {
+  animation: scan-vertical 2s ease-in-out infinite;
+}
+
+.animate-scan-horizontal {
+  animation: scan-horizontal 2.5s ease-in-out infinite;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-1500 {
+  animation-delay: 1.5s;
+}
+
+/* Enhanced border width for loading ring */
+.border-3 {
+  border-width: 3px;
+}
+
+/* Improved button hover effects */
+.transform {
+  transition: transform 0.2s ease-in-out;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Touch-friendly scrolling */
+@media (max-width: 768px) {
+  .scrollbar-hide {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Better touch targets */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Optimize for very small screens */
+@media (max-width: 375px) {
+  .snap-start {
+    scroll-snap-align: center;
+  }
+}
+/* Put this in your styles.css or component styles if using SCSS/CSS */
+.conic {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100lvh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+}
+
+.conic::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: -50%;
+  top: -50%;
+  width: 300%;
+  height: 300%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: conic-gradient(
+    from 0deg,
+    #1971e5 0deg,
+    #1dc780 72deg,
+    #498eea 144deg,
+    #1574f2 216deg,
+    #1dc780 288deg,
+    #1971e5 360deg
+  );
+  animation: rotate 8s linear infinite, pulseGlow 4s ease-in-out infinite;
+}
+
+.conic::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8px;
+  top: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  );
+  border-radius: 8px;
+  animation: innerPulse 6s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes innerPulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.4);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-conic {
+  0% {
+    background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+  }
+  100% {
+    background: conic-gradient(from 360deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+  }
+}
+
+.animate-wave {
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scan 2s linear infinite;
+}
+
+.animate-progress {
+  animation: progress 2s ease-in-out infinite;
+}
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-scan {
+  animation: scan 2s ease-in-out infinite;
+}

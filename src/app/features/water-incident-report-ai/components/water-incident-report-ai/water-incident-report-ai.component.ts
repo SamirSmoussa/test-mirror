@@ -1,8 +1,9 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, Inject, OnInit, PLATFORM_ID, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
+import { Location } from '@angular/common';
 import { MapService } from '../../../../_shared/_services/map.service';
 import { NafathService } from '../../../../_shared/_services/nafath.service';
 import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
@@ -12,18 +13,19 @@ import { Router } from '@angular/router';
 import { AutoLocationComponent } from '../auto-location/auto-location.component';
 import { IAddressNew, ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
 import { SubmitWaterIncidentReportDTO } from '../../../../_shared/_models/IWaterIncidentReport.interface';
-import { catchError, EMPTY, finalize, forkJoin, map } from 'rxjs';
+import { catchError, EMPTY, finalize, forkJoin, map, take } from 'rxjs';
 import { DgaToasterService } from '../../../../_shared/_dga-toaster/services/dga-toaster.service';
 import { AICameraCaptureComponent } from '../ai-camera-capture/ai-camera-capture.component';
+import { RatingComponent } from '../rating/rating.component';
 
 @Component({
   selector: 'app-water-incident-report-ai',
   standalone: true,
-  imports: [CommonModule, AutoLocationComponent, ReactiveFormsModule, AICameraCaptureComponent, FormsModule],
+  imports: [CommonModule, AutoLocationComponent, ReactiveFormsModule, AICameraCaptureComponent, FormsModule, RatingComponent],
   templateUrl: './water-incident-report-ai.component.html',
   styleUrl: './water-incident-report-ai.component.scss'
 })
-export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
+export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, OnDestroy {
   // ✅ Fixed ViewChild declaration with proper property name
   @ViewChild(AICameraCaptureComponent)
   aiCameraComponent!: AICameraCaptureComponent;
@@ -37,6 +39,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
   `;
 
   form!: FormGroup;
+  feedbackForm!: FormGroup;
   incidentTypes: { value: string; label: string }[] = [];
   dataAccuracyChecked = false;
   showLogo = false;
@@ -59,6 +62,10 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
   // Signal
   stepSignal = this.waterIncidentReportService.step;
 
+  // Modal methods
+  showModal = false;
+  referenceNumber: string = '';
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
@@ -68,7 +75,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
     private waterIncidentReportService: WaterIncidentReportAiService,
     private router: Router,
     private toast: DgaToasterService,
-    private mapService: MapService
+    private mapService: MapService,
+    private location: Location
   ) { }
 
   ngOnInit(): void {
@@ -77,6 +85,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
       setTimeout(() => {
         this.introMovedUp = true;
       }, 3500);
+
+      this.initBackButtonPrevention();
     }
 
     this.initForms();
@@ -84,28 +94,42 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    //
     this.subscribeToAICameraProcessingState();
+  }
+
+  ngOnDestroy(): void {
+    this.removeAllListeners();
   }
 
   private initForms(): void {
     this.form = this.fb.group({
       identityNumber: [
-        '1097405326',
+        '',
         [Validators.required],
       ],
       mobileNumber: [
-        '0595399393',
+        '',
         [Validators.required],
       ],
       // Location
-      latitude: [null],
-      longitude: [null],
+      latitude: [
+        null,
+        [Validators.required, Validators.min(-90), Validators.max(90)],
+      ],
+      longitude: [
+        null,
+        [Validators.required, Validators.min(-180), Validators.max(180)],
+      ],
       // Incident details
       incidentTypeCode: [{ value: '', label: '' }],
       comments: [''],
       images: [null, Validators.required],
       dataAccuracyChecked: [false, [Validators.requiredTrue]] // Requires checkbox to be checked
+    });
+
+    this.feedbackForm = this.fb.group({
+      starts: [''],
+      comment: ['']
     });
   }
 
@@ -137,6 +161,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
 
   prevStep(): void {
     if (this.stepSignal() === 1) {
+      this.removeAllListeners(); // Clean up before navigation
       this.router.navigate(['/']);
       return;
     }
@@ -370,7 +395,9 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
 
     if (this.aiCameraComponent) {
       finalTransactionIds = this.aiCameraComponent.getTransactionIds();
-      finalImageHashes = this.aiCameraComponent.getImageHashes();
+      finalImageHashes = this.aiCameraComponent.images.map((image) => {
+        return image.imageHash;
+      });
 
       console.log('Final transaction IDs from component:', finalTransactionIds);
       console.log('Final image hashes from component:', finalImageHashes);
@@ -383,8 +410,10 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
         identityNumber: this.form.value.identityNumber,
         mobileNumber: this.form.value.mobileNumber,
       },
-      latitude: -54.98752,
-      longitude: -3.87829,
+      latitude: this.form.value.latitude,
+      longitude: this.form.value.longitude,
+      // latitude: 26.36564,
+      // longitude: 35.866,
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
@@ -402,8 +431,35 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
     console.log('Transaction IDs:', report.imageTransactionIds);
     console.log('Image Hashes:', report.imageHashes);
 
+    this.nafathService
+      .startNafathAuthentication(report.reportedByUser.identityNumber)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            this.submitReport(report);
+            break;
+          case 'CANCELLED':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          default:
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+        }
+      });
+
     // Submit report
-    this.submitReport(report);
+    // this.submitReport(report);
   }
 
   /**
@@ -445,8 +501,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
       .subscribe({
         next: (res) => {
           console.log('Report submitted successfully:', res);
-          // this.showSuccessAlert(res.incidentReferenceNumber);
-          // Reset the form to allow for a new submission
+          this.referenceNumber = res.incidentReferenceNumber
+          this.nextStep()
           this.resetForm();
         },
         error: (err: HttpErrorResponse) => {
@@ -535,21 +591,119 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit {
 
     // Set default values
     this.form.patchValue({
-      identityNumber: '1097405326',
-      mobileNumber: '0595399393',
+      identityNumber: '',
+      mobileNumber: '',
     });
 
     console.log('Form reset complete');
   }
 
   // Modal methods
-  showModal = false;
-
   closeModal(): void {
     this.showModal = false;
   }
 
   openModal(): void {
     this.showModal = true;
+  }
+
+  newSubmitReport() {
+    if (isPlatformBrowser(this.platformId)) {
+      window.location.reload();
+      this.resetForm();
+    }
+  }
+
+  // ==================== BACK BUTTON PREVENTION METHODS ====================
+
+  // Setup back button prevention - IMPROVED VERSION
+  private setupBackButtonPrevention(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    // Method 1: Add a hash to create history entry
+    if (!window.location.hash) {
+      window.location.hash = 'no-back';
+    }
+
+    // Method 2: Listen for hashchange
+    window.addEventListener('hashchange', this.handleHashChange.bind(this));
+
+    // Method 3: Listen for popstate as backup
+    window.addEventListener('popstate', this.handleBackButton.bind(this));
+
+    // Method 4: Push state as additional backup
+    history.pushState({ page: 'water-incident' }, '', window.location.href);
+  }
+
+  // Handle hash change (primary method)
+  private handleHashChange(event: HashChangeEvent): void {
+    const message = this.en === 'en'
+      ? 'Are you sure you want to leave this page? Your progress might be lost.'
+      : 'هل أنت متأكد من أنك تريد مغادرة هذه الصفحة؟ قد يتم فقدان تقدمك.';
+
+    const shouldLeave = confirm(message);
+
+    if (!shouldLeave) {
+      // Prevent navigation by restoring hash
+      window.location.hash = 'no-back';
+    } else {
+      // Allow navigation - remove listeners first to prevent loops
+      this.removeAllListeners();
+      window.history.back();
+    }
+  }
+
+  // Handle browser back button (backup method)
+  private handleBackButton(event: PopStateEvent): void {
+    const message = this.en === 'en'
+      ? 'Are you sure you want to leave this page? Your progress might be lost.'
+      : 'هل أنت متأكد من أنك تريد مغادرة هذه الصفحة؟ قد يتم فقدان تقدمك.';
+
+    const shouldLeave = confirm(message);
+
+    if (!shouldLeave) {
+      // Prevent navigation by pushing state again
+      history.pushState({ page: 'water-incident' }, '', window.location.href);
+      window.location.hash = 'no-back';
+    } else {
+      // Allow navigation
+      this.removeAllListeners();
+    }
+  }
+
+  // Remove all listeners to prevent conflicts
+  private removeAllListeners(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      window.removeEventListener('popstate', this.handleBackButton.bind(this));
+      window.removeEventListener('hashchange', this.handleHashChange.bind(this));
+    }
+  }
+
+  // REMOVED: beforeunload handler so page reload works normally
+  // No @HostListener('window:beforeunload') - this allows normal page refresh
+
+  // Helper method to determine if leaving should be prevented (still used for back button logic)
+  private shouldPreventLeaving(): boolean {
+    return (
+      this.form?.dirty ||
+      this.stepSignal() > 1 ||
+      this.imageTransactionIds.length > 0 ||
+      this.locationCollected ||
+      this.form?.get('incidentTypeCode')?.value?.value
+    );
+  }
+
+  // Initialize back button prevention
+  private initBackButtonPrevention(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      setTimeout(() => {
+        this.setupBackButtonPrevention();
+      }, 1000); // Increased delay to ensure page is fully loaded
+    }
+  }
+
+  // Add this method to clean up when navigating away properly
+  onRouteChange(): void {
+    this.removeAllListeners();
   }
 }
