@@ -104,11 +104,11 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   private initForms(): void {
     this.form = this.fb.group({
       identityNumber: [
-        '1097405326',
+        '',
         [Validators.required],
       ],
       mobileNumber: [
-        '0595399393',
+        '',
         [Validators.required],
       ],
       // Location
@@ -410,10 +410,10 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
         identityNumber: this.form.value.identityNumber,
         mobileNumber: this.form.value.mobileNumber,
       },
-      // latitude: this.form.value.latitude,
-      // longitude: this.form.value.longitude,
-      latitude: 26.36564,
-      longitude: 35.866,
+      latitude: this.form.value.latitude,
+      longitude: this.form.value.longitude,
+      // latitude: 26.36564,
+      // longitude: 35.866,
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
@@ -591,8 +591,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
     // Set default values
     this.form.patchValue({
-      identityNumber: '1097405326',
-      mobileNumber: '0595399393',
+      identityNumber: '',
+      mobileNumber: '',
     });
 
     console.log('Form reset complete');
