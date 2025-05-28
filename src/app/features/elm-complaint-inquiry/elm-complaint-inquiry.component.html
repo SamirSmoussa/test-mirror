@@ -1,0 +1,162 @@
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
+    [isBodyOverlapped]="true">
+    <!-- overlapped page -->
+    <section class="my-8 ">
+        <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+            [ngClass]="inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched? 'items-center': 'items-end'">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('beneficiaryId'))"
+                    [label]="language == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+                    [placeholder]="language == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true"
+                    [exactLength]="10" [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
+                    [customErrorMsg]="language === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+                    [startsWith]="['1', '2']">
+                </app-text-input-modern-2>
+
+                <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('mobileNumber'))"
+                    [label]="language == 'en' ? 'Phone Number' : 'رقم الجوال'"
+                    [placeholder]="language == 'en' ? '05********' : '05********'" [isRequired]="true"
+                    [isNumericOnly]="true" [startsWith]="'05'" [exactLength]="10"
+                    (input)="onQueryComplaintIdNumberInput($event)"
+                    [customErrorMsg]="language === 'en' ? 'Please enter a valid Saudi mobile number' : 'يرجى إدخال رقم جوال سعودي صحيح'">
+                </app-text-input-modern-2>
+
+
+            </div>
+            <!-- <button> -->
+            <div class="grid grid-cols-1 justify-self-end">
+                <app-dga-button [type]="'submit'" [disabled]="inquiryForm.invalid || isSending"
+                    [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'" [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "></app-dga-button>
+            </div>
+            <!-- </button> -->
+        </form>
+    </section>
+    <div *ngIf="complaint" class="overflow-x-auto">
+        <!-- Main Container -->
+        <div>
+            <div class="mx-auto w-full overflow-x-auto">
+                <div>
+                    <div class="overflow-x-auto no-scrollbar">
+                        <!-- Mobile View -->
+                        <div class="block h-auto md:hidden">
+                            <div *ngFor="let complaint of complaint.data"
+                                class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm p-4">
+                                <div class="mb-4">
+                                    <p class="font-semibold">
+                                        {{ language == "en" ? 'Complaint Number' : 'رقم الشكوى' }} :
+                                        {{ complaint.ticketNo }}
+                                    </p>
+                                </div>
+                                <div class="mb-4">
+                                    <p>
+                                        {{ language == "en" ? 'Complaint Status' : 'الحالة' }} :
+                                        {{ language === "en" ? complaint.enStatus : complaint.arStatus }}
+                                    </p>
+                                </div>
+                                <div class="mb-4">
+                                    <p class="font-medium mb-1">
+                                        {{ language == "en" ? 'Comment' : 'التعليق' }}:
+                                    </p>
+                                    <div class="relative">
+                                        <ng-container *ngIf="!complaint.finalSolution">
+                                            <p class="text-gray-700">
+                                                {{language == "en" ? 'No Comment' : 'لا يوجد تعليق'}}
+                                            </p>
+                                        </ng-container>
+                                        <ng-container *ngIf="complaint.finalSolution">
+                                            <p *ngIf="!complaint.showFullComment && complaint.finalSolution.length > 100"
+                                                class="text-gray-700 break-words">
+                                                {{ complaint.finalSolution.substring(0, 100) + '...' }}
+                                                <span class="link-DGA cursor-pointer"
+                                                    (click)="complaint.showFullComment = true">
+                                                    {{ language == "en" ? '(more)' : '(المزيد)' }}
+                                                </span>
+                                            </p>
+                                            <p *ngIf="complaint.showFullComment || complaint.finalSolution.length <= 100"
+                                                class="text-gray-700 break-words">
+                                                {{ complaint.finalSolution }}
+                                                <span *ngIf="complaint.showFullComment" class="link-DGA cursor-pointer"
+                                                    (click)="complaint.showFullComment = false">
+                                                    {{ language == "en" ? '(less)' : '(أقل)' }}
+                                                </span>
+                                            </p>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    {{ complaint.createdDate | date:'medium' }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Desktop View -->
+                        <div class="hidden md:block overflow-auto border border-[#D2D6DB] rounded-xl">
+                            <table class="w-full overflow-hidden">
+                                <!-- Table Header -->
+                                <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
+                                    <tr class="text-md font-bold">
+                                        <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
+                                            {{ language === "en" ? "Complaint Number" : "رقم الشكوى" }}
+                                        </th>
+                                        <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
+                                            {{ language === "en" ? "Status" : "الحالة" }}
+                                        </th>
+                                        <th
+                                            class="text-start border-e border-[#D2D6DB] px-4 py-2 min-w-[200px] max-w-md">
+                                            {{ language === "en" ? "Comment" : "التعليق" }}
+                                        </th>
+                                        <th class="text-start  px-4 py-2 whitespace-nowrap">
+                                            {{ language === "en" ? "Creation Date" : "تاريخ الشكوى" }}
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <!-- Table Body -->
+                                <tbody>
+                                    <tr *ngFor="let item of complaint.data; let i = index" class="dga-text-title-desc"
+                                        [ngClass]="complaint.data.length - 1 !== i ? 'border-b-2 border-[#EDEDED]' : ''">
+                                        <td class="px-4 py-2 whitespace-nowrap">{{ item.ticketNo }}</td>
+                                        <td class="px-4 py-2 whitespace-nowrap">
+                                            {{ language === "en" ? item.enStatus : item.arStatus }}
+                                        </td>
+                                        <td class="px-4 py-2 max-w-md">
+                                            <div class="relative w-full break-words">
+                                                <span *ngIf="!item.finalSolution">
+                                                    {{ language === "en" ? "No Comment" : 'لا يوجد تعليق' }}
+                                                </span>
+                                                <ng-container *ngIf="item.finalSolution">
+                                                    <div *ngIf="!item.showFullComment && item.finalSolution.length > 100"
+                                                        class="break-words">
+                                                        {{ item.finalSolution.substring(0, 100) + '...' }}
+                                                        <span class="link-DGA cursor-pointer"
+                                                            (click)="item.showFullComment = true">
+                                                            {{ language === "en" ? '(more)' : '(المزيد)' }}
+                                                        </span>
+                                                    </div>
+                                                    <div *ngIf="item.showFullComment || item.finalSolution.length <= 100"
+                                                        class="break-words">
+                                                        {{ item.finalSolution }}
+                                                        <span *ngIf="item.showFullComment"
+                                                            class="link-DGA cursor-pointer"
+                                                            (click)="item.showFullComment = false">
+                                                            {{ language === "en" ? '(less)' : '(أقل)' }}
+                                                        </span>
+                                                    </div>
+                                                </ng-container>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-2 whitespace-nowrap">{{ item.createdDate | date:'medium' }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-dga-page-container>
