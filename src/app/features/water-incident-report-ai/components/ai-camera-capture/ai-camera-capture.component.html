@@ -1,7 +1,6 @@
 <ng-container>
   <div class="w-full">
 
-
     <!-- Camera Upload Gallery - Fully Responsive -->
     <div class="mb-6 relative">
       <!-- Scrollable Image & Camera Button Row -->
@@ -44,7 +43,7 @@
           <!-- Camera Button Template -->
           <ng-template #cameraButton>
             <div class="flex-shrink-0 snap-start">
-              <button type="button" (click)="openCamera(i)"
+              <button type="button" (click)="openDeviceCamera(i)"
                 [disabled]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing"
                 class="group">
                 <div
@@ -84,98 +83,27 @@
       </div>
     </div>
 
-
-    <!-- Enhanced CSS for mobile -->
-
-    <!-- Full-Screen Camera Interface -->
-    <div *ngIf="showCameraModal && !isAnalyzing" class="fixed inset-0 bg-black z-[999999] flex flex-col ">
-      <!-- Camera Header -->
-      <div class="h-12 bg-transparent relative flex items-center justify-between px-4">
-        <button (click)="closeCameraModal()"
-          class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
-        <div class="flex items-center space-x-4">
-          <!-- Flash Button -->
-          <button (click)="toggleFlash()"
-            class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-200"
-            [ngClass]="{ 'bg-yellow-500/80': flashEnabled }">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </button>
-
-          <!-- Grid Toggle -->
-          <button (click)="toggleGrid()"
-            class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-200"
-            [ngClass]="{ 'bg-white/20': gridEnabled }">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Camera Viewfinder -->
-      <div class="flex-1 relative overflow-hidden">
-        <video #videoElement class="w-full h-full object-cover" [srcObject]="videoStream" autoplay playsinline
-          muted></video>
-
-        <!-- Grid Overlay -->
-        <div *ngIf="gridEnabled" class="absolute inset-0 pointer-events-none opacity-30">
-          <div class="w-full h-full grid grid-cols-3 grid-rows-3">
-            <div *ngFor="let i of [1,2,3,4,5,6,7,8,9]" class="border border-white/40"></div>
-          </div>
-        </div>
-
-
-      </div>
-
-      <!-- Camera Controls -->
-      <div class="relative h-32 bg-black/50 backdrop-blur-sm flex items-center justify-center px-8">
-        <!-- Capture Button (centered absolutely) -->
-        <button (click)="capturePhoto()" [disabled]="!videoStream"
-          class="absolute left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full bg-transparent flex items-center justify-center active:scale-95 overflow-hidden animate-pulse transition-all duration-500"
-          [ngClass]="!videoStream ? 'opacity-50 cursor-not-allowed' : ''" style="
-          padding: 3px;
-          background: conic-gradient(#1971e5 0deg, #1dc780 72deg, #498eea 144deg, #1574f2 216deg, #1dc780 288deg, #1971e5 360deg);
-        ">
-          <div style="background: black;" class="w-full h-full rounded-full flex items-center justify-center">
-            <div class="w-16 h-16 bg-white rounded-full shadow-lg z-10"></div>
-            <div class="absolute inset-2 w-16 h-16 bg-white/20 rounded-full z-0"></div>
-          </div>
-        </button>
-
-
-        <!-- Camera Flip Button (right side) -->
-        <button (click)="flipCamera()"
-          class="absolute right-8 w-12 h-12 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-          </svg>
-        </button>
-      </div>
-
-    </div>
+    <!-- Hidden File Input for Camera -->
+    <input #fileInput type="file" accept="image/*" capture="environment" style="display: none;"
+      (change)="onFileSelected($event)" />
 
     <!-- FULL-SCREEN IMAGE ANALYSIS OVERLAY WITH CONIC BORDER -->
     <div *ngIf="isAnalyzing"
-      class="conic relative w-full h-full flex items-center justify-center text-white overflow-hidden">
+      class="fixed inset-0 z-[999999] flex items-center justify-center text-white overflow-hidden">
+
+      <!-- Full Screen Background Image with Blur and Opacity -->
+      <div class="absolute inset-0 w-full h-full">
+        <img [src]="currentImagePreview" alt="Analyzing image"
+          class="absolute inset-0 w-full h-full object-cover blur-sm" />
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      </div>
 
       <!-- Content Container -->
-      <div class="text-center text-white px-6 relative">
+      <div class="text-center text-white px-6 relative z-10">
 
         <!-- AI Image with scan effect -->
         <div class="relative w-40 h-40 mx-auto mb-6">
           <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant" class=" animate-pulse" />
-
         </div>
 
         <!-- Title -->
@@ -193,11 +121,8 @@
       </div>
     </div>
 
-
-
     <!-- AI Verification Modal -->
     <div *ngIf="showAIVerificationModal && currentImagePreview" class="fixed inset-0 bg-black z-[999999] flex flex-col">
-
 
       <!-- Fullscreen Image with Overlay -->
       <div class="flex-1 relative overflow-hidden bg-black flex items-center justify-center p-4">
@@ -219,7 +144,6 @@
         }">
 
           <!-- icon -->
-
           <div class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center">
             <img *ngIf="!currentAIResult.isMatch" src="../../../../../assets/images/ai-x.svg" alt="">
             <img *ngIf="currentAIResult.isMatch" src="../../../../../assets/images/ai-correct.svg" alt="">
@@ -255,7 +179,6 @@
             </div>
           </div>
 
-
           <!-- Action Buttons -->
           <div class="flex gap-3 mt-4">
             <button type="button" (click)="closeAIVerificationModal()"
@@ -270,13 +193,8 @@
           </div>
         </div>
 
-
       </div>
     </div>
-
-
-    <!-- Canvas for capturing photos (hidden) -->
-    <canvas #canvasElement class="hidden"></canvas>
 
     <!-- Status Messages -->
     <div *ngIf="errorMessage"
@@ -310,50 +228,5 @@
       <span>{{ en === "ar" ? "يرجى تحديد نوع البلاغ أولا" : "Please select an incident type first" }}</span>
     </div>
 
-
-    <!-- CSS Animations -->
-    <style>
-      @keyframes scan-vertical {
-        0% {
-          top: 0%;
-        }
-
-        50% {
-          top: 50%;
-        }
-
-        100% {
-          top: 100%;
-        }
-      }
-
-      .animate-scan-vertical {
-        animation: scan-vertical 2s ease-in-out infinite;
-      }
-
-      .animation-delay-200 {
-        animation-delay: 0.2s;
-      }
-
-      .animation-delay-400 {
-        animation-delay: 0.4s;
-      }
-
-      .animation-delay-500 {
-        animation-delay: 0.5s;
-      }
-
-      .animation-delay-1000 {
-        animation-delay: 1s;
-      }
-
-      .border-3 {
-        border-width: 3px;
-      }
-
-      .backdrop-blur-lg {
-        backdrop-filter: blur(20px);
-      }
-    </style>
   </div>
 </ng-container>

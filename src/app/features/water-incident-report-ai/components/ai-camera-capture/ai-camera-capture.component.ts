@@ -64,8 +64,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   @Output() processingStateChange = new EventEmitter<boolean>();
   @Output() transactionIdReceived = new EventEmitter<string>();
 
-  @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
-  @ViewChild('canvasElement') canvasElement!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   clientName = 'SWA';
 
@@ -76,14 +75,8 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   isCapturing = false;
   isProcessing = false;
   isOptimizing = false;
+  isAnalyzing = false;
   errorMessage: string | null = null;
-
-  // Camera-specific properties
-  videoStream: MediaStream | null = null;
-  showCameraModal = false;
-  currentFacingMode: 'user' | 'environment' = 'environment';
-  flashEnabled = false;
-  gridEnabled = false;
 
   aiApiUrl =
     environment.apiUrl +
@@ -96,6 +89,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   showAIVerificationModal = false;
   currentAIResult: AIImageAnalysisResult | null = null;
   currentImagePreview: string | null = null;
+  currentCaptureIndex: number | undefined = 0;
 
   // Incident type mapping
   private incidentTypes: IncidentTypeMap = {
@@ -129,8 +123,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     if (this.valueChangesSubscription) {
       this.valueChangesSubscription.unsubscribe();
     }
-    // Clean up camera stream
-    this.stopCameraStream();
 
     // Clean up any object URLs
     this.images.forEach(image => {
@@ -205,207 +197,63 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Open camera modal and start video stream
+   * Open device camera using file input
    */
-  currentCaptureIndex: number | undefined = 0;
-  async openCamera(index?: number): Promise<void> {
+  openDeviceCamera(index?: number): void {
     this.currentCaptureIndex = index;
-
     this.clearError();
 
     if (!this.validateBeforeCapture()) {
       return;
     }
 
-    this.isCapturing = true;
+    // Trigger the hidden file input
+    if (this.fileInput) {
+      this.fileInput.nativeElement.click();
+    }
+  }
 
-    try {
-      await this.startCameraStream();
-      this.showCameraModal = true;
-      this.isCapturing = false;
+  /**
+   * Handle file selection from device camera
+   */
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
 
-      // Set up video element once modal is shown
-      setTimeout(() => {
-        if (this.videoElement && this.videoStream) {
-          this.videoElement.nativeElement.srcObject = this.videoStream;
-          // Ensure video plays on mobile devices
-          this.videoElement.nativeElement.play().catch(console.error);
-        }
-      }, 100);
+    if (file) {
+      this.processSelectedFile(file);
+    }
 
-    } catch (error) {
-      console.error('Camera access error:', error);
-      this.isCapturing = false;
+    // Clear the input so the same file can be selected again
+    input.value = '';
+  }
+
+  /**
+   * Process the selected file from device camera
+   */
+  private processSelectedFile(file: File): void {
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
       this.setError(
         this.en === 'en'
-          ? 'Failed to access camera. Please check permissions.'
-          : 'فشل في الوصول للكاميرا. يرجى التحقق من الأذونات.'
-      );
-    }
-  }
-
-  /**
-   * Start camera stream with current settings
-   */
-  private async startCameraStream(): Promise<void> {
-    const constraints: MediaStreamConstraints = {
-      video: {
-        facingMode: this.currentFacingMode,
-        width: { ideal: 1920, max: 1920 },
-        height: { ideal: 1080, max: 1080 }
-      },
-      audio: false
-    };
-
-    this.videoStream = await navigator.mediaDevices.getUserMedia(constraints);
-  }
-
-  /**
-   * Toggle between front and back camera
-   */
-  async flipCamera(): Promise<void> {
-    if (!this.videoStream) return;
-
-    // Stop current stream
-    this.stopCameraStream();
-
-    // Switch facing mode
-    this.currentFacingMode = this.currentFacingMode === 'environment' ? 'user' : 'environment';
-
-    try {
-      // Start new stream with different camera
-      await this.startCameraStream();
-
-      // Update video element
-      if (this.videoElement && this.videoStream) {
-        this.videoElement.nativeElement.srcObject = this.videoStream;
-        this.videoElement.nativeElement.play().catch(console.error);
-      }
-    } catch (error) {
-      console.error('Camera flip error:', error);
-      // Fallback to previous camera
-      this.currentFacingMode = this.currentFacingMode === 'environment' ? 'user' : 'environment';
-      try {
-        await this.startCameraStream();
-        if (this.videoElement && this.videoStream) {
-          this.videoElement.nativeElement.srcObject = this.videoStream;
-          this.videoElement.nativeElement.play().catch(console.error);
-        }
-      } catch (fallbackError) {
-        this.setError(
-          this.en === 'en'
-            ? 'Failed to switch camera.'
-            : 'فشل في تبديل الكاميرا.'
-        );
-      }
-    }
-  }
-
-  /**
-   * Toggle flash (torch)
-   */
-  async toggleFlash(): Promise<void> {
-    if (!this.videoStream) return;
-
-    try {
-      const track = this.videoStream.getVideoTracks()[0];
-      const capabilities = track.getCapabilities();
-
-      if ('torch' in capabilities) {
-        this.flashEnabled = !this.flashEnabled;
-        await track.applyConstraints({
-          advanced: [{ torch: this.flashEnabled } as any]
-        });
-      } else {
-        // Flash not supported on this device
-        console.log('Flash/torch not supported on this device');
-      }
-    } catch (error) {
-      console.error('Flash toggle error:', error);
-      // Silently fail for unsupported devices
-    }
-  }
-
-  /**
-   * Toggle grid overlay
-   */
-  toggleGrid(): void {
-    this.gridEnabled = !this.gridEnabled;
-  }
-
-  /**
-   * Capture photo from video stream
-   */
-
-  isAnalyzing = false;
-  capturePhoto(): void {
-    this.isAnalyzing = true
-
-
-    if (!this.videoElement || !this.canvasElement || !this.videoStream) {
-      return;
-    }
-
-    const video = this.videoElement.nativeElement;
-    const canvas = this.canvasElement.nativeElement;
-    const context = canvas.getContext('2d');
-
-    if (!context) {
-      this.setError(
-        this.en === 'en'
-          ? 'Failed to capture photo.'
-          : 'فشل في التقاط الصورة.'
+          ? 'Please select a valid image file.'
+          : 'يرجى اختيار ملف صورة صالح.'
       );
       return;
     }
 
-    // Set canvas dimensions to match video
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-
-    // Draw the current video frame to canvas
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-    // Convert canvas to blob
-    canvas.toBlob((blob) => {
-      if (blob) {
-        // Create a file from the blob
-        const imageIndex = this.images.length + 1;
-        const fileName = `CameraCapture${imageIndex}.jpg`;
-        const file = new File([blob], fileName, { type: 'image/jpeg' });
-
-        this.closeCameraModal();
-
-        // Close camera modal first
-
-        // Process the captured image
-        this.optimizeAndProcessImage(file);
-      } else {
-        this.setError(
-          this.en === 'en'
-            ? 'Failed to create image file.'
-            : 'فشل في إنشاء ملف الصورة.'
-        );
-      }
-    }, 'image/jpeg', 0.8); // Use JPEG with 80% quality
-  }
-
-  /**
-   * Close camera modal and stop video stream
-   */
-  closeCameraModal(): void {
-    this.showCameraModal = false;
-    this.stopCameraStream();
-  }
-
-  /**
-   * Stop camera video stream
-   */
-  private stopCameraStream(): void {
-    if (this.videoStream) {
-      this.videoStream.getTracks().forEach(track => track.stop());
-      this.videoStream = null;
+    // Validate file size (e.g., max 10MB)
+    const maxSize = 10 * 1024 * 1024; // 10MB
+    if (file.size > maxSize) {
+      this.setError(
+        this.en === 'en'
+          ? 'Image file is too large. Maximum size is 10MB.'
+          : 'ملف الصورة كبير جداً. الحد الأقصى للحجم 10 ميجابايت.'
+      );
+      return;
     }
+
+    this.optimizeAndProcessImage(file);
   }
 
   /**
@@ -428,16 +276,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
         this.en === 'en'
           ? 'National ID is required.'
           : 'رقم الهوية الوطنية مطلوب.'
-      );
-      return false;
-    }
-
-    // Check if camera exists
-    if (!this.hasCamera) {
-      this.setError(
-        this.en === 'en'
-          ? 'No camera found on this device.'
-          : 'لم يتم العثور على كاميرا على هذا الجهاز.'
       );
       return false;
     }
@@ -524,6 +362,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
 
     // Start AI processing phase
     this.isProcessing = true;
+    this.isAnalyzing = true;
     this.clearError();
 
     const formData = new FormData();
@@ -550,7 +389,6 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         this.isAnalyzing = false;
-
         this.handleAIError(error);
       },
     });
@@ -816,53 +654,9 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       event.preventDefault();
       switch (action) {
         case 'capture':
-          this.openCamera();
-          break;
-        case 'closeCamera':
-          this.closeCameraModal();
-          break;
-        case 'capturePhoto':
-          this.capturePhoto();
-          break;
-        case 'flipCamera':
-          this.flipCamera();
-          break;
-        case 'toggleFlash':
-          this.toggleFlash();
-          break;
-        case 'toggleGrid':
-          this.toggleGrid();
+          this.openDeviceCamera();
           break;
       }
-    }
-  }
-
-  /**
-   * Handle window resize for camera modal
-   */
-  onWindowResize(): void {
-    if (this.showCameraModal && this.videoElement && this.videoStream) {
-      // Refresh video element on window resize
-      setTimeout(() => {
-        if (this.videoElement?.nativeElement) {
-          this.videoElement.nativeElement.play().catch(console.error);
-        }
-      }, 100);
-    }
-  }
-
-  /**
-   * Check if device supports flash
-   */
-  checkFlashSupport(): boolean {
-    if (!this.videoStream) return false;
-
-    try {
-      const track = this.videoStream.getVideoTracks()[0];
-      const capabilities = track.getCapabilities();
-      return 'torch' in capabilities;
-    } catch (error) {
-      return false;
     }
   }
 
@@ -926,10 +720,7 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
       isCapturing: this.isCapturing,
       incidentType: this.incidentTypeCode,
       nationalId: this.nationalId,
-      maxImages: this.maxImages,
-      currentFacingMode: this.currentFacingMode,
-      flashEnabled: this.flashEnabled,
-      gridEnabled: this.gridEnabled
+      maxImages: this.maxImages
     };
   }
 }
