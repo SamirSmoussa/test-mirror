@@ -690,3 +690,46 @@
     animation: scan 2.5s ease-in-out infinite;
   }
 }
+
+.ai-result-card {
+  background: linear-gradient(
+    125.56deg,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.1)
+  );
+  border-radius: 8px;
+  padding: 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--border-gradient);
+    border-radius: 8px;
+    padding: 2px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+    z-index: -1;
+  }
+
+  &.match::before {
+    --border-gradient: linear-gradient(
+      125.21deg,
+      rgba(25, 113, 229, 0) 14.85%,
+      rgba(23, 101, 203, 0) 38.37%,
+      rgba(27, 191, 117, 0) 59.54%,
+      #1bbf75 87.77%
+    );
+  }
+
+  &.no-match::before {
+    --border-gradient: linear-gradient(
+      125.21deg,
+      rgba(25, 113, 229, 0) 14.85%,
+      rgba(23, 101, 203, 0) 38.37%,
+      rgba(230, 45, 73, 0) 59.54%,
+      #e62d49 87.77%
+    );
+  }
+}
