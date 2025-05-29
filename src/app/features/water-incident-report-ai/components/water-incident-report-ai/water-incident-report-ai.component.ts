@@ -187,6 +187,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       return;
     }
     this.stepSignal.update((step) => step - 1);
+    this.resetForm();
   }
 
   // ===== LOCATION METHODS =====
@@ -673,6 +674,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
     // Reset form and state
     this.form.reset();
+    this.feedbackForm.reset();
+    this.aiCameraComponent?.clear();
     this.locationData = null;
     this.locationCollected = false;
     this.dataAccuracyChecked = false;

@@ -1,16 +1,14 @@
 <ng-container>
-  <div class="w-full">
-
-    <!-- Camera Upload Gallery - Fully Responsive -->
+  <div class="w-full h-full">
+    <!-- Main Camera Upload Gallery -->
     <div class="mb-6 relative">
-      <!-- Scrollable Image & Camera Button Row -->
+      <!-- Image Gallery Row -->
       <div
         class="flex overflow-x-auto gap-3 md:gap-4 pb-4 px-3 md:px-4 snap-x snap-mandatory scrollbar-hide justify-start md:justify-center"
         style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">
 
         <ng-container *ngFor="let item of [].constructor(maxImages); let i = index">
-
-          <!-- If image exists -->
+          <!-- Existing Image Display -->
           <div *ngIf="images[i]; else cameraButton" class="relative group flex-shrink-0 snap-start">
             <div
               class="relative w-[140px] h-[190px] sm:w-[170px] sm:h-[230px] md:w-[200px] md:h-[270px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
@@ -20,7 +18,7 @@
                 <img [src]="images[i].url" alt="Captured image"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 z-0" />
 
-                <!-- Remove Image Button -->
+                <!-- Remove Button -->
                 <button type="button" (click)="removeImage(i)" aria-label="Remove image"
                   class="absolute top-2 end-2 z-10 rounded-full p-1.5 bg-black/50 text-white flex items-center justify-center transition-all duration-200 shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-red-400">
                   <img src="../../../../../assets/images/delete-02.svg" alt="Delete" class="w-5 h-5" />
@@ -46,12 +44,12 @@
               <button type="button" (click)="openDeviceCamera(i)"
                 [disabled]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing"
                 class="group">
+
                 <div
                   class="w-[140px] h-[190px] sm:w-[170px] sm:h-[230px] md:w-[200px] md:h-[270px] rounded-xl border border-white/10 bg-[#1c2128]/50 shadow-lg flex flex-col items-center justify-center text-center transition-all"
-                  [ngClass]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing
-                ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-[#1c2128]/70'">
+                  [ngClass]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-[#1c2128]/70'">
 
-                  <!-- Processing Spinner -->
+                  <!-- Processing State -->
                   <div *ngIf="isProcessing || isOptimizing || isCapturing" class="flex flex-col items-center">
                     <div
                       class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mb-2">
@@ -78,11 +76,10 @@
               </button>
             </div>
           </ng-template>
-
         </ng-container>
       </div>
 
-      <!-- Enhanced Info Section -->
+      <!-- Info Section -->
       <div class="flex items-center justify-center gap-2 w-full">
         <img src="../../../../../assets/images/info-ai.svg" alt="info" class="w-5 h-5 mt-1" />
         <p class="text-sm text-[#949599]">
@@ -90,164 +87,125 @@
           the incident location' }}
         </p>
       </div>
-
-
     </div>
 
-    <!-- Simple Desktop Camera Interface - Full Screen -->
-    <div *ngIf="showDesktopCamera && !isAnalyzing "
-      class="fixed inset-0 w-screen h-screen bg-black z-[999999] flex flex-col overflow-hidden">
+    <!-- Desktop Camera Modal -->
+    <div *ngIf="showDesktopCamera && !isAnalyzing" class="fixed inset-0 bg-black z-[999999] flex flex-col">
 
       <!-- Camera Header -->
-      <div class="h-16 bg-black/80 relative flex items-center justify-between px-6 flex-shrink-0">
+      <div class="h-12 bg-transparent relative flex items-center justify-between px-4">
         <button type="button" (click)="closeDesktopCamera()"
-          class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+          class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all duration-200">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-
-        <h3 class="text-white text-lg font-semibold">
-          {{ en === "ar" ? "التقاط صورة جديدة" : "Capture New Photo" }}
-        </h3>
-
-        <div class="w-12"></div> <!-- Spacer for centering -->
       </div>
 
       <!-- Camera Viewfinder -->
-      <div class="flex-1 relative overflow-hidden bg-black min-h-0">
-        <video id="desktopVideoElement" class="w-full h-full object-cover" autoplay playsinline muted>
-        </video>
+      <div class="flex-1 relative overflow-hidden">
+        <video id="desktopVideoElement" class="w-full h-full object-cover" autoplay playsinline muted></video>
 
-        <!-- Instructions Overlay -->
-        <div class="absolute top-4 left-4 right-4 z-10">
-          <div class="bg-black/60 backdrop-blur-sm rounded-lg p-3">
-            <p class="text-white text-sm text-center">
-              {{ en === "ar"
-              ? "وجه الكاميرا نحو موقع البلاغ واضغط زر التقاط الصورة"
-              : "Point the camera at the incident location and press the capture button" }}
-            </p>
-          </div>
+        <!-- Focus Frame -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-48 h-48 border-2 border-white/30 rounded-lg animate-pulse"></div>
         </div>
       </div>
 
       <!-- Camera Controls -->
-      <div class="h-24 bg-black/80 flex items-center justify-center px-8 flex-shrink-0 relative">
-
-        <!-- Cancel Button -->
-        <button type="button" (click)="closeDesktopCamera()" class="absolute left-8 px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30
-          transition-colors">
-          {{ en === "ar" ? "إلغاء" : "Cancel" }}
-        </button>
-
+      <div class="relative h-32 bg-black/50 backdrop-blur-sm flex items-center justify-center px-8">
         <!-- Capture Button -->
-        <button type="button" (click)="captureDesktopPhoto()"
-          class="w-16 h-16 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg">
-          <div class="w-12 h-12 rounded-full bg-black flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+        <button type="button" (click)="captureDesktopPhoto()" [disabled]="!desktopVideoStream"
+          class="w-20 h-20 rounded-full bg-transparent flex items-center justify-center active:scale-95 transition-all duration-200 hover:scale-105"
+          [ngClass]="!desktopVideoStream ? 'opacity-50 cursor-not-allowed' : ''"
+          style="padding: 3px; background: conic-gradient(#1971e5 0deg, #1dc780 72deg, #498eea 144deg, #1574f2 216deg, #1dc780 288deg, #1971e5 360deg);">
+
+          <div class="w-full h-full rounded-full flex items-center justify-center bg-black">
+            <div class="w-16 h-16 bg-white rounded-full shadow-lg relative overflow-hidden">
+              <div class="absolute inset-2 w-12 h-12 bg-white/20 rounded-full animate-pulse"></div>
+            </div>
           </div>
         </button>
-
-        <!-- Instructions -->
-        <div class="absolute right-8">
-          <p class="text-white/70 text-sm">
-            {{ en === "ar" ? "اضغط للالتقاط" : "Click to capture" }}
-          </p>
-        </div>
-
       </div>
     </div>
 
-    <!-- Hidden File Input for Mobile Camera -->
+    <!-- Hidden File Input -->
     <input #fileInput type="file" accept="image/*" style="display: none;" (change)="onFileSelected($event)" />
 
     <div *ngIf="isAnalyzing"
       class="fixed inset-0 z-[9999999] flex items-center justify-center text-white overflow-hidden">
 
-      <!-- Full Screen Background Image with Blur and Opacity -->
-      <div class="absolute inset-0 w-full h-full">
+      <!-- Background Image with Blur -->
+      <div class="absolute inset-0 w-full h-full" *ngIf="!currentImagePreview">
+        <div class="absolute inset-0 bg-black"></div>
+      </div>
+      <div class="absolute inset-0 w-full h-full" *ngIf="currentImagePreview">
         <img [src]="currentImagePreview" alt="Analyzing image"
           class="absolute inset-0 w-full h-full object-cover blur-sm" />
         <div class="absolute inset-0 bg-black bg-opacity-60"></div>
       </div>
 
-      <!-- Content Container -->
-      <div class="text-center text-white px-6 relative z-10">
-
-        <!-- AI Image with scan effect -->
+      <!-- Analysis Content -->
+      <div class="text-center text-white px-6 relative z-10 ai-analysis-container">
+        <!-- AI Icon -->
         <div class="relative w-40 h-40 mx-auto mb-6">
-          <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant" class=" animate-pulse" />
+          <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant" class="animate-pulse" />
         </div>
 
-        <!-- Title -->
-        <h2 class="text-xl font-semibold mb-4 text-center text-[#333]">
-          {{ en === "ar"
-          ? "بواسطة الذكاء الاصطناعي (نهلة) جاري تحليل الصورة الخاصة بموقع البلاغ"
-          : "AI Assistant (Nahla) is analyzing the image of the incident location" }}
+        <!-- Analysis Title -->
+        <h2 class="text-xl font-semibold mb-4 text-center text-white">
+          {{ en === "ar" ? "بواسطة الذكاء الاصطناعي (نهلة) جاري تحليل الصورة الخاصة بموقع البلاغ" : "AI Assistant
+          (Nahla) is analyzing the image of the incident location" }}
         </h2>
 
-        <!-- Loading Dots -->
+        <!-- Loading Animation -->
         <div class="flex justify-center space-x-1 mb-4">
           <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
           <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce [animation-delay:0.1s]"></div>
           <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce [animation-delay:0.2s]"></div>
         </div>
-
       </div>
     </div>
 
-
-
-
-
-
-
     <!-- AI Verification Modal -->
     <div *ngIf="showAIVerificationModal && currentImagePreview" class="fixed inset-0 bg-black z-[999999] flex flex-col">
-      <!-- Fullscreen Image with Overlay -->
+
+      <!-- Fullscreen Image Container -->
       <div class="flex-1 relative overflow-hidden bg-black flex items-center justify-center p-4">
-        <!-- Fullscreen Background Image -->
+        <!-- Background Image -->
         <img [src]="currentImagePreview" alt="Analysis result"
           class="absolute inset-0 w-full h-full object-cover z-0" />
 
-        <!-- Result Overlay Card -->
+        <!-- AI Result Overlay -->
         <div *ngIf="currentAIResult"
           class="absolute bottom-4 left-4 right-4 z-10 p-3 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
           [ngStyle]="{
-          background: 'linear-gradient(125.56deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1))',
-          border: '2px solid',
-          borderImageSlice: '1',
-          borderImageSource: currentAIResult.isMatch
-            ? 'linear-gradient(125.21deg, rgba(25, 113, 229, 0) 14.85%, rgba(23, 101, 203, 0) 38.37%, rgba(27, 191, 117, 0) 59.54%, #1BBF75 87.77%)'
-            : 'linear-gradient(125.21deg, rgba(25, 113, 229, 0) 14.85%, rgba(23, 101, 203, 0) 38.37%, rgba(230, 45, 73, 0) 59.54%, #E62D49 87.77%)'
-        }">
+               background: 'linear-gradient(125.56deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1))',
+               border: '2px solid',
+               borderImageSlice: '1',
+               borderImageSource: currentAIResult.isMatch
+                 ? 'linear-gradient(125.21deg, rgba(25, 113, 229, 0) 14.85%, rgba(23, 101, 203, 0) 38.37%, rgba(27, 191, 117, 0) 59.54%, #1BBF75 87.77%)'
+                 : 'linear-gradient(125.21deg, rgba(25, 113, 229, 0) 14.85%, rgba(23, 101, 203, 0) 38.37%, rgba(230, 45, 73, 0) 59.54%, #E62D49 87.77%)'
+             }">
 
-          <!-- icon -->
+          <!-- Status Icon -->
           <div class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center">
             <img *ngIf="!currentAIResult.isMatch" src="../../../../../assets/images/ai-x.svg" alt="">
             <img *ngIf="currentAIResult.isMatch" src="../../../../../assets/images/ai-correct.svg" alt="">
           </div>
 
-          <!-- Description -->
+          <!-- AI Analysis Description -->
           <div *ngIf="currentAIResult.descriptionEn" class="my-6">
             <div class="flex mb-1 items-center font-medium text-sm text-white/90"
               style="text-shadow: 0 1px 2px rgba(0,0,0,0.8)">
-              {{ en === "en"
-              ? "Analysis of the Smart Assistant (Nahla):"
-              : "تحليل المساعدة الذكية (نهلة):" }}
+              {{ en === "en" ? "Analysis of the Smart Assistant (Nahla):" : "تحليل المساعدة الذكية (نهلة):" }}
             </div>
             <p class="line-clamp-3 text-white/90 text-xs" style="text-shadow: 0 1px 1px rgba(0,0,0,0.6)">
               {{ en === "en" ? currentAIResult.descriptionEn : currentAIResult.descriptionAr }}
             </p>
           </div>
 
-          <!-- Confidence Level -->
+          <!-- Confidence Level Indicator -->
           <div class="mb-4 text-white/90 text-xs">
             <div class="flex justify-between items-center mb-1">
               <span>{{ en === "en" ? "Confidence:" : "مستوى الثقة:" }}</span>
@@ -256,10 +214,10 @@
             <div class="w-full h-2 overflow-hidden bg-white/20 rounded-full">
               <div class="h-2 rounded-full transition-all duration-500 ease-out"
                 [style.width.%]="currentAIResult.confidence * 100" [ngClass]="{
-                'bg-green-500': currentAIResult.confidence >= 0.8,
-                'bg-yellow-500': currentAIResult.confidence >= 0.6 && currentAIResult.confidence < 0.8,
-                'bg-red-500': currentAIResult.confidence < 0.6
-              }">
+                     'bg-green-500': currentAIResult.confidence >= 0.8,
+                     'bg-yellow-500': currentAIResult.confidence >= 0.6 && currentAIResult.confidence < 0.8,
+                     'bg-red-500': currentAIResult.confidence < 0.6
+                   }">
               </div>
             </div>
           </div>
@@ -271,7 +229,7 @@
               {{ en === "ar" ? "إلغاء" : "Cancel" }}
             </button>
 
-            <button type="button" *ngIf="currentAIResult?.isMatch" type="button" (click)="confirmAIVerifiedImage()"
+            <button *ngIf="currentAIResult?.isMatch" type="button" (click)="confirmAIVerifiedImage()"
               class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg">
               {{ en === "ar" ? "استخدام الصورة" : "Use Image" }}
             </button>
@@ -281,6 +239,7 @@
     </div>
 
     <!-- Status Messages -->
+    <!-- Error Message -->
     <div *ngIf="errorMessage"
       class="mb-4 p-4 rounded-xl text-sm flex items-center bg-red-50 text-red-700 border border-red-200">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 text-red-500" fill="none"
@@ -291,7 +250,7 @@
       <span>{{ errorMessage }}</span>
     </div>
 
-    <!-- Warnings -->
+    <!-- Camera Not Available Warning -->
     <div *ngIf="!hasCamera && isBrowser"
       class="mb-4 text-sm text-red-600 flex items-center p-4 bg-red-50 rounded-xl border border-red-200">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24"
@@ -302,41 +261,34 @@
       <span>{{ en === "ar" ? "الكاميرا غير متاحة على هذا الجهاز" : "Camera not available on this device" }}</span>
     </div>
 
-    <div *ngIf="!incidentTypeCode"
-      class="mb-4 text-sm text-amber-600 flex items-center p-4 bg-amber-50 rounded-xl border border-amber-200">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-        stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-      </svg>
-      <span>{{ en === "ar" ? "يرجى تحديد نوع البلاغ أولا" : "Please select an incident type first" }}</span>
-    </div>
   </div>
 
-  <!-- Simple AI Camera Styles -->
+  <!-- Component Styles -->
   <style>
-    /* AI Camera Container */
+    /* ==========================================================================
+       MAIN COMPONENT STYLES
+       ========================================================================== */
+
+    /* Gallery Styles */
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       AI CAMERA STYLES
+       ========================================================================== */
+
     .ai-camera-container {
       font-family: 'Inter', 'Roboto', sans-serif;
       background: linear-gradient(135deg, #1e293b, #0f172a);
     }
 
-    /* Simple Background */
-    .ai-background {
-      overflow: hidden;
-    }
-
-    .particles-container {
-      display: none;
-      /* Removed complex particles */
-    }
-
-    .grid-overlay {
-      display: none;
-      /* Removed moving grid */
-    }
-
-    /* Simple scanning line */
+    /* Simplified Animations */
     .scan-line {
       position: absolute;
       background: rgba(59, 130, 246, 0.3);
@@ -351,11 +303,6 @@
       left: 0;
     }
 
-    .scan-line-vertical {
-      display: none;
-      /* Remove vertical line */
-    }
-
     @keyframes simpleScan {
 
       0%,
@@ -368,7 +315,7 @@
       }
     }
 
-    /* Simple Status Display */
+    /* Status Display */
     .ai-status-display {
       display: flex;
       align-items: center;
@@ -431,17 +378,7 @@
       }
     }
 
-    /* Remove complex text effects */
-    .glitch-text {
-      color: #e2e8f0;
-    }
-
-    .typing-effect {
-      color: #94a3b8;
-      border-right: none;
-    }
-
-    /* Simple Power Indicator */
+    /* Power Indicator */
     .ai-power-indicator {
       position: relative;
       width: 60px;
@@ -470,7 +407,7 @@
       color: white;
     }
 
-    /* Simple Camera Frame */
+    /* Camera Frame */
     .camera-viewfinder {
       display: flex;
       align-items: center;
@@ -495,6 +432,7 @@
       box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
     }
 
+    /* Corner Indicators */
     .corner-indicator {
       position: absolute;
       width: 24px;
@@ -537,19 +475,7 @@
       border-radius: 10px;
     }
 
-    /* Simplified Analysis Overlay */
-    .ai-analysis-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .detection-grid {
-      display: none;
-      /* Remove complex grid */
-    }
-
-    /* Simple Focus Reticle */
+    /* Focus Reticle */
     .focus-reticle {
       position: absolute;
       top: 50%;
@@ -605,7 +531,7 @@
       height: 30px;
     }
 
-    /* Simple Quality Indicators */
+    /* Quality Indicators */
     .quality-indicators {
       position: absolute;
       top: 16px;
@@ -660,7 +586,7 @@
       }
     }
 
-    /* Simple Instructions Panel */
+    /* Instructions Panel */
     .ai-instructions-panel {
       position: absolute;
       bottom: 80px;
@@ -668,14 +594,6 @@
       transform: translateX(-50%);
       max-width: 500px;
       width: 90%;
-    }
-
-    .panel-glow {
-      position: absolute;
-      inset: -1px;
-      background: rgba(59, 130, 246, 0.3);
-      border-radius: 16px;
-      z-index: -1;
     }
 
     .panel-content {
@@ -713,7 +631,7 @@
       flex: 1;
     }
 
-    /* Simple Control Panel */
+    /* Control Panel */
     .control-panel {
       position: relative;
       height: 100px;
@@ -731,21 +649,7 @@
       backdrop-filter: blur(12px);
     }
 
-    .panel-grid {
-      display: none;
-      /* Remove grid pattern */
-    }
-
-    .panel-glow-effect {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: rgba(59, 130, 246, 0.5);
-    }
-
-    /* Simple Control Buttons */
+    /* Control Buttons */
     .ai-control-btn {
       position: relative;
       padding: 10px 20px;
@@ -765,12 +669,7 @@
       box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
     }
 
-    .btn-ripple {
-      display: none;
-      /* Remove ripple effect */
-    }
-
-    /* Simple Capture Button */
+    /* Capture Button */
     .capture-button-container {
       position: relative;
       z-index: 10;
@@ -842,11 +741,6 @@
       z-index: 2;
     }
 
-    .core-pulse {
-      display: none;
-      /* Remove pulse effect */
-    }
-
     .capture-label {
       position: absolute;
       bottom: -24px;
@@ -858,7 +752,7 @@
       letter-spacing: 1px;
     }
 
-    /* Simple AI Mode Indicator */
+    /* AI Mode Indicator */
     .ai-mode-indicator {
       display: flex;
       align-items: center;
@@ -914,7 +808,7 @@
       font-weight: 500;
     }
 
-    /* Simple Close Button */
+    /* Close Button */
     .ai-close-btn {
       position: relative;
       width: 44px;
@@ -941,7 +835,10 @@
       z-index: 2;
     }
 
-    /* Responsive Design */
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+
     @media (max-width: 768px) {
       .control-panel {
         padding: 0 16px;
@@ -981,7 +878,40 @@
       }
     }
 
-    /* Utility Classes */
+    /* ==========================================================================
+       AI ANALYSIS SHADOW EFFECT
+       ========================================================================== */
+
+    .ai-analysis-container {
+      position: relative;
+    }
+
+    .ai-analysis-container::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% 50%,
+          transparent 0%,
+          transparent 35%,
+          rgba(25, 113, 229, 0.15) 50%,
+          rgba(26, 217, 199, 0.25) 65%,
+          rgba(73, 142, 234, 0.35) 75%,
+          rgba(29, 199, 128, 0.45) 85%,
+          rgba(21, 116, 242, 0.6) 95%,
+          rgba(25, 113, 229, 0.8) 100%);
+      z-index: -1;
+      animation:
+        borderGlow 4s ease-in-out infinite alternate,
+        shimmer 6s linear infinite;
+    }
+
+
+
+    /* ==========================================================================
+       UTILITY ANIMATIONS
+       ========================================================================== */
+
     @keyframes spin {
       from {
         transform: rotate(0deg);
@@ -989,6 +919,72 @@
 
       to {
         transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotateGlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes borderGlow {
+      0% {
+        opacity: 0.6;
+        filter: brightness(1) blur(2px);
+      }
+
+      100% {
+        opacity: 0.9;
+        filter: brightness(1.3) blur(4px);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      25% {
+        transform: scale(1.02) rotate(1deg);
+      }
+
+      50% {
+        transform: scale(1.05) rotate(0deg);
+      }
+
+      75% {
+        transform: scale(1.02) rotate(-1deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes rotateBorder {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseEdge {
+      0% {
+        opacity: 0.7;
+        filter: brightness(1) saturate(1);
+      }
+
+      100% {
+        opacity: 1;
+        filter: brightness(1.4) saturate(1.5);
       }
     }
   </style>
