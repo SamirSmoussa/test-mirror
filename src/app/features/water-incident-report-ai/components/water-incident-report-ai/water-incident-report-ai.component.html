@@ -7,9 +7,10 @@
     #2b303c 0.38%,
     #191c23 100%
   ) !important;">
+    <div class="blur-effect"></div>
+
     <div class="overflow-y-auto h-full w-full relative z-10">
       <div class="content h-full container mx-auto">
-        <div class="blur-effect"></div>
 
 
         <!-- ===== NAVIGATION ===== -->
@@ -19,14 +20,18 @@
             <img src="../../../../../assets/images/arrow-right-01.svg" alt="" class="w-6 h-6">
           </button>
 
-          <p>{{ en === 'en' ? 'Water Incident Reporting Service' : 'خدمة تقديم بلاغات حوادث المياه' }}</p>
+          <p class="text-center text-sm font-medium">
+            <ng-container *ngIf="en === 'en'; else arText">
+              Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">( Nahla )</span>
+            </ng-container>
+            <ng-template #arText>
+              تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">( نهلة )</span>
+            </ng-template>
+          </p>
 
           <button (click)="openModal()" class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center">
             <img src="../../../../../assets/images/elements.svg" alt="" class="w-6 h-6">
           </button>
-
-
-
         </nav>
 
         <!-- ===== STEP 1: INCIDENT TYPE SELECTION ===== -->
@@ -41,7 +46,7 @@
             <ng-container *ngIf="!introMovedUp">
               <p class="text-lg sm:text-xl md:text-2xl font-medium text-white animate-fade-in delay-1">
                 {{ en === 'en' ? 'Welcome, I am ' : 'مرحباً بك، أنا ' }}
-                <span class="text-[#1971E5] font-bold">
+                <span class="text-blue-500 font-bold">
                   {{ en === 'en' ? 'Nahla' : 'نهلة' }}
                 </span>
               </p>
@@ -53,9 +58,11 @@
               </p>
             </ng-container>
 
+
             <!-- Step Title (After Intro Moves Up) -->
             <ng-container *ngIf="introMovedUp">
-              <p class="text-sm sm:text-base md:text-lg text-[#949599] mt-1 transition-opacity duration-300">
+              <p class="text-sm sm:text-base md:text-lg text-[
+#949599] mt-1 transition-opacity duration-300">
                 {{ en === 'en'
                 ? 'Please select the type of report you want to submit'
                 : 'قم بتحديد نوع البلاغ الذي ستقدمه'
@@ -132,7 +139,7 @@
                         [placeholder]="en === 'en' ? 'National ID' : 'رقم الهوية / الاقامة'"
                         formControlName="identityNumber" (input)="onQueryIdNumberInput($event)"
                         (keypress)="onKeyPress($event)" (paste)="onPaste($event)" maxlength="10" minlength="10"
-                        autocomplete="on" dir="ltr" />
+                        autocomplete="on" />
                       <div *ngIf="form.get('identityNumber')?.errors && form.get('identityNumber')?.touched"
                         class="text-red-500 text-xs">
                         {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
@@ -149,7 +156,7 @@
                       <input inputmode="numeric" class="custom-input h-12" type="text"
                         [placeholder]="en === 'en' ? 'Mobile Number' : 'رقم الجوال'" formControlName="mobileNumber"
                         (input)="onMobileNumberInput($event)" (keypress)="onKeyPress($event)" (paste)="onPaste($event)"
-                        maxlength="10" autocomplete="off" dir="ltr" />
+                        maxlength="10" autocomplete="off" />
                       <div *ngIf="form.get('mobileNumber')?.errors && form.get('mobileNumber')?.touched"
                         class="text-red-500 text-xs">
                         {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
@@ -209,7 +216,8 @@
                             style="accent-color: #21B371 !important" />
                           <span class="text-left">
                             {{ en === 'en'
-                            ? 'I confirm that all provided information is accurate and take full responsibility for its
+                            ? 'I confirm that all provided information is accurate and take full responsibility for
+                            its
                             validity.'
                             : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
                             }}
@@ -225,7 +233,8 @@
 
                           <!-- Loader spinner -->
                           <div *ngIf="showLogo"
-                            class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+                            class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent">
+                          </div>
 
                           <!-- Button text -->
                           <span>
@@ -341,23 +350,32 @@
     <!-- Close Button -->
     <button (click)="closeModal()"
       class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center rounded-full transition">
-      <img src="../../../../../assets/images/ai-cam.svg" alt="close icon" class="" />
+      <img src="../../../../../assets/images/ai-cam.svg" alt="close icon" />
     </button>
 
     <!-- Modal Title -->
-    <h2 class="text-xl font-bold my-4 text-start">
-      {{ en === 'en' ? 'Water Incident Reporting Service' : 'خدمة تقديم بلاغات حوادث المياه' }}
-    </h2>
+    <ng-container *ngIf="en === 'en'; else arText">
+      <h2 class="text-xl font-bold my-4 text-start">
+        Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">(Nahla)</span>
+      </h2>
+    </ng-container>
+    <ng-template #arText>
+      <h2 class="text-xl font-bold my-4 text-start">
+        تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>
+      </h2>
+    </ng-template>
 
     <!-- Modal Description -->
     <p class="text-sm text-gray-200 leading-relaxed mb-4 text-start">
-      {{
-      en === 'en'
-      ? 'A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
-      location and analyzing the image using AI (Nahla) to verify the report before submitting it.'
-      : 'خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
-      باستخدام الذكاء الاصطناعي (نهلة) للتأكد من صحة البلاغ قبل إرساله.'
-      }}
+      <ng-container *ngIf="en === 'en'; else arDesc">
+        A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
+        location and analyzing the image using AI <span class="text-blue-500">(Nahla)</span> to verify the report before
+        submitting it.
+      </ng-container>
+      <ng-template #arDesc>
+        خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
+        باستخدام الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span> للتأكد من صحة البلاغ قبل إرساله.
+      </ng-template>
     </p>
 
     <!-- Steps Title -->
@@ -376,22 +394,19 @@
         التطبيق.' }}
       </li>
       <li>
-        {{
-        en === 'en'
-        ? 'Automatically analyze the image using the AI assistant (Nahla).'
-        : 'تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي (نهلة).'
-        }}
+        <ng-container *ngIf="en === 'en'; else arStep3">
+          Automatically analyze the image using the AI assistant <span class="text-blue-500">(Nahla)</span>.
+        </ng-container>
+        <ng-template #arStep3>
+          تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>.
+        </ng-template>
       </li>
       <li>
-        {{
-        en === 'en'
-        ? 'Confirm the match based on the AI analysis accuracy.'
-        : 'تأكيد مطابقة الحالة بناءً على نسبة دقة التحليل.'
-        }}
+        {{ en === 'en' ? 'Confirm the match based on the AI analysis accuracy.' : 'تأكيد مطابقة الحالة بناءً على نسبة
+        دقة التحليل.' }}
       </li>
       <li>
-        {{
-        en === 'en'
+        {{ en === 'en'
         ? 'If the incident is verified, submit it officially to the concerned authority.'
         : 'تقديم البلاغ رسميًا إلى الجهة المختصة في حال تأكيد الحادث.'
         }}

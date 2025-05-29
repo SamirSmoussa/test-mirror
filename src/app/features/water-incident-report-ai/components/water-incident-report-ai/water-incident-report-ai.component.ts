@@ -126,11 +126,11 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     this.form = this.fb.group({
       identityNumber: [
         '',
-        [Validators.required],
+        [Validators.required, Validators.pattern('^[12]\\d{9}$')],
       ],
       mobileNumber: [
         '',
-        [Validators.required],
+        [Validators.required, Validators.pattern('^05\\d{8}$')],
       ],
       // Location
       latitude: [
