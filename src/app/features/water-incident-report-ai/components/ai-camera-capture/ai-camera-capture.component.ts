@@ -207,6 +207,24 @@ export class AICameraCaptureComponent implements OnInit, OnDestroy {
     );
   }
 
+  getVisibleButtonsCount(): number {
+    // احسب عدد الصور الموجودة
+    const currentImagesCount = this.images.filter(img => img != null).length;
+
+    // إذا لم توجد صور، اظهر زر واحد فقط
+    if (currentImagesCount === 0) {
+      return 1;
+    }
+
+    // إذا كان عدد الصور أقل من الحد الأقصى، اظهر زر إضافي
+    if (currentImagesCount < this.maxImages) {
+      return currentImagesCount + 1;
+    }
+
+    // إذا وصلنا للحد الأقصى، اظهر الصور فقط
+    return currentImagesCount;
+  }
+
   /**
    * Check if device has camera capabilities with enhanced detection
    */

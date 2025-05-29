@@ -25,7 +25,7 @@
   left: 0;
   z-index: 9999999;
   width: 100%;
-  height: 100lvh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(
     61.85% 61.85% at 50% 38.15%,
@@ -70,6 +70,82 @@
   will-change: transform, opacity;
 }
 
+.blur-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: min(50vw, 300px);
+  height: min(30vh, 180px);
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(25, 113, 229, 0.2) 0%,
+    rgba(25, 113, 229, 0.15) 30%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(25, 113, 229, 0.15) 70%,
+    rgba(25, 113, 229, 0.2) 100%
+  );
+  filter: blur(clamp(20px, 5vw, 40px));
+  animation: pulse 4s ease-in-out infinite;
+  will-change: transform;
+  contain: layout style paint;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .blur-effect {
+    width: 60vw;
+    height: 25vh;
+    filter: blur(15px);
+    background: linear-gradient(
+      135deg,
+      rgba(25, 113, 229, 0.15) 0%,
+      rgba(25, 113, 229, 0.1) 50%,
+      rgba(25, 113, 229, 0.15) 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .blur-effect {
+    width: 70vw;
+    height: 20vh;
+    filter: blur(10px);
+  }
+}
+
+/* Reduce motion for better performance */
+@media (prefers-reduced-motion: reduce) {
+  .blur-effect {
+    animation: none;
+  }
+}
+
+/* GPU acceleration for better performance */
+.blur-effect::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: inherit;
+  filter: inherit;
+  opacity: 0.3;
+  z-index: -1;
+  transform: scale(0.8);
+}
 @keyframes pulse {
   0%,
   100% {
@@ -149,21 +225,6 @@
   }
 }
 
-/* Performance and accessibility enhancements */
-@media (prefers-reduced-motion: reduce) {
-  .bg-color::before,
-  .blur-effect {
-    animation-duration: 8s;
-  }
-}
-
-@media (max-width: 768px) {
-  .blur-effect {
-    width: 70%;
-    height: 40%;
-  }
-}
-
 .selectBtn {
   background: linear-gradient(
     125.56deg,
@@ -173,10 +234,40 @@
   );
   min-height: 90px;
   min-width: 90px;
-
+  border-radius: 8px;
+  border: none;
   cursor: pointer;
   box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
   font-size: 14px;
+
+  &:hover {
+    background: linear-gradient(
+      125.56deg,
+      rgba(153, 153, 153, 0.08) 0%,
+      rgba(255, 255, 255, 0.08) 48.5%,
+      rgba(153, 153, 153, 0.08) 100%
+    );
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.3) 2.4%,
+      rgba(204, 202, 202, 0.08) 25.22%,
+      rgba(255, 255, 255, 0) 50.12%,
+      rgba(204, 202, 202, 0.08) 73.89%,
+      rgba(255, 255, 255, 0.4) 100%
+    );
+    border-radius: 8px;
+    padding: 1px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+    z-index: -1;
+  }
 }
 
 /* Intro animation: fade-in with scale, then move up */
@@ -419,7 +510,7 @@ textarea.custom-input {
   left: 0;
   z-index: 9999999;
   width: 100%;
-  height: 100lvh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(
     61.85% 61.85% at 50% 38.15%,
