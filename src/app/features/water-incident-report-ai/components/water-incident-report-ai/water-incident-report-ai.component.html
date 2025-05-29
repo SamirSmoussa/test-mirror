@@ -1,311 +1,328 @@
 <section class="conic overflow-hidden">
   <!-- Existing blur effect -->
-  <div class="blur-effect"></div>
 
   <!-- Content -->
-  <div class="w-full h-[90vh] flex justify-center items-center my-4 overflow-y-auto">
-    <div class="content h-full container mx-auto">
+  <div class="inner-shell absolute top-2 left-2 right-2 bottom-2 rounded-lg overflow-hidden z-0 bg-red-500" style=" background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23 100%
+  ) !important;">
+    <div class="blur-effect"></div>
 
-      <!-- ===== NAVIGATION ===== -->
-      <nav class="flex justify-between items-center py-5 mb-4">
-        <button (click)="prevStep()" class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center"
-          [ngClass]="en === 'en' ? 'rotate-180' : ''">
-          <img src="../../../../../assets/images/arrow-right-01.svg" alt="" class="w-6 h-6">
-        </button>
-
-        <p>{{ en === 'en' ? 'Water Incident Reporting Service' : 'خدمة تقديم بلاغات حوادث المياه' }}</p>
-
-        <button (click)="openModal()" class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center">
-          <img src="../../../../../assets/images/elements.svg" alt="" class="w-6 h-6">
-        </button>
+    <div class="overflow-y-auto h-full w-full relative z-10">
+      <div class="content h-full container mx-auto">
 
 
+        <!-- ===== NAVIGATION ===== -->
+        <nav class="flex justify-between items-center py-5 mb-4">
+          <button (click)="prevStep()" class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center"
+            [ngClass]="en === 'en' ? 'rotate-180' : ''">
+            <img src="../../../../../assets/images/arrow-right-01.svg" alt="" class="w-6 h-6">
+          </button>
 
-      </nav>
+          <p class="text-center text-sm font-medium">
+            <ng-container *ngIf="en === 'en'; else arText">
+              Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">( Nahla )</span>
+            </ng-container>
+            <ng-template #arText>
+              تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">( نهلة )</span>
+            </ng-template>
+          </p>
 
-      <!-- ===== STEP 1: INCIDENT TYPE SELECTION ===== -->
-      <div *ngIf="stepSignal() == 1"
-        class="w-full min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 md:px-10">
+          <button (click)="openModal()" class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center">
+            <img src="../../../../../assets/images/elements.svg" alt="" class="w-6 h-6">
+          </button>
+        </nav>
 
-        <!-- Intro Section -->
-        <div
-          class="intro-wrapper flex flex-col items-center text-center justify-center animate-intro-opacity-scale transition-all duration-500">
+        <!-- ===== STEP 1: INCIDENT TYPE SELECTION ===== -->
+        <div *ngIf="stepSignal() == 1"
+          class="w-full min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 md:px-10">
 
-          <!-- Welcome Section (Initial State) -->
-          <ng-container *ngIf="!introMovedUp">
-            <p class="text-lg sm:text-xl md:text-2xl font-medium text-white animate-fade-in delay-1">
-              {{ en === 'en' ? 'Welcome, I am ' : 'مرحباً بك، أنا ' }}
-              <span class="text-[#1971E5] font-bold">
-                {{ en === 'en' ? 'Nahla' : 'نهلة' }}
-              </span>
-            </p>
-            <p class="text-base sm:text-lg md:text-xl text-[#CCCCCC] mt-2 animate-fade-in delay-2">
-              {{ en === 'en'
-              ? 'Your smart assistant for reporting water incidents'
-              : 'مساعدتك الذكية في الإبلاغ عن حوادث المياه'
-              }}
-            </p>
-          </ng-container>
+          <!-- Intro Section -->
+          <div
+            class="intro-wrapper flex flex-col items-center text-center justify-center animate-intro-opacity-scale transition-all duration-500">
 
-          <!-- Step Title (After Intro Moves Up) -->
-          <ng-container *ngIf="introMovedUp">
-            <p class="text-sm sm:text-base md:text-lg text-[#949599] mt-1 transition-opacity duration-300">
-              {{ en === 'en'
-              ? 'Please select the type of report you want to submit'
-              : 'قم بتحديد نوع البلاغ الذي ستقدمه'
-              }}
-            </p>
-          </ng-container>
+            <!-- Welcome Section (Initial State) -->
+            <ng-container *ngIf="!introMovedUp">
+              <p class="text-lg sm:text-xl md:text-2xl font-medium text-white animate-fade-in delay-1">
+                {{ en === 'en' ? 'Welcome, I am ' : 'مرحباً بك، أنا ' }}
+                <span class="text-blue-500 font-bold">
+                  {{ en === 'en' ? 'Nahla' : 'نهلة' }}
+                </span>
+              </p>
+              <p class="text-base sm:text-lg md:text-xl text-[#CCCCCC] mt-2 animate-fade-in delay-2">
+                {{ en === 'en'
+                ? 'Your smart assistant for reporting water incidents'
+                : 'مساعدتك الذكية في الإبلاغ عن حوادث المياه'
+                }}
+              </p>
+            </ng-container>
+
+
+            <!-- Step Title (After Intro Moves Up) -->
+            <ng-container *ngIf="introMovedUp">
+              <p class="text-sm sm:text-base md:text-lg text-[
+#949599] mt-1 transition-opacity duration-300">
+                {{ en === 'en'
+                ? 'Please select the type of report you want to submit'
+                : 'قم بتحديد نوع البلاغ الذي ستقدمه'
+                }}
+              </p>
+            </ng-container>
+
+            <!-- AI Assistant Image -->
+            <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant"
+              class="w-28 sm:w-36 md:w-44 lg:w-52 mt-6 animate-fade-in delay-3 animate-pulse transition-all duration-500" />
+          </div>
+
+          <!-- Incident Type Buttons -->
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full mt-4">
+            <button *ngFor="let item of incidentTypes; let i = index"
+              class="selectBtn relative p-2 opacity-0 animate-btn-fade-in text-sm font-medium w-full flex justify-center items-center border border-transparent overflow-hidden"
+              [style.animationDelay]="(2600 + i * 100) + 'ms'" style="
+                border-width: 1px;
+                border-style: solid;
+                border-image-slice: 1;
+                border-image-source: linear-gradient(
+                  45deg,
+                  rgba(255, 255, 255, 0.3) 2.4%,
+                  rgba(204, 202, 202, 0.08) 25.22%,
+                  rgba(255, 255, 255, 0) 50.12%,
+                  rgba(204, 202, 202, 0.08) 73.89%,
+                  rgba(255, 255, 255, 0.4) 100%
+                );
+              " (click)="selectIncidentType(item)">
+              <img src="../../../../../assets/images/dropletAi.svg" alt="" class="absolute top-2 start-2 w-5 h-5" />
+              <span class="block w-full text-sm text-start mt-4">{{ item.label }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== STEP 2: FORM SUBMISSION ===== -->
+        <div *ngIf="stepSignal() === 2" class="w-full h-full relative flex flex-col">
+
+          <!-- Form Container -->
+          <div class="flex-1 px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 lg:py-12">
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full max-w-7xl mx-auto">
+
+              <!-- Main Container -->
+              <div class="space-y-10 lg:space-y-12 xl:space-y-16">
+
+                <!-- Section 1: Primary Information Fields -->
+                <div class="w-full">
+                  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 xl:gap-10">
+
+                    <!-- Incident Type Selection -->
+                    <div class="flex flex-col gap-2">
+                      <label class="text-sm text-[#949599] font-medium">
+                        <span class="text-red-500">*</span>
+                        {{ en === 'en' ? 'Incident Type' : 'نوع البلاغ' }}
+                      </label>
+                      <div class="relative">
+                        <input class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
+                          [value]="form.get('incidentTypeCode')?.value.label"
+                          placeholder="{{ en === 'en' ? 'Select type' : 'اختر النوع' }}" />
+                        <div (click)="prevStep()"
+                          class="absolute end-3 top-1/2 transform -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform duration-200">
+                          <img src="../../../../../assets/images/edit-02.svg" alt="" class="w-5 h-5">
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- National ID -->
+                    <div class="flex flex-col gap-2">
+                      <label class="text-sm text-[#949599] font-medium">
+                        <span class="text-red-500">*</span>
+                        {{ en === 'en' ? 'National ID' : 'رقم الهوية / الاقامة' }}
+                      </label>
+                      <input inputmode="numeric" class="custom-input h-12" type="text"
+                        [placeholder]="en === 'en' ? 'National ID' : 'رقم الهوية / الاقامة'"
+                        formControlName="identityNumber" (input)="onQueryIdNumberInput($event)"
+                        (keypress)="onKeyPress($event)" (paste)="onPaste($event)" maxlength="10" minlength="10"
+                        autocomplete="on" />
+                      <div *ngIf="form.get('identityNumber')?.errors && form.get('identityNumber')?.touched"
+                        class="text-red-500 text-xs">
+                        {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
+                      </div>
+
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="flex flex-col gap-2 md:col-span-2 xl:col-span-1">
+                      <label class="text-sm text-[#949599] font-medium">
+                        <span class="text-red-500">*</span>
+                        {{ en === 'en' ? 'Mobile Number' : 'رقم الجوال' }}
+                      </label>
+                      <input inputmode="numeric" class="custom-input h-12" type="text"
+                        [placeholder]="en === 'en' ? 'Mobile Number' : 'رقم الجوال'" formControlName="mobileNumber"
+                        (input)="onMobileNumberInput($event)" (keypress)="onKeyPress($event)" (paste)="onPaste($event)"
+                        maxlength="10" autocomplete="off" />
+                      <div *ngIf="form.get('mobileNumber')?.errors && form.get('mobileNumber')?.touched"
+                        class="text-red-500 text-xs">
+                        {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Section 2: Additional Information -->
+                <div class="w-full">
+                  <div class="grid grid-cols-1 gap-4">
+
+                    <!-- Additional Notes -->
+                    <div class="flex flex-col gap-2">
+                      <label class="text-sm text-[#949599] font-medium">
+                        {{ en == 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
+                      </label>
+                      <textarea class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none"
+                        placeholder="{{ en == 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..' }}"
+                        formControlName="comments"></textarea>
+                    </div>
+
+                    <!-- Location Component -->
+                    <div class="flex flex-col lg:gap-6">
+                      <app-auto-location [locationData]="locationData" [autoCollect]="true"
+                        (locationCollectedChange)="onAutoLocationCollectedChange($event)"
+                        (locationDataChange)="onAutoLocationChange($event)">
+                      </app-auto-location>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Section 3: Photo Upload -->
+                <div class="w-full">
+                  <app-ai-camera-capture [control]="$any(form.get('images'))"
+                    [label]="en == 'en' ? 'Incident Photos' : 'صور البلاغ'" [maxImages]="3" [required]="true"
+                    [incidentTypeCode]="form.get('incidentTypeCode')?.value.value"
+                    [nationalId]="form.get('identityNumber')?.value.length == 10 ? form.get('identityNumber')?.value : '' "
+                    [longitude]="form.get('longitude')?.value" [latitude]="form.get('latitude')?.value"
+                    (fileCaptured)="onImagesChanged($event)" (transactionIdReceived)="onTransactionIdReceived($event)">
+                  </app-ai-camera-capture>
+                </div>
+
+                <!-- Section 4: Confirmation & Submit -->
+                <div class="w-full pt-6 lg:pt-8">
+                  <div class="mx-auto">
+                    <div class="flex flex-col items-center gap-8 lg:gap-10 text-center">
+
+                      <!-- Confirmation Checkbox -->
+                      <div>
+                        <label
+                          class="flex items-start justify-center gap-4 text-sm text-white leading-relaxed max-w-3xl mx-auto">
+                          <input type="checkbox" formControlName="dataAccuracyChecked"
+                            class="w-5 h-5 rounded border border-gray-400 mt-1 flex-shrink-0"
+                            style="accent-color: #21B371 !important" />
+                          <span class="text-left">
+                            {{ en === 'en'
+                            ? 'I confirm that all provided information is accurate and take full responsibility for
+                            its
+                            validity.'
+                            : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+                            }}
+                          </span>
+                        </label>
+                      </div>
+
+                      <!-- Submit Button -->
+                      <div class="w-full max-w-sm">
+                        <button type="submit" [disabled]="!form.valid || showLogo"
+                          class="w-full py-4 px-8 rounded text-white font-medium text-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                          style="background: linear-gradient(145deg, #1A66C9 16.72%, #21B371 83.39%);">
+
+                          <!-- Loader spinner -->
+                          <div *ngIf="showLogo"
+                            class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent">
+                          </div>
+
+                          <!-- Button text -->
+                          <span>
+                            {{ showLogo
+                            ? (en === 'en' ? 'Submitting...' : 'جاري الارسال...')
+                            : (en === 'en' ? 'Submit Report' : 'تقديم بلاغ')
+                            }}
+                          </span>
+                        </button>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+
+        <!-- ===== STEP 3: SUCCESS & FEEDBACK ===== -->
+        <div *ngIf="stepSignal() === 3"
+          class="w-full h-full relative flex flex-col items-center text-center px-4 py-8 space-y-6">
 
           <!-- AI Assistant Image -->
           <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant"
-            class="w-28 sm:w-36 md:w-44 lg:w-52 mt-6 animate-fade-in delay-3 animate-pulse transition-all duration-500" />
-        </div>
+            class="w-24 sm:w-32 md:w-40 lg:w-48 animate-fade-in delay-3 animate-pulse transition-all duration-500" />
 
-        <!-- Incident Type Buttons -->
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full mt-4">
-          <button *ngFor="let item of incidentTypes; let i = index"
-            class="selectBtn relative p-2 opacity-0 animate-btn-fade-in text-sm font-medium w-full flex justify-center items-center border border-transparent overflow-hidden"
-            [style.animationDelay]="(2600 + i * 100) + 'ms'" style="
-              border-width: 1px;
-              border-style: solid;
-              border-image-slice: 1;
-              border-image-source: linear-gradient(
-                45deg,
-                rgba(255, 255, 255, 0.3) 2.4%,
-                rgba(204, 202, 202, 0.08) 25.22%,
-                rgba(255, 255, 255, 0) 50.12%,
-                rgba(204, 202, 202, 0.08) 73.89%,
-                rgba(255, 255, 255, 0.4) 100%
-              );
-            " (click)="selectIncidentType(item)">
-            <img src="../../../../../assets/images/dropletAi.svg" alt="" class="absolute top-2 start-2 w-5 h-5" />
-            <span class="block w-full text-sm text-start mt-4">{{ item.label }}</span>
-          </button>
-        </div>
-      </div>
+          <!-- Confirmation Message -->
+          <div>
+            <p class="text-[#1971E5] text-lg md:text-xl font-bold">
+              {{ en === 'en' ? 'Water Incident Report Submitted Successfully' : 'تم تقديم البلاغ بنجاح' }}
+            </p>
+            <p class="text-[#d9dadc] text-sm md:text-base mt-2 leading-relaxed">
+              {{
+              en === 'en'
+              ? 'Your Water Incident Report #' + referenceNumber + ' has been received. We will address it promptly.'
+              : 'تم استلام بلاغ المياه رقم #' + referenceNumber + ' الخاص بك. سنعالجه في أقرب وقت.'
+              }}
+            </p>
+          </div>
 
-      <!-- ===== STEP 2: FORM SUBMISSION ===== -->
-      <div *ngIf="stepSignal() === 2" class="w-full h-full relative flex flex-col">
+          <!-- Feedback Form -->
+          <form [formGroup]="feedbackForm" class="w-full max-w-xl text-start space-y-6">
 
-        <!-- Form Container -->
-        <div class="flex-1 px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 lg:py-12">
-          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full max-w-7xl mx-auto">
-
-            <!-- Main Container -->
-            <div class="space-y-10 lg:space-y-12 xl:space-y-16">
-
-              <!-- Section 1: Primary Information Fields -->
-              <div class="w-full">
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 xl:gap-10">
-
-                  <!-- Incident Type Selection -->
-                  <div class="flex flex-col gap-2">
-                    <label class="text-sm text-[#949599] font-medium">
-                      <span class="text-red-500">*</span>
-                      {{ en === 'en' ? 'Incident Type' : 'نوع البلاغ' }}
-                    </label>
-                    <div class="relative">
-                      <input class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
-                        [value]="form.get('incidentTypeCode')?.value.label"
-                        placeholder="{{ en === 'en' ? 'Select type' : 'اختر النوع' }}" />
-                      <div (click)="prevStep()"
-                        class="absolute end-3 top-1/2 transform -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform duration-200">
-                        <img src="../../../../../assets/images/edit-02.svg" alt="" class="w-5 h-5">
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- National ID -->
-                  <div class="flex flex-col gap-2">
-                    <label class="text-sm text-[#949599] font-medium">
-                      <span class="text-red-500">*</span>
-                      {{ en === 'en' ? 'National ID' : 'رقم الهوية / الاقامة' }}
-                    </label>
-                    <input inputmode="numeric" class="custom-input h-12" type="text"
-                      [placeholder]="en === 'en' ? 'National ID' : 'رقم الهوية / الاقامة'"
-                      formControlName="identityNumber" (input)="onQueryIdNumberInput($event)"
-                      (keypress)="onKeyPress($event)" (paste)="onPaste($event)" maxlength="10" minlength="10"
-                      autocomplete="on" dir="ltr" />
-                    <div *ngIf="form.get('identityNumber')?.errors && form.get('identityNumber')?.touched"
-                      class="text-red-500 text-xs">
-                      {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
-                    </div>
-
-                  </div>
-
-                  <!-- Mobile Number -->
-                  <div class="flex flex-col gap-2 md:col-span-2 xl:col-span-1">
-                    <label class="text-sm text-[#949599] font-medium">
-                      <span class="text-red-500">*</span>
-                      {{ en === 'en' ? 'Mobile Number' : 'رقم الجوال' }}
-                    </label>
-                    <input inputmode="numeric" class="custom-input h-12" type="text"
-                      [placeholder]="en === 'en' ? 'Mobile Number' : 'رقم الجوال'" formControlName="mobileNumber"
-                      (input)="onMobileNumberInput($event)" (keypress)="onKeyPress($event)" (paste)="onPaste($event)"
-                      maxlength="10" autocomplete="off" dir="ltr" />
-                    <div *ngIf="form.get('mobileNumber')?.errors && form.get('mobileNumber')?.touched"
-                      class="text-red-500 text-xs">
-                      {{ en === 'en' ? 'Please enter exactly 10 digits' : 'يرجى إدخال 10 أرقام بالضبط' }}
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Section 2: Additional Information -->
-              <div class="w-full">
-                <div class="grid grid-cols-1 gap-4">
-
-                  <!-- Additional Notes -->
-                  <div class="flex flex-col gap-2">
-                    <label class="text-sm text-[#949599] font-medium">
-                      {{ en == 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
-                    </label>
-                    <textarea class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none"
-                      placeholder="{{ en == 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..' }}"
-                      formControlName="comments"></textarea>
-                  </div>
-
-                  <!-- Location Component -->
-                  <div class="flex flex-col lg:gap-6">
-                    <app-auto-location [locationData]="locationData" [autoCollect]="true"
-                      (locationCollectedChange)="onAutoLocationCollectedChange($event)"
-                      (locationDataChange)="onAutoLocationChange($event)">
-                    </app-auto-location>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Section 3: Photo Upload -->
-              <div class="w-full">
-                <app-ai-camera-capture [control]="$any(form.get('images'))"
-                  [label]="en == 'en' ? 'Incident Photos' : 'صور البلاغ'" [maxImages]="3" [required]="true"
-                  [incidentTypeCode]="form.get('incidentTypeCode')?.value.value"
-                  [nationalId]="form.get('identityNumber')?.value.length == 10 ? form.get('identityNumber')?.value : '' "
-                  [longitude]="form.get('longitude')?.value" [latitude]="form.get('latitude')?.value"
-                  (fileCaptured)="onImagesChanged($event)" (transactionIdReceived)="onTransactionIdReceived($event)">
-                </app-ai-camera-capture>
-              </div>
-
-              <!-- Section 4: Confirmation & Submit -->
-              <div class="w-full pt-6 lg:pt-8">
-                <div class="mx-auto">
-                  <div class="flex flex-col items-center gap-8 lg:gap-10 text-center">
-
-                    <!-- Confirmation Checkbox -->
-                    <div>
-                      <label
-                        class="flex items-start justify-center gap-4 text-sm text-white leading-relaxed max-w-3xl mx-auto">
-                        <input type="checkbox" formControlName="dataAccuracyChecked"
-                          class="w-5 h-5 rounded border border-gray-400 mt-1 flex-shrink-0"
-                          style="accent-color: #21B371 !important" />
-                        <span class="text-left">
-                          {{ en === 'en'
-                          ? 'I confirm that all provided information is accurate and take full responsibility for its
-                          validity.'
-                          : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
-                          }}
-                        </span>
-                      </label>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <div class="w-full max-w-sm">
-                      <button type="submit" [disabled]="!form.valid || showLogo"
-                        class="w-full py-4 px-8 rounded text-white font-medium text-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                        style="background: linear-gradient(20deg, #1A66C9 16.72%, #21B371 83.39%);">
-
-                        <!-- Loader spinner -->
-                        <div *ngIf="showLogo"
-                          class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-
-                        <!-- Button text -->
-                        <span>
-                          {{ showLogo
-                          ? (en === 'en' ? 'Submitting...' : 'جاري الارسال...')
-                          : (en === 'en' ? 'Submit Report' : 'تقديم بلاغ')
-                          }}
-                        </span>
-                      </button>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
+            <!-- Rating Section -->
+            <div class="flex flex-col gap-2 justify-center items-center">
+              <label class="block text-sm font-medium text-white mb-2">
+                <span class="text-red-500">*</span>
+                {{
+                en === 'en'
+                ? 'How satisfied are you with the speed of service delivery?'
+                : 'ما مدى رضاك على سهولة إجراءات تقديم الطلب؟'
+                }}
+              </label>
+              <app-rating formControlName="starts"></app-rating>
             </div>
 
+            <!-- Additional Notes -->
+            <div class="flex flex-col gap-2">
+              <label class="text-sm text-[#949599] font-medium">
+                {{ en === 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
+              </label>
+              <textarea
+                class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none p-3 rounded-xl bg-white/5 text-white placeholder-white/50 border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                placeholder="{{ en === 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..' }}"
+                formControlName="comment"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-2">
+              <button type="button" (click)="newSubmitReport()"
+                class="px-4 py-2 text-sm rounded text-white transition hover:opacity-90 bg-blue-500">
+                {{ en === 'en' ? 'Send' : 'ارسال' }}
+              </button>
+              <button type="button" (click)="newSubmitReport()"
+                class="px-4 py-2 text-sm rounded transition hover:opacity-90 bg-white text-black">
+                {{ en === 'en' ? 'Submit New Report' : 'تقديم بلاغ جديد' }}
+              </button>
+            </div>
           </form>
         </div>
 
       </div>
-
-      <!-- ===== STEP 3: SUCCESS & FEEDBACK ===== -->
-      <div *ngIf="stepSignal() === 3"
-        class="w-full h-full relative flex flex-col items-center text-center px-4 py-8 space-y-6">
-
-        <!-- AI Assistant Image -->
-        <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant"
-          class="w-24 sm:w-32 md:w-40 lg:w-48 animate-fade-in delay-3 animate-pulse transition-all duration-500" />
-
-        <!-- Confirmation Message -->
-        <div>
-          <p class="text-[#1971E5] text-lg md:text-xl font-bold">
-            {{ en === 'en' ? 'Water Incident Report Submitted Successfully' : 'تم تقديم البلاغ بنجاح' }}
-          </p>
-          <p class="text-[#d9dadc] text-sm md:text-base mt-2 leading-relaxed">
-            {{
-            en === 'en'
-            ? 'Your Water Incident Report #' + referenceNumber + ' has been received. We will address it promptly.'
-            : 'تم استلام بلاغ المياه رقم #' + referenceNumber + ' الخاص بك. سنعالجه في أقرب وقت.'
-            }}
-          </p>
-        </div>
-
-        <!-- Feedback Form -->
-        <form [formGroup]="feedbackForm" class="w-full max-w-xl text-start space-y-6">
-
-          <!-- Rating Section -->
-          <div class="flex flex-col gap-2 justify-center items-center">
-            <label class="block text-sm font-medium text-white mb-2">
-              <span class="text-red-500">*</span>
-              {{
-              en === 'en'
-              ? 'How satisfied are you with the speed of service delivery?'
-              : 'ما مدى رضاك على سهولة إجراءات تقديم الطلب؟'
-              }}
-            </label>
-            <app-rating formControlName="starts"></app-rating>
-          </div>
-
-          <!-- Additional Notes -->
-          <div class="flex flex-col gap-2">
-            <label class="text-sm text-[#949599] font-medium">
-              {{ en === 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
-            </label>
-            <textarea
-              class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none p-3 rounded-xl bg-white/5 text-white placeholder-white/50 border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="{{ en === 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..' }}"
-              formControlName="comment"></textarea>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex gap-2">
-            <button type="button" (click)="newSubmitReport()"
-              class="px-4 py-2 text-sm rounded text-white transition hover:opacity-90 bg-blue-500">
-              {{ en === 'en' ? 'Send' : 'ارسال' }}
-            </button>
-            <button type="button" (click)="newSubmitReport()"
-              class="px-4 py-2 text-sm rounded transition hover:opacity-90 bg-white text-black">
-              {{ en === 'en' ? 'Submit New Report' : 'تقديم بلاغ جديد' }}
-            </button>
-          </div>
-        </form>
-      </div>
-
     </div>
+
   </div>
 
 </section>
@@ -333,23 +350,32 @@
     <!-- Close Button -->
     <button (click)="closeModal()"
       class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center rounded-full transition">
-      <img src="../../../../../assets/images/ai-cam.svg" alt="close icon" class="" />
+      <img src="../../../../../assets/images/ai-cam.svg" alt="close icon" />
     </button>
 
     <!-- Modal Title -->
-    <h2 class="text-xl font-bold my-4 text-start">
-      {{ en === 'en' ? 'Water Incident Reporting Service' : 'خدمة تقديم بلاغات حوادث المياه' }}
-    </h2>
+    <ng-container *ngIf="en === 'en'; else arText">
+      <h2 class="text-xl font-bold my-4 text-start">
+        Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">(Nahla)</span>
+      </h2>
+    </ng-container>
+    <ng-template #arText>
+      <h2 class="text-xl font-bold my-4 text-start">
+        تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>
+      </h2>
+    </ng-template>
 
     <!-- Modal Description -->
     <p class="text-sm text-gray-200 leading-relaxed mb-4 text-start">
-      {{
-      en === 'en'
-      ? 'A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
-      location and analyzing the image using AI (Nahla) to verify the report before submitting it.'
-      : 'خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
-      باستخدام الذكاء الاصطناعي (نهلة) للتأكد من صحة البلاغ قبل إرساله.'
-      }}
+      <ng-container *ngIf="en === 'en'; else arDesc">
+        A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
+        location and analyzing the image using AI <span class="text-blue-500">(Nahla)</span> to verify the report before
+        submitting it.
+      </ng-container>
+      <ng-template #arDesc>
+        خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
+        باستخدام الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span> للتأكد من صحة البلاغ قبل إرساله.
+      </ng-template>
     </p>
 
     <!-- Steps Title -->
@@ -368,22 +394,19 @@
         التطبيق.' }}
       </li>
       <li>
-        {{
-        en === 'en'
-        ? 'Automatically analyze the image using the AI assistant (Nahla).'
-        : 'تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي (نهلة).'
-        }}
+        <ng-container *ngIf="en === 'en'; else arStep3">
+          Automatically analyze the image using the AI assistant <span class="text-blue-500">(Nahla)</span>.
+        </ng-container>
+        <ng-template #arStep3>
+          تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>.
+        </ng-template>
       </li>
       <li>
-        {{
-        en === 'en'
-        ? 'Confirm the match based on the AI analysis accuracy.'
-        : 'تأكيد مطابقة الحالة بناءً على نسبة دقة التحليل.'
-        }}
+        {{ en === 'en' ? 'Confirm the match based on the AI analysis accuracy.' : 'تأكيد مطابقة الحالة بناءً على نسبة
+        دقة التحليل.' }}
       </li>
       <li>
-        {{
-        en === 'en'
+        {{ en === 'en'
         ? 'If the incident is verified, submit it officially to the concerned authority.'
         : 'تقديم البلاغ رسميًا إلى الجهة المختصة في حال تأكيد الحادث.'
         }}
@@ -393,7 +416,7 @@
     <!-- Modal Actions -->
     <div class="mt-6 flex justify-end">
       <button class="px-4 py-2 text-sm rounded text-white transition hover:opacity-90" (click)="closeModal()"
-        style="background: linear-gradient(20deg, #1A66C9 16.72%, #21B371 83.39%);">
+        style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
         {{ en === 'en' ? 'OK' : 'حسنًا' }}
       </button>
     </div>
