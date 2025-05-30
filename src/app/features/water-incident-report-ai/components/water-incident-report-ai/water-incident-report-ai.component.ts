@@ -165,6 +165,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       },
       error: (err) => {
         console.error('Error loading incident types', err);
+        this.showErrorAlert('Failed to load incident types');
+
       },
     });
   }
@@ -617,18 +619,14 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     console.error('Message:', err.message);
 
     // Build error message
-    let detail = err.error.title;
+    let title = err.error.title;
+    let detail = err.error.detail;
 
     // Show error alert
-    this.sweetAlertService.error(
-      this.en === 'en' ? `Error ${err.status}` : `خطأ ${err.status}`,
-      detail,
-      this.en === 'en' ? 'Copy Details' : 'نسخ التفاصيل'
-    );
-
     this.toast.error(
-      this.en === 'en' ? `Error` : `خطأ`,
+      title,
       detail,
+      10000
     );
   }
 
