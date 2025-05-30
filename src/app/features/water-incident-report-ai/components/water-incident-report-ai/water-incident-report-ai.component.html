@@ -99,12 +99,14 @@
                         {{ en === 'en' ? 'Incident Type' : 'نوع البلاغ' }}
                       </label>
                       <div class="relative">
-                        <input class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
+                        <input (click)="openChangeReportTypeModal()"
+                          class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
                           [value]="form.get('incidentTypeCode')?.value.label"
                           [placeholder]="en === 'en' ? 'Select type' : 'اختر النوع'" />
-                        <div (click)="prevStep()"
+                        <div
                           class="absolute end-3 top-1/2 transform -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform duration-200">
-                          <img src="../../../../../assets/images/edit-02.svg" alt="Edit" class="w-5 h-5" loading="lazy">
+                          <img (click)="openChangeReportTypeModal()" src="../../../../../assets/images/edit-02.svg"
+                            alt="Edit" class="w-5 h-5" loading="lazy">
                         </div>
                       </div>
                     </div>
@@ -229,17 +231,20 @@
         </div>
 
         <!-- Step 3: Success Screen -->
-        <div *ngIf="stepSignal() === 3"
-          class="w-full h-full relative flex flex-col items-center text-center px-4 py-8 space-y-6">
+        <div *ngIf="stepSignal() === 3" class=" relative flex flex-col items-center text-center p-4 ">
 
+          <!-- AI Image -->
           <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant"
-            class="w-24 sm:w-32 md:w-40 lg:w-48 animate-fade-in transition-all duration-300" loading="lazy" />
+            class="w-20 sm:w-24 md:w-32 lg:w-40 xl:w-48 mb-6 sm:mb-8 animate-pulse transition-all duration-300"
+            loading="lazy" />
 
-          <div>
-            <p class="text-[#1971E5] text-lg md:text-xl font-bold">
+          <!-- Success Message -->
+          <div class="max-w-xs sm:max-w-md md:max-w-lg lg:max-w-2xl mb-8 sm:mb-10 md:mb-12">
+            <p
+              class="text-[#1971E5] text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold leading-tight mb-3 sm:mb-4">
               {{ en === 'en' ? 'Water Incident Report Submitted Successfully' : 'تم تقديم البلاغ بنجاح' }}
             </p>
-            <p class="text-[#d9dadc] text-sm md:text-base mt-2 leading-relaxed">
+            <p class="text-[#d9dadc] text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed px-2 sm:px-4">
               {{ en === 'en'
               ? 'Your Water Incident Report #' + referenceNumber + ' has been received. We will address it promptly.'
               : 'تم استلام بلاغ المياه رقم #' + referenceNumber + ' الخاص بك. سنعالجه في أقرب وقت.'
@@ -248,41 +253,59 @@
           </div>
 
           <!-- Feedback Form -->
-          <form [formGroup]="feedbackForm" class="w-full max-w-xl text-start space-y-6">
+          <form [formGroup]="feedbackForm"
+            class="w-full max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-start">
 
-            <div class="flex flex-col gap-2 justify-center items-center">
-              <label class="block text-sm font-medium text-white mb-2">
-                <span class="text-red-500">*</span>
+            <!-- Rating -->
+            <div class="flex flex-col gap-2 sm:gap-3 items-center sm:items-start text-center sm:text-start">
+              <label class="text-xs sm:text-sm md:text-base font-medium text-white leading-tight px-2 sm:px-0">
+                {{ en == 'en' ? 'How was your experience?' : 'كيف كانت تجربتك؟' }}
+              </label>
+              <div class="w-full flex justify-center my-4">
+                <app-rating formControlName="experienceRating"></app-rating>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 sm:gap-3 items-center sm:items-start text-center sm:text-start">
+              <label class="text-xs sm:text-sm md:text-base font-medium text-white leading-tight px-2 sm:px-0">
                 {{ en === 'en'
                 ? 'How satisfied are you with the speed of service delivery?'
                 : 'ما مدى رضاك على سهولة إجراءات تقديم الطلب؟'
                 }}
               </label>
-              <app-rating formControlName="starts"></app-rating>
+              <div class="w-full flex justify-center my-4">
+                <app-rating formControlName="applicationRating"></app-rating>
+              </div>
             </div>
 
-            <div class="flex flex-col gap-2">
-              <label class="text-sm text-[#949599] font-medium">
+            <!-- Additional Notes -->
+            <div class="flex flex-col gap-2 sm:gap-3">
+              <label class="text-xs sm:text-sm md:text-base text-[#949599] font-medium">
                 {{ en === 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
               </label>
-              <textarea
-                class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none p-3 rounded-xl bg-white/5 text-white placeholder-white/50 border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                [placeholder]="en === 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..'"
-                formControlName="comment"></textarea>
+              <textarea formControlName="feedback"
+                class="custom-input w-full min-h-[120px] sm:min-h-[140px] md:min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none p-3 sm:p-4 rounded-lg sm:rounded-xl
+               bg-white/5 text-white placeholder-white/50 border border-white/10 text-sm sm:text-base
+               focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200"
+                [placeholder]="en === 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..'">
+      </textarea>
             </div>
 
-            <div class="flex gap-2">
-              <button type="button" (click)="newSubmitReport()"
-                class="px-4 py-2 text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 bg-blue-500">
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 pt-2 sm:pt-4">
+              <button type="button" (click)="submitRating()" class="w-full sm:flex-1 md:w-auto md:min-w-[120px] px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg transition-all duration-200
+               hover:opacity-90 active:scale-95 bg-blue-500 text-white font-medium shadow-lg hover:shadow-xl">
                 {{ en === 'en' ? 'Send' : 'ارسال' }}
               </button>
-              <button type="button" (click)="newSubmitReport()"
-                class="px-4 py-2 text-sm rounded transition-all duration-200 hover:opacity-90 active:scale-95 bg-white text-black">
+              <button type="button" (click)="newSubmitReport()" class="w-full sm:flex-1 md:w-auto md:min-w-[120px] px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg transition-all duration-200
+               hover:opacity-90 active:scale-95 bg-white text-black font-medium shadow-lg hover:shadow-xl">
                 {{ en === 'en' ? 'Submit New Report' : 'تقديم بلاغ جديد' }}
               </button>
             </div>
           </form>
         </div>
+
+
 
       </div>
     </div>
@@ -291,69 +314,134 @@
 
 <!-- Optimized Modal -->
 <div *ngIf="showModal"
-  class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center px-4 transition-opacity duration-200"
+  class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
   (click)="closeModal()">
   <div
-    class="backdrop-blur-xl rounded-md shadow-xl w-full max-w-md p-6 text-white relative transition-all duration-200 scale-100"
+    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
     (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
-    style="background: linear-gradient(125.56deg, rgba(90, 89, 89, 0.4) 0%, rgba(51, 57, 70, 0.4) 48.5%, rgba(56, 55, 55, 0.4) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%);">
+    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
 
     <button (click)="closeModal()"
-      class="absolute top-4 start-4 w-8 h-8 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
-      <img src="../../../../../assets/images/ai-cam.svg" alt="Close" loading="lazy" />
+      class="absolute top-3 start-3 sm:top-4 sm:start-4 w-8 h-8 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
+      <img src="../../../../../assets/images/ai-cam.svg" alt="Close" loading="lazy" class="" />
     </button>
 
-    <ng-container *ngIf="en === 'en'; else arText">
-      <h2 class="text-xl font-bold my-10 text-start">
-        Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">(Nahla)</span>
-      </h2>
-    </ng-container>
-    <ng-template #arText>
-      <h2 class="text-xl font-bold my-10 text-start">
-        تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>
-      </h2>
-    </ng-template>
+    <div class="pt-8 sm:pt-10">
 
-    <p class="text-sm text-gray-200 leading-relaxed mb-4 text-start">
-      <ng-container *ngIf="en === 'en'; else arDesc">
-        A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
-        location and analyzing the image using AI <span class="text-blue-500">(Nahla)</span> to verify the report before
-        submitting it.
+      <ng-container *ngIf="en === 'en'; else arText">
+        <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+          Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">(Nahla)</span>
+        </h2>
       </ng-container>
-      <ng-template #arDesc>
-        خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
-        باستخدام الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span> للتأكد من صحة البلاغ قبل إرساله.
+      <ng-template #arText>
+        <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+          تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>
+        </h2>
       </ng-template>
-    </p>
 
-    <h3 class="text-sm text-gray-300 font-semibold mb-2 mt-4 text-start">
-      {{ en === 'en' ? 'Steps to Submit a Report:' : 'خطوات تقديم البلاغ:' }}
-    </h3>
-
-    <ol class="list-decimal list-inside text-sm text-gray-200 space-y-2 text-start">
-      <li>{{ en === 'en' ? 'Select the incident type from the available list.' : 'اختيار نوع البلاغ من قائمة البلاغات
-        المتاحة.' }}</li>
-      <li>{{ en === 'en' ? 'Capture an image of the site using the app camera.' : 'التقاط صورة للموقع باستخدام كاميرا
-        التطبيق.' }}</li>
-      <li>
-        <ng-container *ngIf="en === 'en'; else arStep3">
-          Automatically analyze the image using the AI assistant <span class="text-blue-500">(Nahla)</span>.
+      <p class="text-xs sm:text-sm text-gray-200 leading-relaxed mb-3 sm:mb-4 text-start">
+        <ng-container *ngIf="en === 'en'; else arDesc">
+          A smart service that allows users to report water leaks or malfunctions easily by capturing the incident
+          location and analyzing the image using AI <span class="text-blue-500">(Nahla)</span> to verify the report
+          before
+          submitting it.
         </ng-container>
-        <ng-template #arStep3>
-          تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>.
+        <ng-template #arDesc>
+          خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة من خلال تصوير موقع الحادث، وتحليل الصورة
+          باستخدام الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span> للتأكد من صحة البلاغ قبل إرساله.
         </ng-template>
-      </li>
-      <li>{{ en === 'en' ? 'Confirm the match based on the AI analysis accuracy.' : 'تأكيد مطابقة الحالة بناءً على نسبة
-        دقة التحليل.' }}</li>
-      <li>{{ en === 'en' ? 'If the incident is verified, submit it officially to the concerned authority.' : 'تقديم
-        البلاغ رسميًا إلى الجهة المختصة في حال تأكيد الحادث.' }}</li>
-    </ol>
+      </p>
 
-    <div class="mt-6 flex justify-end">
-      <button class="px-4 py-2 text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95"
-        (click)="closeModal()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
-        {{ en === 'en' ? 'OK' : 'حسنًا' }}
-      </button>
+      <h3 class="text-xs sm:text-sm text-gray-300 font-semibold mb-2 mt-3 sm:mt-4 text-start">
+        {{ en === 'en' ? 'Steps to Submit a Report:' : 'خطوات تقديم البلاغ:' }}
+      </h3>
+
+      <ol class="list-decimal list-inside text-xs sm:text-sm text-gray-200 space-y-1.5 sm:space-y-2 text-start">
+        <li class="leading-relaxed">{{ en === 'en' ? 'Select the incident type from the available list.' : 'اختيار نوع
+          البلاغ من قائمة البلاغات
+          المتاحة.' }}</li>
+        <li class="leading-relaxed">{{ en === 'en' ? 'Capture an image of the site using the app camera.' : 'التقاط صورة
+          للموقع باستخدام كاميرا
+          التطبيق.' }}</li>
+        <li class="leading-relaxed">
+          <ng-container *ngIf="en === 'en'; else arStep3">
+            Automatically analyze the image using the AI assistant <span class="text-blue-500">(Nahla)</span>.
+          </ng-container>
+          <ng-template #arStep3>
+            تحليل الصورة تلقائياً باستخدام مساعدة الذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>.
+          </ng-template>
+        </li>
+        <li class="leading-relaxed">{{ en === 'en' ? 'Confirm the match based on the AI analysis accuracy.' : 'تأكيد
+          مطابقة الحالة بناءً على نسبة
+          دقة التحليل.' }}</li>
+        <li class="leading-relaxed">{{ en === 'en' ? 'If the incident is verified, submit it officially to the concerned
+          authority.' : 'تقديم
+          البلاغ رسميًا إلى الجهة المختصة في حال تأكيد الحادث.' }}</li>
+      </ol>
+
+      <div class="mt-4 sm:mt-6 flex justify-end">
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full sm:w-auto"
+          (click)="closeModal()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+          {{ en === 'en' ? 'OK' : 'حسنًا' }}
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="showChangeReportTypeModal"
+  class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
+  (click)="closeShowChangeReportTypeModal()">
+  <div
+    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(124.66deg, rgba(25, 113, 229, 0.3) 17.17%, rgba(23, 101, 203, 0) 44.99%, rgba(220, 104, 3, 0) 70.03%, #DC6803 103.42%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+
+    <button (click)="closeShowChangeReportTypeModal()"
+      class="absolute top-3 start-3 sm:top-4 sm:start-4 w-8 h-8 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
+      <img src="../../../../../assets/images/alert.svg" alt="Close" loading="lazy" class="" />
+    </button>
+
+    <div class="pt-8 sm:pt-10">
+
+      <ng-container *ngIf="en === 'en'; else arTitle">
+        <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+          Do you want to change the report type?
+        </h2>
+      </ng-container>
+      <ng-template #arTitle>
+        <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+          هل تود تغيير نوع البلاغ؟
+        </h2>
+      </ng-template>
+
+      <p class="text-xs sm:text-sm text-gray-200 leading-relaxed mb-5 sm:mb-6 text-start">
+        <ng-container *ngIf="en === 'en'; else arDesc">
+          If you confirm changing the report type, all previously entered data (images, location, report details) will
+          be lost and you will need to fill out the report from scratch.
+        </ng-container>
+        <ng-template #arDesc>
+          في حال تأكيدك على تغيير نوع البلاغ، سيتم فقدان جميع البيانات المدخلة مسبقاً (الصور، الموقع، تفاصيل البلاغ)
+          وستحتاج لتعبئة البلاغ من جديد.
+        </ng-template>
+      </p>
+
+      <div class="mt-5 sm:mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3">
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white bg-white/20 border border-white/30 transition-all duration-200 hover:bg-white/30 active:scale-95 flex-1 sm:flex-1"
+          (click)="closeShowChangeReportTypeModal()">
+          {{ en === 'en' ? 'Close' : 'إغلاق' }}
+        </button>
+
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 flex-1 sm:flex-1"
+          (click)="changeReportType()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+          {{ en === 'en' ? 'Change Report Type' : 'تغيير نوع البلاغ' }}
+        </button>
+      </div>
     </div>
 
   </div>

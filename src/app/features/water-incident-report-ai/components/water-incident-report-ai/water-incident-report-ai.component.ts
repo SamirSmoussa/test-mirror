@@ -20,6 +20,7 @@ import { RatingComponent } from '../rating/rating.component';
 
 import { IAddressNew, ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
 import { SubmitWaterIncidentReportDTO } from '../../../../_shared/_models/IWaterIncidentReport.interface';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-water-incident-report-ai',
@@ -97,7 +98,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     private router: Router,
     private toast: DgaToasterService,
     private mapService: MapService,
-    private location: Location
+    private location: Location,
+    private http: HttpClient
   ) { }
 
   // ===== LIFECYCLE HOOKS =====
@@ -149,8 +151,9 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     });
 
     this.feedbackForm = this.fb.group({
-      starts: [''],
-      comment: ['']
+      experienceRating: [''],
+      applicationRating: [''],
+      feedback: ['']
     });
   }
 
@@ -710,6 +713,79 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       window.location.reload();
       this.resetForm();
     }
+  }
+
+
+  showChangeReportTypeModal = false
+  closeShowChangeReportTypeModal() {
+    this.showChangeReportTypeModal = false
+  }
+  openChangeReportTypeModal() {
+    this.showChangeReportTypeModal = true
+  }
+  changeReportType() {
+    this.closeShowChangeReportTypeModal()
+    this.prevStep()
+  }
+
+
+
+  userIp: string = '';
+
+  getUserIp(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.http.get<{ ip: string }>('https://api.ipify.org?format=json').subscribe(
+        (response: any) => {
+          this.userIp = response.ip;
+          resolve();
+        },
+        (error) => {
+          console.error('Error fetching IP:', error);
+          this.userIp = 'Unable to fetch IP';
+          reject(error);
+        }
+      );
+    });
+  }
+
+  apiUrl = environment.apiUrl;
+
+  async submitRating() {
+    try {
+      await this.getUserIp();
+    } catch (error) {
+      console.warn('IP fetch failed, continuing with submission');
+    }
+
+    const fullUrl = window.location.href;
+    const submissionData = {
+      experienceRating: this.feedbackForm.value.experienceRating,
+      applicationProcessRating: this.feedbackForm.value.applicationRating,
+      feedback: this.feedbackForm.value.feedback?.trim() || '',
+      fullUrl: fullUrl,
+      userIp: this.userIp,
+    };
+
+    console.log('Submission data:', submissionData);
+
+    this.http
+      .post(`${this.apiUrl}/api/ServiceRatingFeedback`, submissionData)
+      .subscribe(
+        (response: any) => {
+          console.log('Rating submitted successfully:', response);
+          this.newSubmitReport();
+        },
+        (error: HttpErrorResponse) => {
+          console.error('Error submitting rating:', error);
+          if (error.status === 400) {
+            console.error('Bad request - Invalid data');
+          } else if (error.status === 500) {
+            console.error('Server error');
+          } else {
+            console.error('Unexpected error occurred');
+          }
+        }
+      );
   }
 }
 
