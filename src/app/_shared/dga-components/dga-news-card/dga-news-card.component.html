@@ -6,14 +6,16 @@
 
   <!-- img -->
   <div>
-    <img [src]="en == 'ar' ? news.newsAr?.mainImage?.fileUrl : news.newsEn?.mainImage?.fileUrl" alt="card image"
-      loading="lazy"
+    <img
+      [src]="en == 'ar' ? news.newsAr?.mainImage?.fileUrl || news.imageUrl : news.newsEn?.mainImage?.fileUrl || news.imageUrl"
+      alt="card image" loading="lazy"
       class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-cover rounded-md border border-[#f3f4f6]" />
   </div>
 
   <!-- title -->
   <div class="flex flex-col gap-2 text-[#161b26] flex-1">
-    <div class="text-md font-bold" [innerHTML]="en == 'ar' ?  news?.newsAr?.title : news?.newsEn?.title"></div>
+    <div class="text-md font-bold"
+      [innerHTML]="en == 'ar' ?  news?.newsAr?.title || news.titleAr : news?.newsEn?.title || news.title"></div>
 
   </div>
 
