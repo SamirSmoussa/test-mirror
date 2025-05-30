@@ -402,7 +402,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'تواصل مع معالي الرئيس',
             titleEn: 'Contact His Excellency the President',
-            url: '/services/visit-eservice',
+            url: '/request-visit',
           },
         ],
       },
