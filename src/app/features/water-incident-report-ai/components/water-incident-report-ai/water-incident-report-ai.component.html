@@ -1,23 +1,21 @@
-<!-- Optimized HTML structure for better performance -->
 <section class="conic overflow-hidden">
-  <div class="inner-shell absolute top-2 left-2 right-2 bottom-2 rounded-lg overflow-hidden z-0"
-    style="background: radial-gradient(61.85% 61.85% at 50% 38.15%, #2b303c 0.38%, #191c23 100%) !important;">
-
-    <div class="blur-effect" aria-hidden="true"></div>
-
-
+  <div class="inner-shell absolute top-2 left-2 right-2 bottom-2 rounded-lg overflow-hidden"
+    style="background: radial-gradient(61.85% 61.85% at 50% 38.15%, #2b303c 0.38%, #191c23 100%) !important; z-index: 99999999 !important;">
     <div class="overflow-y-auto h-full w-full relative z-[99999999]">
       <div class="content h-full w-full px-4 sm:px-4 lg:px-20 mx-auto text-white z-[99999999]">
 
         <!-- Navigation -->
-        <nav class="flex justify-between items-center py-5 mb-4">
+        <nav class="flex justify-between items-center py-5 mb-4 px-4 sm:px-6 lg:px-8">
+          <!-- Back Button -->
           <button (click)="prevStep()"
             class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center transition-transform duration-200 hover:scale-105"
             [ngClass]="en === 'en' ? 'rotate-180' : ''">
             <img src="../../../../../assets/images/arrow-right-01.svg" alt="" class="w-6 h-6" loading="lazy">
           </button>
 
-          <p class="text-center text-sm font-medium">
+          <!-- Title Text (Responsive) -->
+          <p
+            class="text-center text-xs sm:text-sm md:text-base lg:text-lg font-medium max-w-[60%] sm:max-w-[70%] md:max-w-[80%]">
             <ng-container *ngIf="en === 'en'; else arText">
               Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">( Nahla )</span>
             </ng-container>
@@ -26,11 +24,13 @@
             </ng-template>
           </p>
 
+          <!-- Options Button -->
           <button (click)="openModal()"
             class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center transition-transform duration-200 hover:scale-105">
             <img src="../../../../../assets/images/elements.svg" alt="" class="w-6 h-6" loading="lazy">
           </button>
         </nav>
+
 
         <!-- Step 1: Welcome Screen -->
         <div *ngIf="stepSignal() == 1"
@@ -63,8 +63,10 @@
             <!-- Optimized blur effect -->
 
             <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant"
-              class="w-28 sm:w-36 md:w-44 lg:w-52 mt-6 animate-fade-in transition-all duration-300"
+              class="w-28 sm:w-36 md:w-44 lg:w-52 mt-6 animate-pulse transition-all duration-300"
               style="animation-delay: 0.6s;" loading="lazy" />
+            <div class="blur-effect" aria-hidden="true"></div>
+
           </div>
 
           <!-- Incident Type Buttons -->
@@ -297,17 +299,17 @@
     style="background: linear-gradient(125.56deg, rgba(90, 89, 89, 0.4) 0%, rgba(51, 57, 70, 0.4) 48.5%, rgba(56, 55, 55, 0.4) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%);">
 
     <button (click)="closeModal()"
-      class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
+      class="absolute top-4 start-4 w-8 h-8 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
       <img src="../../../../../assets/images/ai-cam.svg" alt="Close" loading="lazy" />
     </button>
 
     <ng-container *ngIf="en === 'en'; else arText">
-      <h2 class="text-xl font-bold my-4 text-start">
+      <h2 class="text-xl font-bold my-10 text-start">
         Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">(Nahla)</span>
       </h2>
     </ng-container>
     <ng-template #arText>
-      <h2 class="text-xl font-bold my-4 text-start">
+      <h2 class="text-xl font-bold my-10 text-start">
         تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">(نهلة)</span>
       </h2>
     </ng-template>
