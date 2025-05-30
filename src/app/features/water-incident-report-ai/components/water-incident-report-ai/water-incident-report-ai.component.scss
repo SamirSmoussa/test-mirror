@@ -1,0 +1,586 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+
+.bg-color-static,
+.bg-color,
+.conic,
+.blur-effect,
+.selectBtn,
+.custom-input {
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-y-auto {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bg-color-static,
+.bg-color {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23
+  );
+  contain: strict;
+  transform: translate3d(0, 0, 0);
+}
+
+.bg-color-static::before,
+.bg-color-static::after {
+  display: none !important;
+}
+
+.blur-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: min(50vw, 300px);
+  height: min(30vh, 180px);
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(25, 113, 229, 0.2) 0%,
+    rgba(25, 113, 229, 0.15) 30%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(25, 113, 229, 0.15) 70%,
+    rgba(25, 113, 229, 0.2)
+  );
+  filter: blur(clamp(20px, 5vw, 40px));
+  animation: pulse 6s ease-out infinite;
+  will-change: transform, opacity;
+  contain: strict;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+/* الكود المحسن للـ conic */
+.conic {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(
+    61.85% 61.85% at 50% 38.15%,
+    #2b303c 0.38%,
+    #191c23
+  );
+  contain: strict;
+  transform: translate3d(0, 0, 0);
+  /* متغيرات للتحكم السهل */
+  --gradient-size: 300%;
+  --animation-duration: 12s;
+  --mask-inner: 40%;
+  --mask-outer: 70%;
+}
+
+.conic::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: var(--gradient-size);
+  height: var(--gradient-size);
+  background: conic-gradient(
+    from 0deg,
+    #1971e5 0deg,
+    #1dc780 72deg,
+    #498eea 144deg,
+    #1574f2 216deg,
+    #1dc780 288deg,
+    #1971e5 360deg
+  );
+  animation: rotate var(--animation-duration) linear infinite;
+  will-change: transform;
+  contain: strict;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  mask: radial-gradient(
+    circle at center,
+    black var(--mask-inner),
+    transparent var(--mask-outer)
+  );
+  -webkit-mask: radial-gradient(
+    circle at center,
+    black var(--mask-inner),
+    transparent var(--mask-outer)
+  );
+}
+
+.conic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: inset 0 0 60px rgba(25, 113, 229, 0.08);
+  contain: strict;
+}
+
+.content {
+  position: relative;
+  z-index: 99999999 !important;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.selectBtn {
+  background: linear-gradient(
+    125.56deg,
+    rgba(153, 153, 153, 0.04) 0%,
+    rgba(255, 255, 255, 0.04) 48.5%,
+    rgba(153, 153, 153, 0.04)
+  );
+  min-height: 90px;
+  min-width: 90px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+  position: relative;
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
+  contain: strict;
+}
+
+.selectBtn:hover {
+  background: linear-gradient(
+    125.56deg,
+    rgba(153, 153, 153, 0.08) 0%,
+    rgba(255, 255, 255, 0.08) 48.5%,
+    rgba(153, 153, 153, 0.08)
+  );
+}
+
+.selectBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3) 2.4%,
+    rgba(204, 202, 202, 0.08) 25.22%,
+    rgba(255, 255, 255, 0) 50.12%,
+    rgba(204, 202, 202, 0.08) 73.89%,
+    rgba(255, 255, 255, 0.4)
+  );
+  border-radius: 8px;
+  padding: 1px;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  z-index: -1;
+  contain: strict;
+}
+
+.custom-input {
+  background: #1e2738;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 16px;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  position: relative;
+  background-image: radial-gradient(61.85% 61.85% at 50% 38.15%, #2d3340),
+    linear-gradient(
+      145deg,
+      #1971e5 2.15%,
+      rgba(23, 101, 203, 0) 15.37%,
+      rgba(23, 101, 203, 0) 38.37%,
+      rgba(26, 217, 199, 0) 85.54%,
+      #1ad9c7
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transform: translate3d(0, 0, 0);
+  will-change: border-color, box-shadow;
+  contain: strict;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.custom-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+textarea.custom-input {
+  resize: none;
+  min-height: 120px;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+::ng-deep input[type="checkbox"] {
+  appearance: none;
+  border: 1px solid #9ca3af;
+  border-radius: 0.25rem;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
+  will-change: background, border-color;
+}
+
+::ng-deep input[type="checkbox"]:checked {
+  background: linear-gradient(63.44deg, #1a66c9 16.72%, #21b371 83.39%);
+  border-color: transparent;
+}
+
+::ng-deep input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+::ng-deep input[type="checkbox"]:hover {
+  border-color: #21b371;
+}
+
+::ng-deep input[type="checkbox"]:focus {
+  outline: 2px solid #21b371;
+  outline-offset: 2px;
+}
+
+/* الأنيميشنز المحسنة */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.8;
+    filter: blur(3px) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(2px) brightness(1.2);
+  }
+}
+
+@keyframes introFadeScaleMoveUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(-30px);
+  }
+}
+
+@keyframes btnsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes btnFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* كلاسات الأنيميشن */
+.animate-intro-opacity-scale {
+  animation: introFadeScaleMoveUp 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-btns-fade-in {
+  animation: btnsFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 2.6s;
+  will-change: opacity;
+}
+
+.animate-btn-fade-in {
+  animation: btnFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* تحسينات للشاشات المختلفة */
+@media (max-width: 768px) {
+  .conic {
+    --gradient-size: 300%;
+    --animation-duration: 16s;
+    --mask-inner: 40%;
+    --mask-outer: 70%;
+  }
+
+  .blur-effect {
+    width: 60vw;
+    height: 25vh;
+    filter: blur(15px);
+    background: linear-gradient(
+      135deg,
+      rgba(25, 113, 229, 0.15) 0%,
+      rgba(25, 113, 229, 0.1) 50%,
+      rgba(25, 113, 229, 0.15)
+    );
+    transform: translate3d(-50%, -50%, 0) scale(0.9);
+    animation-duration: 8s;
+  }
+
+  .selectBtn {
+    min-height: 100px;
+    min-width: 100px;
+    touch-action: manipulation;
+  }
+
+  .content {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 480px) {
+  .conic {
+    --gradient-size: 300%;
+    --animation-duration: 20s;
+    --mask-inner: 40%;
+    --mask-outer: 70%;
+  }
+
+  .blur-effect {
+    width: 70vw;
+    height: 20vh;
+    filter: blur(10px);
+    animation-duration: 10s;
+    transform: translate3d(-50%, -50%, 0) scale(0.8);
+  }
+
+  .animate-intro-opacity-scale {
+    animation-duration: 2s;
+  }
+
+  .animate-btns-fade-in {
+    animation-delay: 2.2s;
+  }
+}
+
+@media (max-width: 360px) {
+  .conic {
+    --gradient-size: 300%;
+    --animation-duration: 24s;
+    --mask-inner: 40%;
+    --mask-outer: 70%;
+  }
+
+  .conic::before {
+    background: linear-gradient(45deg, #1971e5, #1dc780, #498eea);
+  }
+
+  .blur-effect {
+    filter: blur(5px);
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .selectBtn,
+  .custom-input {
+    transition: none;
+  }
+}
+
+/* للأجهزة الضعيفة */
+@media (max-device-width: 768px) and (-webkit-min-device-pixel-ratio: 2) {
+  .conic {
+    --gradient-size: 300%;
+    --animation-duration: 20s;
+    --mask-inner: 40%;
+    --mask-outer: 70%;
+  }
+
+  .conic::before {
+    background: conic-gradient(
+      from 0deg,
+      #1971e5 0deg,
+      #1dc780 90deg,
+      #498eea 180deg,
+      #1971e5 270deg,
+      #1971e5 360deg
+    );
+  }
+
+  .blur-effect {
+    filter: blur(8px);
+    opacity: 0.7;
+  }
+}
+
+/* احترام تفضيلات المستخدم */
+@media (prefers-reduced-motion: reduce) {
+  .blur-effect,
+  .conic::before,
+  .animate-intro-opacity-scale,
+  .animate-btn-fade-in {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .conic::before {
+    transform: translate3d(-50%, -50%, 0) rotate(45deg);
+  }
+
+  * {
+    will-change: auto !important;
+  }
+}
+
+/* للمتصفحات القديمة التي لا تدعم mask */
+@supports not (mask: radial-gradient(circle, black, transparent)) {
+  .conic::before {
+    filter: blur(1px);
+    box-shadow: 0 0 50px rgba(25, 113, 229, 0.3);
+  }
+}
+
+/* تحسينات إضافية للأداء */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .selectBtn,
+  .custom-input {
+    transform: translateZ(0);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-input {
+    backdrop-filter: blur(8px);
+  }
+}
+
+.inner-shell {
+  box-shadow: inset 0 0 20px rgba(25, 113, 229, 0.3),
+    /* #1971e5 */ inset 0 0 40px rgba(29, 199, 128, 0.25),
+    /* #1dc780 */ inset 0 0 60px rgba(73, 142, 234, 0.2),
+    /* #498eea */ inset 0 0 80px rgba(21, 116, 242, 0.15); /* #1574f2 */
+
+  transition: box-shadow 0.3s ease;
+}
+
+/* تحسين للشاشات الصغيرة - الجوال */
+@media (max-width: 768px) {
+  .inner-shell {
+    box-shadow: inset 0 0 12px rgba(25, 113, 229, 0.3),
+      /* #1971e5 */ inset 0 0 24px rgba(29, 199, 128, 0.25),
+      /* #1dc780 */ inset 0 0 36px rgba(73, 142, 234, 0.2),
+      /* #498eea */ inset 0 0 48px rgba(21, 116, 242, 0.15); /* #1574f2 */
+  }
+}
+
+/* تحسين للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+  .inner-shell {
+    box-shadow: inset 0 0 8px rgba(25, 113, 229, 0.3),
+      /* #1971e5 */ inset 0 0 16px rgba(29, 199, 128, 0.25),
+      /* #1dc780 */ inset 0 0 24px rgba(73, 142, 234, 0.2),
+      /* #498eea */ inset 0 0 32px rgba(21, 116, 242, 0.15); /* #1574f2 */
+  }
+}
+
+/* تحسين للشاشات الكبيرة */
+@media (min-width: 1200px) {
+  .inner-shell {
+    box-shadow: inset 0 0 25px rgba(25, 113, 229, 0.3),
+      /* #1971e5 */ inset 0 0 50px rgba(29, 199, 128, 0.25),
+      /* #1dc780 */ inset 0 0 75px rgba(73, 142, 234, 0.2),
+      /* #498eea */ inset 0 0 100px rgba(21, 116, 242, 0.15); /* #1574f2 */
+  }
+}
+
+/* تحسين للشاشات عالية الدقة */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .inner-shell {
+    box-shadow: inset 0 0 18px rgba(25, 113, 229, 0.35),
+      /* #1971e5 */ inset 0 0 36px rgba(29, 199, 128, 0.3),
+      /* #1dc780 */ inset 0 0 54px rgba(73, 142, 234, 0.25),
+      /* #498eea */ inset 0 0 72px rgba(21, 116, 242, 0.2); /* #1574f2 */
+  }
+}
