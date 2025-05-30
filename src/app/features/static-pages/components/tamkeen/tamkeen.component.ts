@@ -271,49 +271,49 @@ export class TamkeenComponent implements OnInit {
       ? 'Tamkeen 2024'
       : 'تمكين لعام 2024م';
 
-  @Input() applyButton: string = this.en == 'en' ? 'Apply Now' : 'تقدم الآن';
+  applyButton: string = this.en == 'en' ? 'Apply Now' : 'تقدم الآن';
 
-  @Input() programDefinition: string =
+  programDefinition: string =
     this.en == 'en'
       ? ' Tamkeen Program is a strategic initiative designed to qualify ambitious fresh graduates and young talents for the job market.'
       : ' يعد برنامج تمكين أحد مبادراتنا الاستراتيجية التي تهدف إلـى جـذب وتـأهـيل الـكـفـاءات الـوطـنــيــة الـطـمـوحة مـن الخريجين لسوق العمل.';
 
-  @Input() programGoalsTitle: string =
+  programGoalsTitle: string =
     this.en == 'en' ? 'Goals:' : 'أهداف البرنامج:';
 
-  @Input() programGoal_01_Title: string =
+  programGoal_01_Title: string =
     this.en == 'en' ? 'Attract the Best Talents' : 'استقطاب أفضل الكفاءات';
-  @Input() programGoal_01: string =
+  programGoal_01: string =
     this.en == 'en'
       ? 'Attracting top talents from fresh graduates to help achieve the vision and objectives of the Saudi Water Authority.'
       : 'استقطاب أفضل الكفاءات من حديثي التخرج';
 
-  @Input() programGoal_02_Title: string =
+  programGoal_02_Title: string =
     this.en == 'en'
       ? 'Prepare and Empower Recent Graduates'
       : 'إعداد وتمكين حديثي التخرج';
-  @Input() programGoal_02: string =
+  programGoal_02: string =
     this.en == 'en'
       ? ' Preparing and empowering recent graduates through hands-on training.'
       : 'إعداد وتمكين حديثي التخرج من خلال التدريب على رأس العمل';
 
-  @Input() programGoal_03_Title: string =
+  programGoal_03_Title: string =
     this.en == 'en'
       ? 'Increase Knowledge and Practical Level'
       : 'زيادة المستوى المعرفي والعملي';
-  @Input() programGoal_03: string =
+  programGoal_03: string =
     this.en == 'en'
       ? 'Enhancing cognitive and practical capabilities.'
       : 'زيادة المستوى المعرفي والعملي في مختلف المجالات';
 
-  @Input() programGoal_04_Title: string =
+  programGoal_04_Title: string =
     this.en == 'en' ? 'Qualification and Development' : 'التأهيل والتطوير';
-  @Input() programGoal_04: string =
+  programGoal_04: string =
     this.en == 'en'
       ? 'Qualifying and developing skills to meet the demands of the labour market.'
       : 'تأهيل وتطوير المهارات لتلائم متطلبات سوق العمل';
 
-  @Input() programFocusAreasTitle: string =
+  programFocusAreasTitle: string =
     this.en == 'en'
       ? 'The primary focus areas of the programme:'
       : 'المسارات الأساسية المستهدفة للبرنامج: ';
@@ -344,87 +344,87 @@ export class TamkeenComponent implements OnInit {
     this.en == 'en' ? 'Creative Design' : 'التصميم الإبداعي'
   ];
 
-  @Input() programBenefitsTitle: string =
+  programBenefitsTitle: string =
     this.en == 'en'
       ? 'Benefits provided to trainees:'
       : 'المزايا المقدمة للمتدربين:';
 
-  @Input() programBenefit_01: string =
+  programBenefit_01: string =
     this.en == 'en' ? 'Monthly reward' : 'مكافأة شهرية';
 
-  @Input() programBenefit_02: string =
+  programBenefit_02: string =
     this.en == 'en' ? 'Medical insurance' : 'تأمين طبي';
 
-  @Input() programBenefit_03: string =
+  programBenefit_03: string =
     this.en == 'en'
       ? 'Registration with social insurance'
       : 'التسجيل بالتأمينات الاجتماعية';
 
-  @Input() programBenefit_04: string =
+  programBenefit_04: string =
     this.en == 'en'
       ? 'Professional and personal development'
       : 'التطوير المهني والشخصي';
 
-  @Input() programBenefit_05: string =
+  programBenefit_05: string =
     this.en == 'en' ? 'Paid leave' : 'إجازة مدفوعة';
 
-  @Input() programAdmissionReq_01: string =
+  programAdmissionReq_01: string =
     this.en == 'en'
       ? 'The applicant must be of Saudi nationality.'
       : 'أن يكون المتقدم سعودي/ــة الجنسية';
 
-  @Input() programAdmissionReq_02: string =
+  programAdmissionReq_02: string =
     this.en == 'en'
       ? "The applicant must hold a bachelor's or master's degree."
       : 'أن يكون المتقدم حاصل على درجة البكالوريوس أو الماجستير';
 
-  @Input() programAdmissionReq_03: string =
+  programAdmissionReq_03: string =
     this.en == 'en' ? 'Must be available full-time.' : 'التفرغ التام';
 
-  @Input() programAdmissionReq_04: string =
+  programAdmissionReq_04: string =
     this.en == 'en'
       ? 'The GPA must be at least <span class="text-[#0074FF] font-bold"> 4 out of 5, 3 out of 4, or 80 out of 100.</span>'
       : 'أن لا يقل المعدل عن <span class="text-[#0074FF] font-bold"> (4 من 5)، (3 من 4)، (80 من 100)</span>';
 
-  @Input() programAdmissionReq_05: string =
+  programAdmissionReq_05: string =
     this.en == 'en'
       ? 'Graduation should have been no more than two years ago <span class="text-[#0074FF] font-bold"> (between 2022 and 2024)</span>'
       : 'لم يمض على التخرج أكثر من سنتين <span class="text-[#0074FF] font-bold"> ( من سنة 2022 إلى 2024 ) </span>';
 
-  @Input() programAdmissionReq_06: string =
+  programAdmissionReq_06: string =
     this.en == 'en'
       ? 'Must pass all personal interviews and tests administered by the Authority.'
       : 'اجتياز جميع المقابلات الشخصية والاختبارات المقدمة من الهيئة';
 
-  @Input() programAdmissionReq_07: string =
+  programAdmissionReq_07: string =
     this.en == 'en'
       ? 'Must agree to participate in the 3-month training program for engineering track candidates at the Saudi Water Academy in Jubail.'
       : 'الموافقة على دخول البرنامج التدريبي لمدة 3 أشهر لمرشحي المسارات الهندسية وذلك في أكاديمية المياه بالجبيل';
 
-  @Input() programAdmissionStg_01: string =
+  programAdmissionStg_01: string =
     this.en == 'en' ? 'Submission: July 7' : 'التقديم – شهر يوليو (7 July)';
 
-  @Input() programAdmissionStg_02: string =
+  programAdmissionStg_02: string =
     this.en == 'en'
       ? 'Personal interviews: August 8'
       : 'المقابلات الشخصية – شهر أغسطس (8 Aug)';
 
-  @Input() programAdmissionStg_03: string =
+  programAdmissionStg_03: string =
     this.en == 'en'
       ? 'Professional and English Language Aptitude Test: August 8'
       : 'اختبار قياس القدرات المهنية  واللغة الإنجليزية – أغسطس  (8 Aug)';
 
-  @Input() programAdmissionStg_04: string =
+  programAdmissionStg_04: string =
     this.en == 'en'
       ? 'Admission results: August 8'
       : 'نتائج القبول – أغسطس  (8 Aug)';
 
-  @Input() programAdmissionStg_05: string =
+  programAdmissionStg_05: string =
     this.en == 'en'
       ? 'Program start: September 9'
       : 'بداية البرنامج – سبتمبر (9 Sep)';
 
-  @Input() proud: string =
+  proud: string =
     this.en == 'en'
       ? 'Register now and be part of the success'
       : 'سجل الآن وكن جزءًا من النجاح .. ';
