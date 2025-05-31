@@ -343,7 +343,7 @@ export const routes: Routes = [
 
   // --------------------------------------------------------------------------------------------------------------
 
-  { path: 'tamkeen', component: TamkeenComponent },
+  // { path: 'tamkeen', component: TamkeenComponent },
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
 ];
