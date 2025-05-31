@@ -450,9 +450,11 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       value = value.substring(0, 10);
     }
 
+    // تحديث حقل الإدخال والقيمة في النموذج
     input.value = value;
-    this.form.get('identityNumber')?.setValue(value);
+    this.form.get('identityNumber')?.setValue(value, { emitEvent: false });
   }
+
 
   onMobileNumberInput(event: any): void {
     const input = event.target as HTMLInputElement;

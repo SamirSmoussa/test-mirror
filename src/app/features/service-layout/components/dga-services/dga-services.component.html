@@ -44,10 +44,16 @@
     <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-[--title] mt-4 ">
       <!-- (!environment.production || service.id != 19) -->
 
+
       <ng-container *ngFor="let service of filterdService">
 
-        <app-dga-card-service *ngIf="!(service.id == '250' && isProduction)" [data]="service" [icon]="true"
-          [desc]="true"></app-dga-card-service>
+        <app-dga-card-service
+          *ngIf="!(service.id == '250' && isProduction) && (service.isAi == undefined || service.isAi == null)"
+          [data]="service" [icon]="true" [desc]="true"></app-dga-card-service>
+
+        <app-dga-card-ai-service *ngIf="service.isAi == true && isStaging " [data]="service" [icon]="true"
+          [desc]="true"></app-dga-card-ai-service>
+
       </ng-container>
     </div>
   </div>
