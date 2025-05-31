@@ -35,6 +35,8 @@ export class RatingComponent {
     }
   }
 
+
+
   writeValue(value: number): void {
     this.value = value;
   }
