@@ -911,6 +911,19 @@ server.post("/api/chat", async (req, res) => {
   }
 });
 
+const MAINTENANCE_FILE = path.join(__dirname, 'maintenance.flag');
+
+// Google Cloud Load Balancer health check endpoint
+server.get('/lb/health', (req, res) => {
+  if (fs.existsSync(MAINTENANCE_FILE)) {
+    // Return 503 when maintenance file exists
+    res.status(503).send('Maintenance');
+  } else {
+    // Return 200 when healthy
+    res.status(200).send('OK');
+  }
+});
+
   // Middleware to update 'lang2' cookie based on the current route
   server.use(["/en/*", "/ar/*"], (req, res, next) => {
     const lang = req.originalUrl.includes("/ar/") ? "ar" : "en";

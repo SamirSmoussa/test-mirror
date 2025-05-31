@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Input, Self, SimpleChanges, TemplateRef } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  Self,
+  SimpleChanges,
+  TemplateRef,
+} from '@angular/core';
 import {
   ControlValueAccessor,
   NgControl,
@@ -62,7 +69,10 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   today = new Date().toISOString().split('T')[0];
   isPasswordVisible = false;
 
-  constructor(@Self() public ngControl: NgControl, private cdr: ChangeDetectorRef) {
+  constructor(
+    @Self() public ngControl: NgControl,
+    private cdr: ChangeDetectorRef
+  ) {
     this.ngControl.valueAccessor = this;
   }
 
@@ -97,8 +107,6 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   // }
 
   @Input() tooltip: string | TemplateRef<any> | null = null;
-
-
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
@@ -150,19 +158,23 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     if (this.type === 'email') validators.push(Validators.email);
     if (this.type === 'password') validators.push(passwordValidator());
     if (this.startsWith) {
-      validators.push(startsWithValidator(
-        Array.isArray(this.startsWith) ? this.startsWith : [this.startsWith]
-      ));
-    } if (this.exactLength)
+      validators.push(
+        startsWithValidator(
+          Array.isArray(this.startsWith) ? this.startsWith : [this.startsWith]
+        )
+      );
+    }
+    if (this.exactLength)
       validators.push(exactLengthValidator(this.exactLength));
-    if (this.maxLength) validators.push(this.maxLengthValidator(this.maxLength));
-    if (this.minLength) validators.push(this.minLengthValidator(this.minLength));
+    if (this.maxLength)
+      validators.push(this.maxLengthValidator(this.maxLength));
+    if (this.minLength)
+      validators.push(this.minLengthValidator(this.minLength));
     if (this.isNumericOnly) validators.push(numericOnlyValidator());
     if (this.isArabicOnly) validators.push(arabicOnlyValidator());
     if (this.isEnglishOnly) validators.push(englishOnlyValidator());
     if (this.maxValue !== null) validators.push(Validators.max(this.maxValue));
     if (this.minValue !== null) validators.push(Validators.min(this.minValue));
-
 
     this.control.setValidators(validators);
     this.control.updateValueAndValidity({ emitEvent: false });
@@ -173,7 +185,9 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const value = control.value;
       if (value && typeof value === 'string' && value.length > maxLength) {
-        return { maxLength: { requiredLength: maxLength, actualLength: value.length } };
+        return {
+          maxLength: { requiredLength: maxLength, actualLength: value.length },
+        };
       }
       return null;
     };
@@ -183,25 +197,36 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const value = control.value;
       if (value && typeof value === 'string' && value.length < minLength) {
-        return { minLength: { requiredLength: minLength, actualLength: value.length } };
+        return {
+          minLength: { requiredLength: minLength, actualLength: value.length },
+        };
       }
       return null;
     };
   }
 
-
-
   getErrorMessage(errorKey: string, errorValue: any): string {
+    // If custom error message is provided for specific validations
+    if (
+      this.customErrorMsg &&
+      (errorKey === 'startsWith' ||
+        errorKey === 'pattern' ||
+        errorKey === 'exactLength')
+    ) {
+      return this.customErrorMsg;
+    }
+
     const errorMessages: { [key: string]: string } = {
       required:
         this.en === 'en' ? `${this.label} is required` : `${this.label} مطلوب`,
       invalidPassword: this.getPasswordErrorMessage(errorValue),
-
-      minlength:
+      // Changed from 'minlength'
+      minLength:
         this.en === 'en'
           ? `${this.label} must be at least ${errorValue.requiredLength} characters`
           : `${this.label} يجب أن يكون على الأقل ${errorValue.requiredLength} حرف`,
-      maxlength:
+      // Changed from 'maxlength'
+      maxLength:
         this.en === 'en'
           ? `${this.label} must be at most ${errorValue.requiredLength} characters`
           : `${this.label} يجب أن يكون بحد أقصى ${errorValue.requiredLength} حرف`,
@@ -233,6 +258,18 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
         this.en === 'en'
           ? `${this.label} must contain only English letters`
           : `${this.label} يجب أن يحتوي على حروف إنجليزية فقط`,
+      onlyWhitespace:
+        this.en === 'en'
+          ? `${this.label} cannot be only whitespace`
+          : `${this.label} لا يمكن أن يحتوي على مسافات فقط`,
+      min:
+        this.en === 'en'
+          ? `${this.label} must be at least ${errorValue.min}`
+          : `${this.label} يجب أن يكون على الأقل ${errorValue.min}`,
+      max:
+        this.en === 'en'
+          ? `${this.label} must be at most ${errorValue.max}`
+          : `${this.label} يجب أن يكون بحد أقصى ${errorValue.max}`,
     };
 
     return errorMessages[errorKey] || 'Invalid input';
@@ -262,13 +299,13 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
     }
   }
 
-    // // Implement this method to properly handle error state
-    // shouldShowError(): boolean {
-    //   return this.control.invalid && (this.control.touched || this.control.dirty);
-    // }
+  // // Implement this method to properly handle error state
+  // shouldShowError(): boolean {
+  //   return this.control.invalid && (this.control.touched || this.control.dirty);
+  // }
 
   // ControlValueAccessor methods
-  writeValue(obj: any): void { }
-  registerOnChange(fn: any): void { }
-  registerOnTouched(fn: any): void { }
+  writeValue(obj: any): void {}
+  registerOnChange(fn: any): void {}
+  registerOnTouched(fn: any): void {}
 }
