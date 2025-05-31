@@ -30,7 +30,6 @@
           'يرجى إدخال رقم جوال سعودي صحيح'">
         </app-text-input-modern-2>
 
-
       </div>
       <!-- <button> -->
       <div class="grid grid-cols-1 justify-self-end">
@@ -68,6 +67,7 @@
                     'text-[#219354] bg-[#29c7701a] border-[#29c77040]': complaint.status === 2 || complaint.status === 5,
                     'text-[#ff4b51] bg-[#ff4b511a] border-[#ff4b5140]': complaint.status === 3,
                     'text-[#0a84ff] bg-[#ecf2fc] border-[#0a84ff40]': complaint.status === 4,
+                    'text-[#f59e0b] bg-[#fef3c7] border-[#f59e0b40]': complaint.status === 6,
                   }">
                     {{ statuses[complaint.status]?.title[language] }}
                   </span>
@@ -77,30 +77,42 @@
                     {{ language == "en" ? 'Comment' : 'التعليق' }}:
                   </p>
                   <div class="relative">
-                    <ng-container *ngIf="!complaint.comment">
-                      <p class="text-gray-700">{{ language == "en" ? 'No Comment' : 'لا يوجد تعليق' }}</p>
+                    <!-- Show escalation comment for status 6 -->
+                    <ng-container *ngIf="complaint.status === 6 && complaint.comment">
+                      <div class="p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+                        <p class="text-yellow-800 font-medium text-sm mb-1">
+                          {{ language == "en" ? 'Authority Request:' : 'طلب الجهة:' }}
+                        </p>
+                        <p class="text-yellow-700 break-words">{{ complaint.comment }}</p>
+                      </div>
                     </ng-container>
-                    <ng-container *ngIf="complaint.comment">
-                      <p *ngIf="!complaint.showFullComment && complaint.comment.length > 100"
-                        class="text-gray-700 break-words">
-                        {{ complaint.comment.substring(0, 100) + '...' }}
-                        <span class="link-DGA cursor-pointer" (click)="complaint.showFullComment = true">
-                          {{ language == "en" ? '(more)' : '(المزيد)' }}
-                        </span>
-                      </p>
-                      <p *ngIf="complaint.showFullComment || complaint.comment.length <= 100"
-                        class="text-gray-700 break-words">
-                        {{ complaint.comment }}
-                        <span *ngIf="complaint.showFullComment" class="link-DGA cursor-pointer"
-                          (click)="complaint.showFullComment = false">
-                          {{ language == "en" ? '(less)' : '(أقل)' }}
-                        </span>
+
+                    <!-- Show regular comment for other statuses -->
+                    <ng-container *ngIf="complaint.status !== 6 && complaint.comment">
+                      <p class="text-gray-700 break-words">{{ complaint.comment }}</p>
+                    </ng-container>
+
+                    <!-- No comment message -->
+                    <ng-container *ngIf="!complaint.comment">
+                      <p class="text-gray-700">
+                        {{ complaint.status === 6
+                        ? (language == "en" ? 'No Authority Request' : 'لا يوجد طلب من الجهة')
+                        : (language == "en" ? 'No Comment' : 'لا يوجد تعليق')
+                        }}
                       </p>
                     </ng-container>
                   </div>
                 </div>
                 <div class="text-sm text-gray-500">
                   {{ complaint.creationDate | date:'medium' }}
+                </div>
+
+                <!-- Response button for supporting documents -->
+                <div *ngIf="complaint.status === 6" class="mt-4 pt-4 border-t border-gray-200">
+                  <button (click)="openResponseModal(complaint)" [disabled]="isSending"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                    {{ language === 'en' ? 'Respond with Supporting Documents' : 'الرد بالمستندات الداعمة' }}
+                  </button>
                 </div>
               </div>
             </div>
@@ -123,8 +135,11 @@
                     <th class="text-start border-e border-[#D2D6DB] px-4 py-2 min-w-[200px] max-w-md">
                       {{ language === "en" ? "Comment" : "التعليق" }}
                     </th>
-                    <th class="text-start  px-4 py-2 whitespace-nowrap">
+                    <th class="text-start border-e border-[#D2D6DB] px-4 py-2 whitespace-nowrap">
                       {{ language === "en" ? "Creation Date" : "تاريخ الشكوى" }}
+                    </th>
+                    <th class="text-start px-4 py-2 whitespace-nowrap">
+                      {{ language === "en" ? "Actions" : "الإجراءات" }}
                     </th>
                   </tr>
                 </thead>
@@ -142,37 +157,135 @@
                         'text-[#219354] bg-[#29c7701a] border-[#29c77040]': item.status === 2 || item.status === 5,
                         'text-[#ff4b51] bg-[#ff4b511a] border-[#ff4b5140]': item.status === 3,
                         'text-[#0a84ff] bg-[#ecf2fc] border-[#0a84ff40]': item.status === 4,
+                        'text-[#f59e0b] bg-[#fef3c7] border-[#f59e0b40]': item.status === 6,
                       }">
                         {{ statuses[item.status]?.title[language] }}
                       </span>
                     </td>
                     <td class="px-4 py-2 max-w-md">
                       <div class="relative w-full break-words">
-                        <span *ngIf="!item.comment">{{ language === "en" ? "No Comment" : 'لا يوجد تعليق' }}</span>
-                        <ng-container *ngIf="item.comment">
-                          <div *ngIf="!item.showFullComment && item.comment.length > 100" class="break-words">
-                            {{ item.comment.substring(0, 100) + '...' }}
-                            <span class="link-DGA cursor-pointer" (click)="item.showFullComment = true">
-                              {{ language === "en" ? '(more)' : '(المزيد)' }}
-                            </span>
-                          </div>
-                          <div *ngIf="item.showFullComment || item.comment.length <= 100" class="break-words">
-                            {{ item.comment }}
-                            <span *ngIf="item.showFullComment" class="link-DGA cursor-pointer"
-                              (click)="item.showFullComment = false">
-                              {{ language === "en" ? '(less)' : '(أقل)' }}
-                            </span>
+                        <!-- Show escalation comment for status 6 -->
+                        <ng-container *ngIf="item.status === 6 && item.comment">
+                          <div class="p-2 bg-yellow-50 border-l-3 border-yellow-400 rounded-r">
+                            <p class="text-yellow-800 font-medium text-xs mb-1">
+                              {{ language === "en" ? 'Authority Request:' : 'طلب الجهة:' }}
+                            </p>
+                            <p class="text-yellow-700 text-sm break-words">{{ item.comment }}</p>
                           </div>
                         </ng-container>
+
+                        <!-- Show regular comment for other statuses -->
+                        <span *ngIf="item.status !== 6 && item.comment" class="break-words">{{ item.comment }}</span>
+
+                        <!-- No comment message -->
+                        <span *ngIf="!item.comment">
+                          {{ item.status === 6
+                          ? (language === "en" ? "No Authority Request" : 'لا يوجد طلب من الجهة')
+                          : (language === "en" ? "No Comment" : 'لا يوجد تعليق')
+                          }}
+                        </span>
                       </div>
                     </td>
                     <td class="px-4 py-2 whitespace-nowrap">{{ item.creationDate | date:'medium' }}</td>
+                    <td class="px-4 py-2 whitespace-nowrap">
+                      <button *ngIf="item.status === 6" (click)="openResponseModal(item)" [disabled]="isSending"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-1 px-3 rounded text-sm transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        {{ language === 'en' ? 'Respond with Supporting Documents' : 'الرد بالمستندات الداعمة' }}
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response Modal -->
+  <div *ngIf="showResponseModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-semibold text-gray-900">
+            {{ language === 'en' ? 'Respond with Supporting Documents' : 'الرد بالمستندات الداعمة' }}
+          </h3>
+          <button (click)="closeResponseModal()" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Complaint Info -->
+        <div *ngIf="selectedComplaint" class="mb-6 p-4 bg-gray-50 rounded-lg">
+          <h4 class="font-medium text-gray-900 mb-2">
+            {{ language === 'en' ? 'Complaint Information' : 'معلومات الشكوى' }}
+          </h4>
+          <div class="space-y-2 text-sm">
+            <p><strong>{{ language === 'en' ? 'Complaint #:' : 'رقم الشكوى:' }}</strong> {{ selectedComplaint.id }}</p>
+            <p><strong>{{ language === 'en' ? 'Title:' : 'العنوان:' }}</strong> {{ selectedComplaint.title }}</p>
+            <div *ngIf="selectedComplaint.comment">
+              <p><strong>{{ language === 'en' ? 'Authority Request:' : 'طلب الجهة:' }}</strong></p>
+              <div class="mt-2 p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+                <p class="text-yellow-800 break-words">{{ selectedComplaint.comment }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Response Form -->
+        <form [formGroup]="responseForm" (ngSubmit)="submitResponse()">
+          <div class="space-y-6">
+            <!-- Comment Field -->
+            <div>
+              <app-text-input-modern-2 [formControl]="$any(responseForm.get('comment'))" [type]="'textarea'"
+                [label]="language === 'en' ? 'Your Response' : 'ردك'"
+                [placeholder]="language === 'en' ? 'Please provide your response...' : 'يرجى تقديم ردك...'"
+                [description]="language === 'en' ? 'Explain your situation and provide any additional information' : 'اشرح وضعك وقدم أي معلومات إضافية'"
+                [isRequired]="true" [rows]="6"
+                [customErrorMsg]="language === 'en' ? 'Response must be between 10 and 1000 characters' : 'يجب أن يكون الرد بين 10 و 1000 حرف'"
+                [maxLength]="1000" [minLength]="10">
+              </app-text-input-modern-2>
+            </div>
+
+            <!-- File Upload -->
+            <div>
+              <app-file-dropzone [control]="$any(responseForm.get('evidences'))"
+                [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
+                [allowedExtensions]="['pdf']"
+                [description]="en == 'en' ? 'Combine all your files in 1 PDF document.' : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'"
+                [isRequired]="true">
+              </app-file-dropzone>
+            </div>
+          </div>
+
+          <!-- Modal Actions -->
+          <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-gray-200">
+            <button type="submit" [disabled]="responseForm.invalid || isSubmittingResponse"
+              class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+              <span *ngIf="!isSubmittingResponse">
+                {{ language === 'en' ? 'Submit Response' : 'إرسال الرد' }}
+              </span>
+              <span *ngIf="isSubmittingResponse" class="flex items-center justify-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                  </path>
+                </svg>
+                {{ language === 'en' ? 'Submitting...' : 'جاري الإرسال...' }}
+              </span>
+            </button>
+            <button type="button" (click)="closeResponseModal()" [disabled]="isSubmittingResponse"
+              class="flex-1 sm:flex-none bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50">
+              {{ language === 'en' ? 'Cancel' : 'إلغاء' }}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -206,8 +319,6 @@
               [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
               [startsWith]="['1', '2']">
             </app-text-input-modern-2>
-
-
 
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('beneficiaryMobileNumber'))"
               [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
@@ -266,25 +377,6 @@
                 </p>
               </div>
             </div>
-
-            <!-- <div *ngIf="isNWC" class="lg:col-span-2 hidden mt-2 p-4 bg-white rounded-lg border border-[#1B8354]">
-              <div class="flex items-center gap-2 text-[#104631]">
-                <i class="fas fa-info-circle"></i>
-                <p class="text-sm">
-                  {{ en === 'en'
-                    ? 'If you don\'t have a reference number for your complaint, please visit the National Water Company\'s e-branch '
-                    : 'في حال عدم وجود رقم مرجعي للشكوى، يرجى التوجه إلى الفرع الإلكتروني للمياه الوطنية '
-                  }}
-                  <a
-                    href="https://ebranch.nwc.com.sa"
-                    target="_blank"
-                    class="text-[#1B8354] hover:text-[#104631] hover:underline font-medium"
-                  >
-                    {{ en === 'en' ? 'here' : 'هنا' }}
-                  </a>
-                </p>
-              </div>
-            </div> -->
 
             <!-- Complaint Subject -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" class="lg:col-span-2"

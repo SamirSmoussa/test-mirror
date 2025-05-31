@@ -57,7 +57,6 @@ import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-butto
 import { exactLengthValidator } from '../../../../_shared/_forms/custom-validation/phoneNumberValidator';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { SaudiCityApiService } from '../../../../_shared/_services/saudi-city-api.service';
-// import { remove } from 'cheerio/dist/commonjs/api/manipulation';
 
 @Component({
   selector: 'app-dga-complaint-v2',
@@ -100,6 +99,12 @@ export class DgaComplaintV2Component implements OnInit {
 
   showLogo = false;
 
+  // Response modal properties
+  showResponseModal: boolean = false;
+  selectedComplaint: any = null;
+  responseForm: FormGroup;
+  isSubmittingResponse: boolean = false;
+
   headerContent: ILocalizedItem = {
     en: 'This platform allows all beneficiaries to escalate water and sewage complaints to service providers in case of dissatisfaction with the service.',
     ar: 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.',
@@ -136,7 +141,6 @@ export class DgaComplaintV2Component implements OnInit {
   requestFile?: File;
 
   meetingAddress: string = '';
-  // meetingAddressAr: string = '';
   minutesOfMeeting: string = '';
   statuses: any[] = [];
   isInquiry: boolean = false;
@@ -144,9 +148,9 @@ export class DgaComplaintV2Component implements OnInit {
 
   minLength: number | null = null;
   maxLength: number | null = null;
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-
     private fb: FormBuilder,
     private saudiCityApiService: SaudiCityApiService,
     private saudiCitiesService: SaudiCitiesService,
@@ -167,16 +171,22 @@ export class DgaComplaintV2Component implements OnInit {
       beneficiaryMobileNumber: [''],
       beneficiaryRegion: [''],
       beneficiaryCity: [''],
-
       relatedAuthorityComplaintNumber: [''],
       relatedAuthorityName: [''],
       description: [''],
       title: [''],
       attachment: [undefined],
     });
+
     this.inquiryForm = this.fb.group({
       mobileNumber: ['', [Validators.required]],
       beneficiaryId: ['', [Validators.required]],
+    });
+
+    // Initialize response form
+    this.responseForm = this.fb.group({
+      comment: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]],
+      evidences: [null] // Optional file upload
     });
   }
 
@@ -187,28 +197,165 @@ export class DgaComplaintV2Component implements OnInit {
     this.checkInquiry();
     this.statuses = this.escalationsService.status;
 
+    // Add status for InquiryForSupportingDocuments if not present
+    const inquiryStatus = this.statuses.find(s => s.id === 6);
+    if (!inquiryStatus) {
+      this.statuses.push({
+        id: 6,
+        title: {
+          en: 'Awaiting Supporting Documents',
+          ar: 'في انتظار المستندات الداعمة'
+        },
+        class: 'inquiry-documents',
+      });
+    }
+
     // Listen to changes on relatedAuthorityName field
     this.form.get('relatedAuthorityName')?.valueChanges.subscribe((value) => {
-      const complaintNumberControl = this.form.get(
-        'relatedAuthorityComplaintNumber'
-      );
-
+      const complaintNumberControl = this.form.get('relatedAuthorityComplaintNumber');
       if (value === 3) {
-        // Remove any validators on relatedAuthorityComplaintNumber if value is 3
         complaintNumberControl?.setValue(12);
         complaintNumberControl?.clearValidators();
       } else {
-        // Re-add the required validator otherwise
         complaintNumberControl?.setValidators(Validators.required);
       }
-      // Update validation status
       complaintNumberControl?.updateValueAndValidity();
     });
+  }
+
+  // Response Modal Methods
+  openResponseModal(complaint: any): void {
+    this.selectedComplaint = complaint;
+    this.showResponseModal = true;
+    this.responseForm.reset();
+
+    // Prevent body scroll when modal is open
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeResponseModal(): void {
+    this.showResponseModal = false;
+    this.selectedComplaint = null;
+    this.responseForm.reset();
+    this.isSubmittingResponse = false;
+
+    // Restore body scroll
+    document.body.style.overflow = 'auto';
+  }
+
+  submitResponse(): void {
+    if (this.responseForm.invalid || !this.selectedComplaint) {
+      this.sweetAlertService.error(
+        this.language === 'en' ? 'Form Error' : 'خطأ في النموذج',
+        this.language === 'en' ? 'Please fill all required fields correctly' : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
+        this.language === 'en' ? 'OK' : 'موافق'
+      );
+      return;
+    }
+
+    this.isSubmittingResponse = true;
+
+    // Nafath authentication first
+    this.nafathService
+      .startNafathAuthentication(this.selectedComplaint.beneficiaryIdentityNumber || this.inquiryForm.get('beneficiaryId')?.value)
+      .pipe(take(1))
+      .subscribe({
+        next: (status) => this.handleResponseNafathStatus(status),
+        error: (error) => {
+          this.isSubmittingResponse = false;
+          this.handleError(error);
+        }
+      });
+  }
+
+  private handleResponseNafathStatus(status: string): void {
+    switch (status) {
+      case 'COMPLETED':
+        this.submitResponseToBackend();
+        break;
+      case 'CANCELLED':
+        this.isSubmittingResponse = false;
+        this.onAuthenticationCancelled();
+        this.nafathService.showAuthenticationError(status);
+        break;
+      case 'EXPIRED':
+      case 'NOTFOUND':
+      case 'ERROR':
+        this.isSubmittingResponse = false;
+        this.nafathService.showAuthenticationError(status);
+        break;
+      default:
+        this.isSubmittingResponse = false;
+        break;
+    }
+  }
+
+  private submitResponseToBackend(): void {
+    const formData = new FormData();
+    const responseData = this.responseForm.value;
+
+    // Add comment
+    formData.append('comment', responseData.comment);
+    formData.append('newStatus', '1'); // Assuming 1 is UnderReview status
+
+    // Add files if present
+    if (responseData.evidences) {
+      if (Array.isArray(responseData.evidences)) {
+        responseData.evidences.forEach((file: File, index: number) => {
+          formData.append(`evidences`, file);
+        });
+      } else if (responseData.evidences instanceof File) {
+        formData.append('evidences', responseData.evidences);
+      }
+    }
+
+    this.escalationsService
+      .respondWithSupportingDocuments(this.selectedComplaint.id, formData)
+      .pipe(
+        finalize(() => {
+          this.isSubmittingResponse = false;
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          this.sweetAlertService.success(
+            this.language === 'en' ? 'Response Submitted Successfully' : 'تم إرسال الرد بنجاح',
+            this.language === 'en'
+              ? `Your response for complaint #${this.selectedComplaint.id} has been submitted successfully.`
+              : `تم إرسال ردك للشكوى رقم #${this.selectedComplaint.id} بنجاح.`,
+            this.language === 'en' ? 'OK' : 'موافق'
+          );
+
+          this.closeResponseModal();
+          // Refresh the complaints list
+          this.refreshComplaintsList();
+        },
+        error: (error) => {
+          this.handleError(error);
+        }
+      });
+  }
+
+  private refreshComplaintsList(): void {
+    if (this.inquiryForm.valid) {
+      const query = { ...this.inquiryForm.value };
+      this.escalationsService
+        .getByIdAndPhone(query.mobileNumber, query.beneficiaryId)
+        .subscribe({
+          next: (res) => {
+            this.complaint = res;
+          },
+          error: (err) => {
+            // Handle error if needed
+          }
+        });
+    }
   }
 
   navigateTo(link: ILink) {
     this.router.navigate([link.path], { fragment: link.fragment });
   }
+
   checkInquiry() {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
@@ -222,6 +369,7 @@ export class DgaComplaintV2Component implements OnInit {
     }
     this.setMetaTags();
   }
+
   onFileChange(event: any, field: string) {
     if (event.addedFiles.length > 0) {
       const file = event.addedFiles[0];
@@ -231,6 +379,7 @@ export class DgaComplaintV2Component implements OnInit {
       this.form.get(field)?.updateValueAndValidity();
     }
   }
+
   printFormDetails(): void {
     Object.keys(this.form.controls).forEach((controlName) => {
       const control = this.form.get(controlName);
@@ -238,9 +387,7 @@ export class DgaComplaintV2Component implements OnInit {
     });
   }
 
-
   onSubmit(): void {
-    // If form is invalid, show error and return
     if (!this.form.valid) {
       this.sweetAlertService.error(
         'خطأ في النموذج | Form Error',
@@ -250,7 +397,6 @@ export class DgaComplaintV2Component implements OnInit {
       return;
     }
 
-    // Set loading states at the beginning
     this.isSending = true;
     this.showLogo = true;
 
@@ -263,7 +409,6 @@ export class DgaComplaintV2Component implements OnInit {
       .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
       .pipe(
         take(1),
-        // Handle any errors in the authentication step
         catchError(error => {
           this.resetLoadingState();
           this.handleError(error);
@@ -278,7 +423,6 @@ export class DgaComplaintV2Component implements OnInit {
   private handleNafathStatus(status: string, complaint: CreateComplaintDTO): void {
     switch (status) {
       case 'COMPLETED':
-        // Maintain loading state while submitting
         this.submitRequest(complaint);
         break;
       case 'CANCELLED':
@@ -335,31 +479,7 @@ export class DgaComplaintV2Component implements OnInit {
     this.showLogo = false;
   }
 
-
-  // onSubmit(): void {
-  //   // If form is invalid, show error and return
-  //   if (!this.form.valid) {
-  //     this.sweetAlertService.error(
-  //       'خطأ في النموذج | Form Error',
-  //       'يرجى ملء جميع الحقول المطلوبة | Please fill all required fields',
-  //       this.en === 'en' ? 'Close' : 'اغلاق'
-  //     );
-  //     return;
-  //   }
-
-  //   this.isSending = true;
-  //   this.showLogo = true;
-
-  //   const complaint: CreateComplaintDTO = {
-  //     ...this.form.value,
-  //   };
-
-  //   this.proceedWithNafathAuthentication(complaint);
-  // }
-
-
   private proceedWithValidationAndAuth(complaint: CreateComplaintDTO, authorityId: number) {
-    // Check if it's National Water Company
     if (authorityId === CompanyName.NWC) {
       this.showLogo = true;
       this.escalationsService
@@ -374,7 +494,6 @@ export class DgaComplaintV2Component implements OnInit {
         )
         .subscribe({
           next: (validationResponse) => {
-            // Proceed with Nafath authentication after successful validation
             this.proceedWithNafathAuthentication(complaint);
           },
           error: (error) => {
@@ -384,45 +503,9 @@ export class DgaComplaintV2Component implements OnInit {
           },
         });
     } else {
-      // Skip validation for other companies and proceed directly with Nafath
       this.proceedWithNafathAuthentication(complaint);
     }
   }
-
-  // Add these helper methods
-  // private proceedWithNafathAuthentication(complaint: CreateComplaintDTO) {
-  //   this.showLogo = true;
-  //   this.nafathService
-  //     .startNafathAuthentication(complaint.beneficiaryIdentityNumber)
-  //     .pipe(take(1))
-  //     .subscribe({
-  //       next: (status) => {
-  //         switch (status) {
-  //           case 'COMPLETED':
-  //             this.submitRequest(complaint);
-  //             break;
-  //           case 'CANCELLED':
-  //             this.showLogo = false;
-  //             this.onAuthenticationCancelled();
-  //             this.nafathService.showAuthenticationError(status);
-  //             break;
-  //           case 'EXPIRED':
-  //           case 'NOTFOUND':
-  //           case 'ERROR':
-  //             this.showLogo = false;
-  //             this.nafathService.showAuthenticationError(status);
-  //             break;
-  //           default:
-  //             this.showLogo = false;
-  //             break;
-  //         }
-  //       },
-  //       error: (error) => {
-  //         this.showLogo = false;
-  //         this.handleError(error);
-  //       },
-  //     });
-  // }
 
   private handleValidationError(error: any) {
     const errorResponse = error.error;
@@ -433,7 +516,6 @@ export class DgaComplaintV2Component implements OnInit {
         errorResponse.detail,
         this.en === 'en' ? 'OK' : 'موافق'
       );
-
     } else {
       this.sweetAlertService.error(
         this.en === 'en' ? 'Error' : 'خطأ',
@@ -448,18 +530,13 @@ export class DgaComplaintV2Component implements OnInit {
   inquiryComplaint() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
-    let query = {
-      ...this.inquiryForm.value,
-    };
+    let query = { ...this.inquiryForm.value };
 
     this.showLogo = true;
     this.nafathService
       .startNafathAuthentication(query.beneficiaryId)
       .pipe(take(1))
       .subscribe({
-
-
-
         next: (res) => {
           if (res === 'COMPLETED') {
             this.escalationsService
@@ -485,7 +562,6 @@ export class DgaComplaintV2Component implements OnInit {
                     this.en === 'en'
                       ? 'There is no complaint request'
                       : 'لا يوجد طلب شكوى',
-
                     this.en === 'en' ? 'Ok' : 'موافق'
                   );
                 },
@@ -493,8 +569,6 @@ export class DgaComplaintV2Component implements OnInit {
           }
           this.showLogo = false;
           this.isSending = false;
-
-
         },
         error: (error) => {
           this.isSending = false;
@@ -507,44 +581,9 @@ export class DgaComplaintV2Component implements OnInit {
             this.en === 'en' ? 'Ok' : 'موافق'
           );
         }
-
-
-      })
-
-
+      });
   }
 
-  // private submitRequest(complaint: CreateComplaintDTO) {
-  //   this.escalationsService
-  //     .addComplaint(complaint)
-  //     .pipe(
-  //       finalize(() => {
-  //         this.isSending = false;
-  //       })
-  //     )
-  //     .subscribe({
-  //       next: (res) => {
-  //         this.sweetAlertService.successWithRating(
-  //           this.en == 'en'
-  //             ? 'Request Submitted Successfully'
-  //             : 'تم تقديم الطلب بنجاح',
-  //           this.en == 'en'
-  //             ? `Your Complaint  # ${res.id} has been received. We will contact you shortly with further details.`
-  //             : `تم استلام  الشكوى رقم # ${res.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
-  //         );
-
-  //         this.resetForm();
-  //         this.router.navigate(['/escalate-complaints-request']);
-  //       },
-  //       error: (err) => {
-  //         this.sweetAlertService.error(
-  //           this.en === 'en' ? 'Alert' : 'تنبيه',
-  //           this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
-  //           this.en === 'en' ? 'Ok' : 'موافق'
-  //         );
-  //       },
-  //     });
-  // }
   onReopen() {
     if (this.form.invalid) return;
     if (
@@ -558,7 +597,6 @@ export class DgaComplaintV2Component implements OnInit {
         BeneficiaryId: this.complaint?.beneficiaryIdentityNumber,
       };
 
-      // Nafath verification
       this.showLogo = true;
       this.nafathService
         .startNafathAuthentication(this.complaint.beneficiaryIdentityNumber)
@@ -568,10 +606,8 @@ export class DgaComplaintV2Component implements OnInit {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
               this.reOpenComplaint(dto);
-
               console.log('1 ---');
               this.showLogo = false;
-
               break;
             case 'CANCELLED':
               this.showLogo = false;
@@ -579,7 +615,6 @@ export class DgaComplaintV2Component implements OnInit {
               console.log('2 ---');
               this.onAuthenticationCancelled();
               this.nafathService.showAuthenticationError(status);
-
               break;
             case 'EXPIRED':
             case 'NOTFOUND':
@@ -589,7 +624,6 @@ export class DgaComplaintV2Component implements OnInit {
               this.nafathService.showAuthenticationError(status);
               console.log('3 ---');
               break;
-
             default:
               this.showLogo = false;
               this.isSending = false;
@@ -599,6 +633,7 @@ export class DgaComplaintV2Component implements OnInit {
         });
     }
   }
+
   reOpenComplaint(dto: ReopenComplaintDto) {
     this.escalationsService
       .reOpenComplaint(dto)
@@ -625,6 +660,7 @@ export class DgaComplaintV2Component implements OnInit {
         },
       });
   }
+
   private handleError(error: any) {
     if (error.status === 401) {
       this.sweetAlertService.error(
@@ -635,7 +671,6 @@ export class DgaComplaintV2Component implements OnInit {
         this.en == 'en' ? `OK` : `موافق`
       );
     } else {
-      // Handle other types of errors
       this.sweetAlertService.error(
         this.en == 'en' ? 'Error' : 'خطأ',
         this.en == 'en'
@@ -651,14 +686,12 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   loadLocations() {
-    // Load provinces from the API
     this.saudiCityApiService.getProvincesForDropdown().subscribe(
       provinces => {
         this.provinces = provinces;
       },
       error => {
         console.error('Error loading provinces:', error);
-        // Fallback to the old service if API fails
         const allProvinces = this.saudiCitiesService.getProvinces();
         this.provinces = allProvinces.map((province) => ({
           value: province.code,
@@ -667,14 +700,12 @@ export class DgaComplaintV2Component implements OnInit {
       }
     );
 
-    // Load all cities from the API
     this.saudiCityApiService.getCitiesForDropdown().subscribe(
       cities => {
         this.cities = cities;
       },
       error => {
         console.error('Error loading cities:', error);
-        // Fallback to the old service if API fails
         const allCities = this.saudiCitiesService.getAllCities();
         this.cities = allCities.map((city) => ({
           value: city.code,
@@ -683,6 +714,7 @@ export class DgaComplaintV2Component implements OnInit {
       }
     );
   }
+
   loadCompanies() {
     this.companies = this.companyService.getCompaniesOptions(
       this.en == 'en' ? 'en' : 'ar'
@@ -692,6 +724,7 @@ export class DgaComplaintV2Component implements OnInit {
     )
     this.companies[0].value = '0'
   }
+
   setupProvinceChangeListener() {
     this.form
       .get('beneficiaryRegion')
@@ -712,7 +745,6 @@ export class DgaComplaintV2Component implements OnInit {
       },
       error => {
         console.error('Error loading cities for province:', error);
-        // Fallback to the old service if API fails
         const citiesInProvince = this.saudiCitiesService.getCitiesByProvince(provinceCode);
         this.cities = citiesInProvince.map((city) => ({
           value: city.code,
@@ -734,6 +766,7 @@ export class DgaComplaintV2Component implements OnInit {
       this.form.get('beneficiaryFirstName')?.setValue(sanitized);
     }
   }
+
   onLastNameInputChange(event: any) {
     const input = event.target as HTMLInputElement;
     const sanitized = input.value.replace(/[^a-zA-Z\s\u0600-\u06FF'-]/g, '');
@@ -742,11 +775,13 @@ export class DgaComplaintV2Component implements OnInit {
       this.form.get('beneficiaryLasttName')?.setValue(sanitized);
     }
   }
+
   onNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryMobileNumber')?.setValue(input.value);
   }
+
   onIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
@@ -758,6 +793,7 @@ export class DgaComplaintV2Component implements OnInit {
     input.value = input.value.replace(/[^0-9]/g, '');
     this.inquiryForm.get('id')?.setValue(input.value);
   }
+
   onQueryIdNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     input.value = input.value.replace(/[^0-9]/g, '');
@@ -765,23 +801,16 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   onAuthenticationSuccess() {
-    // Handle successful authentication
     console.log('Authentication successful');
-    // You can emit an event or call a parent component method here
   }
 
   onAuthenticationCancelled() {
-    // Handle cancelled authentication
     console.log('Authentication cancelled by user');
-
-    // You can emit an event or call a parent component method here
   }
 
   onAuthenticationFailure(reason: string) {
-    // Handle authentication failure
     console.log('Authentication failed:', reason);
     this.handleError(reason);
-    // You can emit an event or call a parent component method here
   }
 
   shouldShowComplaintNumber(): boolean {
@@ -804,16 +833,13 @@ export class DgaComplaintV2Component implements OnInit {
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    // Set the page title
     this.titleService.setTitle(title);
 
-    // Update the canonical URL
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
     });
 
-    // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
       content:
@@ -824,7 +850,6 @@ export class DgaComplaintV2Component implements OnInit {
 
     this.metaService.updateTag({ name: 'description', content: description });
 
-    // Set Open Graph meta tags
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({
       property: 'og:url',
@@ -837,7 +862,6 @@ export class DgaComplaintV2Component implements OnInit {
     });
     this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
-    // Set Twitter card meta tags
     this.metaService.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
@@ -870,6 +894,7 @@ export class DgaComplaintV2Component implements OnInit {
       return '';
     }
   }
+
   selectValidation: any = null;
   excaxt: any = null;
   isNWC: boolean = false;
@@ -885,7 +910,6 @@ export class DgaComplaintV2Component implements OnInit {
       this.maxLength = 12;
       this.minLength = 5;
       this.excaxt = null;
-
       this.selectValidation = 2;
     } else if (value == 3) {
       this.maxLength = null;
@@ -898,7 +922,6 @@ export class DgaComplaintV2Component implements OnInit {
     if (control) {
       const validators = [];
 
-      // Add minLength and maxLength if not null
       if (this.minLength != null) {
         validators.push(Validators.minLength(this.minLength));
       }
@@ -906,13 +929,12 @@ export class DgaComplaintV2Component implements OnInit {
         validators.push(Validators.maxLength(this.maxLength));
       }
 
-      // Add required only if value != 3
       if (value != 3) {
         validators.push(Validators.required);
       }
 
       control.setValidators(validators);
-      control.updateValueAndValidity(); // Apply new validators
+      control.updateValueAndValidity();
     }
   }
 
@@ -926,7 +948,6 @@ export class DgaComplaintV2Component implements OnInit {
         this.form.value.beneficiaryMobileNumber,
         this.form.value.beneficiaryIdentityNumber,
       ).subscribe({
-
         next: (res: any) => {
           let data = res;
           this.complaintList = data.data.map((item: any) => {
@@ -938,25 +959,26 @@ export class DgaComplaintV2Component implements OnInit {
             if (diffDays < 30) {
               item.disabledMsg = this.en === 'en' ? 'This complaint has not exceeded 30 days' : 'هذه الشكوى  لم تتجاوز 30 يوم';
               item.disabled = true;
-            }
-            else {
+            } else {
               item.disabledMsg = '';
               item.disabled = false;
             }
 
-            return { value: item.id, label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''), creationDate: item.creationDate, disabled: item.disabled, disabledMsg: item.disabledMsg };
-
+            return {
+              value: item.id,
+              label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''),
+              creationDate: item.creationDate,
+              disabled: item.disabled,
+              disabledMsg: item.disabledMsg
+            };
           });
 
           console.log(this.complaintList);
-
-
         },
         error: (err) => {
-
+          // Handle error
         }
       });
-
     }
   }
 }
