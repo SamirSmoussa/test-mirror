@@ -198,12 +198,12 @@ export class DgaOpenDataRequestComponent implements OnInit {
             this.nafathService.showAuthenticationError(status);
             console.log('3 ---');
             this.showLogo = false;
-             this.isSending = false;
+            this.isSending = false;
             break;
 
           default:
             console.log('4 ---');
-             this.isSending = false;
+            this.isSending = false;
             break;
         }
       });
@@ -219,20 +219,18 @@ export class DgaOpenDataRequestComponent implements OnInit {
       )
       .subscribe(
         (response) => {
-          setTimeout(() => {
-            this.sweetAlertService
-              .successWithRating(
-                this.en == 'en'
-                  ? 'Request Submitted Successfully'
-                  : 'تم تقديم الطلب بنجاح',
-                this.en == 'en'
-                  ? `Your request has been received. We will contact you shortly.`
-                  : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
-              )
-              .then(() => {
-                this.router.navigate(['/open-data']);
-              });
-          }, 2000); // 2000ms = 2 seconds
+          this.sweetAlertService
+            .successWithRating(
+              this.en == 'en'
+                ? 'Request Submitted Successfully'
+                : 'تم تقديم الطلب بنجاح',
+              this.en == 'en'
+                ? `Your request has been received. We will contact you shortly.`
+                : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
+            )
+            .then(() => {
+              this.router.navigate(['/open-data']);
+            });
         },
         (error) => {
           console.error('Error creating request:', error);
