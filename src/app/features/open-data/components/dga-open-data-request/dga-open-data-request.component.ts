@@ -214,23 +214,25 @@ export class DgaOpenDataRequestComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.showLogo = false;
-          this.isSending = false;
         })
       )
       .subscribe(
         (response) => {
-          this.sweetAlertService
-            .successWithRating(
-              this.en == 'en'
-                ? 'Request Submitted Successfully'
-                : 'تم تقديم الطلب بنجاح',
-              this.en == 'en'
-                ? `Your request has been received. We will contact you shortly.`
-                : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
-            )
-            .then(() => {
-              this.router.navigate(['/open-data']);
-            });
+          setTimeout(() => {
+            this.sweetAlertService
+              .successWithRating(
+                this.en == 'en'
+                  ? 'Request Submitted Successfully'
+                  : 'تم تقديم الطلب بنجاح',
+                this.en == 'en'
+                  ? `Your request has been received. We will contact you shortly.`
+                  : `تم استلام الطلب الخاص بك. سنتواصل معك قريبًا.`
+              )
+              .then(() => {
+                this.router.navigate(['/open-data']);
+              });
+            this.isSending = false;
+          }, 2000); // 2000ms = 2 seconds
         },
         (error) => {
           console.error('Error creating request:', error);
@@ -239,6 +241,7 @@ export class DgaOpenDataRequestComponent implements OnInit {
             error.error.detail,
             this.en == 'en' ? 'Ok' : 'حسنا'
           );
+          this.isSending = false;
         }
       );
   }
