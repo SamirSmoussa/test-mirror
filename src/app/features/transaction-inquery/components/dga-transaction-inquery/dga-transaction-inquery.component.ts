@@ -30,9 +30,10 @@ export class DgaTransactionInqueryComponent {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
-    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
+    en: 'The Document Status Inquiry Service in the Water Sector enables individuals and organizations to efficiently monitor the progress of their transactions with full transparency. It offers clear visibility into each stage of the process, supported by detailed insights that enhance responsiveness and promote operational efficiency.',
+    ar: 'تمكّن خدمة الاستعلام عن حالة المعاملات في قطاع المياه الأفراد والمؤسسات من متابعة سير معاملاتهم بكفاءة وشفافية تامة، من خلال استعراض المراحل المختلفة للمعاملة وتوفير معلومات دقيقة تُسهم في تحسين سرعة الاستجابة وتعزيز كفاءة الأداء.',
   };
+
   keywords: ILocalizedItem = {
     en: 'Track transactions, monitor water sector processes, follow up on service requests, transparency in transaction stages, improve response efficiency',
     ar: 'متابعة المعاملات، مراقبة عمليات قطاع المياه، تتبع طلبات الخدمة، شفافية في مراحل المعاملات، تحسين كفاءة الاستجابة'
