@@ -48,7 +48,7 @@ export class DgaEvaluationPageComponent implements OnInit {
   showSuccessMessage: boolean = false;
   showSubQuestions: boolean = false;
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
-
+  rate: number = 0;
   constructor(
     private readonly evaluationPageService: EvaluationPageService,
     private readonly ipAddressService: IpAddressService,
@@ -144,13 +144,21 @@ export class DgaEvaluationPageComponent implements OnInit {
           this.totalEvaluations = res.totalEvaluations;
           this.yesCount = res.yesCount;
           this.lastUpdate = res.latestPageUpdate;
+
+          this.rate = this.getScaledYesCount(
+            this.totalEvaluations,
+            this.yesCount
+          );
         },
         error: () => {},
         complete: () => {},
       });
     }
   }
-
+  getScaledYesCount(total: number, yes: number): number {
+    if (total === 0) return 0; // Avoid division by zero
+    return (yes / total) * 5;
+  }
   reset(): void {
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
