@@ -44,7 +44,6 @@ export class DgaEvaluationPageComponent implements OnInit {
   selectedReasons: any[] = [];
   fullUrl: string = '';
   lastUpdate!: Date;
-  currentUrl: string = '';
   showSuccessMessage: boolean = false;
   showSubQuestions: boolean = false;
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
@@ -159,6 +158,7 @@ export class DgaEvaluationPageComponent implements OnInit {
     if (total === 0) return 0; // Avoid division by zero
     return (yes / total) * 5;
   }
+  
   reset(): void {
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
