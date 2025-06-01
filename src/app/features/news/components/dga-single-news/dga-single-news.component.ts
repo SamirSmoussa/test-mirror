@@ -251,27 +251,33 @@ export class DgaSingleNewsComponent {
     const sanitizeImageUrl = (url: string): string => {
       if (!url) return '';
       try {
-        // Replace spaces and special characters in URL
-        return encodeURI(url);
+        // Replace spaces with %20 and handle special characters properly
+        const cleanUrl = url
+          .replace(/\s+/g, '%20')  // Replace all spaces with %20
+          .replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]/g, (match) => {
+            return encodeURIComponent(match);
+          });
+        return cleanUrl;
       } catch (error) {
         console.error('Error sanitizing image URL:', error);
         return this.urlWithoutLang + 'assets/images/default_meta_image.png';
       }
     };
 
+    // Get the appropriate image URL based on language
+    const seoImg = this.en === 'en'
+      ? this.news?.newsEn?.mainImage?.fileUrl
+      : this.news?.newsAr?.mainImage?.fileUrl;
+
+    // Use seoImg as the primary image source with fallback - seoImg is already absolute URL
+    const imageUrl = seoImg
+      ? sanitizeImageUrl(seoImg)  // seoImg is already absolute URL from CDN
+      : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
     // Generate clean title without HTML tags
     const title = this.en === 'en'
       ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || '')
       : 'الهيئة السعودية للمياه | ' + stripHtmlTags(this.news?.newsAr?.title || '');
-
-    // Get image URL with proper encoding
-    const imageUrl = this.en === 'en'
-      ? (this.news?.newsEn?.mainImage?.fileUrl
-        ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsEn.mainImage.fileUrl))
-        : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'))
-      : (this.news?.newsAr?.mainImage?.fileUrl
-        ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsAr.mainImage.fileUrl))
-        : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'));
 
     // Generate description from title with proper truncation for SEO
     const description = this.en === 'en'
@@ -282,6 +288,13 @@ export class DgaSingleNewsComponent {
     const keywords = this.en === 'en'
       ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news?.newsEn?.title || '')}`
       : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news?.newsAr?.title || '')}`;
+
+    // Debug logs
+    console.log('SEO Image:', seoImg);
+    console.log('Sanitized Image:', seoImg ? sanitizeImageUrl(seoImg) : 'No image');
+    console.log('Final Image URL:', imageUrl);
+    console.log('Title:', title);
+    console.log('Description:', description);
 
     // Set page title
     this.titleService.setTitle(title);
@@ -324,9 +337,10 @@ export class DgaSingleNewsComponent {
       content: description,
     });
 
+    // Direct string usage for meta tags
     this.metaService.updateTag({
       property: 'og:image',
-      content: imageUrl.toString()
+      content: imageUrl
     });
 
     // Update Twitter Card meta tags
@@ -352,7 +366,7 @@ export class DgaSingleNewsComponent {
 
     this.metaService.updateTag({
       name: 'twitter:image',
-      content: imageUrl.toString()
+      content: imageUrl
     });
 
     // Optional: Clear body HTML on server-side rendering
@@ -361,6 +375,5 @@ export class DgaSingleNewsComponent {
     //   if (this.news?.newsAr) this.news.newsAr.bodyHtml = "";
     // }
   }
-
 }
 
