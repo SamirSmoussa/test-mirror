@@ -156,9 +156,9 @@ export class DgaEvaluationPageComponent implements OnInit {
   }
   getScaledYesCount(total: number, yes: number): number {
     if (total === 0) return 0; // Avoid division by zero
-    return (yes / total) * 5;
+    return Math.round((yes / total) * 5 * 10) / 10;
   }
-  
+
   reset(): void {
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
