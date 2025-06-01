@@ -168,6 +168,12 @@ export class DgaTransactionInqueryFormComponent {
 
   ngOnInit(): void {
     this.requestType = 'created';
+    console.log({
+      title: this.pageName,
+      description: this.description,
+      keywords: this.keywords,
+      language: this.language
+    })
     this.metaService.setMetaTags(
       this.pageName,
       this.description,
