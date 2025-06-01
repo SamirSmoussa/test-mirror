@@ -97,6 +97,7 @@ export const routes: Routes = [
     path: 'open-data',
     component: DgaOpenDataComponent,
     canActivate: [SkipPrerenderGuard],
+    data: { skipPrerender: false }  // ← أضف هذا
   },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
