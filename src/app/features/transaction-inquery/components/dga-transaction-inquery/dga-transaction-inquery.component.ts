@@ -82,6 +82,12 @@ export class DgaTransactionInqueryComponent {
   }
   ngOnInit(): void {
     this.loadInitialData()
+    console.log({
+      title: this.pageName,
+      description: this.description,
+      keywords: this.keywords,
+      language: this.language
+    })
     this.metaService.setMetaTags(
       this.pageName,
       this.description,

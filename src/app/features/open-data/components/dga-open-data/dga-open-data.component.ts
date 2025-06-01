@@ -138,12 +138,15 @@ export class DgaOpenDataComponent implements OnInit {
     private titleService: Title,
 
 
-  ) { }
+  ) {
+    this.setMetaTags();
+
+  }
 
   ngOnInit(): void {
+
     this.allData()
     this.getOrganization();
-    this.setMetaTags();
 
 
   }
@@ -333,17 +336,18 @@ export class DgaOpenDataComponent implements OnInit {
     });
   }
 
+  setMetaTags() {
+    const title =
+      this.en === 'en'
+        ? 'SWA | Open Data'
+        : 'الهيئة السعودية للمياه | البيانات المفتوحه';
+    const description =
+      this.en === 'en'
+        ? 'Open Data at the SWA is dedicated to promoting, providing, and enabling the effective use of publicly available data.'
+        : 'تهدف البيانات المفتوحة في المؤسسة إلى تشجيع وتوفير وتمكين الاستخدام الفعّال للبيانات المتاحة للجميع';
 
-  setMetaTags(): void {
-    // Use data from component properties
-    const title = this.en === 'en' ? this.title.en : this.title.ar;
-    const description = this.en === 'en' ? this.description.en : this.description.ar;
-    const keywords = this.en === 'en' ? this.keywords.en : this.keywords.ar;
-
-    // Generate absolute URL for image
-    const defaultImage = this.urlService.urlWithoutLang.startsWith('http')
-      ? this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png'
-      : window.location.origin + this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -354,93 +358,51 @@ export class DgaOpenDataComponent implements OnInit {
       href: this.urlService.fullUrl,
     });
 
-    // Set basic meta tags
+    // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content: keywords,
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Open Data'
+          : 'الهيئة السعودية للمياه, SWA, البيانات المفتوحة',
     });
 
-    this.metaService.updateTag({
-      name: 'description',
-      content: description
-    });
+    this.metaService.updateTag({ name: 'description', content: description });
 
     // Set Open Graph meta tags
-    this.metaService.updateTag({
-      property: 'og:type',
-      content: 'website'
-    });
-
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({
       property: 'og:url',
       content: this.urlService.fullUrl,
     });
-
-    this.metaService.updateTag({
-      property: 'og:title',
-      content: title
-    });
-
+    this.metaService.updateTag({ property: 'og:title', content: title });
     this.metaService.updateTag({
       property: 'og:description',
       content: description,
     });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
-    this.metaService.updateTag({
-      property: 'og:image',
-      content: defaultImage
-    });
-
-    // Twitter Card meta tags
+    // Set Twitter card meta tags
     this.metaService.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
     });
-
-    this.metaService.updateTag({
-      name: 'twitter:site',
-      content: '@SaudiWaterAuth',
-    });
-
-    this.metaService.updateTag({
-      name: 'twitter:creator',
-      content: '@SaudiWaterAuth',
-    });
-
     this.metaService.updateTag({
       name: 'twitter:url',
       content: this.urlService.fullUrl,
     });
-
-    this.metaService.updateTag({
-      name: 'twitter:title',
-      content: title
-    });
-
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
     this.metaService.updateTag({
       name: 'twitter:description',
       content: description,
     });
-
     this.metaService.updateTag({
       name: 'twitter:image',
       content: defaultImage,
     });
-
-    this.metaService.updateTag({
-      name: 'twitter:image:alt',
-      content: title,
-    });
-
-    // Additional Open Graph tags
-    this.metaService.updateTag({
-      property: 'og:site_name',
-      content: this.en === 'en' ? 'Saudi Water Authority' : 'الهيئة السعودية للمياه',
-    });
-
-    this.metaService.updateTag({
-      property: 'og:locale',
-      content: this.en === 'en' ? 'en_US' : 'ar_SA',
-    });
   }
+
+
+
+
 }
