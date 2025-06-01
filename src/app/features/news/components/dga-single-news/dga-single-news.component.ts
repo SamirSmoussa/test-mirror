@@ -275,9 +275,11 @@ export class DgaSingleNewsComponent {
       : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Generate clean title without HTML tags
-    const title = this.en === 'en'
+    let title = this.en === 'en'
       ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || '')
       : 'الهيئة السعودية للمياه | ' + stripHtmlTags(this.news?.newsAr?.title || '');
+
+    title = truncateString(title, 60);
 
     // Generate description from title with proper truncation for SEO
     const description = this.en === 'en'
