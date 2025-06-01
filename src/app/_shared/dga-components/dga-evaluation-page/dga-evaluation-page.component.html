@@ -1,108 +1,227 @@
-<div class="bg-white py-7 ">
+<div class="bg-white py-7">
   <!-- Adjust padding for smaller screens -->
-  <div *ngIf="!!lastUpdate"
-    class=" text-Bright_Gray-Dark-hover text-[12px] sm:text-[10px] lg:text-[14px] font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-end ">
+  <div
+    *ngIf="!!lastUpdate"
+    class="text-Bright_Gray-Dark-hover text-[12px] sm:text-[10px] lg:text-[14px] font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-end"
+  >
     {{ en == "en" ? "Last update date:" : "تاريخ آخر تحديث:" }}
     {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
   </div>
 
-  <hr class="my-4 border-b-2 border-[var(--dga-green-text-color)]">
+  <!-- evaluation results section -->
+  <hr class="my-4 border-b-2 border-[var(--dga-green-text-color)]" />
+
+  <div class="text-base mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20">
+    <div class="flex items-center gap-[8px]">
+      <p class="text-lg font-bold leading-9">
+        {{ en === "ar" ? "آخر تقييم :" : "Last Evaluation :" }}
+      </p>
+      {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
+    </div>
+    <div class="flex items-center gap-[8px]">
+      <p class="text-lg font-bold leading-9">
+        {{ en === "ar" ? " عدد المقيمين:" : " Evaluators Count:" }}
+      </p>
+      {{ totalEvaluations }}
+    </div>
+    <app-star-rating [rating]="3.7" [color]="'#166A45'"></app-star-rating>
+    <div class="flex items-center gap-[8px] mt-3">
+      <p class="text-lg font-bold leading-9">
+        {{ en === "ar" ? " شارك الصفحة: " : "Share Page:" }}
+      </p>
+      <a
+        href="https://www.facebook.com/sharer/sharer.php?u={{ currentUrl }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-[8px] text-[var(--dga-green-text-color)] hover:text-[var(--dga-green-text-color-hover)]"
+        aria-label="Share on Facebook"
+      >
+        <img
+          src="../../../../assets/images/dga-icons/facebook.svg"
+          alt="Facebook icon"
+          class="w-6 h-6"
+        />
+        <span class="text-base font-normal">
+          {{ en === "ar" ? "فيسبوك" : "Facebook" }}
+        </span>
+      </a>
+      <a
+        href="https://twitter.com/intent/tweet?url={{ currentUrl }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-[8px] text-[var(--dga-green-text-color)] hover:text-[var(--dga-green-text-color-hover)]"
+        aria-label="Share on Twitter"
+      >
+        <img
+          src="../../../../assets/images/dga-icons/twitter.svg"
+          alt="Twitter icon"
+          class="w-6 h-6"
+        />
+        <span class="text-base font-normal">
+          {{ en === "ar" ? "تويتر" : "Twitter" }}
+        </span>
+      </a>
+      <a
+        href="https://www.linkedin.com/sharing/share-offsite/?url={{
+          currentUrl
+        }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-[8px] text-[var(--dga-green-text-color)] hover:text-[var(--dga-green-text-color-hover)]"
+        aria-label="Share on LinkedIn"
+      >
+        <img
+          src="../../../../assets/images/dga-icons/linkedin.svg"
+          alt="LinkedIn icon"
+          class="w-6 h-6"
+        />
+        <span class="text-base font-normal">
+          {{ en === "ar" ? "لينكد إن" : "LinkedIn" }}
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- evaluation questions section -->
+  <hr class="my-4 border-b-2 border-[var(--dga-green-text-color)]" />
 
   <div class="text-base mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20">
     <!-- Add padding for smaller screens -->
 
     <div class="flex flex-col" [class.gap-[24px]]="showSubQuestions">
-      <div class="flex flex-row justify-between items-center flex-wrap justify-self-stretch gap-4 sm:gap-2">
+      <div
+        class="flex flex-row justify-between items-center flex-wrap justify-self-stretch gap-4 sm:gap-2"
+      >
         <div
-          class="flex flex-col sm:flex-row items-start sm:items-center self-stretch gap-[16px] sm:gap-[8px] lg:gap-[32px]">
-          <div class=" font-normal text-[18px] sm:text-[16px] lg:text-[24px]">
-            <span *ngIf="
+          class="flex flex-col sm:flex-row items-start sm:items-center self-stretch gap-[16px] sm:gap-[8px] lg:gap-[32px]"
+        >
+          <div class="font-normal text-[18px] sm:text-[16px] lg:text-[24px]">
+            <span
+              *ngIf="
                 showSuccessMessage == false &&
                 showHavePreviouslyProvidedFeedbackMsg == false
-              ">
+              "
+            >
               <div class="flex items-center gap-[8px]">
-                <p class="font-normal text-base  leading-9">
+                <p class="font-normal text-base leading-9">
                   {{
-                  en === "ar"
-                  ? "هل كانت هذه الصفحة مفيدة؟"
-                  : "Was this page helpful?"
-                  }}</p>
+                    en === "ar"
+                      ? "هل كانت هذه الصفحة مفيدة؟"
+                      : "Was this page helpful?"
+                  }}
+                </p>
               </div>
             </span>
 
-            <span class="flex items-center gap-[8px] text-base" *ngIf="
+            <span
+              class="flex items-center gap-[8px] text-base"
+              *ngIf="
                 showSuccessMessage &&
                 showHavePreviouslyProvidedFeedbackMsg == false
-              ">
-              <img src="../../../../assets/images/dga-icons/checkmark-circle-02.svg" alt="checkmark icon">
+              "
+            >
+              <img
+                src="../../../../assets/images/dga-icons/checkmark-circle-02.svg"
+                alt="checkmark icon"
+              />
               {{
-              en === "ar"
-              ? "شكراً لك على تقييمك، نسعى دائماً لتحسين خدمتكم"
-              : "Thank you for your evaluation, we always strive to improve your service"
+                en === "ar"
+                  ? "شكراً لك على تقييمك، نسعى دائماً لتحسين خدمتكم"
+                  : "Thank you for your evaluation, we always strive to improve your service"
               }}
             </span>
 
-            <span class="flex items-center gap-[8px] text-base" *ngIf="showHavePreviouslyProvidedFeedbackMsg">
+            <span
+              class="flex items-center gap-[8px] text-base"
+              *ngIf="showHavePreviouslyProvidedFeedbackMsg"
+            >
               {{
-              en === "ar"
-              ? "لقد قمت سابقا بتقديم ملاحظاتك"
-              : "You have previously provided feedback"
+                en === "ar"
+                  ? "لقد قمت سابقا بتقديم ملاحظاتك"
+                  : "You have previously provided feedback"
               }}
             </span>
           </div>
 
-          <div class="flex items-center gap-[12px] sm:gap-[8px] lg:gap-[24px]" *ngIf="
+          <div
+            class="flex items-center gap-[12px] sm:gap-[8px] lg:gap-[24px]"
+            *ngIf="
               showSuccessMessage == false &&
               showHavePreviouslyProvidedFeedbackMsg == false
-            ">
+            "
+          >
             <ng-container *ngIf="showSubQuestions == false">
               <!-- Yes Button -->
-              <app-dga-button type="button" (click)="likeIt(true)" [title]=" en == 'en' ? 'Yes' : 'نعم'"
-                [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+              <app-dga-button
+                type="button"
+                (click)="likeIt(true)"
+                [title]="en == 'en' ? 'Yes' : 'نعم'"
+                [color]="
+                  'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+                "
+              >
               </app-dga-button>
 
               <!-- No Button -->
-              <app-dga-button type="button" (click)="likeIt(false)" [title]=" en == 'en' ? 'No' : 'لا'"
-                [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+              <app-dga-button
+                type="button"
+                (click)="likeIt(false)"
+                [title]="en == 'en' ? 'No' : 'لا'"
+                [color]="
+                  'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+                "
+              >
               </app-dga-button>
             </ng-container>
-
           </div>
         </div>
 
         <div class="flex flex-col items-center gap-[16px] sm:gap-[8px]">
-
-          <div (click)="showSubQuestions = !showSubQuestions" *ngIf="showSubQuestions"
-            class="flex gap-1 cursor-pointer">
+          <div
+            (click)="showSubQuestions = !showSubQuestions"
+            *ngIf="showSubQuestions"
+            class="flex gap-1 cursor-pointer"
+          >
             <span>{{ en == "en" ? "Close" : "إغلاق" }}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 45 45" fill="none">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 45 45"
+              fill="none"
+            >
               <path
                 d="M18.8068 16.8181C18.2576 16.2689 17.3673 16.2689 16.8181 16.8181C16.2689 17.3673 16.2689 18.2577 16.8181 18.8068L20.5112 22.5L16.8181 26.1931C16.2689 26.7423 16.2689 27.6327 16.8181 28.1818C17.3673 28.731 18.2577 28.731 18.8069 28.1818L22.5 24.4887L26.193 28.1818C26.7422 28.731 27.6326 28.731 28.1818 28.1818C28.7309 27.6326 28.7309 26.7422 28.1818 26.1931L24.4887 22.5L28.1818 18.8069C28.731 18.2577 28.731 17.3673 28.1818 16.8181C27.6326 16.269 26.7423 16.269 26.1931 16.8181L22.5 20.5113L18.8068 16.8181Z"
-                fill="#000000" />
-              <path fill-rule="evenodd" clip-rule="evenodd"
+                fill="#000000"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
                 d="M22.5 2.34375C11.368 2.34375 2.34375 11.368 2.34375 22.5C2.34375 33.632 11.368 42.6563 22.5 42.6563C33.632 42.6563 42.6563 33.632 42.6563 22.5C42.6563 11.368 33.632 2.34375 22.5 2.34375ZM5.15625 22.5C5.15625 12.9213 12.9213 5.15625 22.5 5.15625C32.0787 5.15625 39.8438 12.9213 39.8438 22.5C39.8438 32.0787 32.0787 39.8438 22.5 39.8438C12.9213 39.8438 5.15625 32.0787 5.15625 22.5Z"
-                fill="#000000" />
+                fill="#000000"
+              />
             </svg>
           </div>
 
-
-
-          <div *ngIf="!showSubQuestions" style="font-weight: 400" class="font-normal text-[14px] ">
+          <div
+            *ngIf="!showSubQuestions"
+            style="font-weight: 400"
+            class="font-normal text-[14px]"
+          >
             <span style="line-height: 20px; word-wrap: break-word">
               {{ yesCount }}
             </span>
             <span class="" style="line-height: 20px; word-wrap: break-word">
               {{
-              en == "en"
-              ? "Visitors liked the content of the page out of"
-              : "من الزوار أعجبهم محتوى الصفحة من أصل"
+                en == "en"
+                  ? "Visitors liked the content of the page out of"
+                  : "من الزوار أعجبهم محتوى الصفحة من أصل"
               }}
             </span>
             <span style="line-height: 20px; word-wrap: break-word">
               {{ totalEvaluations }}
             </span>
           </div>
-
         </div>
       </div>
 
@@ -112,28 +231,55 @@
         </svg>
       </div> -->
 
-      <div class="flex flex-col gap-[24px]" *ngIf="showSubQuestions || showSuccessMessage == false">
-        <div *ngIf="
+      <div
+        class="flex flex-col gap-[24px]"
+        *ngIf="showSubQuestions || showSuccessMessage == false"
+      >
+        <div
+          *ngIf="
             showSubQuestions && showHavePreviouslyProvidedFeedbackMsg == false
-          " class="flex flex-col gap-[16px] sm:gap-[8px]">
-          <p>{{ en == "en" ? "Please provide your reason" : "من فضلك أخبرنا بالسبب" }}
+          "
+          class="flex flex-col gap-[16px] sm:gap-[8px]"
+        >
+          <p>
+            {{
+              en == "en"
+                ? "Please provide your reason"
+                : "من فضلك أخبرنا بالسبب"
+            }}
             <span class="text-gray-500 text-sm">
               {{
-              en == "en" ? " (You can select multiple options)" : " (يمكنك تحديد خيارات متعددة)"}}
+                en == "en"
+                  ? " (You can select multiple options)"
+                  : " (يمكنك تحديد خيارات متعددة)"
+              }}
             </span>
           </p>
-          <div *ngIf="showSubQuestions" class="flex flex-col gap-[8px] self-stretch">
-            <div class="relative flex items-start" *ngFor="let re of showReasons">
+          <div
+            *ngIf="showSubQuestions"
+            class="flex flex-col gap-[8px] self-stretch"
+          >
+            <div
+              class="relative flex items-start"
+              *ngFor="let re of showReasons"
+            >
               <div class="flex h-6 items-center">
-                <input [id]="re.id" type="checkbox" (change)="onCheckboxChange(re.id)"
-                  class="h-4 w-4 rounded-[2px] text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+                <input
+                  [id]="re.id"
+                  type="checkbox"
+                  (change)="onCheckboxChange(re.id)"
+                  class="h-4 w-4 rounded-[2px] text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer"
+                />
               </div>
               <div class="ms-3 leading-6">
                 <div class="flex items-center">
-                  <label [for]="re.id" class="text-base  cursor-pointer select-none flex items-center">
+                  <label
+                    [for]="re.id"
+                    class="text-base cursor-pointer select-none flex items-center"
+                  >
                     <ng-container>{{
                       en == "en" ? re.nameEn : re.nameAr
-                      }}</ng-container>
+                    }}</ng-container>
                   </label>
                 </div>
               </div>
@@ -141,15 +287,24 @@
           </div>
         </div>
 
-        <div *ngIf="
+        <div
+          *ngIf="
             showSuccessMessage == false &&
             showHavePreviouslyProvidedFeedbackMsg == false
-          " class="flex justify-start items-center gap-[16px] sm:gap-[8px] lg:gap-[24px] self-stretch">
+          "
+          class="flex justify-start items-center gap-[16px] sm:gap-[8px] lg:gap-[24px] self-stretch"
+        >
           <!-- Adjust gap for different screens -->
 
           <ng-container *ngIf="showSubQuestions">
-            <app-dga-button type="button" (click)="submit()" [title]=" en == 'en' ? 'Submit' : 'إرسال التقييم'"
-              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+            <app-dga-button
+              type="button"
+              (click)="submit()"
+              [title]="en == 'en' ? 'Submit' : 'إرسال التقييم'"
+              [color]="
+                'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+              "
+            >
             </app-dga-button>
 
             <!-- <app-dga-button type="button" [title]=" en == 'en' ? 'Cancel' : 'إلغاء'"
