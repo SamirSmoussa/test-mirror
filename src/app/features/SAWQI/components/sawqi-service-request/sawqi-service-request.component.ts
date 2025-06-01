@@ -51,8 +51,8 @@ export class SawqiServiceRequestComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Saudi Water Quality Index',
-    ar: 'مؤشر جودة المياه السعودي',
+    en: 'Saudi Water Quality Index Service',
+    ar: ' خدمة مؤشر جودة المياه السعودي',
   };
 
 
