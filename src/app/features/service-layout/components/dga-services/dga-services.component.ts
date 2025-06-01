@@ -29,6 +29,7 @@ import { DgaToggleButtonGroupComponent } from '../../../../_shared/dga-component
 import { SkeletonCardComponent } from '../../../../_shared/dga-components/skeleton-card/skeleton-card.component';
 import { EServicesService } from '../../../../core/services/EServices.service';
 import { UrlService } from '../../../../core/services/url.service';
+import { DgaCardAiServiceComponent } from '../../../../_shared/dga-components/dga-card-ai-service/dga-card-ai-service.component';
 
 @Component({
   selector: 'app-dga-services',
@@ -45,6 +46,7 @@ import { UrlService } from '../../../../core/services/url.service';
     ReactiveFormsModule,
     SkeletonCardComponent,
     DgaCardServiceComponent,
+    DgaCardAiServiceComponent,
     DgaLoaderComponent,
   ],
   animations: [
@@ -66,6 +68,7 @@ export class DgaServicesComponent implements OnInit {
   isBrowser?: boolean;
   showLogo = true;
   isProduction: boolean = environment.production;
+  isStaging: boolean = environment.staging;
   isBodyOverlapped: boolean = true;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -100,6 +103,7 @@ export class DgaServicesComponent implements OnInit {
   form = this.fb.group({
     search: [''],
   });
+
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -199,6 +203,20 @@ export class DgaServicesComponent implements OnInit {
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
+          {
+            id: '300',
+            serviceTitle: 'Saudi Water Quality Index',
+            serviceTitleAr: 'تقديم بلاغات المياه بالذكاء الاصطناعي (نهلة)',
+            serviceDescription:
+              'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
+            serviceDescriptionAr:
+              'خدمة ذكية تتيح للمستخدمين الإبلاغ عن تسريبات أو أعطال المياه بسهولة، من خلال تصوير موقع الحادث، وتحليل الصورة باستخدام الذكاء الاصطناعي للتأكد من صحة البلاغ قبل إرساله.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/ai-card-icon.svg',
+            slug: 'services/request-service/submit-citizens-violation-report-ai',
+            isAi: true
+          }
 
 
           // {
@@ -239,17 +257,27 @@ export class DgaServicesComponent implements OnInit {
         const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
         const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
 
-        // Sort logic: Individual services first
+        // Check if service is AI
+        const isAiA = a.isAi === true;
+        const isAiB = b.isAi === true;
+
+        // Primary sort: AI services first
+        if (isAiA && !isAiB) {
+          return -1; // a comes before b
+        } else if (!isAiA && isAiB) {
+          return 1;  // b comes before a
+        }
+
+        // Secondary sort: Individual services first (within same AI category)
         if (hasIndividualA && !hasIndividualB) {
           return -1; // a comes before b
         } else if (!hasIndividualA && hasIndividualB) {
           return 1;  // b comes before a
-        } else {
-          // If both have or don't have Individual, maintain original order
-          return 0;
         }
-      });
 
+        // If both conditions are equal, maintain original order
+        return 0;
+      });
       // console.log(this.filterdService);
       this.showLogo = false;
       // this.makeRealHttpCall(); // Make the fake HTTP call

@@ -22,7 +22,6 @@ export const errorInterceptor: HttpInterceptorFn = (
   const toastr = inject(ToastrService);
   const sweetAlertService = inject(SweetAlertService);
 
-
   const dga_toastr = inject(DgaToasterService);
   const en = $localize`:@@en:en`; // Define en as a constant inside the function body
 
@@ -40,7 +39,10 @@ export const errorInterceptor: HttpInterceptorFn = (
 
           // Collect all error messages
           for (const field in errorData) {
-            if (Array.isArray(errorData[field]) && errorData[field].length > 0) {
+            if (
+              Array.isArray(errorData[field]) &&
+              errorData[field].length > 0
+            ) {
               allErrorMessages.push(errorData[field][0]);
             }
           }
@@ -65,7 +67,10 @@ export const errorInterceptor: HttpInterceptorFn = (
 
           // Collect all error messages
           for (const field in errorData) {
-            if (Array.isArray(errorData[field]) && errorData[field].length > 0) {
+            if (
+              Array.isArray(errorData[field]) &&
+              errorData[field].length > 0
+            ) {
               allErrorMessages.push(errorData[field][0]);
             }
           }
@@ -81,6 +86,64 @@ export const errorInterceptor: HttpInterceptorFn = (
           }
         }
       }
+
+      if (error?.error?.error?.errors) {
+        const errorData = error?.error?.error?.errors;
+
+        // Check for any validation error fields
+        if (typeof errorData === 'object') {
+          const allErrorMessages = [];
+
+          // Collect all error messages
+          for (const field in errorData) {
+            if (
+              Array.isArray(errorData[field]) &&
+              errorData[field].length > 0
+            ) {
+              allErrorMessages.push(errorData[field][0]);
+            }
+          }
+
+          // If we found any error messages, join them and display
+          if (allErrorMessages.length > 0) {
+            const combinedErrorMessage = allErrorMessages.join(' | ');
+            sweetAlertService.error(
+              en === 'en' ? 'Error' : 'خطأ',
+              combinedErrorMessage,
+              en === 'en' ? 'OK' : 'موافق'
+            );
+          }
+        }
+      }
+      if (error?.error?.errors) {
+        const errorData = error?.error?.errors;
+
+        // Check for any validation error fields
+        if (typeof errorData === 'object') {
+          const allErrorMessages = [];
+
+          // Collect all error messages
+          for (const field in errorData) {
+            if (
+              Array.isArray(errorData[field]) &&
+              errorData[field].length > 0
+            ) {
+              allErrorMessages.push(errorData[field][0]);
+            }
+          }
+
+          // If we found any error messages, join them and display
+          if (allErrorMessages.length > 0) {
+            const combinedErrorMessage = allErrorMessages.join(' | ');
+            sweetAlertService.error(
+              en === 'en' ? 'Error' : 'خطأ',
+              combinedErrorMessage,
+              en === 'en' ? 'OK' : 'موافق'
+            );
+          }
+        }
+      }
+
       if (error) {
         switch (error.status) {
           case 400:
@@ -100,18 +163,25 @@ export const errorInterceptor: HttpInterceptorFn = (
               // Pass through the error object with title and detail intact
               return throwError(() => error);
             } else {
-              const title = error.error.title || en === 'en' ? 'Bad Request' : 'خطأ في الطلب';
-              const detail = error.error.detail || en === 'en' ? 'A bad request occurred' : 'يبدو أنك قمت بطلب غير صالح';
+              const title =
+                error.error.title || en === 'en'
+                  ? 'Bad Request'
+                  : 'خطأ في الطلب';
+              const detail =
+                error.error.detail || en === 'en'
+                  ? 'A bad request occurred'
+                  : 'يبدو أنك قمت بطلب غير صالح';
               // dga_toastr.error(detail, title);
             }
             break;
           case 401:
             // toastr.error('Unauthorized', error.status.toString());
-            title = error.error.title || en === 'en' ? 'Unauthorized' : 'غير مصرح لك';
+            title =
+              error.error.title || en === 'en' ? 'Unauthorized' : 'غير مصرح لك';
             detail =
-              error.error.detail ||
-                en === 'en' ? 'You are not authorized to access this resource' :
-                'لا يمكنك الوصول لهذا المصدر';
+              error.error.detail || en === 'en'
+                ? 'You are not authorized to access this resource'
+                : 'لا يمكنك الوصول لهذا المصدر';
 
             // toastr.error(detail, title);
             dga_toastr.error(detail, title);
@@ -135,14 +205,16 @@ export const errorInterceptor: HttpInterceptorFn = (
             console.log(error.error);
 
             // Use the title and detail from the error response
-            title = error.error.title || en === 'en' ? 'Not Found' : 'غير موجود';
+            title =
+              error.error.title || en === 'en' ? 'Not Found' : 'غير موجود';
             detail =
-              error.error.detail || en === 'en' ? 'The requested resource was not found' : 'لم يتم العثور على المصدر المطلوب';
+              error.error.detail || en === 'en'
+                ? 'The requested resource was not found'
+                : 'لم يتم العثور على المصدر المطلوب';
 
             // Use toastr to show the error message
             // toastr.error(detail, title);
             // dga_toastr.error(detail, title);
-
 
             // Optionally, you can still navigate to a not-found page
             // router.navigateByUrl('/not-found');
@@ -153,21 +225,23 @@ export const errorInterceptor: HttpInterceptorFn = (
             // console.log(error.error.detail);
             // console.log(error.error.status);
             // console.log(error.error.stackTrace);
-
-            const navigationExtras: NavigationExtras = {
-              state: { error: error.error },
-            };
+            return throwError(() => error);
+            // const navigationExtras: NavigationExtras = {
+            //   state: { error: error.error },
+            // };
             // router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
-            const defaultTitle = error.error.title || en === 'en' ? 'Error' : 'خطأ في الخادم';
+            const defaultTitle =
+              error.error.title || en === 'en' ? 'Error' : 'خطأ في الخادم';
             const defaultDetail =
-              error.error.detail || en === 'en' ? 'Something unexpected went wrong' : 'حدث خطأ غير متوقع';
+              error.error.detail || en === 'en'
+                ? 'Something unexpected went wrong'
+                : 'حدث خطأ غير متوقع';
             if (error.status != 403) {
               console.log(error);
               // dga_toastr.error(defaultDetail, defaultTitle);
             }
-
         }
       }
       return throwError(() => new Error(error.message));

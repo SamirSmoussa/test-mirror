@@ -236,17 +236,16 @@ export class DgaSingleNewsComponent {
     }
   }
 
-  setMetaTagsNewsApi() {
-    const truncateString = (value: string, limit: number = 30): string => {
+  setMetaTagsNewsApi(): void {
+    const truncateString = (value: string, limit: number = 100): string => {
       if (!value) return '';
       return value.length > limit ? value.substring(0, limit) + '...' : value;
     };
 
-    const title =
-      this.en === 'en'
-        ? 'SWA | ' + truncateString(this.news?.newsEn.shortTitle || '')
-        : 'الهيئة السعودية للمياه | ' +
-        truncateString(this.news?.newsAr.shortTitle || '');
+    const stripHtmlTags = (html: string): string => {
+      if (!html) return '';
+      return html.replace(/<\/?[^>]+(>|$)/g, '');
+    };
 
     // Function to sanitize and encode URL properly
     const sanitizeImageUrl = (url: string): string => {
@@ -260,8 +259,13 @@ export class DgaSingleNewsComponent {
       }
     };
 
-    // Get image URL with proper encoding - declare as any to avoid type issues
-    const imageUrl: any = this.en === 'en'
+    // Generate clean title without HTML tags
+    const title = this.en === 'en'
+      ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || '')
+      : 'الهيئة السعودية للمياه | ' + stripHtmlTags(this.news?.newsAr?.title || '');
+
+    // Get image URL with proper encoding
+    const imageUrl = this.en === 'en'
       ? (this.news?.newsEn?.mainImage?.fileUrl
         ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsEn.mainImage.fileUrl))
         : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'))
@@ -269,62 +273,78 @@ export class DgaSingleNewsComponent {
         ? this.toAbsoluteUrl(sanitizeImageUrl(this.news.newsAr.mainImage.fileUrl))
         : this.sanitizeUrl(this.urlWithoutLang + 'assets/images/default_meta_image.png'));
 
-    const stripHtmlTags = (html: string): string => {
-      if (!html) return '';
-      return html.replace(/<\/?[^>]+(>|$)/g, '');
-    };
+    // Generate description from title with proper truncation for SEO
+    const description = this.en === 'en'
+      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || ''), 160)
+      : truncateString(stripHtmlTags(this.news?.newsAr?.title || ''), 160);
 
-    const description =
-      this.en === 'en'
-        ? stripHtmlTags(this.news.newsEn.title || '')
-        : stripHtmlTags(this.news.newsAr.title || '');
-    // console.log(description);
+    // Generate keywords
+    const keywords = this.en === 'en'
+      ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news?.newsEn?.title || '')}`
+      : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news?.newsAr?.title || '')}`;
 
+    // Set page title
     this.titleService.setTitle(title);
 
+    // Update canonical URL
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
     });
 
+    // Update basic meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content:
-        this.en === 'en'
-          ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news.newsEn.title || '')}`
-          : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news.newsAr.title || '')}`,
+      content: keywords,
     });
 
-    this.metaService.updateTag({ name: 'description', content: description });
+    this.metaService.updateTag({
+      name: 'description',
+      content: description
+    });
 
-    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    // Update Open Graph meta tags
+    this.metaService.updateTag({
+      property: 'og:type',
+      content: 'website'
+    });
+
     this.metaService.updateTag({
       property: 'og:url',
       content: this.urlService.fullUrl,
     });
-    this.metaService.updateTag({ property: 'og:title', content: title });
+
+    this.metaService.updateTag({
+      property: 'og:title',
+      content: title
+    });
+
     this.metaService.updateTag({
       property: 'og:description',
       content: description,
     });
 
-    // Convert the SafeUrl to string for meta tags
-    const imageUrlString = typeof imageUrl === 'string' ? imageUrl : imageUrl.toString();
-
     this.metaService.updateTag({
       property: 'og:image',
-      content: imageUrlString
+      content: imageUrl.toString()
     });
 
+    // Update Twitter Card meta tags
     this.metaService.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
     });
+
     this.metaService.updateTag({
       name: 'twitter:url',
       content: this.urlService.fullUrl,
     });
-    this.metaService.updateTag({ name: 'twitter:title', content: title });
+
+    this.metaService.updateTag({
+      name: 'twitter:title',
+      content: title
+    });
+
     this.metaService.updateTag({
       name: 'twitter:description',
       content: description,
@@ -332,13 +352,13 @@ export class DgaSingleNewsComponent {
 
     this.metaService.updateTag({
       name: 'twitter:image',
-      content: imageUrlString
+      content: imageUrl.toString()
     });
 
-
+    // Optional: Clear body HTML on server-side rendering
     // if (this.isServer) {
-    //   this.news.newsEn.bodyHtml = "";
-    //   this.news.newsAr.bodyHtml = "";
+    //   if (this.news?.newsEn) this.news.newsEn.bodyHtml = "";
+    //   if (this.news?.newsAr) this.news.newsAr.bodyHtml = "";
     // }
   }
 

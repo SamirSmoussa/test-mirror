@@ -75,17 +75,23 @@
         </ng-container>
       </div>
 
-      <div class="flex items-center justify-center gap-2 w-full px-4">
+      <div class="flex items-start sm:items-center justify-center gap-3 w-full px-4 text-start sm:text-center">
+        <!-- Info Icon -->
         <img src="../../../../../assets/images/info-ai.svg" alt="info"
-          class="w-4 h-4 xs:w-5 xs:h-5 mt-0.5 flex-shrink-0" />
-        <p class="text-xs xs:text-sm text-[#949599] text-center leading-relaxed">
-          {{ en === "ar" ? 'يمكنك التقاط وإرفاق 1 إلى 3 صور لموقع البلاغ' : 'You can capture and attach 1 to 3 photos of
-          the incident location' }}
+          class="w-5 h-5 sm:w-5 sm:h-5 mt-0.5 sm:mt-0 flex-shrink-0" />
+
+        <!-- Info Text -->
+        <p class="text-xs sm:text-sm text-[#949599] leading-relaxed">
+          {{ en === "ar"
+          ? 'يمكنك التقاط وإرفاق 1 إلى 3 صور لموقع البلاغ'
+          : 'You can capture and attach 1 to 3 photos of the incident location' }}
         </p>
       </div>
+
     </div>
 
-    <div *ngIf="showDesktopCamera && !isAnalyzing" class="fixed inset-0 bg-black z-[999999] flex flex-col">
+    <div *ngIf="showDesktopCamera && !isAnalyzing"
+      class="fixed inset-0 bg-black z-[999999] overflow-hidden flex flex-col">
       <div class="h-12 bg-transparent relative flex items-center justify-between px-4">
         <button type="button" (click)="closeDesktopCamera()"
           class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all duration-200">
@@ -119,7 +125,7 @@
     <input #fileInput type="file" accept="image/*" style="display: none;" (change)="onFileSelected($event)" />
 
     <div *ngIf="isAnalyzing"
-      class="fixed inset-0 z-[9999999] flex items-center justify-center text-white overflow-hidden">
+      class="fixed inset-0 z-[9999999] overflow-hidden flex items-center justify-center text-white overflow-hidden">
       <div class="absolute inset-0 w-full h-full" *ngIf="!currentImagePreview">
         <div class="absolute inset-0 bg-black"></div>
       </div>
@@ -137,10 +143,10 @@
         <h2 class="text-xl font-semibold mb-4 text-center text-white">
           <ng-container *ngIf="en === 'ar'; else enText">
             جاري تحليل الصورة الخاصة بموقع البلاغ بواسطة الذكاء الاصطناعي
-            <span class="text-blue-500">(نهلة)</span>
+            <span class="text-blue-500">نهلة</span>
           </ng-container>
           <ng-template #enText>
-            AI Assistant <span class="text-blue-500">(Nahla)</span> is analyzing the image of the incident location
+            AI Assistant <span class="text-blue-500">Nahla</span> is analyzing the image of the incident location
           </ng-template>
         </h2>
 
@@ -156,7 +162,8 @@
       </div>
     </div>
 
-    <div *ngIf="showAIVerificationModal && currentImagePreview" class="fixed inset-0 bg-black z-[999999] flex flex-col">
+    <div *ngIf="showAIVerificationModal && currentImagePreview"
+      class="fixed inset-0 bg-black z-[999999] overflow-hidden flex flex-col">
       <div class="flex-1 relative overflow-hidden bg-black flex items-center justify-center p-4">
         <img [src]="currentImagePreview" alt="Analysis result"
           class="absolute inset-0 w-full h-full object-cover z-0" />
@@ -164,7 +171,7 @@
         <div *ngIf="currentAIResult"
           class="absolute bottom-4 left-4 right-4 z-10 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.2)] ai-result-card"
           [class.match]="currentAIResult.isMatch" [class.no-match]="!currentAIResult.isMatch">
-          <div class="absolute top-1 start-1 w-8 h-8 flex items-center justify-center z-10">
+          <div class="absolute top-1 start-4 w-8 h-8 flex items-center justify-center z-10">
             <img *ngIf="!currentAIResult.isMatch" src="../../../../../assets/images/ai-x.svg" alt="">
             <img *ngIf="currentAIResult.isMatch" src="../../../../../assets/images/ai-correct.svg" alt="">
           </div>
@@ -172,7 +179,7 @@
           <div *ngIf="currentAIResult.descriptionEn" class="my-6 px-3">
             <div class="flex mb-1 items-center font-medium text-sm text-white/90"
               style="text-shadow: 0 1px 2px rgba(0,0,0,0.8)">
-              {{ en === "en" ? "Analysis of the Smart Assistant (Nahla):" : "تحليل المساعدة الذكية (نهلة):" }}
+              {{ en === "en" ? "Analysis of the Smart Assistant Nahla:" : "تحليل المساعدة الذكية نهلة:" }}
             </div>
             <p class="line-clamp-3 text-white/90 text-xs" style="text-shadow: 0 1px 1px rgba(0,0,0,0.6)">
               {{ en === "en" ? currentAIResult.descriptionEn : currentAIResult.descriptionAr }}
@@ -187,10 +194,11 @@
             <div class="w-full h-2 overflow-hidden bg-white/20 rounded-full">
               <div class="h-2 rounded-full transition-all duration-500 ease-out"
                 [style.width.%]="currentAIResult.confidence * 100" [ngClass]="{
-                'bg-green-500': currentAIResult.confidence >= 0.8,
-                'bg-yellow-500': currentAIResult.confidence >= 0.6 && currentAIResult.confidence < 0.8,
-                'bg-red-500': currentAIResult.confidence < 0.6
-              }"></div>
+                  'bg-green-500': currentAIResult.confidence >= 0.8 && currentAIResult.isMatch === true,
+                  'bg-yellow-500': currentAIResult.confidence >= 0.8 && currentAIResult.isMatch === false,
+                  'bg-yellow-400': currentAIResult.confidence >= 0.6 && currentAIResult.confidence < 0.8,
+                  'bg-red-500': currentAIResult.confidence < 0.6
+                }"></div>
             </div>
           </div>
 
@@ -205,27 +213,33 @@
             </button>
           </div>
         </div>
+        <div
+          class="absolute bottom-4 left-4 right-4 z-10 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.2)] ai-result-card">
+          {{errorMessage}}
+        </div>
       </div>
     </div>
 
     <div *ngIf="errorMessage"
-      class="mb-4 p-4 rounded-xl text-sm flex items-center bg-red-50 text-red-700 border border-red-200">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 text-red-500" fill="none"
+      class="mb-4 p-3 sm:p-4 rounded-xl text-sm flex items-start sm:items-center bg-red-50 text-red-700 border border-red-200 w-full overflow-hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 text-red-500 mt-0.5 sm:mt-0" fill="none"
         viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
-      <span>{{ errorMessage }}</span>
+      <span class="break-words min-w-0 flex-1">{{ errorMessage }}</span>
     </div>
 
     <div *ngIf="!hasCamera && isBrowser"
-      class="mb-4 text-sm text-red-600 flex items-center p-4 bg-red-50 rounded-xl border border-red-200">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-        stroke="currentColor">
+      class="mb-4 text-sm text-red-600 flex items-start sm:items-center p-3 sm:p-4 bg-red-50 rounded-xl border border-red-200 w-full overflow-hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 mt-0.5 sm:mt-0" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <span>{{ en === "ar" ? "الكاميرا غير متاحة على هذا الجهاز" : "Camera not available on this device" }}</span>
+      <span class="break-words min-w-0 flex-1">
+        {{ en === "ar" ? "الكاميرا غير متاحة على هذا الجهاز" : "Camera not available on this device" }}
+      </span>
     </div>
   </div>
 

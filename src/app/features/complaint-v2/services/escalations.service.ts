@@ -54,6 +54,11 @@ export class EscalationsService {
       id: ComplaintStatus.Completed,
       title: { en: 'Completed', ar: 'مكتمل' },
       class: 'completed',
+    },
+    {
+      id: 6, // InquiryForSupportingDocuments
+      title: { en: 'Awaiting Supporting Documents', ar: 'في انتظار المستندات الداعمة' },
+      class: 'inquiry-documents',
     }
   ];
 
@@ -65,14 +70,27 @@ export class EscalationsService {
     const formData = this.createFormData(complaint);
     return this.http.post<CreateComplaintResponse>(this.apiUrl, formData);
   }
+
   getById(id: number, beneficiaryId: number): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.apiUrl}/id/${id}/${beneficiaryId}`
     );
   }
+
   reOpenComplaint(dto: ReopenComplaintDto): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/reOpen`, dto);
   }
+
+  // New method for responding with supporting documents
+  respondWithSupportingDocuments(complaintId: number, formData: FormData): Observable<any> {
+    return this.http.post<any>(
+      `${this.apiUrl}/respond-supporting-documents/${complaintId}`,
+      formData
+    ).pipe(
+      catchError(this.handleError)
+    );
+  }
+
   private handleError(error: HttpErrorResponse) {
     let errorMessage = 'An unknown error occurred!';
     if (error.error instanceof ErrorEvent) {
@@ -133,13 +151,14 @@ export class EscalationsService {
     return formData;
   }
 
-
   ComplaintEscalationUrl = environment.apiUrl + '/api/ComplaintEscalation/user-complaints'
+  
   getByIdAndPhone(phone: string, nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.ComplaintEscalationUrl}?mobile=${phone}&nid=${nid}`
     );
   }
+  
   getByNID(nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.ComplaintEscalationUrl}?nid=${nid}`

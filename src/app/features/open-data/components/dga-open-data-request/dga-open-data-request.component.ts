@@ -48,6 +48,7 @@ import { finalize, take } from 'rxjs';
 export class DgaOpenDataRequestComponent implements OnInit {
   en = $localize`:@@en:en`;
   showLogo = true;
+  isSending: boolean = false;
   isBrowser?: boolean;
   isSmallScreen = false;
   openDataForm: FormGroup;
@@ -172,6 +173,7 @@ export class DgaOpenDataRequestComponent implements OnInit {
       );
     }
     this.showLogo = true;
+    this.isSending = true;
     // Nafath verification
     this.nafathService
       .startNafathAuthentication(openDataRequest.identityNumber!)
@@ -188,6 +190,7 @@ export class DgaOpenDataRequestComponent implements OnInit {
             console.log('2 ---');
             this.nafathService.showAuthenticationError(status);
             this.showLogo = false;
+            this.isSending = false;
             break;
           case 'EXPIRED':
           case 'NOTFOUND':
@@ -195,10 +198,12 @@ export class DgaOpenDataRequestComponent implements OnInit {
             this.nafathService.showAuthenticationError(status);
             console.log('3 ---');
             this.showLogo = false;
+            this.isSending = false;
             break;
 
           default:
             console.log('4 ---');
+            this.isSending = false;
             break;
         }
       });
@@ -226,6 +231,7 @@ export class DgaOpenDataRequestComponent implements OnInit {
               .then(() => {
                 this.router.navigate(['/open-data']);
               });
+            this.isSending = false;
           }, 2000); // 2000ms = 2 seconds
         },
         (error) => {
@@ -235,6 +241,7 @@ export class DgaOpenDataRequestComponent implements OnInit {
             error.error.detail,
             this.en == 'en' ? 'Ok' : 'حسنا'
           );
+          this.isSending = false;
         }
       );
   }
