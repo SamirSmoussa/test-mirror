@@ -206,8 +206,13 @@
 }
 
 .custom-input {
-  background: #1e2738;
-  border: 1px solid transparent;
+  background: linear-gradient(
+    125.56deg,
+    rgba(153, 153, 153, 0.04) 0%,
+    rgba(255, 255, 255, 0.04) 48.5%,
+    rgba(153, 153, 153, 0.04)
+  );
+  border: 1px solid #666;
   border-radius: 8px;
   padding: 16px;
   color: #fff;
@@ -215,36 +220,23 @@
   outline: none;
   width: 100%;
   font-family: inherit;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s ease;
   backdrop-filter: blur(10px);
-  position: relative;
-  background-image: radial-gradient(61.85% 61.85% at 50% 38.15%, #2d3340),
-    linear-gradient(
-      145deg,
-      #1971e5 2.15%,
-      rgba(23, 101, 203, 0) 15.37%,
-      rgba(23, 101, 203, 0) 38.37%,
-      rgba(26, 217, 199, 0) 85.54%,
-      #1ad9c7
-    );
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  transform: translate3d(0, 0, 0);
-  will-change: border-color, box-shadow;
-  contain: strict;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .custom-input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
+.custom-input:focus {
+  border-color: #999;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
 textarea.custom-input {
   resize: none;
   min-height: 120px;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
 }
 
 ::ng-deep input[type="checkbox"] {
