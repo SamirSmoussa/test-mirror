@@ -84,12 +84,12 @@ export class SawqiUiComponent implements OnInit {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+    en: 'Fill out the form to analyze the water sample using smart evaluation techniques. Ensure accurate input to receive precise health and safety insights.',
+    ar: 'قُم بتعبئة النموذج لتحليل عينة المياه باستخدام تقنيات التقييم الذكي. تأكّد من إدخال البيانات بدقة للحصول على نتائج صحية وآمنة موثوقة.',
   };
   keywords: ILocalizedItem = {
-    en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.'
+    en: 'Water sample, analysis form, health safety, smart water quality evaluation, water test input',
+    ar: 'عينة مياه، نموذج تحليل، السلامة الصحية، تقييم جودة المياه الذكي، إدخال اختبار المياه',
   };
 
   menuTab = [
