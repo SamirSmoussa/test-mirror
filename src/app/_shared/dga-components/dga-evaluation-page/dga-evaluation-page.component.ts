@@ -47,6 +47,7 @@ export class DgaEvaluationPageComponent implements OnInit {
   showSuccessMessage: boolean = false;
   showSubQuestions: boolean = false;
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
+  isProduction: boolean = environment.production;
   rate: number = 0;
   constructor(
     private readonly evaluationPageService: EvaluationPageService,
