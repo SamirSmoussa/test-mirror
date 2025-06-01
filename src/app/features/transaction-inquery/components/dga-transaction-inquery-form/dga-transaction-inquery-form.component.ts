@@ -60,10 +60,6 @@ export class DgaTransactionInqueryFormComponent {
   showLogo = false;
 
 
-  headerContent: ILocalizedItem = {
-    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
-    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
-  };
 
   description: ILocalizedItem = {
     en: 'Use the Document Status Inquiry Service to submit your transaction details and track their progress seamlessly. This smart tool ensures transparent updates and enhances response efficiency across all stages.',
@@ -76,7 +72,7 @@ export class DgaTransactionInqueryFormComponent {
 
 
 
-  isBodyOverlapped: boolean = true;
+  isBodyOverlapped: boolean = false;
   language: string = $localize`:@@en:en`;
 
   previousRoutes: IPreviousRoutes[] = [

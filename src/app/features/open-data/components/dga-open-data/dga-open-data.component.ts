@@ -24,11 +24,12 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 import { ReusableHeaderBreadcrumbComponent } from '../../../../_shared/dga-components/components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
 import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../../core/services/url.service';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -132,18 +133,19 @@ export class DgaOpenDataComponent implements OnInit {
     private readonly opendataservice: OpenDataService,
     private fb: FormBuilder,
     private router: Router,
-    private metaService: MetaTagsService,
+    private metaService: Meta,
+    private urlService: UrlService,
+    private titleService: Title,
+
+
   ) { }
 
   ngOnInit(): void {
     this.allData()
     this.getOrganization();
-    this.metaService.setMetaTags(
-      this.title,
-      this.description,
-      this.keywords,
-      this.language
-    );
+    this.setMetaTags();
+
+
   }
 
   navigateTo(link: ILink) {
@@ -328,6 +330,117 @@ export class DgaOpenDataComponent implements OnInit {
     let fileType = this.selectedDataTyp === '0' ? 'XLSX' : 'CSV';
     this.filteredList = this.filteredList.filter((resource: any) => {
       return resource.format === fileType;
+    });
+  }
+
+
+  setMetaTags(): void {
+    // Use data from component properties
+    const title = this.en === 'en' ? this.title.en : this.title.ar;
+    const description = this.en === 'en' ? this.description.en : this.description.ar;
+    const keywords = this.en === 'en' ? this.keywords.en : this.keywords.ar;
+
+    // Generate absolute URL for image
+    const defaultImage = this.urlService.urlWithoutLang.startsWith('http')
+      ? this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png'
+      : window.location.origin + this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Update the canonical URL
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    // Set basic meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content: keywords,
+    });
+
+    this.metaService.updateTag({
+      name: 'description',
+      content: description
+    });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({
+      property: 'og:type',
+      content: 'website'
+    });
+
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+
+    this.metaService.updateTag({
+      property: 'og:title',
+      content: title
+    });
+
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+
+    this.metaService.updateTag({
+      property: 'og:image',
+      content: defaultImage
+    });
+
+    // Twitter Card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:site',
+      content: '@SaudiWaterAuth',
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:creator',
+      content: '@SaudiWaterAuth',
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:title',
+      content: title
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
+
+    this.metaService.updateTag({
+      name: 'twitter:image:alt',
+      content: title,
+    });
+
+    // Additional Open Graph tags
+    this.metaService.updateTag({
+      property: 'og:site_name',
+      content: this.en === 'en' ? 'Saudi Water Authority' : 'الهيئة السعودية للمياه',
+    });
+
+    this.metaService.updateTag({
+      property: 'og:locale',
+      content: this.en === 'en' ? 'en_US' : 'ar_SA',
     });
   }
 }
