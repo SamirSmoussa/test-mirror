@@ -237,7 +237,7 @@ export class DgaSingleNewsComponent {
   }
 
   setMetaTagsNewsApi(): void {
-    const truncateString = (value: string, limit: number = 100): string => {
+    const truncateString = (value: string, limit: number = 60): string => {
       if (!value) return '';
       return value.length > limit ? value.substring(0, limit) + '...' : value;
     };

@@ -362,8 +362,8 @@ export class DgaServiceDetailComponent implements OnInit {
     // const imageUrl = this.service.imgSrc;
     // const imageUrl = this.service.imgSrc ? this.toAbsoluteUrl(this.service.imgSrc)
     // : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
-    const imageUrl =
-      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png'; //temp
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -392,7 +392,7 @@ export class DgaServiceDetailComponent implements OnInit {
       property: 'og:description',
       content: description,
     });
-    this.metaService.updateTag({ property: 'og:image', content: imageUrl });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
     // Set Twitter card meta tags
     this.metaService.updateTag({
@@ -408,7 +408,7 @@ export class DgaServiceDetailComponent implements OnInit {
       name: 'twitter:description',
       content: description,
     });
-    this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
+    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
   }
 
   transformServiceLink(link: string): string {
