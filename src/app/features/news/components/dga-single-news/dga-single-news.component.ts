@@ -237,16 +237,16 @@ export class DgaSingleNewsComponent {
   }
 
   setMetaTagsNewsApi() {
-    const truncateString = (value: string, limit: number = 30): string => {
+    const truncateString = (value: string, limit: number = 100): string => {
       if (!value) return '';
       return value.length > limit ? value.substring(0, limit) + '...' : value;
     };
 
     const title =
       this.en === 'en'
-        ? 'SWA | ' + truncateString(this.news?.newsEn.shortTitle || '')
+        ? 'SWA | ' + this.news?.newsEn.title || ''
         : 'الهيئة السعودية للمياه | ' +
-        truncateString(this.news?.newsAr.shortTitle || '');
+        this.news?.newsAr.title || '';
 
     // Function to sanitize and encode URL properly
     const sanitizeImageUrl = (url: string): string => {
@@ -276,8 +276,8 @@ export class DgaSingleNewsComponent {
 
     const description =
       this.en === 'en'
-        ? stripHtmlTags(this.news.newsEn.title || '')
-        : stripHtmlTags(this.news.newsAr.title || '');
+        ? stripHtmlTags(truncateString(this.news.newsEn.title) || '')
+        : stripHtmlTags(truncateString(this.news.newsAr.title) || '');
     // console.log(description);
 
     this.titleService.setTitle(title);
