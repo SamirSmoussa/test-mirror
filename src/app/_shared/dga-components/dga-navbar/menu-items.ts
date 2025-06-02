@@ -258,7 +258,7 @@ export const menuItems: MenuItem[] = [
   },
 
   // Conditionally add investment opportunities
-  ...(environment.staging ? [{
+  ...(!environment.production && !environment.staging ? [{
     title: 'الفرص الإستثمارية',
     titleEn: 'Investment opportunities',
     url: '',
@@ -275,7 +275,6 @@ export const menuItems: MenuItem[] = [
       },
     ],
   }] : []),
-
   {
     title: 'تواصل معنا',
     titleEn: 'Contact Us',

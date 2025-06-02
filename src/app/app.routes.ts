@@ -97,6 +97,7 @@ export const routes: Routes = [
     path: 'open-data',
     component: DgaOpenDataComponent,
     canActivate: [SkipPrerenderGuard],
+    data: { skipPrerender: false }  // ← أضف هذا
   },
   { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
   { path: 'search', component: SearchResultsComponent },
@@ -269,10 +270,10 @@ export const routes: Routes = [
   { path: 'request-open-data', component: DgaOpenDataRequestComponent },
 
   // الاستعلام عن معاملة
-  {
-    path: 'request-transaction-inquiry',
-    redirectTo: '/services/request-service/request-transaction-inquiry',
-  },
+  // {
+  //   path: 'request-transaction-inquiry',
+  //   redirectTo: '/services/request-service/request-transaction-inquiry',
+  // },
   {
     path: 'services/request-service/request-transaction-inquiry',
     component: DgaTransactionInqueryComponent,
