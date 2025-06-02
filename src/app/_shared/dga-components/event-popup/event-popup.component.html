@@ -167,8 +167,8 @@
     <div class="flex justify-between w-full flex-wrap items-center mb-4" [ngClass]="{ 'flex-row-reverse': en == 'en' }">
       <button
         class="text-gray-400 hover:text-[#33cc99] transition-all duration-300 transform hover:scale-125 focus:outline-none"
-        (click)="acceptEventOrNotInterest()">
-        <i class="fa-solid fa-times text-2xl"></i>
+        (click)="acceptEventOrNotInterest()" aria-label="Not Interested">
+        <i class="fa-solid fa-times text-2xl" aria-hidden="true"></i>
       </button>
       <img src="../../../../assets/images/dga-image/DGA-LOGO.svg" alt="DGA Logo" width="120" height="auto"
         loading="lazy" class="transition-transform transform hover:scale-105 duration-300">
