@@ -265,7 +265,7 @@
   </div>
 
   <!-- News Section -->
-  <div class="max-w-7xl px-6 lg:px-24 mx-auto my-20">
+  <div *ngIf="news" class="max-w-7xl px-6 lg:px-24 mx-auto my-20">
     <h2
       class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]  mb-7">
       {{ en == 'en' ? 'News that may interest you' : 'أخبار قد تهمك' }}
