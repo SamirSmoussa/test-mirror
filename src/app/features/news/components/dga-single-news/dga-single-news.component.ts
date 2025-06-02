@@ -72,12 +72,19 @@ export class DgaSingleNewsComponent {
           this.showImage = true;
           this.setMetaTagsNewsApi();
           if (item) {
-            const arTitle = item.newsAr?.shortTitle || "(no Arabic title)";
-            const enTitle = item.newsEn?.shortTitle;
+            const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
+            const truncate = (str: string, max: number): string =>
+              str.length > max ? str.slice(0, max) + "..." : str;
+
+            const rawArTitle = item.newsAr?.title || "(no Arabic title)";
+            const rawEnTitle = item.newsEn?.title;
+
+            const arTitle = truncate(stripHtmlTags(rawArTitle), 60);
+            const enTitle = rawEnTitle ? truncate(stripHtmlTags(rawEnTitle), 60) : `(no English) ${arTitle}`;
 
             this.pageName = {
-              en: enTitle ? enTitle + "..." : "(no English) " + arTitle + "...",
-              ar: arTitle + "..."
+              en: enTitle,
+              ar: arTitle
             };
           }
 
