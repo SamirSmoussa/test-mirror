@@ -145,7 +145,7 @@
           <ng-container *ngFor="let item of menuItems; let i = index">
             <button type="button" appDropdowndga class="relative cursor-pointer h-full" (click)="closeOverlay()"
               [attr.data-dropdown-type]="i === 0 ? 'mega' : null">
-              <a *ngIf="item.url == ''"
+              <div *ngIf="item.url == ''"
                 class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] cursor-pointer  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
                 [ngClass]="isActiveMenuItem(item)
                 ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
@@ -164,7 +164,7 @@
                     [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
                   </div>
                 </div>
-              </a>
+              </div>
 
               <a *ngIf="item.url !== ''" [routerLink]="item.url" [href]="item.url"
                 class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)]  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
