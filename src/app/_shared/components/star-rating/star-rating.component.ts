@@ -1,4 +1,3 @@
-// star-rating.component.ts
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -16,7 +15,7 @@ import { CommonModule } from '@angular/common';
         class="star"
       >
         <defs>
-          <linearGradient [id]="'star-gradient-' + star" x1="0%" x2="100%">
+          <linearGradient [id]="'star-gradient-' + star" [attr.x1]="getGradientDirection(star)" [attr.x2]="getGradientDirection(star) === '100%' ? '0%' : '100%'">
             <stop [attr.offset]="(100 - getFillPercentage(star)) + '%'" stop-color="#e0e0e0" />
             <stop [attr.offset]="(100 - getFillPercentage(star)) + '%'" [attr.stop-color]="color" />
           </linearGradient>
@@ -42,6 +41,7 @@ import { CommonModule } from '@angular/common';
 export class StarRatingComponent {
   @Input() rating: number = 0;
   @Input() color: string = '#ffd700';
+  @Input() lang: string = $localize`:@@en:en`;
 
   getFillPercentage(starNumber: number): number {
     const difference = this.rating - (starNumber - 1);
@@ -53,5 +53,22 @@ export class StarRatingComponent {
     } else {
       return 0;
     }
+  }
+
+  getGradientDirection(starNumber: number): string {
+    const difference = this.rating - (starNumber - 1);
+    
+    // For fully filled or empty stars, direction doesn't matter
+    if (difference >= 1 || difference <= 0) {
+      return '0%';
+    }
+    
+    // For partial stars in English, reverse the gradient direction
+    if (this.lang === 'en') {
+      return '100%';
+    }
+    
+    // For Arabic or other languages, keep the original direction
+    return '0%';
   }
 }
