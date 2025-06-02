@@ -58,7 +58,7 @@ export class DgaAllNewsComponent implements OnInit {
 
   // Pagination state
   currentPage: number = 1;
-  itemsPerPage: number = 9; // Match the API's default pageSize
+  itemsPerPage: number = 20; // Match the API's default pageSize
   totalPages: number = 1;
   totalCount: number = 0;
   hasNext: boolean = false;
@@ -126,6 +126,7 @@ export class DgaAllNewsComponent implements OnInit {
     this.isLoading = true;
     this.newsService.getAllNewsFromApi(page, this.itemsPerPage).subscribe({
       next: (response: NewsApiResponse) => {
+        console.log(response);
         // Filter items based on language and draft status
         if (response && response.items && response.items.length > 0) {
           // Filter out draft items based on current language
