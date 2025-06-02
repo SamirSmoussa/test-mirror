@@ -70,6 +70,7 @@ import { ElmDgaVisitPresidentComponentComponent } from './features/Communicate-w
 import { OpenDataOverviewComponent } from './features/new-open-data/components/open-data-overview/open-data-overview.component';
 import { OpenDataPolicyComponent } from './features/new-open-data/components/open-data-policy/open-data-policy.component';
 import { OpenDataRequestComponent } from './features/new-open-data/components/open-data-request/open-data-request.component';
+import { OpenDataLibraryComponent } from './features/new-open-data/components/open-data-library/open-data-library.component';
 
 
 export const routes: Routes = [
@@ -353,6 +354,9 @@ export const routes: Routes = [
   }, {
     path: 'open-data-request',
     component: OpenDataRequestComponent,
+  }, {
+    path: 'open-data-library',
+    component: OpenDataLibraryComponent,
   },
 
   // archive routes
