@@ -24,11 +24,12 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 import { ReusableHeaderBreadcrumbComponent } from '../../../../_shared/dga-components/components-list/reusable-header-breadcrumb/reusable-header-breadcrumb.component';
 import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
+import { Meta, Title } from '@angular/platform-browser';
+import { UrlService } from '../../../../core/services/url.service';
 
 @Component({
   selector: 'app-dga-open-data',
@@ -132,18 +133,22 @@ export class DgaOpenDataComponent implements OnInit {
     private readonly opendataservice: OpenDataService,
     private fb: FormBuilder,
     private router: Router,
-    private metaService: MetaTagsService,
-  ) { }
+    private metaService: Meta,
+    private urlService: UrlService,
+    private titleService: Title,
+
+
+  ) {
+    this.setMetaTags();
+
+  }
 
   ngOnInit(): void {
+
     this.allData()
     this.getOrganization();
-    this.metaService.setMetaTags(
-      this.title,
-      this.description,
-      this.keywords,
-      this.language
-    );
+
+
   }
 
   navigateTo(link: ILink) {
@@ -330,4 +335,74 @@ export class DgaOpenDataComponent implements OnInit {
       return resource.format === fileType;
     });
   }
+
+  setMetaTags() {
+    const title =
+      this.en === 'en'
+        ? 'SWA | Open Data'
+        : 'الهيئة السعودية للمياه | البيانات المفتوحه';
+    const description =
+      this.en === 'en'
+        ? 'Open Data at the SWA is dedicated to promoting, providing, and enabling the effective use of publicly available data.'
+        : 'تهدف البيانات المفتوحة في المؤسسة إلى تشجيع وتوفير وتمكين الاستخدام الفعّال للبيانات المتاحة للجميع';
+
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Set the page title
+    this.titleService.setTitle(title);
+
+    // Update the canonical URL
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    // Set keywords meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Open Data'
+          : 'الهيئة السعودية للمياه, SWA, البيانات المفتوحة',
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: description });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
+  }
+
+
+
+
 }

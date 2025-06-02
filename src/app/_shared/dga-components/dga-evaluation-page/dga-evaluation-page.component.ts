@@ -1,5 +1,15 @@
-import { Component, Inject, OnInit, Optional, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
+import {
+  Component,
+  Inject,
+  OnInit,
+  Optional,
+  PLATFORM_ID,
+} from '@angular/core';
+import {
+  CommonModule,
+  isPlatformBrowser,
+  isPlatformServer,
+} from '@angular/common';
 import { CheckboxInputComponent } from '../../_forms/checkbox-input/checkbox-input.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EvaluationPageService } from '../../_services/evaluation-page.service';
@@ -7,13 +17,21 @@ import { IpAddressService } from '../../_services/ip-address.service';
 import { EvaluationPage } from '../../_models/evaluation-page';
 import { environment } from '../../../../environments/environment';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
+import { StarRatingComponent } from '../../components/star-rating/star-rating.component';
 
 @Component({
   selector: 'app-dga-evaluation-page',
   templateUrl: './dga-evaluation-page.component.html',
   styleUrls: ['./dga-evaluation-page.component.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, CheckboxInputComponent, DgaButtonComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CheckboxInputComponent,
+    DgaButtonComponent,
+    StarRatingComponent,
+  ],
 })
 export class DgaEvaluationPageComponent implements OnInit {
   evaluationPage: EvaluationPage | undefined;
@@ -26,19 +44,20 @@ export class DgaEvaluationPageComponent implements OnInit {
   selectedReasons: any[] = [];
   fullUrl: string = '';
   lastUpdate!: Date;
-
   showSuccessMessage: boolean = false;
   showSubQuestions: boolean = false;
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
-
-  constructor(private readonly evaluationPageService: EvaluationPageService,
-    private readonly ipAddressService: IpAddressService, @Inject(PLATFORM_ID) private platformId: Object,
-     @Optional() @Inject('ORIGIN_URL') private originUrl:any
+  isProduction: boolean = environment.production;
+  rate: number = 0;
+  constructor(
+    private readonly evaluationPageService: EvaluationPageService,
+    private readonly ipAddressService: IpAddressService,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Optional() @Inject('ORIGIN_URL') private originUrl: any
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
   }
-
 
   ngOnInit(): void {
     if (this.isBrowser) {
@@ -59,8 +78,8 @@ export class DgaEvaluationPageComponent implements OnInit {
       },
       error: (error) => {
         this.userIpAddress = '';
-      }
-    })
+      },
+    });
   }
 
   getReasons() {
@@ -69,15 +88,14 @@ export class DgaEvaluationPageComponent implements OnInit {
         next: (response) => {
           this.reasons = response;
         },
-        error: (error) => {
-        }
-      })
+        error: (error) => {},
+      });
     }
   }
 
   answer: boolean = false;
   likeIt(answer: boolean): void {
-    this.showReasons = this.reasons.filter(w => w.showForYes == answer);
+    this.showReasons = this.reasons.filter((w) => w.showForYes == answer);
     this.showSubQuestions = true;
 
     this.answer = answer;
@@ -88,7 +106,7 @@ export class DgaEvaluationPageComponent implements OnInit {
       answer: this.answer,
       fullUrl: this.fullUrl,
       ipAddress: this.userIpAddress,
-      ReasonIds: this.selectedReasons
+      ReasonIds: this.selectedReasons,
     };
 
     this.evaluationPageService.add(this.evaluationPage).subscribe({
@@ -102,23 +120,19 @@ export class DgaEvaluationPageComponent implements OnInit {
         this.showSubQuestions = false;
         this.showHavePreviouslyProvidedFeedbackMsg = true;
       },
-      complete: () => {
-      }
-    })
+      complete: () => {},
+    });
   }
 
   onCheckboxChange(event: any) {
-
-    let index = this.selectedReasons.findIndex(s => s == event);
+    let index = this.selectedReasons.findIndex((s) => s == event);
 
     if (index == -1) {
-      this.selectedReasons = [...this.selectedReasons, event]
-    }
-    else {
+      this.selectedReasons = [...this.selectedReasons, event];
+    } else {
       this.selectedReasons.splice(index, 1);
     }
   }
-
 
   totalEvaluations: number = 0;
   yesCount: number = 0;
@@ -129,27 +143,32 @@ export class DgaEvaluationPageComponent implements OnInit {
         next: (res) => {
           this.totalEvaluations = res.totalEvaluations;
           this.yesCount = res.yesCount;
-          this.lastUpdate = res.latestPageUpdate
-        },
-        error: () => {
+          this.lastUpdate = res.latestPageUpdate;
 
+          this.rate = this.getScaledYesCount(
+            this.totalEvaluations,
+            this.yesCount
+          );
         },
-        complete: () => {
-
-        }
-      })
+        error: () => {},
+        complete: () => {},
+      });
     }
+  }
+  getScaledYesCount(total: number, yes: number): number {
+    if (total === 0) return 0; // Avoid division by zero
+    return Math.round((yes / total) * 5 * 10) / 10;
   }
 
   reset(): void {
-    if(this.isBrowser){
-    this.fullUrl = window.location.href;
-    this.showHavePreviouslyProvidedFeedbackMsg = false;
-    this.showSubQuestions = false;
-    this.showSuccessMessage = false;
+    if (this.isBrowser) {
+      this.fullUrl = window.location.href;
+      this.showHavePreviouslyProvidedFeedbackMsg = false;
+      this.showSubQuestions = false;
+      this.showSuccessMessage = false;
     }
-    if(this.isServer){
-      this.fullUrl =this.originUrl;
+    if (this.isServer) {
+      this.fullUrl = this.originUrl;
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;

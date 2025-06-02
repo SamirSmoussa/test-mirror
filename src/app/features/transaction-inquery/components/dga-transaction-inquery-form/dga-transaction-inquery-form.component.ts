@@ -60,23 +60,19 @@ export class DgaTransactionInqueryFormComponent {
   showLogo = false;
 
 
-  headerContent: ILocalizedItem = {
-    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
-    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
-  };
 
   description: ILocalizedItem = {
-    en: 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.',
-    ar: 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.',
+    en: 'Use the Document Status Inquiry Service to submit your transaction details and track their progress seamlessly. This smart tool ensures transparent updates and enhances response efficiency across all stages.',
+    ar: 'استخدم خدمة الاستعلام عن حالة المعاملة لتقديم تفاصيل معاملتك وتتبع تقدمها بسهولة. تتيح لك الأداة الذكية الحصول على تحديثات شفافة وتسهم في تسريع الاستجابة في جميع المراحل.',
   };
   keywords: ILocalizedItem = {
-    en: 'Track transactions, monitor water sector processes, follow up on service requests, transparency in transaction stages, improve response efficiency',
-    ar: 'متابعة المعاملات، مراقبة عمليات قطاع المياه، تتبع طلبات الخدمة، شفافية في مراحل المعاملات، تحسين كفاءة الاستجابة'
+    en: 'Submit inquiry, track water transactions, follow transaction status, real-time updates, water sector services',
+    ar: 'إرسال استعلام، تتبع معاملات المياه، متابعة حالة المعاملة، تحديثات فورية، خدمات قطاع المياه',
   };
 
 
 
-  isBodyOverlapped: boolean = true;
+  isBodyOverlapped: boolean = false;
   language: string = $localize`:@@en:en`;
 
   previousRoutes: IPreviousRoutes[] = [
@@ -172,6 +168,12 @@ export class DgaTransactionInqueryFormComponent {
 
   ngOnInit(): void {
     this.requestType = 'created';
+    console.log({
+      title: this.pageName,
+      description: this.description,
+      keywords: this.keywords,
+      language: this.language
+    })
     this.metaService.setMetaTags(
       this.pageName,
       this.description,

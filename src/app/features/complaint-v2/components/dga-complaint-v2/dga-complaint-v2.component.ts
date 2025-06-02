@@ -18,6 +18,7 @@ import {
   Renderer2,
 } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   FormsModule,
@@ -185,8 +186,13 @@ export class DgaComplaintV2Component implements OnInit {
 
     // Initialize response form
     this.responseForm = this.fb.group({
-      comment: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]],
-      evidences: [null] // Optional file upload
+      comment: ['', [
+        Validators.required,
+        Validators.minLength(10),
+        Validators.maxLength(1000),
+        this.trimValidator
+      ]],
+      evidences: ['', [Validators.required]] // Make required and add validator
     });
   }
 
@@ -223,6 +229,26 @@ export class DgaComplaintV2Component implements OnInit {
     });
   }
 
+  private trimValidator = (control: AbstractControl) => {
+    if (control.value && typeof control.value === 'string') {
+      const trimmedValue = control.value.trim();
+      if (trimmedValue.length === 0) {
+        return { whitespace: true };
+      }
+      if (trimmedValue.length < 10) {
+        return { minlength: { requiredLength: 10, actualLength: trimmedValue.length } };
+      }
+    }
+    return null;
+  };
+
+  private fileValidator = (control: AbstractControl) => {
+    if (!control.value || (Array.isArray(control.value) && control.value.length === 0)) {
+      return { required: true };
+    }
+    return null;
+  };
+
   // Response Modal Methods
   openResponseModal(complaint: any): void {
     this.selectedComplaint = complaint;
@@ -244,12 +270,16 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   submitResponse(): void {
-    if (this.responseForm.invalid || !this.selectedComplaint) {
+    if (!this.isFormValid()) {
       this.sweetAlertService.error(
         this.language === 'en' ? 'Form Error' : 'خطأ في النموذج',
         this.language === 'en' ? 'Please fill all required fields correctly' : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
         this.language === 'en' ? 'OK' : 'موافق'
       );
+      return;
+    }
+
+    if (this.responseForm.invalid || !this.selectedComplaint) {
       return;
     }
 
@@ -266,6 +296,51 @@ export class DgaComplaintV2Component implements OnInit {
           this.handleError(error);
         }
       });
+  }
+
+  private isFormValid(): boolean {
+    const comment = this.responseForm.get('comment')?.value?.trim();
+    const evidences = this.responseForm.get('evidences')?.value;
+
+    // Check comment
+    if (!comment || comment.length < 10 || comment.length > 1000) {
+      return false;
+    }
+
+    // Check file upload
+    if (!evidences || (Array.isArray(evidences) && evidences.length === 0)) {
+      return false;
+    }
+
+    return true;
+  }
+
+  get commentControl() {
+    return this.responseForm.get('comment');
+  }
+
+  get evidencesControl() {
+    return this.responseForm.get('evidences');
+  }
+
+  get isCommentInvalid() {
+    const control = this.commentControl;
+    return control && control.invalid && (control.dirty || control.touched);
+  }
+
+  get isEvidencesInvalid() {
+    const control = this.evidencesControl;
+    return control && control.invalid && (control.dirty || control.touched);
+  }
+
+  private markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach(key => {
+      const control = formGroup.get(key);
+      control?.markAsTouched();
+      if (control instanceof FormGroup) {
+        this.markFormGroupTouched(control);
+      }
+    });
   }
 
   private handleResponseNafathStatus(status: string): void {
