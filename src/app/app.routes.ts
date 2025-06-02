@@ -68,6 +68,7 @@ import { ElmComplaintEscalationComponent } from './features/elm-complaint-escala
 import { ElmComplaintInquiryComponent } from './features/elm-complaint-inquiry/elm-complaint-inquiry.component';
 import { ElmDgaVisitPresidentComponentComponent } from './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component';
 import { OpenDataOverviewComponent } from './features/new-open-data/components/open-data-overview/open-data-overview.component';
+import { OpenDataPolicyComponent } from './features/new-open-data/components/open-data-policy/open-data-policy.component';
 
 
 export const routes: Routes = [
@@ -344,6 +345,10 @@ export const routes: Routes = [
   {
     path: 'open-data-overview',
     component: OpenDataOverviewComponent,
+  },
+  {
+    path: 'open-data-policy',
+    component: OpenDataPolicyComponent,
   },
 
   // archive routes
