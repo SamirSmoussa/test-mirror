@@ -72,12 +72,24 @@ export class DgaSingleNewsComponent {
           this.showImage = true;
           this.setMetaTagsNewsApi();
           if (item) {
+            const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
+            const truncate = (str: string, max: number): string =>
+              str.length > max ? str.slice(0, max) + "..." : str;
+
+            const rawArTitle = item.newsAr?.title || "(no Arabic title)";
+            const rawEnTitle = item.newsEn?.title;
+
+            const arTitle = truncate(stripHtmlTags(rawArTitle), 60);
+            const enTitle = rawEnTitle ? truncate(stripHtmlTags(rawEnTitle), 60) : `(no English) ${arTitle}`;
+
             this.pageName = {
-              en: item.newsEn.shortTitle + "...",
-              ar: item.newsAr.shortTitle + "..."
+              en: enTitle,
+              ar: arTitle
             };
           }
+
         },
+
         error: (err) => {
           console.log(err);
           this.router.navigate(['/404']);
@@ -276,7 +288,7 @@ export class DgaSingleNewsComponent {
 
     // Generate clean title without HTML tags
     let title = this.en === 'en'
-      ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || '')
+      ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title)
       : 'الهيئة السعودية للمياه | ' + stripHtmlTags(this.news?.newsAr?.title || '');
 
     title = truncateString(title, 60);
