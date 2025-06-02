@@ -7,18 +7,28 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="star-rating">
+    <div class="star-rating" [class.rtl]="this.lang == 'en'">
       <svg
-        *ngFor="let star of [1,2,3,4,5]"
+        *ngFor="let star of [1, 2, 3, 4, 5]"
         width="24"
         height="24"
         viewBox="0 0 24 24"
         class="star"
       >
         <defs>
-          <linearGradient [id]="'star-gradient-' + star" x1="0%" x2="100%">
-            <stop [attr.offset]="(100 - getFillPercentage(star)) + '%'" stop-color="#e0e0e0" />
-            <stop [attr.offset]="(100 - getFillPercentage(star)) + '%'" [attr.stop-color]="color" />
+          <linearGradient 
+            [id]="'star-gradient-' + star" 
+            [attr.x1]="this.lang == 'en' ? '100%' : '0%'" 
+            [attr.x2]="this.lang == 'en' ? '0%' : '100%'"
+          >
+            <stop
+              [attr.offset]="getGrayStopOffset(star) + '%'"
+              stop-color="#e0e0e0"
+            />
+            <stop
+              [attr.offset]="getColorStopOffset(star) + '%'"
+              [attr.stop-color]="color"
+            />
           </linearGradient>
         </defs>
         <path
@@ -28,24 +38,31 @@ import { CommonModule } from '@angular/common';
       </svg>
     </div>
   `,
-  styles: [`
-    .star-rating {
-      display: inline-flex;
-      gap: 2px;
-    }
+  styles: [
+    `
+      .star-rating {
+        display: inline-flex;
+        gap: 2px;
+      }
 
-    .star {
-      display: block;
-    }
-  `]
+      .star-rating.rtl {
+        flex-direction: row-reverse;
+      }
+
+      .star {
+        display: block;
+      }
+    `,
+  ],
 })
 export class StarRatingComponent {
   @Input() rating: number = 0;
   @Input() color: string = '#ffd700';
+  lang = $localize`:@@en:en`;
 
   getFillPercentage(starNumber: number): number {
     const difference = this.rating - (starNumber - 1);
-    
+
     if (difference >= 1) {
       return 100;
     } else if (difference > 0) {
@@ -53,5 +70,15 @@ export class StarRatingComponent {
     } else {
       return 0;
     }
+  }
+
+  getGrayStopOffset(starNumber: number): number {
+    const fillPercentage = this.getFillPercentage(starNumber);
+    return this.lang == 'en' ? fillPercentage : (100 - fillPercentage);
+  }
+
+  getColorStopOffset(starNumber: number): number {
+    const fillPercentage = this.getFillPercentage(starNumber);
+    return this.lang == 'en' ? fillPercentage : (100 - fillPercentage);
   }
 }
