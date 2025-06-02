@@ -79,7 +79,7 @@ export class DgaSingleNewsComponent {
             const rawArTitle = item.newsAr?.title || "(no Arabic title)";
             const rawEnTitle = item.newsEn?.title;
 
-            const arTitle = truncate(stripHtmlTags(rawArTitle), 60);
+            const arTitle = truncate(stripHtmlTags(rawArTitle), 70);
             const enTitle = rawEnTitle ? truncate(stripHtmlTags(rawEnTitle), 60) : `(no English) ${arTitle}`;
 
             this.pageName = {
