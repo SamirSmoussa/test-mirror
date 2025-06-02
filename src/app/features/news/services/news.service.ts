@@ -25,7 +25,7 @@ export interface NewsItem {
 })
 export class NewsService {
   en = $localize`:@@en:en`;
-  private apiUrl = `${environment.apiUrl}/api/news`;
+  private apiUrl = `https://e-services-api.swa.gov.sa/api/news`;
 
 
   private newsItems: NewsItem[] = [
@@ -3769,7 +3769,7 @@ The Saudi Water Authority has stressed that all entities involved in water servi
   }
   gitNewsBySlugFromApi(slug: string) {
     console.log(this.apiUrl)
-    const a= this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
+    const a = this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
     console.log(a);
     return a;
 
