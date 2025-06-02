@@ -1,0 +1,40 @@
+<app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <!-- About Section -->
+  <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+    <div>
+      <div class="mx-auto relative flex flex-col-reverse xl:flex-row gap-8 lg:gap-12 xl:gap-16">
+
+        <div class="content-center xl:w-3/6">
+          <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+            {{ en == "en" ? "Overview" : "لمحة عن البيانات المفتوحة" }}
+          </h3>
+          <app-content>
+            <p class="dga-text-title-desc">
+              {{
+              en == "en"
+              ? "The Saudi Water Authority has launched an Open Data Platform through its official portal, enabling
+              users to explore and benefit from various datasets. The platform includes a comprehensive list of files
+              covering diverse data types, available for download in multiple formats."
+              : "أطلقت الهيئة السعودية للمياه منصة للبيانات المفتوحة عبر بوابتها الإلكترونية، تتيح للمستخدمين استخدام
+              البيانات المنشورة والاستفادة منها، حيث تحتوي البوابة على قائمة ملفات متعددة تضم مختلف البيانات ويمكن
+              تحميلها بعدة صيغ مختلفة."
+              }}
+            </p>
+          </app-content>
+        </div>
+
+        <div class="relative xl:w-3/6" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+          <div class="w-full h-[360px] overflow-hidden rounded-xl shadow-lg">
+            <img src="/assets/images/open-data.webp"
+              class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+              alt="Saudi Water Authority Open Data Platform Overview" loading="lazy" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</app-dga-page-container>

@@ -67,6 +67,7 @@ import { WaterIncidentReportAiComponent } from './features/water-incident-report
 import { ElmComplaintEscalationComponent } from './features/elm-complaint-escalation/elm-complaint-escalation.component';
 import { ElmComplaintInquiryComponent } from './features/elm-complaint-inquiry/elm-complaint-inquiry.component';
 import { ElmDgaVisitPresidentComponentComponent } from './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component';
+import { OpenDataOverviewComponent } from './features/new-open-data/components/open-data-overview/open-data-overview.component';
 
 
 export const routes: Routes = [
@@ -337,6 +338,12 @@ export const routes: Routes = [
   {
     path: 'request-service/request-non-networked-water-license',
     component: LicenseServiceRequestComponent,
+  },
+
+  // new open data
+  {
+    path: 'open-data-overview',
+    component: OpenDataOverviewComponent,
   },
 
   // archive routes
