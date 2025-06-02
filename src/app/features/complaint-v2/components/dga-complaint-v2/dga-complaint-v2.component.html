@@ -110,7 +110,7 @@
                 <!-- Response button for supporting documents -->
                 <div *ngIf="complaint.status === 6" class="mt-4 pt-4 border-t border-gray-200">
                   <button (click)="openResponseModal(complaint)" [disabled]="isSending"
-                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                    class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
                     {{ language === 'en' ? 'Respond with Supporting Documents' : 'الرد بالمستندات الداعمة' }}
                   </button>
                 </div>
@@ -189,7 +189,7 @@
                     <td class="px-4 py-2 whitespace-nowrap">{{ item.creationDate | date:'medium' }}</td>
                     <td class="px-4 py-2 whitespace-nowrap">
                       <button *ngIf="item.status === 6" (click)="openResponseModal(item)" [disabled]="isSending"
-                        class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-1 px-3 rounded text-sm transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
                         {{ language === 'en' ? 'Respond with Supporting Documents' : 'الرد بالمستندات الداعمة' }}
                       </button>
                     </td>
@@ -237,35 +237,77 @@
         </div>
 
         <!-- Response Form -->
+        <!-- Response Form -->
         <form [formGroup]="responseForm" (ngSubmit)="submitResponse()">
           <div class="space-y-6">
             <!-- Comment Field -->
             <div>
               <app-text-input-modern-2 [formControl]="$any(responseForm.get('comment'))" [type]="'textarea'"
-                [label]="language === 'en' ? 'Your Response' : 'ردك'"
-                [placeholder]="language === 'en' ? 'Please provide your response...' : 'يرجى تقديم ردك...'"
+                [label]="language === 'en' ? 'Your Response' : 'خانة النص الخاصة بك'"
+                [placeholder]="language === 'en' ? 'Please provide your response...' : 'يرجى تقديم المزيد من المعلومات...'"
                 [description]="language === 'en' ? 'Explain your situation and provide any additional information' : 'اشرح وضعك وقدم أي معلومات إضافية'"
                 [isRequired]="true" [rows]="6"
-                [customErrorMsg]="language === 'en' ? 'Response must be between 10 and 1000 characters' : 'يجب أن يكون الرد بين 10 و 1000 حرف'"
+                [customErrorMsg]="language === 'en' ? 'Response must be between 10 and 1000 characters' : 'يجب أن يكون النص بين 10 و 1000 حرف'"
                 [maxLength]="1000" [minLength]="10">
               </app-text-input-modern-2>
+
+              <!-- Comment field error display - should be RIGHT AFTER the comment field -->
+              <div *ngIf="isCommentInvalid" class="mt-2 text-sm text-red-600">
+                <span *ngIf="commentControl?.errors?.['required']">
+                  {{ language === 'en' ? 'Response is required' : 'الرد مطلوب' }}
+                </span>
+                <span *ngIf="commentControl?.errors?.['minlength'] || commentControl?.errors?.['whitespace']">
+                  {{ language === 'en' ? 'Response must be at least 10 characters'
+                  : 'يجب أن يكون الرد 10 أحرف على الأقل' }}
+                </span>
+                <span *ngIf="commentControl?.errors?.['maxlength']">
+                  {{ language === 'en' ? 'Response cannot exceed 1000 characters' : 'لا يمكن أن يتجاوز الرد 1000 حرف' }}
+                </span>
+              </div>
             </div>
 
             <!-- File Upload -->
             <div>
               <app-file-dropzone [control]="$any(responseForm.get('evidences'))"
-                [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
+                [label]="language === 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
                 [allowedExtensions]="['pdf']"
-                [description]="en == 'en' ? 'Combine all your files in 1 PDF document.' : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'"
+                [description]="language === 'en' ? 'Combine all your files in 1 PDF document.' : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'"
                 [isRequired]="true">
               </app-file-dropzone>
+
+              <!-- File upload error display - should be RIGHT AFTER the file upload field -->
+              <div *ngIf="isEvidencesInvalid" class="mt-2 text-sm text-red-600">
+                <span *ngIf="evidencesControl?.errors?.['required']">
+                  {{ language === 'en' ? 'Please upload a PDF file' : 'يرجى رفع ملف PDF' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Form-level validation message - AFTER all fields but BEFORE buttons -->
+            <div *ngIf="responseForm.invalid && (responseForm.dirty || responseForm.touched)"
+              class="p-4 bg-red-50 border border-red-200 rounded-md">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                      clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-red-800">
+                    {{ language === 'en' ? 'Please complete all required fields' : 'يرجى إكمال جميع الحقول المطلوبة' }}
+                  </h3>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Modal Actions -->
+          <!-- Modal Actions - OUTSIDE the space-y-6 div -->
           <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-gray-200">
             <button type="submit" [disabled]="responseForm.invalid || isSubmittingResponse"
-              class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+              class="order-1 sm:order-none flex-1 sm:flex-none text-white bg-black py-3 px-6 rounded-lg font-medium transition-colors disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed">
               <span *ngIf="!isSubmittingResponse">
                 {{ language === 'en' ? 'Submit Response' : 'إرسال الرد' }}
               </span>
@@ -280,12 +322,14 @@
                 {{ language === 'en' ? 'Submitting...' : 'جاري الإرسال...' }}
               </span>
             </button>
+
             <button type="button" (click)="closeResponseModal()" [disabled]="isSubmittingResponse"
-              class="flex-1 sm:flex-none bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50">
+              class="order-2 sm:order-none flex-1 sm:flex-none bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               {{ language === 'en' ? 'Cancel' : 'إلغاء' }}
             </button>
           </div>
         </form>
+
       </div>
     </div>
   </div>
