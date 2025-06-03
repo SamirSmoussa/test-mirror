@@ -249,9 +249,27 @@ export class DgaSingleNewsComponent {
   }
 
   setMetaTagsNewsApi(): void {
-    const truncateString = (value: string, limit: number = 60): string => {
+    const truncateWithId = (value: string, id: number | string, limit: number = 60): string => {
       if (!value) return '';
-      return value.length > limit ? value.substring(0, limit) + '...' : value;
+      const suffix = ` #${id}`;
+      const adjustedLimit = limit - suffix.length;
+      const clean = value.trim();
+
+      if (clean.length <= adjustedLimit) return clean + suffix;
+
+      const words = clean.split(' ');
+      let result = '';
+      for (let word of words) {
+        if ((result + ' ' + word).trim().length > adjustedLimit) break;
+        result = (result + ' ' + word).trim();
+      }
+
+      return result + suffix;
+    };
+
+    const truncateString = (value: string, limit: number = 160): string => {
+      if (!value) return '';
+      return value.length > limit ? value.substring(0, limit).trim() + '...' : value;
     };
 
     const stripHtmlTags = (html: string): string => {
@@ -259,135 +277,67 @@ export class DgaSingleNewsComponent {
       return html.replace(/<\/?[^>]+(>|$)/g, '');
     };
 
-    // Function to sanitize and encode URL properly
     const sanitizeImageUrl = (url: string): string => {
       if (!url) return '';
       try {
-        // Replace spaces with %20 and handle special characters properly
         const cleanUrl = url
-          .replace(/\s+/g, '%20')  // Replace all spaces with %20
-          .replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]/g, (match) => {
-            return encodeURIComponent(match);
-          });
+          .replace(/\s+/g, '%20')
+          .replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]/g, (match) => encodeURIComponent(match));
         return cleanUrl;
       } catch (error) {
         console.error('Error sanitizing image URL:', error);
-        return this.urlWithoutLang + 'assets/images/default_meta_image.png';
+        return this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
       }
     };
 
-    // Get the appropriate image URL based on language
     const seoImg = this.en === 'en'
       ? this.news?.newsEn?.mainImage?.fileUrl
       : this.news?.newsAr?.mainImage?.fileUrl;
 
-    // Use seoImg as the primary image source with fallback - seoImg is already absolute URL
     const imageUrl = seoImg
-      ? sanitizeImageUrl(seoImg)  // seoImg is already absolute URL from CDN
+      ? sanitizeImageUrl(seoImg)
       : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    // Generate clean title without HTML tags
-    let title = this.en === 'en'
-      ? 'SWA | ' + stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title)
-      : 'الهيئة السعودية للمياه | ' + stripHtmlTags(this.news?.newsAr?.title || '');
+    const rawTitle = this.en === 'en'
+      ? stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title)
+      : stripHtmlTags(this.news?.newsAr?.title || '');
 
-    title = truncateString(title, 60);
+    const id = this.news?.id || '0';
 
-    // Generate description from title with proper truncation for SEO
+    const title = truncateWithId(rawTitle, id, 60);
+
     const description = this.en === 'en'
-      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || ''), 160)
+      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title), 160)
       : truncateString(stripHtmlTags(this.news?.newsAr?.title || ''), 160);
 
-    // Generate keywords
     const keywords = this.en === 'en'
       ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news?.newsEn?.title || '')}`
       : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news?.newsAr?.title || '')}`;
 
-    // Debug logs
-    console.log('SEO Image:', seoImg);
-    console.log('Sanitized Image:', seoImg ? sanitizeImageUrl(seoImg) : 'No image');
-    console.log('Final Image URL:', imageUrl);
-    console.log('Title:', title);
-    console.log('Description:', description);
-
-    // Set page title
     this.titleService.setTitle(title);
 
-    // Update canonical URL
-    this.metaService.updateTag({
-      rel: 'canonical',
-      href: this.urlService.fullUrl,
-    });
+    // console.log('SEO Image:', seoImg);
+    // console.log('Sanitized Image:', imageUrl);
+    // console.log('Title:', title);
+    // console.log('Title:', title.length);
+    // console.log('Description:', description);
 
-    // Update basic meta tags
-    this.metaService.updateTag({
-      name: 'keywords',
-      content: keywords,
-    });
+    this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
+    this.metaService.updateTag({ name: 'keywords', content: keywords });
+    this.metaService.updateTag({ name: 'description', content: description });
 
-    this.metaService.updateTag({
-      name: 'description',
-      content: description
-    });
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({ property: 'og:image', content: imageUrl });
 
-    // Update Open Graph meta tags
-    this.metaService.updateTag({
-      property: 'og:type',
-      content: 'website'
-    });
-
-    this.metaService.updateTag({
-      property: 'og:url',
-      content: this.urlService.fullUrl,
-    });
-
-    this.metaService.updateTag({
-      property: 'og:title',
-      content: title
-    });
-
-    this.metaService.updateTag({
-      property: 'og:description',
-      content: description,
-    });
-
-    // Direct string usage for meta tags
-    this.metaService.updateTag({
-      property: 'og:image',
-      content: imageUrl
-    });
-
-    // Update Twitter Card meta tags
-    this.metaService.updateTag({
-      name: 'twitter:card',
-      content: 'summary_large_image',
-    });
-
-    this.metaService.updateTag({
-      name: 'twitter:url',
-      content: this.urlService.fullUrl,
-    });
-
-    this.metaService.updateTag({
-      name: 'twitter:title',
-      content: title
-    });
-
-    this.metaService.updateTag({
-      name: 'twitter:description',
-      content: description,
-    });
-
-    this.metaService.updateTag({
-      name: 'twitter:image',
-      content: imageUrl
-    });
-
-    // Optional: Clear body HTML on server-side rendering
-    // if (this.isServer) {
-    //   if (this.news?.newsEn) this.news.newsEn.bodyHtml = "";
-    //   if (this.news?.newsAr) this.news.newsAr.bodyHtml = "";
-    // }
+    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({ name: 'twitter:title', content: title });
+    this.metaService.updateTag({ name: 'twitter:description', content: description });
+    this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
   }
+
 }
 
