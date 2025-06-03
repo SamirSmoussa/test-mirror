@@ -30,7 +30,7 @@ export const environment = {
 
   //Reports Summarizing AI Tool - in /reports
   aiSummarizationActive: true,
-  LLMEngineEndpoint: 'http://localhost:4200/api/chat',
+  LLMEngineEndpoint: 'http://localhost:4200/proxy/api/chat',
 
   cdnUrl: 'https://swa-cdn.swa.gov.sa/'
 

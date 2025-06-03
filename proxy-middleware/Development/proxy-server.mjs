@@ -235,7 +235,7 @@ const run = async () => {
     res.json({ lang: req.cookies["lang2"] || "ar" });
   });
 
-  server.get("/api/search/generate-search-index/status", async (req, res) => {
+  server.get("/proxy/api/search/generate-search-index/status", async (req, res) => {
     if(!config.searchIndexing){
       res.send('Search indexing has been disabled!');
       return
@@ -272,7 +272,7 @@ const run = async () => {
 }
 });
 
-  server.get("/api/search/generate-search-index", async (req, res) => {
+  server.get("/proxy/api/search/generate-search-index", async (req, res) => {
     if (!environment || !SitemapCrawler) {
       res.status(500).send('Cannot Initiate search indexing due to missing configuration or dependencies');
       return;
@@ -359,9 +359,9 @@ const run = async () => {
     }
   });
 
-    //Tarasul Begines Here
 
-  server.post('/api/GetDocumentStatus', async (req, res) => {
+  //Tarasul Begins Here
+  server.post('/proxy/api/GetDocumentStatus', async (req, res) => {
     const thirdPartyUrl = environment.tarasulUrl;
     try {
       const response = await axios({
@@ -391,7 +391,7 @@ const run = async () => {
     }
   });
 
-  server.get('/api/GetExternalDepartmentList', async (req, res) => {
+  server.get('/proxy/api/GetExternalDepartmentList', async (req, res) => {
     const cabId=11601 //Incoming to SWA, 11602 - Outgoing from SWA and 11603- Within SWA
     const UserId= "U983318";
   
@@ -431,7 +431,7 @@ const run = async () => {
 
   ///CoopTraining controller starts - has to be segregated into a different file later
 //1.
-  server.get('/api/CooperativeTraining/GetLookupSector', async (req, res) => {
+  server.get('/proxy/api/CooperativeTraining/GetLookupSector', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -462,7 +462,7 @@ const run = async () => {
       }
     });
 //2.
-    server.get('/api/CooperativeTraining/GetLookupDepartment', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupDepartment', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -493,7 +493,7 @@ const run = async () => {
       }
     });
 //3.
-    server.get('/api/CooperativeTraining/GetLookupQualification', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupQualification', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -524,7 +524,7 @@ const run = async () => {
       }
     });
 //4.
-    server.get('/api/CooperativeTraining/GetLookupRequiredTrainingArea', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupRequiredTrainingArea', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -555,7 +555,7 @@ const run = async () => {
       }
     });
 //5.
-    server.get('/api/CooperativeTraining/GetLookupSpecialization', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupSpecialization', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -586,7 +586,7 @@ const run = async () => {
       }
     });
 //6.
-    server.get('/api/CooperativeTraining/GetLookupGender', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupGender', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -617,7 +617,7 @@ const run = async () => {
       }
     });
 //7.
-    server.get('/api/CooperativeTraining/GetLookupUniversity', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetLookupUniversity', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -648,7 +648,7 @@ const run = async () => {
       }
     });
 //8.
-    server.get('/api/CooperativeTraining/GetKsaCity', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetKsaCity', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -679,7 +679,7 @@ const run = async () => {
       }
     });
 //9.
-    server.get('/api/CooperativeTraining/GetGpaType', async (req, res) => {
+    server.get('/proxy/api/CooperativeTraining/GetGpaType', async (req, res) => {
       const thirdPartyUrl = environment.coopTrainingUrl;
       try {
         const response = await axios({
@@ -717,7 +717,7 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 } // Limit file size to 10MB
 });
 
-server.post('/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
+server.post('/proxy/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
   { name: 'AcademicRegistryAttachment', maxCount: 1 },
   { name: 'AcademicLetterAttachment', maxCount: 1 }
 ]), async (req, res) => {
@@ -776,16 +776,16 @@ server.post('/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
     console.error('Error forwarding request to SWA', error);
     
     if (error.response) {
-      res.status(error.response.status).send({
-        error: error.response.data || 'Error from third-party API'
-      });
+      console.error(error.response.data.errors);
+      res.status(error.response.status).json(error.response.data);
+      
     } else if (error.request) {
-      res.status(500).send({ 
+      res.status(500).json({ 
         error: 'No response from third-party API', 
         details: error.message 
       });
     } else {
-      res.status(500).send({ 
+      res.status(500).json({ 
         error: 'An unexpected error occurred', 
         details: error.message 
       });
@@ -795,12 +795,12 @@ server.post('/api/CooperativeTraining/SaveCooperativeTraining', upload.fields([
 
   //CoopTraining ends here
 
-  server.get("/api/get-reports", async (req, res) => { 
+  server.get("/proxy/api/get-reports", async (req, res) => { 
 
     console.log(await axios.get(`${environment.url}/en/api/server/get-reports`));
 });
 
-server.post("/api/chat", async (req, res) => {
+server.post("/proxy/api/chat", async (req, res) => {
   try {
     const { prompt, url, history } = req.body;
     
@@ -942,7 +942,7 @@ server.get('/lb/health', (req, res) => {
     '/generate-sitemap',
     '/sitemap-status',
     '/current-lang/',
-    '/api/',
+    '/proxy/api/',
     '/lb/health'
   ];
   const shouldSkip = skipPaths.some(path => req.path.startsWith(path));
