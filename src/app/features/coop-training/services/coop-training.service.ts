@@ -47,13 +47,13 @@ export class CoopTrainingService {
     if (environment.url === 'https://tst.swa.gov.sa') {
       console.log(environment.url)
 
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupSector`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupSector`);
   }
 
   //Get All Departments
@@ -63,14 +63,14 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupDepartment`, {
         headers: this.headers,
         params: params
       });
       return observable;
 
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupDepartment`);
   }
 
   //Get Qulaifications
@@ -79,13 +79,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupQualification`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupQualification`);
   }
 
   //Get Required Training area
@@ -94,13 +94,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupRequiredTrainingArea`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
   }
 
   //Get All Specialization
@@ -109,13 +109,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupSpecialization`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupSpecialization`);
   }
 
   //Get All Gender
@@ -124,13 +124,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupGender`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupGender`);
   }
 
   //Get All Universities
@@ -139,13 +139,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupUniversity`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetLookupUniversity`);
   }
 
   //Get All Cities
@@ -154,13 +154,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetKsaCity`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetKsaCity`);
   }
 
   //Get GPA Types
@@ -169,13 +169,13 @@ export class CoopTrainingService {
       .set('language', language.toString());
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`, {
+      const observable = this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetGpaType`, {
         headers: this.headers,
         params: params
       });
       return observable;
     }
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`);
+    return this.http.get<[]>(`${this.baseUrl}/proxy/api/CooperativeTraining/GetGpaType`);
   }
 
 
@@ -186,11 +186,11 @@ export class CoopTrainingService {
 
 
     if (environment.url === 'https://tst.swa.gov.sa') {
-      return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData, {
+      return this.http.post(`${this.baseUrl}/proxy/api/CooperativeTraining/SaveCooperativeTraining`, formData, {
         headers: this.headers
       });
     }
-    return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData);
+    return this.http.post(`${this.baseUrl}/proxy/api/CooperativeTraining/SaveCooperativeTraining`, formData);
 
 
   }

@@ -24,7 +24,7 @@ export const environment = {
 
   //Reports Summarizing AI Tool - in /reports
   aiSummarizationActive: true,
-  LLMEngineEndpoint: 'https://tst.swa.gov.sa/api/chat',
+  LLMEngineEndpoint: 'https://tst.swa.gov.sa/proxy/api/chat',
 
 
   cdnUrl: 'https://swacdn.atit.sa/'

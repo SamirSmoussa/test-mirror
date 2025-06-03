@@ -26,7 +26,7 @@ export class TarasulDocumentStatusService {
 
   tarasulGetDocumentStatus(requestBody: TarasulDocumentRequest): Observable<any> {
 
-    const endpoint = `${this.baseUrl}/api/GetDocumentStatus`;
+    const endpoint = `${this.baseUrl}/proxy/api/GetDocumentStatus`;
     if (environment.url === 'https://tst.swa.gov.sa') {
       const observable = this.http.post<TarasulDocumentResponse>(endpoint, requestBody, {
         headers: this.headers,
@@ -38,7 +38,7 @@ export class TarasulDocumentStatusService {
   }
 
   tarasulGetExternalDepartmentList(): Observable<any> {
-    const endpoint = `${this.baseUrl}/api/GetExternalDepartmentList`;
+    const endpoint = `${this.baseUrl}/proxy/api/GetExternalDepartmentList`;
 
     // Set response type to text to avoid automatic JSON parsing
     const options = {
