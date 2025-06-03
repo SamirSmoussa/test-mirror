@@ -138,7 +138,85 @@ export const menuItems: MenuItem[] = [
     url: '/services',
   },
 
-  {
+  ...(environment.staging ? [{
+    title: 'مركز المعلومات',
+    titleEn: 'Information Center',
+    url: '',
+    children: [
+      {
+        title: 'مركز المعلومات',
+        titleEn: 'Information Center',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'تقارير قطاع المياه',
+            titleEn: 'Water Sector Reports',
+            url: '/reports',
+          },
+          {
+            title: 'ابتكار تقنيات المياه والأبحاث',
+            titleEn: 'Water Technology Innovation and Research',
+            url: '/wtiira',
+          },
+        ],
+      },
+      {
+        title: 'البيانات المفتوحة',
+        titleEn: 'Open Data',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'لمحة عن البيانات المفتوحة',
+            titleEn: 'Overview of Open Data',
+            url: '/open-data-overview'
+          }, {
+            title: 'مكتبة البيانات المفتوحة',
+            titleEn: 'Open Data Library',
+            url: '/open-data-library',
+          },
+          {
+            title: 'سياسة البيانات المفتوحة',
+            titleEn: 'Open Data Policy',
+            url: '/open-data-policy',
+          },
+        ],
+      },
+      {
+        title: 'مشاركة البيانات',
+        titleEn: 'Data Sharing',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'طلب مشاركة البيانات',
+            titleEn: 'Request for Data Sharing',
+            url: '/open-data-request'
+          }
+
+        ],
+      }, {
+        title: 'حرية المعلومات',
+        titleEn: 'Freedom of Information',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'لمحة عن حرية المعلومات',
+            titleEn: 'Overview of Freedom of Information',
+            url: '/freedom-of-information-overview'
+          },
+          {
+            title: 'طلب بيانات عامة',
+            titleEn: 'Public Data Request',
+            url: '/public-data-request'
+          }
+        ],
+      }
+
+    ],
+  },] : [{
     title: 'مركز المعلومات',
     titleEn: 'Information Center',
     url: '',
@@ -180,7 +258,11 @@ export const menuItems: MenuItem[] = [
         ],
       },
     ],
-  },
+  },])
+
+  ,
+
+
 
   {
     title: 'منظومة قطاع المياه',

@@ -1,0 +1,43 @@
+<!-- header -->
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="true">
+
+
+  <!-- Main -->
+  <div class="px-4  lg:py-10">
+    <div class="flex flex-col gap-10 " data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+
+      <!-- content -->
+      <div class="mb-8" *ngFor="let policy of policies">
+        <div class="flex flex-row items-center mb-7">
+          <h2
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+            {{ en === "ar" ? policy.titlear : policy.titleen }}
+          </h2>
+        </div>
+        <div class="text-base" [innerHTML]="en === 'ar' ? policy.contentar : policy.contenten"></div>
+
+
+      </div>
+      <div>
+        <p class="dga-base text-[var(--dga-black-text-color)]">
+          {{
+          en === "ar"
+          ? "سياسة البيانات المفتوحة مستمدة من سياسات حوكمة البيانات الوطنية الصادر عن الهيئة السعودية للبيانات والذكاء
+          الاصطناعي. لمزيد من التفاصيل حول المبادئ الرئيسية والقواعد العامة للبيانات المفتوحة والمبادئ الرئيسية والقواعد
+          العامة لحرية المعلومات "
+          : "The Open Data Policy is derived from the National Data Governance Policies issued by the Saudi Data and
+          Artificial Intelligence Authority (SDAIA). For more details about the key principles and general rules of open
+          data and freedom of information,"
+          }}
+          <a href="https://www.mof.gov.sa/Documents/PoliciesAr.pdf" target="_blank" rel="noopener" class="link-DGA">
+            {{ en === "ar" ? "اضغط هنا" : "Click here" }}
+          </a>
+        </p>
+
+
+      </div>
+
+    </div>
+  </div>
+</app-dga-page-container>

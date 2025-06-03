@@ -929,7 +929,30 @@ server.get('/lb/health', (req, res) => {
 
   // Use a middleware to determine the default language based on the cookie
   server.use((req, res, next) => {
-    let lang = req.cookies["lang2"];
+
+
+  //This below logic is to redirect the url which are not having /ar/ or /en/ Rather than internally routing them
+  //Internally routing used to work well but it wasn't working for accessing SSR content (which was affecting how the crawlers were crawling)
+  if (req.path.startsWith('/en/') || req.path.startsWith('/ar/')) {
+    return next();
+  }
+  const skipPaths = [
+    '/robots.txt',
+    '/sitemap.xml',
+    '/generate-sitemap',
+    '/sitemap-status',
+    '/current-lang/',
+    '/api/',
+    '/lb/health'
+  ];
+  const shouldSkip = skipPaths.some(path => req.path.startsWith(path));
+  if (shouldSkip) {
+    return next();
+  }
+
+  //Old Code
+  let lang = req.cookies["lang2"];
+  
     if (!lang) {
       res.cookie("lang2", "ar", {
         maxAge: 900000,
@@ -939,10 +962,21 @@ server.get('/lb/health', (req, res) => {
       });
       lang = "ar";
     }
-    if (lang === "en") {
-      return appEn(req, res, next);
-    }
-    return appAr(req, res, next);
+
+//new code
+  const redirectUrl = `/${lang}${req.path}`;
+  const queryString = req.originalUrl.includes('?') 
+    ? req.originalUrl.substring(req.originalUrl.indexOf('?')) 
+    : '';
+
+    //old code
+    // if (lang === "en") {
+    //   return appEn(req, res, next);
+    // }
+    // return appAr(req, res, next);
+
+//new code
+  return res.redirect(302, redirectUrl + queryString);
   });
 
   // Error-handling middleware
