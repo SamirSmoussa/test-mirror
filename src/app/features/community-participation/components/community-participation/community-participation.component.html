@@ -1,0 +1,232 @@
+<app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <section id="about-us" class="bg-white overflow-hidden py-8">
+    <div>
+      <div class="flex flex-col gap-6">
+        <!-- العنوان -->
+        <h1
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+          {{ en === "en" ? "Community Participation" : "المشاركة المجتمعية" }}
+        </h1>
+
+        <!-- الوصف -->
+        <p class="dga-text-title-desc text-[var(--dga-black-text-color)] md:w-[70%]">
+          {{ description[en] }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bg-white overflow-hidden py-8">
+    <div class="flex flex-col gap-6">
+      <!-- العنوان -->
+      <h1
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{
+        en === "en"
+        ? "Participation Policy"
+        : "سياسة المشاركة"
+        }}
+      </h1>
+
+      <!-- الوصف -->
+      <p class="dga-text-title-desc text-[var(--dga-black-text-color)] md:w-[70%] leading-relaxed whitespace-pre-line">
+        {{
+        en === "en"
+        ? "Community participation is a key pillar in empowering individuals to actively contribute to service
+        development and support the path of sustainable development in the Kingdom. Through its various channels, this
+        participation allows for the constructive transmission of opinions and suggestions to decision-making
+        entities, enhancing transparency and reflecting the aspirations of beneficiaries.\n\nIn this context, the
+        Saudi Water Authority is committed to receiving, analyzing, and reviewing such contributions in accordance
+        with applicable laws and regulations. The Authority reserves the right to withhold or delete any content that
+        contradicts its policies or violates the laws in force in the Kingdom of Saudi Arabia."
+        : "تُعد المشاركة المجتمعية عنصرًا محوريًا في تمكين الأفراد من الإسهام الفاعل في تطوير الخدمات وتعزيز مسيرة
+        التنمية المستدامة في المملكة. ومن خلال قنواتها المتنوعة، تتيح هذه المشاركة نقل الآراء والمقترحات البنّاءة إلى
+        الجهات المعنية بصنع القرار، بما يعزز الشفافية ويعكس تطلعات المستفيدين.\n\nوفي هذا السياق، تلتزم الهيئة
+        السعودية للمياه باستقبال هذه المشاركات، وتحليلها ومراجعتها، بما يتوافق مع الأنظمة والتشريعات المعمول بها. كما
+        تحتفظ الهيئة بحقها في عدم نشر أو حذف أي محتوى قد يتعارض مع سياساتها أو يخالف القوانين السارية في المملكة
+        العربية السعودية."
+        }}
+      </p>
+    </div>
+  </section>
+
+
+  <section class="bg-white overflow-hidden py-8">
+    <div class="flex flex-col gap-6">
+      <!-- العنوان -->
+      <h1
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+        {{
+        en === 'en'
+        ? 'Participation Terms and Conditions'
+        : 'شروط وضوابط المشاركة'
+        }}
+      </h1>
+
+      <!-- القائمة -->
+      <div>
+        <ul
+          class="list-disc ps-6 space-y-3 dga-text-title-desc text-[var(--dga-black-text-color)] leading-relaxed md:w-[70%]">
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Compliance with Laws and Regulations:'
+              : 'الامتثال للأنظمة والتشريعات:' }}
+            </span>
+            <br>
+            {{ en === 'en'
+            ? ' All contributions must comply with the applicable laws and regulations in the Kingdom of Saudi Arabia.'
+            : ' يجب أن تلتزم جميع المشاركات بالقوانين والأنظمة المعمول بها في المملكة العربية السعودية.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Clarity and Seriousness:'
+              : 'وضوح الطرح وجديته:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' Submissions should be written clearly and objectively, using concise yet comprehensive language without
+            compromising the content.'
+            : ' ينبغي تقديم المشاركات بلغة واضحة، وبأسلوب جاد وموضوعي، مع مراعاة الإيجاز دون الإخلال بالمضمون.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Use of Official Channels:'
+              : 'استخدام القنوات الرسمية:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' Contributions must be submitted exclusively through the official channels authorized by the Saudi Water
+            Authority.'
+            : ' يُشترط استخدام قنوات المشاركة المعتمدة والموثقة من قبل الهيئة السعودية للمياه فقط.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Data and Privacy Protection:'
+              : 'حماية البيانات والخصوصية:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' It is prohibited to share or publish sensitive information or data that conflicts with data protection
+            policies or cybersecurity regulations.'
+            : ' يمنع مشاركة أو نشر أي معلومات أو بيانات حساسة تتعارض مع سياسة حماية البيانات الشخصية أو ضوابط الأمن
+            السيبراني.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Responsible Use of Systems:'
+              : 'استخدام المسؤول للأنظمة:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' Participants must use the Authority’s systems ethically and responsibly, avoiding any behavior that may
+            impact performance or service continuity.'
+            : ' يُلزم المشاركون باستخدام أنظمة الهيئة بطريقة أخلاقية ومسؤولة، مع الامتناع عن أي تصرف قد يشكل عبئاً على
+            البنية التحتية أو يؤثر سلباً في أدائها واستمرارية خدماتها.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Respectful Expression:'
+              : 'الاحترام في التعبير:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' Avoid using offensive, unethical, or unrelated language.'
+            : ' يجب تجنب استخدام أي عبارات مسيئة، غير أخلاقية، أو خارجة عن نطاق الموضوع محل النقاش.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Information Accuracy:'
+              : 'التحقق من صحة المعلومات:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' It is prohibited to share false or misleading information that may cause harm or threats to others.'
+            : ' يُمنع نشر أو تداول معلومات مغلوطة أو مضللة، خصوصاً تلك التي قد تُسبب تهديداً أو ضرراً للآخرين.' }}
+          </li>
+
+          <li>
+            <span class="font-bold">
+              {{ en === 'en'
+              ? 'Intellectual Property Rights:'
+              : 'احترام حقوق الملكية الفكرية:' }}
+            </span>
+            <br>
+
+            {{ en === 'en'
+            ? ' Sharing content that infringes copyrights or trademarks without permission is prohibited.'
+            : ' يُحظر مشاركة أي محتوى ينتهك حقوق النشر، أو العلامات التجارية دون إذن صريح.' }}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h1
+      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-6">
+      {{
+      en === 'en'
+      ? 'Share with us'
+      : 'شارك معنا'
+      }}
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+      <div *ngFor="let item of chanal"
+        class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2  border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
+
+        <div class="w-8 h-8 p-4 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+          <i [ngClass]="item.icon" class="fa text-[var(--dga-green-text-color)] text-[16px]"></i>
+        </div>
+
+        <!-- content -->
+        <div class="text-[var(--dga-black-text-color)]  " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+          <h1 class="text-md font-bold">
+            {{item.title[en]}}
+          </h1>
+        </div>
+
+        <a *ngIf="item.inside === true" [routerLink]="item.link">
+          <app-dga-button [title]="en === 'en' ? 'Visit' : 'زيارة'"
+            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+        </a>
+
+        <a *ngIf="item.inside === false" [href]="item.link" target="_blank">
+          <app-dga-button [title]="en === 'en' ? 'Visit' : 'زيارة'"
+            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+</app-dga-page-container>
