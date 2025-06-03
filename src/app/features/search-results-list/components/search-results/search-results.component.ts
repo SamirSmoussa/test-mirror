@@ -66,7 +66,7 @@ export class SearchResultsComponent implements AfterViewInit {
     // }
   ];
 
-  showLogo = true;
+  showLogo = false;
 
   searchQuery: string = '';
 
