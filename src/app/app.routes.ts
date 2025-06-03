@@ -72,6 +72,7 @@ import { OpenDataPolicyComponent } from './features/new-open-data/components/ope
 import { OpenDataRequestComponent } from './features/new-open-data/components/open-data-request/open-data-request.component';
 import { OpenDataLibraryComponent } from './features/new-open-data/components/open-data-library/open-data-library.component';
 import { FreedomOfInformationOverviewComponent } from './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component';
+import { PublicDataRequestComponent } from './features/public-data/components/public-data-request/public-data-request.component';
 
 
 export const routes: Routes = [
@@ -364,6 +365,10 @@ export const routes: Routes = [
   {
     path: 'freedom-of-information-overview',
     component: FreedomOfInformationOverviewComponent,
+  },
+  {
+    path: 'public-data-request',
+    component: PublicDataRequestComponent,
   },
 
   // archive routes

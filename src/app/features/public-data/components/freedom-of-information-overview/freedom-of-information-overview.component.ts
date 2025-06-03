@@ -37,7 +37,6 @@ export class FreedomOfInformationOverviewComponent {
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
       title: { en: 'Information Center', ar: ' مركز المعلومات' },
-      link: { path: '' },
     },
   ];
   pageName: ILocalizedItem = {

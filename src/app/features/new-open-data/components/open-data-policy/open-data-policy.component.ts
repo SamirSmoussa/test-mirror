@@ -22,7 +22,6 @@ export class OpenDataPolicyComponent {
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
       title: { en: 'Information Center', ar: ' مركز المعلومات' },
-      link: { path: '' },
     },
   ];
   pageName: ILocalizedItem = { en: 'Open Data Polic', ar: 'سياسة البيانات المفتوحة' };

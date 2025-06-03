@@ -64,7 +64,6 @@ export class OpenDataRequestComponent {
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
       title: { en: 'Information Center', ar: ' مركز المعلومات' },
-      link: { path: '' },
     },
   ];
 

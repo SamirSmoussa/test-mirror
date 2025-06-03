@@ -58,7 +58,6 @@ export class OpenDataLibraryComponent {
   isBodyOverlapped: boolean = true;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    // { title: { en: 'About the Authority', ar: 'هيئـة المياه' } },
     { title: { en: 'Information Center', ar: 'مركز المعلومات' } },
   ];
 
