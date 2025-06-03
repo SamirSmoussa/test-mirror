@@ -286,7 +286,7 @@ export class DgaSingleNewsComponent {
         return cleanUrl;
       } catch (error) {
         console.error('Error sanitizing image URL:', error);
-        return this.urlWithoutLang + 'assets/images/default_meta_image.png';
+        return this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
       }
     };
 
@@ -304,9 +304,7 @@ export class DgaSingleNewsComponent {
 
     const id = this.news?.id || '0';
 
-    const title = this.en === 'en'
-      ? 'SWA | ' + truncateWithId(rawTitle, id, 60)
-      : 'الهيئة السعودية للمياه | ' + truncateWithId(rawTitle, id, 60);
+    const title = truncateWithId(rawTitle, id, 60);
 
     const description = this.en === 'en'
       ? truncateString(stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title), 160)
@@ -318,26 +316,22 @@ export class DgaSingleNewsComponent {
 
     this.titleService.setTitle(title);
 
-    // Debug logs
-    console.log('SEO Image:', seoImg);
-    console.log('Sanitized Image:', seoImg ? sanitizeImageUrl(seoImg) : 'No image');
-    console.log('Final Image URL:', imageUrl);
-    console.log('Title:', title);
-    console.log('Description:', description);
-
+    // console.log('SEO Image:', seoImg);
+    // console.log('Sanitized Image:', imageUrl);
+    // console.log('Title:', title);
+    // console.log('Title:', title.length);
+    // console.log('Description:', description);
 
     this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'keywords', content: keywords });
     this.metaService.updateTag({ name: 'description', content: description });
 
-    // Open Graph
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
     this.metaService.updateTag({ property: 'og:title', content: title });
     this.metaService.updateTag({ property: 'og:description', content: description });
     this.metaService.updateTag({ property: 'og:image', content: imageUrl });
 
-    // Twitter Card
     this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'twitter:title', content: title });
