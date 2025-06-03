@@ -168,17 +168,53 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: [
           {
-            title: 'تصفح البيانات المفتوحة',
-            titleEn: 'Browse Open Data',
-            url: '/open-data',
+            title: 'لمحة عن البيانات المفتوحة',
+            titleEn: 'Overview of Open Data',
+            url: '/open-data-overview'
+          }, {
+            title: 'مكتبة البيانات المفتوحة',
+            titleEn: 'Open Data Library',
+            url: '/open-data-library',
           },
           {
-            title: 'طلب البيانات المفتوحة',
-            titleEn: 'Request Open Data',
-            url: '/request-open-data',
+            title: 'سياسة البيانات المفتوحة',
+            titleEn: 'Open Data Policy',
+            url: '/open-data-policy',
           },
         ],
       },
+      {
+        title: 'مشاركة البيانات',
+        titleEn: 'Data Sharing',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'طلب مشاركة البيانات',
+            titleEn: 'Open Data Request',
+            url: '/open-data-request'
+          }
+
+        ],
+      }, {
+        title: 'حرية المعلومات',
+        titleEn: 'Freedom of Information',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'لمحة عن حرية المعلومات',
+            titleEn: 'Overview of Freedom of Information',
+            url: '/freedom-of-information-overview'
+          },
+          {
+            title: 'طلب بيانات عامة',
+            titleEn: 'Public Data Request',
+            url: '/public-data-request'
+          }
+        ],
+      }
+
     ],
   },
 

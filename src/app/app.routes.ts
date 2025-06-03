@@ -67,6 +67,12 @@ import { WaterIncidentReportAiComponent } from './features/water-incident-report
 import { ElmComplaintEscalationComponent } from './features/elm-complaint-escalation/elm-complaint-escalation.component';
 import { ElmComplaintInquiryComponent } from './features/elm-complaint-inquiry/elm-complaint-inquiry.component';
 import { ElmDgaVisitPresidentComponentComponent } from './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component';
+import { OpenDataOverviewComponent } from './features/new-open-data/components/open-data-overview/open-data-overview.component';
+import { OpenDataPolicyComponent } from './features/new-open-data/components/open-data-policy/open-data-policy.component';
+import { OpenDataRequestComponent } from './features/new-open-data/components/open-data-request/open-data-request.component';
+import { OpenDataLibraryComponent } from './features/new-open-data/components/open-data-library/open-data-library.component';
+import { FreedomOfInformationOverviewComponent } from './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component';
+import { PublicDataRequestComponent } from './features/public-data/components/public-data-request/public-data-request.component';
 
 
 export const routes: Routes = [
@@ -337,6 +343,32 @@ export const routes: Routes = [
   {
     path: 'request-service/request-non-networked-water-license',
     component: LicenseServiceRequestComponent,
+  },
+
+  // new open data
+  {
+    path: 'open-data-overview',
+    component: OpenDataOverviewComponent,
+  },
+  {
+    path: 'open-data-policy',
+    component: OpenDataPolicyComponent,
+  }, {
+    path: 'open-data-request',
+    component: OpenDataRequestComponent,
+  }, {
+    path: 'open-data-library',
+    component: OpenDataLibraryComponent,
+  },
+
+  // public data
+  {
+    path: 'freedom-of-information-overview',
+    component: FreedomOfInformationOverviewComponent,
+  },
+  {
+    path: 'public-data-request',
+    component: PublicDataRequestComponent,
   },
 
   // archive routes

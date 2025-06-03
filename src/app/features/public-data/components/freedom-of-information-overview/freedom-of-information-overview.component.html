@@ -1,0 +1,252 @@
+<app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <div class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+    <div>
+      <div class="mx-auto relative flex flex-col-reverse xl:flex-row gap-8 lg:gap-12 xl:gap-16">
+
+
+
+        <div class="relative xl:w-3/6 order-2 xl:order-1" data-aos="fade-up" data-aos-duration="500"
+          data-aos-easing="ease-in-out">
+          <div class="w-full h-[360px] overflow-hidden rounded-xl shadow-lg">
+            <img src="/assets/images/freedom-of-information-overview.webp"
+              class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+              alt="Saudi Water Authority Open Data Platform Overview" loading="lazy" />
+          </div>
+        </div>
+
+
+        <div class="content-center xl:w-3/6 order-1 xl:order-2">
+          <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+            {{ pageName[en]}}
+          </h3>
+          <app-content>
+            <p class="dga-text-title-desc">
+              {{
+              description[language]
+              }}
+            </p>
+
+            <app-dga-button [routerLink]="'/public-data-request'"
+              [title]="en === 'en' ? 'Open Data Request' : 'طلب بيانات عامة'" [color]="
+              'bg-[var(--dga-primary-btn-color)] mt-2 hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+            " type="button">
+            </app-dga-button>
+
+          </app-content>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-20">
+    <div class="flex flex-col gap-10">
+      <div class="flex flex-col md:gap-[18px] gap-3">
+        <div class="flex gap-2 items-center">
+
+          <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{
+            en == "en"
+            ? ""
+            : "المبادئ الأساسية لحرية المعلومات"
+            }}
+          </h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:gap-y-10 lg:gap-x-6 gap-5">
+
+        <ng-container *ngFor="let pillar of investmentData; let i = index">
+
+          <app-dga-card-info [desc]="true" [data]="pillar"></app-dga-card-info>
+
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="mt-20">
+
+    <!-- Main Title -->
+    <div class="mb-12">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-8 ps-4 border-[var(--dga-green-text-color)]">
+        {{ en === 'en' ? 'General Data Request Process' : 'عملية طلب بيانات عامة' }}
+      </h2>
+      <p class="text-base text-gray-600 leading-8">
+        {{ en === 'en'
+        ? 'The general data request process follows a structured workflow to handle requests efficiently and
+        transparently according to best practices.'
+        : 'تتم عملية طلب بيانات عامة بعدة مراحل منتظمة تتضمن التعامل مع الطلبات بكفاءة وشفافية وفق أفضل الممارسات
+        المعتمدة.' }}
+      </p>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="mb-12">
+      <h2 class="text-xl font-bold text-gray-800 text-start mb-6">
+        {{ en === 'en' ? '1. Fill the General Data Request Form' : '1. تعبئة نموذج طلب بيانات عامة' }}
+      </h2>
+      <p class="text-gray-700 leading-8 text-start">
+        {{ en === 'en'
+        ? 'Fill in the request form with the required information, ensuring all fields related to the requester are
+        completed, then submit the request.'
+        : 'قم بتعبئة النموذج بالمعلومات المطلوبة وتأكد من إدخال جميع البيانات والمعلومات المتعلقة بالطالب، ثم أرسل
+        الطلب.' }}
+      </p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="mb-12">
+      <h2 class="text-xl font-bold text-gray-800 text-start mb-6">
+        {{ en === 'en' ? '2. Review by the Data Management Office' : '2. استلام الطلب من قبل مكتب إدارة البيانات' }}
+      </h2>
+      <p class="text-gray-700 leading-8 text-start mb-6">
+        {{ en === 'en'
+        ? 'The Data Management Office will review the request within a specified period (30 days) and take one of the
+        following decisions:'
+        : 'يقوم مكتب إدارة البيانات، خلال فترة زمنية محددة (30 يوماً)، باستلام طلب الاطلاع أو الحصول على المعلومات
+        العامة، ثم اتخاذ أحد القرارات التالية:' }}
+      </p>
+
+      <!-- Approval -->
+      <div class="mb-8">
+        <h3 class="text-lg font-bold border-s-[6px] ps-1 border-[var(--dga-green-text-color)] text-start mb-4">
+          {{ en === 'en' ? 'Approval' : 'الموافقة' }}
+        </h3>
+        <p class="text-gray-700 leading-8 text-start">
+          {{ en === 'en'
+          ? 'The request is approved and access to information is granted fully or partially. The requester is notified
+          electronically or in writing, and information is made available within 10 working days after payment.'
+          : 'الحصول على الموافقة على طلب الإتاحة والوصول إلى المعلومات والحصول عليها كلياً أو جزئياً، ويُشعر الفرد خطياً
+          أو إلكترونياً بالرسوم المطبقة، وإتاحة هذه المعلومات للفرد خلال فترة زمنية لا تتجاوز (10) أيام عمل من تاريخ
+          استلام الرسوم.' }}
+        </p>
+      </div>
+
+      <!-- Rejection -->
+      <div class="mb-8">
+        <h3 class="text-lg font-bold border-s-[6px] ps-1 border-[#B42318] text-start mb-4">
+          {{ en === 'en' ? 'Rejection' : 'الرفض' }}
+        </h3>
+        <p class="text-gray-700 leading-8 text-start mb-4">
+          {{ en === 'en'
+          ? 'The request is rejected, and the requester is notified electronically or in writing within 10 working days,
+          including the following information:'
+          : 'رفض طلب الإتاحة، ويُشعر مقدم الطلب بالرفض خطياً أو إلكترونياً خلال فترة زمنية لا تتجاوز (10) أيام عمل من
+          تاريخ اتخاذ القرار، وسيشتمل الإشعار المعلومات التالية:' }}
+        </p>
+        <ul class="pr-4 space-y-3 list-disc list-inside">
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Clarification whether the rejection is full or partial.'
+            : 'تحديد ما إذا كان رفض الطلب كلياً أو جزئياً.' }}</li>
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Reasons for rejection, if applicable.' : 'أسباب الرفض إن
+            أمكن ذلك.' }}</li>
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Right to appeal and how to exercise this right.' : 'الحق
+            في التظلم على هذا الرفض وكيفية ممارسة هذا الحق.' }}</li>
+        </ul>
+      </div>
+
+      <!-- Extension -->
+      <div class="mb-8">
+        <h3 class="text-lg font-bold border-s-[6px] ps-1 border-[#DBA102] text-start mb-4">
+          {{ en === 'en' ? 'Extension' : 'التمديد' }}
+        </h3>
+        <p class="text-gray-700 leading-8 text-start mb-4">
+          {{ en === 'en'
+          ? 'If the request cannot be fulfilled within the specified time, an extension is issued including the
+          following:'
+          : 'حيث يتم تمديد طلب الإتاحة في حال عدم إمكانية معالجة طلب الوصول إلى المعلومات أو الحصول عليها في الوقت
+          المحدد، وسيتم إشعار مقدم الطلب بتمديد الفترة التي سيتم تحديدها، وتزويد الفرد بالمعلومات التالية:' }}
+        </p>
+        <ul class="pr-4 space-y-3 list-disc list-inside">
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Notification of the new expected completion date.' :
+            'إشعار التمديد والتاريخ المتوقع فيه إكمال الطلب.' }}</li>
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Reasons for the delay.' : 'أسباب التأخير.' }}</li>
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Right to appeal and how to exercise this right.' : 'الحق
+            في التظلم على هذا التمديد وكيفية ممارسة هذا الحق.' }}</li>
+        </ul>
+      </div>
+
+      <!-- Availability -->
+      <div class="mb-8">
+        <h3 class="text-lg font-bold border-s-[6px] ps-1 border-[#175CD3] text-start mb-4">
+          {{ en === 'en' ? 'Availability' : 'الإتاحة' }}
+        </h3>
+        <p class="text-gray-700 leading-8 text-start mb-4">
+          {{ en === 'en'
+          ? 'The requester is informed that the data is already available on the authority\'s website or falls outside
+          its jurisdiction. The notification includes:'
+          : 'إشعار مقدم الطلب خطياً أو إلكترونياً بأن المعلومات المطلوبة متاحة على موقع الهيئة، أو ليست ضمن اختصاصها،
+          حيث سيتضمن الإشعار المعلومات التالية:' }}
+        </p>
+        <ul class="pr-4 space-y-3 list-disc list-inside">
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Clarification of the website or lack of jurisdiction.' :
+            'نوع الإشعار على سبيل المثال، البيانات المطلوبة متاحة على موقع الهيئة أو ليست ضمن اختصاصها.' }}</li>
+          <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Right to appeal and how to exercise this right.' : 'الحق
+            في التظلم على هذا الإشعار وكيفية ممارسة هذا الحق.' }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="mb-12">
+      <h2 class="text-xl font-bold text-gray-800 text-start mb-6">
+        {{ en === 'en' ? '3. Response Waiting Mechanism' : '3. آلية انتظار الرد' }}
+      </h2>
+      <p class="text-gray-700 leading-8 text-start mb-6">
+        {{ en === 'en'
+        ? 'If the request is accepted, it will be reviewed to assess the possibility of providing the requested
+        information through:'
+        : 'في حال اعتماد الطلب، ستتم مراجعته ودراسة إمكانية توفير المعلومات المطلوبة مقدم الطلب من خلال:' }}
+      </p>
+      <ul class="pr-4 space-y-3 list-disc list-inside">
+        <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Verification of the identity of individuals before
+          granting access to the information.' : 'التحقق من هوية الأفراد قبل منحهم حق الاطلاع على المعلومات أو الحصول
+          عليها.' }}</li>
+        <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Verification of the legitimacy of the purpose of the
+          request.' : 'التحقق من مشروعية الغرض من طلب إتاحة البيانات.' }}</li>
+        <li class="text-gray-700 leading-7">{{ en === 'en' ? 'Verification of data classification based on the
+          classification policy.' : 'التحقق من تصنيف البيانات المطلوبة حسب سياسة التصنيف.' }}</li>
+      </ul>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="mb-12">
+      <h2 class="text-xl font-bold text-gray-800 text-start mb-6">
+        {{ en === 'en' ? '4. Response Review Mechanism' : '4. آلية مراجعة الرد' }}
+      </h2>
+      <p class="text-gray-700 leading-8 text-start">
+        {{ en === 'en'
+        ? 'The request is forwarded to relevant agencies/departments based on the type of request to ensure consistency
+        with the submitted data.'
+        : 'يتم إرسال طلب الاطلاع أو الحصول على المعلومات العامة إلى الوكالات/ الإدارات الفنية حسب نوع الطلب، للمراجعة
+        والتحقق من مواءمة الطلب مع البيانات المقدمة.' }}
+      </p>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-800 text-start mb-6">
+        {{ en === 'en' ? '5. Appeal Mechanism' : '5. آلية الاستئناف' }}
+      </h2>
+      <p class="text-gray-700 leading-8 text-start">
+        {{ en === 'en'
+        ? 'If the individual wishes to appeal a rejection or extension, they can submit a written or electronic notice
+        of appeal to the Data Management Office at the authority via email at'
+        : 'عند رغبة الفرد في التظلم على رفض الطلب أو التمديد، يمكنه تقديم إشعار خطي أو إلكتروني بالتظلم إلى مكتب إدارة
+        البيانات في الهيئة على البريد الإلكتروني' }}
+        <a href="mailto:DMO@SWA.GOV.SA" class="link-DGA underline">{{ 'DMO@SWA.GOV.SA ' }}</a>
+        {{ en === 'en'
+        ? 'within a period not exceeding 10 business days from the date of receiving the decision.'
+        : 'خلال فترة زمنية لا تتجاوز (10) أيام عمل من استلامه قرار الرفض.' }}
+      </p>
+    </div>
+
+  </div>
+
+
+</app-dga-page-container>
