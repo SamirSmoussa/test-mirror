@@ -12,6 +12,9 @@ import { UrlService } from "../../../../core/services/url.service";
 import { NewsItem, NewsService } from "../../../news/services/news.service";
 import { SearchEngineService, SearchResult } from "../../services/search-engine.service";
 import { SearchDataService } from "../../services/search-data.service";
+import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { IPreviousRoutes } from "../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface";
+import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 
 type Translator = {
   [key: string]: string;
@@ -22,7 +25,9 @@ type Translator = {
   selector: 'app-search-results',
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss'],
-  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent],
+  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent, DgaPageContainerComponent],
+
+
 })
 export class SearchResultsComponent implements AfterViewInit {
   @ViewChild('searchInput') searchInput!: ElementRef;
@@ -30,6 +35,13 @@ export class SearchResultsComponent implements AfterViewInit {
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+  ];
+  pageName: ILocalizedItem = {
+    en: ' Search Results',
+    ar: 'نتائج البحث',
+  };
   apiResult!: NewsItem[];
   searchText!: string;
   searchResults: SearchResult[] = [
