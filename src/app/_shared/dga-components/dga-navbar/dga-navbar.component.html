@@ -144,7 +144,7 @@
 
           <ng-container *ngFor="let item of menuItems; let i = index">
             <button type="button" appDropdowndga class="relative cursor-pointer h-full" (click)="closeOverlay()"
-              [attr.data-dropdown-type]="i === 0 ? 'mega' : null">
+              [attr.data-dropdown-type]="i === 0 || i === 2 ? 'mega' : null">
               <div *ngIf="item.url == ''"
                 class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] cursor-pointer  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
                 [ngClass]="isActiveMenuItem(item)
@@ -187,17 +187,17 @@
               <div *ngIf="item.children"
                 class="dropdown-menu hidden absolute  bg-white shadow-nav-dropdown-md py-2 rounded-md z-50 min-w-[150px] text-start "
                 [ngClass]="{
-                  'start-0 transform ltr:-translate-x-[150px] rtl:translate-x-[150px] rtl:w-[1100px] ltr:w-[1100px]':
-                    i === 0,
-                  'left-1/2 transform -translate-x-1/2 min-w-[300px] ': i !== 0
-                }">
+  'start-0 transform ltr:-translate-x-[150px] rtl:translate-x-[150px] rtl:w-[1100px] ltr:w-[1100px]':
+    i === 0 || i === 2,
+  'left-1/2 transform -translate-x-1/2 min-w-[300px]':
+    i !== 0 && i !== 2,
+}">
                 <div [ngClass]="{
                     grid: true,
-                    'grid-cols-4 ': i === 0,
+                    'grid-cols-4 ': i === 0 || i === 2,
                     'grid-cols-2': i !== 0 && i !== 3 && i !== 4 && i !== 5,
                     'gap-24': i === 0,
                     'gap-16': i === 1,
-                    'w-[550px] gap-8': i === 2,
                     'grid-cols-1': i === 3 || i === 4 || i === 5,
                     'py-4 px-4': true,
                     'text-start text-base font-semibold text-[var(--dga-black-text-color )] px-2': true

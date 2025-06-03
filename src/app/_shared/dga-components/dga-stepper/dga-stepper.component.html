@@ -1,0 +1,58 @@
+<!-- ✅ جوال: كارت ملخص -->
+<div class=" md:hidden bg-gray-50 rounded-2xl p-4 w-full flex items-center justify-start gap-4">
+
+  <!-- دائرة التقدم -->
+  <div class="relative w-16 h-16">
+    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" stroke="#e5e7eb" stroke-width="8" fill="none" />
+      <circle cx="50" cy="50" r="45" [attr.stroke-dasharray]="283" [attr.stroke-dashoffset]="calcOffset()"
+        stroke="#1b8354" stroke-width="8" stroke-linecap="round" fill="none" />
+    </svg>
+    <div class="absolute inset-0 flex items-center justify-center text-[13px] font-bold text-gray-700">
+      {{ currentStep }} - {{ steps.length }}
+    </div>
+  </div>
+  <!-- النصوص -->
+  <div class="text-start">
+    <div class="text-md font-bold text-gray-800">{{ steps[currentStep - 1]?.title }}</div>
+    <div class="text-md text-gray-600">{{ steps[currentStep - 1]?.subtitle }}</div>
+  </div>
+
+
+</div>
+
+<!-- ✅ لابتوب: Stepper عمودي -->
+<div class="hidden md:block bg-gray-50 rounded-xl p-4 md:p-6 w-full" @stepAnimation>
+  <div class="relative flex flex-col gap-6 md:gap-10">
+    <ng-container *ngFor="let step of steps; let i = index">
+      <div class="step-item flex items-start gap-3 md:gap-4 relative">
+
+        <!-- الخط بين الدوائر -->
+        <div *ngIf="i < steps.length - 1"
+          class="absolute start-[10px] md:start-[13px] top-[28px] h-[45px] md:h-[45px] w-0.5 z-0" [@lineGrow] [ngClass]="{
+            'bg-[#1b8354]': currentStep > i + 1,
+            'bg-gray-300': currentStep <= i + 1
+          }">
+        </div>
+
+        <!-- الدائرة -->
+        <div
+          class="flex items-center justify-center w-6 h-6 md:w-7 md:h-7 rounded-full border-2 z-10 text-xs md:text-md font-bold"
+          [@circleScale]="currentStep > i + 1 ? 'completed' : 'none'" [ngClass]="{
+            'bg-[#1b8354] border-[#1b8354] text-white': currentStep > i + 1,
+            'border-[#1b8354] text-[#1b8354] bg-white': currentStep === i + 1,
+            'border-gray-300 text-gray-400 bg-white': currentStep < i + 1
+          }">
+          <ng-container *ngIf="currentStep > i + 1">✔</ng-container>
+          <ng-container *ngIf="currentStep <= i + 1">{{ i + 1 }}</ng-container>
+        </div>
+
+        <!-- النصوص -->
+        <div class="pt-[1px] md:pt-[2px]">
+          <div class="text-xs md:text-md font-bold text-gray-800">{{ step.title }}</div>
+          <div class="text-xs md:text-md text-gray-500">{{ step.subtitle }}</div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
