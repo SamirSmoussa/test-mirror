@@ -16,6 +16,7 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { PublicDataService } from '../../services/public-data.service';
 import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
 import { NafathService } from '../../../../_shared/_services/nafath.service';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 
 @Component({
   selector: 'app-public-data-request',
@@ -47,7 +48,7 @@ export class PublicDataRequestComponent implements OnInit {
   isBodyOverlapped: boolean = true;
   isSmallScreen = false;
   isSending = false;
-  showLogo = true;
+  showLogo = false;
 
   // Navigation Configuration
   previousRoutes: IPreviousRoutes[] = [
@@ -80,19 +81,24 @@ export class PublicDataRequestComponent implements OnInit {
     private publicDataService: PublicDataService,
     private sweetAlertService: SweetAlertService,
     private nafathService: NafathService,
-    private router: Router
+    private router: Router,
+    private metaService: MetaTagsService
+
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
     this.initializeForm();
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.language
+    );
 
-    if (this.isBrowser) {
-      setTimeout(() => {
-        this.showLogo = false;
-      }, 2000);
-    }
+
+
   }
 
   private initializeForm(): void {

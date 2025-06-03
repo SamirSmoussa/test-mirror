@@ -11,6 +11,7 @@ import { NavbarToggleService } from '../../_services/navbar-toggle.service';
 import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";
 import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
 import { AcceptPolicyComponent } from "../accept-policy/accept-policy.component";
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-navbar',
@@ -44,6 +45,7 @@ export class DgaNavbarComponent implements OnInit {
   imageSource2: string = '../../assets/images/swa logo.png';
   currentUrl: string;
 
+  environment = environment;
   Verify = false;
 
   get authoritySection() {
