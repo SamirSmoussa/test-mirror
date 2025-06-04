@@ -566,7 +566,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       ? 'SWA | ' + this.pageName.en
       : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
-      this.en == 'en' ? this.headerContent.en : this.headerContent.ar;
+      this.en == 'en' ? this.pageName.en + ' | ' + this.headerContent.en : this.pageName.ar + ' | ' + this.headerContent.ar;
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
