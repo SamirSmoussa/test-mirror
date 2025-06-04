@@ -56,9 +56,15 @@ export class OpenDataRequestComponent {
   };
 
   headerContent: ILocalizedItem = {
-    en: 'Access to accurate data is vital for informed decision-making. Our Data Sharing Request service enables entities to obtain specific datasets, ensuring the availability of essential information to support growth and innovation, while complying with legal and regulatory requirements.',
-    ar: 'تتيح خدمة طلب مشاركة البيانات للجهات الحصول على مجموعات بيانات محددة لضمان توافر المعلومات اللازمة لدعم النمو والابتكار، مع الامتثال للمتطلبات القانونية والتنظيمية. الوصول إلى البيانات الدقيقة أمر بالغ الأهمية لاتخاذ قرارات مستنيرة.',
+    en: `The Data Sharing Service enables access to data to support transparency and foster collaboration across entities.
+  This page includes a data sharing request form designed to captures essential information such as requester information, type of data being requested, and the purpose for its use.
+  The objective is to facilitate access to the data in accordance with the sharing policy issued by Saudi Authority for Data and Artificial Intelligence (SADAIA).`,
+
+    ar: `تتيح خدمة مشاركة البيانات الوصول الى البيانات لدعم الشفافية وتعزيز التعاون بين الجهات.
+  تحتوي الصفحة على نموذج طلب مشاركة بيانات يشمل معلومات مقدم الطلب، نوع البيانات المطلوبة، والغرض من استخدامها.
+  الهدف تسهيل الوصول للبيانات وفقاً لسياسة مشاركة البيانات الصادرة من الهيئة السعودية للبيانات والذكاء الاصطناعي.`,
   };
+
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -118,7 +124,7 @@ export class OpenDataRequestComponent {
       entityType: [],
       requestImportance: [],
       sharedInfoAgreementsCheck: [false],
-      dataDescription: ['', [Validators.required, Validators.maxLength(250)]],
+      dataDescription: ['', [Validators.required, Validators.maxLength(500)]],
       importanceClarifications: [
         '',
         [Validators.maxLength(250)],
