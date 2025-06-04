@@ -903,9 +903,7 @@ export class DgaComplaintV2Component implements OnInit {
       ? 'SWA | ' + this.pageName.en
       : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
-      this.en === 'en'
-        ? 'This platform allows all beneficiaries to escalate water and sanitation complaints against service providers in the event of dissatisfaction with the service.'
-        : 'تتيح هذه المنصة لجميع المستفيدين تصعيد شكاوى المياه والصرف الصحي على مقدمي الخدمة في حال عدم الرضا على الخدمة.';
+      this.en == 'en' ? this.pageName.en + ' | ' + this.headerContent.en : this.pageName.ar + ' | ' + this.headerContent.ar;
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
