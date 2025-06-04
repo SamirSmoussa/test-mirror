@@ -1,3 +1,4 @@
+// app.component.ts
 import {
   AfterViewInit,
   Component,
@@ -28,9 +29,9 @@ import { SearchResultsComponent } from './features/search-results-list/component
 import { botConfig } from '../../src/chatbot/config';
 import { environment } from '../../src/environments/environment';
 import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluation-page/dga-evaluation-page.component';
-import { DgaNavbarComponent } from "./_shared/dga-components/dga-navbar/dga-navbar.component";
-import { DgaFooterComponent } from "./_shared/dga-components/dga-footer/dga-footer.component";
-import { AcceptPolicyComponent } from "./_shared/dga-components/accept-policy/accept-policy.component";
+import { DgaNavbarComponent } from './_shared/dga-components/dga-navbar/dga-navbar.component';
+import { DgaFooterComponent } from './_shared/dga-components/dga-footer/dga-footer.component';
+import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/accept-policy.component';
 
 interface botpressEvent {
   type: string;
@@ -39,7 +40,15 @@ interface botpressEvent {
 }
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaNavbarComponent, SearchOverlayComponent, DgaEvaluationPageComponent, DgaFooterComponent, AcceptPolicyComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaNavbarComponent,
+    SearchOverlayComponent,
+    DgaEvaluationPageComponent,
+    DgaFooterComponent,
+    AcceptPolicyComponent,
+  ],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
@@ -597,7 +606,7 @@ export class AppComponent implements OnInit {
   }
 
   get canShowEvaluationSection(): boolean {
-    let excludedRoutes: string[] = ['/tamkeen', '/404',];
+    let excludedRoutes: string[] = ['/tamkeen', '/404'];
 
     return excludedRoutes.find((r) => r == this.router.url) == null;
   }
