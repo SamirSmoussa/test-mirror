@@ -988,7 +988,7 @@ server.get('/lb/health', (req, res) => {
     // return appAr(req, res, next);
 
 //new code
-  return res.redirect(302, redirectUrl + queryString);
+  return res.redirect(301, redirectUrl + queryString);
   });
 
   server.listen(port, () => {
