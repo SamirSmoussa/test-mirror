@@ -233,29 +233,6 @@ const run = async () => {
   });
 
 
-  // ---------------------------------------------------------------------
-  // Fix Start: lang routing issue - Force every page‐level request to start with /ar/ or /en/ (301 redirect)
-  // ---------------------------------------------------------------------
-  server.use((req, res, next) => {
-    // ignore static assets & well-known files
-    if (
-      req.method === 'GET' &&
-      !req.originalUrl.startsWith('/ar/') &&
-      !req.originalUrl.startsWith('/en/') &&
-      !req.originalUrl.match(/\.(css|js|json|xml|txt|ico|png|jpg|jpeg|gif|webp|svg|woff2?|ttf)$/) &&
-      !req.originalUrl.startsWith('/assets/') &&
-      !req.originalUrl.startsWith('/api/') &&
-      req.originalUrl !== '/sitemap.xml' &&
-      req.originalUrl !== '/robots.txt'
-    ) {
-      const lang = req.cookies['lang2'] || 'ar';      // pick saved lang or default
-      return res.redirect(301, `/${lang}${req.originalUrl}`);
-    }
-    next();
-  });
-  // ---------------------------------------------------------------------
-  // Fix End
-  // ---------------------------------------------------------------------
 
   // Add a route to get the current language
   server.get("/current-lang/", (req, res) => {
@@ -938,6 +915,32 @@ server.get('/lb/health', (req, res) => {
     res.status(200).send('OK');
   }
 });
+
+
+  // ---------------------------------------------------------------------
+  // Fix Start: lang routing issue - Force every page‐level request to start with /ar/ or /en/ (301 redirect)
+  // ---------------------------------------------------------------------
+  server.use((req, res, next) => {
+    // ignore static assets & well-known files
+    if (
+      req.method === 'GET' &&
+      !req.originalUrl.startsWith('/ar/') &&
+      !req.originalUrl.startsWith('/en/') &&
+      !req.originalUrl.match(/\.(css|js|json|xml|txt|ico|png|jpg|jpeg|gif|webp|svg|woff2?|ttf)$/) &&
+      !req.originalUrl.startsWith('/assets/') &&
+      !req.originalUrl.startsWith('/proxy/') &&
+      req.originalUrl !== '/sitemap.xml' &&
+      req.originalUrl !== '/robots.txt'
+    ) {
+      const lang = req.cookies['lang2'] || 'ar';      // pick saved lang or default
+      return res.redirect(301, `/${lang}${req.originalUrl}`);
+    }
+    next();
+  });
+  // ---------------------------------------------------------------------
+  // Fix End
+  // ---------------------------------------------------------------------
+
 
   // Middleware to update 'lang2' cookie based on the current route
   server.use(["/en/*", "/ar/*"], (req, res, next) => {
