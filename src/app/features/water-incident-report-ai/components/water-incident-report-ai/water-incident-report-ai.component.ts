@@ -21,6 +21,8 @@ import { RatingComponent } from '../rating/rating.component';
 import { IAddressNew, ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
 import { SubmitWaterIncidentReportDTO } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { environment } from '../../../../../environments/environment';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 
 @Component({
   selector: 'app-water-incident-report-ai',
@@ -87,19 +89,37 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   // ===== MODAL DATA =====
   referenceNumber: string = '';
 
+
+  pageName: ILocalizedItem = {
+    en: 'AI-Powered Water Incident Reporting (Nahla)',
+    ar: 'تقديم بلاغات المياه باستخدام الذكاء الاصطناعي (نهلة)'
+  };
+
+  keywords: ILocalizedItem = {
+    en: 'AI, water incidents, leaks, overflows, quality issues, Nahla, smart reporting, Saudi Water Authority',
+    ar: 'الذكاء الاصطناعي، بلاغات المياه، تسربات، فيضانات، جودة المياه، نهلة، الإبلاغ الذكي، الهيئة السعودية للمياه'
+  };
+
+  description: ILocalizedItem = {
+    en: 'Submit and track water incident reports using AI with Nahla from the Saudi Water Authority. Detect leaks, overflows, and quality issues faster to help protect water resources efficiently.',
+    ar: 'قدّم وتتبع بلاغات حوادث المياه باستخدام الذكاء الاصطناعي مع "نهلة" من الهيئة السعودية للمياه. ساهم في اكتشاف التسربات والفيضانات ومشكلات الجودة بسرعة وفعالية لحماية موارد المياه.'
+  };
+
+
   // ===== CONSTRUCTOR =====
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
     private sweetAlertService: SweetAlertService,
     private nafathService: NafathService,
-    private metaService: Meta,
     private waterIncidentReportService: WaterIncidentReportAiService,
     private router: Router,
     private toast: DgaToasterService,
     private mapService: MapService,
     private location: Location,
-    private http: HttpClient
+    private http: HttpClient,
+    private metaService: MetaTagsService
+
   ) { }
 
   // ===== LIFECYCLE HOOKS =====
@@ -114,6 +134,12 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
     this.initForms();
     this.loadIncidentTypes();
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.en
+    );
   }
 
   ngAfterViewInit(): void {

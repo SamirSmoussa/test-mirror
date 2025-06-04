@@ -1,5 +1,11 @@
+// app.config.ts
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withEnabledBlockingInitialNavigation, withViewTransitions } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withEnabledBlockingInitialNavigation,
+  withViewTransitions,
+} from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import {
@@ -26,10 +32,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 
-echarts.use([
-  GaugeChart,
-  CanvasRenderer
-]);
+echarts.use([GaugeChart, CanvasRenderer]);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -65,8 +68,8 @@ export const appConfig: ApplicationConfig = {
       echarts,
       // Add this to handle SSR
       globalConfig: {
-        renderer: 'canvas'
-      }
-    } as any)
+        renderer: 'canvas',
+      },
+    } as any),
   ],
 };

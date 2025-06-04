@@ -135,6 +135,113 @@ export class DgaFAQComponent implements OnInit {
         ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 01181188111 للإجابة على الاستفسارات.',
       },
     },
+    {
+      // 7
+      question: {
+        en: 'What is Freedom of Information?',
+        ar: 'ماهي حرية المعلومات؟',
+      },
+      answer: {
+        en: 'A set of rules and procedures that regulate the right to access or obtain public information related to the work of government entities, aiming to promote the principles of transparency and the free flow of information.',
+        ar: 'مجموعة من الأحكام والإجراءات التي تنظم ممارسة حق الاطلاع على المعلومات العامة المتعلقة بأعمال الجهات أو الحصول عليها، وتعزيز مبدأ الشفافية وحرية تداول هذه المعلومات.',
+      },
+    },
+    {
+      // 8
+      question: {
+        en: 'Is an individual entitled to appeal if a request for access to public information is denied?',
+        ar: 'هل يحق للفرد طلب الاستئناف في حال رفض طلب الحصول على المعلومات العامة؟',
+      },
+      answer: {
+        en: 'Yes, an individual has the right to file an appeal in case of rejection, directed to the Data Management Office at the Authority.',
+        ar: 'نعم يحق للفرد طلب الاستئناف في حال الرفض، إلى مكتب إدارة البيانات في الهيئة.',
+      },
+    },
+    {
+      // 9
+      question: {
+        en: 'How long does it take to process a request for access to information?',
+        ar: 'كم مدة معالجة طلب الحصول على المعلومات؟',
+      },
+      answer: {
+        en: 'A decision on the request for access to information will be made within thirty (30) days from the date of submission.',
+        ar: 'خلال (30) يوماً من تقديم الطلب يتم اتخاذ القرار في طلب الحصول على المعلومات.',
+      },
+    },
+    {
+      // 10
+      question: {
+        en: 'Who can request information?',
+        ar: 'من يمكنه طلب المعلومات؟',
+      },
+      answer: {
+        en: 'Every individual has the right to access public (non-protected) information.',
+        ar: 'لكل فرد الحق في الاطلاع على المعلومات العامة (غير المحمية).',
+      },
+    },
+    {
+      // 11
+      question: {
+        en: 'What type of information can be requested?',
+        ar: 'ماهي المعلومات التي يمكن طلبها؟',
+      },
+      answer: {
+        en: 'Public (non-protected) information produced by the Authority, regardless of its source, form, or nature. This includes paper records, emails, computer-stored data, audio or video tapes, maps, photographs, manuscripts, handwritten documents, or any other form of recorded information.',
+        ar: 'المعلومات العامة -غير المحمية- التي تنتجها الهيئة مهما كان مصدرها، أو شكلها أو طبيعتها، ويشمل ذلك السجلات الورقية، ورسائل البريد الإلكتروني، والمعلومات المخزنة على الحاسوب، أو أشرطة الصوت، أو الفيديو، أو الخرائط، أو الصور الفوتوغرافية، أو المخطوطات، أو الوثائق المكتوبة بخط اليد، أو أي شكل آخر من أشكال المعلومات المسجلة.',
+      },
+    },
+    {
+      // 12
+      question: {
+        en: 'What information is required to submit a request for access to public information?',
+        ar: 'ماهي المعلومات المطلوبة لتقديم طلب الوصول إلى المعلومات العامة؟',
+      },
+      answer: {
+        en: `
+          <ul class="list-disc list-inside">
+            <li class="my-2">
+              Personal information of the applicant (full name, national address, ID number, email address).
+            </li>
+            <li class="my-2">
+              Legal basis.
+            </li>
+            <li class="my-2">
+              Purpose of the data access request.
+            </li>
+            <li class="my-2">
+              Date of request submission.
+            </li>
+            <li class="my-2">
+              Description of the requested public information.
+            </li>
+          </ul>
+        `,
+        ar: `
+          <ul class="list-disc list-inside">
+            <li class="my-2">
+              المعلومات الشخصية لمقدم الطلب (الاسم الثلاثي، العنوان الوطني، رقم الهوية، البريد الإلكتروني).
+            </li>
+            <li class="my-2">
+              الأساس القانوني.
+            </li>
+            <li class="my-2">
+              الغرض من طلب الوصول إلى البيانات.
+            </li>
+            <li class="my-2">
+              تاريخ تقديم الطلب.
+            </li>
+            <li class="my-2">
+              وصف المعلومات العامة المطلوبة.
+            </li>
+          </ul>
+        `
+      }
+    }
+
+
+
+
+
   ];
 
   constructor(
