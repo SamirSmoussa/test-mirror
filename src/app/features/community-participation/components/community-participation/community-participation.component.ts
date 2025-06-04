@@ -62,42 +62,42 @@ export class CommunityParticipationComponent {
   }
 
   chanal: Channel[] = [
-    {
-      title: {
-        en: 'Services',
-        ar: 'الخدمات'
-      },
-      link: '/services',
-      icon: 'fa-solid fa-globe', // 🌐 خدمات إلكترونية
-      inside: true
-    },
-    {
-      title: {
-        en: 'Public Data Request',
-        ar: 'طلب بيانات عامة'
-      },
-      link: '/public-data-request',
-      icon: 'fa-solid fa-database', // 🗃️ بيانات عامة
-      inside: true
-    },
-    {
-      title: {
-        en: 'Request for Data Sharing',
-        ar: 'طلب مشاركة البيانات'
-      },
-      link: '/open-data-request',
-      icon: 'fa-solid fa-share-nodes', // 🔗 مشاركة بيانات
-      inside: true
-    },
-    {
-      title: {
-        en: 'Rules, regulations and decisions',
-        ar: 'الأنظمة واللوائح والقرارات'
-      },
-      link: '/regulations-rules',
-      icon: 'fa-solid fa-scale-balanced', // ⚖️ لوائح وقرارات
-      inside: true
-    },
+    // {
+    //   title: {
+    //     en: 'Services',
+    //     ar: 'الخدمات'
+    //   },
+    //   link: '/services',
+    //   icon: 'fa-solid fa-globe', // 🌐 خدمات إلكترونية
+    //   inside: true
+    // },
+    // {
+    //   title: {
+    //     en: 'Public Data Request',
+    //     ar: 'طلب بيانات عامة'
+    //   },
+    //   link: '/public-data-request',
+    //   icon: 'fa-solid fa-database', // 🗃️ بيانات عامة
+    //   inside: true
+    // },
+    // {
+    //   title: {
+    //     en: 'Request for Data Sharing',
+    //     ar: 'طلب مشاركة البيانات'
+    //   },
+    //   link: '/open-data-request',
+    //   icon: 'fa-solid fa-share-nodes', // 🔗 مشاركة بيانات
+    //   inside: true
+    // },
+    // {
+    //   title: {
+    //     en: 'Rules, regulations and decisions',
+    //     ar: 'الأنظمة واللوائح والقرارات'
+    //   },
+    //   link: '/regulations-rules',
+    //   icon: 'fa-solid fa-scale-balanced', // ⚖️ لوائح وقرارات
+    //   inside: true
+    // },
     {
       title: {
         en: 'Channels of Communication',
@@ -109,8 +109,8 @@ export class CommunityParticipationComponent {
     },
     {
       title: {
-        en: 'E-Consultations',
-        ar: 'الاستشارات'
+        en: 'Public Consultations',
+        ar: 'مرئيات العموم'
       },
       link: 'https://eparticipation.my.gov.sa/e-consultations',
       icon: 'fa-solid fa-file-signature', // 📝 استشارات إلكترونية
