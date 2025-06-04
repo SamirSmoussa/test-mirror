@@ -62,8 +62,8 @@ export class FreedomOfInformationOverviewComponent {
         ar: 'الشفافية'
       },
       content: {
-        en: 'The right to access information related to public entities’ activities to promote the principle of transparency.',
-        ar: 'الحق في معرفة المعلومات المتعلقة بأنشطة الجهات العامة لتعزيز مبدأ الشفافية.'
+        en: "The right to access information related to public entity activities to foster transparency",
+        ar: "الحق في معرفة المعلومات المتعلقة بأنشطة الجهات العامة لتعزيز مبدأ الشفافية."
       },
       img: '../../assets/images/local-content-icon/icon6.svg'
     },
@@ -74,7 +74,7 @@ export class FreedomOfInformationOverviewComponent {
         ar: 'الضرورة والتناسب'
       },
       content: {
-        en: 'Access to or restriction of data must only be limited by justified, clear, and explicit constraints.',
+        en: 'Access to information must not be restricted unless there is a clear, justified, and explicit reason.',
         ar: 'ألّا يُقيّد الاطلاع على البيانات أو الحصول عليها إلا بقيود مبررة وواضحة وصريحة.'
       },
       img: '../../assets/images/public-data/work-alert.svg'
@@ -86,7 +86,7 @@ export class FreedomOfInformationOverviewComponent {
         ar: 'المساواة'
       },
       content: {
-        en: 'All applicants must be treated equally and without discrimination.',
+        en: 'All applicants are entitled to equal treatment without discrimination.',
         ar: 'التعامل مع جميع مقدمي الطلبات على أساس المساواة وعدم التمييز.'
       },
       img: '../../assets/images/public-data/justice-scale-02.svg'
@@ -107,87 +107,6 @@ export class FreedomOfInformationOverviewComponent {
 
 
 
-  // Fix 2: Update your data structure to be consistent
-  detailedArabicContent: DetailedContentSection[] = [
-    {
-      id: 1,
-      title: "تعبئة نموذج طلب بيانات عامة",
-      description: "قم بتعبئة النموذج بالمعلومات الطلوبة، وتأكد من إدخال جميع البيانات والمعلومات المتعلقة بالطالب، ثم أرسل الطلب."
-    },
-    {
-      id: 2,
-      title: "استلام الطلب من قبل مكتب إدارة البيانات",
-      description: "يقوم مكتب إدارة البيانات، خلال فترة زمنية محددة (30 يوماً) بـاستلام طلب الاطلاع أو الحصول على المعلومات العامة، تم إيجاد إحدى الإقرارات التالية:",
-      steps: [
-        {
-          type: "approval",
-          title: "الموافقة",
-          description: "الحصول على الموافقة على طلب الإتاحة والوصول إلى المعلومات والحصول عليها كلياً أو جزئياً، ويُعتبر الرفض عدم الحصول على الموافقة. وإتاحة هذه المعلومات للفرد خلال فترة زمنية لا تتجاوز (10) أيام عمل من تاريخ استلام الرسوم.",
-          color: "green" // Add missing color property
-        },
-        {
-          type: "rejection",
-          title: "الرفض",
-          description: "رفض طلب الإتاحة، ويُعتبر مقدم الطلب بالرفض حينياً أو إلكترونياً خلال فترة زمنية لا تتجاوز (10) أيام عمل من تاريخ اتخاذ القرار، ويستثنى الإشعار المعلومات التالية:",
-          details: [
-            "تحديد ما إذا كان رفض الطلب كلياً أو جزئياً.",
-            "أسباب الرفض إن أمكن ذلك.",
-            "الحق في التظلم على هذا الرفض وكيفية ممارسة هذا الحق."
-          ],
-          color: "red"
-        },
-        {
-          type: "extension",
-          title: "التمديد",
-          description: "حيث يتم تمديد طلب الإتاحة في حال عدم إمكانية معالجة طلب الوصول إلى المعلومات أو الحصول عليها في الوقت المحدد، ويسمح إشعار مقدم الطلب بتمديد الفترة التي سيتم تحديدها بحسب حجم وطبيعة المعلومات المطلوبة، ويتزود الفرد بالمعلومات التالية:",
-          details: [
-            "إشعار التمديد والتاريخ المتوقع فيه إكمال الطلب.",
-            "أسباب التأخير.",
-            "الحق في التظلم على هذا التمديد وكيفية ممارسة هذا الحق."
-          ],
-          color: "orange"
-        },
-        {
-          type: "availability",
-          title: "الإتاحة",
-          description: "إشعار مقدم الطلب حينياً أو إلكترونياً بأن المعلومات المطلوبة متاحة على موقع الهيئة، أو ليست ضمن اختصاصها، حيث سيتضمن الإشعار المعلومات التالية:",
-          details: [
-            "يتم الإشعار على رسالا إلى البيانات المطلوبة متاحة على موقع الهيئة، أو ليست ضمن اختصاصها.",
-            "الحق في التظلم على هذا الإشعار وكيفية ممارسة هذا الحق."
-          ],
-          color: "blue"
-        }
-      ]
-    },
-    {
-      id: 3,
-      title: "آلية انتظار الرد",
-      description: "في حال اعتماد الطلب، ستتم مراجعته ودراسة إمكانية توفير المعلومات المطلوبة مقدم الطلب من خلال:",
-      steps: [
-        {
-          type: "approval",
-          title: "خطوات التحقق",
-          description: "",
-          details: [
-            "التحقق من هوية الأفراد قبل منحهم حق الاطلاع على المعلومات أو الحصول عليها.",
-            "التحقق من مشروعية الغرض من طلب إتاحة البيانات.",
-            "التحقق من تصنيف البيانات المطلوبة حسب سياسة التصنيف."
-          ],
-          color: "green" // Add missing color property
-        }
-      ]
-    },
-    {
-      id: 4,
-      title: "آلية مراجعة الرد",
-      description: "يتم إرسال طلب الاطلاع أو الحصول على المعلومات العامة إلى الوكالات/ الإدارات الفنية حسب نوع الطلب، للمراجعة والتحقق من مواءمة الطلوب مع البيانات المقدمة في الطلب."
-    },
-    {
-      id: 5,
-      title: "آلية الاستئناف",
-      description: "عند رغبة الفرد في التظلم على رفض الطلب أو التمديد، يمكنه تقديم إشعار خطي أو إلكتروني بالتظلم إلى مكتب إدارة البيانات في الهيئة على البريد الإلكتروني DMO@SWA.GOV.SA خلال فترة زمنية لا تتجاوز (10) أيام عمل من استلامه قرار الرفض."
-    }
-  ];
 
 
   constructor(

@@ -897,10 +897,11 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   setMetaTags() {
-    const title =
-      this.en === 'en'
-        ? 'SWA | Request to escalate complaints'
-        : 'الهيئة السعودية للمياه | طلب تصعيد الشكاوى';
+
+
+    const title = this.en === 'en'
+      ? 'SWA | ' + this.pageName.en
+      : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
       this.en === 'en'
         ? 'This platform allows all beneficiaries to escalate water and sanitation complaints against service providers in the event of dissatisfaction with the service.'
