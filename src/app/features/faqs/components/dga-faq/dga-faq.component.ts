@@ -142,29 +142,29 @@ export class DgaFAQComponent implements OnInit {
         ar: 'ماهي حرية المعلومات؟',
       },
       answer: {
-        en: 'A set of rules and procedures that regulate the right to access or obtain public information related to the work of government entities, aiming to promote the principles of transparency and the free flow of information.',
+        en: 'It is a set of provisions and procedures that regulate the exercise of the right to access or obtain public information related to the work of the entities. It also aims to promote the principles of transparency and free circulation of such information.',
         ar: 'مجموعة من الأحكام والإجراءات التي تنظم ممارسة حق الاطلاع على المعلومات العامة المتعلقة بأعمال الجهات أو الحصول عليها، وتعزيز مبدأ الشفافية وحرية تداول هذه المعلومات.',
       },
     },
     {
       // 8
       question: {
-        en: 'Is an individual entitled to appeal if a request for access to public information is denied?',
+        en: 'Does an individual have the right to appeal if the request for public information is rejected?',
         ar: 'هل يحق للفرد طلب الاستئناف في حال رفض طلب الحصول على المعلومات العامة؟',
       },
       answer: {
-        en: 'Yes, an individual has the right to file an appeal in case of rejection, directed to the Data Management Office at the Authority.',
+        en: 'Yes, the individuals have the right to appeal in case their request is rejected, by submitting the appeal to the Data Management Office at the Authority.',
         ar: 'نعم يحق للفرد طلب الاستئناف في حال الرفض، إلى مكتب إدارة البيانات في الهيئة.',
       },
     },
     {
       // 9
       question: {
-        en: 'How long does it take to process a request for access to information?',
+        en: 'How long does it take to process an information request?',
         ar: 'كم مدة معالجة طلب الحصول على المعلومات؟',
       },
       answer: {
-        en: 'A decision on the request for access to information will be made within thirty (30) days from the date of submission.',
+        en: 'A decision regarding the information request shall be made within thirty (30) days of submitting the request.',
         ar: 'خلال (30) يوماً من تقديم الطلب يتم اتخاذ القرار في طلب الحصول على المعلومات.',
       },
     },
@@ -175,45 +175,43 @@ export class DgaFAQComponent implements OnInit {
         ar: 'من يمكنه طلب المعلومات؟',
       },
       answer: {
-        en: 'Every individual has the right to access public (non-protected) information.',
+        en: 'Everyone has the right to access public information that is non-confidential.',
         ar: 'لكل فرد الحق في الاطلاع على المعلومات العامة (غير المحمية).',
       },
     },
     {
       // 11
       question: {
-        en: 'What type of information can be requested?',
+        en: 'What types of information can be requested?',
         ar: 'ماهي المعلومات التي يمكن طلبها؟',
       },
       answer: {
-        en: 'Public (non-protected) information produced by the Authority, regardless of its source, form, or nature. This includes paper records, emails, computer-stored data, audio or video tapes, maps, photographs, manuscripts, handwritten documents, or any other form of recorded information.',
+        en: 'Non-confidential public information, regardless of its source, form, or nature. This includes paper records, emails, electronic files, audio recordings, videos, images, diagrams, maps, reports, or any other format as long as it is recorded.',
         ar: 'المعلومات العامة -غير المحمية- التي تنتجها الهيئة مهما كان مصدرها، أو شكلها أو طبيعتها، ويشمل ذلك السجلات الورقية، ورسائل البريد الإلكتروني، والمعلومات المخزنة على الحاسوب، أو أشرطة الصوت، أو الفيديو، أو الخرائط، أو الصور الفوتوغرافية، أو المخطوطات، أو الوثائق المكتوبة بخط اليد، أو أي شكل آخر من أشكال المعلومات المسجلة.',
       },
     },
     {
       // 12
       question: {
-        en: 'What information is required to submit a request for access to public information?',
+        en: 'What information must be included in a request application to access public information?',
         ar: 'ماهي المعلومات المطلوبة لتقديم طلب الوصول إلى المعلومات العامة؟',
       },
       answer: {
         en: `
           <ul class="list-disc list-inside">
             <li class="my-2">
-              Personal information of the applicant (full name, national address, ID number, email address).
-            </li>
+Personal details of the applicant (full name, address, national ID number, email address).
+          </li>
             <li class="my-2">
-              Legal basis.
+Purpose of the request.
             </li>
             <li class="my-2">
               Purpose of the data access request.
             </li>
             <li class="my-2">
-              Date of request submission.
-            </li>
+Date of submission.            </li>
             <li class="my-2">
-              Description of the requested public information.
-            </li>
+Description of the requested public information.            </li>
           </ul>
         `,
         ar: `
