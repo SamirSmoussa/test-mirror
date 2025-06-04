@@ -1,3 +1,5 @@
+// proxy-server.mjs
+
 import fs from 'fs';
 import path from 'path';
 import cookieParser from "cookie-parser";
@@ -229,6 +231,31 @@ const run = async () => {
       error: sitemapError
     });
   });
+
+
+  // ---------------------------------------------------------------------
+  // Fix Start: lang routing issue - Force every page‐level request to start with /ar/ or /en/ (301 redirect)
+  // ---------------------------------------------------------------------
+  server.use((req, res, next) => {
+    // ignore static assets & well-known files
+    if (
+      req.method === 'GET' &&
+      !req.originalUrl.startsWith('/ar/') &&
+      !req.originalUrl.startsWith('/en/') &&
+      !req.originalUrl.match(/\.(css|js|json|xml|txt|ico|png|jpg|jpeg|gif|webp|svg|woff2?|ttf)$/) &&
+      !req.originalUrl.startsWith('/assets/') &&
+      !req.originalUrl.startsWith('/api/') &&
+      req.originalUrl !== '/sitemap.xml' &&
+      req.originalUrl !== '/robots.txt'
+    ) {
+      const lang = req.cookies['lang2'] || 'ar';      // pick saved lang or default
+      return res.redirect(301, `/${lang}${req.originalUrl}`);
+    }
+    next();
+  });
+  // ---------------------------------------------------------------------
+  // Fix End
+  // ---------------------------------------------------------------------
 
   // Add a route to get the current language
   server.get("/current-lang/", (req, res) => {
@@ -929,30 +956,8 @@ server.get('/lb/health', (req, res) => {
 
   // Use a middleware to determine the default language based on the cookie
   server.use((req, res, next) => {
+    let lang = req.cookies["lang2"];
 
-
-  //This below logic is to redirect the url which are not having /ar/ or /en/ Rather than internally routing them
-  //Internally routing used to work well but it wasn't working for accessing SSR content (which was affecting how the crawlers were crawling)
-  if (req.path.startsWith('/en/') || req.path.startsWith('/ar/')) {
-    return next();
-  }
-  const skipPaths = [
-    '/robots.txt',
-    '/sitemap.xml',
-    '/generate-sitemap',
-    '/sitemap-status',
-    '/current-lang/',
-    '/proxy/api/',
-    '/lb/health'
-  ];
-  const shouldSkip = skipPaths.some(path => req.path.startsWith(path));
-  if (shouldSkip) {
-    return next();
-  }
-
-  //Old Code
-  let lang = req.cookies["lang2"];
-  
     if (!lang) {
       res.cookie("lang2", "ar", {
         maxAge: 900000,
@@ -962,21 +967,10 @@ server.get('/lb/health', (req, res) => {
       });
       lang = "ar";
     }
-
-//new code
-  const redirectUrl = `/${lang}${req.path}`;
-  const queryString = req.originalUrl.includes('?') 
-    ? req.originalUrl.substring(req.originalUrl.indexOf('?')) 
-    : '';
-
-    //old code
-    // if (lang === "en") {
-    //   return appEn(req, res, next);
-    // }
-    // return appAr(req, res, next);
-
-//new code
-  return res.redirect(302, redirectUrl + queryString);
+    if (lang === "en") {
+      return appEn(req, res, next);
+    }
+    return appAr(req, res, next);
   });
 
   // Error-handling middleware
