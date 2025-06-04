@@ -4,6 +4,7 @@ import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { createGzip } from 'zlib';
+import { promises as fs } from 'fs';
 
 class SitemapCrawler {
   constructor(baseUrl, languages) {
@@ -11,12 +12,16 @@ class SitemapCrawler {
     this.languages = languages;
     this.visitedUrls = new Set();
     this.sitemapUrls = [];
+    this.outputFile="sitemap_json/sitemap_urls.json";
+    this.uniquePaths = new Set();
   }
 
   async crawl(startPath = '/') {
+    await this.clearFile();
     for (const lang of this.languages) {
       await this.crawlPage(new URL(`${lang}${startPath}`, this.baseUrl)); 
     }
+    await this.writePathsToFile();
   }
 
   async crawlPage(url) {
@@ -43,7 +48,12 @@ class SitemapCrawler {
       const $ = cheerio.load(response.data);
       // Add the current URL to sitemap if it is a clean URL (no fragments, no media)
       if (!url.hash && !this.isMediaUrl(url.href)) {
-        this.addToSitemap(url.href);
+        if (url.pathname.includes('/en/') || url.pathname.includes('/ar/')) {
+          this.addToSitemap(url.href);
+          // console.log("proxy-mjs");
+          // console.log(url.href);
+        }
+        this.addUniquePath(url.pathname);
       }
 
       // Find and crawl all internal links that do not have fragments or media
@@ -103,6 +113,40 @@ class SitemapCrawler {
     const data = await streamToPromise(pipeline);
     return data;
   }
+
+  //To add the path and store it in a variable
+  addUniquePath(pathname) {
+    // const match = pathname.match(/\/(en|ar)(.+)/);
+    const match = pathname.match(/\/(en|ar)\/(.+)/);
+    if (match) {
+      const uniquePath = match[2] || '/';
+      this.uniquePaths.add(uniquePath);
+    }
+  }
+
+  //Clear the contents of the old file
+  async clearFile() {
+    try {
+      await fs.writeFile(this.outputFile, '');
+      console.log(`Cleared contents of ${this.outputFile}`);
+    } catch (error) {
+      console.error(`Error clearing file: ${error.message}`);
+    }
+  }
+
+  //Append the contents at the end
+  async writePathsToFile() {
+    try {
+      const routes = Array.from(this.uniquePaths).map(path => ({ path }));
+      const content = `${JSON.stringify(routes, null, 2)}\n`;
+      await fs.writeFile(this.outputFile, content);
+      console.log(`Written ${routes.length} routes to ${this.outputFile}`);
+    } catch (error) {
+      console.error(`Error writing routes to file: ${error.message}`);
+    }
+  }
+
+
 }
 
 export default SitemapCrawler;
