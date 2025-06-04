@@ -50,7 +50,7 @@ export class OpenDataPolicyComponent {
       "id": 2,
       "titlear": "مستخدمو البيانات المفتوحة",
       "titleen": "Users of Open Data",
-      "contentar": "يكون مستخدم البيانات المفتوحة مسؤولاً عن إعادة استخدام البيانات في البوابة الإلكترونية للهيئة، ولا يجب أن ينتج عن إعادة استخدام هذه البيانات أي أخطاء تتعلق بمحتوى البيانات ومصدرها وتاريخها.",
+      "contentar": "يمكن لمستخدمي البوابة الاطلاع على البيانات المفتوحة، كما أن لهم الحق في استخدام هذه البيانات على مسؤوليتهم الشخصية، وهذا الحق مكفول لكافة المستفيدين.",
       "contenten": "All users of the Authority’s portal are entitled to access open data. They are also allowed to use and reuse the data at their own discretion and responsibility, with access guaranteed for all."
     },
     {

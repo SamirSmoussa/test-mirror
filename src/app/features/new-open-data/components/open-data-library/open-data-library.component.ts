@@ -68,7 +68,7 @@ export class OpenDataLibraryComponent {
   };
 
   headerContent: ILocalizedItem = {
-    en: 'To promote transparency and foster digital collaboration, the Saudi Water Authority provides open data to all website users. A wide selection of machine-readable and reusable datasets can be accessed through the following link :',
+    en: 'To promote transparency and foster digital collaboration, the Saudi Water Authority provides open data to all website users. A wide selection of machine-readable and reusable datasets can be accessed through the following ',
     ar: 'توفر الهيئة البيانات المفتوحة لجميع مستخدمي الموقع، بهدف تعزيز الشفافية وتشجيع المشاركة الإلكترونية، وتوفر مجموعة من البيانات بصيغ قابلة للمعالجة وإعادة الاستخدام، وذلك من خلال رابط مخصص على بوابتها. ',
   };
 
