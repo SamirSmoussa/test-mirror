@@ -14,7 +14,7 @@
           </button>
 
           <!-- Title Text (Responsive) -->
-          <p
+          <h1
             class="text-center text-xs sm:text-sm md:text-base lg:text-lg font-medium max-w-[60%] sm:max-w-[70%] md:max-w-[80%]">
             <ng-container *ngIf="en === 'en'; else arText">
               Submitting Water Reports Using Artificial Intelligence <span class="text-blue-500">Nahla</span>
@@ -22,7 +22,7 @@
             <ng-template #arText>
               تقديم بلاغات المياه بالذكاء الاصطناعي <span class="text-blue-500">نهلة</span>
             </ng-template>
-          </p>
+          </h1>
 
           <!-- Options Button -->
           <button (click)="openModal()"

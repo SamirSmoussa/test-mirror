@@ -118,7 +118,11 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     private mapService: MapService,
     private location: Location,
     private http: HttpClient,
-    private metaService: MetaTagsService
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService,
+
+
 
   ) { }
 
@@ -134,12 +138,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
     this.initForms();
     this.loadIncidentTypes();
-    this.metaService.setMetaTags(
-      this.pageName,
-      this.description,
-      this.keywords,
-      this.en
-    );
+    this.setMetaTags()
+
   }
 
   ngAfterViewInit(): void {
@@ -814,6 +814,64 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
           }
         }
       );
+  }
+
+  setMetaTags() {
+    const title = this.pageName[this.en];
+
+    const description =
+      this.en === 'en' ? this.description.en : this.description.ar;
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Page title
+    this.titleService.setTitle(title);
+
+    // Update canonical URL
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    // Set keywords meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content: this.keywords[this.en]
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: title });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 }
 
