@@ -121,7 +121,7 @@ export class OpenDataRequestComponent {
       dataDescription: ['', [Validators.required, Validators.maxLength(250)]],
       importanceClarifications: [
         '',
-        [Validators.required, Validators.maxLength(250)],
+        [Validators.maxLength(250)],
       ],
       dataPurpose: ['', [Validators.required, Validators.maxLength(250)]],
       personalDataCheck: [false],
@@ -299,7 +299,6 @@ export class OpenDataRequestComponent {
 
     if (this.step === 2) {
       return !!controls['requestImportance']?.valid &&
-        !!controls['importanceClarifications']?.valid && // optional, still check
         !!controls['dataDescription']?.valid &&
         !!controls['dataPurpose']?.valid;
     }

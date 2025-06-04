@@ -73,6 +73,7 @@ import { OpenDataRequestComponent } from './features/new-open-data/components/op
 import { OpenDataLibraryComponent } from './features/new-open-data/components/open-data-library/open-data-library.component';
 import { FreedomOfInformationOverviewComponent } from './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component';
 import { PublicDataRequestComponent } from './features/public-data/components/public-data-request/public-data-request.component';
+import { CommunityParticipationComponent } from './features/community-participation/components/community-participation/community-participation.component';
 
 
 export const routes: Routes = [
@@ -371,6 +372,11 @@ export const routes: Routes = [
     component: PublicDataRequestComponent,
   },
 
+  // community-participation
+  {
+    path: 'community-participation',
+    component: CommunityParticipationComponent
+  },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 

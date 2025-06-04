@@ -21,6 +21,8 @@ import { RatingComponent } from '../rating/rating.component';
 import { IAddressNew, ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
 import { SubmitWaterIncidentReportDTO } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { environment } from '../../../../../environments/environment';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 
 @Component({
   selector: 'app-water-incident-report-ai',
@@ -87,19 +89,41 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   // ===== MODAL DATA =====
   referenceNumber: string = '';
 
+
+  pageName: ILocalizedItem = {
+    en: 'AI-Powered Water Incident Reporting (Nahla)',
+    ar: 'تقديم بلاغات المياه باستخدام الذكاء الاصطناعي (نهلة)'
+  };
+
+  keywords: ILocalizedItem = {
+    en: 'AI, water incidents, leaks, overflows, quality issues, Nahla, smart reporting, Saudi Water Authority',
+    ar: 'الذكاء الاصطناعي، بلاغات المياه، تسربات، فيضانات، جودة المياه، نهلة، الإبلاغ الذكي، الهيئة السعودية للمياه'
+  };
+
+  description: ILocalizedItem = {
+    en: 'Submit and track water incident reports using AI with Nahla from the Saudi Water Authority. Detect leaks, overflows, and quality issues faster to help protect water resources efficiently.',
+    ar: 'قدّم وتتبع بلاغات حوادث المياه باستخدام الذكاء الاصطناعي مع "نهلة" من الهيئة السعودية للمياه. ساهم في اكتشاف التسربات والفيضانات ومشكلات الجودة بسرعة وفعالية لحماية موارد المياه.'
+  };
+
+
   // ===== CONSTRUCTOR =====
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
     private sweetAlertService: SweetAlertService,
     private nafathService: NafathService,
-    private metaService: Meta,
     private waterIncidentReportService: WaterIncidentReportAiService,
     private router: Router,
     private toast: DgaToasterService,
     private mapService: MapService,
     private location: Location,
-    private http: HttpClient
+    private http: HttpClient,
+    private metaService: Meta,
+    private titleService: Title,
+    private urlService: UrlService,
+
+
+
   ) { }
 
   // ===== LIFECYCLE HOOKS =====
@@ -114,6 +138,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
     this.initForms();
     this.loadIncidentTypes();
+    this.setMetaTags()
+
   }
 
   ngAfterViewInit(): void {
@@ -788,6 +814,64 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
           }
         }
       );
+  }
+
+  setMetaTags() {
+    const title = this.pageName[this.en];
+
+    const description =
+      this.en === 'en' ? this.description.en : this.description.ar;
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+
+    // Page title
+    this.titleService.setTitle(title);
+
+    // Update canonical URL
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
+
+    // Set keywords meta tags
+    this.metaService.updateTag({
+      name: 'keywords',
+      content: this.keywords[this.en]
+    });
+
+    this.metaService.updateTag({ name: 'description', content: description });
+
+    // Set Open Graph meta tags
+    this.metaService.updateTag({ property: 'og:type', content: 'website' });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ property: 'og:title', content: title });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+    this.metaService.updateTag({ property: 'og:image', content: defaultImage });
+
+    // Set Twitter card meta tags
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
+    this.metaService.updateTag({ name: 'twitter:title', content: title });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 }
 
