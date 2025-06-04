@@ -81,10 +81,10 @@
             en == 'en'
               ? 'Clarifications of the importance of the request'
               : 'توضيحات أهمية الطلب'
-          " [isRequired]="false" [maxLength]="500" [customErrorMsg]="
+          " [isRequired]="false" [maxLength]="250" [customErrorMsg]="
             en === 'en'
               ? 'Clarifications cannot exceed 500 characters'
-              : 'لا يمكن أن تتجاوز التوضيحات 500 حرف'
+              : 'لا يمكن أن تتجاوز التوضيحات 250 حرف'
           ">
         </app-text-input-modern-2>
 
@@ -93,10 +93,10 @@
             en == 'en'
               ? 'Description of required data'
               : 'وصف البيانات المطلوبة'
-          " [isRequired]="true" [minLength]="10" [maxLength]="1000" [customErrorMsg]="
+          " [isRequired]="true" [minLength]="10" [maxLength]="500" [customErrorMsg]="
             en === 'en'
               ? 'Data description must be between 10 and 1000 characters'
-              : 'يجب أن يكون وصف البيانات بين 10 و 1000 حرف'
+              : 'يجب أن يكون وصف البيانات بين 10 و 500 حرف'
           ">
         </app-text-input-modern-2>
 
@@ -105,10 +105,10 @@
             en == 'en'
               ? 'What is the purpose of the data request and where will it be used?'
               : 'ما الغرض من طلب البيانات وأين سيتم استخدامها؟'
-          " [isRequired]="true" [minLength]="10" [maxLength]="500" [customErrorMsg]="
+          " [isRequired]="true" [minLength]="10" [maxLength]="250" [customErrorMsg]="
             en === 'en'
               ? 'Purpose description must be between 10 and 500 characters'
-              : 'يجب أن يكون وصف الغرض بين 10 و 500 حرف'
+              : 'يجب أن يكون وصف الغرض بين 10 و 250 حرف'
           ">
         </app-text-input-modern-2>
 

@@ -243,7 +243,7 @@ export class CitizensViolationReportsComponent implements OnInit {
           this.en === 'en' ? 'OK' : 'موافق'
         );
       },
-      });
+    });
   }
   onSubmit() {
     if (this.form.valid) {
@@ -562,10 +562,9 @@ export class CitizensViolationReportsComponent implements OnInit {
   }
 
   setMetaTags() {
-    const title =
-      this.en === 'en'
-        ? 'SWA | Request to submit Violation report'
-        : 'الهيئة السعودية للمياه | طلب تقديم بلاغ';
+    const title = this.en === 'en'
+      ? 'SWA | ' + this.pageName.en
+      : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
       this.en == 'en' ? this.headerContent.en : this.headerContent.ar;
     const defaultImage =

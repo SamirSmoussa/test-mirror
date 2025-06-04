@@ -43,38 +43,47 @@ export class OpenDataPolicyComponent {
       "titlear": "ماهي البيانات المفتوحة",
       "titleen": "What is Open Data?",
       "contentar": "هي بيانات متاحة لجميع مستخدمي البوابة الإلكترونية، تهدف إلى تعزيز المشاركة ورفع مستوى المعرفة، والاطلاع على الخدمات وسياسة استخدام تلك البيانات لمعرفة أي تحديثات تتم عليها، وأن جميع البيانات المفتوحة المتوفرة على البوابة الإلكترونية للهيئة توعوية وغير ربحية.",
-      "contenten": "Open data refers to information made available to all users of the electronic portal, aiming to enhance participation, raise awareness, and provide access to services and data usage policies. All open data published on the Authority’s portal is educational and non-commercial in nature, and may be updated periodically."
+      "contenten": "Open data refers to the concept that certain data should be made freely accessible to all visitors and users of the Authority’s portal. This allows them to use and republish the data without restrictions. The purpose of open data is to promote participation and enhance public knowledge. Visitors and users are encouraged to review the data usage policy published on the portal to stay informed about updates and conditions. All open data made available by the Ministry’s portal is intended for awareness and non-commercial use."
     }
     ,
     {
       "id": 2,
       "titlear": "مستخدمو البيانات المفتوحة",
-      "titleen": "Open Data Users",
-      "contentar": "يمكن لمستخدمي البوابة الاطلاع على البيانات المفتوحة، كما أن لهم الحق في استخدام هذه البيانات على مسؤوليتهم الشخصية، وهذا الحق مكفول لكافة المستفيدين.",
-      "contenten": "Portal users can access open data and have the right to use it at their own responsibility. This right is granted to all beneficiaries equally."
-    }
-    ,
+      "titleen": "Users of Open Data",
+      "contentar": "يكون مستخدم البيانات المفتوحة مسؤولاً عن إعادة استخدام البيانات في البوابة الإلكترونية للهيئة، ولا يجب أن ينتج عن إعادة استخدام هذه البيانات أي أخطاء تتعلق بمحتوى البيانات ومصدرها وتاريخها.",
+      "contenten": "All users of the Authority’s portal are entitled to access open data. They are also allowed to use and reuse the data at their own discretion and responsibility, with access guaranteed for all."
+    },
     {
       "id": 3,
-      "titlear": "مسؤولية الهيئة",
-      "titleen": "Authority Disclaimer",
-      "contentar": "إن الهيئة غير مسؤولة عن أي ضرر أو سوء استخدام تتعرض له الجهات نتيجة استخدام البيانات المنشورة عبر بوابتها الإلكترونية. كما أنها لا تضمن استمرارية توافر هذه البيانات أو جزء منها، ولا تتحمل الهيئة أي مسؤولية تجاه مستخدمي هذه البيانات، وما قد يقع عليهم من ضرر أو خسارة بسبب إعادة استخدامها.",
-      "contenten": "The Authority is not responsible for any harm or misuse experienced by entities as a result of using the data published on its electronic portal. It does not guarantee the continuous availability of all or part of this data, and bears no responsibility for any damage or loss incurred by users from reusing the data."
+      "titlear": "مسؤولية مستخدمي البيانات",
+      "titleen": "Responsibility of Data Users",
+      "contentar": "يكون مستخدم البيانات المفتوحة مسؤولاً عن إعادة استخدام البيانات في البوابة الإلكترونية للهيئة، ولا يجب أن ينتج عن إعادة استخدام هذه البيانات أي أخطاء تتعلق بمحتوى البيانات ومصدرها وتاريخها.",
+      "contenten": "Users of open data are responsible for any reuse of data provided through the Authority’s portal. They must ensure that such reuse does not result in errors or misrepresentations regarding the content, origin, or history of the data."
     }
     ,
     {
       "id": 4,
+      "titlear": "مسؤولية الهيئة",
+      "titleen": "Authority Disclaimer",
+      "contentar": "إن الهيئة غير مسؤولة عن أي ضرر أو سوء استخدام تتعرض له الجهات نتيجة استخدام البيانات المنشورة عبر بوابتها الإلكترونية. كما أنها لا تضمن استمرارية توافر هذه البيانات أو جزء منها، ولا تتحمل الهيئة أي مسؤولية تجاه مستخدمي هذه البيانات، وما قد يقع عليهم من ضرر أو خسارة بسبب إعادة استخدامها.",
+      "contenten": "The Saudi Water Authority shall not be held liable for any damage or misuse that may occur to bodies as a result of using the published open data. The Authority does not guarantee the continuity and availability of the data, whether in whole or in part. Furthermore, the Authority assumes no responsibility for any loss or harm that users may encounter due to the reuse of this data."
+    }
+    ,
+    {
+      "id": 5,
       "titlear": "شروط إعادة الاستخدام",
-      "titleen": "Reuse Conditions",
+      "titleen": "Terms of Reuse",
       "contentar": `<ul class='list-disc ps-6 space-y-2'>
       <li>يجب على المستفيد عدم تحريف هذه البيانات أو مصدرها.</li>
-      <li>يجب ‌ألا تستخدم هذه البيانات في أغراض سياسية أو لدعم نشاط غير مشروع أو إجرامي، أو في تعليقات عنصرية أو تمييزية أو التحريض أو التأجيج أو التأثير السلبي على الثقافة أو المساواة أو أي نشاط غير نظامي أو مخالف لعادات وتقاليد المملكة.</li>
-      <li>يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها، وذلك عن طريق وضع رابط البوابة الإلكترونية للهيئة السعودية للمياه، حفاظًا على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.</li>
+      <li>يجب ‌ألا تستخدم هذه البيانات في أغراض سياسية أو لدعم نشاط غير مشروع أو إجرامي أو في تعليقات عنصرية أو تمييزية أو التأجيج أو التأثير السلبي في الثقافة أو المساواة أو التحريض أو أي نشاط غير نظامي أو مخالف لعادات المملكة وتقاليدها.</li>
+      <li>يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية للهيئة السعودية للمياه للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.</li>
       </ul>`,
       "contenten": `<ul class='list-disc ps-6 space-y-2'>
-      <li>Users must not distort the data or its original source.</li>
-      <li>The data must not be used for political purposes, to support any illegal or criminal activity, or in any racist, discriminatory, inciting, or culturally inappropriate manner. It must also not be used in ways that negatively impact equality or promote activities contrary to the Kingdom's customs and traditions.</li>
-      <li>The source of the reused information must be clearly referenced by including a link to the Saudi Water Authority's official portal, to preserve intellectual property rights, credibility, and data authenticity.</li>
+      <li>The user must not distort the data or its source.</li>
+      <li>This data must not be used for political purposes, to support illegal activities or criminal behavior, or to promote discrimination, racism, or actions that incite cultural or societal discord, and it must not be used in any way that conflicts with the laws, customs, or values of the Kingdom of Saudi Arabia.</li>
+      <li>
+      Reused data must be properly attributed by including a link to the Saudi Water Authority’s portal, ensuring the preservation of data integrity, credibility, and intellectual property.
+      </li>
       </ul>`
     }
 
