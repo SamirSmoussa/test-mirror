@@ -195,6 +195,57 @@ export class DgaRelatedSectorsComponent implements OnInit {
     en: 'Expanding the use of sustainable water resources by developing an integrated network for water transmission and distribution, utilizing advanced technologies to enhance field efficiency and ensure a safe and continuous water supply for all sectors.',
     ar: 'التوسع باستخدام موارد المياه المستدامة عن طريق تطوير شبكة متكاملة لنقل وتوزيع المياه بالاعتماد على تقنيات جديدة لتعزيز الكفاءة الحقلية، وضمان توفير إمدادات مياه آمنة ومستمرة لجميع القطاعات.',
   };
+
+   strategicThemes = [
+  {
+    en: 'Resource sustainability',
+    ar: 'استدامة الموارد'
+  },
+  {
+    en: 'Service quality and availability',
+    ar: 'الجودة وتوفر الخدمات'
+  },
+  {
+    en: 'Social well-being',
+    ar: 'الرفاه الاجتماعي'
+  },
+  {
+    en: 'Economic contribution',
+    ar: 'الإسهام الاقتصادي'
+  },
+  {
+    en: 'Awareness',
+    ar: 'التوعية'
+  },
+  {
+    en: 'Safety',
+    ar: 'السلامة'
+  }
+];
+
+ coreValues = [
+  {
+    en: 'Responsibility',
+    ar: 'المسؤولية'
+  },
+  {
+    en: 'Efficiency',
+    ar: 'الكفاءة'
+  },
+  {
+    en: 'Customer focus',
+    ar: 'التركيز على العملاء'
+  },
+  {
+    en: 'Professionalism',
+    ar: 'الاحترافية'
+  },
+  {
+    en: 'Sustainability',
+    ar: 'الاستدامة'
+  }
+];
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
