@@ -76,8 +76,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2MB",
-                  "maximumError": "6MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -93,7 +93,11 @@
                   "inlineCritical": true
                 },
                 "fonts": true
-              }
+              },
+              "aot": true,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "sourceMap": false
             },
             "development": {
               "optimization": false,
