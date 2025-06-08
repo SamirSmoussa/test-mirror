@@ -4,7 +4,13 @@ const { delay } = require('rxjs');
 module.exports = {
   content: [
     "./src/**/*.{html,ts}",
+    './src/**/*.server.html' 
   ],
+  purge: {
+    enabled: true,
+    content: ['./src/**/*.{html,ts}'],
+    safelist: ['animate-fade', 'animate-fade-fast'] // Keep dynamic classes
+  },
   theme: {
     screens: {
       'xs': '540px',

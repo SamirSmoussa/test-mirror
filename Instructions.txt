@@ -3,3 +3,48 @@ To run project as with secure SSL run the following command
 "ng serve   --host 0.0.0.0   --ssl true   --ssl-cert ssl/localhost.pem   --ssl-key  ssl/localhost-key.pem   --public-host https://192.168.0.113:4200"
 
 To access it by Phone make sure it is connect on same wifi and access https://192.168.0.113:4200
+
+
+
+
+------------  build ------------
+
+
+# Generate Locales (Languages)
+ng extract-i18n
+
+# Build Production
+ng build      
+ng build -c production
+
+# Copy proxy-server.mjs from Backup Files to dist
+
+# Run Production
+cd dist/
+node proxy-server.mjs
+
+
+
+To Test RTL AR Language add the following to Angular.json
+ "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "localize": ["ar"], <-- Add this and then ng serve, hot reload takes 2 seconds longer so better remove it during UI/UX development
+
+
+
+
+
+
+--------- Analyze
+
+
+npm i -D source-map-explorer
+
+
+- Make sourcemap true in production
+
+ng build client --configuration=production --stats-json  
+
+npx source-map-explorer dist/client/**/main*.js
