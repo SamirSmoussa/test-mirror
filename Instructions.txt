@@ -37,14 +37,16 @@ To Test RTL AR Language add the following to Angular.json
 
 
 
---------- Analyze
+------------ Analyze ------------
 
 
-npm i -D source-map-explorer
+1- npm i -D source-map-explorer
 
 
-- Make sourcemap true in production
+2- Make sourceMap true in production configuration
 
-ng build client --configuration=production --stats-json  
+3- ng build client --configuration=production --stats-json  
 
-npx source-map-explorer dist/client/**/main*.js
+4- npx source-map-explorer dist/client/**/main*.js
+
+5- CLEAN UP, must make sourceMap false
