@@ -4,7 +4,7 @@ const { delay } = require('rxjs');
 module.exports = {
   content: [
     "./src/**/*.{html,ts}",
-    './src/**/*.server.html' 
+    './src/**/*.server.html' // Include server-side rendered HTML files, Do not remove
   ],
   purge: {
     enabled: true,
