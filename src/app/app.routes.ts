@@ -44,7 +44,7 @@ export const routes: Routes = [
       ).then((m) => m.DgaRegulationsRulesComponent),
   },
 
-  // News - Direct lazy loading
+  // News - Direct lazy loading.
   {
     path: 'news',
     loadComponent: () =>

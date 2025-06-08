@@ -3,7 +3,8 @@ name: Deploy to IIS Staging
 on:
   push:
     branches:
-      - staging
+      # - staging
+      - size-optmization
 
 jobs:
   swaexternal-1-staging-gcp:
