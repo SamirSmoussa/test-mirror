@@ -74,6 +74,7 @@ import { OpenDataLibraryComponent } from './features/new-open-data/components/op
 import { FreedomOfInformationOverviewComponent } from './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component';
 import { PublicDataRequestComponent } from './features/public-data/components/public-data-request/public-data-request.component';
 import { CommunityParticipationComponent } from './features/community-participation/components/community-participation/community-participation.component';
+import { JadaratComponent } from './features/jadarat/jadarat.component';
 
 
 export const routes: Routes = [
@@ -114,6 +115,7 @@ export const routes: Routes = [
   { path: 'intellectual-property-rights', component: DgaPoliciesComponent },
   { path: 'swa-strategy', component: DgaWaterAuthorityStrategyComponent },
   { path: 'communication-channels', component: CommunicationChannelsComponent },
+  { path: 'jadarat', component: JadaratComponent },
   {
     path: 'water-sector-governance',
     component: DgaWaterSectorGovernanceComponent,
