@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - staging
+      # - size-optmization # This uncommented to deploy for size optimization testing
 
 jobs:
   swaexternal-1-staging-gcp:
