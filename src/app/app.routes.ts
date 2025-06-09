@@ -294,6 +294,13 @@ export const routes: Routes = [
       ).then((m) => m.CommunicationChannelsComponent),
   },
   {
+    path: 'jadarat',
+    loadComponent: () =>
+      import('./features/jadarat/jadarat.component').then(
+        (m) => m.JadaratComponent
+      ),
+  },
+  {
     path: 'water-sector-governance',
     loadComponent: () =>
       import(

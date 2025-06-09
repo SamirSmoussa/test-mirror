@@ -1,12 +1,12 @@
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
-import { RouterModule } from "@angular/router";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { accordionAnimation } from "./accordion-animation";
-import { IFAQ } from "./IFAQ.interface";
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { accordionAnimation } from './accordion-animation';
+import { IFAQ } from './IFAQ.interface';
 
 @Component({
   selector: 'app-dga-faq',
@@ -14,7 +14,7 @@ import { IFAQ } from "./IFAQ.interface";
   styleUrls: ['./dga-faq.component.scss'],
   animations: [accordionAnimation],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
 })
 export class DgaFAQComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -109,9 +109,8 @@ export class DgaFAQComponent implements OnInit {
                   <li class="my-2">التقدم بشكوى لمقدم الخدمة أولاً عبر القنوات المتاحة لمقدم الخدمة.</li>
                   <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (30) يوم عمل دون اتخاذ إجراء.</li>
                   <li class="my-2">ألا تتجاوز فترة التصعيد عن (30) يوم من تاريخ إغلاق الشكوى من مقدم الخدمة.</li>
-              </ul>`
-      }
-
+              </ul>`,
+      },
     },
     {
       //5
@@ -232,14 +231,84 @@ Description of the requested public information.            </li>
               وصف المعلومات العامة المطلوبة.
             </li>
           </ul>
-        `
-      }
-    }
-
-
-
-
-
+        `,
+      },
+    },
+    {
+      // 13
+      question: {
+        en: 'What is the Water Bill Calculator Service?',
+        ar: 'ما خدمة حاسبة فاتورة المياه؟',
+      },
+      answer: {
+        en: 'It is a free service provided by the Authority for citizens and residents, allowing them to calculate their water bill based on their consumption. The costs are calculated according to actual usage and applicable tariffs, helping users better manage their expenses.',
+        ar: 'هي خدمة مجانية للمواطنين والمقيمين، مقدمة من الهيئة لحساب تكلفة فاتورة المياه، بناءً على استهلاكهم، حيث تحسب التكاليف، وفقًا للاستهلاك والتعريفات المطبقة، مما يسهل إدارة النفقات.',
+      },
+    },
+    {
+      // 14
+      question: {
+        en: 'What is the Saudi Water Quality Index Service?',
+        ar: 'ما خدمة مؤشر جودة المياه السعودي؟',
+      },
+      answer: {
+        en: 'It is an advanced, free tool designed to assess water quality using scientific methodologies.',
+        ar: 'أداة مجانية متقدمة لتقييم جودة المياه، باستخدام منهجيات علمية.',
+      },
+    },
+    {
+      // 15
+      question: {
+        en: 'How to Use the Saudi Water Quality Index Service',
+        ar: 'ما طرق استخدام خدمة مؤشر جودة المياه؟',
+      },
+      answer: {
+        en: `
+      <p>There are two ways to use the Saudi Water Quality Index service:</p>
+      <ul class="list-disc list-inside">
+        <li class="my-2">
+          First method: Manual data entry
+        </li>
+        <li class="my-2">
+          Second method: Uploading an Excel file
+        </li>
+      </ul>
+    `,
+        ar: `
+      <p>توجد طريقتان لاستخدام خدمة مؤشر جودة المياه السعودي:</p>
+      <ul class="list-disc list-inside">
+        <li class="my-2">
+          الطريقة الأولى: إدخال البيانات يدويًا.
+        </li>
+        <li class="my-2">
+          الطريقة الثانية: رفع ملف إكسل.
+        </li>
+      </ul>
+    `,
+      },
+    },
+    {
+      // 16
+      question: {
+        en: 'Can I submit a request to meet with the President more than once?',
+        ar: 'هل يمكن تكرار طلب مقابلة معالي رئيس الهيئة السعودية للمياه؟',
+      },
+      answer: {
+        en: 'The system allows beneficiaries to request a meeting with H.E. the President of the Saudi Water Authority only once per month.',
+        ar: 'يسمح النظام للمستفيد بتقديم طلب لقاء معالي الرئيس مرة واحدة شهريًا فقط',
+      },
+    },
+    {
+      // 17
+      question: {
+        en: 'What is the timeframe for processing the service?',
+        ar: 'ما الفترة الزمنية لإنجاز الخدمة؟',
+      },
+      answer: {
+        en: 'A meeting date will be scheduled within no more than 10 business days from the date of the request submission.',
+        ar: 'يتم تحديد موعد اللقاء خلال فترة لا تتجاوز 10 أيام عمل من تاريخ تقديم الطلب.',
+      },
+    },
   ];
 
   constructor(
