@@ -1,5 +1,18 @@
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Inject, OnInit, Output, PLATFORM_ID } from '@angular/core';
+import {
+  CommonModule,
+  isPlatformBrowser,
+  isPlatformServer,
+} from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Inject,
+  OnInit,
+  Output,
+  PLATFORM_ID,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 
 import { Subscription, filter } from 'rxjs';
@@ -8,9 +21,9 @@ import { SharedService } from '../../../core/services/shared.service';
 import { UrlService } from '../../../core/services/url.service';
 import { MenuItem, menuItems } from './menu-items';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
-import { MobileMenuComponent } from "./mobile-menu-new/mobile-menu-new.component";
+import { MobileMenuComponent } from './mobile-menu-new/mobile-menu-new.component';
 import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
-import { AcceptPolicyComponent } from "../accept-policy/accept-policy.component";
+import { AcceptPolicyComponent } from '../accept-policy/accept-policy.component';
 import { environment } from '../../../../environments/environment';
 
 @Component({
@@ -18,11 +31,15 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './dga-navbar.component.html',
   styleUrls: ['./dga-navbar.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, MobileMenuComponent, DropdownDGADirective, AcceptPolicyComponent],
-
+  imports: [
+    CommonModule,
+    RouterModule,
+    MobileMenuComponent,
+    DropdownDGADirective,
+    AcceptPolicyComponent,
+  ],
 })
 export class DgaNavbarComponent implements OnInit {
-
   currentLang: string = 'ar';
   searchButton: any;
   menuOpen = false;
@@ -78,7 +95,6 @@ export class DgaNavbarComponent implements OnInit {
     var defaultImage = '../../assets/images/logos/swa-logo-dark.svg';
 
     return defaultImage;
-
   }
 
   fullUrl = '';
@@ -114,7 +130,6 @@ export class DgaNavbarComponent implements OnInit {
           url === '/' ||
           url.startsWith('/#') ||
           url.startsWith('/home') ||
-
           url.startsWith('/service/') ||
           // url.startsWith('/board-of-directors') ||
           url.startsWith('/tamkeen');
@@ -142,7 +157,6 @@ export class DgaNavbarComponent implements OnInit {
         url.startsWith('/#') ||
         url.startsWith('/service/') ||
         url.startsWith('/home') ||
-
         // url.startsWith('/board-of-directors') ||
         url.startsWith('/tamkeen');
 
@@ -162,7 +176,12 @@ export class DgaNavbarComponent implements OnInit {
     });
 
     this.currentUrl = this.router.url; // Capture the current route URL
-
+  }
+  openLink() {
+    window.open(
+      'https://raqmi.dga.gov.sa/platforms/platforms/de4fdffc-b808-4edc-35fc-08dd7b11c230/platform-license',
+      '_blank'
+    );
   }
 
   ngOnInit(): void {
@@ -319,7 +338,7 @@ export class DgaNavbarComponent implements OnInit {
   @HostListener('window:DOMContentLoaded', ['$event'])
   onLoad(event: any) {
     // Call checkScreenSize once on DOMContentLoaded
-    setTimeout(() => { }, 2000);
+    setTimeout(() => {}, 2000);
 
     this.isLoaded = true;
 
@@ -401,7 +420,7 @@ export class DgaNavbarComponent implements OnInit {
   onOpenOverlay() {
     this.NavbarToggle.toggle(true);
     this.NavbarToggle.isOpen.subscribe((d) => {
-      this.searchButton = d
+      this.searchButton = d;
     });
     this.openOverlay.emit();
   }
@@ -409,15 +428,13 @@ export class DgaNavbarComponent implements OnInit {
   closeOverlay() {
     this.NavbarToggle.toggle(false);
     this.NavbarToggle.isOpen.subscribe((d) => {
-      this.searchButton = d
+      this.searchButton = d;
     });
   }
 
   isActiveRoute(route: string): boolean {
-
     return this.router.url === route;
   }
-
 
   isActiveMenuItem(menuItem: any): boolean {
     // Check if the current route matches the parent URL exactly or starts with it
@@ -426,21 +443,20 @@ export class DgaNavbarComponent implements OnInit {
     }
 
     if (menuItem.url === 'services/escalate-complaints-request') {
-
-      return false
+      return false;
     }
 
     // Recursively check child items
     if (menuItem.children) {
-      return menuItem.children.some((child: any) => this.isActiveMenuItem(child));
+      return menuItem.children.some((child: any) =>
+        this.isActiveMenuItem(child)
+      );
     }
 
     return false; // Not active if no match found
   }
 
-
   openvVerify() {
-    this.Verify = !this.Verify
+    this.Verify = !this.Verify;
   }
-
 }
