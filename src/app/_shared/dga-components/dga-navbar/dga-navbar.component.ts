@@ -178,10 +178,12 @@ export class DgaNavbarComponent implements OnInit {
     this.currentUrl = this.router.url; // Capture the current route URL
   }
   openLink() {
-    window.open(
-      'https://raqmi.dga.gov.sa/platforms/platforms/de4fdffc-b808-4edc-35fc-08dd7b11c230/platform-license',
-      '_blank'
-    );
+    if (this.isBrowser) {
+      window.open(
+        'https://raqmi.dga.gov.sa/platforms/platforms/de4fdffc-b808-4edc-35fc-08dd7b11c230/platform-license',
+        '_blank'
+      );
+    }
   }
 
   ngOnInit(): void {
