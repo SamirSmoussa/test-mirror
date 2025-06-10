@@ -89,19 +89,11 @@
           <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
             {{ privacyLinkText[language] }}
             <a
-              [href]="
-                language === 'ar'
-                  ? 'https://www.swa.gov.sa/ar/privacy-policy'
-                  : 'https://www.swa.gov.sa/en/privacy-policy'
-              "
+              [href]="'https://www.swa.gov.sa/' + language + '/privacy-policy'"
               class="text-[var(--dga-green-text-color)] hover:underline"
               target="_blank"
             >
-              {{
-                language === "ar"
-                  ? "https://www.swa.gov.sa/ar/privacy-policy"
-                  : "https://www.swa.gov.sa/en/privacy-policy"
-              }}
+              {{ "https://www.swa.gov.sa/" + language + "/privacy-policy" }}
             </a>
           </p>
         </app-content>
@@ -129,19 +121,11 @@
           <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
             {{ infoCenterText[language] }}
             <a
-              [href]="
-                language === 'ar'
-                  ? 'https://www.swa.gov.sa/ar/reports'
-                  : 'https://www.swa.gov.sa/en/reports'
-              "
+              [href]="'https://www.swa.gov.sa/' + language + '/reports'"
               class="text-[var(--dga-green-text-color)] hover:underline"
               target="_blank"
             >
-              {{
-                language === "ar"
-                  ? "https://www.swa.gov.sa/ar/reports"
-                  : "https://www.swa.gov.sa/en/reports"
-              }}
+              {{ "https://www.swa.gov.sa/" + language + "/reports" }}
             </a>
           </p>
         </app-content>
@@ -172,36 +156,24 @@
             {{ communicationChannelsText[language] }}
             <a
               [href]="
-                language === 'ar'
-                  ? 'https://www.swa.gov.sa/ar/communication-channels'
-                  : 'https://www.swa.gov.sa/en/communication-channels'
+                'https://www.swa.gov.sa/' + language + '/communication-channels'
               "
               class="text-[var(--dga-green-text-color)] hover:underline"
               target="_blank"
             >
               {{
-                language === "ar"
-                  ? "https://www.swa.gov.sa/ar/communication-channels"
-                  : "https://www.swa.gov.sa/en/communication-channels"
+                "https://www.swa.gov.sa/" + language + "/communication-channels"
               }}
             </a>
           </p>
           <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
             {{ meetingRequestText[language] }}
             <a
-              [href]="
-                language === 'ar'
-                  ? 'https://www.swa.gov.sa/ar/request-visit'
-                  : 'https://www.swa.gov.sa/en/request-visit'
-              "
+              [href]="'https://www.swa.gov.sa/' + language + '/request-visit'"
               class="text-[var(--dga-green-text-color)] hover:underline"
               target="_blank"
             >
-              {{
-                language === "ar"
-                  ? "https://www.swa.gov.sa/ar/request-visit"
-                  : "https://www.swa.gov.sa/en/request-visit"
-              }}
+              {{ "https://www.swa.gov.sa/" + language + "/request-visit" }}
             </a>
           </p>
         </app-content>
@@ -294,19 +266,11 @@
       >
         {{ policiesLinkText[language] }}
         <a
-          [href]="
-            language === 'ar'
-              ? 'https://www.swa.gov.sa/ar/use-and-disclaimer'
-              : 'https://www.swa.gov.sa/en/use-and-disclaimer'
-          "
+          [href]="'https://www.swa.gov.sa/' + language + '/use-and-disclaimer'"
           class="text-[var(--dga-green-text-color)] hover:underline"
           target="_blank"
         >
-          {{
-            language === "ar"
-              ? "https://www.swa.gov.sa/ar/use-and-disclaimer"
-              : "https://www.swa.gov.sa/en/use-and-disclaimer"
-          }}
+          {{ "https://www.swa.gov.sa/" + language + "/use-and-disclaimer" }}
         </a>
       </p>
     </div>
