@@ -1,0 +1,370 @@
+<app-dga-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
+  <!-- Commitments Section -->
+  <section
+    class="w-full"
+    data-aos="fade-up"
+    data-aos-duration="300"
+    data-aos-easing="ease-in-out"
+  >
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14">
+      <div class="w-full">
+        <h2
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+        >
+          {{ commitmentTitle[language] }}
+        </h2>
+        <app-content>
+          <p
+            class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7"
+            data-aos="fade-up"
+            data-aos-duration="500"
+            data-aos-easing="ease-in-out"
+          >
+            {{ commitmentContent[language] }}
+          </p>
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authority Commitments to Beneficiaries -->
+  <section
+    class="w-full bg-[var(--gray-bg-color)]"
+    data-aos="fade-up"
+    data-aos-duration="500"
+    data-aos-easing="ease-in-out"
+  >
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ authorityCommitmentsTitle[language] }}
+      </h2>
+
+      <!-- Support and Assistance -->
+      <div
+        class="mb-8"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+      >
+        <h3
+          class="dga-text-24 font-semibold text-[var(--dga-black-text-color)] mb-4"
+        >
+          {{ supportTitle[language] }}
+        </h3>
+        <app-content>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ supportContent[language] }}
+          </p>
+        </app-content>
+      </div>
+
+      <!-- Privacy and Confidentiality -->
+      <div
+        class="mb-8"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        data-aos-delay="100"
+      >
+        <h3
+          class="dga-text-24 font-semibold text-[var(--dga-black-text-color)] mb-4"
+        >
+          {{ privacyTitle[language] }}
+        </h3>
+        <app-content>
+          <p
+            class="dga-text-title-desc text-[var(--dga-black-text-color)] whitespace-pre-line mb-3"
+          >
+            {{ privacyContent[language] }}
+          </p>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ privacyLinkText[language] }}
+            <a
+              [href]="
+                language === 'ar'
+                  ? 'https://www.swa.gov.sa/ar/privacy-policy'
+                  : 'https://www.swa.gov.sa/en/privacy-policy'
+              "
+              class="text-[var(--dga-green-text-color)] hover:underline"
+              target="_blank"
+            >
+              {{
+                language === "ar"
+                  ? "https://www.swa.gov.sa/ar/privacy-policy"
+                  : "https://www.swa.gov.sa/en/privacy-policy"
+              }}
+            </a>
+          </p>
+        </app-content>
+      </div>
+
+      <!-- Information Transparency -->
+      <div
+        class="mb-8"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        data-aos-delay="200"
+      >
+        <h3
+          class="dga-text-24 font-semibold text-[var(--dga-black-text-color)] mb-4"
+        >
+          {{ transparencyTitle[language] }}
+        </h3>
+        <app-content>
+          <p
+            class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-3"
+          >
+            {{ transparencyContent[language] }}
+          </p>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ infoCenterText[language] }}
+            <a
+              [href]="
+                language === 'ar'
+                  ? 'https://www.swa.gov.sa/ar/reports'
+                  : 'https://www.swa.gov.sa/en/reports'
+              "
+              class="text-[var(--dga-green-text-color)] hover:underline"
+              target="_blank"
+            >
+              {{
+                language === "ar"
+                  ? "https://www.swa.gov.sa/ar/reports"
+                  : "https://www.swa.gov.sa/en/reports"
+              }}
+            </a>
+          </p>
+        </app-content>
+      </div>
+
+      <!-- Communication and Participation -->
+      <div
+        class="mb-8"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        data-aos-delay="300"
+      >
+        <h3
+          class="dga-text-24 font-semibold text-[var(--dga-black-text-color)] mb-4"
+        >
+          {{ communicationTitle[language] }}
+        </h3>
+        <app-content>
+          <p
+            class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-3"
+          >
+            {{ communicationContent[language] }}
+          </p>
+          <p
+            class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-2"
+          >
+            {{ communicationChannelsText[language] }}
+            <a
+              [href]="
+                language === 'ar'
+                  ? 'https://www.swa.gov.sa/ar/communication-channels'
+                  : 'https://www.swa.gov.sa/en/communication-channels'
+              "
+              class="text-[var(--dga-green-text-color)] hover:underline"
+              target="_blank"
+            >
+              {{
+                language === "ar"
+                  ? "https://www.swa.gov.sa/ar/communication-channels"
+                  : "https://www.swa.gov.sa/en/communication-channels"
+              }}
+            </a>
+          </p>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ meetingRequestText[language] }}
+            <a
+              [href]="
+                language === 'ar'
+                  ? 'https://www.swa.gov.sa/ar/request-visit'
+                  : 'https://www.swa.gov.sa/en/request-visit'
+              "
+              class="text-[var(--dga-green-text-color)] hover:underline"
+              target="_blank"
+            >
+              {{
+                language === "ar"
+                  ? "https://www.swa.gov.sa/ar/request-visit"
+                  : "https://www.swa.gov.sa/en/request-visit"
+              }}
+            </a>
+          </p>
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Standards -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ qualityStandardsTitle[language] }}
+      </h2>
+      <div class="space-y-3">
+        <div
+          *ngFor="let standard of qualityStandardsList; let i = index"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          [attr.data-aos-delay]="i * 50"
+          class="flex items-start gap-3"
+        >
+          <div
+            class="flex-shrink-0 w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full mt-2"
+          ></div>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ standard[language] }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rights and Responsibilities -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ rightsTitle[language] }}
+      </h2>
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-6"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ rightsIntro[language] }}
+        </p>
+      </app-content>
+      <div class="space-y-3 mb-6">
+        <div
+          *ngFor="let right of rightsList; let i = index"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          [attr.data-aos-delay]="i * 50"
+          class="flex items-start gap-3"
+        >
+          <div
+            class="flex-shrink-0 w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full mt-2"
+          ></div>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ right[language] }}
+          </p>
+        </div>
+      </div>
+      <p
+        class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+      >
+        {{ policiesLinkText[language] }}
+        <a
+          [href]="
+            language === 'ar'
+              ? 'https://www.swa.gov.sa/ar/use-and-disclaimer'
+              : 'https://www.swa.gov.sa/en/use-and-disclaimer'
+          "
+          class="text-[var(--dga-green-text-color)] hover:underline"
+          target="_blank"
+        >
+          {{
+            language === "ar"
+              ? "https://www.swa.gov.sa/ar/use-and-disclaimer"
+              : "https://www.swa.gov.sa/en/use-and-disclaimer"
+          }}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Continuous Improvement -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ improvementTitle[language] }}
+      </h2>
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ improvementContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Service Level Agreements -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ slaTitle[language] }}
+      </h2>
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)] whitespace-pre-line"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ slaContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+</app-dga-page-container>
