@@ -20,7 +20,7 @@ import { ContentComponent } from '../../../../_shared/dga-components/components-
     RouterModule,
     DgaPageContainerComponent,
     DgaButtonComponent,
-    ContentComponent
+    ContentComponent,
   ],
 })
 export class DgaRelatedSectorsComponent implements OnInit {
@@ -169,23 +169,21 @@ export class DgaRelatedSectorsComponent implements OnInit {
       ['Saudi Water Partnership Company'],
       ['الشركة السعودية لشراكات المياه'],
       [
-        'Established in 2003, the Saudi Water Partnership Company plays the role of the water sector privatization arm in offering projects for desalinated, purified, treated, and untreated water plants, all other types of water, strategic water storage projects, water transmission line projects, dam projects, signing and managing related agreements, and purchasing and selling all types of water wholesale (not including selling to the consumer) in partnership with the private sector. The company aims to provide high-quality water services and ensure the purchase of water and its services at an acceptable cost through transparent competitions, while maintaining environmental and financial sustainability.',
+        'The supply chain in the Kingdom of Saudi Arabia relies on a network of stakeholders that play a vital role in ensuring the sustainability of water supplies across the country. This encompasses production, transmission, storage, and distribution systems, as well as wastewater treatment and reuse systems. In this context, the Saudi Water Partnerships Company plays a pivotal role in enhancing private sector participation within the water sector and its ecosystem. <br> <br> Aligned with Saudi Vision 2030, the Saudi Water Partnerships Company actively contributes to achieving the targets of the National Water Strategy. Its mission is to ensure the sustainability and security of water resources, protect the environment, provide reliable supply, deliver services that meet beneficiary satisfaction, and strengthen governance to support economic and social development. <br> <br>  The Company is a leading entity in the Kingdom’s water sector, wholly owned by the Ministry of Finance. It was established in 2003 as a Limited Liability Company pursuant to the Supreme Economic Council Resolution No. (23/5) dated 23/3/1423 AH, with the objective of activating public-private partnership (PPP) within the framework of the sector’s partnership system. <br> <br> The Company acts as the primary purchaser of all types of water, including desalinated, purified, and treated water. It is also responsible for issuing and managing contracts for water and wastewater projects, transmission lines, strategic storage facilities, and dams. Additionally, it contributes specialized consultancy services in privatization, project development, and contract management, supporting the development, efficiency, and sustainability of the water sector’s infrastructure.',
       ],
       [
-        'تأسست الشركة السعودية لشراكات المياه عام 2003م؛ حيث تلعب دور ذراع تخصيص قطاع المياه في طرح مشاريع محطات المياه المحلاة والمنقاة والمعالجة وغير المعالجة وجميع أنواع المياه الأخرى ومشاريع الخزن الاستراتيجي للمياه ومشاريع خطوط نقل المياه ومشاريع السدود وتوقيع وإدارة الاتفاقيات المرتبطة بذلك وشراء جميع أنواع المياه وبيعها بالجملة (ولا يشمل بيعها للمستهلك) بالشراكة مع القطاع الخاص. وتهدف الشركة إلى تقديم خدمات مياه عالية الجودة وضمان شراء المياه وخدماتها بتكلفة مقبولة من خلال المنافسات الشفافة، مع المحافظة على الاستدامة البيئية والمالية.',
+        'تعتمد سلسلة التوريد في المملكة العربية السعودية على مجموعة من الجهات المعنية، التي تلعب دورًا كبيرًا في ضمان استدامة إمدادات المياه في المملكة، بدءًا من أنظمة الإنتاج والنقل والتخزين والتوزيع، وصولاً إلى أنظمة معالجة مياه الصرف الصحي واستخدام المياه المتجددة، وهنا يأتي دور الشركة السعودية لشراكات المياه في تعزيز مشاركة القطاع الخاص في قطاع المياه ونظامه البيئي.<br> <br>  بالمواكبة مع رؤية المملكة   2030 ينطلق  دور الشركة السعودية لشراكات المياه بالمساهمة الفعالة في تحقيق مستهدفات الاستراتيجية الوطنية للمياه من أجل ضمان استدامة وتأمين موارد المياه والمحافظة على البيئة وتوفير إمداد آمن، وتقديم خدمات ترتقي برضا المستفيدين، وتعزيز الحوكمة للمساهمة في تحقيق التنمية الاقتصادية والاجتماعية.<br> <br> وتُعد الشركة كيانًا رائدًا في قطاع المياه بالمملكة العربية السعودية، وتعود ملكيتها بالكامل إلى وزارة المالية، تأسست في عام2003م بوصفها شركة ذات مسؤولية محدودة، بموجب قرار المجلس الاقتصادي الأعلى رقم (23/5) وتاريخ 23/3/1423هـ، بهدف تفعيل الشراكة بين القطاعين العام والخاص ضمن إطار نظام الشراكة بين القطاعين (PPP). <br> <br> تضطلع الشركة بدور المشتري الرئيسي لجميع أنواع المياه من بينها (المياه المحلاة، والمنقاة، والمعالجة) وغيرها، كما تتولى مهام طرح وإدارة عقود مشروعات المياه والصرف الصحي ومشروعات خطوط النقل والخزن الاستراتيجي والسدود، إلى جانب مساهمتها في تقديم الخدمات الاستشارية المتخصصة في مجالات الخصخصة، وتطوير المشروعات وإدارة العقود، بما يدعم تطوير البنية التحتية لقطاع المياه ويعزز كفاءته واستدامته.',
       ]
     ),
   ];
-// section 1 data
+  // section 1 data
   vision: ILocalizedItem = {
     en: 'Vision',
     ar: 'الرؤية',
   };
   visionArticle: ILocalizedItem = {
-
     en: 'Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
     ar: 'التميز في إدارة وتطوير قطاعات الري وإعادة استخدام المياه المجددة والسدود لتحقيق الاستدامة.',
-
   };
   message: ILocalizedItem = {
     en: 'Mission',
@@ -196,55 +194,55 @@ export class DgaRelatedSectorsComponent implements OnInit {
     ar: 'التوسع باستخدام موارد المياه المستدامة عن طريق تطوير شبكة متكاملة لنقل وتوزيع المياه بالاعتماد على تقنيات جديدة لتعزيز الكفاءة الحقلية، وضمان توفير إمدادات مياه آمنة ومستمرة لجميع القطاعات.',
   };
 
-   strategicThemes = [
-  {
-    en: 'Resource sustainability',
-    ar: 'استدامة الموارد'
-  },
-  {
-    en: 'Service quality and availability',
-    ar: 'الجودة وتوفر الخدمات'
-  },
-  {
-    en: 'Social well-being',
-    ar: 'الرفاه الاجتماعي'
-  },
-  {
-    en: 'Economic contribution',
-    ar: 'الإسهام الاقتصادي'
-  },
-  {
-    en: 'Awareness',
-    ar: 'التوعية'
-  },
-  {
-    en: 'Safety',
-    ar: 'السلامة'
-  }
-];
+  strategicThemes = [
+    {
+      en: 'Resource sustainability',
+      ar: 'استدامة الموارد',
+    },
+    {
+      en: 'Service quality and availability',
+      ar: 'الجودة وتوفر الخدمات',
+    },
+    {
+      en: 'Social well-being',
+      ar: 'الرفاه الاجتماعي',
+    },
+    {
+      en: 'Economic contribution',
+      ar: 'الإسهام الاقتصادي',
+    },
+    {
+      en: 'Awareness',
+      ar: 'التوعية',
+    },
+    {
+      en: 'Safety',
+      ar: 'السلامة',
+    },
+  ];
 
- coreValues = [
-  {
-    en: 'Responsibility',
-    ar: 'المسؤولية'
-  },
-  {
-    en: 'Efficiency',
-    ar: 'الكفاءة'
-  },
-  {
-    en: 'Customer focus',
-    ar: 'التركيز على العملاء'
-  },
-  {
-    en: 'Professionalism',
-    ar: 'الاحترافية'
-  },
-  {
-    en: 'Sustainability',
-    ar: 'الاستدامة'
-  }
-];
+  coreValues = [
+    {
+      en: 'Responsibility',
+      ar: 'المسؤولية',
+    },
+    {
+      en: 'Efficiency',
+      ar: 'الكفاءة',
+    },
+    {
+      en: 'Customer focus',
+      ar: 'التركيز على العملاء',
+    },
+    {
+      en: 'Professionalism',
+      ar: 'الاحترافية',
+    },
+    {
+      en: 'Sustainability',
+      ar: 'الاستدامة',
+    },
+  ];
 
   constructor(
     private route: ActivatedRoute,
