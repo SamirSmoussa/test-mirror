@@ -43,6 +43,26 @@
               }}
             </a>
           </li>
+          <li>
+            <a [routerLink]="['/', 'customer-charter']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "ميثاق العملاء"
+              : "Customer Charter"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'safe-usage-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? 'سياسة الاستخدام الآمن'
+              : "Safe Usage Policy"
+              }}
+            </a>
+          </li>
 
           <li>
             <a [routerLink]="['/', 'service-level-agreement']"
