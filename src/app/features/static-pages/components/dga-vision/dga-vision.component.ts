@@ -12,7 +12,7 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { Vision2030 } from '../../../../_shared/_models/vision2030';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 @Component({
@@ -20,7 +20,12 @@ import { ContentComponent } from '../../../../_shared/dga-components/components-
   templateUrl: './dga-vision.component.html',
   styleUrls: ['./dga-vision.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    ContentComponent,
+  ],
 })
 export class DgaVisionComponent implements OnInit, AfterViewInit {
   en = $localize`:@@en:en`;
@@ -31,8 +36,12 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
 
   vision: string =
     this.en == 'en'
-      ? "Water security is a critical issue that many policies aim to address, ensuring its protection and preservation in the face of future challenges caused by today's global changes. The government has placed significant emphasis on safeguarding the Kingdom's water security as part of Saudi Vision 2030, recognizing it as a vital aspect of the nation's broader security framework. This has been accomplished by establishing key indicators and targets, along with appropriate mechanisms to ensure the conservation and sustainability of water resources, particularly for drinking, for the benefit of future generations. The authority's pivotal role in ensuring the Kingdom's water security is reflected in its regulatory oversight, sustainable management of water resources, enhancement of service quality, strengthening of capabilities, promoting economic growth, fostering innovation and technology, and prioritizing environmental protection, all while adhering to phased responsibilities throughout the transformation process."
-      : 'يعد الأمن المائي للدول من أهم ما تعمل عليه السياسات المتنوعة للاعتناء به وصونه من أي تحديات مستقبلية نتيجة المتغيرات في عالمنا اليوم؛ وقد أولت حكومة خادم الحرمين الشريفين - حفظه الله ورعاه - عبر رؤية السعودية 2030 كامل الرعاية والاهتمام لأمن المملكة المائي، والذي يعتبر جزءًا لا يتجزأ من أمنها ككل؛ وذلك عبر وضع المؤشرات والمستهدفات ضمن آليات ملائمة لها؛ لتحقيق كل ما يضمن حماية الموارد المائية واستدامتها، وضمان صالحيتها للشرب للأجيال القادمة، ومن هنا جاء دور الهيئة الريادي لأمن المملكة  في واجبها الذي تقوم به من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال مرحلة التحول.';
+      ? 'The Government of the Custodian of the Two Holy Mosques ‘may Allah protect him ‘ has given full care and attention to ensuring the Kingdom’s water security, recognizing it as a fundamental pillar of sustainable development. Through the targets set in Saudi Vision 2030 and the National Water Strategy 2030, clear pathways and precise performance indicators have been established to safeguard water resources for future generations and to provide potable water managed with efficiency and responsibility.'
+      : 'أولت حكومة خادم الحرمين الشريفين -حفظه الله- كامل الرعاية والاهتمام لضمان الأمن المائي للمملكة، باعتباره ركيزة أساسية من ركائز التنمية المستدامة، إذ رسمت عبر مستهدفات رؤية السعودية 2030، والاستراتيجية الوطنية للمياه 2030، مسارات واضحة ومؤشرات أداء دقيقة لضمان حماية الموارد المائية وصونها للأجيال القادمة، وتوفير مياه صالحة للشرب تُدار بكفاءة ومسؤولية. ';
+  visionPart2: string =
+    this.en == 'en'
+      ? 'The Saudi Water Authority plays a pivotal role in enhancing the Kingdom’s water security through its regulatory, supervisory, and oversight functions. This contributes to sustainable water management, improving service efficiency and quality, adopting advanced technologies, fostering innovation, supporting economic growth, and protecting the environment.'
+      : 'وتضطلع الهيئة السعودية للمياه بدور محوري في تعزيز الأمن المائي للمملكة، من خلال دورها التنظيمي والرقابي والإشرافي، بما يُسهم في ضمان إدارة المياه بشكل مستدام، ورفع كفاءة وجودة الخدمات، إلى جانب تبني التقنيات الحديثة وتعزيز الابتكار، ودعم النمو الاقتصادي، وحماية البيئة. ';
 
   @ViewChild('swiperRef') swiper!: any;
   currentSlideIndex = 1;
@@ -147,12 +156,8 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         img: 'assets/images/vision/المالية.svg',
       },
     ];
-
-
-
   }
 }
-
 
 //   this.updateProgressBar();
 // }

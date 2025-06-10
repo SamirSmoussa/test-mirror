@@ -20,7 +20,7 @@ import { ContentComponent } from '../../../../_shared/dga-components/components-
     RouterModule,
     DgaPageContainerComponent,
     DgaButtonComponent,
-    ContentComponent
+    ContentComponent,
   ],
 })
 export class DgaRelatedSectorsComponent implements OnInit {
@@ -73,8 +73,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
       this.sectorTypes[3], // النقل والخزن (Transport and Storage)
       'Water Transmission Company',
       'شركة نقل المياه',
-      'It was established according to Cabinet Resolution No. (32), dated 11 Muharram 1441 AH, corresponding to September 10, 2019 AD. The establishment of the company is considered one of the results of the privatization program to achieve Saudi Vision 2030, and to achieve the objectives of the National Water Strategy, to be a pioneer in the water transmission and strategic storage sector, through the management, operation, and maintenance of water transmission, storage, and support systems in various regions of the Kingdom.',
-      'تم تأسيسـها وفــق قـــرار مجلـــس الـــوزراء رقــم (32)، بتـاريــخ 11 محـــرم 1441هــ المـوافــق 10 سبتمبــر 2019 م، ويعـتـبـر تأسيس الشركة أحد نتائج برنامج الـتخصيــص لتحقيق رؤيـة السعودية 2030، وبما يحقق أهداف الاستراتيجية الوطنية للمياه، لتكون رائدة في قطاع نقل المياه والخزن الاستراتيجي، من خلال إدارة وتشغيل وصيانة أنظمة نقل وتخزين وإسناد المياه في مختلف مناطق المملكة.',
+      'Water transmission operations involve transporting water from various sources whether desalinated seawater or naturally sourced through advanced transmission systems that rely on extensive pipeline networks specially designed to efficiently carry large volumes of water over long distances. These systems include high-capacity pumping stations, which are utilized to ensure efficient and reliable water delivery to all beneficiary regions across the diverse geographical terrains of the Kingdom.',
+      'تتم عمليات نقل المياه من مصادرها المختلفة، سواءً كانت محلاة من مياه البحر أو مستخرجة من مصادر طبيعية، عبر أنظمة نقل متقدمة تعتمد على شبكات أنابيب ضخمة صُمّمت خصيصًا لنقل كميات كبيرة من المياه لمسافات طويلة بكفاءة عالية. وتتضمن هذه الأنظمة محطات ضخ عالية القدرة، تُستخدم لضخ المياه بكفاءة وموثوقية عالية لجميع المناطق المستفيدة عبر مختلف التضاريس الجغرافية للمملكة.',
       'https://www.wttco.com',
       '../../assets/images/related-sectors/1-new.png',
       'assets/images/related-sectors/1-new.png',
@@ -118,8 +118,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
       this.sectorTypes[2], // التوزيع والمعالجة (Distribution and Treatment)
       'National Water Company',
       'شركة المياه الوطنية',
-      'The National Water Company was established in 2008, specializing in providing water and sanitation services according to the latest international standards through the combined efforts of national cadres and elite operators of this vital facility. The company dedicates its efforts to connecting all its customers to water and sanitation networks, preserving natural water resources, and protecting the environment.',
-      'تأسست شركة المياه الوطنية عام 2008، وتختص في تقديم خدمات المياه والصرف الصحي وفق أحدث المعايير العالمية بتضافر جهود الكوادر الوطنية مع نخبة من مشغلي هذا المرفق الحيوي، حيث تقوم الشركة بتكريس جهودها لربط جميع عملائها بشبكات المياه والصرف الصحي، والحفاظ على موارد المياه الطبيعية وحماية البيئة.',
+      'The National Water Company is a Saudi joint-stock company fully owned by the state through the Public Investment Fund. Established in 2008, it specializes in providing water and wastewater services according to the latest international standards. Harnessing the efforts of national cadres, the company is dedicated to connecting all its customers to water and wastewater networks while preserving natural water resources and protecting the environment.',
+      'شركة مساهمة سعودية مملوكة بالكامل للدولة متمثلة في صندوق الاستثمارات العامة، أُسست عام 2008م وتختص في تقديم خدمات المياه والصرف الصحي، وفق أحدث المعايير العالمية بتضافر جهود الكوادر الوطنية، تكرس الشركة جهودها لربط جميع عملائها بشبكات المياه والصرف الصحي، والحفاظ على موارد المياه الطبيعية وحماية البيئة.',
       'https://www.nwc.com.sa/AR/Pages/default.aspx',
       '../../assets/images/related-sectors/6.png',
       'assets/images/related-sectors/6.png',
@@ -127,12 +127,12 @@ export class DgaRelatedSectorsComponent implements OnInit {
       ['Water Distribution Systems', 'Sewage Treatment'],
       ['أنظمة توزيع المياه', 'معالجة الصرف الصحي'],
       [
-        'After fresh water is transported, it is transferred to a local distribution network that includes smaller pipes that deliver water to homes, public buildings, and facilities. The distribution network is divided into several zones to facilitate control of the flow of water and ensure that it reaches all consumers efficiently. Valves are usually used to control the flow of water and stop it when necessary. The design of the distribution network depends on factors such as population density, the geography of the area, and the different uses of water. The pipes used for distribution are often made of materials such as cast iron or reinforced plastic to withstand the pressure of the water and ensure that they do not leak.',
-        'Wastewater treatment is the process of purifying wastewater (water used in homes, industrial facilities, and public utilities) and recycling or disposing of it in an environmentally safe manner. This process is essential to protect water resources from pollution and ensure clean and healthy water for human and environmental use.',
+        'The water distribution phase begins after production, where water is transferred and delivered to water distribution systems through receiving gates. It is then pumped to reservoirs and distribution networks to consumers requesting the service (households, public buildings, and facilities) in a manner that ensures efficient and high-quality delivery according to international standards. This process also ensures ease of control over supply operations and water flow following best global practices. <br> <br> Water distribution systems depend on several factors, including demand volume based on the population density of the serviced area and its geographical nature. Various types of pipes and accessories are used within these systems to ensure safe and hygienic water delivery to consumers.',
+        'Wastewater treatment aims to convert sewage generated from urban use—including commercial wastewater—into water that is safe both health-wise and environmentally. This is achieved through collection networks that transport wastewater to treatment plants, where biological, physical, industrial, or natural methods are applied to remove pollutants. The treated water is then suitable for reuse in urban, industrial, or agricultural purposes, depending on its treatment level, or safely discharged into the environment. This process is essential for protecting water resources from pollution and ensuring the availability of water suitable for reuse.',
       ],
       [
-        'بعد نقل المياه العذبة، تنتقل إلى شبكة توزيع محلية تشمل أنابيب أصغر توصل المياه إلى المنازل والمباني العامة والمرافق. تُقسم شبكة التوزيع إلى عدة مناطق لتسهيل التحكم في تدفق المياه وضمان وصولها بكفاءة إلى كل المستهلكين. عادة ما يتم استخدام صمامات للتحكم في تدفق المياه وإيقافها عند الضرورة. يعتمد تصميم شبكة التوزيع على عوامل مثل كثافة السكان، جغرافيا المنطقة، والاستخدامات المختلفة للمياه. كما أن الأنابيب المستخدمة في التوزيع تُصنع غالبًا من مواد مثل الحديد الزهر أو البلاستيك المقوى لتحمل ضغط المياه وضمان عدم تسربها.',
-        'معالجة الصرف الصحي هي عملية تهدف إلى تنقية المياه العادمة (المياه المستخدمة في المنازل، المنشآت الصناعية، والمرافق العامة) وإعادة تدويرها أو تصريفها بطريقة آمنة للبيئة. تُعد هذه العملية ضرورية لحماية الموارد المائية من التلوث وضمان توفير مياه نظيفة وصحية للاستخدام البشري والبيئي.',
+        'تبدأ مرحلة توزيع المياه بعد الإنتاج، إذ يتم نقلها وتسليمها إلى أنظمة توزيع المياه عبر بوابات استلام، ثم تُضخ إلى خزانات وشبكات توزيع المياه إلى المستهلكين طالبي الخدمة (المنازل، والمباني العامة، والمرافق) بشكل يضمن وصولها بكفاءة وجودة عالية وفق المعايير العالمية، وبطرق تضمن سهولة التحكّم في عمليات الإمداد وتدفق المياه وفق أفضل الممارسات العالمية. <br> <br> تعتمد أنظمة توزيع المياه على عدة عوامل؛ منها حجم الطلب المبني على الكثافة السكانية للمنطقة المخدومة، وطبيعتها الجغرافية، وتستخدم نوعيات مختلفة من الأنابيب وملحقاتها ضمن أنظمة التوزيع، بهدف وصول المياه بشكل آمن وصحي إلى المستهلكين.',
+        'هي عملية تهدف إلى تحويل مياه الصرف الصحي الناتجة عن الاستخدام الحضري -بما فيها مياه الصرف التجاري- إلى مياه آمنة صحيًا وبيئيًا، إذ يتم ذلك من خلال شبكات تجميع، ثم تُنقل إلى محطات المعالجة لمعالجتها بطرق حيوية وفيزيائية وصناعية، أو طبيعية لإزالة الملوثات، وتحويلها إلى مياه قابلة لإعادة الاستخدام للأغراض الحضرية، أو الصناعية، أو الزراعية، وفقًا لدرجة معالجتها أو تصريفها بطريقة آمنة للبيئة، وتُعد هذه العملية ضرورية لحماية الموارد المائية من التلوث، وضمان توفير مياه صالحة لإعادة الاستخدام.',
       ]
     ),
     new Sector_2(
@@ -169,23 +169,21 @@ export class DgaRelatedSectorsComponent implements OnInit {
       ['Saudi Water Partnership Company'],
       ['الشركة السعودية لشراكات المياه'],
       [
-        'Established in 2003, the Saudi Water Partnership Company plays the role of the water sector privatization arm in offering projects for desalinated, purified, treated, and untreated water plants, all other types of water, strategic water storage projects, water transmission line projects, dam projects, signing and managing related agreements, and purchasing and selling all types of water wholesale (not including selling to the consumer) in partnership with the private sector. The company aims to provide high-quality water services and ensure the purchase of water and its services at an acceptable cost through transparent competitions, while maintaining environmental and financial sustainability.',
+        'The supply chain in the Kingdom of Saudi Arabia relies on a network of stakeholders that play a vital role in ensuring the sustainability of water supplies across the country. This encompasses production, transmission, storage, and distribution systems, as well as wastewater treatment and reuse systems. In this context, the Saudi Water Partnerships Company plays a pivotal role in enhancing private sector participation within the water sector and its ecosystem. <br> <br> Aligned with Saudi Vision 2030, the Saudi Water Partnerships Company actively contributes to achieving the targets of the National Water Strategy. Its mission is to ensure the sustainability and security of water resources, protect the environment, provide reliable supply, deliver services that meet beneficiary satisfaction, and strengthen governance to support economic and social development. <br> <br>  The Company is a leading entity in the Kingdom’s water sector, wholly owned by the Ministry of Finance. It was established in 2003 as a Limited Liability Company pursuant to the Supreme Economic Council Resolution No. (23/5) dated 23/3/1423 AH, with the objective of activating public-private partnership (PPP) within the framework of the sector’s partnership system. <br> <br> The Company acts as the primary purchaser of all types of water, including desalinated, purified, and treated water. It is also responsible for issuing and managing contracts for water and wastewater projects, transmission lines, strategic storage facilities, and dams. Additionally, it contributes specialized consultancy services in privatization, project development, and contract management, supporting the development, efficiency, and sustainability of the water sector’s infrastructure.',
       ],
       [
-        'تأسست الشركة السعودية لشراكات المياه عام 2003م؛ حيث تلعب دور ذراع تخصيص قطاع المياه في طرح مشاريع محطات المياه المحلاة والمنقاة والمعالجة وغير المعالجة وجميع أنواع المياه الأخرى ومشاريع الخزن الاستراتيجي للمياه ومشاريع خطوط نقل المياه ومشاريع السدود وتوقيع وإدارة الاتفاقيات المرتبطة بذلك وشراء جميع أنواع المياه وبيعها بالجملة (ولا يشمل بيعها للمستهلك) بالشراكة مع القطاع الخاص. وتهدف الشركة إلى تقديم خدمات مياه عالية الجودة وضمان شراء المياه وخدماتها بتكلفة مقبولة من خلال المنافسات الشفافة، مع المحافظة على الاستدامة البيئية والمالية.',
+        'تعتمد سلسلة التوريد في المملكة العربية السعودية على مجموعة من الجهات المعنية، التي تلعب دورًا كبيرًا في ضمان استدامة إمدادات المياه في المملكة، بدءًا من أنظمة الإنتاج والنقل والتخزين والتوزيع، وصولاً إلى أنظمة معالجة مياه الصرف الصحي واستخدام المياه المتجددة، وهنا يأتي دور الشركة السعودية لشراكات المياه في تعزيز مشاركة القطاع الخاص في قطاع المياه ونظامه البيئي.<br> <br>  بالمواكبة مع رؤية المملكة   2030 ينطلق  دور الشركة السعودية لشراكات المياه بالمساهمة الفعالة في تحقيق مستهدفات الاستراتيجية الوطنية للمياه من أجل ضمان استدامة وتأمين موارد المياه والمحافظة على البيئة وتوفير إمداد آمن، وتقديم خدمات ترتقي برضا المستفيدين، وتعزيز الحوكمة للمساهمة في تحقيق التنمية الاقتصادية والاجتماعية.<br> <br> وتُعد الشركة كيانًا رائدًا في قطاع المياه بالمملكة العربية السعودية، وتعود ملكيتها بالكامل إلى وزارة المالية، تأسست في عام2003م بوصفها شركة ذات مسؤولية محدودة، بموجب قرار المجلس الاقتصادي الأعلى رقم (23/5) وتاريخ 23/3/1423هـ، بهدف تفعيل الشراكة بين القطاعين العام والخاص ضمن إطار نظام الشراكة بين القطاعين (PPP). <br> <br> تضطلع الشركة بدور المشتري الرئيسي لجميع أنواع المياه من بينها (المياه المحلاة، والمنقاة، والمعالجة) وغيرها، كما تتولى مهام طرح وإدارة عقود مشروعات المياه والصرف الصحي ومشروعات خطوط النقل والخزن الاستراتيجي والسدود، إلى جانب مساهمتها في تقديم الخدمات الاستشارية المتخصصة في مجالات الخصخصة، وتطوير المشروعات وإدارة العقود، بما يدعم تطوير البنية التحتية لقطاع المياه ويعزز كفاءته واستدامته.',
       ]
     ),
   ];
-// section 1 data
+  // section 1 data
   vision: ILocalizedItem = {
     en: 'Vision',
     ar: 'الرؤية',
   };
   visionArticle: ILocalizedItem = {
-
     en: 'Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
     ar: 'التميز في إدارة وتطوير قطاعات الري وإعادة استخدام المياه المجددة والسدود لتحقيق الاستدامة.',
-
   };
   message: ILocalizedItem = {
     en: 'Mission',
@@ -196,55 +194,55 @@ export class DgaRelatedSectorsComponent implements OnInit {
     ar: 'التوسع باستخدام موارد المياه المستدامة عن طريق تطوير شبكة متكاملة لنقل وتوزيع المياه بالاعتماد على تقنيات جديدة لتعزيز الكفاءة الحقلية، وضمان توفير إمدادات مياه آمنة ومستمرة لجميع القطاعات.',
   };
 
-   strategicThemes = [
-  {
-    en: 'Resource sustainability',
-    ar: 'استدامة الموارد'
-  },
-  {
-    en: 'Service quality and availability',
-    ar: 'الجودة وتوفر الخدمات'
-  },
-  {
-    en: 'Social well-being',
-    ar: 'الرفاه الاجتماعي'
-  },
-  {
-    en: 'Economic contribution',
-    ar: 'الإسهام الاقتصادي'
-  },
-  {
-    en: 'Awareness',
-    ar: 'التوعية'
-  },
-  {
-    en: 'Safety',
-    ar: 'السلامة'
-  }
-];
+  strategicThemes = [
+    {
+      en: 'Resource sustainability',
+      ar: 'استدامة الموارد',
+    },
+    {
+      en: 'Service quality and availability',
+      ar: 'الجودة وتوفر الخدمات',
+    },
+    {
+      en: 'Social well-being',
+      ar: 'الرفاه الاجتماعي',
+    },
+    {
+      en: 'Economic contribution',
+      ar: 'الإسهام الاقتصادي',
+    },
+    {
+      en: 'Awareness',
+      ar: 'التوعية',
+    },
+    {
+      en: 'Safety',
+      ar: 'السلامة',
+    },
+  ];
 
- coreValues = [
-  {
-    en: 'Responsibility',
-    ar: 'المسؤولية'
-  },
-  {
-    en: 'Efficiency',
-    ar: 'الكفاءة'
-  },
-  {
-    en: 'Customer focus',
-    ar: 'التركيز على العملاء'
-  },
-  {
-    en: 'Professionalism',
-    ar: 'الاحترافية'
-  },
-  {
-    en: 'Sustainability',
-    ar: 'الاستدامة'
-  }
-];
+  coreValues = [
+    {
+      en: 'Responsibility',
+      ar: 'المسؤولية',
+    },
+    {
+      en: 'Efficiency',
+      ar: 'الكفاءة',
+    },
+    {
+      en: 'Customer focus',
+      ar: 'التركيز على العملاء',
+    },
+    {
+      en: 'Professionalism',
+      ar: 'الاحترافية',
+    },
+    {
+      en: 'Sustainability',
+      ar: 'الاستدامة',
+    },
+  ];
 
   constructor(
     private route: ActivatedRoute,
