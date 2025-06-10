@@ -206,8 +206,8 @@ export class SafeUsagePolicyComponent implements OnInit {
     },
   ];
   referencesLinkText: ILocalizedItem = {
-    en: 'To view the policy:',
-    ar: 'للاطلاع عليها من خلال الرابط:',
+    en: 'To view the policy',
+    ar: 'للإطلاع على الضوابط',
   };
 
   description: ILocalizedItem = {

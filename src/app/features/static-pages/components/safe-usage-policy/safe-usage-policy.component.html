@@ -272,7 +272,7 @@
   </section> -->
 
   <!-- References Section -->
-  <!-- <section class="w-full">
+  <section class="w-full">
     <div
       class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
       data-aos="fade-up"
@@ -311,19 +311,20 @@
         data-aos-easing="ease-in-out"
         [attr.data-aos-delay]="200"
       >
-        <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
-          {{ referencesLinkText[language] }}
+        <div class="w-fit">
           <a
+            class="link-DGA font-normal hover:underline flex items-center gap-1"
             [href]="
               'https://nca.gov.sa/ar/telework_cybersecurity_controls-en.pdf'
             "
-            class="text-[var(--dga-green-text-color)] hover:underline"
             target="_blank"
           >
-            {{ "https://nca.gov.sa/ar/telework_cybersecurity_controls-en.pdf" }}
+            {{ referencesLinkText[language] }}
+
+            <i class="fa-solid fa-file-pdf"></i>
           </a>
-        </p>
+        </div>
       </div>
     </div>
-  </section> -->
+  </section>
 </app-dga-page-container>
