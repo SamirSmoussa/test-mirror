@@ -284,6 +284,13 @@ export const routes: Routes = [
         './features/policies-and-legal/components/dga-policies/dga-policies.component'
       ).then((m) => m.DgaPoliciesComponent),
   },
+  {
+    path: 'customer-charter',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/customer-charter/customer-charter.component'
+      ).then((m) => m.CustomerCharterComponent),
+  },
 
   // Communication
   {
