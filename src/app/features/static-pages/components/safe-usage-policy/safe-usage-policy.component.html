@@ -1,0 +1,329 @@
+<app-dga-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
+  <!-- Introduction Section -->
+  <section
+    class="w-full"
+    data-aos="fade-up"
+    data-aos-duration="300"
+    data-aos-easing="ease-in-out"
+  >
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20">
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ intro[language] }}
+      </h2>
+      <app-content>
+        <p
+          class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] whitespace-pre-line"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ introContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Safe Usage Guidelines Section -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ safeUsageTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-6"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ safeUsageIntro[language] }}
+        </p>
+      </app-content>
+
+      <div class="space-y-4">
+        <div
+          *ngFor="let guideline of safeUsageGuidelines; let i = index"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          [attr.data-aos-delay]="i * 30"
+          class="flex items-start gap-3"
+        >
+          <div
+            class="flex-shrink-0 w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full mt-2"
+          ></div>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ guideline[language] }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy Section -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ privacyPolicyTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-5"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ privacyPolicyContent1[language] }}
+        </p>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)] mb-5"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          data-aos-delay="100"
+        >
+          {{ privacyPolicyContent2[language] }}
+        </p>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          data-aos-delay="200"
+        >
+          {{ privacyPolicyContent3[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Roles and Responsibilities Section -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ rolesTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ rolesContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Compliance Section -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ complianceTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ complianceContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Exception Criteria Section -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ exceptionTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ exceptionContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Document Validity Section -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ validityTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ validityContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Approval of Amendments Section -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ approvalTitle[language] }}
+      </h2>
+
+      <app-content>
+        <p
+          class="dga-text-title-desc text-[var(--dga-black-text-color)]"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+        >
+          {{ approvalContent[language] }}
+        </p>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- References Section -->
+  <section class="w-full">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-10 lg:py-14"
+      data-aos="fade-up"
+      data-aos-duration="300"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
+        {{ referencesTitle[language] }}
+      </h2>
+
+      <div class="space-y-3">
+        <div
+          *ngFor="let reference of referencesList; let i = index"
+          data-aos="fade-up"
+          data-aos-duration="500"
+          data-aos-easing="ease-in-out"
+          [attr.data-aos-delay]="i * 50"
+          class="flex items-start gap-3"
+        >
+          <div
+            class="flex-shrink-0 w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full mt-2"
+          ></div>
+          <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ reference[language] }}
+          </p>
+        </div>
+      </div>
+      <div
+        class="mt-5"
+        data-aos="fade-up"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        [attr.data-aos-delay]="200"
+      >
+        <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+          {{ referencesLinkText[language] }}
+          <a
+            [href]="
+              'https://nca.gov.sa/ar/telework_cybersecurity_controls-en.pdf'
+            "
+            class="text-[var(--dga-green-text-color)] hover:underline"
+            target="_blank"
+          >
+            {{ "https://nca.gov.sa/ar/telework_cybersecurity_controls-en.pdf" }}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>
