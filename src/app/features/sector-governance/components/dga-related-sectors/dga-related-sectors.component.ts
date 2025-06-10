@@ -73,8 +73,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
       this.sectorTypes[3], // النقل والخزن (Transport and Storage)
       'Water Transmission Company',
       'شركة نقل المياه',
-      'It was established according to Cabinet Resolution No. (32), dated 11 Muharram 1441 AH, corresponding to September 10, 2019 AD. The establishment of the company is considered one of the results of the privatization program to achieve Saudi Vision 2030, and to achieve the objectives of the National Water Strategy, to be a pioneer in the water transmission and strategic storage sector, through the management, operation, and maintenance of water transmission, storage, and support systems in various regions of the Kingdom.',
-      'تم تأسيسـها وفــق قـــرار مجلـــس الـــوزراء رقــم (32)، بتـاريــخ 11 محـــرم 1441هــ المـوافــق 10 سبتمبــر 2019 م، ويعـتـبـر تأسيس الشركة أحد نتائج برنامج الـتخصيــص لتحقيق رؤيـة السعودية 2030، وبما يحقق أهداف الاستراتيجية الوطنية للمياه، لتكون رائدة في قطاع نقل المياه والخزن الاستراتيجي، من خلال إدارة وتشغيل وصيانة أنظمة نقل وتخزين وإسناد المياه في مختلف مناطق المملكة.',
+      'Water transmission operations involve transporting water from various sources whether desalinated seawater or naturally sourced through advanced transmission systems that rely on extensive pipeline networks specially designed to efficiently carry large volumes of water over long distances. These systems include high-capacity pumping stations, which are utilized to ensure efficient and reliable water delivery to all beneficiary regions across the diverse geographical terrains of the Kingdom.',
+      'تتم عمليات نقل المياه من مصادرها المختلفة، سواءً كانت محلاة من مياه البحر أو مستخرجة من مصادر طبيعية، عبر أنظمة نقل متقدمة تعتمد على شبكات أنابيب ضخمة صُمّمت خصيصًا لنقل كميات كبيرة من المياه لمسافات طويلة بكفاءة عالية. وتتضمن هذه الأنظمة محطات ضخ عالية القدرة، تُستخدم لضخ المياه بكفاءة وموثوقية عالية لجميع المناطق المستفيدة عبر مختلف التضاريس الجغرافية للمملكة.',
       'https://www.wttco.com',
       '../../assets/images/related-sectors/1-new.png',
       'assets/images/related-sectors/1-new.png',
