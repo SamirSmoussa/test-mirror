@@ -78,8 +78,8 @@ export class CustomerCharterComponent implements OnInit {
 
   // Commitment C
   transparencyTitle: ILocalizedItem = {
-    en: 'C. Information Transparency',
-    ar: 'ج. شفافية المعلومات',
+    en: 'C. Information Transparency:',
+    ar: 'ج. شفافية المعلومات:',
   };
 
   transparencyContent: ILocalizedItem = {
@@ -94,7 +94,7 @@ export class CustomerCharterComponent implements OnInit {
 
   // Commitment D
   communicationTitle: ILocalizedItem = {
-    en: 'D. Communication and Participation Channels',
+    en: 'D. Communication and Participation Channels:',
     ar: 'د. توفير قنوات التواصل والمشاركة:',
   };
 
