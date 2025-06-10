@@ -25,9 +25,7 @@ export class CustomerCharterComponent implements OnInit {
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    {
-      title: { en: 'About SWA', ar: 'عن الهيئة' },
-    },
+
   ];
 
   pageName: ILocalizedItem = { en: 'Customer Charter', ar: 'ميثاق العملاء' };
