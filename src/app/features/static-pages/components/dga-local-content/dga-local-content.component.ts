@@ -12,8 +12,8 @@ import Swiper from 'swiper';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaCardInfoComponent } from '../../../../_shared/dga-components/dga-card-info/dga-card-info.component';
 import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
 @Component({
@@ -21,7 +21,13 @@ import { ContentComponent } from '../../../../_shared/dga-components/components-
   templateUrl: './dga-local-content.component.html',
   styleUrls: ['./dga-local-content.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaCardInfoComponent]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    ContentComponent,
+    DgaCardInfoComponent,
+  ],
 })
 export class DgaLocalContentComponent {
   en = $localize`:@@en:en`;
@@ -37,52 +43,66 @@ export class DgaLocalContentComponent {
   investmentData = [
     {
       title: {
-        en: 'Diversifying investment opportunities in the home economy and not being completely dependent on oil',
-        ar: 'تنويع الفرص الاستثمارية في اقتصاد الوطن وعدم الاعتماد الكلي على النفط',
+        en: 'Diversifying the economy, reducing dependence on oil, and increasing localization levels.',
+        ar: 'تنويع الاقتصاد وتقليل الاعتماد على النفط وزيادة مستويات التوطين.',
       },
-      img: '../../assets/images/local-content-icon/icon1.svg'
+      img: '../../assets/images/local-content-icon/icon1.svg',
     },
     {
       title: {
-        en: 'Overall development, growth, and economic sustainability.',
-        ar: 'التطور والنمو بشكل عام والاستدامة الاقتصادية',
+        en: 'Enhancing sustainable economic growth.',
+        ar: 'تعزيز النمو الاقتصادي المستدام.',
       },
-      img: '../../assets/images/local-content-icon/icon2.svg'
+      img: '../../assets/images/local-content-icon/icon2.svg',
     },
     {
       title: {
-        en: 'Increasing export opportunities and global competitiveness.',
-        ar: 'زيادة فرص التصدير للخارج والمنافسة عالمياً',
+        en: 'Increasing exports and boosting global competitiveness.',
+        ar: 'زيادة الصادرات وتعزيز المنافسة عالميًا.',
       },
-      img: '../../assets/images/local-content-icon/icon3.svg'
+      img: '../../assets/images/local-content-icon/icon3.svg',
     },
     {
       title: {
-        en: 'Advancing in research, development, and training.',
-        ar: 'التقدم في مجالات الأبحاث والتطوير والتدريب',
+        en: 'Supporting research, development, training, and fostering innovation.',
+        ar: 'دعم البحث والتطوير والتدريب، وتعزيز الابتكار.',
       },
-      img: '../../assets/images/local-content-icon/icon4.svg'
+      img: '../../assets/images/local-content-icon/icon4.svg',
     },
     {
       title: {
-        en: 'Reinvesting in the national economy and increasing local results.',
-        ar: 'إعادة الاستثمار في الاقتصاد الوطني وزيادة الناتج المحلي',
+        en: 'Reinvesting profits to increase the Gross Domestic Product (GDP).',
+        ar: 'إعادة استثمار الأرباح لزيادة الناتج المحلي.',
       },
-      img: '../../assets/images/local-content-icon/icon5.svg'
+      img: '../../assets/images/local-content-icon/icon5.svg',
     },
     {
       title: {
-        en: 'Enhancing job opportunities.',
-        ar: 'زيادة فرص العمل',
+        en: 'Creating new and high-quality job opportunities.',
+        ar: 'خلق فرص عمل جديدة ونوعية.',
       },
-      img: '../../assets/images/local-content-icon/icon6.svg'
+      img: '../../assets/images/local-content-icon/icon6.svg',
     },
     {
       title: {
-        en: 'Utilizing available raw materials locally in the industry.',
-        ar: 'استغلال الثروات والمواد الأولية المتوفرة محلياً في الصناعة',
+        en: 'Utilizing local resources to achieve self-sufficiency.',
+        ar: 'استغلال الموارد المحلية للاكتفاء الذاتي.',
       },
-      img: '../../assets/images/local-content-icon/icon7.svg'
+      img: '../../assets/images/local-content-icon/icon7.svg',
+    },
+    {
+      title: {
+        en: 'Increasing the total gross capital formation.',
+        ar: 'زيادة إجمالي تكوين رأس المال الإجمالي.',
+      },
+      img: '../../assets/images/local-content-icon/icon8.svg',
+    },
+    {
+      title: {
+        en: 'Growing investment in new productive assets within the water sector.',
+        ar: 'نمو الاستثمار في الأصول الإنتاجية الجديدة في قطاع المياه.',
+      },
+      img: '../../assets/images/local-content-icon/icon2.svg',
     },
   ];
 
@@ -101,7 +121,8 @@ export class DgaLocalContentComponent {
       en: 'Enhancing research and innovation',
       ar: 'تعـزيـــز البحـث والابتكــــار',
       img: '../../assets/images/dga-icons/check-list.svg',
-    }, {
+    },
+    {
       en: 'Building human capabilities',
       ar: 'بنـــاء القدرات البشرية',
       img: '../../assets/images/dga-icons/plant-03.svg',
@@ -110,66 +131,74 @@ export class DgaLocalContentComponent {
       en: 'Building strategic partnerships',
       ar: 'بنـــاء الشراكــات الاستراتيجــة',
       img: '../../assets/images/dga-icons/peer-to-peer-02.svg',
-
-    }
+    },
   ];
 
   sectorInitiativesData = [
     {
-      en: 'Policies, rules and regulations',
-      ar: 'السيــاســات والأنظمة واللوائح',
-      img: '../../assets/images/dga-icons/structure-04.svg'
+      en: 'Supportive government policies, regulations, and legislations',
+      ar: 'السياسات والأنظمة واللوائح الحكومية الداعمة',
+      img: '../../assets/images/dga-icons/structure-04.svg',
     },
     {
-      en: 'The research and training arm',
-      ar: 'الــذراع البحثي والتدريبي',
-      img: '../../assets/images/dga-icons/co-present.svg'
+      en: 'Research, training, development, and innovation',
+      ar: 'البحث، والتدريب، والتطوير، والابتكار',
+      img: '../../assets/images/dga-icons/co-present.svg',
     },
     {
-      en: 'Purchasing power of the water sector',
-      ar: 'القـــــوة الشرائية لقطاع المياه',
-      img: '../../assets/images/dga-icons/payment-02 2.svg'
+      en: 'Digital and technological infrastructure',
+      ar: 'البنية الرقمية والتقنية',
+      img: '../../assets/images/dga-icons/molecules 2.svg',
     },
     {
-      en: 'Digital and technical infrastructure',
-      ar: 'البنيــــة الرقمية والتقنية',
-      img: '../../assets/images/dga-icons/molecules 2.svg'
+      en: 'Expertise and the efficiency of human capital',
+      ar: 'الخبرات وكفاءة رأس المال البشري',
+      img: '../../assets/images/dga-icons/user-list (1) 2.svg',
     },
     {
-      en: 'Experience and efficiency of human capital',
-      ar: 'الخبــــــرات وكفاءة رأس المال البشري',
-      img: '../../assets/images/dga-icons/user-list (1) 2.svg'
-    }
+      en: 'Significant government capital expenditure in the water sector',
+      ar: 'الإنفاق الحكومي الرأسمالي الضخم في قطاع المياه',
+      img: '../../assets/images/dga-icons/payment-02 2.svg',
+    },
+    {
+      en: 'Increasing demand for water',
+      ar: 'الطلب المتزايد على المياه',
+      img: '../../assets/images/dga-icons/truck-droplet-solid.svg',
+    },
+    {
+      en: 'Strategic partnerships with local and global private sectors',
+      ar: 'الشراكات الاستراتيجية مع القطاع الخاص المحلي والعالمي',
+      img: '../../assets/images/dga-icons/handshake-regular.svg',
+    },
   ];
-
 
   workforceData = [
     {
       en: 'Workforce',
       ar: 'القــوى العاملــة',
-      img: '../../assets/images/dga-icons/user-group (1).svg'
+      img: '../../assets/images/dga-icons/user-group (1).svg',
     },
     {
       en: 'Goods and services',
       ar: 'السلــع والخدمــات',
-      img: '../../assets/images/dga-icons/tags.svg'
+      img: '../../assets/images/dga-icons/tags.svg',
     },
     {
       en: 'Capacity building',
       ar: 'بنــاء القـدرات',
-      img: '../../assets/images/dga-icons/give-star (1).svg'
+      img: '../../assets/images/dga-icons/give-star (1).svg',
     },
     {
       en: 'Asset depreciation',
       ar: 'إهـلاك الأصول',
-      img: '../../assets/images/dga-icons/waterfall-down-01.svg'
-    }
+      img: '../../assets/images/dga-icons/waterfall-down-01.svg',
+    },
   ];
 
-
-
-
-  pageName: ILocalizedItem = { en: 'Local Content and Strategic Partnerships Deputyship', ar: 'المحتوى المحلي' };
+  pageName: ILocalizedItem = {
+    en: 'Local Content and Strategic Partnerships Deputyship',
+    ar: 'المحتوى المحلي',
+  };
 
   @ViewChild('swiperContainer') swiperContainer!: ElementRef;
   swiperImage: any = [
@@ -198,7 +227,7 @@ export class DgaLocalContentComponent {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService
-  ) { }
+  ) {}
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {

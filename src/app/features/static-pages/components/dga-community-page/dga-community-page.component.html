@@ -1,82 +1,100 @@
 <!-- Header Section -->
-<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+<app-dga-page-container
+  [language]="language"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+>
   <!-- Content Section 1: مسؤوليتنا الاجتماعية -->
-  <div class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10  relative">
-    <div class="flex flex-col-reverse xl:flex-row justify-end items-center gap-8 xl:gap-16">
-
+  <div
+    class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative"
+  >
+    <div
+      class="flex flex-col-reverse xl:flex-row justify-end items-center gap-8 xl:gap-16"
+    >
       <!-- text -->
-      <div class=" w-full xl:w-1/2 ">
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
-          {{
-          en === "ar" ? "مسؤوليتنا الاجتماعية" : "Social Responsibility"
-          }}
-
+      <div class="w-full xl:w-1/2">
+        <h2
+          data-aos="fade-up"
+          data-aos-duration="300"
+          data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+        >
+          {{ en === "ar" ? "مسؤوليتنا الاجتماعية" : "Social Responsibility" }}
         </h2>
 
         <app-content>
-          <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify "
-            data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+          <p
+            class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify"
+            data-aos="fade-up"
+            data-aos-duration="400"
+            data-aos-easing="ease-in-out"
+          >
             {{
-            en === "ar"
-            ? "في إطار متكامل نمتثل في الهيئة السعودية للمياه لمتطلبات نظام العمل ضمن المنظومة الاجتماعية، ونتكامل
-            بدورنا مع جميع القطاعات الأخرى الهادفة إلى تحقيق العيش الكريم انطلاقاً من رؤية السعودية 2030م، وأهداف
-            برنامج التحول الوطني، وتوافقاً مع الأهداف الاستراتيجية للهيئة؛ تعزيزاً لجهودنا لضمان الأمن المائي، وتقديم
-            العون لمجتمعاتنا حتى تحظى بالاستدامة الاجتماعية."
-            : "In an integrated framework, we at the Saudi Water Authority comply with labor system requirements
-            within the social system, and we integrate with all other sectors aiming to achieve a decent living
-            starting from the Saudi Vision 2030, the goals of the National Transformation Program, and in alignment
-            with the Authority's strategic objectives; strengthening our efforts to ensure water security and
-            providing assistance to our communities to achieve social sustainability."
-            }} </p>
+              en === "ar"
+                ? "نؤمن في الهيئة السعودية للمياه أن المشاركة المجتمعية والوطنية تجسّد الالتزام بمسؤوليتها تجاه المجتمع، وتعمّق ارتباطنا ومستهدفات رؤية السعودية 2030 وبرامجها الطموحة، إذ نعمل من خلال مبادراتنا المتنوعة على التكامل مع الجهات كافة، بما يُسهم في تعزيز الوعي المجتمعي تجاه قضايا الأمن المائي والاستدامة."
+                : "At the Saudi Water Authority, we believe that community and national engagement embodies our commitment to social responsibility and strengthens our alignment with the objectives of Saudi Vision 2030 and its ambitious programs. Through our diverse initiatives, we strive to collaborate with all relevant entities to help raise public awareness on issues related to water security and sustainability."
+            }}
+          </p>
         </app-content>
       </div>
 
-
-      <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
-        class="w-full xl:w-1/2 xl:h-[317px]">
-        <img src="assets/images/local-auth/مسؤوليتنا الاجتماعية.webp" alt="Social Responsibility Image"
-          class="w-full h-full object-cover rounded-xl" />
+      <div
+        data-aos="zoom-in"
+        data-aos-duration="500"
+        data-aos-easing="ease-in-out"
+        class="w-full xl:w-1/2 xl:h-[317px]"
+      >
+        <img
+          src="assets/images/local-auth/مسؤوليتنا الاجتماعية.webp"
+          alt="Social Responsibility Image"
+          class="w-full h-full object-cover rounded-xl"
+        />
       </div>
     </div>
   </div>
 
   <div class="w-full bg-[var(--dga-green-light-bg-color)]">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 flex flex-col gap-8">
+    <div
+      class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 flex flex-col gap-8"
+    >
       <!-- العنوان الرئيسي مع الخط الأخضر -->
 
-      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] ">
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="300"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+      >
         {{ en === "ar" ? "مبادراتنا" : "Our Initiatives" }}
       </h2>
 
       <!-- محتوى المبادرات مع الخط الرمادي المتصل -->
-      <div class="self-stretch flex flex-col gap-8  w-full">
+      <div class="self-stretch flex flex-col gap-8 w-full">
         <!-- مبادرة 1 -->
         <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+          <h4
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2"
+          >
             {{
-            en === "ar"
-            ? "مبادرة أكاديمية أجيال للأطفال"
-            : "Generations Academy Initiative for Children"
+              en === "ar"
+                ? "مبادرة أكاديمية أجيال للأطفال"
+                : "Generations Academy Initiative for Children"
             }}
           </h4>
           <app-content>
-            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] text-justify " data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p
+              class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
               {{
-              en === "ar"
-              ? "نهدف في الهيئة السعودية للمياه إلى إحداث الأثر الطيّب في مجتمعاتنا، ونقدّر بعناية مواردنا المائية، ونعي
-              التحديات الخاصة بندرة المياه العذبة في بلادنا، ونحرص على توعية مجتمعاتنا بأن الماء هو جوهر الحياة، إيمانًا
-              منا بأن العمل التكاملي هو ما يبني المجتمعات المستدامة. وانتهاجاً لهذا المبدأ قمنا بتأسيس أكاديمية أجيال
-              لرفع وعي الأجيال الصاعدة بممارسات ترشيد استهلاك المياه، وبناء جيل مبتكر في قطاع المياه."
-              : "At the Saudi Water Authority, we aim to create a positive impact in our communities. We carefully value
-              our water resources and understand the challenges posed by the scarcity of fresh water in our country. We
-              are committed to raising awareness in our communities about the fact that water is the essence of life,
-              believing that collaborative efforts are what build sustainable communities. In line with this principle,
-              we have established the Generations Academy to raise the awareness of the younger generations on water
-              consumption practices and to build an innovative generation in the water sector."
+                en === "ar"
+                  ? "إيمانًا من الهيئة بأن العمل التكاملي أساس في بناء المجتمعات المستدامة، أسسنا أكاديمية أجيال لرفع وعي الأجيال الواعدة بممارسات ترشيد استهلاك المياه، وبناء جيل مبتكر في قطاع المياه، إذ نسعى من خلال الأكاديمية إلى تعزيز الأثر المجتمعي، بما يسهم في تعزيز العناية بالموارد المائية، وإعلاء قيم الاستدامة من خلال تكثيف الجهود المجتمعية."
+                  : "In line with our belief that integrated efforts are fundamental to building sustainable communities, the Saudi Water Authority established Ajyal Academy to raise awareness among future generations about water conservation practices and to foster a generation of innovators in the water sector. Through this academy, we aim to enhance social impact by promoting water resource stewardship and reinforcing sustainability values through active community engagement."
               }}
             </p>
           </app-content>
@@ -84,59 +102,60 @@
         <!-- مبادرة 2 -->
 
         <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+          <h4
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2"
+          >
             {{
-            en === "ar"
-            ? "مبادرة رفع جودة الحياة"
-            : "Quality of Life Initiative"
+              en === "ar"
+                ? "مبادرة رفع جودة الحياة"
+                : "Quality of Life Initiative"
             }}
           </h4>
           <app-content>
-            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] text-justify " data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p
+              class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
               {{
-              en === "ar"
-              ? "نسعى في الهيئة السعودية للمياه إلى الارتقاء بالمشهد الحضري، وزيادة مساحات الغطاء النباتي في محافظات
-              المملكة، والمرافق العامة، إضافة إلى جهودنا في رفع مستوى الوعي لتبني نمط الحياة الصحية، ودعم أهداف تنمية
-              المجتمعات. كما ننظم العديد من المبادرات الإنسانية؛ إيماناً منا بمسؤوليتنا تجاه مجتمعنا."
-              : "At the Saudi Water Authority, we strive to enhance the urban landscape and increase green spaces in the
-              provinces of the Kingdom and in public facilities. In addition to our efforts to raise awareness for
-              adopting a healthy lifestyle and supporting community development goals, we also organize various
-              humanitarian initiatives, driven by our belief in our responsibility towards our community."
+                en === "ar"
+                  ? "نسعى في الهيئة السعودية للمياه إلى الارتقاء بالمشهد الحضري، وزيادة مساحات الغطاء النباتي في محافظات المملكة والمرافق العامة كافة، إضافة إلى جهودنا في رفع مستوى الوعي لتبني نمط الحياة الصحية، ودعم أهداف تنمية المجتمعات، كما ننظم العديد من المبادرات الإنسانية؛ إيمانًا منّا بمسؤوليتنا تجاه مجتمعنا."
+                  : "At the Saudi Water Authority, we are committed to improving the urban landscape and expanding green spaces across the Kingdom’s governorates and public facilities. Our efforts also extend to raising awareness about healthy lifestyle choices and supporting community development goals. In addition, we organize a range of humanitarian initiatives as part of our firm commitment to social responsibility."
               }}
             </p>
           </app-content>
         </div>
 
-
         <!-- مبادرة 3 -->
 
         <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+          <h4
+            data-aos="fade-up"
+            data-aos-duration="300"
+            data-aos-easing="ease-in-out"
+            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2"
+          >
             {{
-            en === "ar"
-            ? "مبادرة تبني المبتكرين"
-            : "Innovators Adoption Initiative"
+              en === "ar"
+                ? "مبادرة تبني المبتكرين"
+                : "Innovators Adoption Initiative"
             }}
           </h4>
           <app-content>
-            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] text-justify " data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p
+              class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify"
+              data-aos="fade-up"
+              data-aos-duration="400"
+              data-aos-easing="ease-in-out"
+            >
               {{
-              en === "ar"
-              ? "يعكس احتضاننا للمبتكرين في الهيئة السعودية للمياه عزمنا  بدعم المبادرات ذات الأثر العالي في مجال تقنيات
-              المياه، مما يساهم في استدامة الأمن المائي، ودعم الاقتصاد الوطني، والمحتوى المحلي، وتحويل الفكرة إلى واقع.
-              وفي هذا الصدد قامت الهيئة مؤخراً بإطلاق برنامج هاكاثون مبتكرون SWA Thon والذي يشمل خمسة مسارات تخصصية؛
-              تُتاح الفرصة للمشاركين فيه بالعمل مع فرق من خلفيات مهنية مختلفة؛ لابتكار حلول للتحديات المعنيّة باستخدام
-              أساليب التفكير خارج الصندوق."
-              : "Our embrace of innovators at the Saudi Water Authority reflects our commitment to supporting
-              high-impact initiatives in the field of water technologies, contributing to water security sustainability,
-              supporting the national economy, and promoting local content by turning ideas into reality. In this
-              context, the Authority has recently launched the Innovators SWA Thon Hackathon, which includes five
-              specialized tracks. Participants are given the opportunity to work with teams from diverse professional
-              backgrounds to innovate solutions for related challenges using out-of-the-box thinking methods."
+                en === "ar"
+                  ? "نؤمن في الهيئة السعودية للمياه أن الابتكار ركيزة أساسية لاستدامة الأمن المائي ودعم الاقتصاد الوطني، إذ نحرص على احتضان المبتكرين ودعم المبادرات عالية الأثر في تقنيات المياه، بما يُسهم في إثراء المحتوى المحلي وتحويل الأفكار المبتكرة إلى واقع، وامتدادًا لهذا التوجّه أطلقنا برنامج (هاكاثون مبتكرون  SWA Thon)، الذي يضم خمسة مسارات تخصصية، ويتيح للمشاركين فرصة العمل ضمن فرق متعددة التخصصات؛ لتقديم حلول مبتكرة لتحديات قطاع المياه باستخدام أساليب التفكير الإبداعي والتقنيات الحديثة."
+                  : "We believe that innovation is a cornerstone of water security and a driver of national economic growth. The Saudi Water Authority is dedicated to supporting high-impact initiatives and nurturing innovators in water technologies, thereby enriching local content and turning creative ideas into tangible solutions. In line with this vision, we launched the SWA Thon Innovators Hackathon a program featuring five specialized tracks that offers participants the opportunity to work in multidisciplinary teams to develop innovative solutions to water sector challenges using creative thinking methods and modern technologies."
               }}
             </p>
           </app-content>
@@ -145,24 +164,33 @@
     </div>
   </div>
 
-
   <!-- Content Section: برامجنا -->
   <div class="w-full">
-    <div class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
-      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+    <div
+      class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10"
+    >
+      <h2
+        data-aos="fade-up"
+        data-aos-duration="300"
+        data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+      >
         {{ en === "ar" ? "برامجنا" : "Our Programs" }}
-
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" data-aos="fade-up" data-aos-duration="350"
-        data-aos-easing="ease-in-out">
-
-        <app-dga-news-card *ngFor="let card of cardsData" [news]="card" [btn]="false"
-          [description]="true"></app-dga-news-card>
-
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+        data-aos="fade-up"
+        data-aos-duration="350"
+        data-aos-easing="ease-in-out"
+      >
+        <app-dga-news-card
+          *ngFor="let card of cardsData"
+          [news]="card"
+          [btn]="false"
+          [description]="true"
+        ></app-dga-news-card>
       </div>
-
     </div>
   </div>
 </app-dga-page-container>

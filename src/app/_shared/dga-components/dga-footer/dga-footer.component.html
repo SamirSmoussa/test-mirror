@@ -43,6 +43,26 @@
               }}
             </a>
           </li>
+          <li>
+            <a [routerLink]="['/', 'customer-charter']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "ميثاق العملاء"
+              : "Customer Charter"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'safe-usage-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? 'سياسة الاستخدام الآمن'
+              : "Safe Usage Policy"
+              }}
+            </a>
+          </li>
 
           <li>
             <a [routerLink]="['/', 'service-level-agreement']"
@@ -115,6 +135,12 @@
 
         <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
         <ul role="list" class="mt-[16px] space-y-4">
+          <li>
+            <a [routerLink]="['/', 'jadarat']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "المنصة الوطنية الموحدة للتوظيف" : "Unified National Employment Platform" }}
+            </a>
+          </li>
           <li>
             <a href="https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
