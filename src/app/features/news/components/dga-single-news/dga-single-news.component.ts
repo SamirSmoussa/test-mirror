@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, makeStateKey, OnInit, PLATFORM_ID, TransferState } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
@@ -53,7 +53,9 @@ export class DgaSingleNewsComponent {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private state: TransferState
+
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
@@ -61,66 +63,31 @@ export class DgaSingleNewsComponent {
   }
 
   ngOnInit() {
-    // Always use paramMap subscription for consistent route parameter handling
     this.route.paramMap.subscribe((params) => {
-      const id = params.get('id')!;
+      const id = params.get('id');
+      if (!id) {
+        this.router.navigate(['/404']);
+        return;
+      }
 
-      this.newsService.gitNewsBySlugFromApi(id).subscribe({
-        next: (item) => {
-          console.log(item);
-          this.news = item
-          this.showImage = true;
-          this.setMetaTagsNewsApi();
-          if (item) {
-            const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
-            const truncate = (str: string, max: number): string =>
-              str.length > max ? str.slice(0, max) + "..." : str;
+      const NEWS_KEY = makeStateKey<any>('news-' + id);
 
-            const rawArTitle = item.newsAr?.title || "(no Arabic title)";
-            const rawEnTitle = item.newsEn?.title;
+      if (this.state.hasKey(NEWS_KEY)) {
+        this.news = this.state.get<any>(NEWS_KEY, null);
+        this.setMetaTagsNewsApi();
+      } else {
+        this.newsService.gitNewsBySlugFromApi(id).subscribe({
+          next: (item) => {
+            this.news = item;
+            this.setMetaTagsNewsApi();
 
-            const arTitle = truncate(stripHtmlTags(rawArTitle), 70);
-            const enTitle = rawEnTitle ? truncate(stripHtmlTags(rawEnTitle), 60) : `(no English) ${arTitle}`;
-
-            this.pageName = {
-              en: enTitle,
-              ar: arTitle
-            };
-          }
-
-        },
-
-        error: (err) => {
-          console.log(err);
-          this.router.navigate(['/404']);
-        },
-      });
-      //  else {
-      //   // Non-staging environment logic
-      //   this.newsId = id;
-      //   if (this.newsId) {
-      //     const numId = parseInt(this.newsId, 10);
-      //     this.newsService.getNewsById(numId).subscribe({
-      //       next: (item) => {
-      //         this.showImage = true;
-      //         this.newsItem = item;
-      //         if (item?.contentImageUrl) {
-      //           this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
-      //         }
-      //         this.setMetaTagsNews();
-      //         if (item) {
-      //           this.pageName = {
-      //             en: item.shortTitle + "...",
-      //             ar: item.shortTitleAr + "..."
-      //           };
-      //         }
-      //       },
-      //       error: () => {
-      //         this.router.navigate(['/404']);
-      //       },
-      //     });
-      //   }
-      // }
+            if (this.isServer) {
+              this.state.set(NEWS_KEY, item);
+            }
+          },
+          error: () => this.router.navigate(['/404'])
+        });
+      }
     });
   }
 
@@ -315,13 +282,6 @@ export class DgaSingleNewsComponent {
       : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news?.newsAr?.title || '')}`;
 
     this.titleService.setTitle(title);
-
-    // console.log('SEO Image:', seoImg);
-    // console.log('Sanitized Image:', imageUrl);
-    // console.log('Title:', title);
-    // console.log('Title:', title.length);
-    // console.log('Description:', description);
-
     this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'keywords', content: keywords });
     this.metaService.updateTag({ name: 'description', content: description });
@@ -338,6 +298,7 @@ export class DgaSingleNewsComponent {
     this.metaService.updateTag({ name: 'twitter:description', content: description });
     this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
   }
-
 }
+
+
 
