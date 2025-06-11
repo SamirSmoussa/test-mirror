@@ -8,7 +8,7 @@ import AOS from 'aos';
 import { GaAnalyticsService } from './app/_shared/_services/ga-analytics.service';
 import { environment } from './environments/environment';
 
-AOS.init();
+// AOS.init();
 
 const bootstrap = async () => {
   try {

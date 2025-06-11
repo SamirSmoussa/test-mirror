@@ -124,7 +124,7 @@ export class AppComponent implements OnInit {
 
       if (this.isBrowser) {
         setTimeout(() => {
-          AOS.refresh();
+          // AOS.refresh();
         }, 100);
 
         // Update UserWay widget visibility on route change
@@ -542,7 +542,7 @@ export class AppComponent implements OnInit {
     // this.addMetaTags();
     if (this.isBrowser) {
       setTimeout(() => {
-        AOS.init();
+        // AOS.init();
       }, 100);
     }
 
