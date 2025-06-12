@@ -5,43 +5,75 @@
   </div>
 
   <!-- Arabic News Container -->
-  <div *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false"
-    class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
-    <!-- Optional: Add breadcrumb here if needed -->
-    <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
-      [pageName]="pageName"></app-dga-breadcrumb>
+  <ng-container *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false">
+    <div *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false"
+      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      <!-- Optional: Add breadcrumb here if needed -->
+      <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+        [pageName]="pageName"></app-dga-breadcrumb>
 
-    <!-- Title section -->
+      <!-- Title section -->
 
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
-      <h1>
-        <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></div>
+      <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
+        <h1>
+          <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></div>
 
-      </h1>
-    </div>
+        </h1>
+      </div>
 
-    <!-- Main image with load handling -->
-    <div class="w-full mb-10">
-      <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
-        class="w-full h-full object-cover rounded-lg" />
-    </div>
+      <!-- Main image with load handling -->
+      <div class="w-full mb-10">
+        <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
+          class="w-full h-full object-cover rounded-lg" />
+      </div>
 
-    <!-- Date and location separator -->
-    <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
-      <p>{{ news?.newsAr?.newsLocationString || 'المملكة العربية السعودية' }}</p>
-      <p>.</p>
-      <p>{{ news?.newsDate | date }}</p>
-    </div>
+      <!-- Date and location separator -->
+      <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
+        <p>{{ news?.newsAr?.newsLocationString || 'المملكة العربية السعودية' }}</p>
+        <p>.</p>
+        <p>{{ news?.newsDate | date }}</p>
+      </div>
 
-    <!-- Main content -->
-    <div [innerHTML]="news?.newsAr?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'rtl'"></div>
+      <!-- Main content -->
+      <div [innerHTML]="news?.newsAr?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'rtl'"></div>
 
-    <!-- Additional Images Section -->
-    <div *ngIf="news && news.newsAr?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-      <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
-        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-          [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
-          <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+      <!-- Additional Images Section -->
+      <div *ngIf="news && news.newsAr?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
+          <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
+            [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
+            <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+
+            <!-- Gradient overlay -->
+            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50">
+            </div>
+
+            <!-- Content overlay -->
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <h3 class="font-semibold text-white">
+                  <a [href]="image.fileUrl" target="_blank">
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </h3>
+                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+              </div>
+            </div>
+
+            <!-- Show "+X more" on the third image if there are more than 3 images -->
+            <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
+              class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+              <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Single Image Centered -->
+      <div *ngIf="news && news.newsAr?.images?.length === 1" class="flex justify-center mb-8">
+        <div
+          class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
+          <img [src]="news.newsAr?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
 
           <!-- Gradient overlay -->
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
@@ -50,88 +82,92 @@
           <div class="absolute inset-0 flex items-end p-6">
             <div>
               <h3 class="font-semibold text-white">
-                <a [href]="image.fileUrl" target="_blank">
+                <a [href]="news.newsAr?.images[0].fileUrl" target="_blank">
                   <span class="absolute inset-0"></span>
                 </a>
               </h3>
               <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
             </div>
           </div>
-
-          <!-- Show "+X more" on the third image if there are more than 3 images -->
-          <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
-            class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
-            <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
-          </div>
-        </div>
-      </ng-container>
-    </div>
-
-    <!-- Single Image Centered -->
-    <div *ngIf="news && news.newsAr?.images?.length === 1" class="flex justify-center mb-8">
-      <div
-        class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
-        <img [src]="news.newsAr?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
-
-        <!-- Gradient overlay -->
-        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
-
-        <!-- Content overlay -->
-        <div class="absolute inset-0 flex items-end p-6">
-          <div>
-            <h3 class="font-semibold text-white">
-              <a [href]="news.newsAr?.images[0].fileUrl" target="_blank">
-                <span class="absolute inset-0"></span>
-              </a>
-            </h3>
-            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
-          </div>
         </div>
       </div>
     </div>
-  </div>
+  </ng-container>
+
 
   <!-- if no en  -->
-  <div *ngIf="en == 'en' && news?.newsEn == null && news?.newsAr.isDraft == false"
-    class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
-    <!-- Optional: Add breadcrumb here if needed -->
-    <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
-      [pageName]="pageName"></app-dga-breadcrumb>
+  <ng-container *ngIf="en == 'en' && news?.newsEn == null && news?.newsAr.isDraft == false">
+    <div *ngIf="en == 'en' && news?.newsEn == null && news?.newsAr.isDraft == false"
+      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      <!-- Optional: Add breadcrumb here if needed -->
+      <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+        [pageName]="pageName"></app-dga-breadcrumb>
 
-    <!-- Title section -->
+      <!-- Title section -->
 
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
-      <h1>
-        <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></div>
+      <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
+        <h1>
+          <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsAr?.title || ''"></div>
 
-      </h1>
-    </div>
+        </h1>
+      </div>
 
-    <!-- Main image with load handling -->
-    <div class="w-full mb-10">
-      <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
-        class="w-full h-full object-cover rounded-lg" />
-    </div>
+      <!-- Main image with load handling -->
+      <div class="w-full mb-10">
+        <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
+          class="w-full h-full object-cover rounded-lg" />
+      </div>
 
-    <!-- Date and location separator -->
-    <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
-      <p>{{ news?.newsAr?.newsLocationString || 'المملكة العربية السعودية' }}</p>
-      <p>.</p>
-      <p>{{ news?.newsDate | date }}</p>
-    </div>
+      <!-- Date and location separator -->
+      <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
+        <p>{{ news?.newsAr?.newsLocationString || 'المملكة العربية السعودية' }}</p>
+        <p>.</p>
+        <p>{{ news?.newsDate | date }}</p>
+      </div>
 
-    <!-- Main content -->
-    <p class="text-center">We’re sorry, this content is currently available in Arabic only.</p>
-    <br><br>
+      <!-- Main content -->
+      <p class="text-center">We’re sorry, this content is currently available in Arabic only.</p>
+      <br><br>
 
-    <div [innerHTML]="news?.newsAr?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'rtl'"></div>
+      <div [innerHTML]="news?.newsAr?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'rtl'"></div>
 
-    <!-- Additional Images Section -->
-    <div *ngIf="news && news.newsAr?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-      <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
-        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-          [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
-          <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+      <!-- Additional Images Section -->
+      <div *ngIf="news && news.newsAr?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
+          <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
+            [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
+            <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+
+            <!-- Gradient overlay -->
+            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50">
+            </div>
+
+            <!-- Content overlay -->
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <h3 class="font-semibold text-white">
+                  <a [href]="image.fileUrl" target="_blank">
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </h3>
+                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+              </div>
+            </div>
+
+            <!-- Show "+X more" on the third image if there are more than 3 images -->
+            <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
+              class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+              <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Single Image Centered -->
+      <div *ngIf="news && news.newsAr?.images?.length === 1" class="flex justify-center mb-8">
+        <div
+          class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
+          <img [src]="news.newsAr?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
 
           <!-- Gradient overlay -->
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
@@ -140,81 +176,85 @@
           <div class="absolute inset-0 flex items-end p-6">
             <div>
               <h3 class="font-semibold text-white">
-                <a [href]="image.fileUrl" target="_blank">
+                <a [href]="news.newsAr?.images[0].fileUrl" target="_blank">
                   <span class="absolute inset-0"></span>
                 </a>
               </h3>
               <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
             </div>
           </div>
-
-          <!-- Show "+X more" on the third image if there are more than 3 images -->
-          <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
-            class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
-            <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
-          </div>
-        </div>
-      </ng-container>
-    </div>
-
-    <!-- Single Image Centered -->
-    <div *ngIf="news && news.newsAr?.images?.length === 1" class="flex justify-center mb-8">
-      <div
-        class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
-        <img [src]="news.newsAr?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
-
-        <!-- Gradient overlay -->
-        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
-
-        <!-- Content overlay -->
-        <div class="absolute inset-0 flex items-end p-6">
-          <div>
-            <h3 class="font-semibold text-white">
-              <a [href]="news.newsAr?.images[0].fileUrl" target="_blank">
-                <span class="absolute inset-0"></span>
-              </a>
-            </h3>
-            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
-          </div>
         </div>
       </div>
     </div>
-  </div>
+  </ng-container>
+
 
   <!-- English News Container -->
-  <div *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false"
-    class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
-    <!-- Optional: Add breadcrumb here if needed -->
-    <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
-      [pageName]="pageName"></app-dga-breadcrumb>
+  <ng-container *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false">
+    <div *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false"
+      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      <!-- Optional: Add breadcrumb here if needed -->
+      <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+        [pageName]="pageName"></app-dga-breadcrumb>
 
-    <!-- Title section -->
+      <!-- Title section -->
 
-    <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
-      <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsEn?.title || ''"></div>
-    </div>
-    <!-- Main image with load handling -->
-    <div class="w-full mb-10">
-      <img *ngIf="news && news.newsEn?.mainImage?.fileUrl" [src]="news.newsEn?.mainImage?.fileUrl" alt="News Image"
-        class="w-full h-full object-cover rounded-lg" />
-    </div>
+      <div class="flex gap-3 items-center mb-8 lg:mb-14 mt-8">
+        <div class="lg:text-3xl w-[100%] lg:w-[70%] text-lg font-bold" [innerHTML]="news?.newsEn?.title || ''"></div>
+      </div>
+      <!-- Main image with load handling -->
+      <div class="w-full mb-10">
+        <img *ngIf="news && news.newsEn?.mainImage?.fileUrl" [src]="news.newsEn?.mainImage?.fileUrl" alt="News Image"
+          class="w-full h-full object-cover rounded-lg" />
+      </div>
 
-    <!-- Date and location separator -->
-    <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
-      <p>{{ news?.newsEn?.newsLocationString || 'Saudi Arabia' }}</p>
-      <p>.</p>
-      <p>{{ news?.newsDate | date }}</p>
-    </div>
+      <!-- Date and location separator -->
+      <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
+        <p>{{ news?.newsEn?.newsLocationString || 'Saudi Arabia' }}</p>
+        <p>.</p>
+        <p>{{ news?.newsDate | date }}</p>
+      </div>
 
-    <!-- Main content -->
-    <div [innerHTML]="news?.newsEn?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'ltr'"></div>
+      <!-- Main content -->
+      <div [innerHTML]="news?.newsEn?.bodyHtml || ''" class="dga-text-title-desc text-justify mb-6" [dir]="'ltr'"></div>
 
-    <!-- Additional Images Section -->
-    <div *ngIf="news && news.newsEn?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-      <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
-        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-          [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
-          <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+      <!-- Additional Images Section -->
+      <div *ngIf="news && news.newsEn?.images?.length > 1" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <ng-container *ngFor="let image of (news.newsEn?.images).slice(0, 3); let i = index">
+          <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
+            [ngClass]="{'sm:row-span-2': i === 0 && (news.newsEn?.images.length) % 2 !== 0}">
+            <img [src]="image.fileUrl" alt="News image" class="h-full w-full object-cover object-center" />
+
+            <!-- Gradient overlay -->
+            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50">
+            </div>
+
+            <!-- Content overlay -->
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <h3 class="font-semibold text-white">
+                  <a [href]="image.fileUrl" target="_blank">
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </h3>
+                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+              </div>
+            </div>
+
+            <!-- Show "+X more" on the third image if there are more than 3 images -->
+            <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
+              class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+              <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Single Image Centered -->
+      <div *ngIf="news && news.newsEn?.images?.length === 1" class="flex justify-center mb-8">
+        <div
+          class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
+          <img [src]="news.newsEn?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
 
           <!-- Gradient overlay -->
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
@@ -223,46 +263,18 @@
           <div class="absolute inset-0 flex items-end p-6">
             <div>
               <h3 class="font-semibold text-white">
-                <a [href]="image.fileUrl" target="_blank">
+                <a [href]="news.newsEn?.images[0].fileUrl" target="_blank">
                   <span class="absolute inset-0"></span>
                 </a>
               </h3>
               <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
             </div>
           </div>
-
-          <!-- Show "+X more" on the third image if there are more than 3 images -->
-          <div *ngIf="i === 2 && (news.newsEn?.images.length) > 3"
-            class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
-            <span class="text-white text-2xl font-bold">+{{ (news.newsEn?.images.length) - 3 }} more</span>
-          </div>
-        </div>
-      </ng-container>
-    </div>
-
-    <!-- Single Image Centered -->
-    <div *ngIf="news && news.newsEn?.images?.length === 1" class="flex justify-center mb-8">
-      <div
-        class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105 max-w-3xl">
-        <img [src]="news.newsEn?.images[0].fileUrl" alt="News image" class="w-full object-cover object-center" />
-
-        <!-- Gradient overlay -->
-        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
-
-        <!-- Content overlay -->
-        <div class="absolute inset-0 flex items-end p-6">
-          <div>
-            <h3 class="font-semibold text-white">
-              <a [href]="news.newsEn?.images[0].fileUrl" target="_blank">
-                <span class="absolute inset-0"></span>
-              </a>
-            </h3>
-            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
-          </div>
         </div>
       </div>
     </div>
-  </div>
+  </ng-container>
+
 
   <!-- News Section -->
   <div class="max-w-7xl px-6 lg:px-24 mx-auto my-20">
@@ -273,67 +285,4 @@
     </h2>
     <app-dga-latest-news [id]="newsId" [section_id]="'#single_news'"></app-dga-latest-news>
   </div>
-  <!-- SEO Hidden Text for SSR and Low Text-HTML Ratio -->
-  <div *ngIf="isServer"
-    style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden; line-height:1.6;">
-    <ng-container *ngIf="en === 'ar'; else englishText">
-      <p>
-        الهيئة السعودية للمياه هي الجهة الحكومية المسؤولة عن تنظيم وإدارة قطاع المياه في المملكة العربية السعودية. تأسست
-        عام 2020، وتسعى لتحقيق الأمن المائي واستدامة الموارد الطبيعية عبر مبادرات تشمل تقنيات حديثة وتحسين جودة خدمات
-        المياه والصرف الصحي.
-        من خلال رؤية السعودية 2030، تعمل الهيئة على توفير خدمات مياه ذات جودة عالية، وتطوير البنية التحتية، وتعزيز
-        الشفافية والكفاءة في تقديم الخدمة.
-      </p>
-      <p>
-        تشمل مهام الهيئة السعودية للمياه وضع السياسات الوطنية للمياه، وتنظيم العلاقة بين مقدمي الخدمة والمستفيدين،
-        إضافةً إلى رصد ومتابعة مؤشرات الأداء والجودة. كما تتابع الهيئة مشاريع التحلية، والمعالجة، وتوفير العدادات
-        الذكية.
-      </p>
-    </ng-container>
-
-    <ng-template #englishText>
-      <p>
-        The Saudi Water Authority (SWA) is the official entity responsible for overseeing and regulating the water
-        sector in the Kingdom of Saudi Arabia. Established in 2020, it works towards achieving long-term water
-        sustainability and delivering high-quality water and wastewater services throughout the country.
-        Aligned with Saudi Vision 2030, SWA focuses on smart water solutions, operational excellence, and customer
-        satisfaction.
-      </p>
-      <p>
-        SWA's mandate includes policy-making, monitoring service providers, enhancing infrastructure, and fostering
-        innovation in water technologies. The authority also oversees desalination initiatives, wastewater treatment
-        projects, and digital transformation in water consumption monitoring.
-      </p>
-    </ng-template>
-  </div>
-
 </main>
-
-<!-- SEO Hidden Text for SSR and Low Text-HTML Ratio -->
-
-<p style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;">
-  الهيئة السعودية للمياه هي الجهة الحكومية المسؤولة عن تنظيم وإدارة قطاع المياه في المملكة العربية السعودية. تأسست
-  عام 2020، وتسعى لتحقيق الأمن المائي واستدامة الموارد الطبيعية عبر مبادرات تشمل تقنيات حديثة وتحسين جودة خدمات
-  المياه والصرف الصحي.
-  من خلال رؤية السعودية 2030، تعمل الهيئة على توفير خدمات مياه ذات جودة عالية، وتطوير البنية التحتية، وتعزيز
-  الشفافية والكفاءة في تقديم الخدمة.
-</p>
-<p style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;">
-  تشمل مهام الهيئة السعودية للمياه وضع السياسات الوطنية للمياه، وتنظيم العلاقة بين مقدمي الخدمة والمستفيدين،
-  إضافةً إلى رصد ومتابعة مؤشرات الأداء والجودة. كما تتابع الهيئة مشاريع التحلية، والمعالجة، وتوفير العدادات
-  الذكية.
-</p>
-
-<p style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;">
-  The Saudi Water Authority (SWA) is the official entity responsible for overseeing and regulating the water
-  sector in the Kingdom of Saudi Arabia. Established in 2020, it works towards achieving long-term water
-  sustainability and delivering high-quality water and wastewater services throughout the country.
-  Aligned with Saudi Vision 2030, SWA focuses on smart water solutions, operational excellence, and customer
-  satisfaction.
-</p>
-
-<p style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;">
-  SWA's mandate includes policy-making, monitoring service providers, enhancing infrastructure, and fostering
-  innovation in water technologies. The authority also oversees desalination initiatives, wastewater treatment
-  projects, and digital transformation in water consumption monitoring.
-</p>
