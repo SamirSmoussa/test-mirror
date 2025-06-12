@@ -123,9 +123,12 @@ export class AppComponent implements OnInit {
       }
 
       if (this.isBrowser) {
-        setTimeout(() => {
-          // AOS.refresh();
-        }, 100);
+        // Defer AOS refresh to avoid blocking render
+        requestAnimationFrame(() => {
+        if (typeof AOS !== 'undefined' && AOS.refresh) {
+          AOS.refresh();
+        }
+      });
 
         // Update UserWay widget visibility on route change
         this.updateUserWayWidgetVisibility();
@@ -540,11 +543,11 @@ export class AppComponent implements OnInit {
       // });
     }
     // this.addMetaTags();
-    if (this.isBrowser) {
-      setTimeout(() => {
-        // AOS.init();
-      }, 100);
-    }
+    // if (this.isBrowser) {
+    //   setTimeout(() => {
+    //     AOS.init();
+    //   }, 100);
+    // }
 
     // UserWay widget initial visibility logic
     if (this.isBrowser) {
@@ -555,7 +558,7 @@ export class AppComponent implements OnInit {
     }
 
     // this.router.events.subscribe(event => {
-    //   AOS.refresh();
+      // AOS.refresh();
     // });
 
     // if (isPlatformBrowser(this.platformId)) {
@@ -581,6 +584,13 @@ export class AppComponent implements OnInit {
 
   ngAfterViewInit() {
     // console.log("ngAfterViewInit");
+      if (this.isBrowser) {
+    requestAnimationFrame(() => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init();
+      }
+    });
+  }
   }
 
   // ngAfterViewChecked() {
