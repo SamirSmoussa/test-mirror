@@ -1,4 +1,4 @@
-import { Component, Inject, makeStateKey, OnInit, PLATFORM_ID, TransferState } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, makeStateKey, OnInit, PLATFORM_ID, TransferState } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
@@ -54,7 +54,9 @@ export class DgaSingleNewsComponent {
     private titleService: Title,
     private urlService: UrlService,
     private sanitizer: DomSanitizer,
-    private state: TransferState
+    private state: TransferState,
+    private cdr: ChangeDetectorRef
+
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -83,6 +85,8 @@ export class DgaSingleNewsComponent {
 
             if (this.isServer) {
               this.state.set(NEWS_KEY, item);
+              this.cdr.detectChanges(); // 🟢 يجبر Angular على تحديث القالب أثناء SSR
+
             }
           },
           error: () => this.router.navigate(['/404'])
