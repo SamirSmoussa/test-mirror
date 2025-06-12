@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, makeStateKey, OnInit, PLATFORM_ID, TransferState } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
@@ -9,7 +9,10 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
 import { environment } from '../../../../../environments/environment';
-import { Subscription } from 'rxjs';
+import { firstValueFrom, Subscription } from 'rxjs';
+
+
+const NEWS_KEY = makeStateKey<any>('news');
 
 @Component({
   selector: 'app-dga-single-news',
@@ -53,75 +56,53 @@ export class DgaSingleNewsComponent {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private transferState: TransferState
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
     this.urlWithoutLang = urlService.urlWithoutLang;
   }
 
-  ngOnInit() {
-    // Always use paramMap subscription for consistent route parameter handling
-    this.route.paramMap.subscribe((params) => {
-      const id = params.get('id')!;
+  async ngOnInit(): Promise<void> {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) return;
 
-      this.newsService.gitNewsBySlugFromApi(id).subscribe({
-        next: (item) => {
-          console.log(item);
-          this.news = item
-          this.showImage = true;
-          this.setMetaTagsNewsApi();
-          if (item) {
-            const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
-            const truncate = (str: string, max: number): string =>
-              str.length > max ? str.slice(0, max) + "..." : str;
+    const cachedNews = this.transferState.get(NEWS_KEY, null);
 
-            const rawArTitle = item.newsAr?.title || "(no Arabic title)";
-            const rawEnTitle = item.newsEn?.title;
+    if (cachedNews) {
+      this.news = cachedNews;
+    } else {
+      try {
+        const item = await firstValueFrom(this.newsService.gitNewsBySlugFromApi(id));
+        this.news = item;
+        if (this.isServer) {
+          this.transferState.set(NEWS_KEY, item);
+        }
+      } catch {
+        this.router.navigate(['/404']);
+        return;
+      }
+    }
 
-            const arTitle = truncate(stripHtmlTags(rawArTitle), 70);
-            const enTitle = rawEnTitle ? truncate(stripHtmlTags(rawEnTitle), 60) : `(no English) ${arTitle}`;
+    this.showImage = true;
+    this.setMetaTagsNewsApi();
 
-            this.pageName = {
-              en: enTitle,
-              ar: arTitle
-            };
-          }
+    const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
+    const truncate = (str: string, max: number): string =>
+      str.length > max ? str.slice(0, max) + '...' : str;
 
-        },
+    const rawArTitle = this.news.newsAr?.title || '';
+    const rawEnTitle = this.news.newsEn?.title || '';
 
-        error: (err) => {
-          console.log(err);
-          this.router.navigate(['/404']);
-        },
-      });
-      //  else {
-      //   // Non-staging environment logic
-      //   this.newsId = id;
-      //   if (this.newsId) {
-      //     const numId = parseInt(this.newsId, 10);
-      //     this.newsService.getNewsById(numId).subscribe({
-      //       next: (item) => {
-      //         this.showImage = true;
-      //         this.newsItem = item;
-      //         if (item?.contentImageUrl) {
-      //           this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(item.contentImageUrl);
-      //         }
-      //         this.setMetaTagsNews();
-      //         if (item) {
-      //           this.pageName = {
-      //             en: item.shortTitle + "...",
-      //             ar: item.shortTitleAr + "..."
-      //           };
-      //         }
-      //       },
-      //       error: () => {
-      //         this.router.navigate(['/404']);
-      //       },
-      //     });
-      //   }
-      // }
-    });
+    this.pageName = {
+      ar: truncate(stripHtmlTags(rawArTitle), 70),
+      en: truncate(stripHtmlTags(rawEnTitle || rawArTitle), 60)
+    };
+  }
+
+  sanitizeUrl(url: string): SafeUrl {
+    return this.sanitizer.bypassSecurityTrustUrl(url);
   }
 
   onImageLoad() {
@@ -132,9 +113,7 @@ export class DgaSingleNewsComponent {
     this.showImage = false;
   }
 
-  sanitizeUrl(url: string): SafeUrl {
-    return this.sanitizer.bypassSecurityTrustUrl(url);
-  }
+
 
   toAbsoluteUrl(relativePath: string): SafeUrl {
     try {
@@ -254,16 +233,13 @@ export class DgaSingleNewsComponent {
       const suffix = ` #${id}`;
       const adjustedLimit = limit - suffix.length;
       const clean = value.trim();
-
       if (clean.length <= adjustedLimit) return clean + suffix;
-
       const words = clean.split(' ');
       let result = '';
       for (let word of words) {
         if ((result + ' ' + word).trim().length > adjustedLimit) break;
         result = (result + ' ' + word).trim();
       }
-
       return result + suffix;
     };
 
@@ -274,7 +250,7 @@ export class DgaSingleNewsComponent {
 
     const stripHtmlTags = (html: string): string => {
       if (!html) return '';
-      return html.replace(/<\/?[^>]+(>|$)/g, '');
+      return html.replace(/<[^>]+>/g, '');
     };
 
     const sanitizeImageUrl = (url: string): string => {
@@ -299,7 +275,7 @@ export class DgaSingleNewsComponent {
       : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     const rawTitle = this.en === 'en'
-      ? stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title)
+      ? stripHtmlTags(this.news?.newsEn?.title || ' ( No English )' + this.news?.newsAr?.title)
       : stripHtmlTags(this.news?.newsAr?.title || '');
 
     const id = this.news?.id || '0';
@@ -307,7 +283,7 @@ export class DgaSingleNewsComponent {
     const title = truncateWithId(rawTitle, id, 60);
 
     const description = this.en === 'en'
-      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || " ( No English )" + this.news?.newsAr?.title), 160)
+      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || ' ( No English )' + this.news?.newsAr?.title), 160)
       : truncateString(stripHtmlTags(this.news?.newsAr?.title || ''), 160);
 
     const keywords = this.en === 'en'
@@ -315,29 +291,21 @@ export class DgaSingleNewsComponent {
       : `الهيئة السعودية للمياه, SWA, الأخبار، ${stripHtmlTags(this.news?.newsAr?.title || '')}`;
 
     this.titleService.setTitle(title);
-
-    // console.log('SEO Image:', seoImg);
-    // console.log('Sanitized Image:', imageUrl);
-    // console.log('Title:', title);
-    // console.log('Title:', title.length);
-    // console.log('Description:', description);
-
     this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'keywords', content: keywords });
     this.metaService.updateTag({ name: 'description', content: description });
-
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
     this.metaService.updateTag({ property: 'og:title', content: title });
     this.metaService.updateTag({ property: 'og:description', content: description });
     this.metaService.updateTag({ property: 'og:image', content: imageUrl });
-
     this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
     this.metaService.updateTag({ name: 'twitter:title', content: title });
     this.metaService.updateTag({ name: 'twitter:description', content: description });
     this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
   }
-
 }
+
+
 
