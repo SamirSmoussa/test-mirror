@@ -340,7 +340,7 @@ export const menuItems: MenuItem[] = [
   },
 
   // Conditionally add investment opportunities
-  ...(!environment.production && !environment.staging ? [{
+  ...(environment.staging ? [{
     title: 'الفرص الإستثمارية',
     titleEn: 'Investment opportunities',
     url: '',
