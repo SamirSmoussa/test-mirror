@@ -32,30 +32,37 @@
   <hr class="w-full mx-auto my-4">
 
 
-
-  <!-- Cards -->
+  <!-- cards -->
   <div class="">
 
-
-    <div *ngIf=" showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-      <app-skeleton-card *ngFor="let item of [1, 2, 3,4,5]"></app-skeleton-card>
+    <!-- Skeletons during loading with smooth fade-up -->
+    <div *ngIf="showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+      <app-skeleton-card *ngFor="let item of [1, 2, 3, 4, 5]; let i = index" data-aos="fade-up" data-aos-once="true"
+        data-aos-offset="30" data-aos-anchor-placement="top-bottom" [attr.data-aos-delay]="i * 100"
+        data-aos-duration="600" data-aos-easing="ease-in-out">
+      </app-skeleton-card>
     </div>
 
-    <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-[--title] mt-4 ">
-      <!-- (!environment.production || service.id != 19) -->
+    <!-- Real Service Cards with smooth fade-up -->
+    <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-[--title] mt-4">
+      <ng-container *ngFor="let service of filterdService; let i = index">
 
-
-      <ng-container *ngFor="let service of filterdService">
-
+        <!-- Regular Service Card -->
         <app-dga-card-service
           *ngIf="!(service.id == '250' && isProduction) && (service.isAi == undefined || service.isAi == null)"
-          [data]="service" [icon]="true" [desc]="true"></app-dga-card-service>
+          [data]="service" [icon]="true" [desc]="true" data-aos="fade-up" data-aos-once="true"
+          [attr.data-aos-delay]="i * 100" data-aos-duration="500" data-aos-easing="ease-in-out">
+        </app-dga-card-service>
 
-        <app-dga-card-ai-service *ngIf="service.isAi == true && isStaging " [data]="service" [icon]="true"
-          [desc]="true"></app-dga-card-ai-service>
+        <!-- AI Service Card -->
+        <app-dga-card-ai-service *ngIf="service.isAi == true && isStaging" [data]="service" [icon]="true" [desc]="true"
+          data-aos="fade-up" data-aos-once="true" [attr.data-aos-delay]="i * 100" data-aos-duration="500"
+          data-aos-easing="ease-in-out">
+        </app-dga-card-ai-service>
 
       </ng-container>
     </div>
+
   </div>
 
 
