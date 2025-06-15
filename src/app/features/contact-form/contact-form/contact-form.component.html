@@ -1,0 +1,231 @@
+<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<div class="bg-[#F7FDF9]">
+  <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 pt-8 pb-8 md:pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div *ngIf="showLogo" class="w-full lg:col-span-8">
+        <app-skeleton [row]="[1]"></app-skeleton>
+      </div>
+
+      <div *ngIf="!showLogo" class="w-full lg:col-span-8">
+        <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+          [noLink]="'text-[#9DA4AE]'" [language]="language" [pageName]="pageName">
+        </app-dga-breadcrumb>
+        <div class="flex justify-between flex-wrap items-center">
+          <h2 class="dga-text-30  my-6 ">
+            {{en === 'en' ? pageName.en : pageName.ar}}
+
+          </h2>
+
+
+
+
+
+
+
+
+        </div>
+        <p class="text-[var(--dga-black-text-color)] dga-text-title-desc">
+          {{en === 'en' ? description.en : description.ar}}
+        </p>
+      </div>
+    </div>
+
+
+
+  </div>
+
+
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 gap-8 relative">
+  <div *ngIf="showLogo" class="lg:col-span-8">
+    <app-skeleton></app-skeleton>
+  </div>
+
+
+  <!-- form right Column: -->
+  <div *ngIf="!showLogo" class="lg:col-span-8">
+
+
+    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Delectus perferendis excepturi atque explicabo, voluptatum
+    aut recusandae? Vitae, corporis omnis doloremque quos, soluta quia quibusdam quis officia harum deleniti ut labore.
+
+
+
+  </div>
+
+  <!-- left Column: Information Section -->
+  <div class="lg:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg relative lg:-top-[190px]">
+
+    <div class="p-6">
+      <div class="mb-6">
+        <h4 class="text-[--dga-black-text-color] font-bold mb-2">
+          {{en === 'en' ? pageName.en : pageName.ar}}
+        </h4>
+
+        <!-- phone  -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/phone.svg" alt="phone icon" />
+
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Phone" : "الهاتف" }}
+            </p>
+            <div class="flex items-center mt-1 gap-2">
+              <a href="tel:0181188111" class="link-DGA font-normal hover:underline block text-blue-600"
+                title="اتصال مباشر">
+                0181188111
+              </a>
+
+              <button (click)="copyToClipboard('0181188111', 'phone')"
+                class="relative flex items-center justify-center w-6 h-6 transition-colors duration-200 "
+                [title]="getCopyTitle('phone')" aria-label="نسخ الهاتف" role="button">
+
+                <svg class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path *ngIf="!isCopied('phone')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+                  </path>
+                  <path *ngIf="isCopied('phone')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 13l4 4L19 7" class="text-green-600">
+                  </path>
+                </svg>
+
+                <span *ngIf="isCopied('phone')"
+                  class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-[10px] text-green-600 whitespace-nowrap bg-white px-1 rounded shadow-sm">
+                  {{ language === 'en' ? 'Copied!' : 'تم النسخ!' }}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- email  -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/mail.svg" alt="email icon" />
+
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Email" : "البريد الإلكتروني" }}
+            </p>
+            <div class="flex items-center mt-1 gap-2">
+              <a href="mailto:CMP@SWA.GOV.SA" class="link-DGA font-normal hover:underline block">
+                CMP&#64;SWA.GOV.SA
+              </a>
+
+              <button (click)="copyToClipboard('CMP@SWA.GOV.SA', 'email')"
+                class="relative flex items-center justify-center w-6 h-6 transition-colors duration-200 "
+                [title]="getCopyTitle('email')" aria-label="نسخ البريد الإلكتروني" role="button">
+
+                <svg class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path *ngIf="!isCopied('email')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+                  </path>
+                  <path *ngIf="isCopied('email')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 13l4 4L19 7" class="text-green-600">
+                  </path>
+                </svg>
+
+                <span *ngIf="isCopied('email')"
+                  class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-[10px] text-green-600 whitespace-nowrap bg-white px-1 rounded shadow-sm">
+                  {{ language === 'en' ? 'Copied!' : 'تم النسخ!' }}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- address - مثال على عنصر إضافي -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/location.svg" alt="address icon" />
+
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Address" : "العنوان" }}
+            </p>
+            <div class="flex items-center mt-1 gap-2">
+              <span class="link-DGA font-normal">
+                الرياض، المملكة العربية السعودية
+              </span>
+
+              <button (click)="copyToClipboard('الرياض، المملكة العربية السعودية', 'address')"
+                class="relative flex items-center justify-center w-6 h-6 transition-colors duration-200 "
+                [title]="getCopyTitle('address')" aria-label="نسخ العنوان" role="button">
+
+                <svg class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path *ngIf="!isCopied('address')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+                  </path>
+                  <path *ngIf="isCopied('address')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 13l4 4L19 7" class="text-green-600">
+                  </path>
+                </svg>
+
+                <span *ngIf="isCopied('address')"
+                  class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-[10px] text-green-600 whitespace-nowrap bg-white px-1 rounded shadow-sm">
+                  {{ language === 'en' ? 'Copied!' : 'تم النسخ!' }}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <hr />
+
+      <div class="mt-6">
+        <div class="flex gap-2 items-start mb-6">
+          <div>
+            <p class="text-[--dga-black-text-color] font-bold">
+              {{
+              language === "en"
+              ? "Frequently Asked Questions"
+              : "الأسئلة الشائعة"
+              }}
+            </p>
+            <a [routerLink]="['/faq']" class="link-DGA font-normal mt-1 hover:underline">{{
+              language === "en"
+              ? "Click to go to Frequently Asked Questions"
+              : "اضغط للانتقال إلى الأسئلة الشائعة"
+              }}</a>
+          </div>
+        </div>
+
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/phone.svg" alt="phone icon" />
+
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Phone" : "الهاتف" }}
+            </p>
+            <a class="link-DGA font-normal mt-1 hover:underline block">
+              test </a>
+          </div>
+        </div>
+
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/mail.svg" alt="email icon" />
+
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
+            </p>
+            <a class="link-DGA font-normal mt-1 hover:underline block" test>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
