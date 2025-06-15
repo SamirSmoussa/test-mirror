@@ -49,13 +49,13 @@ export class DgaFAQComponent implements OnInit {
       answer: {
         en: `<p>In the following cases:</p>
             <ol class="list-decimal list-inside ">
-                <li class="my-2" >If the consumer is not satisfied with the action taken by the "service provider" within (30) working days from the date the complaint was closed.</li>
-                <li class="my-2">If there is no response to the consumer's complaint from the service provider after (30) working days from the date the complaint was filed.</li>
+                <li class="my-2" >If the consumer is not satisfied with the action taken by the "service provider" within (10) working days from the date the complaint was closed.</li>
+                <li class="my-2">If there is no response to the consumer's complaint from the service provider after (10) working days from the date the complaint was filed.</li>
             </ol>`,
         ar: ` <p >في الحالات التالية:</p>
               <ol class="list-decimal list-inside" >
-               <li class="my-2">في حال عدم رضا المستهلك من إجراء "مقدم الخدمة" وذلك خلال (30) يوم عمل من تاريخ إغلاق الشكوى.</li>
-               <li class="my-2">في حال عدم الرد على شكوى المستهلك من قبل مقدم الخدمة بعد (30) يوم عمل من رفع الشكوى.</li>
+               <li class="my-2">في حال عدم رضا المستهلك من إجراء "مقدم الخدمة" وذلك خلال (10) يوم عمل من تاريخ إغلاق الشكوى.</li>
+               <li class="my-2">في حال عدم الرد على شكوى المستهلك من قبل مقدم الخدمة بعد (10) يوم عمل من رفع الشكوى.</li>
               </ol>`,
       },
     },
@@ -68,13 +68,13 @@ export class DgaFAQComponent implements OnInit {
       answer: {
         en: `<ul class="list-none">
               <li class="my-2">The complaint that was previously escalated to the "service provider" must carry the same reference number.</li>
-              <li class="my-2">The complaint submitted to the "service provider" should not exceed (30) working days without any action.</li>
+              <li class="my-2">The complaint submitted to the "service provider" should not exceed (10) working days without any action.</li>
               <li class="my-2">The complainant must not be the consumer or the owner.</li>
               <li class="my-2">The account number for the complainant must not be available with the service provider.</li>
             </ul>`,
         ar: ` <ul class="list-none" >
                 <li class="my-2">عند تصعيد شكوى سبق وان تم تصعيدها على "مقدم الخدمة"(تحمل نفس الرقم المرجعي ).</li>
-                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ “مقدم الخدمة" (30) يوم عمل دون اتخاذ إجراء. </li>
+                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ “مقدم الخدمة" (10) يوم عمل دون اتخاذ إجراء. </li>
                 <li class="my-2">ان لا يكون  مقدم الشكوى هو المستهلك او المالك.</li>
                 <li class="my-2">عدم توفر رقم حساب لصاحب الشكوى لدى مقدم الخدمة.</li>
               </ul>`,
@@ -101,13 +101,13 @@ export class DgaFAQComponent implements OnInit {
         en: `<p>Please ensure that the following conditions are met:</p>
               <ol class="list-decimal list-inside">
                   <li class="my-2">Submit a complaint to the service provider first through the available channels.</li>
-                  <li class="my-2">You may escalate the complaint to the Saudi Water Authority if the service provider exceeds 30 working days without action.</li>
+                  <li class="my-2">You may escalate the complaint to the Saudi Water Authority if the service provider exceeds 10 working days without action.</li>
                   <li class="my-2">The escalation must not exceed 30 working days from the date the complaint was closed by the service provider.</li>
               </ol>`,
         ar: `<p>يجب التأكد من توافر الشروط التالية:</p>
               <ul class="list-disc list-inside">
                   <li class="my-2">التقدم بشكوى لمقدم الخدمة أولاً عبر القنوات المتاحة لمقدم الخدمة.</li>
-                  <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (30) يوم عمل دون اتخاذ إجراء.</li>
+                  <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (10) يوم عمل دون اتخاذ إجراء.</li>
                   <li class="my-2">ألا تتجاوز فترة التصعيد عن (30) يوم من تاريخ إغلاق الشكوى من مقدم الخدمة.</li>
               </ul>`,
       },
@@ -130,8 +130,8 @@ export class DgaFAQComponent implements OnInit {
         ar: 'في حال مواجهة مشكلة في التصعيد والرغبة في التواصل للمساعدة، كيف يمكنني ذلك؟',
       },
       answer: {
-        en: 'If you encounter difficulty in escalation and need assistance, you can contact the Saudi Water Authority through their official website SWA.GOV.SA, social media accounts @swa_care, or by calling the unified number 01181188111 for inquiries.',
-        ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 01181188111 للإجابة على الاستفسارات.',
+        en: 'If you encounter difficulty in escalation and need assistance, you can contact the Saudi Water Authority through their official website SWA.GOV.SA, social media accounts @swa_care, or by calling the unified number 0181188111 for inquiries.',
+        ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 0181188111 للإجابة على الاستفسارات.',
       },
     },
     {
