@@ -130,8 +130,8 @@ export class DgaFAQComponent implements OnInit {
         ar: 'في حال مواجهة مشكلة في التصعيد والرغبة في التواصل للمساعدة، كيف يمكنني ذلك؟',
       },
       answer: {
-        en: 'If you encounter difficulty in escalation and need assistance, you can contact the Saudi Water Authority through their official website SWA.GOV.SA, social media accounts @swa_care, or by calling the unified number 01181188111 for inquiries.',
-        ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 01181188111 للإجابة على الاستفسارات.',
+        en: 'If you encounter difficulty in escalation and need assistance, you can contact the Saudi Water Authority through their official website SWA.GOV.SA, social media accounts @swa_care, or by calling the unified number 0181188111 for inquiries.',
+        ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 0181188111 للإجابة على الاستفسارات.',
       },
     },
     {
