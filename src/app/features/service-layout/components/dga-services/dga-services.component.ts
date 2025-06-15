@@ -304,44 +304,74 @@ export class DgaServicesComponent implements OnInit {
 
   onSearch(event: Event) {
     const target = event.target as HTMLInputElement;
-    this.searchQuery = target.value?.toLowerCase();
+    this.searchQuery = target.value?.toLowerCase()?.trim() || '';
 
     // Reset the filtered service list if the search query is empty
     if (!this.searchQuery) {
-      this.filterdService = this.serviceData;
+      this.filterdService = this.serviceData || [];
       return;
     }
 
-    this.filterdService = this.serviceData.filter((service: any) => {
-      // Exclude services with a category
+    this.filterdService = (this.serviceData || []).filter((service: any) => {
+      if (!service) return false;
 
-      // Apply type-based filtering
-      const typeMatch =
-        this.selctedType === 'All' ||
-        service.beneficiaries.some(
-          (beneficiary: string) =>
-            beneficiary.toLowerCase() === this.selctedType.toLowerCase()
-        ) ||
-        service.beneficiariesAr.some((beneficiaryAr: string) =>
-          beneficiaryAr.includes(this.selctedType)
-        );
+      try {
+        // Apply type-based filtering
+        const typeMatch = this.isTypeMatch(service);
 
-      // Apply search-based filtering
-      const searchMatch =
-        service.serviceType.toLowerCase().includes(this.searchQuery) ||
-        service.serviceTitle.toLowerCase().includes(this.searchQuery) ||
-        service.beneficiaries.some((beneficiary: string) =>
-          beneficiary.toLowerCase().includes(this.searchQuery)
-        ) ||
-        service.serviceTypeAr.includes(this.searchQuery) ||
-        service.serviceTitleAr.includes(this.searchQuery) ||
-        service.beneficiariesAr.some((beneficiaryAr: string) =>
-          beneficiaryAr.includes(this.searchQuery)
-        );
+        // Apply search-based filtering
+        const searchMatch = this.isSearchMatch(service);
 
-      // Return true only if both type and search match
-      return typeMatch && searchMatch;
+        return typeMatch && searchMatch;
+      } catch (error) {
+        console.error('Error filtering service:', error, service);
+        return false;
+      }
     });
+  }
+
+  private isTypeMatch(service: any): boolean {
+    if (this.selctedType === 'All') return true;
+
+    const selectedType = this.selctedType?.toLowerCase() || '';
+
+    // Safe check for beneficiaries arrays
+    const checkBeneficiaries = (arr: any[], isArabic = false) => {
+      if (!Array.isArray(arr)) return false;
+
+      return arr.some(item => {
+        if (!item) return false;
+        return isArabic
+          ? item.includes(this.selctedType)
+          : item.toLowerCase() === selectedType;
+      });
+    };
+
+    return checkBeneficiaries(service.beneficiaries) ||
+      checkBeneficiaries(service.beneficiariesAr, true);
+  }
+
+  private isSearchMatch(service: any): boolean {
+    // Safe string check
+    const checkString = (str: any, isArabic = false) => {
+      if (!str || typeof str !== 'string') return false;
+      return isArabic
+        ? str.includes(this.searchQuery)
+        : str.toLowerCase().includes(this.searchQuery);
+    };
+
+    // Safe array check
+    const checkArray = (arr: any[], isArabic = false) => {
+      if (!Array.isArray(arr)) return false;
+      return arr.some(item => checkString(item, isArabic));
+    };
+
+    return checkString(service.serviceType) ||
+      checkString(service.serviceTitle) ||
+      checkArray(service.beneficiaries) ||
+      checkString(service.serviceTypeAr, true) ||
+      checkString(service.serviceTitleAr, true) ||
+      checkArray(service.beneficiariesAr, true);
   }
 
   onSearchOld(event: Event) {
