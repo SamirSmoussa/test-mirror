@@ -726,5 +726,7 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     //   contlanguaget: defaultImage,
     // });
   }
-
+  trackByFn(index: number, tab: any): any {
+    return tab.id || index;
+  }
 }

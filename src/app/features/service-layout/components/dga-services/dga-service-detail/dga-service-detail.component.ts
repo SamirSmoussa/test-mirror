@@ -101,40 +101,41 @@ export class DgaServiceDetailComponent implements OnInit {
   stepsLicense = [
     {
       id: 1,
-      descriptionEn: 'Determine the type of license required based on the activity (e.g., groundwater extraction or wastewater treatment).',
-      descriptionAr: 'تحديد نوع الترخيص المطلوب بناءً على النشاط (مثل استخراج مياه جوفية أو معالجة مياه الصرف).'
+      descriptionEn: 'Click on "Start Service".',
+      descriptionAr: 'اضغط على "بدء الخدمة"'
     },
     {
       id: 2,
-      descriptionEn: "Verify the requirements by reviewing the responsible authority's conditions.",
-      descriptionAr: 'التأكد من الشروط عبر مراجعة متطلبات الهيئة المسؤولة.'
+      descriptionEn: 'Log in via the National Single Sign-On (NAFATH).',
+      descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد'
     },
     {
       id: 3,
-      descriptionEn: 'Prepare the documents, such as applicant data, project details, and environmental studies (if applicable).',
-      descriptionAr: 'تجهيز الوثائق مثل بيانات مقدم الطلب، تفاصيل المشروع، والدراسات البيئية (إن وجدت).'
+      descriptionEn: 'Fill in the asset data related to the activity (if any).',
+      descriptionAr: 'قم بتعبئة بيانات الأصول المرتبطة بالنشاط (إن وُجدت)'
     },
     {
       id: 4,
-      descriptionEn: 'Submit the application through the official website or designated offices.',
-      descriptionAr: 'تقديم الطلب عبر الموقع الإلكتروني أو المكاتب الرسمية.'
+      descriptionEn: 'Ensure that all conditions and requirements are met.',
+      descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة'
     },
     {
       id: 5,
-      descriptionEn: 'Pay the fees, if applicable.',
-      descriptionAr: 'دفع الرسوم إن وُجدت.'
+      descriptionEn: 'Submit the application and attach the required files.',
+      descriptionAr: 'التقديم على النشاط وأرفاق الملفات المطلوبة'
     },
     {
       id: 6,
-      descriptionEn: 'Follow up on the application with the relevant authority to ensure all requirements are met.',
-      descriptionAr: 'متابعة الطلب مع الجهة المختصة للتأكد من اكتمال المتطلبات.'
+      descriptionEn: 'Pay the fees (if any).',
+      descriptionAr: 'ادفع الرسوم (إن وُجدت)'
     },
     {
       id: 7,
-      descriptionEn: 'Receive the license and comply with the specified conditions.',
-      descriptionAr: 'استلام الترخيص والالتزام بالشروط المحددة.'
+      descriptionEn: 'Share your feedback about the service (optional).',
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري)'
     }
-  ]
+  ];
+
 
   steepNotLicense = [
     {
