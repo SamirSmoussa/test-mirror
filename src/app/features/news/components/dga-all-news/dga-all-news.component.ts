@@ -378,8 +378,7 @@ export class DgaAllNewsComponent implements OnInit {
     // Filter news based on search term
     const searchTermLower = this.searchTerm.toLowerCase();
     this.filteredNews = this.allNews.filter(item =>
-    (item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
-      item.newsEn.title?.toLowerCase().includes(searchTermLower))
+      (this.en == "en" ? item.newsEn.title?.toLowerCase().includes(searchTermLower) : item.newsAr.title?.toLowerCase().includes(searchTermLower)) || false
     );
 
     // Reset to first page of filtered results
