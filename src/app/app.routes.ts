@@ -308,6 +308,13 @@ export const routes: Routes = [
       ).then((m) => m.CommunicationChannelsComponent),
   },
   {
+    path: 'communication-channels-v2',
+    loadComponent: () =>
+      import(
+        './features/contact-form/contact-form/contact-form.component'
+      ).then((m) => m.ContactFormComponent),
+  },
+  {
     path: 'jadarat',
     loadComponent: () =>
       import('./features/jadarat/jadarat.component').then(

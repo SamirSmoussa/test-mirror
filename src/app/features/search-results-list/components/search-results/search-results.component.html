@@ -113,7 +113,7 @@
                 <ng-container *ngIf="result.route.includes('patents.google.com') || result.route.includes('/patent')">
                   <a [href]="removePrefixFromUrl(result.route)" target="_blank" rel="noopener noreferrer">
                     <button
-                      class="w-full sm:w-auto px-4 py-3 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
+                      class="w-full sm:w-auto px-4 py-2 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
                       <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
                         class="ltr:rotate-180">
