@@ -30,6 +30,20 @@
               {{ messageArticle[language] }}
             </p>
           </app-content>
+          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{language === 'ar' ? 'البرامج' : 'Programs'}}
+          </h2>
+          <app-content>
+
+            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
+              data-aos-duration="500" data-aos-easing="ease-in-out">
+              {{ language === 'ar' ? "تفعيل 10 برامج للتحول (+70 مبادرة)" : 'Activating 10 Transformation Programs (+70
+              Initiatives)
+              ' }}
+            </p>
+          </app-content>
+
 
         </div>
         <div class="relative w-full h-auto xl:h-[348px] overflow-hidden rounded-xl" data-aos="fade-up"
@@ -152,4 +166,6 @@
       </div>
     </div>
   </section>
+
+
 </app-dga-page-container>
