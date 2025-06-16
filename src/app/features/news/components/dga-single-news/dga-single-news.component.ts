@@ -282,11 +282,9 @@ export class DgaSingleNewsComponent {
 
     const title = truncateWithId(rawTitle, id, 60);
 
-    const descriptionRaw = this.en === 'en'
-      ? stripHtmlTags(this.news?.newsEn?.title || ' ( No English )' + this.news?.newsAr?.title)
-      : stripHtmlTags(this.news?.newsAr?.title || '');
-
-    const description = truncateWithId(descriptionRaw, id, 160);
+    const description = this.en === 'en'
+      ? truncateString(stripHtmlTags(this.news?.newsEn?.title || ' ( No English )' + this.news?.newsAr?.title), 160)
+      : truncateString(stripHtmlTags(this.news?.newsAr?.title || ''), 160);
 
     const keywords = this.en === 'en'
       ? `Saudi Water Authority, SWA, News, ${stripHtmlTags(this.news?.newsEn?.title || '')}`
