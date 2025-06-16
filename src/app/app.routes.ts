@@ -300,12 +300,19 @@ export const routes: Routes = [
   },
 
   // Communication
+  // {
+  //   path: 'communication-channels',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/communication-channels/components/communication-channels/communication-channels.component'
+  //     ).then((m) => m.CommunicationChannelsComponent),
+  // },
   {
     path: 'communication-channels',
     loadComponent: () =>
       import(
-        './features/communication-channels/components/communication-channels/communication-channels.component'
-      ).then((m) => m.CommunicationChannelsComponent),
+        './features/contact-form/contact-form/contact-form.component'
+      ).then((m) => m.ContactFormComponent),
   },
   {
     path: 'jadarat',
