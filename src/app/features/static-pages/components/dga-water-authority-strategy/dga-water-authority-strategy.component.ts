@@ -157,7 +157,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Supply security and sustainable water management',
+        en: 'Security of supply & sustainable water management',
         ar: 'أمن الإمدادات وإدارة مستدامة للمياه',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
@@ -173,7 +173,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Compliance and adherence',
+        en: 'Compliance',
         ar: 'الالتزام والامتثال',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
@@ -181,7 +181,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Capacity building',
+        en: 'Capabilities building',
         ar: 'بناء القدرات',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
@@ -189,7 +189,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Economic development enablement',
+        en: 'Enablement of economic development',
         ar: 'تمكين التنمية الاقتصادية',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
@@ -197,7 +197,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Digitization, innovation, and empowerment of emerging technologies',
+        en: 'Innovation, digitalization & tech enablement',
         ar: 'الرقمنة والابتكار وتمكين التقنيات الواعدة',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
