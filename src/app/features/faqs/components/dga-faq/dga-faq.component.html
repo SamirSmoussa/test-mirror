@@ -1,126 +1,156 @@
-<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+<main>
+  <div class="bg-[var(--dga-green-light-bg-color)] min-h-56  w-full">
 
-  <div>
-    <!-- Search Input -->
-    <form class="w-full md:w-[35%] lg:w-[30%] relative" [formGroup]="form">
-      <app-search-input [placeholder]="searchPlaceholder" [formControl]="$any(form.get('search'))" (input)="onSearch()">
-      </app-search-input>
+    <div class="overflow-hidden mx-auto px-4 xl:px-12 py-5">
+      <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+        [pageName]="pageName"></app-dga-breadcrumb>
 
 
-    </form>
+      <h1 class="dga-text-md  font-bold mt-10">
+        {{ pageName[language] }}
+      </h1>
 
-    <!-- Search results indicator -->
-    <div *ngIf="searchTerm" class="mt-2 text-sm text-gray-600">
-      <span *ngIf="language === 'ar'">
-        البحث عن: "{{ searchTerm }}" - النتائج: {{ filteredFaqs.length }}
-      </span>
-      <span *ngIf="language === 'en'">
-        Searching for: "{{ searchTerm }}" - Results: {{ filteredFaqs.length }}
-      </span>
+      <p class="mt-3 text-[16px]">
+        {{description[language]}}
+      </p>
     </div>
+
+
   </div>
 
-  <!-- Tabs - only show when not searching -->
-  <div *ngIf="!searchTerm" class="w-full mx-auto py-1 overflow-x-auto">
-    <div
-      class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
-      <!-- Loop through tabs -->
-      <button *ngFor="let tab of tabsLicense; let i = index" (click)="changeTab(i,tabsLicense)"
-        class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
-        [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
-        {{ language === "ar" ? tab.titleAr : tab.titleEn }}
-        <span
-          [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
-          class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
-      </button>
-    </div>
-  </div>
 
-  <!-- Display filtered questions count -->
-  <div class="mt-4 mb-2 text-sm text-gray-600">
-    <span *ngIf="language === 'ar'">
-      عدد الأسئلة: {{ filteredFaqs.length }}
-    </span>
-    <span *ngIf="language === 'en'">
-      Questions count: {{ filteredFaqs.length }}
-    </span>
-  </div>
+  <div class="relative overflow-hidden mx-auto px-4 xl:px-12 py-5">
 
-  <!-- Search suggestions (when no results found) -->
-  <div *ngIf="searchTerm && filteredFaqs.length === 0"
-    class="bg-white border border-[var(--dga-border-color)] rounded-lg p-4 mb-4 shadow-sm">
-    <div class="flex items-start">
-      <svg class="w-5 h-5 text-[var(--dga-primary-btn-color)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor"
-        viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-      </svg>
-      <div class="ml-3 rtl:mr-3 rtl:ml-0">
-        <h3 class="text-sm font-medium text-[var(--dga-black-text-color)]" *ngIf="language === 'ar'">
-          لم يتم العثور على نتائج
-        </h3>
-        <h3 class="text-sm font-medium text-[var(--dga-black-text-color)]" *ngIf="language === 'en'">
-          No results found
-        </h3>
-        <div class="mt-1 text-sm text-gray-600">
-          <p *ngIf="language === 'ar'">
-            جرب البحث بكلمات مختلفة أو تصفح الأقسام المختلفة
-          </p>
-          <p *ngIf="language === 'en'">
-            Try searching with different keywords or browse different categories
-          </p>
+
+    <div>
+      <div>
+        <!-- Search Input -->
+        <form class="w-full md:w-[35%] lg:w-[30%] relative" [formGroup]="form">
+          <app-search-input [placeholder]="searchPlaceholder" [formControl]="$any(form.get('search'))"
+            (input)="onSearch()">
+          </app-search-input>
+
+
+        </form>
+
+        <!-- Search results indicator -->
+        <div *ngIf="searchTerm" class="mt-2 text-sm text-gray-600">
+          <span *ngIf="language === 'ar'">
+            البحث عن: "{{ searchTerm }}" - النتائج: {{ filteredFaqs.length }}
+          </span>
+          <span *ngIf="language === 'en'">
+            Searching for: "{{ searchTerm }}" - Results: {{ filteredFaqs.length }}
+          </span>
         </div>
-        <!-- Popular search terms -->
-        <div class="mt-2">
-          <p class="text-xs text-gray-500 mb-1" *ngIf="language === 'ar'">
-            مصطلحات البحث الشائعة:
-          </p>
-          <p class="text-xs text-gray-500 mb-1" *ngIf="language === 'en'">
-            Popular search terms:
-          </p>
-          <div class="flex flex-wrap gap-1">
-            <button *ngFor="let term of getPopularSearchTerms()" (click)="form.get('search')?.setValue(term)"
-              class="px-2 py-1 text-xs bg-[var(--bg-gray-card-hover)] text-[var(--dga-black-text-color)] rounded hover:bg-[var(--bg-gray-card-active)] transition-colors">
-              {{ term }}
-            </button>
+      </div>
+
+      <!-- Tabs - only show when not searching -->
+      <div *ngIf="!searchTerm" class="w-full mx-auto py-1 overflow-x-auto">
+        <div
+          class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+          <!-- Loop through tabs -->
+          <button *ngFor="let tab of tabsLicense; let i = index" (click)="changeTab(i,tabsLicense)"
+            class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+            [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
+            {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+            <span
+              [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+              class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Display filtered questions count -->
+      <div class="mt-4 mb-2 text-sm text-gray-600">
+        <span *ngIf="language === 'ar'">
+          عدد الأسئلة: {{ filteredFaqs.length }}
+        </span>
+        <span *ngIf="language === 'en'">
+          Questions count: {{ filteredFaqs.length }}
+        </span>
+      </div>
+
+      <!-- Search suggestions (when no results found) -->
+      <div *ngIf="searchTerm && filteredFaqs.length === 0"
+        class="bg-white border border-[var(--dga-border-color)] rounded-lg p-4 mb-4 shadow-sm">
+        <div class="flex items-start">
+          <svg class="w-5 h-5 text-[var(--dga-primary-btn-color)] mt-0.5 flex-shrink-0" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div class="ml-3 rtl:mr-3 rtl:ml-0">
+            <h3 class="text-sm font-medium text-[var(--dga-black-text-color)]" *ngIf="language === 'ar'">
+              لم يتم العثور على نتائج
+            </h3>
+            <h3 class="text-sm font-medium text-[var(--dga-black-text-color)]" *ngIf="language === 'en'">
+              No results found
+            </h3>
+            <div class="mt-1 text-sm text-gray-600">
+              <p *ngIf="language === 'ar'">
+                جرب البحث بكلمات مختلفة أو تصفح الأقسام المختلفة
+              </p>
+              <p *ngIf="language === 'en'">
+                Try searching with different keywords or browse different categories
+              </p>
+            </div>
+            <!-- Popular search terms -->
+            <div class="mt-2">
+              <p class="text-xs text-gray-500 mb-1" *ngIf="language === 'ar'">
+                مصطلحات البحث الشائعة:
+              </p>
+              <p class="text-xs text-gray-500 mb-1" *ngIf="language === 'en'">
+                Popular search terms:
+              </p>
+              <div class="flex flex-wrap gap-1">
+                <button *ngFor="let term of getPopularSearchTerms()" (click)="form.get('search')?.setValue(term)"
+                  class="px-2 py-1 text-xs bg-[var(--bg-gray-card-hover)] text-[var(--dga-black-text-color)] rounded hover:bg-[var(--bg-gray-card-active)] transition-colors">
+                  {{ term }}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Questions -->
-  <ng-container *ngFor="let faq of filteredFaqs; let i = index">
-    <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out" data-aos-offset="-50"
-      class="bg-white border-[var(--dga-border-color)] border-b">
-      <h2>
-        <button type="button"
-          class="flex items-center bg-white hover:bg-[var(--bg-gray-card-hover)] justify-between w-full p-5 font-bold text-md rtl:text-right active:bg-[var(--bg-gray-card-active)] gap-3 transition-all duration-300"
-          (click)="toggleAccordion(i)">
-          <span [innerHTML]="highlightSearchTerm(faq.question[language], searchTerm)"></span>
-          <svg class="w-3 h-3 {{
-                    selectedId != i ? 'rotate-180 transition-all duration-300 ' : 'transition-all duration-300'
-                  }} shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M9 5 5 1 1 5" />
-          </svg>
-        </button>
-      </h2>
-      <div [@accordion]="selectedId == i ? 'open' : 'closed'">
-        <div class="px-4 py-5 text-md font-normal" [innerHTML]="highlightSearchTerm(faq.answer[language], searchTerm)">
+      <!-- Questions -->
+      <ng-container *ngFor="let faq of filteredFaqs; let i = index">
+        <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
+          data-aos-offset="-50" class="bg-white border-[var(--dga-border-color)] border-b">
+          <h2>
+            <button type="button"
+              class="flex items-center bg-white hover:bg-[var(--bg-gray-card-hover)] justify-between w-full p-5 font-bold text-md rtl:text-right active:bg-[var(--bg-gray-card-active)] gap-3 transition-all duration-300"
+              (click)="toggleAccordion(i)">
+              <span [innerHTML]="highlightSearchTerm(faq.question[language], searchTerm)"></span>
+              <svg class="w-3 h-3 {{
+                        selectedId != i ? 'rotate-180 transition-all duration-300 ' : 'transition-all duration-300'
+                      }} shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 10 6">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5 5 1 1 5" />
+              </svg>
+            </button>
+          </h2>
+          <div [@accordion]="selectedId == i ? 'open' : 'closed'">
+            <div class="px-4 py-5 text-md font-normal"
+              [innerHTML]="highlightSearchTerm(faq.answer[language], searchTerm)">
+            </div>
+          </div>
         </div>
+      </ng-container>
+
+      <!-- Show message when no questions found (non-search scenario) -->
+      <div *ngIf="!searchTerm && filteredFaqs.length === 0" class="text-center py-8 text-gray-500">
+        <span *ngIf="language === 'ar'">
+          لا توجد أسئلة في هذا القسم
+        </span>
+        <span *ngIf="language === 'en'">
+          No questions found in this category
+        </span>
       </div>
     </div>
-  </ng-container>
 
-  <!-- Show message when no questions found (non-search scenario) -->
-  <div *ngIf="!searchTerm && filteredFaqs.length === 0" class="text-center py-8 text-gray-500">
-    <span *ngIf="language === 'ar'">
-      لا توجد أسئلة في هذا القسم
-    </span>
-    <span *ngIf="language === 'en'">
-      No questions found in this category
-    </span>
+
   </div>
 
-</app-dga-page-container>
+</main>

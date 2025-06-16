@@ -347,8 +347,8 @@ Description of the requested public information.            </li>
     { titleAr: 'تصعيد الشكاوى', titleEn: 'Complaint Escalation', isActive: false, value: 'escalate' },
     { titleAr: 'الخدمات', titleEn: 'Services', isActive: false, value: 'services' },
     { titleAr: 'البيانات المفتوحة', titleEn: 'Open Data', isActive: false, value: 'open-data' },
-    { titleAr: 'حاسبة الفواتير', titleEn: 'Bill Calculator', isActive: false, value: 'bill-calculator' },
-    { titleAr: 'مؤشر الجودة', titleEn: 'Quality Index', isActive: false, value: 'quality-index' },
+    { titleAr: 'حاسبة فاتورة المياه', titleEn: 'Bill Calculator', isActive: false, value: 'bill-calculator' },
+    { titleAr: 'مؤشر جودة المياه السعودي', titleEn: 'Saudi Water Quality Index', isActive: false, value: 'quality-index' },
     { titleAr: 'مقابلة معالي الرئيس ', titleEn: 'Visit President', isActive: false, value: 'visit' },
   ];
 
