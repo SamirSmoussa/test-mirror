@@ -213,36 +213,14 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
   cards: ICard[] = [
     {
       title: {
-        en: 'Build capabilities to enhance efficiency in the water ecosystem',
-        ar: 'تطوير وتعزيز القدرات لرفع الكفاءة',
+        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem ',
+        ar: 'دعم تطوير السياسات وتطوير وتفعيل اللوائح والإجراءات داخل قطاع المياه',
       },
       content: {
         en: '',
         ar: '',
       },
-      imageUrl: 'assets/images/swa-strategy/card1.webp',
-    },
-    {
-      title: {
-        en: 'Enable water sector contribution to economic development and local content',
-        ar: 'المساهمة في التنمية الاقتصادية وتمكين المحتوى المحلي في قطاع المياه',
-      },
-      content: {
-        en: '',
-        ar: '',
-      },
-      imageUrl: 'assets/images/about-authority/card-2.PNG',
-    },
-    {
-      title: {
-        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem',
-        ar: 'تعزيز الابتكار والرقمنة وتمكين التكنولوجيا داخل منظومة المياه',
-      },
-      content: {
-        en: '',
-        ar: '',
-      },
-      imageUrl: 'assets/images/about-authority/تعزيز الابتكار والرقمنة.jpg',
+      imageUrl: 'assets/images/swa-strategy/card2.webp',
     },
     {
       title: {
@@ -279,15 +257,41 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit {
     },
     {
       title: {
-        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem',
-        ar: 'دعم تطوير السياسات وتطوير وتفعيل اللوائح والإجراءات داخل قطاع المياه',
+        en: 'Build capabilities to enhance efficiency in the water ecosystem',
+        ar: 'تطوير وتعزيز القدرات لرفع الكفاءة',
       },
       content: {
         en: '',
         ar: '',
       },
-      imageUrl: 'assets/images/swa-strategy/card2.webp',
+      imageUrl: 'assets/images/swa-strategy/card1.webp',
     },
+    {
+      title: {
+        en: 'Enable water sector contribution to economic development and local content',
+        ar: 'المساهمة في التنمية الاقتصادية وتمكين المحتوى المحلي في قطاع المياه',
+      },
+      content: {
+        en: '',
+        ar: '',
+      },
+      imageUrl: 'assets/images/about-authority/card-2.PNG',
+    },
+    {
+      title: {
+        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem',
+        ar: 'تعزيز الابتكار، والرقمنة وتمكين التكنولوجيا داخل منظومة المياه',
+      },
+      content: {
+        en: '',
+        ar: '',
+      },
+      imageUrl: 'assets/images/about-authority/تعزيز الابتكار والرقمنة.jpg',
+    },
+
+
+
+
   ];
 
   description: ILocalizedItem = {
