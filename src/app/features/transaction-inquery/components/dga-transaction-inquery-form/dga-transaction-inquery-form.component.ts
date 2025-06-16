@@ -195,7 +195,8 @@ export class DgaTransactionInqueryFormComponent {
           const transformedDepts = response.DEPTLIST.map((dept: any) => {
             return {
               value: dept.DEPT_NO,
-              label: dept.DEPT_DSCR_AR // or DEPT_DSCR based on language preference
+              // label: dept.DEPT_DSCR_AR // or DEPT_DSCR based on language preference
+               label: dept.DEPT_DSCR
             };
           });
 
