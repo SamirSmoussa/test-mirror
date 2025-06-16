@@ -9,6 +9,15 @@ import { ServiceBoxDetailComponent } from '../../../_shared/dga-components/servi
 import { SkeletonComponent } from '../../../_shared/dga-components/skeleton/skeleton.component';
 import { ILocalizedItem } from '../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DropdownInputComponent } from '../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { TextInputModernComponent2 } from '../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { FileDropzoneComponent } from '../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { ContactService } from './contact.service';
+import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
+import { DgaToasterService } from '../../../_shared/_dga-toaster/services/dga-toaster.service';
+import { finalize } from 'rxjs';
+import { MetaTagsService } from '../../../_shared/_services/meta-tags.service';
 
 @Component({
   selector: 'app-contact-form',
@@ -20,6 +29,11 @@ import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-contai
     DgaButtonComponent,
     ServiceBoxDetailComponent,
     DgaSuggestionsComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    DropdownInputComponent,
+    TextInputModernComponent2,
+    FileDropzoneComponent,
     DgaLoaderComponent],
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss'
@@ -54,11 +68,61 @@ export class ContactFormComponent {
   };
 
 
+  form: FormGroup;
+  // نموذج البيانات للاتصال
+
 
 
   // Object لتتبع حالة النسخ لكل عنصر
   copiedItems: { [key: string]: boolean } = {};
 
+  // SUGGESTION 0, COMPLAINT 1, OTHER 2
+  SuggestionTypeList: { value: string; label: string }[] = [
+    {
+      value: '0',
+      label: this.en === 'en' ? 'Suggestion' : 'اقتراح'
+    },
+    {
+      value: '1',
+      label: this.en === 'en' ? 'Complaint' : 'شكوى'
+    },
+    {
+      value: '2',
+      label: this.en === 'en' ? 'Other' : 'أخرى'
+    }
+
+  ];
+
+  constructor(private fb: FormBuilder,
+    private contactService: ContactService,
+    private sweetAlertService: SweetAlertService,
+    private toastr: DgaToasterService,
+    private metaService: MetaTagsService
+
+
+
+  ) {
+
+    this.form = this.fb.group({
+      FirstName: ['', [Validators.required, Validators.maxLength(100)]],
+      LastName: ['', [Validators.required, Validators.maxLength(100)]],
+      Email: ['', [Validators.required, Validators.email]],
+      PhoneNumber: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+      Subject: ['', [Validators.required, Validators.maxLength(200)]],
+      Body: ['', [Validators.required, Validators.maxLength(2000)]],
+      SuggestionType: ['', [Validators.required]],
+      AttachmentFile: [undefined],
+    });
+  }
+
+  ngOnInit(): void {
+    this.metaService.setMetaTags(
+      this.pageName,
+      this.description,
+      this.keywords,
+      this.language
+    );
+  }
   // دالة للتحقق من حالة النسخ
   isCopied(itemKey: string): boolean {
     return !!this.copiedItems[itemKey];
@@ -104,5 +168,68 @@ export class ContactFormComponent {
   // دالة مساعدة لمسح جميع حالات النسخ (اختيارية)
   clearAllCopiedStates(): void {
     this.copiedItems = {};
+  }
+
+  onNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.form.get('PhoneNumber')?.setValue(input.value);
+  }
+
+  onSubmit() {
+    this.showLogo = true;
+
+    if (this.form.invalid) {
+      this.showLogo = false;
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    // Create FormData object
+    const formData = new FormData();
+
+    // Append all form fields to FormData
+    Object.keys(this.form.value).forEach(key => {
+      const value = this.form.value[key];
+
+      if (key === 'AttachmentFile' && value) {
+        // Handle file attachment
+        formData.append(key, value, value.name);
+      } else if (value !== null && value !== undefined && value !== '') {
+        // Handle other form fields (convert to string)
+        formData.append(key, value.toString());
+      }
+    });
+
+    // Send FormData
+    this.contactService.sendMessage(formData).pipe(
+      finalize(() => {
+        this.showLogo = false;
+      })
+    ).subscribe({
+      next: (response) => {
+        console.log('Success:', response);
+        this.sweetAlertService.successWithRating(
+          this.en == 'en'
+            ? 'Message Sent Successfully!'
+            : 'تم إرسال رسالتك بنجاح!',
+          this.en == 'en'
+            ? 'Thank you for contacting us. We will respond to you shortly.'
+            : 'شكراً لك على التواصل معنا. سنرد عليك في أقرب وقت.'
+        );
+
+        // Optionally reset form after successful submission
+        this.form.reset();
+        this.form.markAsUntouched();
+        this.form.markAsPristine();
+      },
+      error: (error) => {
+        let title = this.en == 'en' ? 'Error' : 'خطأ';
+        this.toastr.error(
+          title,
+          error.error.message ? error.error.message : (this.en == 'en' ? 'An error occurred while sending your message.' : 'حدث خطأ أثناء إرسال رسالتك.')
+        );
+      }
+    });
   }
 }
