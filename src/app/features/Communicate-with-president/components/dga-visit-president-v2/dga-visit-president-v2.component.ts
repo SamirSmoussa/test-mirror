@@ -276,6 +276,15 @@ export class DgaVisitV2Component implements OnInit {
     this.setMetaTags();
   }
 
+  checkType() {
+    if (this.requestType === 'Complaint') {
+      const beneficiaryControl = this.form.get('beneficiaryIdentityNumber');
+      if (beneficiaryControl) {
+        beneficiaryControl.reset();
+      }
+    }
+  }
+
   navigateTo(link: ILink) {
     this.router.navigate([link.path], { fragment: link.fragment });
   }
@@ -778,7 +787,7 @@ export class DgaVisitV2Component implements OnInit {
   complaintList: { value: string; label: string, creationDate: string, disabledMsg: string }[] = [];
 
   handleCheck() {
-    if (this.form.get('beneficiaryIdentityNumber')?.value.length === 10) {
+    if (this.form.get('beneficiaryIdentityNumber')?.value.length === 10 && this.requestType == 'Complaint') {
       this.idInputSubject.next(this.form.get('beneficiaryIdentityNumber')?.value);
       this.fetchUserComplaints(this.form.get('beneficiaryIdentityNumber')?.value);
     } else {
