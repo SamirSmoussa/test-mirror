@@ -21,7 +21,7 @@
     <div class="">
       <!-- Request Type -->
       <div class="flex justify-center w-full my-6 p-4 ">
-        <app-dga-toggle-button-group [options]="requestTypeOptions"
+        <app-dga-toggle-button-group (click)="checkType()" [options]="requestTypeOptions"
           [(selectedValue)]="requestType"></app-dga-toggle-button-group>
       </div>
 
@@ -141,7 +141,7 @@
 
 
           <!-- Related Authority Name -->
-          <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
+          <!-- <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
             [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies"
             [placeholder]="en == 'en' ? 'Related authority' : 'الجهة ذات الصلة'" [isDisabled]="true"
             (ngModelChange)="whenChoiceNationalWaterCompany($event)">
@@ -154,7 +154,7 @@
             [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'" [isDisabled]="true"
             [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength"
             [exactLength]="excaxt">
-          </app-text-input-modern-2>
+          </app-text-input-modern-2> -->
 
           <!-- Has Met Relevant Party -->
           <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'">
