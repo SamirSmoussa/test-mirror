@@ -29,7 +29,6 @@ export class PageVisitsService {
    * Get page visit statistics for the specified URL
    */
   getPageVisitsCount(url: string): Observable<PageVisitStats> {
-    console.log('Fetching page visit stats for URL:', url);
     return this.http
       .get<PageVisitStats>(`${this.apiUrl}?url=${encodeURIComponent(url)}`)
       .pipe(

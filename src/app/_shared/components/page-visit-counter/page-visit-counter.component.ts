@@ -51,6 +51,8 @@ export class PageVisitCounterComponent implements OnInit {
       this.currentUrl = this.document.location.href;
 
       // Record the initial visit and get statistics in one call
+      console.log('Fetching page visit stats for URL:', this.currentUrl);
+
       this.refreshStats();
 
       // Handle route changes
@@ -62,6 +64,11 @@ export class PageVisitCounterComponent implements OnInit {
             this.currentUrl = this.document.location.href;
 
             // Refresh stats for new URL
+            console.log(
+              'Route: Fetching page visit stats for URL:',
+              this.currentUrl
+            );
+
             return this.refreshStats();
           })
         )
