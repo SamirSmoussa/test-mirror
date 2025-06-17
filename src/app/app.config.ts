@@ -31,6 +31,7 @@ import { provideEchartsCore } from 'ngx-echarts';
 import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
+import { platformSourceInterceptor } from './core/interceptors/platform-source.interceptor';
 
 echarts.use([GaugeChart, CanvasRenderer]);
 
@@ -53,7 +54,11 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(),
     provideHttpClient(
       withFetch(),
-      withInterceptors([errorInterceptor, loadingInterceptor])
+      withInterceptors([
+        errorInterceptor,
+        loadingInterceptor,
+        platformSourceInterceptor,
+      ])
     ),
     provideAnimations(),
     provideToastr({ positionClass: 'toast-bottom-right' }),
