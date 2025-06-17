@@ -16,7 +16,7 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="text-sm text-current opacity-80 flex items-center gap-3">
+    <div class="text-sm text-current opacity-80 flex items-center gap-3 hidden">
       <ng-container *ngIf="stats$ | async as stats">
         <div class="flex items-center">
           <span class="font-medium">Total Visits:</span>
