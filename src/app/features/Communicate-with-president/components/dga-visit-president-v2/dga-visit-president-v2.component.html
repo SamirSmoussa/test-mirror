@@ -21,7 +21,7 @@
     <div class="">
       <!-- Request Type -->
       <div class="flex justify-center w-full my-6 p-4 ">
-        <app-dga-toggle-button-group [options]="requestTypeOptions"
+        <app-dga-toggle-button-group (click)="checkType()" [options]="requestTypeOptions"
           [(selectedValue)]="requestType"></app-dga-toggle-button-group>
       </div>
 
@@ -92,9 +92,9 @@
 
           <div class="flex flex-col lg:col-span-2 gap-2">
             <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
-              [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [options]="complaintList"
-              [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'" [isRequired]="true"
-              (ngModelChange)="onComplaintSelection($event)">
+              [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
+              [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
+              [isRequired]="true" (ngModelChange)="onComplaintSelection($event)">
             </app-dropdown-input>
 
             <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
@@ -141,7 +141,7 @@
 
 
           <!-- Related Authority Name -->
-          <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
+          <!-- <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
             [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies"
             [placeholder]="en == 'en' ? 'Related authority' : 'الجهة ذات الصلة'" [isDisabled]="true"
             (ngModelChange)="whenChoiceNationalWaterCompany($event)">
@@ -150,11 +150,11 @@
 
           <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
             [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
-            [label]="en == 'en' ? 'Complaint Reference Number' : 'الرقم المرجعي للشكوى'"
+            [label]="en == 'en' ? 'Complainant’s Reference Number' : 'الرقم المرجعي لدى مقدم الخدمة'"
             [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'" [isDisabled]="true"
             [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength"
             [exactLength]="excaxt">
-          </app-text-input-modern-2>
+          </app-text-input-modern-2> -->
 
           <!-- Has Met Relevant Party -->
           <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'">
