@@ -1,12 +1,15 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { accordionAnimation } from './accordion-animation';
 import { IFAQ } from './IFAQ.interface';
+import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
 
 @Component({
   selector: 'app-dga-faq',
@@ -14,7 +17,9 @@ import { IFAQ } from './IFAQ.interface';
   styleUrls: ['./dga-faq.component.scss'],
   animations: [accordionAnimation],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
+  imports: [CommonModule, RouterModule, DgaBreadcrumbComponent, DgaPageContainerComponent, SearchInputComponent, CommonModule,
+    FormsModule,
+    ReactiveFormsModule,],
 })
 export class DgaFAQComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -39,9 +44,19 @@ export class DgaFAQComponent implements OnInit {
     ar: ' الأسئلة الشائعة',
   };
   selectedId: number | null = null;
+  currentTab = 0;
+  selectedCategory = 'all';
+  searchTerm = '';
+
+  // Forms
+  form = this.fb.group({
+    search: [''],
+  });
+
   faqs: IFAQ[] = [
     {
       //1
+      category: 'escalate',
       question: {
         en: 'When can a consumer escalate a complaint to the Saudi Water Authority?',
         ar: 'متى يحق للمستهلك تصعيد الشكوى إلى "الهيئة السعودية للمياه"؟',
@@ -61,6 +76,7 @@ export class DgaFAQComponent implements OnInit {
     },
     {
       //2
+      category: 'escalate',
       question: {
         en: 'When is it not allowed for a consumer to escalate a complaint to the Saudi Water Authority?',
         ar: 'متى لا يحق للمستهلك تصعيد الشكوى إلى "الهيئة السعودية للمياه"؟',
@@ -74,7 +90,7 @@ export class DgaFAQComponent implements OnInit {
             </ul>`,
         ar: ` <ul class="list-none" >
                 <li class="my-2">عند تصعيد شكوى سبق وان تم تصعيدها على "مقدم الخدمة"(تحمل نفس الرقم المرجعي ).</li>
-                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ “مقدم الخدمة" (10) يوم عمل دون اتخاذ إجراء. </li>
+                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ "مقدم الخدمة" (10) يوم عمل دون اتخاذ إجراء. </li>
                 <li class="my-2">ان لا يكون  مقدم الشكوى هو المستهلك او المالك.</li>
                 <li class="my-2">عدم توفر رقم حساب لصاحب الشكوى لدى مقدم الخدمة.</li>
               </ul>`,
@@ -82,6 +98,7 @@ export class DgaFAQComponent implements OnInit {
     },
     {
       //3
+      category: 'escalate',
       question: {
         en: 'What must the consumer do to ensure their request is handled via the Complaint Escalation platform?',
         ar: 'ماذا يجب على المستهلك ليضمن معالجة طلبه عبر منصة "تصعيد الشكاوى"؟',
@@ -93,6 +110,7 @@ export class DgaFAQComponent implements OnInit {
     },
     {
       //4
+      category: 'escalate',
       question: {
         en: 'What is required for an escalated complaint to be accepted by the Saudi Water Authority?',
         ar: 'ما الذي يلزم لقبول الشكوى المصعدة إلى "الهيئة السعودية للمياه "؟',
@@ -113,6 +131,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'services',
       //5
       question: {
         en: 'How can I access the latest version of the Water and Wastewater Services Guide?',
@@ -125,6 +144,7 @@ export class DgaFAQComponent implements OnInit {
     },
     {
       //6
+      category: 'escalate',
       question: {
         en: 'If facing issues with escalation and needing assistance, how can I get help?',
         ar: 'في حال مواجهة مشكلة في التصعيد والرغبة في التواصل للمساعدة، كيف يمكنني ذلك؟',
@@ -135,6 +155,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'open-data',
       // 7
       question: {
         en: 'What is Freedom of Information?',
@@ -147,6 +168,7 @@ export class DgaFAQComponent implements OnInit {
     },
     {
       // 8
+      category: 'open-data',
       question: {
         en: 'Does an individual have the right to appeal if the request for public information is rejected?',
         ar: 'هل يحق للفرد طلب الاستئناف في حال رفض طلب الحصول على المعلومات العامة؟',
@@ -157,6 +179,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'open-data',
       // 9
       question: {
         en: 'How long does it take to process an information request?',
@@ -168,6 +191,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'open-data',
       // 10
       question: {
         en: 'Who can request information?',
@@ -179,6 +203,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'open-data',
       // 11
       question: {
         en: 'What types of information can be requested?',
@@ -190,6 +215,7 @@ export class DgaFAQComponent implements OnInit {
       },
     },
     {
+      category: 'open-data',
       // 12
       question: {
         en: 'What information must be included in a request application to access public information?',
@@ -235,6 +261,7 @@ Description of the requested public information.            </li>
       },
     },
     {
+      category: 'bill-calculator',
       // 13
       question: {
         en: 'What is the Water Bill Calculator Service?',
@@ -246,6 +273,7 @@ Description of the requested public information.            </li>
       },
     },
     {
+      category: 'quality-index',
       // 14
       question: {
         en: 'What is the Saudi Water Quality Index Service?',
@@ -257,6 +285,7 @@ Description of the requested public information.            </li>
       },
     },
     {
+      category: 'quality-index',
       // 15
       question: {
         en: 'How to Use the Saudi Water Quality Index Service',
@@ -288,6 +317,7 @@ Description of the requested public information.            </li>
       },
     },
     {
+      category: 'visit',
       // 16
       question: {
         en: 'Can I submit a request to meet with the President more than once?',
@@ -299,10 +329,11 @@ Description of the requested public information.            </li>
       },
     },
     {
+      category: 'visit',
       // 17
       question: {
-        en: 'What is the timeframe for processing the service?',
-        ar: 'ما الفترة الزمنية لإنجاز الخدمة؟',
+        en: 'How long does it take to complete a request to meet with the President of the Saudi Water Authority?',
+        ar: 'ما الفترة الزمنية لإنجاز خدمة طلب مقابلة معالي رئيس الهيئة السعودية للمياه؟',
       },
       answer: {
         en: 'A meeting date will be scheduled within no more than 10 business days from the date of the request submission.',
@@ -311,9 +342,22 @@ Description of the requested public information.            </li>
     },
   ];
 
+  tabsLicense = [
+    { titleAr: 'الكل', titleEn: 'All', isActive: true, value: 'all' },
+    { titleAr: 'تصعيد الشكاوى', titleEn: 'Complaint Escalation', isActive: false, value: 'escalate' },
+    { titleAr: 'الخدمات', titleEn: 'Services', isActive: false, value: 'services' },
+    { titleAr: 'البيانات المفتوحة', titleEn: 'Open Data', isActive: false, value: 'open-data' },
+    { titleAr: 'حاسبة فاتورة المياه', titleEn: 'Bill Calculator', isActive: false, value: 'bill-calculator' },
+    { titleAr: 'مؤشر جودة المياه السعودي', titleEn: 'Saudi Water Quality Index', isActive: false, value: 'quality-index' },
+    { titleAr: 'مقابلة معالي الرئيس ', titleEn: 'Visit President', isActive: false, value: 'visit' },
+  ];
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private metaService: MetaTagsService
+    private metaService: MetaTagsService,
+    private route: ActivatedRoute,
+    private fb: FormBuilder,
+
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -325,8 +369,175 @@ Description of the requested public information.            </li>
       this.keywords,
       this.language
     );
+
+    // Check for query parameters first (highest priority)
+    this.route.queryParams.subscribe(params => {
+      const categoryParam = params['category'];
+      if (categoryParam) {
+        console.log('Found category in query params:', categoryParam);
+        this.setActiveTab(categoryParam);
+        return;
+      }
+
+      // If no query params, check previous page
+      this.checkPreviousPage();
+    });
+
+    // Subscribe to search form changes
+    this.form.get('search')?.valueChanges.subscribe(value => {
+      this.searchTerm = value || '';
+      this.onSearch();
+    });
   }
+
+  private checkPreviousPage(): void {
+    if (this.isBrowser && document.referrer) {
+      const referrerLower = document.referrer.toLowerCase();
+      console.log('Checking referrer:', referrerLower);
+
+      // Simple includes check for each category
+      if (referrerLower.includes('escalate')) {
+        this.setActiveTab('escalate');
+      } else if (referrerLower.includes('service')) {
+        this.setActiveTab('services');
+      } else if (referrerLower.includes('open-data') || referrerLower.includes('opendata')) {
+        this.setActiveTab('open-data');
+      } else if (referrerLower.includes('bill') || referrerLower.includes('calculator')) {
+        this.setActiveTab('bill-calculator');
+      } else if (referrerLower.includes('quality') || referrerLower.includes('index')) {
+        this.setActiveTab('quality-index');
+      } else if (referrerLower.includes('visit') || referrerLower.includes('meeting')) {
+        this.setActiveTab('visit');
+      }
+    }
+  }
+
+  private setActiveTab(category: string): void {
+    console.log('Setting active tab for category:', category);
+
+    // Simple mapping for common variations
+    let targetCategory = category.toLowerCase();
+
+    if (targetCategory.includes('bill') || targetCategory.includes('calculator')) {
+      targetCategory = 'bill-calculator';
+    } else if (targetCategory.includes('quality') || targetCategory.includes('index')) {
+      targetCategory = 'quality-index';
+    } else if (targetCategory.includes('open') || targetCategory.includes('data')) {
+      targetCategory = 'open-data';
+    } else if (targetCategory.includes('escalate') || targetCategory.includes('complaint')) {
+      targetCategory = 'escalate';
+    } else if (targetCategory.includes('service')) {
+      targetCategory = 'services';
+    } else if (targetCategory.includes('visit') || targetCategory.includes('meeting')) {
+      targetCategory = 'visit';
+    }
+
+    const tabIndex = this.tabsLicense.findIndex(tab => tab.value === targetCategory);
+
+    if (tabIndex !== -1) {
+      this.tabsLicense.forEach(tab => tab.isActive = false);
+      this.tabsLicense[tabIndex].isActive = true;
+      this.currentTab = tabIndex;
+      this.selectedCategory = this.tabsLicense[tabIndex].value;
+      this.selectedId = null;
+      console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
+    }
+  }
+
   toggleAccordion(itemId: number) {
     this.selectedId = this.selectedId == itemId ? null : itemId;
+  }
+
+  changeTab(index: number, tabs: any) {
+    tabs.forEach((tab: any) => {
+      tab.isActive = false;
+    });
+
+    tabs[index].isActive = true;
+    this.currentTab = index;
+    this.selectedCategory = tabs[index].value;
+    this.selectedId = null;
+  }
+
+  get filteredFaqs(): IFAQ[] {
+    let faqs = this.faqs;
+
+    // Filter by category first
+    if (this.selectedCategory !== 'all') {
+      faqs = faqs.filter(faq => faq.category === this.selectedCategory);
+    }
+
+    // Then filter by search term
+    if (this.searchTerm.trim()) {
+      const searchLower = this.searchTerm.toLowerCase().trim();
+      faqs = faqs.filter(faq => {
+        const question = this.language === 'ar' ? faq.question.ar : faq.question.en;
+        const answer = this.language === 'ar' ? faq.answer.ar : faq.answer.en;
+
+        // Remove HTML tags from answer for searching
+        const cleanAnswer = answer.replace(/<[^>]*>/g, '');
+
+        return question.toLowerCase().includes(searchLower) ||
+          cleanAnswer.toLowerCase().includes(searchLower);
+      });
+    }
+
+    return faqs;
+  }
+
+  navigateToCategory(category: string): void {
+    this.setActiveTab(category);
+  }
+
+  onSearch() {
+    // Reset selected accordion item when searching
+    this.selectedId = null;
+  }
+
+  clearSearch() {
+    this.form.get('search')?.setValue('');
+    this.searchTerm = '';
+    this.selectedId = null;
+  }
+
+  get searchPlaceholder(): string {
+    return this.language === 'ar' ? 'بحث في الأسئلة الشائعة...' : 'Search in FAQ...';
+  }
+
+  highlightSearchTerm(text: string, searchTerm: string): string {
+    if (!searchTerm || !searchTerm.trim()) {
+      return text;
+    }
+
+    const searchRegex = new RegExp(`(${searchTerm.trim()})`, 'gi');
+    return text.replace(searchRegex, '<mark class="text-[var(--dga-black-text-color)] bg-[#fcf3bd] px-1 rounded">$1</mark>');
+  }
+
+  getPopularSearchTerms(): string[] {
+    if (this.language === 'ar') {
+      return [
+        'شكوى',           // complaint - الأكثر تكراراً في البيانات
+        'تصعيد',          // escalation - فئة كاملة مخصصة له
+        'معلومات',        // information - متكرر في open-data
+        'طلب',            // request - متكرر في عدة أسئلة
+        'مقدم الخدمة',     // service provider - متكرر كثيراً
+        'الهيئة',         // authority - في كل الأسئلة تقريباً
+        'حاسبة',          // calculator - خدمة منفصلة
+        'جودة المياه',     // water quality - فئة منفصلة
+        'مقابلة',         // meeting - فئة الزيارات
+      ];
+    } else {
+      return [
+        'complaint',        // الأكثر تكراراً
+        'escalation',       // فئة كاملة
+        'information',      // متكرر في open-data
+        'request',          // متكرر في عدة أسئلة
+        'service provider', // متكرر كثيراً
+        'authority',        // في كل الأسئلة تقريباً
+        'calculator',       // خدمة منفصلة
+        'water quality',    // فئة منفصلة
+        'meeting',          // فئة الزيارات
+      ];
+    }
   }
 }
