@@ -18,33 +18,16 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="page-visit-counter">
+    <div class="inline-flex items-center text-sm text-gray-500 hidden">
       <ng-container *ngIf="showLabel">
-        <span class="counter-label">{{ labelText }}: </span>
+        <span class="me-1">{{ labelText }}: </span>
       </ng-container>
-      <span class="counter-value" [attr.title]="tooltipText()">
+      <span class="font-semibold" [attr.title]="tooltipText()">
         {{ displayCount() }}
       </span>
     </div>
   `,
-  styles: [
-    `
-      .page-visit-counter {
-        display: inline-flex;
-        align-items: center;
-        font-size: 0.875rem;
-        color: var(--text-muted, #6c757d);
-      }
-
-      .counter-label {
-        margin-right: 0.25rem;
-      }
-
-      .counter-value {
-        font-weight: 600;
-      }
-    `,
-  ],
+  styles: [],
 })
 export class PageVisitCounterComponent implements OnInit {
   private pageVisitsService = inject(PageVisitsService);
