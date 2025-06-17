@@ -86,11 +86,12 @@
           class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
           <!-- Loop through tabs -->
           <button *ngFor="let tab of tabsLicense; let i = index" (click)="changeTab(i,tabsLicense)"
-            [ngClass]="!tab.isActive ? 'text-gray-600' : ''"
-            class="text-sm font-semibold group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md whitespace-nowrap">
+            class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+            [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
             {{ language === "ar" ? tab.titleAr : tab.titleEn }}
-            <span [ngClass]="tab.isActive ? 'w-full opacity-100' : 'w-0 opacity-0'"
-              class="absolute transition-all duration-300 ease-in-out bottom-[-3px] left-1/2 transform -translate-x-1/2 h-[3px] bg-[var(--dga-primary-btn-color)] rounded-full"></span>
+            <span
+              [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+              class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
           </button>
         </div>
       </div>
@@ -141,11 +142,12 @@
             class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
             <!-- Loop through tabs -->
             <button *ngFor="let tab of tabsNotLicense; let i = index" (click)="changeTab(i,tabsNotLicense)"
-              [ngClass]="!tab.isActive ? 'text-gray-600' : ''"
-              class="text-sm font-semibold group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md whitespace-nowrap">
+              class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+              [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
               {{ language === "ar" ? tab.titleAr : tab.titleEn }}
-              <span [ngClass]="tab.isActive ? 'w-full opacity-100' : 'w-0 opacity-0'"
-                class="absolute transition-all duration-300 ease-in-out bottom-[-3px] left-1/2 transform -translate-x-1/2 h-[3px] bg-[var(--dga-primary-btn-color)] rounded-full"></span>
+              <span
+                [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+                class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
             </button>
           </div>
         </div>
@@ -203,11 +205,12 @@
 
 
             <button *ngFor="let tab of tabsNotLicenseId22; let i = index" (click)="changeTab(i,tabsNotLicenseId22)"
-              [ngClass]="!tab.isActive ? 'text-gray-600' : ''"
-              class="text-sm font-semibold group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md whitespace-nowrap">
+              class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+              [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
               {{ language === "ar" ? tab.titleAr : tab.titleEn }}
-              <span [ngClass]="tab.isActive ? 'w-full opacity-100' : 'w-0 opacity-0'"
-                class="absolute transition-all duration-300 ease-in-out bottom-[-3px] left-1/2 transform -translate-x-1/2 h-[3px] bg-[var(--dga-primary-btn-color)] rounded-full"></span>
+              <span
+                [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+                class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
             </button>
           </ng-container>
 
