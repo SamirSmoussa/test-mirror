@@ -32,6 +32,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 import { platformSourceInterceptor } from './core/interceptors/platform-source.interceptor';
+import { PageVisitsService } from './core/services/page-visits.service';
 
 echarts.use([GaugeChart, CanvasRenderer]);
 
@@ -76,5 +77,6 @@ export const appConfig: ApplicationConfig = {
         renderer: 'canvas',
       },
     } as any),
+    PageVisitsService,
   ],
 };
