@@ -150,7 +150,7 @@
 
           <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
             [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
-            [label]="en == 'en' ? 'Complainant’s Reference Number' : 'الرقم المرجعي للشكوى لدى مقدم الشكوى'"
+            [label]="en == 'en' ? 'Complainant’s Reference Number' : 'الرقم المرجعي لدى مقدم الخدمة'"
             [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'" [isDisabled]="true"
             [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength"
             [exactLength]="excaxt">
