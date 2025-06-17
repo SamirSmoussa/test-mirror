@@ -18,6 +18,7 @@ import { EvaluationPage } from '../../_models/evaluation-page';
 import { environment } from '../../../../environments/environment';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { StarRatingComponent } from '../../components/star-rating/star-rating.component';
+import { PageVisitCounterComponent } from '../../components/page-visit-counter/page-visit-counter.component';
 
 @Component({
   selector: 'app-dga-evaluation-page',
@@ -31,6 +32,7 @@ import { StarRatingComponent } from '../../components/star-rating/star-rating.co
     CheckboxInputComponent,
     DgaButtonComponent,
     StarRatingComponent,
+    PageVisitCounterComponent,
   ],
 })
 export class DgaEvaluationPageComponent implements OnInit {
