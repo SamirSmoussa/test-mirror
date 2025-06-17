@@ -16,26 +16,20 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="page-visit-counter">
-      <span *ngIf="stats$ | async as stats">
-        TotalVisits: {{ stats.totalCount | number }}
-        <span class="separator">|</span>
-        TodayVisits: {{ stats.todayCount | number }}
-      </span>
+    <div class="text-sm text-current opacity-80 flex items-center gap-3">
+      <ng-container *ngIf="stats$ | async as stats">
+        <div class="flex items-center">
+          <span class="font-medium">Total Visits:</span>
+          <span class="ms-1">{{ stats.totalCount | number }}</span>
+        </div>
+        <div class="h-4 w-px bg-current opacity-30"></div>
+        <div class="flex items-center">
+          <span class="font-medium">Today:</span>
+          <span class="ms-1">{{ stats.todayCount | number }}</span>
+        </div>
+      </ng-container>
     </div>
   `,
-  styles: [
-    `
-      .page-visit-counter {
-        font-size: 0.85rem;
-        color: inherit;
-        opacity: 0.8;
-      }
-      .separator {
-        margin: 0 0.5rem;
-      }
-    `,
-  ],
 })
 export class PageVisitCounterComponent implements OnInit {
   private document = inject(DOCUMENT);
@@ -79,7 +73,8 @@ export class PageVisitCounterComponent implements OnInit {
    * Records a page visit and updates statistics in a single operation
    */
   private refreshStats(): Observable<PageVisitStats> {
-    return this.pageVisitsService.addPageVisitsCount().pipe(
+    // Add the current path as a header to ensure backend gets the full URL
+    return this.pageVisitsService.addPageVisitsCount(this.currentUrl).pipe(
       switchMap(() =>
         this.pageVisitsService.getPageVisitsCount(this.currentUrl)
       ),
