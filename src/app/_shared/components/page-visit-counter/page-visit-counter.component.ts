@@ -64,8 +64,8 @@ export class PageVisitCounterComponent implements OnInit {
         }
       });
 
-      // Initial fetch for current URL
-      this.pageVisitsService.getPageVisitsCount();
+      // Initial fetch for current URL // Remove
+      // this.pageVisitsService.getPageVisitsCount();
     }
   }
 }
