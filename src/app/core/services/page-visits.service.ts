@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of, catchError, tap, ReplaySubject } from 'rxjs';
+import { Observable, of, catchError, tap, ReplaySubject, timer } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
+import { switchMap } from 'rxjs/operators';
 
 export interface PageVisitStats {
   id: number;
@@ -62,26 +63,32 @@ export class PageVisitsService {
       return;
     }
 
-    // Get full URL including domain
-    const fullUrl = this.getFullUrl();
-    const pageTitle = this.titleService.getTitle();
-
-    console.log('Tracking page visit:', fullUrl, pageTitle);
-
-    // Record the page visit
-    this.http
-      .post(
-        `${this.apiUrl}?url=${encodeURIComponent(
-          fullUrl
-        )}&pageTitle=${encodeURIComponent(pageTitle)}`,
-        {}
-      )
+    // Delay the request by 300ms to ensure meta tags are updated
+    timer(300)
       .pipe(
-        // Get updated stats after recording the visit
-        tap(() => this.getPageVisitsCount()),
-        catchError((error) => {
-          console.error('Error recording page visit:', error);
-          return of(null);
+        switchMap(() => {
+          // Get full URL including domain
+          const fullUrl = this.getFullUrl();
+          const pageTitle = this.titleService.getTitle();
+
+          console.log('Tracking page visit:', fullUrl, pageTitle);
+
+          // Record the page visit
+          return this.http
+            .post(
+              `${this.apiUrl}?url=${encodeURIComponent(
+                fullUrl
+              )}&pageTitle=${encodeURIComponent(pageTitle)}`,
+              {}
+            )
+            .pipe(
+              // Get updated stats after recording the visit
+              tap(() => this.getPageVisitsCount()),
+              catchError((error) => {
+                console.error('Error recording page visit:', error);
+                return of(null);
+              })
+            );
         })
       )
       .subscribe();
