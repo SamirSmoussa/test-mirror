@@ -32,6 +32,7 @@ import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluat
 import { DgaNavbarComponent } from './_shared/dga-components/dga-navbar/dga-navbar.component';
 import { DgaFooterComponent } from './_shared/dga-components/dga-footer/dga-footer.component';
 import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/accept-policy.component';
+import { PageVisitCounterComponent } from './_shared/components/page-visit-counter/page-visit-counter.component';
 
 interface botpressEvent {
   type: string;
@@ -48,6 +49,7 @@ interface botpressEvent {
     DgaEvaluationPageComponent,
     DgaFooterComponent,
     AcceptPolicyComponent,
+    PageVisitCounterComponent,
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
