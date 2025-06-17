@@ -18,7 +18,7 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="page-visit-counter" *ngIf="stats()">
+    <div class="page-visit-counter">
       <ng-container *ngIf="showLabel">
         <span class="counter-label">{{ labelText }}: </span>
       </ng-container>
