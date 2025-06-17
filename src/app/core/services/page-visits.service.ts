@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, of, tap } from 'rxjs';
+import { Observable, catchError, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { DOCUMENT } from '@angular/common';
 
 export interface PageVisitStats {
   id?: number;
@@ -16,11 +17,12 @@ export interface PageVisitStats {
 })
 export class PageVisitsService {
   private apiUrl = `${environment.apiUrl}/api/PageVisitsCount`;
+  private document = inject(DOCUMENT);
 
   constructor(private http: HttpClient) {}
 
   /**
-   * Get page visit statistics for the current URL
+   * Get page visit statistics for the specified URL
    */
   getPageVisitsCount(url: string): Observable<PageVisitStats> {
     console.log('Fetching page visit stats for URL:', url);
@@ -42,10 +44,14 @@ export class PageVisitsService {
 
   /**
    * Record a page visit for the current URL
+   * This method now accepts an optional URL parameter to ensure we're logging the correct URL
+   * If no URL is provided, it uses the current document location
    */
-  addPageVisitsCount(): Observable<any> {
-    // The API will extract the URL from the Referer header
-    return this.http.post(this.apiUrl, {}).pipe(
+  addPageVisitsCount(url?: string): Observable<any> {
+    const currentUrl = url || this.document.location.href;
+
+    // Pass the URL in the request body instead of relying on Referer header
+    return this.http.post(`${this.apiUrl}?url=${currentUrl}`, {}).pipe(
       catchError((error) => {
         console.error('Error recording page visit:', error);
         return of(null);

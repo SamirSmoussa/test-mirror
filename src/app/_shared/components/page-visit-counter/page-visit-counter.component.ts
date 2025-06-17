@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Observable, of } from 'rxjs';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter, switchMap, tap } from 'rxjs/operators';
+import { filter, switchMap } from 'rxjs/operators';
 import { DOCUMENT } from '@angular/common';
 import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
@@ -53,31 +53,40 @@ export class PageVisitCounterComponent implements OnInit {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      // Get initial page statistics
+      // Get initial URL
       this.currentUrl = this.document.location.href;
-      this.stats$ = this.pageVisitsService.getPageVisitsCount(this.currentUrl);
 
-      // Record the visit
-      this.pageVisitsService.addPageVisitsCount().subscribe();
+      // Record the initial visit and get statistics in one call
+      this.refreshStats();
 
-      // Handle route changes to update statistics
+      // Handle route changes
       this.router.events
         .pipe(
           filter((event) => event instanceof NavigationEnd),
-          tap(() => {
+          switchMap(() => {
             // Update current URL
             this.currentUrl = this.document.location.href;
 
-            // Record new page visit
-            this.pageVisitsService.addPageVisitsCount().subscribe();
-          }),
-          switchMap(() =>
-            this.pageVisitsService.getPageVisitsCount(this.currentUrl)
-          )
+            // Refresh stats for new URL
+            return this.refreshStats();
+          })
         )
-        .subscribe((stats) => {
-          this.stats$ = of(stats);
-        });
+        .subscribe();
     }
+  }
+
+  /**
+   * Records a page visit and updates statistics in a single operation
+   */
+  private refreshStats(): Observable<PageVisitStats> {
+    return this.pageVisitsService.addPageVisitsCount().pipe(
+      switchMap(() =>
+        this.pageVisitsService.getPageVisitsCount(this.currentUrl)
+      ),
+      switchMap((stats) => {
+        this.stats$ = of(stats);
+        return of(stats);
+      })
+    );
   }
 }
