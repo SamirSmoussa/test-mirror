@@ -465,7 +465,7 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
 
       Areas1: [
         {
-          en: 'Reducing equipment transportation costs',
+          en: 'Reducing equipment Transmission costs',
           ar: 'تقليل تكاليف نقل المعدات',
         },
         {

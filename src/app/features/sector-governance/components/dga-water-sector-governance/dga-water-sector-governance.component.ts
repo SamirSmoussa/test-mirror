@@ -176,7 +176,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
 
     },
     {
-      title: { en: 'Transportation and Storage', ar: 'النقل والتخزين' },
+      title: { en: 'Transmission and Storage', ar: 'النقل والتخزين' },
       logos: ['assets/images/water-sector-governance/logos/5.svg'],
     },
     {
