@@ -1,0 +1,292 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <div class="px-4 sm:px-6 lg:px-8">
+
+    <!-- Header Section -->
+    <div class="flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-between md:items-start mb-8">
+      <h3
+        class="dga-text-30 text-[var(--dga-black-text-color)] border-s-[6px] ps-4 border-[var(--dga-green-text-color)] flex-1">
+        {{ en === "en" ? "Visitor Satisfaction Feedback" : "إحصائيات رضا الزوار" }}
+      </h3>
+
+      <div class="w-full md:w-80 lg:w-72 xl:w-64">
+        <form [formGroup]="filterYears">
+          <app-dropdown-input [formControl]="$any(filterYears.get('selectYear'))" [options]="yearsList"
+            (onSelect)="onYearChange()" [placeholder]="en === 'ar' ? 'اختر السنة' : 'Select Year'">
+          </app-dropdown-input>
+        </form>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-10">
+      <app-content>
+        <p class="dga-text-title-desc flex items-center gap-2 flex-wrap leading-relaxed">
+          <span class="bg-[--dga-green-text-color] text-white font-bold px-4 py-2 rounded-full text-lg shadow-lg">
+            {{ animatedTotalCount | number }}
+          </span>
+          <ng-container *ngIf="en === 'ar'">
+            زائر قاموا بتقييم الموقع في عام
+          </ng-container>
+          <ng-container *ngIf="en === 'en'">
+            visitors rated the website in
+          </ng-container>
+          <span class="font-semibold text-lg text-[var(--dga-green-text-color)]">{{ selectedYear }}</span>
+          <ng-container *ngIf="en === 'ar'">
+            ، مما يساعدنا في تحسين الخدمات.
+          </ng-container>
+          <ng-container *ngIf="en === 'en'">
+            , helping us improve our services.
+          </ng-container>
+        </p>
+      </app-content>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full space-y-10" [dir]="en === 'ar' ? 'rtl' : 'ltr'">
+      <div class="relative ">
+        <!-- Progress Container -->
+        <div class="relative h-6  rounded-full  bg-gray-100 shadow-lg border border-gray-200">
+
+          <!-- Satisfied Section -->
+          <div class="absolute top-0 h-full bg-[#067647] rounded-s-full shadow-inner" [ngStyle]="{
+              width: animatedSatisfiedWidth + '%',
+              left: en === 'ar' ? 'auto' : '0',
+              right: en === 'ar' ? '0' : 'auto'
+            }">
+            <span class="absolute -top-6 start-1 text-[#067647]  text-xs font-bold" *ngIf="satisfiedPercentage > 1">
+              {{ animatedSatisfiedWidth.toFixed(1) }}%
+            </span>
+          </div>
+
+          <!-- Unsatisfied Section -->
+          <div class="absolute top-0 h-full bg-[#dba102] rounded-e-full shadow-inner" [ngStyle]="{
+              width: animatedUnsatisfiedWidth + '%',
+              left: en === 'ar' ? '0' : animatedSatisfiedWidth + '%',
+              right: en === 'ar' ? animatedSatisfiedWidth + '%' : '0'
+            }">
+            <span class="absolute -top-6 start-1 text-[#dba102] text-xs font-bold" *ngIf="unsatisfiedPercentage > 1">
+              {{ animatedUnsatisfiedWidth.toFixed(1)}}%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 ">
+        <!-- Satisfied Card -->
+        <div class="bg-[#F6FEF9] border border-[#ABEFC6] rounded-xl p-6  transition-all duration-300">
+          <div class="flex items-center gap-4">
+            <div class="w-6 h-6 bg-[#067647] rounded-full shadow-sm"></div>
+            <div class="flex-1">
+              <div class="text-3xl font-bold text-[#067647] mb-2">
+                {{ animatedSatisfiedCount | number }}
+              </div>
+              <div class="text-base text-[#067647] font-medium">
+                {{ en === 'ar' ? 'زائر راضٍ' : 'Satisfied Visitors' }}
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xl font-semibold text-[#067647]">
+                {{ animatedSatisfiedWidth.toFixed(1) }}%
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unsatisfied Card -->
+        <div class="bg-[#fffef2] border border-[#FEDF89] rounded-xl p-6 transition-all duration-300">
+          <div class="flex items-center gap-4">
+            <div class="w-6 h-6 bg-[#dba102] rounded-full shadow-sm"></div>
+            <div class="flex-1">
+              <div class="text-3xl font-bold text-[#dba102] mb-2">
+                {{ animatedUnsatisfiedCount | number }}
+              </div>
+              <div class="text-base text-[#dba102] font-medium">
+                {{ en === 'ar' ? 'زائر غير راضٍ' : 'Unsatisfied Visitors' }}
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xl font-semibold text-[#dba102]">
+                {{ animatedUnsatisfiedWidth.toFixed(1) }}%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="my-10 grid grid-cols-1 md:grid-cols-2 gap-6 px-4 sm:px-6 lg:px-8">
+    <!-- Satisfied Visitors -->
+    <div class="rounded-xl overflow-hidden border bg-white">
+      <div class="bg-gray-100 p-3 font-semibold text-[--dga-green-text-color] text-centern">
+        <div class="flex items-center justify-center gap-3 relative ">
+          <h3 class="text-lg font-bold">
+            {{ en === 'ar' ? 'إجابات الزوار الذين أجابوا بنعم' : 'Answers from Satisfied Visitors' }}
+          </h3>
+        </div>
+      </div>
+      <div class="p-4 space-y-1">
+        <!-- Satisfied Reasons List -->
+        <div *ngFor="let item of satisfiedReasons; let i = index"
+          class="flex justify-between items-center p-3 rounded-lg border-b border-gray-100">
+          <span class="font-medium transition-colors">
+            {{ en == "ar" ? item.reasonAr : item.reason }}
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-[--dga-green-text-color] font-medium">{{ item.count }}</span>
+          </div>
+        </div>
+
+        <!-- Empty State Message for Satisfied Visitors -->
+        <div *ngIf="!satisfiedReasons || satisfiedReasons.length === 0" class="text-center py-8 text-gray-500">
+          <div class="text-gray-400 mb-2">
+            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+              </path>
+            </svg>
+          </div>
+          <p class="text-sm">
+            {{ en === 'ar' ? 'لا توجد بيانات متاحة' : 'No data available' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unsatisfied Visitors -->
+    <div class="rounded-xl overflow-hidden border bg-white">
+      <div class="bg-gray-100 p-3 font-semibold text-[--dga-green-text-color] text-centern">
+        <div class="flex items-center justify-center gap-3 relative ">
+          <h3 class="text-lg font-bold">
+            {{ en === 'ar' ? 'إجابات الزوار الذين أجابوا بلا' : 'Answers from Unsatisfied Visitors' }}
+          </h3>
+        </div>
+      </div>
+      <div class="p-4 space-y-1">
+        <!-- Unsatisfied Reasons List -->
+        <div *ngFor="let item of unsatisfiedReasons; let i = index"
+          class="flex justify-between items-center p-3 rounded-lg border-b border-gray-100">
+          <span class="font-medium transition-colors">
+            {{ en == "ar" ? item.reasonAr : item.reason }}
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-[--dga-green-text-color] font-medium">{{ item.count }}</span>
+          </div>
+        </div>
+
+        <!-- Empty State Message for Unsatisfied Visitors -->
+        <div *ngIf="!unsatisfiedReasons || unsatisfiedReasons.length === 0" class="text-center py-8 text-gray-500">
+          <div class="text-gray-400 mb-2">
+            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+              </path>
+            </svg>
+          </div>
+          <p class="text-sm">
+            {{ en === 'ar' ? 'لا توجد بيانات متاحة' : 'No data available' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Content Rating Section -->
+  <div class="my-10 grid grid-cols-1 md:grid-cols-2 gap-6 px-4 sm:px-6 lg:px-8">
+    <!-- Lowest Rated Content -->
+    <div class="rounded-xl border bg-white">
+      <div class="bg-gray-100 p-3 font-semibold text-[--dga-green-text-color] text-centern">
+        <div class="flex items-center justify-between gap-3 relative ">
+          <h3 class="text-lg font-bold">
+            {{ en === 'ar' ? 'أقل محتوي تقييماً' : 'Lowest Content Rating' }}
+          </h3>
+          <form [formGroup]="filterLowest">
+            <app-dropdown-input [formControl]="$any(filterLowest.get('lowMonth'))" [options]="monthList"
+              (onSelect)="onLowRatedContentChange()" [placeholder]="en === 'ar' ? 'اختر الشهر' : 'Select Month'">
+            </app-dropdown-input>
+          </form>
+        </div>
+      </div>
+      <div class="p-4 space-y-1">
+        <!-- Content List -->
+        <div *ngFor="let item of lowestRatedContent; let i = index"
+          class="flex justify-between items-center p-3 rounded-lg border-b border-gray-100">
+          <a href="{{ item.pageUrl }}" target="_blank" class="font-medium transition-colors">
+            {{ (en == "ar" ? item.pageTitleAr : item.pageTitleEn).length > 60 ?
+            (en == "ar" ? item.pageTitleAr : item.pageTitleEn).substring(0, 60) + '...' :
+            (en == "ar" ? item.pageTitleAr : item.pageTitleEn) }}
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="text-[--dga-green-text-color] font-medium">
+              {{ item.satisfactionPercentage | number: '1.0-0' }}%
+            </span>
+          </div>
+        </div>
+
+        <!-- Empty State Message -->
+        <div *ngIf="!lowestRatedContent || lowestRatedContent.length === 0" class="text-center py-8 text-gray-500">
+          <div class="text-gray-400 mb-2">
+            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+              </path>
+            </svg>
+          </div>
+          <p class="text-sm">
+            {{ en === 'ar' ? 'لا توجد بيانات متاحة' : 'No data available ' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highest Rated Content -->
+    <div class="rounded-xl border bg-white">
+      <div class="bg-gray-100 p-3 font-semibold text-[--dga-green-text-color] text-centern">
+        <div class="flex items-center justify-between gap-3 relative ">
+          <h3 class="text-lg font-bold">
+            {{ en === 'ar' ? 'أعلى محتوى تقييماً' : 'Highest Rated Content' }}
+          </h3>
+          <form [formGroup]="filterHighest">
+            <app-dropdown-input [formControl]="$any(filterHighest.get('highMonth'))" [options]="monthList"
+              (onSelect)="onHightRatedContentChange()" [placeholder]="en === 'ar' ? 'اختر الشهر' : 'Select Month'">
+            </app-dropdown-input>
+          </form>
+        </div>
+      </div>
+      <div class="p-4 space-y-1">
+        <!-- Content List -->
+        <div *ngFor="let item of highestRatedContent; let i = index"
+          class="flex justify-between items-center p-3 rounded-lg border-b border-gray-100">
+          <a href="{{ item.pageUrl }}" target="_blank" class="font-medium transition-colors">
+            {{ (en == "ar" ? item.pageTitleAr : item.pageTitleEn).length > 60 ?
+            (en == "ar" ? item.pageTitleAr : item.pageTitleEn).substring(0, 60) + '...' :
+            (en == "ar" ? item.pageTitleAr : item.pageTitleEn) }}
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="text-[--dga-green-text-color] font-medium">
+              {{ item.satisfactionPercentage | number: '1.0-0' }}%
+            </span>
+          </div>
+        </div>
+
+        <!-- Empty State Message -->
+        <div *ngIf="!highestRatedContent || highestRatedContent.length === 0" class="text-center py-8 text-gray-500">
+          <div class="text-gray-400 mb-2">
+            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+              </path>
+            </svg>
+          </div>
+          <p class="text-sm">
+            {{ en === 'ar' ? 'لا توجد بيانات متاحة' : 'No data available ' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-dga-page-container>

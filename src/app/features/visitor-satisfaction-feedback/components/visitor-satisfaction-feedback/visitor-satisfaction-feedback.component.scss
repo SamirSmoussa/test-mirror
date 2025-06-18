@@ -1,0 +1,236 @@
+// Enhanced SCSS for visitor-satisfaction-feedback.component.scss
+
+// Shimmer animation keyframes
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+// Pulse animation for counters
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+  }
+}
+
+// Bounce animation for cards
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  50% {
+    transform: scale(1.02) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// Floating animation
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+// Apply animations
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+// Progress bar container enhancements
+.progress-container {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(
+      45deg,
+      rgba(34, 197, 94, 0.1),
+      rgba(59, 130, 246, 0.1),
+      rgba(245, 158, 11, 0.1)
+    );
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Statistics cards hover effects
+.stats-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// Enhanced progress bar sections
+.progress-section {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+// Counter animation improvements
+.counter-badge {
+  position: relative;
+
+  &.animating {
+    @extend .animate-pulse-glow;
+  }
+}
+
+// Responsive improvements
+@media (max-width: 768px) {
+  .progress-container {
+    margin-top: 1rem;
+  }
+
+  .stats-card {
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Dark mode support (if needed)
+@media (prefers-color-scheme: dark) {
+  .progress-container {
+    .bg-gray-100 {
+      background-color: #374151;
+    }
+
+    .border-gray-200 {
+      border-color: #4b5563;
+    }
+  }
+}
+
+// RTL specific styles
+[dir="rtl"] {
+  .progress-section.satisfied {
+    border-radius: 0 9999px 9999px 0;
+  }
+
+  .progress-section.unsatisfied {
+    border-radius: 9999px 0 0 9999px;
+  }
+
+  .shimmer-effect {
+    animation-direction: reverse;
+  }
+}
+
+// Loading state
+.loading-state {
+  .progress-section {
+    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s infinite;
+  }
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-pulse-glow,
+  .animate-bounce-in,
+  .animate-float {
+    animation: none;
+  }
+
+  .progress-section {
+    transition: none;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .progress-section {
+    border: 2px solid currentColor;
+  }
+
+  .stats-card {
+    border-width: 2px;
+  }
+}
