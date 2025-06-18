@@ -2,6 +2,7 @@ import {
   Component,
   Inject,
   OnInit,
+  OnDestroy,
   Optional,
   PLATFORM_ID,
 } from '@angular/core';
@@ -19,6 +20,9 @@ import { environment } from '../../../../environments/environment';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { StarRatingComponent } from '../../components/star-rating/star-rating.component';
 import { PageVisitCounterComponent } from '../../components/page-visit-counter/page-visit-counter.component';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter, takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-dga-evaluation-page',
@@ -35,35 +39,58 @@ import { PageVisitCounterComponent } from '../../components/page-visit-counter/p
     PageVisitCounterComponent,
   ],
 })
-export class DgaEvaluationPageComponent implements OnInit {
+export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
+  // Component cleanup
+  private destroy$ = new Subject<void>();
+
+  // Platform detection
+  isBrowser: boolean;
+  isServer: boolean;
+  isProduction: boolean = environment.production;
+
+  // Localization
+  en = $localize`:@@en:en`;
+
+  // URL and routing
+  url: string = '';
+  isService!: boolean;
+  fullUrl: string = '';
+
+  // Evaluation data
   evaluationPage: EvaluationPage | undefined;
   userIpAddress: string = '';
   reasons: any[] = [];
   showReasons: any[] = [];
-  en = $localize`:@@en:en`;
-  isBrowser: boolean | undefined;
-  isServer: boolean;
   selectedReasons: any[] = [];
-  fullUrl: string = '';
-  lastUpdate!: Date;
+  answer: boolean = false;
+
+  // UI state
   showSuccessMessage: boolean = false;
   showSubQuestions: boolean = false;
   showHavePreviouslyProvidedFeedbackMsg: boolean = false;
-  isProduction: boolean = environment.production;
+
+  // Statistics
   rate: number = 0;
+  totalEvaluations: number = 0;
+  yesCount: number = 0;
+  lastUpdate!: Date;
+
   constructor(
     private readonly evaluationPageService: EvaluationPageService,
     private readonly ipAddressService: IpAddressService,
+    private readonly router: Router,
     @Inject(PLATFORM_ID) private platformId: Object,
     @Optional() @Inject('ORIGIN_URL') private originUrl: any
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
+
+    this.initializeRouteWatcher();
   }
 
   ngOnInit(): void {
     if (this.isBrowser) {
-      this.fullUrl = window.location.href;
+      this.updateUrlState();
       this.getUserIp();
 
       if (environment.production || environment.staging) {
@@ -71,6 +98,48 @@ export class DgaEvaluationPageComponent implements OnInit {
         this.getEvaluationCounts();
       }
     }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private initializeRouteWatcher(): void {
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => {
+        this.updateUrlState();
+        this.resetComponentState();
+
+        if (this.isBrowser && (environment.production || environment.staging)) {
+          this.getEvaluationCounts();
+        }
+      });
+  }
+
+  private updateUrlState(): void {
+    this.url = this.router.url;
+    this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') || this.url.includes('/request-visit') || this.url.includes('/communication-channels');
+
+    if (this.isBrowser) {
+      this.fullUrl = window.location.href;
+    } else if (this.isServer && this.originUrl) {
+      this.fullUrl = this.originUrl;
+    }
+
+    console.log("test" + this.isService);
+  }
+
+  private resetComponentState(): void {
+    this.showSuccessMessage = false;
+    this.showSubQuestions = false;
+    this.showHavePreviouslyProvidedFeedbackMsg = false;
+    this.selectedReasons = [];
+    this.answer = false;
   }
 
   getUserIp() {
@@ -90,16 +159,14 @@ export class DgaEvaluationPageComponent implements OnInit {
         next: (response) => {
           this.reasons = response;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
     }
   }
 
-  answer: boolean = false;
   likeIt(answer: boolean): void {
     this.showReasons = this.reasons.filter((w) => w.showForYes == answer);
     this.showSubQuestions = true;
-
     this.answer = answer;
   }
 
@@ -115,14 +182,13 @@ export class DgaEvaluationPageComponent implements OnInit {
       next: () => {
         this.showSubQuestions = false;
         this.showSuccessMessage = true;
-
         this.getEvaluationCounts();
       },
       error: (res) => {
         this.showSubQuestions = false;
         this.showHavePreviouslyProvidedFeedbackMsg = true;
       },
-      complete: () => {},
+      complete: () => { },
     });
   }
 
@@ -136,9 +202,6 @@ export class DgaEvaluationPageComponent implements OnInit {
     }
   }
 
-  totalEvaluations: number = 0;
-  yesCount: number = 0;
-
   getEvaluationCounts(): void {
     if (environment.production || environment.staging) {
       this.evaluationPageService.getEvaluationCounts(this.fullUrl).subscribe({
@@ -146,17 +209,14 @@ export class DgaEvaluationPageComponent implements OnInit {
           this.totalEvaluations = res.totalEvaluations;
           this.yesCount = res.yesCount;
           this.lastUpdate = res.latestPageUpdate;
-
-          this.rate = this.getScaledYesCount(
-            this.totalEvaluations,
-            this.yesCount
-          );
+          this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
         },
-        error: () => {},
-        complete: () => {},
+        error: () => { },
+        complete: () => { },
       });
     }
   }
+
   getScaledYesCount(total: number, yes: number): number {
     if (total === 0) return 0; // Avoid division by zero
     return Math.round((yes / total) * 5 * 10) / 10;
