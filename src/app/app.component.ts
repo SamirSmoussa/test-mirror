@@ -608,7 +608,7 @@ export class AppComponent implements OnInit {
   }
 
   get canShowEvaluationSection(): boolean {
-    let excludedRoutes: string[] = ['/tamkeen', '/404'];
+    let excludedRoutes: string[] = ['/tamkeen', '/404', '/', '/home'];
 
     return excludedRoutes.find((r) => r == this.router.url) == null;
   }
