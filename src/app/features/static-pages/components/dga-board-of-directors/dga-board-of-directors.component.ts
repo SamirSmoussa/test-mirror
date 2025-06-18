@@ -35,7 +35,7 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
   ];
 
   // headerContent: ILocalizedItem = {
-  //   en: 'The Water Authority Board of Directors includes a group of leaders and experts who work to develop infrastructure and enhance resource sustainability in the Kingdom. It focuses on improving water and transportation services through innovative policies and sustainable strategies to support economic growth and community well-being.',
+  //   en: 'The Water Authority Board of Directors includes a group of leaders and experts who work to develop infrastructure and enhance resource sustainability in the Kingdom. It focuses on improving water and Transmission services through innovative policies and sustainable strategies to support economic growth and community well-being.',
   //   ar: 'يضم مجلس إدارة هيئة المياه نخبة من القادة والخبراء الذين يعملون على تطوير البنية التحتية وتعزيز استدامة الموارد في المملكة. حيث يركز على تحسين خدمات المياه والنقل من خلال سياسات مبتكرة واستراتيجيات مستدامة لدعم النمو الاقتصادي ورفاهية المجتمع',
   // };
   pageName: ILocalizedItem = { en: 'Board of Directors', ar: 'مجـلس الإدارة' };
