@@ -342,7 +342,7 @@ export const menuItems: MenuItem[] = [
           {
             // title: 'النقل والخزن',
             title: 'النقل',
-            titleEn: 'Transportation',
+            titleEn: 'Transmission',
             url: '/related-sectors/wttco',
           },
         ],
