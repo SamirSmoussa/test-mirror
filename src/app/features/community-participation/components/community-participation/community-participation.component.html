@@ -68,10 +68,9 @@
       <!-- القائمة -->
       <div>
         <ul
-          class="list-disc ps-6 space-y-3 dga-text-title-desc text-[var(--dga-black-text-color)] leading-relaxed md:w-[70%]">
+          class="list-disc marker:text-[var(--dga-green-text-color)] ps-6 space-y-3 dga-text-title-desc text-[var(--dga-black-text-color)] leading-relaxed md:w-[70%]">
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Compliance with Laws and Regulations:'
               : 'الامتثال للأنظمة والتشريعات:' }}
             </span>
@@ -82,8 +81,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Clarity and Seriousness:'
               : 'وضوح الطرح وجديته:' }}
             </span>
@@ -96,8 +94,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Use of Official Channels:'
               : 'استخدام القنوات الرسمية:' }}
             </span>
@@ -110,8 +107,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Data and Privacy Protection:'
               : 'حماية البيانات والخصوصية:' }}
             </span>
@@ -125,8 +121,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Responsible Use of Systems:'
               : 'استخدام المسؤول للأنظمة:' }}
             </span>
@@ -140,8 +135,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Respectful Expression:'
               : 'الاحترام في التعبير:' }}
             </span>
@@ -153,8 +147,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Information Accuracy:'
               : 'التحقق من صحة المعلومات:' }}
             </span>
@@ -166,8 +159,7 @@
           </li>
 
           <li>
-            <span class="font-bold">
-              {{ en === 'en'
+            <span class="font-bold  text-[var(--dga-green-text-color)]"> {{ en === 'en'
               ? 'Intellectual Property Rights:'
               : 'احترام حقوق الملكية الفكرية:' }}
             </span>
@@ -196,10 +188,9 @@
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
 
       <div *ngFor="let item of chanal"
-        class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2  border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
-
-        <div class="w-8 h-8 p-4 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
-          <i [ngClass]="item.icon" class="fa text-[var(--dga-green-text-color)] text-[16px]"></i>
+        class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2  border-gray-100  bg-white transition-all ease-in-out duration-300  h-full object-cover dga-shadow-sm">
+        <div class="w-8 h-8 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+          <img [src]="item.icon" class="w-6 h-6" />
         </div>
 
         <!-- content -->
@@ -209,13 +200,13 @@
           </h1>
         </div>
 
-        <a *ngIf="item.inside === true" [routerLink]="item.link">
-          <app-dga-button [title]="en === 'en' ? 'Visit' : 'زيارة'"
+        <a *ngIf="item.inside === true" [routerLink]="item.link" class="w-fit">
+          <app-dga-button [title]="item.btnName[en]"
             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
         </a>
 
-        <a *ngIf="item.inside === false" [href]="item.link" target="_blank">
-          <app-dga-button [title]="en === 'en' ? 'Visit' : 'زيارة'"
+        <a *ngIf="item.inside === false" [href]="item.link" target="_blank" class="w-fit">
+          <app-dga-button [title]="item.btnName[en]"
             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
         </a>
 

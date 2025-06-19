@@ -39,7 +39,13 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
 
   // Page configuration
   previousRoutes: IPreviousRoutes[] = [
-    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } }
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: {
+        en: 'Community Participation',
+        ar: 'المشاركة المجتمعية'
+      }, link: { path: '/community-participation' }
+    }
   ];
 
   description: ILocalizedItem = {
