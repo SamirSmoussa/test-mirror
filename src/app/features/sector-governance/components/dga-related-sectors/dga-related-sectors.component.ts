@@ -182,8 +182,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
     ar: 'الرؤية',
   };
   visionArticle: ILocalizedItem = {
-    en: 'A globally distinguished model for sustainable management of water services and enabling innovation.',
-    ar: 'نموذج عالمي متميز للإدارة المستدامة لخدمات المياه وتمكين الابتكار.',
+    en: 'Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
+    ar: 'التميز في إدارة وتطوير قطاعات الري وإعادة استخدام المياه المجددة والسدود لتحقيق الاستدامة.',
   };
   message: ILocalizedItem = {
     en: 'Mission',
