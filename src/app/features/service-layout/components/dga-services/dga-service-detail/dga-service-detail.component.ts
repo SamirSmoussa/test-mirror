@@ -136,6 +136,29 @@ export class DgaServiceDetailComponent implements OnInit {
     }
   ];
 
+  stepsLicenseNonNetwork = [
+    {
+      id: 1,
+      descriptionAr: "اضغط على \"بدء الخدمة\"",
+      descriptionEn: "Click on \"Start Service\""
+    },
+    {
+      id: 2,
+      descriptionAr: "قم بتعبئة البيانات وإرفاق الملفات المطلوبة",
+      descriptionEn: "Fill in the data and attach the required files"
+    },
+    {
+      id: 3,
+      descriptionAr: "تأكد من مطابقة الشروط والمتطلبات اللازمة",
+      descriptionEn: "Ensure compliance with the necessary conditions and requirements"
+    },
+    {
+      id: 4,
+      descriptionAr: "تأكيد الطلب عبر النفاذ الوطني الموحد",
+      descriptionEn: "Confirm the request through the Unified National Access"
+    }
+  ]
+
 
   steepNotLicense = [
     {

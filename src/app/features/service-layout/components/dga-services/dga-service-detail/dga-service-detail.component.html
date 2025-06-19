@@ -117,9 +117,16 @@
       <div class="text-justify" *ngIf="currentTab == 0">
         <div class="mt-4 w-full">
 
-          <ol class="mt-4 list-decimal list-inside">
+          <ol class="mt-4 list-decimal list-inside" *ngIf="service.category === 'License' && service.id != 26">
             <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
               *ngFor="let item of stepsLicense; let i = index">
+              {{language === 'ar' ? item.descriptionAr : item.descriptionEn}}
+            </li>
+          </ol>
+
+          <ol class="mt-4 list-decimal list-inside" *ngIf="service.category === 'License' && service.id == 26">
+            <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
+              *ngFor="let item of stepsLicenseNonNetwork; let i = index">
               {{language === 'ar' ? item.descriptionAr : item.descriptionEn}}
             </li>
           </ol>
