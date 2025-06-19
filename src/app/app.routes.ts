@@ -314,6 +314,14 @@ export const routes: Routes = [
         './features/contact-form/contact-form/contact-form.component'
       ).then((m) => m.ContactFormComponent),
   },
+
+  {
+    path: 'visitor-satisfaction-feedback',
+    loadComponent: () =>
+      import(
+        './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
+      ).then((m) => m.VisitorSatisfactionFeedbackComponent),
+  },
   {
     path: 'jadarat',
     loadComponent: () =>
