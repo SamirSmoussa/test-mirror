@@ -183,7 +183,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
   };
   visionArticle: ILocalizedItem = {
     en: 'A globally distinguished model for sustainable management of water services and enabling innovation.',
-    ar: 'تحقيق التميز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال أعمال التحول.',
+    ar: 'نموذج عالمي متميز للإدارة المستدامة لخدمات المياه وتمكين الابتكار.',
   };
   message: ILocalizedItem = {
     en: 'Mission',
