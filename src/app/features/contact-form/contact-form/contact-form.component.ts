@@ -47,9 +47,10 @@ export class ContactFormComponent {
 
   // start Meta Data
   description: ILocalizedItem = {
-    en: 'This page provides an overview of the communication channels used by the Saudi Water Authority. These channels ensure clear and effective communication with stakeholders.',
-    ar: 'تستعرض هذه الصفحة قنوات الاتصال المستخدمة من قبل هيئة المياه السعودية. تضمن هذه القنوات التواصل الواضح والفعال مع الأطراف المعنيه.',
+    en: 'This page presents the official communication channels approved by the Saudi Water Authority, ensuring clear and effective interaction with stakeholders.',
+    ar: 'تستعرض هذه الصفحة قنوات الاتصال المعتمدة من قبل الهيئة السعودية للمياه، والتي تضمن تواصلًا واضحًا وفعالًا مع الأطراف المعنيّة',
   };
+
   keywords: ILocalizedItem = {
     en: 'communication channels, transparency, accessibility, stakeholders, water authority',
     ar: 'قنوات الاتصال، الشفافية، سهولة الوصول، الأطراف المعنية، هيئة المياه',
