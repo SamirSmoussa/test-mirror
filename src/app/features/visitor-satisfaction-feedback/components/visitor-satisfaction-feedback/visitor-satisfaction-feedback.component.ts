@@ -36,6 +36,9 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
   en = $localize`:@@en:en`;
   isBrowser: boolean;
   showLogo = false;
+  loaderForHigtestRatedContent: boolean = false;
+  loaderForLowestRatedContent: boolean = false;
+
 
   // Page configuration
   previousRoutes: IPreviousRoutes[] = [
@@ -151,7 +154,8 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
 
   // Event handlers
   onYearChange(): void {
-    console.log(this.filterYears.get('selectYear')?.value);
+    this.filterHighest.reset();
+    this.filterLowest.reset();
     const selectedYear = this.filterYears.get('selectYear')?.value;
 
     if (!selectedYear) {
@@ -166,7 +170,8 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
   }
 
   onHightRatedContentChange(): void {
-    const selectedMonth = this.filterHighest.get('highMonth')?.value;
+    const selectedMonth = this.filterHighest.get('highMonth')?.value ?? '';
+    console.log(selectedMonth);
     if (!selectedMonth) {
       this.loadHighestRatedContent(this.selectedYear.toString());
       return;
@@ -176,7 +181,8 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
   }
 
   onLowRatedContentChange(): void {
-    const selectedMonth = this.filterLowest.get('lowMonth')?.value;
+    const selectedMonth = this.filterLowest.get('lowMonth')?.value ?? '';
+    console.log(selectedMonth);
     if (!selectedMonth) {
       this.loadLowestRatedContent(this.selectedYear.toString());
       return;
@@ -225,63 +231,77 @@ export class VisitorSatisfactionFeedbackComponent implements OnInit, OnDestroy {
           console.error('Error loading data:', error);
         }
       });
-    this.loadLowestRatedContent(year);
-    this.loadHighestRatedContent(year);
+    this.initLoadLowAndHigh(year);
 
 
 
   }
+
+  initLoadLowAndHigh(year: string) {
+    this.loadLowestRatedContent(year);
+    this.loadHighestRatedContent(year);
+  }
   loadLowestRatedContent(year: string) {
+    this.lowestRatedContent = null;
+    this.loaderForLowestRatedContent = true;
     this.visitorService.getLowestRatedContent(year)
       .subscribe({
         next: (response: any) => {
           console.log(response);
           this.lowestRatedContent = response;
+          this.loaderForLowestRatedContent = false;
         },
         error: (error) => {
+          this.loaderForLowestRatedContent = false;
           console.error('Error loading data:', error);
         }
       });
   }
   loadHighestRatedContent(year: string) {
+    this.highestRatedContent = null;
+    this.loaderForHigtestRatedContent = true;
     this.visitorService.getHighestRatedContent(year)
       .subscribe({
         next: (response: any) => {
           console.log(response);
           this.highestRatedContent = response;
+          this.loaderForHigtestRatedContent = false;
         },
         error: (error) => {
+          this.loaderForHigtestRatedContent = false;
           console.error('Error loading data:', error);
         }
       });
   }
 
   loadLowestRatedContentByMonth(year: string, month: string) {
-    this.showLogo = true;
+    this.lowestRatedContent = null;
+    this.loaderForLowestRatedContent = true;
     this.visitorService.getLowestRatedContentByMonth(year, month)
       .subscribe({
         next: (response: any) => {
           console.log(response);
           this.lowestRatedContent = response;
-          this.showLogo = false;
+          this.loaderForLowestRatedContent = false;
         },
         error: (error) => {
-          this.showLogo = false;
+          this.loaderForLowestRatedContent = false;
           console.error('Error loading data:', error);
         }
       });
   }
   loadHighestRatedContentByMonth(year: string, month: string) {
-    this.showLogo = true;
+    this.highestRatedContent = null;
+    this.loaderForHigtestRatedContent = true;
     this.visitorService.getHighestRatedContentByMonth(year, month)
       .subscribe({
         next: (response: any) => {
           console.log(response);
           this.highestRatedContent = response;
-          this.showLogo = false;
+          this.loaderForHigtestRatedContent = false;
         },
         error: (error) => {
-          this.showLogo = false;
+          this.loaderForHigtestRatedContent = false;
           console.error('Error loading data:', error);
         }
       });
