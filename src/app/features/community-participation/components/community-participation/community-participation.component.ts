@@ -14,7 +14,8 @@ interface Channel {
   title: ILocalizedItem;
   link: string;
   icon: string;
-  inside: boolean
+  inside: boolean;
+  btnName: ILocalizedItem
 }
 @Component({
   selector: 'app-community-participation',
@@ -104,8 +105,12 @@ export class CommunityParticipationComponent {
         ar: 'قنوات التواصل'
       },
       link: '/communication-channels',
-      icon: 'fa-solid fa-comments', // 💬 تواصل
-      inside: true
+      icon: '../../../../../assets/images/dga-icons/customer-support.svg', // 💬 تواصل
+      inside: true,
+      btnName: {
+        en: 'Contact Us',
+        ar: 'تواصل معنا'
+      }
     },
     {
       title: {
@@ -113,9 +118,26 @@ export class CommunityParticipationComponent {
         ar: 'مرئيات العموم'
       },
       link: 'https://eparticipation.my.gov.sa/e-consultations',
-      icon: 'fa-solid fa-file-signature', // 📝 استشارات إلكترونية
-      inside: false
-    }
+      icon: '../../../../../assets/images/dga-icons/license-third-party.svg',
+      inside: false,
+      btnName: {
+        en: 'Visit',
+        ar: 'زيارة'
+      }
+    },
+    {
+      title: {
+        en: 'Visitor Satisfaction Feedback',
+        ar: 'التغذية الراجعة لرضى الزوار'
+      },
+      link: '/visitor-satisfaction-feedback',
+      icon: '../../../../../assets/images/dga-icons/user-group (1).svg',
+      inside: true,
+      btnName: {
+        en: 'View',
+        ar: 'عرض'
+      }
+    },
   ];
 
 
