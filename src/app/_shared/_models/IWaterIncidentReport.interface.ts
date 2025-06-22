@@ -140,6 +140,7 @@ export interface SubmitWaterIncidentReportDTO {
   images: File[] | any; // Using any to accommodate form control value
   imageTransactionIds?: string[];
   imageHashes?: string[];
+  IncidentReferenceNumber?: string
 }
 
 /**
