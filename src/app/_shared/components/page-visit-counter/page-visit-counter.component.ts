@@ -18,7 +18,7 @@ import {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="inline-flex items-center text-sm text-gray-500 hidden">
+    <div class="inline-flex">
       <ng-container *ngIf="showLabel">
         <span class="me-1">{{ labelText }}: </span>
       </ng-container>
@@ -32,13 +32,16 @@ import {
 export class PageVisitCounterComponent implements OnInit {
   private pageVisitsService = inject(PageVisitsService);
   private platformId = inject(PLATFORM_ID);
+  en = $localize`:@@en:en`
+
 
   @Input() showLabel = true;
-  @Input() labelText = 'Page Views';
+  @Input() labelText = this.en == 'ar' ? 'عدد الزيارات' : 'Page Views';
   @Input() showToday = false;
 
   // Using signals for reactive state
   stats = signal<PageVisitStats | null>(null);
+
 
   // Computed values
   displayCount = computed(() => {
