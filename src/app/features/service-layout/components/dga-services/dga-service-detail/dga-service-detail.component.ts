@@ -101,12 +101,12 @@ export class DgaServiceDetailComponent implements OnInit {
   stepsLicense = [
     {
       id: 1,
-      descriptionEn: 'Click on "Start Service".',
+      descriptionEn: 'Click on “Start Service.”',
       descriptionAr: 'اضغط على "بدء الخدمة"'
     },
     {
       id: 2,
-      descriptionEn: 'Log in via the National Single Sign-On (NAFATH).',
+      descriptionEn: 'Log in through the National Single Sign-On (Nafath). ',
       descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد'
     },
     {
@@ -170,7 +170,7 @@ export class DgaServiceDetailComponent implements OnInit {
       ar: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
     },
     {
-      en: 'Fill in the complaint escalation form',
+      en: 'Fill out the Complaint Escalation Form. ',
       ar: 'قم بتعبئة نموذج تصعيد الشكوى',
     },
     {

@@ -136,38 +136,38 @@ export class DgaLocalContentComponent {
 
   sectorInitiativesData = [
     {
-      en: 'Supportive government policies, regulations, and legislations',
-      ar: 'السياسات والأنظمة واللوائح الحكومية الداعمة',
+      en: 'Supportive government policies, regulations, and legislations.',
+      ar: 'السياسات والأنظمة واللوائح الحكومية الداعمة.',
       img: '../../assets/images/dga-icons/structure-04.svg',
     },
     {
-      en: 'Research, training, development, and innovation',
-      ar: 'البحث، والتدريب، والتطوير، والابتكار',
+      en: 'Research, training, development, and innovation. ',
+      ar: 'البحث، والتدريب، والتطوير، والابتكار. ',
       img: '../../assets/images/dga-icons/co-present.svg',
     },
     {
-      en: 'Digital and technological infrastructure',
-      ar: 'البنية الرقمية والتقنية',
+      en: 'Digital and technological infrastructure..',
+      ar: 'البنية الرقمية والتقنية.',
       img: '../../assets/images/dga-icons/molecules 2.svg',
     },
     {
-      en: 'Expertise and the efficiency of human capital',
-      ar: 'الخبرات وكفاءة رأس المال البشري',
+      en: 'Expertise and the efficiency of human capital.',
+      ar: 'الخبرات وكفاءة رأس المال البشري. ',
       img: '../../assets/images/dga-icons/user-list (1) 2.svg',
     },
     {
-      en: 'Significant government capital expenditure in the water sector',
-      ar: 'الإنفاق الحكومي الرأسمالي الضخم في قطاع المياه',
+      en: 'Significant government capital expenditure in the water sector.',
+      ar: 'الإنفاق الحكومي الرأسمالي الضخم في قطاع المياه.',
       img: '../../assets/images/dga-icons/payment-02 2.svg',
     },
     {
-      en: 'Increasing demand for water',
-      ar: 'الطلب المتزايد على المياه',
+      en: 'Increasing demand for water.',
+      ar: 'الطلب المتزايد على المياه.',
       img: '../../assets/images/dga-icons/truck-droplet-solid.svg',
     },
     {
       en: 'Strategic partnerships with local and global private sectors',
-      ar: 'الشراكات الاستراتيجية مع القطاع الخاص المحلي والعالمي',
+      ar: 'الشراكات الاستراتيجية مع القطاع الخاص المحلي والعالمي.',
       img: '../../assets/images/dga-icons/handshake-regular.svg',
     },
   ];
@@ -227,7 +227,7 @@ export class DgaLocalContentComponent {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService
-  ) {}
+  ) { }
 
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {

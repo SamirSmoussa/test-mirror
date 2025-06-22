@@ -460,7 +460,7 @@ export class ReportsService {
       fileUrl: this.cdn +
         'Reports/Operational_Excellence_Report.pdf',
       date: '2025',
-      img: '/assets/images/reports/report-2025.webp',
+      img: '/assets/images/reports/تقرير التميز التشغيلي.jpg',
       color: '#1B8354'
     },
     {
@@ -495,7 +495,7 @@ export class ReportsService {
       fileUrl: this.cdn +
         'Reports/Brine_Mining_Report.pdf',
       date: '2025',
-      img: '/assets/images/reports/brine_elements_card_960x540.webp',
+      img: '/assets/images/reports/تقرير تعدين المياه.jpg',
       color: '#1B8354'
     },
 
