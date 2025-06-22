@@ -181,18 +181,22 @@ export class DgaRelatedSectorsComponent implements OnInit {
     en: 'Vision',
     ar: 'الرؤية',
   };
+
   visionArticle: ILocalizedItem = {
     en: 'Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
-    ar: 'التميز في إدارة وتطوير قطاعات الري وإعادة استخدام المياه المجددة والسدود لتحقيق الاستدامة.',
+    ar: 'التميّز في إدارة وتطوير قطاعات الري، وتعزيز إعادة استخدام المياه المجددة والسدود، بما يحقق أهداف الاستدامة',
   };
+
   message: ILocalizedItem = {
     en: 'Mission',
     ar: 'الرسالة',
   };
+
   messageArticle: ILocalizedItem = {
     en: 'Drive excellence in the water ecosystem through regulatory oversight and stewardship, sustainable water management, improved service quality, capability and economic enhancement, fostering innovation and technology, protecting the environment while maintaining our commitment to the phased responsibilities during the transformation process.',
-    ar: 'تحقيق التميز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال أعمال التحول.',
+    ar: 'تحقيق التميّز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، والارتقاء بجودة الخدمات، وتعزيز القدرات، ودعم النمو الاقتصادي، والابتكار، والتقنيات الحديثة، مع الالتزام بحماية البيئة والمحافظة على الاستدامة، والتقيد بالمسؤوليات المرجعية خلال أعمال التحول',
   };
+
 
   strategicThemes = [
     {
