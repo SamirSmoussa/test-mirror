@@ -140,6 +140,34 @@ export class DgaRegulationsRulesComponent {
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
     },
+    {
+      id: '14',
+      TitleAr: 'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة والتحقيق فيها',
+      TitleEn: 'Rules for Recording and Verifying Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction and for Conducting Investigations',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+    {
+      id: '15',
+      TitleAr: 'قواعد وإجراءات الرخص',
+      TitleEn: 'Licensing Rules and Procedures',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+    {
+      id: '16',
+      TitleAr: 'قواعد عمل لجان النظر والفصل في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
+      TitleEn: 'Rules Governing the Operation of Committees for Reviewing and Adjudicating Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+    {
+      id: '17',
+      TitleAr: 'قواعد إدارة المخاطر والطوارئ واستمرارية الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
+      TitleEn: 'Rules for Risk Management, Emergency Response, and Business Continuity for Entities Licensed to Provide Water Services Activities',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
   ];
 
   constructor(
