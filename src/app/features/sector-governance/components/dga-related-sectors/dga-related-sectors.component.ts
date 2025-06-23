@@ -79,7 +79,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
       '../../assets/images/related-sectors/1-new.png',
       'assets/images/related-sectors/1-new.png',
       'wttco',
-      ['Water Transmission systems', 'Water storage'],
+      ['Water Transmission systems'],
       // ["أنظمة نقل المياه", "خزن المياه"],
       ['أنظمة نقل المياه'],
       [
@@ -186,9 +186,10 @@ export class DgaRelatedSectorsComponent implements OnInit {
   };
 
   visionArticle: ILocalizedItem = {
-    en: 'Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
+    en: '  Excellence in the management and development of irrigation sectors, and the enhancement of treated water reuse and dams, in alignment with sustainability goals.',
     ar: 'التميّز في إدارة وتطوير قطاعات الري، وتعزيز إعادة استخدام المياه المجددة والسدود، بما يحقق أهداف الاستدامة.',
   };
+
 
   message: ILocalizedItem = {
     en: 'Mission',
@@ -196,7 +197,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
   };
 
   messageArticle: ILocalizedItem = {
-    en: 'Drive excellence in the water ecosystem through regulatory oversight and stewardship, sustainable water management, improved service quality, capability and economic enhancement, fostering innovation and technology, protecting the environment while maintaining our commitment to the phased responsibilities during the transformation process.',
+    en: 'To achieve excellence in the water sector through regulatory oversight and supervision, sustainable water management, service quality enhancement, capacity building, support for economic growth, innovation, and modern technologies, while ensuring environmental protection, sustainability, and adherence to mandated responsibilities throughout the transformation journey.',
     ar: 'تحقيق التميّز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، والارتقاء بجودة الخدمات، وتعزيز القدرات، ودعم النمو الاقتصادي، والابتكار، والتقنيات الحديثة، مع الالتزام بحماية البيئة والمحافظة على الاستدامة، والتقيد بالمسؤوليات المرجعية خلال أعمال التحول.',
   };
 
