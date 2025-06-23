@@ -166,7 +166,7 @@ export class DgaServiceDetailComponent implements OnInit {
       ar: 'الضغط على خيار بدء الخدمة',
     },
     {
-      en: 'Log in via the National Single Sign-On (Nafath)',
+      en: 'Log in through the National Single Sign-On (Nafath).',
       ar: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
     },
     {
