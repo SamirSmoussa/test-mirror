@@ -30,9 +30,11 @@ export class OpenDataOverviewComponent {
     ar: 'البيانات المفتوحة، الهيئة السعودية للمياه، SWA، البيانات الحكومية، الوصول العام، الشفافية، مشاركة البيانات، رؤية 2030'
   };
   description: ILocalizedItem = {
-    en: 'The Saudi Water Authority launched an Open Data Platform to enable individuals and organizations to access, explore, and benefit from published datasets in various formats—enhancing transparency and supporting data-driven decision-making in alignment with Vision 2030.',
-    ar: 'أطلقت الهيئة السعودية للمياه منصة للبيانات المفتوحة، لتمكين الأفراد والجهات من الوصول إلى البيانات المنشورة والاستفادة منها بصيغ متعددة، بما يعزز الشفافية ويدعم اتخاذ القرار المبني على البيانات، انسجاماً مع رؤية المملكة 2030.'
+    en: `The Saudi Water Authority has launched the Open Data Platform through its official website, providing users with access to published data for use and benefit. The platform includes a list of many files covering different types of data, which can be downloaded in multiple formats.`,
+
+    ar: `أطلقت الهيئة السعودية للمياه منصة البيانات المفتوحة عبر بوابتها الإلكترونية، لتتيح للمستخدمين إمكانية استخدام البيانات المنشورة والاستفادة منها. وتحتوي المنصة على قائمة من الملفات المتعددة التي تشمل مختلف أنواع البيانات ويمكن تحميلها بعدة صيغ مختلفة.`
   };
+
 
   constructor(
     private metaService: MetaTagsService

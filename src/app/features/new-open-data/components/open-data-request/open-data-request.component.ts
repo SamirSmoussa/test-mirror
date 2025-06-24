@@ -56,13 +56,10 @@ export class OpenDataRequestComponent {
   };
 
   headerContent: ILocalizedItem = {
-    en: `The Data Sharing Service enables access to data to support transparency and foster collaboration across entities.
-  This page includes a data sharing request form designed to captures essential information such as requester information, type of data being requested, and the purpose for its use.
-  The objective is to facilitate access to the data in accordance with the sharing policy issued by Saudi Authority for Data and Artificial Intelligence (SADAIA).`,
+    en: `The Data Sharing Service provides access to data in order to promote transparency and enhance collaboration among entities.
+  The page includes a Data Sharing Request Form, which requires information about the applicant, the type of data requested, and the intended purpose of use. This facilitates data access in accordance with the Data Sharing Policy issued by the Saudi Data and Artificial Intelligence Authority (SDAIA).`,
 
-    ar: `تتيح خدمة مشاركة البيانات الوصول الى البيانات لدعم الشفافية وتعزيز التعاون بين الجهات.
-  تحتوي الصفحة على نموذج طلب مشاركة بيانات يشمل معلومات مقدم الطلب، نوع البيانات المطلوبة، والغرض من استخدامها.
-  الهدف تسهيل الوصول للبيانات وفقاً لسياسة مشاركة البيانات الصادرة من الهيئة السعودية للبيانات والذكاء الاصطناعي.`,
+    ar: `تتيح خدمة مشاركة البيانات الوصول إلى البيانات بهدف دعم الشفافية، وتعزيز التعاون بين الجهات. وتحتوي الصفحة على نموذج طلب مشاركة البيانات يتضمن معلومات مقدم الطلب، نوع البيانات المطلوبة، والغرض من استخدامها، وذلك لتسهيل الوصول البيانات وفقاً لسياسة مشاركة البيانات الصادرة من الهيئة السعودية للبيانات والذكاء الاصطناعي.`,
   };
 
 
