@@ -186,8 +186,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
   };
 
   visionArticle: ILocalizedItem = {
-    en: '  Excellence in the management and development of irrigation sectors, and the enhancement of treated water reuse and dams, in alignment with sustainability goals.',
-    ar: 'التميّز في إدارة وتطوير قطاعات الري، وتعزيز إعادة استخدام المياه المجددة والسدود، بما يحقق أهداف الاستدامة.',
+    en: '  Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
+    ar: 'التميز في إدارة وتطوير قطاعات الري وإعادة استخدام المياه المجددة والسدود لتحقيق الاستدامة.',
   };
 
 
@@ -197,8 +197,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
   };
 
   messageArticle: ILocalizedItem = {
-    en: 'To achieve excellence in the water sector through regulatory oversight and supervision, sustainable water management, service quality enhancement, capacity building, support for economic growth, innovation, and modern technologies, while ensuring environmental protection, sustainability, and adherence to mandated responsibilities throughout the transformation journey.',
-    ar: 'تحقيق التميّز في قطاع المياه من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، والارتقاء بجودة الخدمات، وتعزيز القدرات، ودعم النمو الاقتصادي، والابتكار، والتقنيات الحديثة، مع الالتزام بحماية البيئة والمحافظة على الاستدامة، والتقيد بالمسؤوليات المرجعية خلال أعمال التحول.',
+    en: 'Expanding the use of sustainable water resources by developing an integrated network for water transmission and distribution, utilizing advanced technologies to enhance field efficiency and ensure a safe and continuous water supply for all sectors.',
+    ar: 'التوسع باستخدام موارد المياه المستدامة عن طريق تطوير شبكة متكاملة لنقل وتوزيع المياه بالاعتماد على تقنيات جديدة لتعزيز الكفاءة الحقلية، وضمان توفير إمدادات مياه آمنة ومستمرة لجميع القطاعات ',
   };
 
 
