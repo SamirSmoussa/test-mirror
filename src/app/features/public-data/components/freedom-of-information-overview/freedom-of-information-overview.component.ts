@@ -50,8 +50,9 @@ export class FreedomOfInformationOverviewComponent {
   };
 
   description: ILocalizedItem = {
-    en: 'Freedom of Information refers to the set of rules and procedures that govern the right to access public (non-protected) information produced by public entities—regardless of its source, form, or nature—in order to promote the principles of transparency and integrity.',
-    ar: 'تُعدّ حرية المعلومات مجموعة من الأحكام والإجراءات التي تنظم ممارسة حق الاطلاع على المعلومات العامة (غير المحمية) التي تنتجها الجهات العامة مهما كان مصدرها أو شكلها أو طبيعتها؛ تعزيزاً لمبدأ الشفافية والنزاهة.'
+    en: `Freedom of Information refers to a set of rules and procedures that govern the exercise of the right to access public (non-confidential) information produced by public entities, regardless of its source, form, or nature, promoting the principles of transparency and integrity.`,
+
+    ar: `تُعدّ حرية المعلومات مجموعة من الأحكام والإجراءات التي تنظم ممارسة حق الاطلاع على المعلومات العامة (غير المحمية) التي تنتجها الجهات العامة مهما كان مصدرها أو شكلها أو طبيعتها، تعزيزاً لمبدأ الشفافية والنزاهة.`
   };
 
 
