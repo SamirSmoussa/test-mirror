@@ -205,7 +205,7 @@ export class DgaServicesComponent implements OnInit {
           },
           {
             id: '300',
-            serviceTitle: 'Saudi Water Quality Index',
+            serviceTitle: 'AI-Powered Water Incident Reporting (Nahla)',
             serviceTitleAr: 'تقديم بلاغات المياه بالذكاء الاصطناعي (نهلة)',
             serviceDescription:
               'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
