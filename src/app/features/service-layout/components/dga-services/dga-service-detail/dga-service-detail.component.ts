@@ -162,20 +162,24 @@ export class DgaServiceDetailComponent implements OnInit {
 
   steepNotLicense = [
     {
-      en: 'Click on "Start Service"',
-      ar: 'الضغط على خيار بدء الخدمة',
+      id: 1,
+      descriptionEn: 'Click on "Start Service"',
+      descriptionAr: 'الضغط على خيار بدء الخدمة',
     },
     {
-      en: 'Log in through the National Single Sign-On (Nafath).',
-      ar: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
+      id: 2,
+      descriptionEn: 'Log in through the National Single Sign-On (Nafath).',
+      descriptionAr: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
     },
     {
-      en: 'Fill out the Complaint Escalation Form. ',
-      ar: 'قم بتعبئة نموذج تصعيد الشكوى',
+      id: 3,
+      descriptionEn: 'Fill out the Complaint Escalation Form. ',
+      descriptionAr: 'قم بتعبئة نموذج تصعيد الشكوى',
     },
     {
-      en: 'Optionally, share your feedback on the service',
-      ar: 'شاركنا تقييم الخدمة (اختياري)',
+      id: 4,
+      descriptionEn: 'Optionally, share your feedback on the service',
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري)',
     },
   ];
 
@@ -306,6 +310,7 @@ export class DgaServiceDetailComponent implements OnInit {
     if (this.service.steps != null || this.service.steps != undefined) {
 
       this.stepsLicense = this.service.steps;
+      this.steepNotLicense = this.service.steps
 
 
     }
@@ -470,7 +475,7 @@ export class DgaServiceDetailComponent implements OnInit {
     },
   ];
 
-  tabsNotLicense = [
+  tabsForViolationAndEsc = [
     { titleAr: 'خطوات تقديم الخدمة', titleEn: 'Service Steps', isActive: true, value: 'steps' },
     {
       titleAr: 'شروط الحصول على الخدمة',
