@@ -36,7 +36,7 @@ export class PageVisitCounterComponent implements OnInit {
 
 
   @Input() showLabel = true;
-  @Input() labelText = this.en == 'ar' ? 'عدد الزيارات' : 'Page Views';
+  @Input() labelText = this.en == 'ar' ? 'عدد زوار الصفحة' : 'Page Visitors';
   @Input() showToday = false;
 
   // Using signals for reactive state
