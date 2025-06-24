@@ -55,8 +55,12 @@ export class PageVisitCounterComponent implements OnInit {
     if (!this.stats()) return '';
     const total = this.stats()!.totalCount;
     const today = this.stats()!.todayCount;
-    return `Total views: ${total}, Today: ${today}`;
+
+    return this.en === 'ar'
+      ? `إجمالي عدد زوار الصفحة: ${total}، اليوم: ${today}`
+      : `Total page visitors: ${total}, Today: ${today}`;
   });
+
 
   ngOnInit(): void {
     // Only subscribe to page stats in browser environment
