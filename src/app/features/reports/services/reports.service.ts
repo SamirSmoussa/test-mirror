@@ -468,9 +468,9 @@ export class ReportsService {
       description: this.en === 'ar'
         ? 'الدليل الإرشادي لخدمة تصعيد الشكاوى'
         : 'Complaints Escalation Service Guide',
-      fileUrl: this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf',
+      fileUrl: this.en == 'en' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf',
       date: '2025',
-      img: '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
+      img: this.en == 'en' ? '/assets/images/reports/Complaints-Escalation-Service-Guide-en.webp' : '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
       color: '#1848a8'
     },
     {
