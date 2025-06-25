@@ -47,7 +47,7 @@ export class ReportsService {
 
         'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf',
       date: '2024',
-      img: '/assets/images/reports/sustainability-report-2024.webp',
+      img: '/assets/images/reports/sustainability-report-2024_3.webp',
       color: '#DBA102',
     },
     {
