@@ -138,7 +138,7 @@ export const menuItems: MenuItem[] = [
     url: '/services',
   },
 
-  ...(environment.staging ? [{
+  {
     title: 'مركز المعلومات',
     titleEn: 'Information Center',
     url: '',
@@ -216,53 +216,7 @@ export const menuItems: MenuItem[] = [
       }
 
     ],
-  },] : [{
-    title: 'مركز المعلومات',
-    titleEn: 'Information Center',
-    url: '',
-    children: [
-      {
-        title: 'مركز المعلومات',
-        titleEn: 'Information Center',
-        hasTitle: true,
-        url: '',
-        children: [
-          {
-            title: 'تقارير قطاع المياه',
-            titleEn: 'Water Sector Reports',
-            url: '/reports',
-          },
-          {
-            title: 'ابتكار تقنيات المياه والأبحاث',
-            titleEn: 'Water Technology Innovation and Research',
-            url: '/wtiira',
-          },
-        ],
-      },
-      {
-        title: 'البيانات المفتوحة',
-        titleEn: 'Open Data',
-        hasTitle: true,
-        url: '',
-        children: [
-          {
-            title: 'تصفح البيانات المفتوحة',
-            titleEn: 'Browse Open Data',
-            url: '/open-data',
-          },
-          {
-            title: 'طلب البيانات المفتوحة',
-            titleEn: 'Request Open Data',
-            url: '/request-open-data',
-          },
-        ],
-      },
-    ],
-  },])
-
-  ,
-
-
+  },
 
   {
     title: 'منظومة قطاع المياه',
