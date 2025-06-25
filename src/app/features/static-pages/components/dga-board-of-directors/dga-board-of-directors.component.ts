@@ -47,12 +47,12 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
         ar: 'معالي م. عبدالله بن إبراهيم العبدالكريم',
       },
       title: {
-        en: 'Chairman of the Authority',
-        ar: 'رئيس الهيئة',
+        en: 'Chairman of the Saudi Water Authority',
+        ar: 'رئيس الهيئة السعودية للمياه',
       },
       role: {
-        en: 'Deputy Chairman Of The Board',
-        ar: 'نائب رئيس مجلس الإدارة',
+        en: '',
+        ar: '',
       },
       image: '/assets/images/board-directors-v2/معالي عبدالله العبدالكريم.webp',
       biography: {
