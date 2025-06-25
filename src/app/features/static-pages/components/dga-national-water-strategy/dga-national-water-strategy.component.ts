@@ -35,9 +35,10 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   };
   // Message data
   message: ILocalizedItem = {
-    en: 'Vision',
-    ar: 'الرؤية',
+    en: 'Sector Vision',
+    ar: 'روية القطاع',
   };
+
   messageArticle: ILocalizedItem = {
     en: 'A sustainable water sector that develops and maintains financial resources, protects the environment, and provides a secure supply, high-quality services, and efficiency that contributes to economic and social development.',
     ar: 'قطاع مياه مستدام ينمي الموارد المالية ويحافظ عليها، ويصون البيئة، ويوفر إمداداً آمناً، وخدمات عالية الجودة، وكفاءة تسهم في التنمية الاقتصادية والاجتماعية.',
@@ -60,8 +61,8 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
       img: '../../assets/images/dga-image/dga-water-strategy-2.webp',
     },
     {
-      en: 'Provide high-quality, cost-effective water and sanitation services to ensure affordable prices.',
-      ar: 'تقديم خدمات مياه وصرف صحي عالية الجودة موفِّرة للتكلفة لضمان أسعار مقبولة',
+      en: 'Provide high-quality and cost-effective water and wastewater services to ensure affordable pricing.',
+      ar: ' تقديم خدمات مياه وصرف صحي عالية الجودة وموفرة للتكلفة لضمان أسعار مقبولة​',
       img: '../../assets/images/dga-image/dga-water-strategy-3.webp',
     },
     {
@@ -70,8 +71,8 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
       img: '../../assets/images/dga-image/dga-water-strategy-4.webp',
     },
     {
-      en: 'Ensure the competitiveness of the water sector and its positive contribution to the national economy through effective governance, private sector participation, and localization of innovations and capabilities.',
-      ar: 'ضمان تنافسية قطاع المياه، ومساهمته الإيجابية في الاقتصاد الوطني من خلال الحوكمة الفعالة، مشاركة القطاع الخاص، وتوطين الابتكارات والقدرات',
+      en: 'Ensure the competitiveness of the water sector and its positive contribution to the national economy by promoting effective governance, private sector participation, localization of capabilities, and innovation.',
+      ar: 'ضمان تنافسية قطاع المياه ومساهمته الإيجابية في الاقتصاد الوطني من خلال تعزيز الحوكمة الفعالة، ومشاركة القطاع الخاص وتوطين القدرات والابتكار​',
       img: '../../assets/images/dga-image/dga-water-strategy-5.webp',
     },
   ];
