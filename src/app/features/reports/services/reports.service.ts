@@ -41,6 +41,19 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
+          ? ' تقرير الاستدامة لعام 2024م'
+          : 'Sustainability Report 2024',
+      fileUrl: this.cdn +
+
+        'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf',
+      date: '2024',
+      img: '/assets/images/reports/sustainability-report-2024_3.webp',
+      color: '#DBA102',
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description:
+        this.en === 'ar'
           ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
           : '2024 Semi-Annual Report | Wateera',
       fileUrl: this.cdn +
@@ -50,7 +63,6 @@ export class ReportsService {
       img: '/assets/images/reports/wtirra-report.jpg',
       color: '#DBA102',
     },
-
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
@@ -468,7 +480,7 @@ export class ReportsService {
       description: this.en === 'ar'
         ? 'الدليل الإرشادي لخدمة تصعيد الشكاوى'
         : 'Complaints Escalation Service Guide',
-      fileUrl: this.en == 'en' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf',
+      fileUrl: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
       date: '2025',
       img: this.en == 'en' ? '/assets/images/reports/Complaints-Escalation-Service-Guide-en.webp' : '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
       color: '#1848a8'
