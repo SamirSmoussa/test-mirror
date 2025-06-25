@@ -27,6 +27,7 @@ export const environment = {
   LLMEngineEndpoint: 'https://tst.swa.gov.sa/proxy/api/chat',
 
 
-  cdnUrl: 'https://swacdn.atit.sa/'
+  // cdnUrl: 'https://swacdn.atit.sa/'
+  cdnUrl: 'https://swa-cdn.swa.gov.sa/'
 
 };
