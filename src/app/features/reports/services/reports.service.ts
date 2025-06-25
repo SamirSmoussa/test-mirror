@@ -482,7 +482,7 @@ export class ReportsService {
         : 'Complaints Escalation Service Guide',
       fileUrl: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
       date: '2025',
-      img: '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
+      img: this.en == 'en' ? '/assets/images/reports/Complaints-Escalation-Service-Guide-en.webp' : '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
       color: '#1848a8'
     },
     {
