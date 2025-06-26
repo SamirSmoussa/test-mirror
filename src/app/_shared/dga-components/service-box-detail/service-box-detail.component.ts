@@ -19,7 +19,28 @@ export class ServiceBoxDetailComponent {
 
   ngOnInit(): void {
     this.param = this.getLastPathSegment(this.router.url);
-    console.log(this.param);
+    console.log('Original param:', this.param);
+
+    // Check if param matches any known categories
+    if (!this.isValidCategory(this.param)) {
+      this.param = 'service';
+      console.log('Param set to default:', this.param);
+    }
+  }
+
+  private isValidCategory(param: string): boolean {
+    const lowerParam = param.toLowerCase();
+
+    return (
+      lowerParam.includes('bill') ||
+      lowerParam.includes('calculator') ||
+      lowerParam.includes('quality') ||
+      lowerParam.includes('index') ||
+      lowerParam.includes('open') ||
+      lowerParam.includes('data') ||
+      lowerParam.includes('escalate') ||
+      lowerParam.includes('complaint')
+    );
   }
 
   private getLastPathSegment(url: string): string {
