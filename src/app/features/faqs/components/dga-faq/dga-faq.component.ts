@@ -373,13 +373,8 @@ Description of the requested public information.            </li>
 
   ngOnInit(): void {
 
+    console.log(this.selectedCategory)
 
-    this.metaService.setMetaTags(
-      this.dynamicTitle,
-      this.dynamicdescription,
-      this.keywords,
-      this.language
-    );
 
     // Check for query parameters first (highest priority)
     this.route.queryParams.subscribe(params => {
@@ -400,6 +395,12 @@ Description of the requested public information.            </li>
       this.onSearch();
     });
 
+    this.metaService.setMetaTags(
+      this.dynamicTitle,
+      this.dynamicdescription,
+      this.keywords,
+      this.language
+    );
   }
 
   private checkPreviousPage(): void {
@@ -504,15 +505,6 @@ Description of the requested public information.            </li>
       this.selectedId = null;
       console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
     }
-
-
-
-    this.metaService.setMetaTags(
-      this.dynamicTitle,
-      this.dynamicdescription,
-      this.keywords,
-      this.language
-    );
   }
 
   toggleAccordion(itemId: number) {
