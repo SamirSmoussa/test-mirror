@@ -1,8 +1,8 @@
-import { Component, Inject, makeStateKey, OnInit, PLATFORM_ID, TransferState } from '@angular/core';
+import { Component, Inject, makeStateKey, OnInit, PLATFORM_ID, SecurityContext, TransferState } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsItem, NewsService } from '../../services/news.service';
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { Meta, Title, DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Meta, Title, DomSanitizer, SafeUrl, SafeHtml } from '@angular/platform-browser';
 import { UrlService } from '../../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
@@ -57,7 +57,8 @@ export class DgaSingleNewsComponent {
     private titleService: Title,
     private urlService: UrlService,
     private sanitizer: DomSanitizer,
-    private transferState: TransferState
+    private transferState: TransferState,
+
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
     this.isServer = isPlatformServer(this.platformId);
@@ -113,6 +114,9 @@ export class DgaSingleNewsComponent {
     this.showImage = false;
   }
 
+  getSafeHtml(content: string): SafeHtml {
+    return this.sanitizer.sanitize(SecurityContext.HTML, content) || '';
+  }
 
 
   toAbsoluteUrl(relativePath: string): SafeUrl {
