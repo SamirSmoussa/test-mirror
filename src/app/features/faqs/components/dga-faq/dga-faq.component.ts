@@ -10,6 +10,7 @@ import { IFAQ } from './IFAQ.interface';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-dga-faq',
@@ -366,6 +367,7 @@ Description of the requested public information.            </li>
     private metaService: MetaTagsService,
     private route: ActivatedRoute,
     private fb: FormBuilder,
+    private meta: Meta,
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -394,6 +396,15 @@ Description of the requested public information.            </li>
         this.keywords,
         this.language
       );
+      const existingCanonical = this.meta.getTag('rel="canonical"');
+      if (existingCanonical) {
+      this.meta.removeTagElement(existingCanonical);
+    }
+
+    this.meta.addTag({ 
+      rel: 'canonical', 
+      href: this.language === 'ar' ? 'https://www.swa.gov.sa/ar/faq' :'https://www.swa.gov.sa/en/faq' 
+    });
     });
 
     // Subscribe to search form changes
