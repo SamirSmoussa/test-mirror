@@ -372,6 +372,10 @@ Description of the requested public information.            </li>
   }
 
   ngOnInit(): void {
+
+    console.log(this.selectedCategory)
+
+
     // Check for query parameters first (highest priority)
     this.route.queryParams.subscribe(params => {
       const categoryParam = params['category'];
@@ -393,6 +397,13 @@ Description of the requested public information.            </li>
       this.searchTerm = value || '';
       this.onSearch();
     });
+
+    this.metaService.setMetaTags(
+      this.dynamicTitle,
+      this.dynamicdescription,
+      this.keywords,
+      this.language
+    );
   }
 
   private checkPreviousPage(): void {
