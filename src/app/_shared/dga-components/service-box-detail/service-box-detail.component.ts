@@ -23,8 +23,15 @@ export class ServiceBoxDetailComponent {
 
     // Check if param matches any known categories
     if (!this.isValidCategory(this.param)) {
-      this.param = 'service';
-      console.log('Param set to default:', this.param);
+      const lowerParam = this.param.toLowerCase();
+
+      if (lowerParam.includes('complaint')) {
+        this.param = 'complaint';
+        console.log('Param set to complaint:', this.param);
+      } else {
+        this.param = 'service';
+        console.log('Param set to default:', this.param);
+      }
     }
   }
 
@@ -37,9 +44,8 @@ export class ServiceBoxDetailComponent {
       lowerParam.includes('quality') ||
       lowerParam.includes('index') ||
       lowerParam.includes('open') ||
-      lowerParam.includes('data') ||
-      lowerParam.includes('escalate') ||
-      lowerParam.includes('complaint')
+      lowerParam.includes('visit') ||
+      lowerParam.includes('data')
     );
   }
 
