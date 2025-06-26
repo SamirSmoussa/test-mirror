@@ -36,7 +36,7 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   // Message data
   message: ILocalizedItem = {
     en: 'Sector Vision',
-    ar: 'روية القطاع',
+    ar: 'رؤية القطاع',
   };
 
   messageArticle: ILocalizedItem = {
