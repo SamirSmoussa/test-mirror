@@ -376,26 +376,17 @@ Description of the requested public information.            </li>
 
   ngOnInit(): void {
     console.log(this.selectedCategory);
-
-    // This works better with SSR
-    this.route.queryParams.pipe(
-      take(1) // Only take the first emission
-    ).subscribe(params => {
-      const category = params['category'];
-      console.log('category:', category);
-
-      if (category) {
-        this.setActiveTab(category);
-      } else {
-        this.metaService.setMetaTags(
-          this.dynamicTitle,
-          this.dynamicdescription,
-          this.keywords,
-          this.language
-        );
-      }
-    });
-
+    const category = this.route.snapshot.paramMap.get('category');
+    if (category) {
+      this.setActiveTab(category);
+    } else {
+      this.metaService.setMetaTags(
+        this.dynamicTitle,
+        this.dynamicdescription,
+        this.keywords,
+        this.language
+      );
+    }
     // Subscribe to search form changes
     this.form.get('search')?.valueChanges.subscribe(value => {
       this.searchTerm = value || '';
