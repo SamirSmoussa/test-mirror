@@ -33,6 +33,8 @@ import { DgaNavbarComponent } from './_shared/dga-components/dga-navbar/dga-navb
 import { DgaFooterComponent } from './_shared/dga-components/dga-footer/dga-footer.component';
 import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/accept-policy.component';
 import { PageVisitCounterComponent } from './_shared/components/page-visit-counter/page-visit-counter.component';
+import { DgaLoaderComponent } from './_shared/dga-components/dga-loader/dga-loader.component';
+import { NavigationLoaderService } from './_shared/_services/navigation-loader-service.service';
 
 interface botpressEvent {
   type: string;
@@ -50,6 +52,7 @@ interface botpressEvent {
     DgaFooterComponent,
     AcceptPolicyComponent,
     PageVisitCounterComponent,
+    DgaLoaderComponent
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -84,6 +87,10 @@ export class AppComponent implements OnInit {
   isBrowser: boolean;
   busyService = inject(BusyService);
   // @ViewChild('evaluationSection') evaluationSection!: EvaluationPageComponent;
+
+  // Add navigation loader service
+  navigationLoaderService = inject(NavigationLoaderService);
+
   @ViewChild('evaluationSection')
   evaluationSection!: DgaEvaluationPageComponent;
 
