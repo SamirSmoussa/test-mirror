@@ -10,6 +10,7 @@ import { IFAQ } from './IFAQ.interface';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-dga-faq',
@@ -366,6 +367,7 @@ Description of the requested public information.            </li>
     private metaService: MetaTagsService,
     private route: ActivatedRoute,
     private fb: FormBuilder,
+    private meta: Meta,
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -379,6 +381,7 @@ Description of the requested public information.            </li>
     // Check for query parameters first (highest priority)
     this.route.queryParams.subscribe(params => {
       const categoryParam = params['category'];
+      console.log('Query params:', params['category']);
       if (categoryParam) {
         console.log('Found category in query params:', categoryParam);
         this.setActiveTab(categoryParam);
@@ -386,7 +389,22 @@ Description of the requested public information.            </li>
       }
 
       // If no query params, check previous page
-      this.checkPreviousPage();
+      // this.checkPreviousPage();
+      this.metaService.setMetaTags(
+        this.dynamicTitle,
+        this.dynamicdescription,
+        this.keywords,
+        this.language
+      );
+      const existingCanonical = this.meta.getTag('rel="canonical"');
+      if (existingCanonical) {
+      this.meta.removeTagElement(existingCanonical);
+    }
+
+    this.meta.addTag({ 
+      rel: 'canonical', 
+      href: this.language === 'ar' ? 'https://www.swa.gov.sa/ar/faq' :'https://www.swa.gov.sa/en/faq' 
+    });
     });
 
     // Subscribe to search form changes
@@ -395,35 +413,29 @@ Description of the requested public information.            </li>
       this.onSearch();
     });
 
-    this.metaService.setMetaTags(
-      this.dynamicTitle,
-      this.dynamicdescription,
-      this.keywords,
-      this.language
-    );
   }
 
-  private checkPreviousPage(): void {
-    if (this.isBrowser && document.referrer) {
-      const referrerLower = document.referrer.toLowerCase();
-      console.log('Checking referrer:', referrerLower);
+  // private checkPreviousPage(): void {
+  //   if (this.isBrowser && document.referrer) {
+  //     const referrerLower = document.referrer.toLowerCase();
+  //     console.log('Checking referrer:', referrerLower);
 
-      // Simple includes check for each category
-      if (referrerLower.includes('escalate')) {
-        this.setActiveTab('escalate');
-      } else if (referrerLower.includes('service')) {
-        this.setActiveTab('services');
-      } else if (referrerLower.includes('open-data') || referrerLower.includes('opendata')) {
-        this.setActiveTab('open-data');
-      } else if (referrerLower.includes('bill') || referrerLower.includes('calculator')) {
-        this.setActiveTab('bill-calculator');
-      } else if (referrerLower.includes('quality') || referrerLower.includes('index')) {
-        this.setActiveTab('quality-index');
-      } else if (referrerLower.includes('visit') || referrerLower.includes('meeting')) {
-        this.setActiveTab('visit');
-      }
-    }
-  }
+  //     // Simple includes check for each category
+  //     if (referrerLower.includes('escalate')) {
+  //       this.setActiveTab('escalate');
+  //     } else if (referrerLower.includes('service')) {
+  //       this.setActiveTab('services');
+  //     } else if (referrerLower.includes('open-data') || referrerLower.includes('opendata')) {
+  //       this.setActiveTab('open-data');
+  //     } else if (referrerLower.includes('bill') || referrerLower.includes('calculator')) {
+  //       this.setActiveTab('bill-calculator');
+  //     } else if (referrerLower.includes('quality') || referrerLower.includes('index')) {
+  //       this.setActiveTab('quality-index');
+  //     } else if (referrerLower.includes('visit') || referrerLower.includes('meeting')) {
+  //       this.setActiveTab('visit');
+  //     }
+  //   }
+  // }
 
   private setActiveTab(category: string): void {
     console.log('Setting active tab for category:', category);
@@ -505,6 +517,14 @@ Description of the requested public information.            </li>
       this.selectedId = null;
       console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
     }
+    this.metaService.setMetaTags(
+      this.dynamicTitle,
+      this.dynamicdescription,
+      this.keywords,
+      this.language
+    );
+    console.log("title" + this.dynamicTitle[this.language])
+    console.log("description" + this.dynamicdescription[this.language])
   }
 
   toggleAccordion(itemId: number) {
