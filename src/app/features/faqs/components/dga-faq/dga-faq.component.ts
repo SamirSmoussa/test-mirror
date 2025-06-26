@@ -11,6 +11,7 @@ import { SearchInputComponent } from '../../../../_shared/_forms/search-input/se
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
 import { Meta } from '@angular/platform-browser';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-dga-faq',
@@ -374,34 +375,33 @@ Description of the requested public information.            </li>
   }
 
   ngOnInit(): void {
+    console.log(this.selectedCategory);
 
-    console.log(this.selectedCategory)
+    // This works better with SSR
+    this.route.queryParams.pipe(
+      take(1) // Only take the first emission
+    ).subscribe(params => {
+      const category = params['category'];
+      console.log('category:', category);
 
-
-    const category = this.route.snapshot.queryParamMap.get('category');
-    console.log('category:', category);
-    if (category) {
-      this.setActiveTab(category);
-    }
-    else {
-      this.metaService.setMetaTags(
-        this.dynamicTitle,
-        this.dynamicdescription,
-        this.keywords,
-        this.language
-      );
-
-    }
-
+      if (category) {
+        this.setActiveTab(category);
+      } else {
+        this.metaService.setMetaTags(
+          this.dynamicTitle,
+          this.dynamicdescription,
+          this.keywords,
+          this.language
+        );
+      }
+    });
 
     // Subscribe to search form changes
     this.form.get('search')?.valueChanges.subscribe(value => {
       this.searchTerm = value || '';
       this.onSearch();
     });
-
   }
-
 
   // private checkPreviousPage(): void {
   //   if (this.isBrowser && document.referrer) {
@@ -436,63 +436,63 @@ Description of the requested public information.            </li>
       this.dynamicTitle = {
         en: this.pageName.en + ' - Bill Calculator',
         ar: this.pageName.ar + ' - حاسبة فاتورة المياه'
-      }
+      };
       this.dynamicdescription = {
         en: this.description.en + ' - Bill Calculator',
         ar: this.description.ar + ' - حاسبة فاتورة المياه'
-      }
+      };
     } else if (targetCategory.includes('quality') || targetCategory.includes('index')) {
       targetCategory = 'quality-index';
       this.dynamicTitle = {
         en: this.pageName.en + ' - Saudi Water Quality Index',
         ar: this.pageName.ar + ' - مؤشر جودة المياه السعودي'
-      }
+      };
       this.dynamicdescription = {
         en: this.description.en + ' - Saudi Water Quality Index',
         ar: this.description.ar + ' - مؤشر جودة المياه السعودي'
-      }
+      };
     } else if (targetCategory.includes('open') || targetCategory.includes('data')) {
       targetCategory = 'open-data';
       this.dynamicTitle = {
         en: this.pageName.en + ' - Open Data',
         ar: this.pageName.ar + ' - البيانات المفتوحة'
-      }
+      };
       this.dynamicdescription = {
         en: this.description.en + ' - Open Data',
         ar: this.description.ar + ' - البيانات المفتوحة'
-      }
+      };
 
     } else if (targetCategory.includes('escalate') || targetCategory.includes('complaint')) {
       targetCategory = 'escalate';
       this.dynamicTitle = {
         en: this.pageName.en + ' - Complaint Escalation',
         ar: this.pageName.ar + ' - تصعيد الشكاوى'
-      }
+      };
       this.dynamicdescription = {
         en: this.description.en + ' - Complaint Escalation',
         ar: this.description.ar + ' - تصعيد الشكاوى'
-      }
+      };
     } else if (targetCategory.includes('service')) {
       targetCategory = 'services';
       this.dynamicTitle = {
         en: this.pageName.en + ' - Services',
         ar: this.pageName.ar + ' - الخدمات'
-      }
+      };
       this.dynamicdescription = {
         en: this.description.en + ' - Services',
         ar: this.description.ar + ' - الخدمات'
-      }
+      };
     } else if (targetCategory.includes('visit') || targetCategory.includes('meeting')) {
       targetCategory = 'visit';
       this.dynamicTitle = {
         en: this.pageName.en + ' - Visit President',
         ar: this.pageName.ar + ' - مقابلة معالي الرئيس'
 
-      },
-        this.dynamicdescription = {
-          en: this.description.en + ' - Visit President',
-          ar: this.description.ar + ' - مقابلة معالي الرئيس'
-        }
+      };
+      this.dynamicdescription = {
+        en: this.description.en + ' - Visit President',
+        ar: this.description.ar + ' - مقابلة معالي الرئيس'
+      };
     }
 
     const tabIndex = this.tabsLicense.findIndex(tab => tab.value === targetCategory);
