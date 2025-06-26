@@ -9,6 +9,7 @@
     class="w-32 animate-pulse"
   />
 </div> -->
+<app-dga-loader *ngIf="navigationLoaderService.isLoading$ | async"></app-dga-loader>
 
 <!-- <app-header (openOverlay)="openSearchOverlay()"></app-header> -->
 <app-dga-navbar (openOverlay)="openSearchOverlay()"></app-dga-navbar>
