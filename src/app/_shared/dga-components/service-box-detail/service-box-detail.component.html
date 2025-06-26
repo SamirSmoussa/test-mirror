@@ -73,8 +73,7 @@
           : "الأسئلة الشائعة"
           }}
         </p>
-        <a [routerLink]="['/faq']" [queryParams]="{category: param}"
-          class="link-DGA font-normal mt-1 hover:underline">{{
+        <a [routerLink]="['/faq', param]" class="link-DGA font-normal mt-1 hover:underline">{{
           language === "en"
           ? "Click to go to Frequently Asked Questions"
           : "اضغط للانتقال إلى الأسئلة الشائعة"
