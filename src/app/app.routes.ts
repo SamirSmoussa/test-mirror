@@ -177,6 +177,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'faq/:category',
+    loadComponent: () =>
+      import('./features/faqs/components/dga-faq/dga-faq.component').then(
+        (m) => m.DgaFAQComponent
+      ),
+  },
+  {
     path: 'organization-structure',
     loadComponent: () =>
       import(
