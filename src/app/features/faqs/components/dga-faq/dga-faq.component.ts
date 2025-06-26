@@ -372,15 +372,6 @@ Description of the requested public information.            </li>
   }
 
   ngOnInit(): void {
-
-
-    this.metaService.setMetaTags(
-      this.dynamicTitle,
-      this.dynamicdescription,
-      this.keywords,
-      this.language
-    );
-
     // Check for query parameters first (highest priority)
     this.route.queryParams.subscribe(params => {
       const categoryParam = params['category'];
@@ -392,6 +383,9 @@ Description of the requested public information.            </li>
 
       // If no query params, check previous page
       this.checkPreviousPage();
+
+      // Set default meta tags if no specific category is found
+      this.setMetaTags();
     });
 
     // Subscribe to search form changes
@@ -399,7 +393,6 @@ Description of the requested public information.            </li>
       this.searchTerm = value || '';
       this.onSearch();
     });
-
   }
 
   private checkPreviousPage(): void {
@@ -432,66 +425,22 @@ Description of the requested public information.            </li>
 
     if (targetCategory.includes('bill') || targetCategory.includes('calculator')) {
       targetCategory = 'bill-calculator';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Bill Calculator',
-        ar: this.pageName.ar + ' - حاسبة فاتورة المياه'
-      }
-      this.dynamicdescription = {
-        en: this.description.en + ' - Bill Calculator',
-        ar: this.description.ar + ' - حاسبة فاتورة المياه'
-      }
+      this.updateDynamicMetaData('Bill Calculator', 'حاسبة فاتورة المياه');
     } else if (targetCategory.includes('quality') || targetCategory.includes('index')) {
       targetCategory = 'quality-index';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Saudi Water Quality Index',
-        ar: this.pageName.ar + ' - مؤشر جودة المياه السعودي'
-      }
-      this.dynamicdescription = {
-        en: this.description.en + ' - Saudi Water Quality Index',
-        ar: this.description.ar + ' - مؤشر جودة المياه السعودي'
-      }
+      this.updateDynamicMetaData('Saudi Water Quality Index', 'مؤشر جودة المياه السعودي');
     } else if (targetCategory.includes('open') || targetCategory.includes('data')) {
       targetCategory = 'open-data';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Open Data',
-        ar: this.pageName.ar + ' - البيانات المفتوحة'
-      }
-      this.dynamicdescription = {
-        en: this.description.en + ' - Open Data',
-        ar: this.description.ar + ' - البيانات المفتوحة'
-      }
-
+      this.updateDynamicMetaData('Open Data', 'البيانات المفتوحة');
     } else if (targetCategory.includes('escalate') || targetCategory.includes('complaint')) {
       targetCategory = 'escalate';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Complaint Escalation',
-        ar: this.pageName.ar + ' - تصعيد الشكاوى'
-      }
-      this.dynamicdescription = {
-        en: this.description.en + ' - Complaint Escalation',
-        ar: this.description.ar + ' - تصعيد الشكاوى'
-      }
+      this.updateDynamicMetaData('Complaint Escalation', 'تصعيد الشكاوى');
     } else if (targetCategory.includes('service')) {
       targetCategory = 'services';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Services',
-        ar: this.pageName.ar + ' - الخدمات'
-      }
-      this.dynamicdescription = {
-        en: this.description.en + ' - Services',
-        ar: this.description.ar + ' - الخدمات'
-      }
+      this.updateDynamicMetaData('Services', 'الخدمات');
     } else if (targetCategory.includes('visit') || targetCategory.includes('meeting')) {
       targetCategory = 'visit';
-      this.dynamicTitle = {
-        en: this.pageName.en + ' - Visit President',
-        ar: this.pageName.ar + ' - مقابلة معالي الرئيس'
-
-      },
-        this.dynamicdescription = {
-          en: this.description.en + ' - Visit President',
-          ar: this.description.ar + ' - مقابلة معالي الرئيس'
-        }
+      this.updateDynamicMetaData('Visit President', 'مقابلة معالي الرئيس');
     }
 
     const tabIndex = this.tabsLicense.findIndex(tab => tab.value === targetCategory);
@@ -503,10 +452,38 @@ Description of the requested public information.            </li>
       this.selectedCategory = this.tabsLicense[tabIndex].value;
       this.selectedId = null;
       console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
+
+      // Update meta tags after setting the tab
+      this.setMetaTags();
+    } else {
+      // Reset to default if category not found
+      this.resetToDefaultTab();
     }
+  }
 
+  private updateDynamicMetaData(enSuffix: string, arSuffix: string): void {
+    this.dynamicTitle = {
+      en: `${this.pageName.en} - ${enSuffix}`,
+      ar: `${this.pageName.ar} - ${arSuffix}`
+    };
+    this.dynamicdescription = {
+      en: `${this.description.en} - ${enSuffix}`,
+      ar: `${this.description.ar} - ${arSuffix}`
+    };
+  }
 
+  private resetToDefaultTab(): void {
+    this.dynamicTitle = {
+      en: this.pageName.en,
+      ar: this.pageName.ar
+    };
+    this.dynamicdescription = {
+      en: this.description.en,
+      ar: this.description.ar
+    };
+  }
 
+  private setMetaTags(): void {
     this.metaService.setMetaTags(
       this.dynamicTitle,
       this.dynamicdescription,
@@ -520,6 +497,9 @@ Description of the requested public information.            </li>
   }
 
   changeTab(index: number, tabs: any) {
+    // Reset to default before changing tab
+    this.resetToDefaultTab();
+
     tabs.forEach((tab: any) => {
       tab.isActive = false;
     });
@@ -529,6 +509,16 @@ Description of the requested public information.            </li>
     this.selectedCategory = tabs[index].value;
     this.selectedId = null;
 
+    // Update meta tags based on selected category
+    if (this.selectedCategory !== 'all') {
+      const selectedTab = this.tabsLicense.find(tab => tab.value === this.selectedCategory);
+      if (selectedTab) {
+        this.updateDynamicMetaData(selectedTab.titleEn, selectedTab.titleAr);
+      }
+    }
+
+    // Apply meta tags
+    this.setMetaTags();
   }
 
   get filteredFaqs(): IFAQ[] {
