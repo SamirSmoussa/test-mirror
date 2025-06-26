@@ -378,34 +378,21 @@ Description of the requested public information.            </li>
     console.log(this.selectedCategory)
 
 
-    // Check for query parameters first (highest priority)
-    this.route.queryParams.subscribe(params => {
-      const categoryParam = params['category'];
-      console.log('Query params:', params['category']);
-      if (categoryParam) {
-        console.log('Found category in query params:', categoryParam);
-        this.setActiveTab(categoryParam);
-        return;
-      }
-
-      // If no query params, check previous page
-      // this.checkPreviousPage();
+    const category = this.route.snapshot.queryParamMap.get('category');
+    console.log('category:', category);
+    if (category) {
+      this.setActiveTab(category);
+    }
+    else {
       this.metaService.setMetaTags(
         this.dynamicTitle,
         this.dynamicdescription,
         this.keywords,
         this.language
       );
-      const existingCanonical = this.meta.getTag('rel="canonical"');
-      if (existingCanonical) {
-      this.meta.removeTagElement(existingCanonical);
+
     }
 
-    this.meta.addTag({ 
-      rel: 'canonical', 
-      href: this.language === 'ar' ? 'https://www.swa.gov.sa/ar/faq' :'https://www.swa.gov.sa/en/faq' 
-    });
-    });
 
     // Subscribe to search form changes
     this.form.get('search')?.valueChanges.subscribe(value => {
@@ -414,6 +401,7 @@ Description of the requested public information.            </li>
     });
 
   }
+
 
   // private checkPreviousPage(): void {
   //   if (this.isBrowser && document.referrer) {
