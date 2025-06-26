@@ -283,8 +283,8 @@ export class DgaSingleNewsComponent {
     const title = truncateWithId(rawTitle, id, 60);
 
     const descriptionRaw = this.en === 'en'
-      ? stripHtmlTags(this.news?.newsEn?.title || ' ( No English )' + this.news?.newsAr?.title)
-      : stripHtmlTags(this.news?.newsAr?.title || '');
+      ? stripHtmlTags(this.news?.newsEn?.bodyHtml || ' ( No English )' + this.news?.newsAr?.bodyHtml)
+      : stripHtmlTags(this.news?.newsAr?.bodyHtml || '');
 
     const description = truncateWithId(descriptionRaw, id, 160);
 
