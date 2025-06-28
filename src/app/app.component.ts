@@ -1,3 +1,4 @@
+// app.component.ts
 import {
   AfterViewInit,
   Component,
@@ -14,7 +15,7 @@ import { HostListener } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as AOS from 'aos';
-import { BusyService } from '../../src/services/busy.service';
+import { BusyService } from './core/services/busy.service';
 import {
   trigger,
   state,
@@ -24,13 +25,16 @@ import {
 } from '@angular/animations';
 import { UserwayService } from './_shared/_services/userway.service';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
-import { SearchResultsComponent } from './search-results/search-results.component';
+import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';
 import { environment } from '../../src/environments/environment';
 import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluation-page/dga-evaluation-page.component';
-import { DgaNavbarComponent } from "./_shared/dga-components/dga-navbar/dga-navbar.component";
-import { DgaFooterComponent } from "./_shared/dga-components/dga-footer/dga-footer.component";
-import { AcceptPolicyComponent } from "./_shared/dga-components/accept-policy/accept-policy.component";
+import { DgaNavbarComponent } from './_shared/dga-components/dga-navbar/dga-navbar.component';
+import { DgaFooterComponent } from './_shared/dga-components/dga-footer/dga-footer.component';
+import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/accept-policy.component';
+import { PageVisitCounterComponent } from './_shared/components/page-visit-counter/page-visit-counter.component';
+import { DgaLoaderComponent } from './_shared/dga-components/dga-loader/dga-loader.component';
+import { NavigationLoaderService } from './_shared/_services/navigation-loader-service.service';
 
 interface botpressEvent {
   type: string;
@@ -39,7 +43,17 @@ interface botpressEvent {
 }
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaNavbarComponent, SearchOverlayComponent, DgaEvaluationPageComponent, DgaFooterComponent, AcceptPolicyComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaNavbarComponent,
+    SearchOverlayComponent,
+    DgaEvaluationPageComponent,
+    DgaFooterComponent,
+    AcceptPolicyComponent,
+    PageVisitCounterComponent,
+    DgaLoaderComponent
+  ],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
@@ -73,6 +87,10 @@ export class AppComponent implements OnInit {
   isBrowser: boolean;
   busyService = inject(BusyService);
   // @ViewChild('evaluationSection') evaluationSection!: EvaluationPageComponent;
+
+  // Add navigation loader service
+  navigationLoaderService = inject(NavigationLoaderService);
+
   @ViewChild('evaluationSection')
   evaluationSection!: DgaEvaluationPageComponent;
 
@@ -165,7 +183,7 @@ export class AppComponent implements OnInit {
                     composerPlaceholder: `${composerPlaceholder}`,
                   },
                 });
-                
+
                 const removeSpinner = window.botpress
                   .webchatIframe as HTMLIFrameElement;
 
@@ -597,7 +615,7 @@ export class AppComponent implements OnInit {
   }
 
   get canShowEvaluationSection(): boolean {
-    let excludedRoutes: string[] = ['/tamkeen', '/404',];
+    let excludedRoutes: string[] = ['/tamkeen', '/404', '/', '/home'];
 
     return excludedRoutes.find((r) => r == this.router.url) == null;
   }
@@ -674,11 +692,13 @@ export class AppComponent implements OnInit {
     }
 
     if (userwayElement) {
+      // console.log("Userway Element present");
       if (
         this.router.url !== '/' &&
         this.router.url !== '/home' &&
         this.router.url !== '/dga-home'
       ) {
+        // console.log("True");
         // Show the widget by default on other pages
         userwayElement.classList.add('show');
         userwayElement.classList.remove('pointer-events-none');
@@ -718,6 +738,7 @@ export class AppComponent implements OnInit {
         // }
       }
     } else {
+      // console.log("Userway element missing");
       // If the widget is not yet loaded, try again after a short delay
       setTimeout(() => {
         this.updateUserWayWidgetVisibility();

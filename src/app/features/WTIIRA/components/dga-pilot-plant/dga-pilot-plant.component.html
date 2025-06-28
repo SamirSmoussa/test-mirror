@@ -1,0 +1,113 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- sec1 -->
+  <section class="">
+    <div class="flex flex-col gap-x-16 mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+      <div class="flex flex-col-reverse xl:flex-row gap-y-7 gap-x-16">
+        <div class="flex-1 mt-[20px] lg:mt-0 mb-6 content-center">
+          <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+            {{en == "en" ? "About the experimental station" : "نبذة عن المحطة التجريبية"}}
+          </h2>
+          <p class="w-full text-justify dga-text-title-desc text-[var(--dga-black-text-color)]" data-aos="fade-up"
+            data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{en == "ar" ? "يمتلك معهد ابتكار تكنولوجيا المياه وتقدم الأبحاث بنية أساسية تجريبية واسعة النطاق للبحث في
+            مختلف تقنيات معالجة المياه وتحلية المياه، ولديه خبرة واسعة في قيادة واختبار هذه التقنيات لتقييم العمليات
+            والمحاكاة والتحسين وتطوير مخططات العمليات المبتكرة لتحلية المياه واستخراج المحلول الملحي. الوحدات التجريبية
+            الرئيسية المتاحة في المنشأة التجريبية مخصصة لمعالجة مياه البحر المسبقة والتناضح العكسي والتحلية الحرارية
+            والطاقة المتجددة وتطبيقات تصريف السوائل الصفرية." : "The Water Technology and Innovation Research Institute
+            has a large-scale experimental infrastructure for researching various water treatment and desalination
+            technologies. It has extensive experience in leading and testing these technologies to evaluate processes,
+            simulations, optimization, and the development of innovative process schemes for desalination and brine
+            extraction. The main experimental units available at the facility are dedicated to seawater pre-treatment,
+            reverse osmosis, thermal desalination, renewable energy, and zero liquid discharge applications."}}
+          </p>
+        </div>
+        <div data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="relative w-full xl:w-[40%] h-[450px] overflow-hidden rounded-xl">
+          <img src="../../assets/images/about-us/about_03.png" class="object-cover object-center w-full h-full"
+            alt="about-us" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[var(--gray-bg-color)]">
+    <div class="flex flex-col gap-x-16 mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
+      <div class="flex flex-col xl:flex-row gap-y-7 gap-x-16">
+        <div data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="relative w-full xl:w-[40%] h-[450px] overflow-hidden rounded-xl">
+          <img src="../../assets/images/about-us/about_03.png" class="object-cover object-center w-full h-full"
+            alt="about" />
+        </div>
+        <div class="flex-1 mt-[20px] lg:mt-0 mb-6 content-center">
+          <p class="w-full text-justify dga-text-title-desc text-[var(--dga-black-text-color)]" data-aos="fade-up"
+            data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{en == "ar" ? "يضم المصنع التجريبي فريق تشغيل وصيانة فعال لديه القدرة على تشغيل وتعديل وإعادة تصميم الوحدات
+            حسب متطلبات ظروف اختبار البحث. يعمل المصنع التجريبي كذراع داعم لمعهد ابتكار تكنولوجيا المياه وتقدم الأبحاث
+            لتنفيذ أعماله البحثية المبتكرة. علاوة على ذلك، يتمتع المصنع التجريبي بصلاحية اختبار وتقييم وإصدار شهادات
+            المنتجات الصناعية مثل المواد الكيميائية والأغشية والمواد والمعدات والتقنيات الجديدة لاستخدامها في أكثر من 32
+            محطة تحلية مياه البحر التابعة للمؤسسة العامة لتحلية المياه المالحة المنتشرة على نطاق واسع في المملكة العربية
+            السعودية." : "The experimental plant includes an effective operation and maintenance team capable of
+            operating, modifying, and redesigning units according to research testing requirements. The experimental
+            plant acts as a supporting arm for the Water Technology and Innovation Research Institute to implement its
+            innovative research work. Furthermore, the experimental plant has the authority to test, evaluate, and
+            certify industrial products such as chemicals, membranes, materials, and new equipment and technologies for
+            use in more than 32 seawater desalination plants operated by the Saline Water Conversion Corporation (SWCC)
+            across Saudi Arabia."}}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative z-10" data-aos="fade-up"
+      data-aos-duration="400" data-aos-easing="ease-in-out">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{en == "en" ? "The main units of the experimental station" : "الوحدات الرئيسية للمحطة التجريبية"}}
+      </h2>
+
+      <div class="border p-2 lg:p-10 rounded-xl">
+        <div class="w-full overflow-x-auto mb-12">
+          <div
+            class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex items-center outline-none no-scrollbar">
+            <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px]">
+              <button *ngFor="let tab of Tabs; let i = index" (click)="selectTab(tab, i)"
+                class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+                [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
+                {{language === "ar" ? tab.ar : tab.en}}
+                <span
+                  [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+                  class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block">
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-hidden">
+          <div class="overflow-hidden" *ngFor="let item of content.data" data-aos="fade-up" data-aos-duration="400"
+            data-aos-easing="ease-in-out">
+            <div class="mx-auto max-w-[1500px] mb-7 relative">
+              <div class="mx-auto max-w-[1500px] relative flex flex-col lg:flex-row gap-4">
+                <div class="mb-4 overflow-hidden w-full">
+                  <h3 class="dga-text-24 text-[var(--dga-green-text-color)] mb-4">
+                    {{en === "ar" ? item.titleAr : item.titleEn}}
+                  </h3>
+                  <div class="dga-text-title-desc my-4 text-justify"
+                    [innerHTML]="en === 'ar' ? item.descAr : item.descEn"></div>
+                  <div class="text-start">
+                    <p class="text-base font-bold mt-4">
+                      {{en === "ar" ? item.infoAr : item.infoEn}}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</app-dga-page-container>

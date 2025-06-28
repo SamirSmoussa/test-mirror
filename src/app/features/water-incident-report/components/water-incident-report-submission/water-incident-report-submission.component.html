@@ -1,0 +1,441 @@
+<!-- water-incident-report-submission.component.html -->
+
+<!-- Loading Overlay -->
+<div *ngIf="showLogo">
+  <app-dga-loader></app-dga-loader>
+</div>
+
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [language]="en"
+  [isBodyOverlapped]="true"
+  [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent"
+>
+  <!-- Inquiry Form Section -->
+  <section *ngIf="isInquiry" class="mb-6">
+    <form
+      [formGroup]="inquiryForm"
+      (ngSubmit)="inquiryReport()"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+      [ngClass]="
+        inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Reference Number Input -->
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('incidentReferenceNumber'))"
+          [label]="en == 'en' ? 'Reference Number' : 'رقم المرجع'"
+          [placeholder]="
+            en == 'en'
+              ? 'Enter reference number (e.g. WIR-XXXXXX-XXXX)'
+              : 'أدخل رقم المرجع'
+          "
+          [isRequired]="true"
+          (input)="onQueryRefNumberInput($event)"
+        >
+        </app-text-input-modern-2>
+
+        <!-- ID Number Input for Inquiry -->
+        <app-text-input-modern-2
+          [formControl]="$any(inquiryForm.get('identityNumber'))"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+          [placeholder]="
+            en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'
+          "
+          [isRequired]="true"
+          [exactLength]="10"
+          [isNumericOnly]="true"
+          (input)="onQueryIdNumberInput($event)"
+          [customErrorMsg]="
+            en === 'en'
+              ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+              : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'
+          "
+          [startsWith]="['1', '2']"
+        >
+        </app-text-input-modern-2>
+      </div>
+
+      <!-- Inquiry Submit Button -->
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
+          [disabled]="inquiryForm.invalid || isSending"
+          [title]="en === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "
+        >
+        </app-dga-button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Report Status Section (when report exists.) -->
+  <section *ngIf="report" class="py-4 bg-gray-50 rounded-lg shadow-md mb-6">
+    <div class="flex items-center justify-start gap-2 px-4">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Status" : "الحالة" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p
+        class="text-lg font-medium"
+        [ngClass]="{
+          'text-blue-600':
+            report.status === 'NEW' ||
+            report.status === 'PENDING' ||
+            report.status === 'IN_PROGRESS',
+          'text-green-600': report.status === 'RESOLVED',
+          'text-yellow-600': report.status === 'REQUIRE_UPDATE',
+          'text-red-600': report.status === 'REJECTED'
+        }"
+      >
+        {{ report.status }}
+      </p>
+    </div>
+
+    <!-- Reference Number -->
+    <div class="flex items-center justify-start gap-2 px-4 mt-2">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Reference Number" : "رقم المرجع" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium text-gray-800">
+        {{ report.incidentReferenceNumber }}
+      </p>
+    </div>
+
+    <!-- Incident Type -->
+    <div
+      *ngIf="report.incidentTypeCode"
+      class="flex items-center justify-start gap-2 px-4 mt-2"
+    >
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Incident Type" : "نوع البلاغ" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium text-gray-800">
+        <!-- {{ incidentTypes.find(t => t.value === report.incidentTypeCode)?.label || report.incidentTypeCode }} -->
+      </p>
+    </div>
+
+    <!-- Created Date -->
+    <div class="flex items-center justify-start gap-2 px-4 mt-2">
+      <p class="font-semibold text-gray-700">
+        {{ en === "en" ? "Submission Date" : "تاريخ التقديم" }}
+      </p>
+      <span class="text-gray-500">:</span>
+      <p class="text-lg font-medium text-gray-800">
+        {{
+          report.createdAt
+            | date : (en === "en" ? "medium" : "dd/MM/yyyy - HH:mm")
+        }}
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Form Section -->
+  <section>
+    <ng-container *ngIf="!isInquiry || (isInquiry && report)">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Personal Information Section -->
+        <div class="mb-6">
+          <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
+            {{ en === "en" ? "Personal Information" : "المعلومات الشخصية" }}
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <!-- ID Number -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('identityNumber'))"
+              [label]="
+                en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'
+              "
+              [placeholder]="en == 'en' ? 'Enter ID number' : 'أدخل رقم الهوية'"
+              [isRequired]="true"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onIdNumberInput($event)"
+              [customErrorMsg]="
+                en === 'en'
+                  ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+                  : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'
+              "
+              [startsWith]="['1', '2']"
+            >
+            </app-text-input-modern-2>
+
+            <!-- Mobile Number -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('mobileNumber'))"
+              [type]="'tel'"
+              [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+              [placeholder]="en == 'en' ? '05********' : '05********'"
+              [isRequired]="true"
+              [startsWith]="'05'"
+              [exactLength]="10"
+              [isNumericOnly]="true"
+              (input)="onMobileNumberInput($event)"
+              [customErrorMsg]="
+                en === 'en'
+                  ? 'Please enter a valid Saudi mobile number'
+                  : 'يرجى إدخال رقم جوال سعودي صحيح'
+              "
+            >
+            </app-text-input-modern-2>
+          </div>
+        </div>
+
+        <!-- Location Information Section -->
+        <div class="mb-6">
+          <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
+            {{ en === "en" ? "Incident Location" : "موقع البلاغ" }}
+          </h3>
+
+          <div class="mt-4">
+            <!-- For Report Submission -->
+            <ng-container *ngIf="!isInquiry">
+              <!-- Auto Location Component -->
+              <app-auto-location
+                [locationData]="locationData"
+                [autoCollect]="true"
+                (locationCollectedChange)="
+                  onAutoLocationCollectedChange($event)
+                "
+                (locationDataChange)="onAutoLocationChange($event)"
+              ></app-auto-location>
+
+              <!-- Address Details Component -->
+              <app-address-details
+                [isEditable]="true"
+                [localizedAddress]="localizedAddress"
+                [locationDescription]="form.get('locationDescription')?.value"
+                (locationDescriptionChange)="getLocationDescription($event)"
+              >
+              </app-address-details>
+            </ng-container>
+
+            <!-- For Inquiry Results -->
+            <ng-container *ngIf="isInquiry && report && report.incidentAddress">
+              <div
+                class="flex flex-row gap-3 items-center justify-between my-2"
+              >
+                <label
+                  class="text-sm font-normal leading-tight text-gray-700 mb-2 mt-2 flex items-center"
+                >
+                  {{ en == "en" ? "Location" : "الموقع" }}
+                  <span class="text-red-500 ms-1">*</span>
+                </label>
+
+                <!-- Google Maps Link -->
+                <a
+                  [href]="
+                    'https://www.google.com/maps?q=' +
+                    report.incidentAddress.latitude +
+                    ',' +
+                    report.incidentAddress.longitude
+                  "
+                  target="_blank"
+                  class="flex items-center px-2 py-1 text-black bg-blue-100 hover:bg-blue-600 hover:text-white rounded-lg shadow-sm transition-all duration-300"
+                  title="Open Google Maps"
+                >
+                  <!-- Map Icon -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5 me-1"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    />
+                  </svg>
+
+                  <!-- Button Text -->
+                  <span class="ms-1 text-sm font-medium">
+                    {{
+                      en == "en" ? "Open In Google Maps" : "فتح في خرائط جوجل"
+                    }}
+                  </span>
+                </a>
+              </div>
+
+              <!-- Map Component -->
+              <div class="p-1">
+                <app-leaflet-map
+                  [mapData]="mapData"
+                  [center]="center"
+                  [zoom]="zoom"
+                  [popupTemplate]="popupTemplate"
+                  [iconSelector]="iconSelector"
+                  [isDraggable]="isDraggable"
+                  [mapClass]="
+                    'h-60 w-full shadow-md rounded-md ring-1 ring-blue-500 z-0'
+                  "
+                  mapId="water-incident-map"
+                >
+                </app-leaflet-map>
+              </div>
+
+              <!-- Address Details -->
+              <div class="my-3">
+                <app-address-details
+                  [localizedAddress]="localizedAddress"
+                  [locationDescription]="
+                    report.incidentAddress.locationDescription || ''
+                  "
+                >
+                </app-address-details>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Incident Details Section -->
+        <div class="mb-6">
+          <h3 class="text-lg font-medium mb-3 text-gray-800 border-b pb-2">
+            {{ en === "en" ? "Incident Details" : "تفاصيل البلاغ" }}
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <!-- Incident Type Dropdown -->
+            <div
+              [class.pointer-events-none]="
+                isIncidentTypeLocked || isProcessingImage || isInquiry
+              "
+              [class.opacity-70]="isIncidentTypeLocked || isProcessingImage"
+            >
+              <app-dropdown-input
+                formControlName="incidentTypeCode"
+                [label]="en == 'en' ? 'Incident Type' : 'نوع البلاغ'"
+                [options]="incidentTypes"
+                [placeholder]="
+                  en == 'en' ? 'Select Incident Type' : 'اختر نوع البلاغ'
+                "
+                [isRequired]="true"
+                [isDisabled]="isInquiry"
+              >
+              </app-dropdown-input>
+            </div>
+
+            <!-- Processing hint message -->
+            <div
+              *ngIf="isProcessingImage"
+              class="mt-2 text-sm text-amber-600 flex items-center p-2 bg-amber-50 rounded-md"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 me-2 flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span>{{
+                en === "en"
+                  ? "Incident type cannot be changed while analyzing image."
+                  : "لا يمكن تغيير نوع البلاغ أثناء تحليل الصورة."
+              }}</span>
+            </div>
+
+            <!-- Comments/Description Field -->
+            <app-text-input-modern-2
+              [isDisabled]="isInquiry"
+              [formControl]="$any(form.get('comments'))"
+              [type]="'textarea'"
+              [label]="en == 'en' ? 'Additional Comments' : 'ملاحظات إضافية'"
+              [placeholder]="
+                en == 'en'
+                  ? 'Provide any additional details about the incident...'
+                  : 'أضف أي تفاصيل إضافية عن البلاغ...'
+              "
+              [description]="
+                isInquiry
+                  ? ''
+                  : en == 'en'
+                  ? 'Please provide any relevant details that might help us address the issue'
+                  : 'يرجى تقديم أي تفاصيل ذات صلة قد تساعدنا في معالجة المشكلة'
+              "
+              [rows]="7"
+              [minLength]="0"
+              [maxLength]="500"
+              [customErrorMsg]="
+                en == 'en'
+                  ? 'Comments must not exceed 500 characters.'
+                  : 'يجب ألا تتجاوز الملاحظات 500 حرف'
+              "
+            >
+            </app-text-input-modern-2>
+
+            <!-- AI Images Upload (only for non-inquiry mode) -->
+            <ng-container *ngIf="!isInquiry">
+              <app-ai-camera-capture
+                [control]="$any(form.get('images'))"
+                [label]="en == 'en' ? 'Incident Photos' : 'صور البلاغ'"
+                [maxImages]="3"
+                [required]="true"
+                [incidentTypeCode]="form.get('incidentTypeCode')?.value"
+                [nationalId]="form.get('identityNumber')?.value"
+                [longitude]="form.get('longitude')?.value"
+                [latitude]="form.get('latitude')?.value"
+                (fileCaptured)="onImagesChanged($event)"
+                (transactionIdReceived)="onTransactionIdReceived($event)"
+              ></app-ai-camera-capture>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Submit Section (Only for non-inquiry mode) -->
+        <ng-container *ngIf="!isInquiry">
+          <hr class="mb-4" />
+
+          <div class="mb-4">
+            <!-- Data Accuracy Confirmation -->
+            <app-checkbox-input
+              [(ngModel)]="dataAccuracyChecked"
+              [ngModelOptions]="{ standalone: true }"
+              [label]="
+                en == 'en'
+                  ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
+                  : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
+              "
+              [isRequiredTrue]="false"
+              [customErrorMessage]="
+                en == 'en'
+                  ? 'You must confirm that all data is accurate'
+                  : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+              "
+            >
+            </app-checkbox-input>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              [disabled]="
+                form.invalid ||
+                !dataAccuracyChecked ||
+                (!locationData && !locationCollected) ||
+                isSending
+              "
+              class="text-white bg-blue-600 hover:bg-blue-700 py-2 px-6 rounded-md mt-4 disabled:bg-gray-300 disabled:text-gray-500 transition-colors duration-300"
+            >
+              {{ en == "en" ? "Submit Report" : "تقديم البلاغ" }}
+            </button>
+          </div>
+        </ng-container>
+      </form>
+    </ng-container>
+  </section>
+</app-dga-page-container>

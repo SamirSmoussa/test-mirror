@@ -10,6 +10,130 @@
   "
   class="text-base sm:text-sm top-0 w-full z-50 border-b border-[var(--dga-gray-border-color)] transition-all ease-linear duration-100">
   <!-- Desktop Version .-->
+
+  <!-- Verify  -->
+  <div class="bg-[#F3F4F6]">
+    <div class="mx-auto max-w-[1500px] flex flex-col justify-center bg-[#F3F4F6] px-4 xl:px-12 py-2">
+      <div
+        class="flex flex-wrap gap-1 md:gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold">
+        <p class="flex items-center gap-1">
+          <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" />
+          {{
+          en == "en"
+          ? "Official website of the Kingdom of Saudi Arabia"
+          : "موقع حكومي رسمي تابع لحكومة المملكة العربية السعودية"
+          }}
+        </p>
+
+        <div>
+          <p (click)="openvVerify()"
+            class="flex gap-2 hover:cursor-pointer items-center justify-center link-DGA font-normal">
+            {{ en == "en" ? "How to verify" : "كيف تتحقق" }}
+            <i class="fa fa-solid" [ngClass]="Verify ? 'fa-angle-up' : 'fa-angle-down'"></i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-gray-300" />
+    <!-- Verification Content with Bilingual Support -->
+    <div
+      class="verify-content mx-auto max-w-[1500px] bg-[#F3F4F6] overflow-hidden transition-all duration-300 ease-in-out px-4 xl:px-12"
+      [ngStyle]="{
+        'max-height': Verify ? '700px' : '0',
+        opacity: Verify ? '1' : '0'
+      }" [ngClass]="Verify ? ' py-10' : ''">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out">
+        <div class="flex items-start gap-4">
+          <img src="../../../../assets/svg/https.svg" alt="https" />
+
+          <div class="flex flex-col gap-2 leading-relaxed">
+            <h2 class="text-[18px] font-semibold">
+              <ng-container *ngIf="en == 'en'">
+                Government websites use
+                <span class="text-[#1B8354]">HTTPS</span> protocol for
+                encryption and security.
+              </ng-container>
+              <ng-container *ngIf="en != 'en'">
+                المواقع الإلكترونية الحكومية تستخدم بروتوكول
+                <span class="text-[#1B8354]">HTTPS</span> للتشفير والأمان.
+              </ng-container>
+            </h2>
+            <p class="text-[16px] font-normal text-[#6C737F]">
+              {{
+              en == "en"
+              ? "Secure websites in the Kingdom of Saudi Arabia use HTTPS protocol for encryption."
+              : "المواقع الإلكترونية الآمنة في المملكة العربية السعودية تستخدم بروتوكول HTTPS للتشفير."
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <img src="../../../../assets/svg/link-04.svg" alt="link" />
+
+          <div class="flex flex-col gap-2 leading-relaxed">
+            <h2 class="text-[18px] font-semibold">
+              {{
+              en == "en"
+              ? "Official Saudi websites end with "
+              : "روابط المواقع الإلكترونية الرسمية السعودية تنتهي ب"
+              }}
+              <span class="text-[#1B8354]">.gov.sa</span>
+            </h2>
+            <p class="text-[16px] font-normal text-[#6C737F]">
+              {{
+              en == "en"
+              ? "All official websites belonging to government entities in the Kingdom of Saudi Arabia end with gov.sa."
+              : "جميع روابط المواقع الرسمية التابعة للجهات الحكومية في المملكة العربية السعودية تنتهي بـ gov.sa."
+              }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- <div
+        class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3"
+      >
+        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" />
+
+        <h2
+          class="text-[16px] text-center md:text-start font-normal leading-relaxed"
+        >
+          {{
+            en == "en"
+              ? "Registered with the Digital Government Authority with number :"
+              : "مسجل لدى هيئة الحكومة الرقمية برقم : "
+          }}
+          <a
+            href="https://raqmi.dga.gov.sa/platforms/platforms/de4fdffc-b808-4edc-35fc-08dd7b11c230/platform-license"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-DGA hover:underline"
+          >
+            20250417616
+          </a>
+        </h2>
+      </div> -->
+
+      <!-- Semrush showing open data website broken link, we will avoid it by using click event -->
+      <div class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3">
+        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" />
+        <h2 class="text-[16px] text-center md:text-start font-normal leading-relaxed">
+          {{
+          en == "en"
+          ? "Registered with the Digital Government Authority with number :"
+          : "مسجل لدى هيئة الحكومة الرقمية برقم : "
+          }}
+          <span (click)="openLink()" class="link-DGA hover:underline cursor-pointer">
+            20250417616
+          </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------ -->
+
   <div class="mx-auto max-w-[1500px] px-4 xl:px-12">
     <div class="items-center justify-between text-center relative h-[72px] transition-all ease-in-out duration-300">
       <!-- Desktop Logo -->
@@ -28,12 +152,9 @@
         </a>
       </div>
 
-
-
       <!-- Desktop Menu -->
-      <div class="hidden  xl:flex start-[40px] opacity-100 xl:px-0 absolute items-center    h-full w-auto  select-none">
-        <div class="xl:flex xl:ms-16 ltr:text-xs rtl:xl:gap-0 ltr:xl:gap-0 items-center  h-full justify-center ">
-
+      <div class="hidden xl:flex start-[40px] opacity-100 xl:px-0 absolute items-center h-full w-auto select-none">
+        <div class="xl:flex xl:ms-16 ltr:text-xs rtl:xl:gap-0 ltr:xl:gap-0 items-center h-full justify-center">
           <!-- <a (click)="closeOverlay()" [routerLink]="['/']" class="relative list-none xl:flex rounded-[4px] h-full justify-center items-center px-4 group
              text-base font-semibold transition
             duration-200 cursor-pointer "
@@ -47,40 +168,43 @@
             </div>
           </a> -->
 
-
-
-
-
           <ng-container *ngFor="let item of menuItems; let i = index">
             <button type="button" appDropdowndga class="relative cursor-pointer h-full" (click)="closeOverlay()"
-              [attr.data-dropdown-type]="i === 0 ? 'mega' : null">
-              <a *ngIf="item.url == ''"
-                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] cursor-pointer  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
-                [ngClass]="isActiveMenuItem(item)
-                ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
-                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] '">
-                <div class=" flex justify-center items-center mx-2 gap-1 h-full w-full">
+              [attr.data-dropdown-type]="
+                i === 0 || i === 2  ? 'mega' : null
+              ">
+              <div *ngIf="item.url == ''"
+                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] cursor-pointer mx-auto rounded-[4px] flex items-center justify-center h-full w-full group"
+                [ngClass]="
+                  isActiveMenuItem(item)
+                    ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                    : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] '
+                ">
+                <div class="flex justify-center items-center mx-2 gap-1 h-full w-full">
                   <p>
                     {{ en == "en" ? item.titleEn : item.title }}
-
                   </p>
 
                   <i *ngIf="item.children"
                     class="fa-solid fa-angle-down ltr:ms-0 rtl:ms-1 transition-transform duration-300"></i>
 
-
                   <div class="absolute bottom-0 list-border left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full"
-                    [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
-                  </div>
+                    [ngClass]="
+                      isActiveMenuItem(item)
+                        ? 'block !bg-[var(--dga-green-border-color)]'
+                        : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'
+                    "></div>
                 </div>
-              </a>
+              </div>
 
               <a *ngIf="item.url !== ''" [routerLink]="item.url" [href]="item.url"
-                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)]  mx-auto  rounded-[4px] flex items-center justify-center h-full w-full group  "
-                [ngClass]=" isActiveMenuItem(item) ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
-                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'">
-                <div class=" flex justify-center items-center mx-2 gap-1 h-full w-full">
-
+                class="nav-dropdown-toggle text-base font-semibold relative hover:text-[var(--dga-black-text-color)] mx-auto rounded-[4px] flex items-center justify-center h-full w-full group"
+                [ngClass]="
+                  isActiveMenuItem(item)
+                    ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                    : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'
+                ">
+                <div class="flex justify-center items-center mx-2 gap-1 h-full w-full">
                   <p>
                     {{ en == "en" ? item.titleEn : item.title }}
                   </p>
@@ -89,24 +213,26 @@
                     class="fa-solid fa-angle-down ltr:ms-0 rtl:ms-1 transition-transform duration-300"></i>
 
                   <div class="absolute bottom-0 list-border left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full"
-                    [ngClass]="isActiveMenuItem(item) ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
-                  </div>
+                    [ngClass]="
+                      isActiveMenuItem(item)
+                        ? 'block !bg-[var(--dga-green-border-color)]'
+                        : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'
+                    "></div>
                 </div>
               </a>
               <div *ngIf="item.children"
-                class="dropdown-menu hidden absolute  bg-white shadow-nav-dropdown-md py-2 rounded-md z-50 min-w-[150px] text-start "
+                class="dropdown-menu hidden absolute bg-white shadow-nav-dropdown-md py-2 rounded-md z-50 min-w-[150px] text-start"
                 [ngClass]="{
                   'start-0 transform ltr:-translate-x-[150px] rtl:translate-x-[150px] rtl:w-[1100px] ltr:w-[1100px]':
-                    i === 0,
-                  'left-1/2 transform -translate-x-1/2 min-w-[300px] ': i !== 0
+                    i === 0 || i === 2 ,
+                  'left-1/2 transform -translate-x-1/2 min-w-[300px]': i !== 0
                 }">
                 <div [ngClass]="{
                     grid: true,
-                    'grid-cols-4 ': i === 0,
+                    'grid-cols-4 ': i === 0 || i === 2 ,
                     'grid-cols-2': i !== 0 && i !== 3 && i !== 4 && i !== 5,
                     'gap-24': i === 0,
                     'gap-16': i === 1,
-                    'w-[550px] gap-8': i === 2,
                     'grid-cols-1': i === 3 || i === 4 || i === 5,
                     'py-4 px-4': true,
                     'text-start text-base font-semibold text-[var(--dga-black-text-color )] px-2': true
@@ -114,17 +240,16 @@
                   <ng-container *ngFor="let child of item.children">
                     <div>
                       <ng-container *ngIf="child.hasTitle; else noTitle">
-                        <div class="place-content-start md:place-content-center1 flex  ">
+                        <div class="place-content-start md:place-content-center1 flex">
                           <p
-                            class=" text-[var(--dga-green-text-color)] text-lg font-bold rtl:text-nowrap ltr:text-wrap cursor-pointer mb-4 px-2">
-
+                            class="text-[var(--dga-green-text-color)] text-lg font-bold rtl:text-nowrap ltr:text-wrap cursor-pointer mb-4 px-2">
                             {{ en == "en" ? child.titleEn : child.title }}
                           </p>
                         </div>
                         <ul class="">
                           <ng-container *ngFor="let subItem of child.children">
                             <li
-                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg px-2  ">
+                              class="list-none hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] focus:ring-1 focus:ring-black focus:outline-none rounded-lg px-2">
                               <a *ngIf="subItem.external" [href]="subItem.external ? subItem.url : null" [attr.target]="
                                   subItem.external ? '_blank' : null
                                 " class="block text-base font-medium py-2 hover:underline -ms-0">
@@ -137,7 +262,6 @@
                               </a>
                               <a *ngIf="!subItem.external" [routerLink]="subItem.url" href=""
                                 class="block text-base font-medium py-2 hover:underline -ms-0">
-
                                 {{
                                 en == "en" ? subItem.titleEn : subItem.title
                                 }}
@@ -200,7 +324,7 @@
             : ' end-[200px] opacity-0'
         "
         class="hidden xl:flex xl:absolute end-0 h-full items-center justify-between transition-all ease-in-out duration-300">
-        <div class="w-full h-full xl:flex  text-base font-semibold !text-[var(--dga-black-text-color)]">
+        <div class="w-full h-full xl:flex text-base font-semibold !text-[var(--dga-black-text-color)]">
           <!-- Searchbar (Desktop Screen) -->
           <button (click)="onOpenOverlay()"
             class="relative list-none h-full flex rounded-[4px] justify-center items-center px-4 group gap-2 active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)]"
@@ -209,11 +333,11 @@
                 ? 'text-white !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
                 : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'
             ">
-
-            <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full "
-              [ngClass]="searchButton ? 'block !bg-[var(--dga-green-border-color)]' : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'">
-            </div>
-
+            <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full" [ngClass]="
+                searchButton
+                  ? 'block !bg-[var(--dga-green-border-color)]'
+                  : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'
+              "></div>
 
             <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="ion:search-outline">
@@ -229,7 +353,7 @@
           </button>
 
           <button
-            class="hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] rounded group relative">
+            class="hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)] rounded group relative">
             <!-- Arabic Link -->
             <a *ngIf="currentLang == 'en'" rel="alternate" hreflang="ar" [href]="changeLang('ar')"
               class="flex w-full h-full px-2 flex-row-reverse gap-2 justify-center items-center transition-all duration-150 ease-in-out">
@@ -244,29 +368,25 @@
               English
               <img src="../../../../assets/images/dga-icons/Leading Icon.svg" alt="Change language to English"
                 width="20" height="20" loading="lazy" class="object-contain" />
-
             </a>
 
             <!-- Hover Effect -->
             <div
-              class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]">
+              class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full hidden group-hover:block group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]">
             </div>
-
           </button>
         </div>
       </div>
 
       <!-- Mobile Icon -->
       <div
-        class="absolute items-center transition-all ease-in-out duration-300 start-0  top-1/2 transform -translate-y-1/2">
+        class="absolute items-center transition-all ease-in-out duration-300 start-0 top-1/2 transform -translate-y-1/2">
         <button aria-label="Menu" class="relative group border-0 xl:hidden" (click)="toggleMenu2()">
           <i class="fa fa-solid fa-bars cursor-pointer hover:text-[var(--dga-black-text-color)] text-xl"></i>
         </button>
       </div>
     </div>
   </div>
-
-
 
   <!-- <div *ngIf="!isHomeScrolled && !mobileMenuOpen && isHomePage"
     class="absolute inset-0 bg-gradient-to-b from-[#0000004d] via-[rgba(0,0,0,0.09)] to-transparent -z-10"></div> -->

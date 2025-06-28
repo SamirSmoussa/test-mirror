@@ -1,0 +1,106 @@
+/* Water Incident Report Component Styles */
+
+/* Status Badge Styles */
+.status-badge {
+    @apply inline-flex items-center justify-center px-3 py-1 text-sm font-medium rounded-full;
+    
+    &.new,
+    &.pending {
+      @apply bg-blue-100 text-blue-800;
+    }
+    
+    &.in-progress {
+      @apply bg-amber-100 text-amber-800;
+    }
+    
+    &.resolved {
+      @apply bg-green-100 text-green-800;
+    }
+    
+    &.rejected {
+      @apply bg-red-100 text-red-800;
+    }
+    
+    &.require-update {
+      @apply bg-purple-100 text-purple-800;
+    }
+  }
+  
+  /* Section Heading Styles */
+  .section-heading {
+    @apply text-lg font-medium text-gray-800 border-b pb-2 mb-4;
+    
+    &:before {
+      content: '';
+      @apply inline-block w-1 h-4 bg-blue-600 mr-2 rounded;
+    }
+  }
+  
+  /* Form Field Animations */
+  .form-field-animation {
+    @apply transition-all duration-300;
+    
+    &:focus-within {
+      @apply transform -translate-y-1;
+    }
+  }
+  
+  /* Map Container Styles */
+  .map-container {
+    @apply border border-blue-500 rounded-lg overflow-hidden;
+    height: 250px;
+    
+    &.inquiry-mode {
+      height: 300px;
+    }
+  }
+  
+  /* Address Display */
+  .address-display {
+    @apply p-3 bg-gray-50 rounded-md border border-gray-200 text-gray-700 mt-2;
+    
+    .address-label {
+      @apply text-xs text-gray-500 mb-1;
+    }
+    
+    .address-value {
+      @apply text-sm font-medium;
+    }
+  }
+  
+  /* File Upload Preview */
+  .file-preview {
+    @apply flex items-center gap-2 p-2 bg-blue-50 rounded-md border border-blue-200 mt-2;
+    
+    .file-icon {
+      @apply text-blue-600;
+    }
+    
+    .file-name {
+      @apply text-sm font-medium text-blue-800 truncate flex-1;
+    }
+    
+    .file-remove {
+      @apply text-red-600 hover:text-red-800 cursor-pointer;
+    }
+  }
+  
+  /* Google Maps Link Button */
+  .google-maps-link {
+    @apply flex items-center px-3 py-2 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors duration-200;
+    
+    svg {
+      @apply mr-2;
+    }
+  }
+  
+  /* Form Controls Responsiveness */
+  @media (max-width: 768px) {
+    .form-controls {
+      @apply flex flex-col gap-4;
+      
+      .form-field {
+        @apply w-full;
+      }
+    }
+  }

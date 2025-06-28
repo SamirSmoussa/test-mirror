@@ -1,0 +1,36 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+  <div class="px-5 ">
+    <div class="mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
+      <ng-container *ngFor="let items of pages; let i = index">
+
+        <div
+          class="w-full h-full p-4 flex flex-col gap-2 rounded-2xl border-2  bg-white transition-all ease-linear duration-300"
+          [style]="'box-shadow: 0px 2px 4px -2px #1018280F;box-shadow: 0px 4px 8px -2px #1018281A;'">
+
+          <!-- icon -->
+          <div *ngIf="items.img"
+            class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)] mb-6">
+            <img class="w-full h-full" [src]="items.img" [alt]="en === 'en' ? items.en : items.ar">
+          </div>
+
+          <!-- content -->
+          <div class="text-[var(--dga-black-text-color)]  " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+            <h4 class="text-[18px] font-bold">{{en === 'en' ? items.en : items.ar}}</h4>
+          </div>
+
+          <div class="mt-6">
+            <a [routerLink]="items.route">
+              <app-dga-button [title]="en == 'en' ? 'View' : 'عرض'"
+                [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+
+            </a>
+          </div>
+
+        </div>
+
+      </ng-container>
+    </div>
+  </div>
+</app-dga-page-container>

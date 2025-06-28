@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ILocalizedItem } from '../_models/ILocalizedItem.interface';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../../services/url.service';
+import { UrlService } from '../../core/services/url.service';
 
 @Injectable({
   providedIn: 'root',
@@ -11,8 +11,8 @@ export class MetaTagsService {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService
-  ) {}
-  
+  ) { }
+
   setMetaTags(
     pageName: ILocalizedItem,
     description: ILocalizedItem,

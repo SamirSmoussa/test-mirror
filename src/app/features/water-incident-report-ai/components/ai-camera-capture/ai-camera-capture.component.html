@@ -1,0 +1,930 @@
+<ng-container>
+  <div class="w-full h-full">
+    <div class="mb-6 relative">
+      <div
+        class="flex overflow-x-auto gap-3 md:gap-4 pb-4 px-3 md:px-4 snap-x snap-mandatory scrollbar-hide transition-all duration-300"
+        [ngClass]="getVisibleButtonsCount() === 1 ? 'justify-center' : 'justify-start md:justify-center'"
+        style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">
+
+        <ng-container *ngFor="let item of [].constructor(getVisibleButtonsCount()); let i = index">
+          <div *ngIf="images[i]; else cameraButton" class="relative group flex-shrink-0 snap-start">
+            <div
+              class="relative w-[120px] h-[160px] xs:w-[140px] xs:h-[190px] sm:w-[170px] sm:h-[230px] md:w-[200px] md:h-[270px] lg:w-[220px] lg:h-[290px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+
+              <div class="relative w-full h-full bg-gray-100">
+                <img [src]="images[i].url" alt="Captured image"
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 z-0" />
+
+                <button type="button" (click)="removeImage(i)" aria-label="Remove image"
+                  class="absolute top-1.5 end-1.5 xs:top-2 xs:end-2 z-10 w-6 h-6 xs:w-7 xs:h-7 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all duration-200 shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 xs:w-4 xs:h-4" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                class="absolute bottom-0 left-0 w-full p-1.5 xs:p-2 bg-gradient-to-t from-black/70 to-transparent backdrop-blur-sm z-10">
+                <h4 class="text-[11px] xs:text-xs sm:text-sm font-semibold text-white leading-tight">
+                  {{ en === "ar" ? 'صورة ' + (i + 1) : 'Image ' + (i + 1) }}
+                </h4>
+                <p *ngIf="images[i].transactionId"
+                  class="text-[9px] xs:text-[10px] sm:text-xs text-blue-100 font-mono leading-tight">
+                  {{ images[i].transactionId.substring(0, 8) }}...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #cameraButton>
+            <div class="flex-shrink-0 snap-start">
+              <button type="button" (click)="openDeviceCamera(i)"
+                [disabled]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing"
+                class="group">
+
+                <div
+                  class="w-[120px] h-[160px] xs:w-[140px] xs:h-[190px] sm:w-[170px] sm:h-[230px] md:w-[200px] md:h-[270px] lg:w-[220px] lg:h-[290px] rounded-xl border border-white/10 bg-[#1c2128]/50 shadow-lg flex flex-col items-center justify-center text-center transition-all duration-300"
+                  [ngClass]="!incidentTypeCode || isProcessing || isOptimizing || !nationalId || !clientName || isCapturing ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-[#1c2128]/70 hover:border-blue-500/30 hover:shadow-xl'">
+
+                  <div *ngIf="isProcessing || isOptimizing || isCapturing" class="flex flex-col items-center">
+                    <div
+                      class="w-6 h-6 xs:w-8 xs:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mb-1.5 xs:mb-2">
+                    </div>
+                    <p class="text-blue-500 text-xs xs:text-sm sm:text-base font-semibold px-2 leading-tight">
+                      {{ en === "ar" ? 'جاري المعالجة...' : 'Processing...' }}
+                    </p>
+                  </div>
+
+                  <div *ngIf="!isProcessing && !isOptimizing && !isCapturing" class="flex flex-col items-center px-2">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                      class="w-6 h-6 xs:w-8 xs:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500 mb-1.5 xs:mb-2 transition-transform duration-300 group-hover:scale-110"
+                      fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l2-2h4l2-2h2l2 2h4l2 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                      <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2" fill="none" />
+                    </svg>
+                    <p class="text-blue-500 text-xs xs:text-sm sm:text-base font-semibold text-center leading-tight">
+                      {{ en === "ar" ? 'التقاط صورة ' + (i + 1) : 'Take Photo ' + (i + 1) }}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </ng-template>
+        </ng-container>
+      </div>
+
+      <div class="flex items-start sm:items-center justify-center gap-3 w-full px-4 text-start sm:text-center">
+        <!-- Info Icon -->
+        <img src="../../../../../assets/images/info-ai.svg" alt="info"
+          class="w-5 h-5 sm:w-5 sm:h-5 mt-0.5 sm:mt-0 flex-shrink-0" />
+
+        <!-- Info Text -->
+        <p class="text-xs sm:text-sm text-[#949599] leading-relaxed">
+          {{ en === "ar"
+          ? 'يمكنك التقاط وإرفاق 1 إلى 3 صور لموقع البلاغ'
+          : 'You can capture and attach 1 to 3 photos of the incident location' }}
+        </p>
+      </div>
+
+    </div>
+
+    <div *ngIf="showDesktopCamera && !isAnalyzing" class="fixed inset-0 bg-black z-[999999] flex flex-col">
+      <div class="h-12 bg-transparent relative flex items-center justify-between px-4">
+        <button type="button" (click)="closeDesktopCamera()"
+          class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 relative overflow-hidden">
+        <video id="desktopVideoElement" class="w-full h-full object-cover" autoplay playsinline muted></video>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-48 h-48 border-2 border-white/30 rounded-lg animate-pulse"></div>
+        </div>
+      </div>
+
+      <div class="relative h-32 bg-black/50 backdrop-blur-sm flex items-center justify-center px-8">
+        <button type="button" (click)="captureDesktopPhoto()" [disabled]="!desktopVideoStream"
+          class="w-20 h-20 rounded-full bg-transparent flex items-center justify-center active:scale-95 transition-all duration-200 hover:scale-105"
+          [ngClass]="!desktopVideoStream ? 'opacity-50 cursor-not-allowed' : ''"
+          style="padding: 3px; background: conic-gradient(#1971e5 0deg, #1dc780 72deg, #498eea 144deg, #1574f2 216deg, #1dc780 288deg, #1971e5 360deg);">
+          <div class="w-full h-full rounded-full flex items-center justify-center bg-black">
+            <div class="w-16 h-16 bg-white rounded-full shadow-lg relative overflow-hidden">
+              <div class="absolute inset-2 w-12 h-12 bg-white/20 rounded-full animate-pulse"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <input #fileInput type="file" accept="image/*" style="display: none;" (change)="onFileSelected($event)" />
+
+    <div *ngIf="isAnalyzing"
+      class="fixed inset-0 z-[9999999] flex items-center justify-center text-white overflow-hidden">
+      <div class="absolute inset-0 w-full h-full" *ngIf="!currentImagePreview">
+        <div class="absolute inset-0 bg-black"></div>
+      </div>
+      <div class="absolute inset-0 w-full h-full" *ngIf="currentImagePreview">
+        <img [src]="currentImagePreview" alt="Analyzing image"
+          class="absolute inset-0 w-full h-full object-cover blur-sm" />
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      </div>
+
+      <div class="text-center text-white px-6 relative z-10 ai-analysis-container">
+        <div class="relative w-40 h-40 mx-auto mb-6">
+          <img src="../../../../../assets/images/ai2.svg" alt="AI Assistant" class="animate-pulse" />
+        </div>
+
+        <h2 class="text-xl font-semibold mb-4 text-center text-white">
+          <ng-container *ngIf="en === 'ar'; else enText">
+            جاري تحليل الصورة الخاصة بموقع البلاغ بواسطة الذكاء الاصطناعي
+            <span class="text-blue-500">نهلة</span>
+          </ng-container>
+          <ng-template #enText>
+            AI Assistant <span class="text-blue-500">Nahla</span> is analyzing the image of the incident location
+          </ng-template>
+        </h2>
+
+        <div class="flex justify-center items-center gap-x-1 sm:gap-x-1.5 md:gap-x-2 mb-4">
+          <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 bg-[#1A66C9] rounded-full animate-bounce"
+            style="animation-delay: 0s;"></div>
+          <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 bg-[#21B371] rounded-full animate-bounce"
+            style="animation-delay: 0.1s;"></div>
+          <div
+            class="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 bg-gradient-to-br from-[#1A66C9] to-[#21B371] rounded-full animate-bounce"
+            style="animation-delay: 0.2s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showAIVerificationModal && currentImagePreview" class="fixed inset-0 bg-black z-[999999] flex flex-col">
+
+      <div class="flex-1 relative overflow-hidden bg-black flex items-center justify-center p-4">
+
+        <img [src]="currentImagePreview" alt="Analysis result"
+          class="absolute inset-0 w-full h-full object-cover z-0" />
+
+        <div *ngIf="currentAIResult"
+          class="absolute bottom-4 left-4 right-4 z-10 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.2)] ai-result-card"
+          [class.match]="currentAIResult.isMatch" [class.no-match]="!currentAIResult.isMatch">
+
+          <div class="absolute top-1 start-4 w-8 h-8 flex items-center justify-center z-10">
+            <img *ngIf="!currentAIResult.isMatch" src="../../../../../assets/images/ai-x.svg" alt="No match">
+            <img *ngIf="currentAIResult.isMatch" src="../../../../../assets/images/ai-correct.svg" alt="Match found">
+          </div>
+
+          <div *ngIf="currentAIResult.descriptionEn" class="my-6 px-3">
+            <div class="flex mb-1 items-center font-medium text-sm text-white/90"
+              style="text-shadow: 0 1px 2px rgba(0,0,0,0.8)">
+              {{ en === "en" ? "Analysis of the Smart Assistant Nahla:" : "تحليل المساعدة الذكية نهلة:" }}
+            </div>
+            <p class="line-clamp-3 text-white/90 text-xs" style="text-shadow: 0 1px 1px rgba(0,0,0,0.6)">
+              {{ en === "en" ? currentAIResult.descriptionEn : currentAIResult.descriptionAr }}
+            </p>
+          </div>
+
+          <div class="mb-4 text-white/90 text-xs px-3">
+            <div class="flex justify-between items-center mb-1">
+              <p>{{ en === "en" ? "Confidence:" : "مستوى الثقة:" }}</p>
+              <p class="font-medium">{{ (currentAIResult.confidence * 100).toFixed(0) }}%</p>
+            </div>
+            <div class="w-full h-2 overflow-hidden bg-white/20 rounded-full">
+              <div class="h-2 rounded-full transition-all duration-500 ease-out"
+                [style.width.%]="currentAIResult.confidence * 100" [ngClass]="{
+            'bg-green-500': currentAIResult.confidence >= 0.8,
+            'bg-yellow-500': currentAIResult.confidence >= 0.6 && currentAIResult.confidence < 0.8,
+            'bg-red-500': currentAIResult.confidence < 0.6
+}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-3 mt-4 px-3">
+            <!-- Cancel Button -->
+            <button type="button" (click)="closeAIVerificationModal()"
+              class="flex-1 py-3 px-4 bg-white text-black rounded-lg font-medium transition-colors duration-200">
+              {{ en === "ar" ? "إلغاء" : "Cancel" }}
+            </button>
+
+            <!-- Use Image Button (only shown if match is found) -->
+            <button *ngIf="currentAIResult?.isMatch" type="button" (click)="confirmAIVerifiedImage()"
+              class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg rounded-lg">
+              {{ en === "ar" ? "استخدام الصورة" : "Use Image" }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage"
+      class="mb-4 p-4 rounded-xl text-sm flex items-center bg-red-50 text-red-700 border border-red-200">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 text-red-500" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <div *ngIf="!hasCamera && isBrowser"
+      class="mb-4 text-sm text-red-600 flex items-center p-4 bg-red-50 rounded-xl border border-red-200">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <span>{{ en === "ar" ? "الكاميرا غير متاحة على هذا الجهاز" : "Camera not available on this device" }}</span>
+    </div>
+  </div>
+
+  <style>
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-camera-container {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .scan-line {
+      position: absolute;
+      background: rgba(59, 130, 246, 0.3);
+      opacity: 0.4;
+      animation: simpleScan 4s ease-in-out infinite;
+    }
+
+    .scan-line-horizontal {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+      left: 0;
+    }
+
+    @keyframes simpleScan {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .ai-status-display {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-icon {
+      position: relative;
+      width: 40px;
+      height: 40px;
+    }
+
+    .neural-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: simpleGlow 3s ease-in-out infinite;
+    }
+
+    .neural-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .neural-ring-1 {
+      width: 20px;
+      height: 20px;
+    }
+
+    .neural-ring-2 {
+      width: 30px;
+      height: 30px;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .neural-ring-3 {
+      width: 40px;
+      height: 40px;
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    @keyframes simpleGlow {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .ai-power-indicator {
+      position: relative;
+      width: 60px;
+      height: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .power-bar {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.5s ease;
+      border-radius: 6px;
+    }
+
+    .power-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 500;
+      color: white;
+    }
+
+    .camera-viewfinder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .camera-frame-container {
+      position: relative;
+      width: 80%;
+      max-width: 700px;
+      aspect-ratio: 16/9;
+    }
+
+    .hexagon-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .corner-indicator {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #10b981;
+    }
+
+    .corner-tl {
+      top: 8px;
+      left: 8px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: 8px;
+      right: 8px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: 8px;
+      left: 8px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: 8px;
+      right: 8px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .camera-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .focus-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+    }
+
+    .reticle-ring {
+      position: absolute;
+      border: 1px solid;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .reticle-ring-outer {
+      width: 80px;
+      height: 80px;
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .reticle-ring-middle {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .reticle-ring-inner {
+      width: 20px;
+      height: 20px;
+      border-color: rgba(239, 68, 68, 0.7);
+    }
+
+    .reticle-crosshair-h,
+    .reticle-crosshair-v {
+      position: absolute;
+      background: rgba(16, 185, 129, 0.8);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .reticle-crosshair-h {
+      width: 30px;
+      height: 1px;
+    }
+
+    .reticle-crosshair-v {
+      width: 1px;
+      height: 30px;
+    }
+
+    .quality-indicators {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quality-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .quality-bar span {
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 500;
+      min-width: 50px;
+    }
+
+    .bar-fill {
+      width: 32px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quality-bar.active .bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #10b981;
+      animation: simpleFillUp 0.5s ease-out;
+    }
+
+    @keyframes simpleFillUp {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    .ai-instructions-panel {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .panel-content {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .instruction-icon {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rotating-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      border-top: 1px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 4s linear infinite;
+    }
+
+    .instruction-text {
+      color: #e2e8f0;
+      font-size: 13px;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .control-panel {
+      position: relative;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 20;
+    }
+
+    .control-panel-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .ai-control-btn {
+      position: relative;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #3b82f6;
+      border-radius: 20px;
+      color: #3b82f6;
+      font-weight: 500;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .ai-control-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .capture-button-container {
+      position: relative;
+      z-index: 10;
+    }
+
+    .ai-capture-btn {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ai-capture-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .ai-capture-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .energy-ring {
+      position: absolute;
+      border: 1px solid;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .energy-ring-1 {
+      width: 80px;
+      height: 80px;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .energy-ring-2 {
+      width: 65px;
+      height: 65px;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .energy-ring-3 {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    .capture-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      transform: translate(-50%, -50%);
+      background: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.5);
+    }
+
+    .core-inner {
+      color: white;
+      z-index: 2;
+    }
+
+    .capture-label {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #3b82f6;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .ai-mode-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-symbol {
+      width: 12px;
+      height: 12px;
+      background: #8b5cf6;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .ai-symbol::before,
+    .ai-symbol::after {
+      content: '';
+      position: absolute;
+      background: #10b981;
+      border-radius: 1px;
+    }
+
+    .ai-symbol::before {
+      width: 3px;
+      height: 3px;
+      top: 1px;
+      left: 1px;
+    }
+
+    .ai-symbol::after {
+      width: 3px;
+      height: 3px;
+      bottom: 1px;
+      right: 1px;
+    }
+
+    .mode-text {
+      color: #8b5cf6;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .ai-close-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4444;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .ai-close-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .ai-btn-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .control-panel {
+        padding: 0 16px;
+      }
+
+      .ai-capture-btn {
+        width: 70px;
+        height: 70px;
+      }
+
+      .energy-ring-1 {
+        width: 70px;
+        height: 70px;
+      }
+
+      .energy-ring-2 {
+        width: 55px;
+        height: 55px;
+      }
+
+      .energy-ring-3 {
+        width: 40px;
+        height: 40px;
+      }
+
+      .capture-core {
+        width: 32px;
+        height: 32px;
+      }
+
+      .camera-frame-container {
+        width: 95%;
+      }
+
+      .ai-instructions-panel {
+        bottom: 110px;
+      }
+    }
+
+    .ai-analysis-container {
+      position: relative;
+    }
+
+    .ai-analysis-container::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 120% 80% at 50% 50%,
+          transparent 0%,
+          transparent 35%,
+          rgba(25, 113, 229, 0.15) 50%,
+          rgba(26, 217, 199, 0.25) 65%,
+          rgba(73, 142, 234, 0.35) 75%,
+          rgba(29, 199, 128, 0.45) 85%,
+          rgba(21, 116, 242, 0.6) 95%,
+          rgba(25, 113, 229, 0.8) 100%);
+      z-index: -1;
+      animation: borderGlow 4s ease-in-out infinite alternate, shimmer 6s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotateGlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes borderGlow {
+      0% {
+        opacity: 0.6;
+        filter: brightness(1) blur(2px);
+      }
+
+      100% {
+        opacity: 0.9;
+        filter: brightness(1.3) blur(4px);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      25% {
+        transform: scale(1.02) rotate(1deg);
+      }
+
+      50% {
+        transform: scale(1.05) rotate(0deg);
+      }
+
+      75% {
+        transform: scale(1.02) rotate(-1deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes rotateBorder {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseEdge {
+      0% {
+        opacity: 0.7;
+        filter: brightness(1) saturate(1);
+      }
+
+      100% {
+        opacity: 1;
+        filter: brightness(1.4) saturate(1.5);
+      }
+    }
+  </style>
+</ng-container>

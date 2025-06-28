@@ -1,0 +1,230 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [headerContent]="headerContent">
+  <!-- توجهنا ونهجنا -->
+  <section class="w-full " data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-14 lg:py-20 relative">
+      <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
+        <div class="w-full xl:w-[70%] ">
+
+          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{ ourDirection[language] }}
+          </h2>
+          <app-content>
+
+            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
+              data-aos-duration="500" data-aos-easing="ease-in-out">
+              {{ ourDirectionArticle[language] }}
+            </p>
+          </app-content>
+
+          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{ ourApproach[language] }}
+          </h2>
+          <app-content>
+
+            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
+              data-aos-duration="500" data-aos-easing="ease-in-out">
+              {{ ourApproachArticle[language] }}
+            </p>
+          </app-content>
+
+        </div>
+        <div class="relative w-full xl:w-[40%]  xl:h-[450px] overflow-hidden rounded-xl" data-aos="fade-up"
+          data-aos-duration="500" data-aos-easing="ease-in-out">
+          <img src="/assets/images/sustainability/img1.webp" class="object-cover object-center w-full h-full"
+            alt="sustainability" srcset="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- الشفافية -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300">
+      <div class="flex w-full flex-col gap-y-10 xl:flex-row items-center gap-x-10">
+        <div class="relative w-full xl:w-[40%]  xl:h-[450px] overflow-hidden rounded-xl" data-aos="fade-up"
+          data-aos-duration="500" data-aos-easing="ease-in-out">
+          <img src="/assets/images/sustainability/شفافية.jpg" class="object-cover object-center w-full h-full"
+            alt="transparency" srcset="" />
+        </div>
+
+        <div class="w-full xl:w-[70%] ">
+
+          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{ transparency[language] }}
+          </h2>
+          <app-content>
+
+            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
+              data-aos-duration="500" data-aos-easing="ease-in-out">
+              {{ transparencyArticle[language] }}
+            </p>
+          </app-content>
+
+        </div>
+
+
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- الاستادمة في الهيئة -->
+  <section class="w-full">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300">
+      <div class="flex flex-col xl:flex-row items-center gap-x-5">
+
+        <div class="w-full xl:w-[65%] ">
+
+          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+            {{ authoritySustainability[language] }}
+          </h2>
+          <app-content>
+
+            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
+              data-aos-duration="500" data-aos-easing="ease-in-out">
+              {{ authoritySustainabilityArticle[language] }}
+            </p>
+          </app-content>
+
+        </div>
+
+
+        <div
+          class="w-full xl:w-[35%] p-3 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
+
+          <!-- icon -->
+          <div class="w-12 p-3 mb-6 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+            <img class="w-full h-full" src="../../assets/images/dga-icons/telephone.svg" alt=" icon">
+          </div>
+
+
+
+
+          <!-- content -->
+          <div class="text-[var(--dga-black-text-color)]  " [ngClass]="language === 'ar' ? 'text-justify' : ''">
+            <h4 class="text-md font-bold"> {{ communicationChannels[language] }}
+            </h4>
+          </div>
+
+          <!-- desc -->
+          <div>
+            <p class="text-sm " [ngClass]="language === 'ar' ? 'text-justify' : ''">
+              {{ contactMsg[language] }}
+            </p>
+          </div>
+
+          <div class="w-full flex flex-wrap gap-y-4 gap-x-10 text-[var(--dga-green-text-color)]">
+            <div class="flex gap-2 items-center">
+              <img src="../../assets/images/dga-icons/mail.svg" alt="mail" srcset="" />
+              <a href="mailto:Sustainability@SWA.gov.sa" class="font-normal text-base link-DGA">{{
+                "Sustainability@SWA.gov.sa"
+                }}</a>
+            </div>
+            <div class="flex gap-2 items-center">
+              <img src="../../assets/images/dga-icons/phone.svg" alt="phone" srcset="" /><a href="tel:011-4631111"
+                class="font-normal text-base link-DGA">011-4631111</a>
+            </div>
+          </div>
+
+
+        </div>
+        <!-- <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+          class="border rounded-xl bg-white border-[var(--dga-border-color)] flex flex-col items-center px-6 py-10 gap-y-6  mx-auto ">
+          <p class="text-[20px] md:text-[25px] lg:text-[32px] font-medium text-[#1971E5]">
+            {{ communicationChannels[language] }}
+          </p>
+          <p class="text-lg font-normal text-[#535353]">
+            {{ contactMsg[language] }}
+          </p>
+          <div class="flex {{
+              language == 'en' ? 'flex-row' : 'flex-row-reverse'
+            }} flex-wrap gap-x-1">
+            <div class="flex {{
+                language == 'en' ? 'flex-row' : 'flex-row-reverse'
+              }} gap-x-1">
+              <img src="/assets/images/sustainability/email.svg" alt="" srcset="" />
+              <span class="font-normal text-lg text-[#8E8E8E]">{{
+                "Sustainability@swcc.gov.sa"
+                }}</span>
+            </div>
+            <div class="flex {{
+                language == 'en' ? 'flex-row' : 'flex-row-reverse'
+              }} gap-x-1">
+              <img src="/assets/images/sustainability/phone.svg" alt="" srcset="" /><span
+                class="font-normal text-lg text-[#8E8E8E]">011-4631111</span>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- some topics -->
+
+
+  <section class="w-full">
+    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300">
+      <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+        {{ cardtitle[language] }}
+      </h2>
+
+
+
+      <div class="grid grid-cols-1 overflow-x-hidden  gap-6">
+        <ng-container *ngFor="let card of cardsData; let i = index">
+          <div [attr.data-aos]="language == 'ar' ? 'fade-left' : 'fade-right'" [attr.data-aos-delay]="i * 100"
+            [attr.data-aos-duration]="800" [attr.data-aos-easing]="'ease-in-out'"
+            class="flex flex-col lg:flex-row-reverse justify-between items-center lg:items-start gap-6 p-4">
+
+            <!-- Content Side -->
+            <div class="flex-1 w-full">
+              <!-- Title with Number -->
+              <div class="flex items-center gap-2 mb-4">
+                <h2 class="text-lg sm:text-xl font-bold border-[var(--dga-black-text-color)] border-s-[6px] ps-4">
+                  {{i + 1}}. {{ card.title[language] }}
+                </h2>
+              </div>
+
+              <!-- List Items -->
+              <ul class="space-y-2">
+                <li *ngFor="let item of card.list" class="flex items-center gap-3 text-sm text-gray-600">
+                  <div class="flex-shrink-0 w-1.5 h-1.5 bg-[var(--dga-black-btn-color)] rounded-full"></div>
+                  <span>{{ item[language] }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Image Side -->
+            <div
+              class="w-full sm:w-[300px] h-[200px] flex-shrink-0 overflow-hidden rounded-lg order-first lg:order-last">
+              <img [src]="card.img" [alt]="card.title[language]" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+
+
+
+
+
+
+    </div>
+  </section>
+
+
+
+</app-dga-page-container>

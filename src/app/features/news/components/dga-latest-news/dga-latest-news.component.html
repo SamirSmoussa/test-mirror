@@ -1,0 +1,39 @@
+<div class="self-stretch" style="position: relative" id="home_news">
+  <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="30" pagination="true"
+    autoplay-delay="4000" loadPrevNext="true" autoplay-disable-on-interaction="false" pagination-clickable="true"
+    [navigation]="false" [breakpoints]="{
+      '600': { slidesPerView: 1, spaceBetween: 0},
+      '768': { slidesPerView: 2, spaceBetween: 20, speed: 500},
+      '1025': { slidesPerView: 3, spaceBetween: 20, speed: 2000}
+    }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
+
+    <swiper-slide *ngFor="let item of news" class="h-full mb-16">
+      <div class="h-full">
+        <app-dga-news-card [news]="item" class="h-full block"></app-dga-news-card>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <!-- <div class=" w-full flex justify-between items-center">
+
+    <div class="flex gap-4">
+      <button (click)="goPrev()" class=" z-10  text-black p-4 w-10 h-10 flex justify-center items-center  rounded-full"
+        [ngClass]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+
+        <i [class]="en == 'en' ? 'fa-solid fa-arrow-left' : 'fa-solid fa-arrow-right'"></i>
+      </button>
+      <button (click)="goNext()" class=" z-10  text-black p-4 w-10 h-10 flex justify-center items-center  rounded-full"
+        [ngClass]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+
+        <i [class]="en == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"></i>
+      </button>
+    </div>
+
+
+    <div>
+      <div class="pagination"></div>
+
+    </div>
+
+  </div> -->
+</div>

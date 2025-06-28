@@ -1,0 +1,136 @@
+<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+
+<div class="bg-[#F7FDF9] ">
+  <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 pt-8 pb-8 md:pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <div *ngIf="showLogo" class="w-full lg:col-span-8 ">
+        <app-skeleton [row]="[1]"></app-skeleton>
+      </div>
+
+      <div *ngIf="!showLogo" class="w-full lg:col-span-8 ">
+        <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+          [language]="language" [pageName]="pageName">
+        </app-dga-breadcrumb>
+        <div class="flex  w-full gap-y-4 justify-between flex-wrap my-7 ">
+          <h2 class="dga-text-30  text-wrap   ">
+            {{language === 'en' ? pageName.en : pageName.ar}}
+          </h2>
+
+
+          <a routerLink="sawqi">
+            <app-dga-button [type]="'submit'" [title]=" language === 'ar' ? 'طلب الخدمة' : 'Request Service' "
+              [color]="'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+          </a>
+
+        </div>
+        <p class="--dga-black-text-color dga-text-title-desc">
+          {{language == 'ar' ? serviceData.serviceDescriptionAr : serviceData.serviceDescription}}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Result Section -->
+
+
+
+
+
+<div class="grid grid-cols-1 lg:grid-cols-12 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20  gap-8 relative ">
+
+
+  <div *ngIf="showLogo" class="lg:col-span-8">
+    <app-skeleton></app-skeleton>
+  </div>
+
+  <!-- right Column: -->
+  <div *ngIf="!showLogo" class="lg:col-span-8">
+
+
+    <div class="max-w-5xl overflow-x-auto mx-auto py-1 ">
+
+
+      <div
+        class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+        <!-- Loop through tabs -->
+
+
+        <button *ngFor="let tab of tabs; let i = index" (click)="changeTab(i)"
+          class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+          [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
+          {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+          <span
+            [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+            class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
+        </button>
+      </div>
+
+
+    </div>
+
+
+    <!-- required -->
+    <div class="text-justify" *ngIf="currentTab == 0">
+      <p class="mt-4 text-[16px]">
+        {{language == 'ar' ? 'هنالك طريقتين لاستخدام هذا الخدمة اختر الطريقة المناسبة' : 'There are two ways to use this
+        service select the appropriate method'}}
+      </p>
+
+      <!-- Method 1: Manual Data Entry -->
+      <p class="mt-4 text-[16px] font-bold text-[--dga-green-text-color]">
+        {{language == 'ar' ? 'الطريقة الأولى: إدخال البيانات يدويًا' : 'Method 1: Manual Data Entry'}}
+      </p>
+      <ol class="my-4 list-decimal ps-2 list-inside">
+        <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]" *ngFor="let item of steps">
+          {{language === 'ar' ? item.ar : item.en}}
+        </li>
+      </ol>
+
+      <hr>
+
+      <!-- Method 2: Excel File Upload -->
+      <p class="mt-4 text-[16px] font-bold text-[--dga-green-text-color]">
+        {{language == 'ar' ? 'الطريقة الثانية: رفع ملف اكسل' : 'Method 2: Excel File Upload'}}
+      </p>
+      <ol class="mt-4 list-decimal ps-2 list-inside">
+        <li class="text-[#2F2B3D] mt-4 text-[16px] text-[--dga-green-text-color]"
+          *ngFor="let item of steps2 ; let i = index">
+          {{language === 'ar' ? item.ar : item.en}}
+          <span (click)="downLoadExcel()" *ngIf="i == 1"
+            class="text-[var(--dga-green-text-color)] text-[14px] active:text-[var(--dga-green-text-color-darker)] cursor-pointer font-normal mt-1 hover:underline">
+            {{language === 'ar' ? '( تحميل الملف )' : '( Download File )'}}
+          </span>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- left Column: Information Section -->
+  <div *ngIf="!showLogo" class="lg:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg relative"
+    [ngClass]="language == 'ar' ? 'lg:-top-[200px]' : 'lg:-top-[235px]'">
+
+    <app-service-box-detail [service]="serviceData"></app-service-box-detail>
+
+  </div>
+
+
+</div>
+
+
+
+<div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out"
+  class="max-w-[1500px] px-4 sm:px-6 lg:px-20 mx-auto py-6">
+  <app-dga-suggestions></app-dga-suggestions>
+</div>

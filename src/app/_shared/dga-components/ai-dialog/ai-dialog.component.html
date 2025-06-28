@@ -9,15 +9,53 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     <!-- Header -->
     <div class="flex justify-between items-center p-4 border-b border-gray-200">
       <div class="flex items-center text-primary font-Text-M-Medium">
-        <span class="text-Robin_Egg_Blue-Normal mr-2">✨</span> Nahla
+        <span class="text-[#1b8354] mr-2">✨</span>{{ en == "ar" ? 'نهلة' : 'Nahla'}}
         <span class="mx-2 text-gray-400">|</span>
-        <span class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px]">      {{ 
+
+        <div class="flex items-center">
+        <a *ngIf="currentReport?.fileUrl" 
+        [href]="currentReport.fileUrl" 
+        target="_blank" 
+        class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px] text-primary hover:text-[#1b8354]">      
+       {{ 
+         currentReport?.description 
+           ? (currentReport.description.length > 240 
+               ? currentReport.description.substring(0, 240) + '...'
+               : currentReport.description) 
+           : '' 
+       }}
+     </a>
+     <span *ngIf="!currentReport?.fileUrl" 
+           class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px]">      
+       {{ 
+         currentReport?.description 
+           ? (currentReport.description.length > 240 
+               ? currentReport.description.substring(0, 240) + '...'
+               : currentReport.description) 
+           : '' 
+       }}
+     </span>
+        <!-- <span class="truncate max-w-[200px] xs:max-w-[300px] sm:max-w-[350px] md:max-w-[400px] lg:max-w-[600px]">      {{ 
           currentReport?.description 
             ? (currentReport.description.length > 240 
                 ? currentReport.description.substring(0, 240) + '...'
                 : currentReport.description) 
             : '' 
-        }}</span>
+        }}</span> -->
+        <a *ngIf="currentReport?.fileUrl" [href]="currentReport.fileUrl" 
+        target="_blank" 
+        [ngClass]="{'ml-2': en != 'ar', 'mr-2': en == 'ar'}"
+        class="flex items-center justify-center text-[#1b8354] hover:text-white hover:bg-[#1b8354] border border-[#1b8354] rounded-lg px-2 py-1 transition-colors text-sm"
+        title="{{ en == 'ar' ? 'فتح التقرير في علامة تبويب جديدة' : 'Open report in new tab' }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [ngClass]="{'mr-1': en != 'ar', 'ml-1': en == 'ar', 'order-first': en != 'ar', 'order-last': en == 'ar'}">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        {{ en ==  "ar" ? 'فتح التقرير' : 'View Report' }}
+      </a>
+    </div>
+
       </div>
       <button (click)="closeDialog()"
         class="text-2xl text-gray-500 hover:bg-gray-100 w-8 h-8 flex items-center justify-center rounded-full">
@@ -26,7 +64,7 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     </div>
     
     <!-- Content -->
-    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow min-h-[400px]">
+    <div #chatContainer class="flex flex-col p-6 overflow-y-auto flex-grow min-h-[400px] max-h-[400px]">
       <!-- Initial State (only show when no chat messages) -->
       <div *ngIf="userChat.user.length === 0" class="flex flex-col items-center h-full justify-center">
         <!-- Green Orb -->
@@ -40,7 +78,7 @@ class="fixed inset-0 z-50 flex items-center justify-center"
         </div>
         <!-- Question Text -->
         <div class="text-center text-gray-500 text-desktop-Subtitle2 mb-10">
-          What do you want to know<br> about the Report?
+          {{ en == "ar" ? 'ماذا تريد أن تعرف عن التقرير؟' : 'What do you want to know about the Report?'}}
         </div>
       </div>
 
@@ -48,15 +86,15 @@ class="fixed inset-0 z-50 flex items-center justify-center"
       <div *ngIf="userChat.user.length > 0" class="w-full space-y-4 mb-4">
         <ng-container *ngFor="let message of userChat.user; let i = index">
           <!-- User Message -->
-          <div class="flex justify-end mb-3">
-            <div class="bg-Robin_Egg_Blue-Normal text-white max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
+          <div class="flex justify-end rtl:justify-start mb-3">
+            <div class="bg-[#1b8354] text-white max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
               <p>{{ message }}</p>
             </div>
           </div>
           
           <!-- Model Response (if available) -->
-          <div *ngIf="userChat.model[i]" class="flex justify-start mb-3">
-            <div class="bg-gray-100 text-gray-800 max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
+          <div *ngIf="userChat.model[i]" class="flex justify-start mb-3 rtl:justify-end">
+            <div class="bg-[rgb(240,240,243)] text-[rgb(97, 100, 108)] max-w-[75%] rounded-lg px-4 py-3 text-Text-M-Reqular">
               <p [innerHTML]="formatMessageText(userChat.model[i])"></p>
             </div>
           </div>
@@ -68,26 +106,28 @@ class="fixed inset-0 z-50 flex items-center justify-center"
     <div class="w-full mt-auto">
       <div class="relative p-4">
         <input type="text"
-          placeholder="Ask me anything..."
+          [placeholder]="en == 'ar' ? 'أي شيء تريد سؤالي عنه؟' : 'Ask me anything...?'"
           [(ngModel)]="userPrompt"
           (keyup.enter)="sendApiRequest()"
-          class="w-full p-3 border border-gray-300 rounded-lg text-Text-M-Reqular focus:ring-1 focus:ring-Bright_Navy_Blue-Normal focus:border-Bright_Navy_Blue-Normal">
+          class="w-full p-3 border border-gray-300 rounded-lg text-Text-M-Reqular focus:ring-1 focus:ring-[#1b8354] focus:border-[#1b8354]">
         <!-- Loading indicator (shows only when isLoading is true) -->
-        <div *ngIf="isLoading" class="absolute right-12 top-1/2 transform -translate-y-1/2">
-          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-Robin_Egg_Blue-Normal"></div>
+        <div *ngIf="isLoading" 
+        [ngClass]="{'right-12': en != 'ar', 'left-12': en == 'ar'}" 
+        class="absolute top-1/2 transform -translate-y-1/2">
+          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-[#1b8354]"></div>
         </div>
       </div>
     </div>
     
     <!-- Footer -->
     <div class="w-full flex justify-between items-center px-6 pb-4">
-      <div class="flex items-center text-Robin_Egg_Blue-Normal text-Text-S-Medium">
+      <div class="flex items-center text-[#1b8354]">
         <span class="mr-2">✦</span>
       </div>
       <button
         [disabled]="isLoading"
         (click)="sendApiRequest()"
-        class="text-gray-300 hover:text-Robin_Egg_Blue-Normal cursor-pointer"
+        class="text-gray-300 hover:text-[#1b8354] cursor-pointer"
         [ngClass]="{'opacity-50': isLoading}">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>

@@ -1,0 +1,70 @@
+<!--Loading-->
+<!-- <div *ngIf="showLogo" [@fadeAnimation]
+  class="fixed inset-0 bg-black bg-opacity-50 z-50 lg:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+<!-- Header Section -->
+
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
+  [isBodyOverlapped]="true" [buttonContent]="buttonContent" [link]="'https://e-services.swa.gov.sa/ar/auth/login'">
+
+  <!-- Search -->
+  <div class="w-full mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4">
+    <!-- Request Type Section -->
+    <div class="w-full md:flex-1 overflow-x-auto no-scrollbar">
+      <app-dga-toggle-button-group [options]="menuTab" [(selectedValue)]="selctedType"
+        (click)="filterServiceData(selctedType)">
+      </app-dga-toggle-button-group>
+    </div>
+
+    <!-- Search Input Section -->
+    <form class="w-full md:w-[320px] lg:w-[350px]" [formGroup]="form">
+      <app-search-input [placeholder]="language == 'en' ? 'Search for data' : 'بحث عن الخدمات'"
+        [formControl]="$any(form.get('search'))" (input)="onSearch($event)" (click)="onSearch($event)">
+      </app-search-input>
+    </form>
+  </div>
+
+  <hr class="w-full mx-auto my-4">
+
+
+  <!-- cards -->
+  <div class="">
+
+    <!-- Skeletons during loading with smooth fade-up -->
+    <div *ngIf="showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+      <app-skeleton-card *ngFor="let item of [1, 2, 3, 4, 5]; let i = index" data-aos="fade-up" data-aos-once="true"
+        data-aos-offset="30" data-aos-anchor-placement="top-bottom" [attr.data-aos-delay]="i * 100"
+        data-aos-duration="600" data-aos-easing="ease-in-out">
+      </app-skeleton-card>
+    </div>
+
+    <!-- Real Service Cards with smooth fade-up -->
+    <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-[--title] mt-4">
+      <ng-container *ngFor="let service of filterdService; let i = index">
+
+        <!-- Regular Service Card -->
+        <app-dga-card-service
+          *ngIf="!(service.id == '250' && isProduction) && (service.isAi == undefined || service.isAi == null)"
+          [data]="service" [icon]="true" [desc]="true" data-aos="fade-up" data-aos-once="true"
+          [attr.data-aos-delay]="i * 100" data-aos-duration="500" data-aos-easing="ease-in-out">
+        </app-dga-card-service>
+
+        <!-- AI Service Card -->
+        <app-dga-card-ai-service *ngIf="service.isAi == true && isStaging" [data]="service" [icon]="true" [desc]="true"
+          data-aos="fade-up" data-aos-once="true" [attr.data-aos-delay]="i * 100" data-aos-duration="500"
+          data-aos-easing="ease-in-out">
+        </app-dga-card-ai-service>
+
+      </ng-container>
+    </div>
+
+  </div>
+
+
+
+</app-dga-page-container>

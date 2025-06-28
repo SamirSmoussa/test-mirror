@@ -1,0 +1,81 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+<app-dga-page-container [isBodyOverlapped]="isBodyOverlapped" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [language]="language">
+
+
+  <form [formGroup]="publicDataForm" (ngSubmit)="submit()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+    <!-- Applicant Name -->
+    <app-text-input-modern-2 formControlName="applicantName" [label]="en === 'en' ? 'Applicant Name' : 'اسم مقدم الطلب'"
+      [placeholder]="en === 'en' ? 'Enter full name' : 'ادخل الاسم الثلاثي'" [isRequired]="true" [minLength]="3"
+      [maxLength]="100" [customErrorMsg]="en === 'en'
+          ? 'Name must be between 3 and 100 characters'
+          : 'يجب أن يكون الاسم بين 3 و 100 حرف'">
+    </app-text-input-modern-2>
+
+    <!-- Identity Number -->
+    <app-text-input-modern-2 formControlName="identityNumber"
+      [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+      [placeholder]="en == 'en' ? '109*******' : '109*******'" type="numeric" [exactLength]="10" [isNumericOnly]="true"
+      [isRequired]="true" [customErrorMsg]="
+      en === 'en'
+        ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+        : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'
+    " [startsWith]="['1', '2']">
+    </app-text-input-modern-2>
+
+    <!-- Mobile Number -->
+    <app-text-input-modern-2 formControlName="mobileNumber" [label]="en == 'en' ? 'Mobile Number' : 'رقم الجوال'"
+      [placeholder]="en == 'en' ? '05********' : '05********'" type="numeric" [startsWith]="'05'" [exactLength]="10"
+      [isRequired]="true" [customErrorMsg]="
+            en === 'en'
+              ? 'Please enter a valid 10-digit mobile number starting with 05'
+              : 'يرجى إدخال رقم جوال صحيح مكون من 10 أرقام يبدأ بـ 05'
+          " [isNumericOnly]="true">
+    </app-text-input-modern-2>
+
+    <!-- Email -->
+    <app-text-input-modern-2 [type]="'email'" formControlName="email"
+      [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" [placeholder]="
+            en == 'en' ? 'example@swa.gov.sa' : 'example@swa.gov.sa'
+          " [isRequired]="true" [maxLength]="150" [customErrorMsg]="
+            en === 'en'
+              ? 'Please enter a valid email address (max 150 characters)'
+              : 'يرجى إدخال بريد إلكتروني صحيح (الحد الأقصى 150 حرف)'
+          ">
+    </app-text-input-modern-2>
+
+    <!-- Data Description -->
+    <app-text-input-modern-2 formControlName="dataDescription"
+      [label]="en === 'en' ? 'Data Description' : 'وصف البيانات المطلوبة'"
+      [placeholder]="en === 'en' ? 'Describe the data needed...' : 'اكتب وصف البيانات هنا...'" [isRequired]="true"
+      [minLength]="10" [maxLength]="1000" [type]="'textarea'" [customErrorMsg]="en === 'en'
+          ? 'Description must be 10 to 1000 characters'
+          : 'الوصف يجب أن يكون بين 10 و 1000 حرف'">
+    </app-text-input-modern-2>
+
+    <!-- Request Purpose -->
+    <app-text-input-modern-2 formControlName="requestPurpose"
+      [label]="en === 'en' ? 'Purpose of the Request' : 'ما الغرض من طلب البيانات وأين سيتم استخدامها؟'" [placeholder]="en === 'en'
+          ? 'Explain how and where the data will be used...'
+          : 'اكتب الغرض من طلب البيانات هنا...'" [isRequired]="true" [minLength]="10" [maxLength]="500"
+      [type]="'textarea'" [customErrorMsg]="en === 'en'
+          ? 'Purpose must be 10 to 500 characters'
+          : 'الغرض يجب أن يكون بين 10 و 500 حرف'">
+    </app-text-input-modern-2>
+
+
+    <div class="flex flex-row items-stretch sm:items-center gap-4 mt-6">
+
+
+      <button type="submit" [disabled]="publicDataForm.invalid || isSending" class="text-white bg-[var(--dga-green-text-color)] px-4 py-2 rounded-md font-medium hover:opacity-90 transition
+               disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed">
+        {{ en === 'en' ? 'Send Request' : 'إرسال الطلب' }}
+      </button>
+
+    </div>
+
+  </form>
+</app-dga-page-container>

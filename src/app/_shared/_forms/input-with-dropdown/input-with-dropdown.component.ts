@@ -35,8 +35,9 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
   @Input() minValue: number | null = null;
   @Input() maxValue: number | null = null;
   @Input() defaultDropdownValue: string | number | null = null;
-  @Input() inputType: 'text' | 'tel' = 'tel';
+  @Input() inputType: 'text' | 'tel' | 'float' = 'tel';
   @Input() dynamicMaxValue: boolean = false;
+  @Input() decimalPlaces: number = 2; // Number of decimal places for float
 
   inputForm: FormGroup;
   isDisabled: boolean = false;
@@ -51,6 +52,15 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
       value: ['', Validators.required],
       dropdown: ['', Validators.required]
     });
+  }
+
+  getInputMode(): string {
+    if (this.inputType === 'float') {
+      return 'decimal'; // Shows numeric keyboard with decimal point on mobile
+    } else if (this.inputType === 'tel') {
+      return 'numeric'; // Shows numeric keyboard without decimal point
+    }
+    return 'text'; // Default input mode for text
   }
 
   ngOnInit() {
@@ -168,7 +178,6 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
   }
 
   // Get error message
-  // Update your existing errorMessage getter
   get errorMessage(): string {
     const valueControl = this.inputForm.get('value');
 
@@ -204,17 +213,44 @@ export class InputWithDropdownComponent implements OnInit, ControlValueAccessor 
     let value = convertToEnglishNumbers(input.value);
 
     if (this.inputType === 'tel') {
-      value = value.replace(/[^\d.]/g, ''); // Keep digits and commas
+      // For integer numbers only
+      value = value.replace(/[^\d]/g, ''); // Keep only digits
+    } else if (this.inputType === 'float') {
+      // For float numbers
+      // First remove any non-digit and non-decimal point characters
+      value = value.replace(/[^\d.]/g, '');
 
-      // Ensure proper comma formatting (only one comma allowed)
+      // Ensure proper decimal point formatting (only one decimal point allowed)
       const parts = value.split('.');
       if (parts.length > 2) {
-        // Keep only the first comma
+        // Keep only the first decimal point
         value = parts[0] + '.' + parts.slice(1).join('');
       }
-    } this.inputForm.get('value')?.setValue(value, { emitEvent: true });
 
-    console.log(value)
+      // If a decimal point exists, limit decimal places
+      if (parts.length === 2 && this.decimalPlaces > 0) {
+        // Limit decimal places to the specified number
+        if (parts[1].length > this.decimalPlaces) {
+          parts[1] = parts[1].substring(0, this.decimalPlaces);
+          value = parts[0] + '.' + parts[1];
+        }
+      }
 
+      // Convert to actual float value if needed
+      if (value !== '' && value !== '.') {
+        const floatValue = parseFloat(value);
+        // If the parsed value is NaN, reset the value
+        if (isNaN(floatValue)) {
+          value = '';
+        }
+      }
+
+      // Handle edge case where user enters just a decimal point
+      if (value === '.') {
+        value = '0.';
+      }
+    }
+
+    this.inputForm.get('value')?.setValue(value, { emitEvent: true });
   }
 }

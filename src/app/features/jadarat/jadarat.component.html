@@ -1,0 +1,66 @@
+<app-dga-page-container
+  [language]="language"
+  [isBodyOverlapped]="true"
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [headerContent]="description"
+>
+  <section>
+    <div class="w-full">
+      <section class="w-full">
+        <div
+          class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10"
+          data-aos="fade-up"
+          data-aos-duration="300"
+        >
+          <div
+            class="flex w-full flex-col lg:flex-row gap-y-10 items-center gap-x-10"
+          >
+            <div
+              class="relative w-full overflow-hidden rounded-xl"
+              data-aos="fade-up"
+              data-aos-duration="500"
+              data-aos-easing="ease-in-out"
+            >
+              <img
+                src="/assets/images/JADARAT_OfficialLogo.svg"
+                class="object-cover object-center w-full h-full lg: scale-75"
+                alt="transparency"
+                srcset=""
+              />
+            </div>
+            <div class="w-full">
+              <h2
+                data-aos="fade-up"
+                data-aos-duration="500"
+                data-aos-easing="ease-in-out"
+                class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]"
+              >
+                {{ transparency[language] }}
+              </h2>
+              <app-content>
+                <p
+                  class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7"
+                  data-aos="fade-up"
+                  data-aos-duration="500"
+                  data-aos-easing="ease-in-out"
+                >
+                  {{ transparencyArticle[language] }}
+                  <a
+                    href="https://jadarat.sa/Jadarat/"
+                    class="text-[var(--dga-green-text-color)] hover:underline font-semibold"
+                    >{{
+                      language == "en"
+                        ? "Unified National Employment Platform (Jadarat)"
+                        : "المنصة الوطنية الموحدة للتوظيف (جدارات)"
+                    }}</a
+                  >.
+                </p>
+              </app-content>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</app-dga-page-container>

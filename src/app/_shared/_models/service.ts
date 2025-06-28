@@ -34,4 +34,11 @@ export interface Service {
       policyAr: string;
     }
   ];
+  steps: [
+    {
+      id: number;
+      descriptionEn: string;
+      descriptionAr: string;
+    }
+  ];
 }

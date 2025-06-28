@@ -19,8 +19,8 @@ Ensure you have the following installed before running the project:
 ### 1. Clone the Repository
 
 ```bash
- git clone <repository-url>
- cd <project-folder>
+git clone <repository-url>
+cd <project-folder>
 ```
 
 ### 2. Install Dependencies
@@ -63,6 +63,99 @@ node proxy-server.mjs
 ```
 
 The website will be accessible at `localhost:4200`.
+
+---
+
+## Design Pattern & Development Guidelines
+
+### Architecture Overview
+
+This project follows a **Feature-Based Directory Structure** in Angular 18, organizing code around business features rather than technical types.
+
+### Core Design Patterns
+
+1. **Component Pattern**
+
+   - Use small, focused components with single responsibilities
+   - Implement smart (container) and presentational (dumb) components
+   - Container components manage state and data fetching
+   - Presentational components focus purely on UI rendering
+
+2. **Observable Pattern**
+
+   - Utilize RxJS Observables for reactive state management
+   - Implement the async pipe in templates to handle subscriptions
+   - Use behavior subjects for state that changes over time
+
+3. **Dependency Injection**
+
+   - Leverage Angular's DI system for loose coupling
+   - Provide services at the appropriate level (root, feature, component)
+   - Use interface segregation principle when designing service APIs
+
+4. **Repository Pattern**
+
+   - Abstract data access behind repository services
+   - Each data entity type should have its own repository
+   - Repositories handle API calls, caching, and data transformation
+
+5. **Strategy Pattern**
+   - Use for interchangeable algorithms or behaviors
+   - Implement for features with multiple implementation options
+
+### Directory Structure
+
+```
+src/
+├── app/
+│   ├── _shared/                  # Reusable components across features
+│   │   ├── components/
+│   │   ├── directives/
+│   │   ├── pipes/
+│   │   └── services/
+│   │
+│   ├── core/                     # Application-wide singleton services
+│   │   ├── guards/
+│   │   ├── interceptors/
+│   │   └── services/
+│   │
+│   ├── features/                 # Main feature modules
+│   │   ├── news/                 # News feature
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   └── routes.ts
+│   │   │
+│   │   ├── static-pages/         # Static content pages
+│   │   │   ├── components/
+│   │   │   └── routes.ts
+│   │   │
+│   │   └── ... other features
+│   │
+│   ├── app.routes.ts             # Main routes configuration
+│   ├── app.config.ts             # App configuration
+│   └── app.component.ts          # Root component
+```
+
+### Feature Development Guidelines
+
+1. **Create a feature folder** for each distinct functionality
+2. **Structure components** within feature folders
+3. **Keep feature-specific code** within its feature folder
+4. **Use proper routing** with feature-specific route files
+5. **Implement lazy loading** for performance optimization
+6. **Simple static pages** should be placed in `features/static-pages/`
+
+### Routing Best Practices
+
+- Create a dedicated `routes.ts` file for each feature
+- Use lazy loading in the main app.routes.ts file:
+  ```typescript
+  {
+    path: 'feature-name',
+    loadChildren: () => import('./features/feature-name/routes')
+      .then(m => m.FEATURE_NAME_ROUTES)
+  }
+  ```
 
 ---
 
@@ -137,4 +230,3 @@ If you've found any new issue, please raise a new **Issue** under the **Issues**
 ---
 
 **For further support, contact the ATIT team.**
-

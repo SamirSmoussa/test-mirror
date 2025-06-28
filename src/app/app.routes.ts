@@ -1,206 +1,706 @@
-// root routing module angular 18
-
+// app.routes.ts - Direct lazy loading without creating new files
 import { Routes } from '@angular/router';
-import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { DgaHomeComponent } from './dga-home/dga-home.component';
-import { DgaSingleNewsComponent } from './dga-single-news/dga-single-news.component';
-import { DgaAllNewsComponent } from './dga-all-news/dga-all-news.component';
-import { DgaServicesComponent } from './dga-services/dga-services.component';
-import { DgaServiceDetailComponent } from './dga-services/dga-service-detail/dga-service-detail.component';
-import { DgaAboutUsComponent } from './dga-about-us/dga-about-us.component';
-import { DgaLocalContentComponent } from './dga-local-content/dga-local-content.component';
-import { DgaRegulationsRulesComponent } from './dga-regulations-rules/dga-regulations-rules.component';
-import { DgaVisitComponent } from './dga-services/dga-visit-president/dga-visit-president.component';
-import { DgaComplaintComponent } from './services/dga-complaint/dga-complaint.component';
-import { DgaBoardOfDirectorsComponent } from './dga-board-of-directors/dga-board-of-directors.component';
-import { DgaSiteMapComponent } from './dga-site-map/dga-site-map.component';
-import { DgaFAQComponent } from './dga-faq/dga-faq.component';
-import { DgaOrganizationStructureComponent } from './dga-organization-structure/dga-organization-structure.component';
-import { DgaSustainabilityComponent } from './dga-sustainability/dga-sustainability.component';
-import { DgaCommunityPageComponent } from './dga-community-page/dga-community-page.component';
-import { DgaReportsComponent } from './dga-reports/dga-reports.component';
-import { DgaVisionComponent } from './dga-vision/dga-vision.component';
-import { DgaRelatedSectorsComponent } from './dga-related-sectors/dga-related-sectors.component';
-import { DgaNationalWaterStrategyComponent } from './dga-national-water-strategy/dga-national-water-strategy.component';
-import { DgaOpenDataComponent } from './dga-open-data/dga-open-data.component';
-import { DgaPoliciesComponent } from './dga-policies/dga-policies.component';
-import { DgaWaterAuthorityStrategyComponent } from './dga-water-authority-strategy/dga-water-authority-strategy.component';
-import { CommunicationChannelsComponent } from './communication-channels/communication-channels.component';
-import { DgaWaterSectorGovernanceComponent } from './dga-water-sector-governance/dga-water-sector-governance.component';
-import { DgaWatiiraLayoutComponent } from './dga-watiira-layout/dga-watiira-layout.component';
-import { DgaWatiiraComponent } from './dga-watiira/dga-watiira.component';
-import { DgaLaborateiesWatiiraComponent } from './dga-laborateies-watiira/dga-laborateies-watiira.component';
-import { DgaPatentsComponent } from './dga-patents/dga-patents.component';
-import { DgaResearchAreasComponent } from './dga-research-areas/dga-research-areas.component';
-import { DgaPilotPlantComponent } from './dga-pilot-plant/dga-pilot-plant.component';
-import { DgaRequestVisitComponent } from './dga-request-visit/dga-request-visit.component';
-// import { DgaEscalateComplaintsComponent } from './dga-escalate-complaints/dga-escalate-complaints.component';
-import { DgaBillCalculatorComponent } from './dga-bill-calculator/dga-bill-calculator.component';
-import { DgaOpenDataRequestComponent } from './dga-open-data-request/dga-open-data-request.component';
-import { DgaEventPageComponent } from './dga-event-page/dga-event-page.component';
-import { DgaEventFormComponent } from './dga-event-page/dga-event-form/dga-event-form.component';
-import { SearchResultsComponent } from './search-results/search-results.component';
-import { TamkeenComponent } from './tamkeen/tamkeen.component';
-import { DgaAllNewsWithoutPaginationComponent } from './dga-all-news-without-pagination/dga-all-news-without-pagination.component';
-import { ComponentsListComponent } from './components-list/components-list.component';
-import { LicensedEntitiesComponent } from './licensed-entities/licensed-entities.component';
-import { LicenseRequestFormComponent } from './licenses/license-request-form/license-request-form.component';
-import { CitizensViolationReportsComponent } from './services/citizens-violation-reports/citizens-violation-reports.component';
-import { DgaTransactionInqueryFormComponent } from './dga-transaction-inquery/dga-transaction-inquery-form/dga-transaction-inquery-form.component';
-import { DgaTransactionInqueryComponent } from './dga-transaction-inquery/dga-transaction-inquery.component';
-import { SkipPrerenderGuard } from './_shared/_guards/skip-prerender.guard';
-import { DgaComplaintV2Component } from './services/dga-complaint-v2/dga-complaint-v2.component';
-import { DgaVisitV2Component } from './dga-services/dga-visit-president-v2/dga-visit-president-v2.component';
-import { VerifyLicenseComponent } from './verify-license/verify-license.component';
-import { SawqiUiComponent } from './sawqi-ui/sawqi-ui.component';
-import { SawqiServiceRequestComponent } from './sawqi-ui/sawqi-service-request/sawqi-service-request.component';
-import { JourneySwaComponent } from './journey-swa/journey-swa.component';
-import { DgaCoopTrainingFormComponent } from './dga-coop-training/dga-coop-training-form/dga-coop-training-form.component';
-import { DgaCoopTrainingComponent } from './dga-coop-training/dga-coop-training.component';
-import { DgaInvestmentChancesComponent } from './dga-investment-chances/dga-investment-chances.component';
-import { DgaLocalizationFieldComponent } from './dga-localization-field/dga-localization-field.component';
-import { DgalocalizationItemsComponent } from './dga-localization-items/dga-localization-items.component';
-import { DgaSatisfactionSurveyComponent } from './dga-satisfaction-survey/dga-satisfaction-survey.component';
-
+import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 
 export const routes: Routes = [
+  // Home - Keep eager loaded if critical
+  {
+    path: '',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-home/dga-home.component'
+      ).then((m) => m.DgaHomeComponent),
+    pathMatch: 'full',
+  },
+  {
+    path: 'home',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-home/dga-home.component'
+      ).then((m) => m.DgaHomeComponent),
+    pathMatch: 'full',
+  },
 
+  // Static Pages - Lazy load
+  {
+    path: 'about-us',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-about-us/dga-about-us.component'
+      ).then((m) => m.DgaAboutUsComponent),
+  },
+  {
+    path: 'local-content',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-local-content/dga-local-content.component'
+      ).then((m) => m.DgaLocalContentComponent),
+  },
+  {
+    path: 'regulations-rules',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component'
+      ).then((m) => m.DgaRegulationsRulesComponent),
+  },
 
-  // pages
+  // News - Direct lazy loading.
+  {
+    path: 'news',
+    loadComponent: () =>
+      import(
+        './features/news/components/dga-all-news/dga-all-news.component'
+      ).then((m) => m.DgaAllNewsComponent),
+  },
+  {
+    path: 'news/:id',
+    loadComponent: () =>
+      import(
+        './features/news/components/dga-single-news/dga-single-news.component'
+      ).then((m) => m.DgaSingleNewsComponent),
+  },
+  {
+    path: 'all-news',
+    loadComponent: () =>
+      import(
+        './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component'
+      ).then((m) => m.DgaAllNewsWithoutPaginationComponent),
+  },
 
-  { path: '', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'home', component: DgaHomeComponent, pathMatch: 'full' },
-  { path: 'about-us', component: DgaAboutUsComponent },
-  { path: 'local-content', component: DgaLocalContentComponent },
-  { path: 'regulations-rules', component: DgaRegulationsRulesComponent },
-  { path: 'request-visit/visit-president', component: DgaVisitComponent },
-  { path: 'request-visit/visit-president-v2', component: DgaVisitV2Component }, // test
-  { path: 'components', component: ComponentsListComponent },
-  { path: 'services/licenses/request', component: LicenseRequestFormComponent },
-  { path: 'board-of-directors', component: DgaBoardOfDirectorsComponent },
-  { path: 'site-map', component: DgaSiteMapComponent },
-  { path: 'faq', component: DgaFAQComponent },
-  { path: 'organization-structure', component: DgaOrganizationStructureComponent },
-  { path: 'sustainability', component: DgaSustainabilityComponent },
-  { path: 'community-page', component: DgaCommunityPageComponent },
-  { path: 'reports', component: DgaReportsComponent },
-  { path: 'vision', component: DgaVisionComponent },
-  { path: 'related-sectors/:slug', component: DgaRelatedSectorsComponent },
-  { path: 'open-data', component: DgaOpenDataComponent, canActivate: [SkipPrerenderGuard], },
-  { path: 'water-strategy', component: DgaNationalWaterStrategyComponent },
-  { path: 'search', component: SearchResultsComponent },
-  { path: 'terms-and-policies', component: DgaPoliciesComponent },
-  { path: 'use-and-disclaimer', component: DgaPoliciesComponent },
-  { path: 'privacy-policy', component: DgaPoliciesComponent },
-  { path: 'intellectual-property-rights', component: DgaPoliciesComponent },
-  { path: 'swa-strategy', component: DgaWaterAuthorityStrategyComponent },
-  { path: 'communication-channels', component: CommunicationChannelsComponent },
-  { path: 'water-sector-governance', component: DgaWaterSectorGovernanceComponent },
-  { path: 'wtiira', component: DgaWatiiraLayoutComponent },
+  // Services - Direct lazy loading
+  {
+    path: 'services',
+    loadComponent: () =>
+      import(
+        './features/service-layout/components/dga-services/dga-services.component'
+      ).then((m) => m.DgaServicesComponent),
+  },
+  {
+    path: 'services/:slug',
+    loadComponent: () =>
+      import(
+        './features/service-layout/components/dga-services/dga-service-detail/dga-service-detail.component'
+      ).then((m) => m.DgaServiceDetailComponent),
+  },
+
+  // تصعيد الشكوى v1
+  // {
+  //   path: 'escalate-complaints',
+  //   redirectTo: '/services/request-service/escalate-complaints',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'services/request-service/escalate-complaints',
+  //   component: DgaComplaintComponent,
+  // },
+
+  // v1
+  // {
+  //   path: 'inquiry-complaints',
+  //   redirectTo: '/services/request-service/inquiry-complaints',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'services/request-service/inquiry-complaints',
+  //   component: DgaComplaintComponent,
+  // },
+
+  // Complaints - All lazy loaded
+  {
+    path: 'escalate-complaints',
+    redirectTo: '/services/request-service/escalate-complaints',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/escalate-complaints',
+    loadComponent: () =>
+      import(
+        './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
+      ).then((m) => m.DgaComplaintV2Component),
+  },
+  {
+    path: 'inquiry-complaints',
+    redirectTo: '/services/request-service/inquiry-complaints',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-complaints',
+    loadComponent: () =>
+      import(
+        './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
+      ).then((m) => m.DgaComplaintV2Component),
+  },
+
+  // Visit President
+  {
+    path: 'request-visit/visit-president',
+    loadComponent: () =>
+      import(
+        './features/Communicate-with-president/components/dga-visit-president-v2/dga-visit-president-v2.component'
+      ).then((m) => m.DgaVisitV2Component),
+  },
+  {
+    path: 'request-visit/elm-visit-president',
+    loadComponent: () =>
+      import(
+        './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component'
+      ).then((m) => m.ElmDgaVisitPresidentComponentComponent),
+  },
+
+  // Other components
+  {
+    path: 'components',
+    loadComponent: () =>
+      import(
+        './_shared/dga-components/components-list/components-list.component'
+      ).then((m) => m.ComponentsListComponent),
+  },
+  {
+    path: 'board-of-directors',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component'
+      ).then((m) => m.DgaBoardOfDirectorsComponent),
+  },
+  {
+    path: 'site-map',
+    loadComponent: () =>
+      import(
+        './features/site-map/components/dga-site-map/dga-site-map.component'
+      ).then((m) => m.DgaSiteMapComponent),
+  },
+  {
+    path: 'faq',
+    loadComponent: () =>
+      import('./features/faqs/components/dga-faq/dga-faq.component').then(
+        (m) => m.DgaFAQComponent
+      ),
+  },
+  {
+    path: 'faq/:category',
+    loadComponent: () =>
+      import('./features/faqs/components/dga-faq/dga-faq.component').then(
+        (m) => m.DgaFAQComponent
+      ),
+  },
+  {
+    path: 'organization-structure',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-organization-structure/dga-organization-structure.component'
+      ).then((m) => m.DgaOrganizationStructureComponent),
+  },
+  {
+    path: 'sustainability',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-sustainability/dga-sustainability.component'
+      ).then((m) => m.DgaSustainabilityComponent),
+  },
+  {
+    path: 'community-page',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-community-page/dga-community-page.component'
+      ).then((m) => m.DgaCommunityPageComponent),
+  },
+  {
+    path: 'reports',
+    loadComponent: () =>
+      import(
+        './features/reports/components/dga-reports/dga-reports.component'
+      ).then((m) => m.DgaReportsComponent),
+  },
+  {
+    path: 'vision',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-vision/dga-vision.component'
+      ).then((m) => m.DgaVisionComponent),
+  },
+  {
+    path: 'related-sectors/:slug',
+    loadComponent: () =>
+      import(
+        './features/sector-governance/components/dga-related-sectors/dga-related-sectors.component'
+      ).then((m) => m.DgaRelatedSectorsComponent),
+  },
+
+  // Open Data
+  {
+    path: 'open-data',
+    loadComponent: () =>
+      import(
+        './features/open-data/components/dga-open-data/dga-open-data.component'
+      ).then((m) => m.DgaOpenDataComponent),
+    canActivate: [SkipPrerenderGuard],
+    data: { skipPrerender: false },
+  },
+
+  // Strategies
+  {
+    path: 'water-strategy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-national-water-strategy/dga-national-water-strategy.component'
+      ).then((m) => m.DgaNationalWaterStrategyComponent),
+  },
+  {
+    path: 'swa-strategy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/dga-water-authority-strategy/dga-water-authority-strategy.component'
+      ).then((m) => m.DgaWaterAuthorityStrategyComponent),
+  },
+
+  // Search
+  {
+    path: 'search',
+    loadComponent: () =>
+      import(
+        './features/search-results-list/components/search-results/search-results.component'
+      ).then((m) => m.SearchResultsComponent),
+  },
+
+  // Policies
+  {
+    path: 'terms-and-policies',
+    loadComponent: () =>
+      import(
+        './features/policies-and-legal/components/dga-policies/dga-policies.component'
+      ).then((m) => m.DgaPoliciesComponent),
+  },
+  {
+    path: 'use-and-disclaimer',
+    loadComponent: () =>
+      import(
+        './features/policies-and-legal/components/dga-policies/dga-policies.component'
+      ).then((m) => m.DgaPoliciesComponent),
+  },
+  {
+    path: 'privacy-policy',
+    loadComponent: () =>
+      import(
+        './features/policies-and-legal/components/dga-policies/dga-policies.component'
+      ).then((m) => m.DgaPoliciesComponent),
+  },
+  {
+    path: 'intellectual-property-rights',
+    loadComponent: () =>
+      import(
+        './features/policies-and-legal/components/dga-policies/dga-policies.component'
+      ).then((m) => m.DgaPoliciesComponent),
+  },
+  {
+    path: 'customer-charter',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/customer-charter/customer-charter.component'
+      ).then((m) => m.CustomerCharterComponent),
+  },
+  {
+    path: 'safe-usage-policy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/safe-usage-policy/safe-usage-policy.component'
+      ).then((m) => m.SafeUsagePolicyComponent),
+  },
+
+  // Communication
+  // {
+  //   path: 'communication-channels',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/communication-channels/components/communication-channels/communication-channels.component'
+  //     ).then((m) => m.CommunicationChannelsComponent),
+  // },
+  {
+    path: 'communication-channels',
+    loadComponent: () =>
+      import(
+        './features/contact-form/contact-form/contact-form.component'
+      ).then((m) => m.ContactFormComponent),
+  },
+
+  {
+    path: 'visitor-satisfaction-feedback',
+    loadComponent: () =>
+      import(
+        './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
+      ).then((m) => m.VisitorSatisfactionFeedbackComponent),
+  },
+  {
+    path: 'jadarat',
+    loadComponent: () =>
+      import('./features/jadarat/jadarat.component').then(
+        (m) => m.JadaratComponent
+      ),
+  },
+  {
+    path: 'water-sector-governance',
+    loadComponent: () =>
+      import(
+        './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component'
+      ).then((m) => m.DgaWaterSectorGovernanceComponent),
+  },
+
+  // WTIIRA
+  {
+    path: 'wtiira',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component'
+      ).then((m) => m.DgaWatiiraLayoutComponent),
+  },
   { path: 'about-institute', redirectTo: 'wtiira/about-institute' },
-  { path: 'wtiira/about-institute', component: DgaWatiiraComponent },
+  {
+    path: 'wtiira/about-institute',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-watiira/dga-watiira.component'
+      ).then((m) => m.DgaWatiiraComponent),
+  },
   { path: 'laborateis-watiira', redirectTo: 'wtiira/laborateis-watiira' },
-  { path: 'wtiira/laborateis-watiira', component: DgaLaborateiesWatiiraComponent },
+  {
+    path: 'wtiira/laborateis-watiira',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component'
+      ).then((m) => m.DgaLaborateiesWatiiraComponent),
+  },
   { path: 'patents', redirectTo: 'wtiira/patents' },
-  { path: 'wtiira/patents', component: DgaPatentsComponent },
+  {
+    path: 'wtiira/patents',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-patents/dga-patents.component'
+      ).then((m) => m.DgaPatentsComponent),
+  },
   { path: 'research-areas', redirectTo: 'wtiira/research-areas' },
-  { path: 'wtiira/research-areas', component: DgaResearchAreasComponent },
+  {
+    path: 'wtiira/research-areas',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-research-areas/dga-research-areas.component'
+      ).then((m) => m.DgaResearchAreasComponent),
+  },
   { path: 'pilot-plant', redirectTo: 'wtiira/pilot-plant' },
-  { path: 'wtiira/pilot-plant', component: DgaPilotPlantComponent },
-  { path: 'licensed-entities', component: LicensedEntitiesComponent },
-  { path: 'licensed-entities/:id', component: VerifyLicenseComponent },
-  // --------------------------------------------------------------------------------------------------------------
+  {
+    path: 'wtiira/pilot-plant',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component'
+      ).then((m) => m.DgaPilotPlantComponent),
+  },
 
+  // Licensed
+  {
+    path: 'licensed-entities',
+    loadComponent: () =>
+      import(
+        './features/licensed/components/licensed-entities/licensed-entities.component'
+      ).then((m) => m.LicensedEntitiesComponent),
+  },
+  {
+    path: 'licensed-entities/:id',
+    loadComponent: () =>
+      import(
+        './features/licensed/components/verify-license/verify-license.component'
+      ).then((m) => m.VerifyLicenseComponent),
+  },
 
-  // news routes
-  { path: 'news/:id', component: DgaSingleNewsComponent },
-  { path: 'news', component: DgaAllNewsComponent },
-  { path: 'all-news', component: DgaAllNewsWithoutPaginationComponent },
+  // Service Level
+  {
+    path: 'service-level-agreement',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/service-lvl/service-lvl.component'
+      ).then((m) => m.ServiceLvlComponent),
+  },
 
+  // ELM Complaints
+  {
+    path: 'elm-complaint-escalation',
+    redirectTo: '/services/request-service/elm-complaint-escalation',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/elm-complaint-escalation',
+    loadComponent: () =>
+      import(
+        './features/elm-complaint-escalation/elm-complaint-escalation.component'
+      ).then((m) => m.ElmComplaintEscalationComponent),
+  },
+  {
+    path: 'elm-complaint-inquiry',
+    redirectTo: '/services/request-service/elm-complaint-inquiry',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/elm-complaint-inquiry',
+    loadComponent: () =>
+      import(
+        './features/elm-complaint-inquiry/elm-complaint-inquiry.component'
+      ).then((m) => m.ElmComplaintInquiryComponent),
+  },
 
-  // --------------------------------------------------------------------------------------------------------------
+  // Citizens Violation Reports
+  {
+    path: 'submit-citizens-violation-report',
+    redirectTo: '/services/request-service/submit-citizens-violation-report',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report',
+    loadComponent: () =>
+      import(
+        './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
+      ).then((m) => m.CitizensViolationReportsComponent),
+  },
+  {
+    path: 'inquiry-citizens-violation-report',
+    redirectTo: '/services/request-service/inquiry-citizens-violation-report',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-citizens-violation-report',
+    loadComponent: () =>
+      import(
+        './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
+      ).then((m) => m.CitizensViolationReportsComponent),
+  },
+  {
+    path: 'submit-citizens-violation-report2',
+    redirectTo: '/services/request-service/submit-citizens-violation-report2',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report2',
+    loadComponent: () =>
+      import(
+        './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component'
+      ).then((m) => m.WaterIncidentReportSubmissionComponent),
+  },
+  {
+    path: 'submit-citizens-violation-report-ai',
+    redirectTo: '/services/request-service/submit-citizens-violation-report-ai',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/submit-citizens-violation-report-ai',
+    loadComponent: () =>
+      import(
+        './features/water-incident-report-ai/components/water-incident-report-ai/water-incident-report-ai.component'
+      ).then((m) => m.WaterIncidentReportAiComponent),
+  },
 
+  // Bill Calculator
+  {
+    path: 'services/service-calculator/water-bill-calculator',
+    loadComponent: () =>
+      import(
+        './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component'
+      ).then((m) => m.DgaBillCalculatorComponent),
+  },
 
-  // services routes
-  { path: 'services', component: DgaServicesComponent },
-  { path: 'services/:slug', component: DgaServiceDetailComponent },
-
-  // تصعيد الشكوى
-  { path: 'escalate-complaints', redirectTo: '/services/request-service/escalate-complaints', pathMatch: 'full' },
-  { path: 'services/request-service/escalate-complaints', component: DgaComplaintComponent },
-
-  // استعلام عن الشكوى v2
-  { path: 'inquiry-complaints', redirectTo: '/services/request-service/inquiry-complaints', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-complaints', component: DgaComplaintComponent },
-
-  { path: 'escalate-complaints', redirectTo: '/services/request-service/escalate-complaints-v2', pathMatch: 'full' },
-  { path: 'services/request-service/escalate-complaints-v2', component: DgaComplaintV2Component },
-
-  // استعلام عن الشكوى v2
-  { path: 'inquiry-complaints', redirectTo: '/services/request-service/inquiry-complaints-v2', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-complaints-v2', component: DgaComplaintV2Component },
-
-
-  // خدمة البلاغات
-  { path: 'submit-citizens-violation-report', redirectTo: '/services/request-service/submit-citizens-violation-report', pathMatch: 'full' },
-  { path: 'services/request-service/submit-citizens-violation-report', component: CitizensViolationReportsComponent },
-
-  // استعلام عن بلاغ
-  { path: 'inquiry-citizens-violation-report', redirectTo: '/services/request-service/inquiry-citizens-violation-report', pathMatch: 'full' },
-  { path: 'services/request-service/inquiry-citizens-violation-report', component: CitizensViolationReportsComponent },
-
-
-
-  // حاسبة الفاتورة
-  { path: 'services/service-calculator/water-bill-calculator', component: DgaBillCalculatorComponent },
-
-  // طلب الشكوى
-  { path: 'escalate-complaints-request', redirectTo: '/services/escalate-complaints-request' },
-  { path: 'request-visit', component: DgaRequestVisitComponent },
-  { path: 'request-open-data', component: DgaOpenDataRequestComponent },
+  // Request Services
+  {
+    path: 'escalate-complaints-request',
+    redirectTo: '/services/escalate-complaints-request',
+  },
+  {
+    path: 'request-visit',
+    loadComponent: () =>
+      import(
+        './features/Communicate-with-president/components/dga-request-visit/dga-request-visit.component'
+      ).then((m) => m.DgaRequestVisitComponent),
+  },
+  {
+    path: 'request-open-data',
+    loadComponent: () =>
+      import(
+        './features/open-data/components/dga-open-data-request/dga-open-data-request.component'
+      ).then((m) => m.DgaOpenDataRequestComponent),
+  },
 
   // الاستعلام عن معاملة
-  { path: 'request-transaction-inquiry', redirectTo: '/services/request-service/request-transaction-inquiry' },
-  { path: 'services/request-service/request-transaction-inquiry', component: DgaTransactionInqueryComponent, },
-  { path: 'services/request-service/request-transaction-inquiry/transaction-inquiry', component: DgaTransactionInqueryFormComponent },
+  // {
+  //   path: 'request-transaction-inquiry',
+  //   redirectTo: '/services/request-service/request-transaction-inquiry',
+  // },
 
+  // Transaction Inquiry
+  {
+    path: 'services/request-service/request-transaction-inquiry',
+    loadComponent: () =>
+      import(
+        './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component'
+      ).then((m) => m.DgaTransactionInqueryComponent),
+  },
+  {
+    path: 'services/request-service/request-transaction-inquiry/transaction-inquiry',
+    loadComponent: () =>
+      import(
+        './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component'
+      ).then((m) => m.DgaTransactionInqueryFormComponent),
+  },
 
-  // co-op transaction
-  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
-  { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
-  { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+  // SAWQI
+  {
+    path: 'request-saudi-water-quality-index',
+    redirectTo: '/services/request-service/request-saudi-water-quality-index',
+  },
+  {
+    path: 'services/request-service/request-saudi-water-quality-index',
+    loadComponent: () =>
+      import(
+        './features/SAWQI/components/sawqi-service-request/sawqi-service-request.component'
+      ).then((m) => m.SawqiServiceRequestComponent),
+  },
+  {
+    path: 'services/request-service/request-saudi-water-quality-index/sawqi',
+    loadComponent: () =>
+      import('./features/SAWQI/components/sawqi-ui/sawqi-ui.component').then(
+        (m) => m.SawqiUiComponent
+      ),
+  },
 
+  // Investment
+  {
+    path: 'investment-chances',
+    loadComponent: () =>
+      import(
+        './features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component'
+      ).then((m) => m.DgaInvestmentChancesComponent),
+  },
+  {
+    path: 'localization-field',
+    loadComponent: () =>
+      import(
+        './features/investment-and-localization/components/dga-localization-field/dga-localization-field.component'
+      ).then((m) => m.DgaLocalizationFieldComponent),
+  },
+  {
+    path: 'localization-item/:id',
+    loadComponent: () =>
+      import(
+        './features/investment-and-localization/components/dga-localization-items/dga-localization-items.component'
+      ).then((m) => m.DgalocalizationItemsComponent),
+  },
 
-
-  // swaqi routes
-  { path: 'request-saudi-water-quality-index', redirectTo: '/services/request-service/request-saudi-water-quality-index' },
-  { path: 'services/request-service/request-saudi-water-quality-index', component: SawqiServiceRequestComponent },
-  { path: 'services/request-service/request-saudi-water-quality-index/sawqi', component: SawqiUiComponent },
-
-  // investment chances
-  { path: 'investment-chances', component: DgaInvestmentChancesComponent },
-  { path: 'localization-field', component: DgaLocalizationFieldComponent },
-  { path: 'localization-item/:id', component: DgalocalizationItemsComponent },
-
-  // satisfaction survey service
-  { path: 'satisfaction-survey', component: DgaSatisfactionSurveyComponent },
-
+  // Satisfaction Survey
+  {
+    path: 'satisfaction-survey',
+    loadComponent: () =>
+      import(
+        './features/satisfaction-survey/components/dga-satisfaction-survey/dga-satisfaction-survey.component'
+      ).then((m) => m.DgaSatisfactionSurveyComponent),
+  },
 
   // --------------------------------------------------------------------------------------------------------------
 
-
   // events routes
-  { path: 'event/:id', component: DgaEventPageComponent },
-  { path: ':community/registration', component: DgaEventFormComponent },
+  // { path: 'event/:id', component: DgaEventPageComponent },
+  // { path: 'event/:community/registration', component: DgaEventFormComponent },
 
+  // co-op transaction
+  // {
+  //   path: 'request-coop-training-program',
+  //   redirectTo: '/services/request-service/request-coop-training-program',
+  // },
+  // {
+  //   path: 'services/request-service/request-coop-training-program',
+  //   component: DgaCoopTrainingComponent,
+  // },
+  // {
+  //   path: 'services/request-service/request-coop-training-program/coop-training',
+  //   component: DgaCoopTrainingFormComponent,
+  // },
+  // { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  // { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
+  // { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+
+  // License Service
+  {
+    path: 'request-non-networked-water-license',
+    redirectTo: 'services/request-non-networked-water-license',
+  },
+  {
+    path: 'request-service/request-non-networked-water-license',
+    loadComponent: () =>
+      import(
+        './features/license-service-request/license-service-request.component'
+      ).then((m) => m.LicenseServiceRequestComponent),
+  },
+
+  // New Open Data
+  {
+    path: 'open-data-overview',
+    loadComponent: () =>
+      import(
+        './features/new-open-data/components/open-data-overview/open-data-overview.component'
+      ).then((m) => m.OpenDataOverviewComponent),
+  },
+  {
+    path: 'open-data-policy',
+    loadComponent: () =>
+      import(
+        './features/new-open-data/components/open-data-policy/open-data-policy.component'
+      ).then((m) => m.OpenDataPolicyComponent),
+  },
+  {
+    path: 'open-data-request',
+    loadComponent: () =>
+      import(
+        './features/new-open-data/components/open-data-request/open-data-request.component'
+      ).then((m) => m.OpenDataRequestComponent),
+  },
+  {
+    path: 'open-data-library',
+    loadComponent: () =>
+      import(
+        './features/new-open-data/components/open-data-library/open-data-library.component'
+      ).then((m) => m.OpenDataLibraryComponent),
+  },
+
+  // Public Data
+  {
+    path: 'freedom-of-information-overview',
+    loadComponent: () =>
+      import(
+        './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component'
+      ).then((m) => m.FreedomOfInformationOverviewComponent),
+  },
+  {
+    path: 'public-data-request',
+    loadComponent: () =>
+      import(
+        './features/public-data/components/public-data-request/public-data-request.component'
+      ).then((m) => m.PublicDataRequestComponent),
+  },
+
+  // Community
+  {
+    path: 'community-participation',
+    loadComponent: () =>
+      import(
+        './features/community-participation/components/community-participation/community-participation.component'
+      ).then((m) => m.CommunityParticipationComponent),
+  },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 
-
   // --------------------------------------------------------------------------------------------------------------
 
+  // { path: 'tamkeen', component: TamkeenComponent },
 
-  { path: 'tamkeen', component: TamkeenComponent },
-  { path: '404', component: PageNotFoundComponent },
+  // 404
+  {
+    path: '404',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/page-not-found/page-not-found.component'
+      ).then((m) => m.PageNotFoundComponent),
+  },
   { path: '**', redirectTo: '/404' },
 ];

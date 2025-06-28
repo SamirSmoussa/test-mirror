@@ -1,7 +1,8 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Component, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { UrlService } from '../../../../../src/services/url.service';
+import { UrlService } from '../../../core/services/url.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-footer',
@@ -15,6 +16,10 @@ export class DgaFooterComponent {
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
+
+  env = environment;
+
+  year = new Date().getFullYear();
 
   fullUrlWithoutPath = '';
   constructor(

@@ -7,11 +7,10 @@
           {{ language == "ar" ? "الجمهور المستهدف" : "Concerned Party" }}
         </p>
 
-        <p class="text-[--dga-black-text-color] font-bold">
+        <p *ngFor="let item of language == 'en' ? service.beneficiaries : service.beneficiariesAr"
+          class="text-[--dga-black-text-color] font-bold">
           {{
-          language == "ar"
-          ? service.concernedPartiesAr
-          : service.concernedParties
+          item
           }}
         </p>
       </div>
@@ -74,11 +73,12 @@
           : "الأسئلة الشائعة"
           }}
         </p>
-        <a [routerLink]="['/faq']" class="link-DGA font-normal mt-1 hover:underline">{{
+        <a [routerLink]="['/faq', param]" class="link-DGA font-normal mt-1 hover:underline">{{
           language === "en"
           ? "Click to go to Frequently Asked Questions"
           : "اضغط للانتقال إلى الأسئلة الشائعة"
           }}</a>
+
       </div>
     </div>
 

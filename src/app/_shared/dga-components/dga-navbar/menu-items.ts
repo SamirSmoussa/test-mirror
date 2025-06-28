@@ -20,6 +20,8 @@ export interface MenuItem {
   }[];
 }
 
+const cdn = environment.cdnUrl
+
 // Create the base menu items array
 export const menuItems: MenuItem[] = [
   {
@@ -166,17 +168,53 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: [
           {
-            title: 'تصفح البيانات المفتوحة',
-            titleEn: 'Browse Open Data',
-            url: '/open-data',
+            title: 'لمحة عن البيانات المفتوحة',
+            titleEn: 'Overview of Open Data',
+            url: '/open-data-overview'
+          }, {
+            title: 'مكتبة البيانات المفتوحة',
+            titleEn: 'Open Data Library',
+            url: '/open-data-library',
           },
           {
-            title: 'طلب البيانات المفتوحة',
-            titleEn: 'Request Open Data',
-            url: '/request-open-data',
+            title: 'سياسة البيانات المفتوحة',
+            titleEn: 'Open Data Policy',
+            url: '/open-data-policy',
           },
         ],
       },
+      {
+        title: 'مشاركة البيانات',
+        titleEn: 'Data Sharing',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'طلب مشاركة البيانات',
+            titleEn: 'Request for Data Sharing',
+            url: '/open-data-request'
+          }
+
+        ],
+      }, {
+        title: 'حرية المعلومات',
+        titleEn: 'Freedom of Information',
+        hasTitle: true,
+        url: '',
+        children: [
+          {
+            title: 'لمحة عن حرية المعلومات',
+            titleEn: 'Overview of Freedom of Information',
+            url: '/freedom-of-information-overview'
+          },
+          {
+            title: 'طلب بيانات عامة',
+            titleEn: 'Public Data Request',
+            url: '/public-data-request'
+          }
+        ],
+      }
+
     ],
   },
 
@@ -202,7 +240,7 @@ export const menuItems: MenuItem[] = [
           },
           {
             title: 'النقل',
-            titleEn: 'Transportation',
+            titleEn: 'Transmission',
             url: '/related-sectors/wttco',
           },
         ],
@@ -247,7 +285,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'الهوية البصرية',
             titleEn: 'Visual Identity',
-            url: 'https://swa-cdn.swa.gov.sa/Reports/SWA_Brand_Guideline.pdf',
+            url: cdn + 'Reports/SWA_Brand_Guideline.pdf',
             external: true,
           },
         ],
@@ -273,7 +311,6 @@ export const menuItems: MenuItem[] = [
       },
     ],
   }] : []),
-
   {
     title: 'تواصل معنا',
     titleEn: 'Contact Us',

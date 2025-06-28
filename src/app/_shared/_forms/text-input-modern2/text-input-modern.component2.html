@@ -71,6 +71,13 @@
     </ng-template>
   </div>
 
+    <!-- Error messages section
+    <div *ngIf="shouldShowError()" class="text-error-main text-sm mt-1">
+      <div *ngFor="let error of control.errors | keyvalue" class="error-message">
+        {{ getErrorMessage(error.key, error.value) }}
+      </div>
+    </div> -->
+
   <div class="w-full flex gap-1 flex-wrap">
     <!-- Error messages section -->
     <div *ngIf="control.touched && control.invalid && !customErrorMsg " class="text-[#b52218] text-[12px] mt-1">

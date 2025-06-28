@@ -1,0 +1,155 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+
+  <div class="w-full sm:w-auto mb-10">
+    <app-search-input [placeholder]="
+      currentLang === 'en'
+        ? 'Enter the search term...'
+        : 'عن ماذا تبحث ؟'" (keyup.enter)="search()" [(ngModel)]="searchText">
+    </app-search-input>
+
+  </div>
+
+  <div>
+    <div *ngIf="showLogo == false && checkIfResultsFound() " class="mb-8 pb-4 text-start relative">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] text-start mb-4">
+        {{
+        en === "ar"
+        ? "أبرز نتائج البحث التي وجدتها من خلال بحثك عن "
+        : "The most prominent search results found through your search for "
+        }}
+        "<span class="text-[var(--dga-green-text-color)]">{{
+          en === "ar" ? searchQuery : searchQuery
+
+          }}</span>"
+
+      </h2>
+      <p class="text-[#6C737F] text-base">
+        {{ en === 'en'
+        ? searchResults.length + ' results found'
+        : 'تم إيجاد ' + searchResults.length + ' نتيجة' }}
+      </p>
+    </div>
+
+    <div *ngIf="showLogo == false && !checkIfResultsFound()" class="mb-8  pb-4 text-start relative">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] text-start mb-4">
+        {{ en === "ar" ? "لم يتم العثور على نتائج!" : "No Results Found!" }}
+      </h2>
+    </div>
+
+    <div class="space-y-4">
+      <ng-container *ngFor="let result of searchResults">
+        <!-- Search Result Card -->
+        <div *ngIf="result.title && result.title.trim().length > 0 && checkUrlCompatibility(result.route)"
+          class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-6 hover:shadow-lg transition-shadow duration-300">
+
+          <div class="flex flex-col space-y-4">
+
+            <!-- Title Section -->
+            <div class="flex flex-col space-y-2">
+              <h3
+                class="text-start dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                {{ en === "ar" ? refineTitle(result.title) : refineTitle(result.title) }}
+              </h3>
+
+              <!-- Description -->
+              <div class="dga-text-title-desc text-gray-600 ps-4">
+                {{ refineSnippet(result.snippet) }}
+              </div>
+            </div>
+
+            <!-- Tag and Button Section -->
+            <div class="flex flex-col gap-3 ps-4">
+
+              <!-- Category Tag -->
+              <span
+                class="inline-block bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6] border rounded text-xs font-semibold px-4 py-2 w-fit">
+                {{ extractSubTagFromRoute(result.route) }}
+              </span>
+
+              <!-- Action Button -->
+              <div class="flex-shrink-0">
+
+                <!-- Open Data Button -->
+                <ng-container *ngIf="result.route.includes('/open-data/')">
+                  <a [routerLink]="removePostFixFromUrl(result.route)">
+                    <button
+                      class="w-full sm:w-auto px-4 py-2 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
+                      <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                        class="ltr:rotate-180">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
+                          fill="#FDFDFD" />
+                      </svg>
+                    </button>
+                  </a>
+                </ng-container>
+
+                <!-- Reports Button -->
+                <ng-container *ngIf="result.route.includes('/Reports')">
+                  <a [href]="removePrefixFromUrl(result.route)" target="_blank" rel="noopener noreferrer">
+                    <button
+                      class="w-full sm:w-auto px-4 py-2 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
+                      <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                        class="ltr:rotate-180">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
+                          fill="#FDFDFD" />
+                      </svg>
+                    </button>
+                  </a>
+                </ng-container>
+
+                <!-- Patents Button -->
+                <ng-container *ngIf="result.route.includes('patents.google.com') || result.route.includes('/patent')">
+                  <a [href]="removePrefixFromUrl(result.route)" target="_blank" rel="noopener noreferrer">
+                    <button
+                      class="w-full sm:w-auto px-4 py-2 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
+                      <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                        class="ltr:rotate-180">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
+                          fill="#FDFDFD" />
+                      </svg>
+                    </button>
+                  </a>
+                </ng-container>
+
+                <!-- Default Internal Navigation Button -->
+                <ng-container *ngIf="!result.route.includes('/Reports') &&
+                                    !result.route.includes('/open-data/') &&
+                                    !result.route.includes('patents.google.com') &&
+                                    !result.route.includes('/patent')">
+                  <button [routerLink]="[removeLanguageSuffix(result.route)]"
+                    class="w-full sm:w-auto px-4 py-2 bg-[#1b8354] hover:bg-[#166a45] rounded text-white text-base font-medium font-['IBM Plex Sans Arabic'] inline-flex gap-2 justify-center items-center transition-colors duration-200">
+                    <span>{{ en === "ar" ? "تصفح" : "View" }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none"
+                      class="ltr:rotate-180">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.77495 4.7065C9.01903 4.95057 9.01903 5.3463 8.77495 5.59038L4.84189 9.52344H16.6663C17.0115 9.52344 17.2913 9.80326 17.2913 10.1484C17.2913 10.4936 17.0115 10.7734 16.6663 10.7734H4.84189L8.77495 14.7065C9.01903 14.9506 9.01903 15.3463 8.77495 15.5904C8.53087 15.8345 8.13514 15.8345 7.89107 15.5904L2.89107 10.5904C2.64699 10.3463 2.64699 9.95057 2.89107 9.7065L7.89107 4.7065C8.13514 4.46242 8.53087 4.46242 8.77495 4.7065Z"
+                        fill="#FDFDFD" />
+                    </svg>
+                  </button>
+                </ng-container>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+
+
+</app-dga-page-container>
