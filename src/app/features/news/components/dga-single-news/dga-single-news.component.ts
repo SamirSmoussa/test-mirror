@@ -12,7 +12,6 @@ import { environment } from '../../../../../environments/environment';
 import { catchError, distinctUntilChanged, EMPTY, filter, firstValueFrom, map, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 
 
-const NEWS_KEY = makeStateKey<any>('news');
 
 @Component({
   selector: 'app-dga-single-news',
@@ -57,7 +56,6 @@ export class DgaSingleNewsComponent {
     private titleService: Title,
     private urlService: UrlService,
     private sanitizer: DomSanitizer,
-    private transferState: TransferState,
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);

@@ -153,7 +153,7 @@ export class DgaLatestNewsComponent {
    */
   getLatestNewsFromApi(count: number = 6) {
     // Use the existing paged API but process the results to get the latest news
-    return this.newsService.getAllNewsFromApi(1, 1000).pipe(
+    return this.newsService.getAllNewsFromApi(1, 6).pipe(
       map(response => {
         if (response && response.items && response.items.length > 0) {
           // Filter out draft items based on current language
