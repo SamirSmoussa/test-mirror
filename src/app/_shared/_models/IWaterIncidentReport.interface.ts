@@ -114,7 +114,7 @@ export interface IWaterIncidentReport {
   status: IncidentStatus;
   incidentAddress: IGeographicalLocation;
   images: IAttachmentNew[];
-  comments: string;
+  UserComment: string;
   imageTransactionIds?: string[]; // Added transaction IDs array
 }
 
@@ -136,7 +136,7 @@ export interface SubmitWaterIncidentReportDTO {
   locationDescription?: string; // Not Needed ?
 
   incidentTypeCode: string;
-  comments?: string;
+  UserComment?: string;
   images: File[] | any; // Using any to accommodate form control value
   imageTransactionIds?: string[];
   imageHashes?: string[];

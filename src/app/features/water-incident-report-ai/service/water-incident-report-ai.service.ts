@@ -72,8 +72,8 @@ export class WaterIncidentReportAiService {
 
     // Add incident details
     formData.append('incidentTypeCode', request.incidentTypeCode);
-    if (request.comments) {
-      formData.append('comments', request.comments);
+    if (request.UserComment) {
+      formData.append('UserComment', request.UserComment);
     }
     if (request.IncidentReferenceNumber) {
       formData.append('incidentReferenceNumber', request.IncidentReferenceNumber);

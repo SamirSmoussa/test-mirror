@@ -172,7 +172,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       ],
       // Incident details
       incidentTypeCode: [{ value: '', label: '' }],
-      comments: [''],
+      UserComment: [''],
       images: [null, Validators.required],
       dataAccuracyChecked: [false, [Validators.requiredTrue]] // Requires checkbox to be checked
     });
@@ -548,7 +548,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
       incidentTypeCode: this.form.value.incidentTypeCode.value,
-      comments: this.form.value.comments,
+      UserComment: this.form.value.UserComment,
       images: this.form.value.images,
       // Use the latest transaction IDs
       imageTransactionIds: finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
@@ -663,8 +663,9 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       next: (res) => {
         console.log('Report isDuplicate', res);
         this.isDuplicate = res.isDuplicateOpenIncident === true && res.isIncidentOwner === false;
-        this.isIncidentOwner = res.isIncidentOwner;
-        if (this.isDuplicate === true) {
+        this.isIncidentOwner = res.isIncidentOwner || res.isAlreadySupportedUser;
+
+        if (this.isDuplicate === true && res.isAlreadySupportedUser == false) {
           this.supportModal = true
           this.IncidentReferenceNumber = res.incidentReferenceNumber
 
@@ -672,10 +673,12 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
           this.isSending = false;
 
         }
-        if (res.isDuplicateOpenIncident == false && res.isIncidentOwner == false) {
+        if (res.isDuplicateOpenIncident == false && (res.isIncidentOwner == false || res.isAlreadySupportedUser == false)) {
           this.submitReport(report);
 
         }
+        this.showLogo = false;
+        this.isSending = false;
       },
 
       error: (err: HttpErrorResponse) => {
@@ -711,7 +714,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
       incidentTypeCode: this.form.value.incidentTypeCode.value,
-      comments: this.form.value.comments,
+      UserComment: this.form.value.UserComment,
       images: this.form.value.images,
       imageTransactionIds: finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
       imageHashes: finalImageHashes.length > 0 ? finalImageHashes : undefined,
@@ -857,7 +860,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
   newSubmitReport() {
     if (isPlatformBrowser(this.platformId)) {
-      window.location.reload();
+
+      window.location.href = 'services/request-service/submit-citizens-violation-report-ai';
       this.resetForm();
     }
   }
