@@ -9,10 +9,9 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
 import { DgaLatestNewsComponent } from "../dga-latest-news/dga-latest-news.component";
 import { environment } from '../../../../../environments/environment';
-import { firstValueFrom, Subscription } from 'rxjs';
+import { catchError, distinctUntilChanged, EMPTY, filter, firstValueFrom, map, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 
 
-const NEWS_KEY = makeStateKey<any>('news');
 
 @Component({
   selector: 'app-dga-single-news',
@@ -57,7 +56,6 @@ export class DgaSingleNewsComponent {
     private titleService: Title,
     private urlService: UrlService,
     private sanitizer: DomSanitizer,
-    private transferState: TransferState,
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -65,43 +63,48 @@ export class DgaSingleNewsComponent {
     this.urlWithoutLang = urlService.urlWithoutLang;
   }
 
-  async ngOnInit(): Promise<void> {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (!id) return;
+  private destroy$ = new Subject<void>();
 
-    const cachedNews = this.transferState.get(NEWS_KEY, null);
 
-    if (cachedNews) {
-      this.news = cachedNews;
-    } else {
-      try {
-        const item = await firstValueFrom(this.newsService.gitNewsBySlugFromApi(id));
+  ngOnInit(): void {
+    this.route.paramMap.pipe(
+      map(params => params.get('id')),
+      filter(id => !!id),
+      distinctUntilChanged(),
+      switchMap(id =>
+        this.newsService.gitNewsBySlugFromApi(id!).pipe(
+          catchError(() => {
+            this.router.navigate(['/404']);
+            return EMPTY;
+          })
+        )
+      ),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (item) => {
         this.news = item;
-        if (this.isServer) {
-          this.transferState.set(NEWS_KEY, item);
-        }
-      } catch {
-        this.router.navigate(['/404']);
-        return;
+        this.showImage = true;
+        this.setMetaTagsNewsApi();
+
+        const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
+        const truncate = (str: string, max: number): string =>
+          str.length > max ? str.slice(0, max) + '...' : str;
+
+        const rawArTitle = this.news.newsAr?.title || '';
+        const rawEnTitle = this.news.newsEn?.title || '';
+
+        this.pageName = {
+          ar: truncate(stripHtmlTags(rawArTitle), 70),
+          en: truncate(stripHtmlTags(rawEnTitle || rawArTitle), 60)
+        };
       }
-    }
-
-    this.showImage = true;
-    this.setMetaTagsNewsApi();
-
-    const stripHtmlTags = (str: string): string => str.replace(/<[^>]*>/g, '');
-    const truncate = (str: string, max: number): string =>
-      str.length > max ? str.slice(0, max) + '...' : str;
-
-    const rawArTitle = this.news.newsAr?.title || '';
-    const rawEnTitle = this.news.newsEn?.title || '';
-
-    this.pageName = {
-      ar: truncate(stripHtmlTags(rawArTitle), 70),
-      en: truncate(stripHtmlTags(rawEnTitle || rawArTitle), 60)
-    };
+    });
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   sanitizeUrl(url: string): SafeUrl {
     return this.sanitizer.bypassSecurityTrustUrl(url);
   }

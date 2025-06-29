@@ -5,13 +5,36 @@ import { createGzip } from 'zlib';
 import { promises as fs } from 'fs';
 
 class SitemapCrawler {
-  constructor(baseUrl, languages) {
+  constructor(baseUrl, languages, authCredentials=null) {
     this.baseUrl = new URL(baseUrl); // Convert baseUrl to a URL object for easier comparison
     this.languages = languages;
     this.visitedUrls = new Set();
     this.sitemapUrls = [];
     this.outputFile="sitemap_json/sitemap_urls.json";
     this.uniquePaths = new Set();
+    this.authCredentials = authCredentials;
+  }
+
+    getAxiosConfig() {
+    const config = {
+      headers: {
+        'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`,
+      },
+      timeout: 5000,
+      validateStatus: function (status) {
+        return (status >= 200 && status < 300) || status === 429;
+      },
+    };
+
+    // Add basic auth if credentials are provided
+    if (this.authCredentials) {
+      config.auth = {
+        username: this.authCredentials.username,
+        password: this.authCredentials.password
+      };
+    }
+
+    return config;
   }
 
   async crawl(startPath = '/') {
@@ -27,15 +50,17 @@ class SitemapCrawler {
     this.visitedUrls.add(url.href);
 
     try {
-      const response = await axios.get(url.href, {
-        headers: {
-          'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`, // Use the base URL's origin
-        },
-        timeout: 5000,
-        validateStatus: function (status) {
-          return (status >= 200 && status < 300) || status === 429;
-        },
-      });
+      // Basic Auth is enabled in Staging env, the below code doesn't support basic auth  
+      // const response = await axios.get(url.href, {
+      //   headers: {
+      //     'User-Agent': `Mozilla/5.0 (compatible; SitemapCrawler/1.0; +${this.baseUrl.origin})`, // Use the base URL's origin
+      //   },
+      //   timeout: 5000,
+      //   validateStatus: function (status) {
+      //     return (status >= 200 && status < 300) || status === 429;
+      //   },
+      // });
+      const response = await axios.get(url.href, this.getAxiosConfig());
 
       if (response.status === 429) {
         console.log(`Rate limited on ${url.href}, retrying after delay...`);

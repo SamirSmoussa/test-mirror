@@ -162,7 +162,7 @@
                       </label>
                       <textarea class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none"
                         [placeholder]="en == 'en' ? 'Write your notes here...' : 'اكتب الملاحظات هنا..'"
-                        formControlName="comments"></textarea>
+                        formControlName="UserComment"></textarea>
                     </div>
 
                     <div class="flex flex-col lg:gap-6">
@@ -185,7 +185,6 @@
                     (fileCaptured)="onImagesChanged($event)" (transactionIdReceived)="onTransactionIdReceived($event)">
                   </app-ai-camera-capture>
                 </div>
-
                 <!-- Submit Section -->
                 <div class="w-full py-4">
                   <div class="mx-auto">
@@ -451,6 +450,89 @@
           {{ en === 'en' ? 'Change Report Type' : 'تغيير نوع البلاغ' }}
         </button>
       </div>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="supportModal && isIncidentOwner === false"
+  class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
+  (click)="closeSupportModal()">
+  <div
+    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+
+    <button (click)="closeSupportModal()"
+      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
+      <img src="../../../../../assets/images/support.svg" alt="Close" loading="lazy" class="" />
+    </button>
+
+    <div class="pt-8 sm:pt-10">
+      <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+        {{en === 'en' ? ' It appears there is already a similar report' : ' يبدو أن هناك بلاغاً مشابها بالفعل
+        '}}
+      </h2>
+
+
+      <p>
+        {{en === 'en' ?
+        'There is an ongoing report for this type of incident at the same location. You can submit a supporting report
+        to link it with the existing report to enhance processing speed.' :
+        'يوجد بلاغ جاري لهذا النوع من الحوادث بنفس الموقع، يمكنك رفع بلاغ داعم ليتم ربطه بالبلاغ القائم لتعزيز سرعة
+        المعالجة.'
+        }}
+      </p>
+
+      <div class="mt-4 sm:mt-6 flex gap-2">
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
+          (click)="supportReport()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+          {{ en === 'en' ? 'Submit Supporting Report' : 'تقديم بلاغ داعم' }}
+        </button>
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
+          (click)="closeSupportModal()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+          {{ en === 'en' ? 'Cancel' : 'الغاء' }}
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="isIncidentOwner"
+  class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
+  (click)="closeIncidentOwnerModal()">
+  <div
+    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+
+    <button (click)="closeIncidentOwnerModal()"
+      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
+      <img src="../../../../../assets/images/support.svg" alt="Close" loading="lazy" class="" />
+    </button>
+
+    <div class="pt-8 sm:pt-10">
+      <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
+        {{ en === 'en' ? 'You have already submitted a report for this type of violation at this location' : 'سبق وقدمت
+        بلاغ في هذا المكان لنفس نوع المخالفة' }}
+      </h2>
+
+
+
+
+      <div class="mt-4 sm:mt-6 flex gap-2">
+        <button
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
+          (click)="closeIncidentOwnerModal()"
+          style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+          {{ en === 'en' ? 'Cancel' : 'الغاء' }}
+        </button>
+      </div>
+
     </div>
 
   </div>
