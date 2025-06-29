@@ -133,18 +133,21 @@
         {{ strategicObjectivesTitle[language] }}
       </h2>
       <div>
-        <div class="self-stretch" style="position: relative">
-          <swiper-container class="shadow-none " #swiperRef init="false" [spaceBetween]="30" pagination="true"
-            id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }"
-            autoplay-delay="4000" autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{
-             '600': { slidesPerView: 1, spaceBetween: 0},
-      '768': { slidesPerView: 2, spaceBetween: 20 , speed : 500},
-      '1025': { slidesPerView: 3, spaceBetween: 20 , speed : 2000}
-    }" [autoplay]="{ pauseOnMouseEnter: true , pauseOnTouch : true }" [allowTouchMove]="true">
-            <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1  py-4 h-auto">
-              <div class=" mb-4 h-full ">
+        <div class="self-stretch" style="position: relative" #swiperSection>
+          <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="30" pagination="true"
+            id="swiper-section" pagination-clickable="true" [autoplay]="{
+              delay: 4000,
+              pauseOnMouseEnter: true,
+              disableOnInteraction: false
+            }" navigation="false" [breakpoints]="{
+              '600': { slidesPerView: 1, spaceBetween: 0},
+              '768': { slidesPerView: 2, spaceBetween: 20, speed: 500},
+              '1025': { slidesPerView: 3, spaceBetween: 20, speed: 2000}
+            }" [allowTouchMove]="true">
+            <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1 py-4 h-auto">
+              <div class="mb-4 h-full">
                 <div
-                  class="w-full  p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)]  bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
+                  class="w-full p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
 
                   <!-- img -->
                   <div>
@@ -159,7 +162,6 @@
 
                 </div>
               </div>
-
             </swiper-slide>
           </swiper-container>
         </div>
