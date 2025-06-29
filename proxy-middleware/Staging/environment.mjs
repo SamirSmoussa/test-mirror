@@ -11,5 +11,7 @@ export default {
   tarasuldepartmentListUrl: 'https://tarasul2.swcc.gov.sa/ecm7/api/Integration/GetFcntctLkData',
 
   coopTrainingUrl: 'https://apitest.swcc.gov.sa/K2Intgration',
-  coopTrainingKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv'
+  coopTrainingKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikpv',
+
+  siteAuth: {username: 'devswa', password: 'S7aging$2025'}
 };
