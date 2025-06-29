@@ -18,7 +18,7 @@ export class WaterIncidentReportService {
   private apiUrl = environment.apiUrl + '/api/water-incident-reports';
   en = $localize`:@@en:en`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   /**
    * Get all available incident types
@@ -76,8 +76,8 @@ export class WaterIncidentReportService {
 
     // Add incident details
     formData.append('incidentTypeCode', request.incidentTypeCode);
-    if (request.comments) {
-      formData.append('comments', request.comments);
+    if (request.UserComment) {
+      formData.append('UserComment', request.UserComment);
     }
 
     // Add images
