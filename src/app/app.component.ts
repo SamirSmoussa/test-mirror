@@ -517,7 +517,7 @@ export class AppComponent implements OnInit {
         // console.log(window.botpress);
         // console.log(window.botpress.webchatIframe);
       }
-      dummy();
+      // dummy();
 
       // window.botpress.on('customEvent', (event: botpressEvent) => {
       //   if (event.name === 'desalinated') {
