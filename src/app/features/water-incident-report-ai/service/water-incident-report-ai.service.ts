@@ -72,8 +72,11 @@ export class WaterIncidentReportAiService {
 
     // Add incident details
     formData.append('incidentTypeCode', request.incidentTypeCode);
-    if (request.comments) {
-      formData.append('comments', request.comments);
+    if (request.UserComment) {
+      formData.append('UserComment', request.UserComment);
+    }
+    if (request.IncidentReferenceNumber) {
+      formData.append('incidentReferenceNumber', request.IncidentReferenceNumber);
     }
 
     // Add images
@@ -149,6 +152,18 @@ export class WaterIncidentReportAiService {
       // Single image
       formData.append('images', images);
     }
+  }
+
+  checkDuplicate(data: any): Observable<any> {
+    return this.http.post(this.apiUrl + '/check-duplicate-incident', data)
+  }
+
+  addSupportReport(
+    report: SubmitWaterIncidentReportDTO
+  ): Observable<any> {
+    const formData = this.createFormData(report);
+    return this.http.post(this.apiUrl + '/support-existing-water-incident-report', formData);
+
   }
 
 }

@@ -80,7 +80,7 @@ async function generateSitemap(hostname) {
     console.log('Using base URL for sitemap generation:', baseUrl);
 
     const languages = ['en', 'ar'];
-    const crawler = new SitemapCrawler(baseUrl, languages);
+    const crawler = new SitemapCrawler(baseUrl, languages, environment.siteAuth);
 
     await crawler.crawl();
     sitemapBuffer = await crawler.generateSitemap();

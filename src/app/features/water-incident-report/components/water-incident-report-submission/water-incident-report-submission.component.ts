@@ -220,7 +220,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
 
       // Incident details
       incidentTypeCode: ['', Validators.required],
-      comments: [''],
+      UserComment: [''],
       images: [null, Validators.required],
 
       // UI display fields
@@ -414,7 +414,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       identityNumber: this.report.reportedByUser?.identityNumber,
       mobileNumber: this.report.reportedByUser?.mobileNumber,
       incidentTypeCode: this.report.incidentTypeCode,
-      comments: this.report.comments,
+      UserComment: this.report.UserComment,
       latitude: this.report.incidentAddress?.latitude,
       longitude: this.report.incidentAddress?.longitude,
     });
@@ -512,7 +512,7 @@ export class WaterIncidentReportSubmissionComponent implements OnInit {
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
       incidentTypeCode: incidentTypeCode,
-      comments: this.form.value.comments,
+      UserComment: this.form.value.UserComment,
       images: this.form.value.images,
       // transaction IDs if available
       imageTransactionIds:
