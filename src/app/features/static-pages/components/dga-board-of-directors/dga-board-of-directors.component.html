@@ -1,10 +1,10 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
   <section class="bg-[#FAFAFA]">
     <!-- chairman section  -->
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pt-32 lg:pt-[200px] pb-[32px] lg:pb-[64px] relative">
+    <div class="dga-container pt-4 md:pt-28 pb-[32px] lg:pb-[64px] relative">
       <div class="flex flex-col xl:flex-row items-center gap-8 lg:gap-[50px] w-full">
         <!-- image with title -->
-        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
+        <div
           class="mt-9 xl:mt-0 w-full xl:w-[33%] h-[264.09px] py-6 bg-[#EDEDED] rounded-2xl flex-col justify-end items-center gap-3 inline-flex">
           <img class="w-[240px] h-[240px] md:h-[279.21px] md:w-[292px] rounded-[20px]" [src]="chairman.image"
             alt="Chairman" />
@@ -19,17 +19,16 @@
         </div>
 
         <!-- title  and details -->
-        <div data-aos="fade-up" data-aos-duration=" 300" data-aos-easing="ease-in-out"
-          class="flex-col justify-center items-center gap-4 inline-flex w-full xl:w-[70%]">
+        <div class="flex-col justify-center items-center gap-4 inline-flex w-full xl:w-[70%]">
           <div class="w-full  items-start justify-start gap-2.5 inline-flex">
 
-            <h3 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            <h3
               class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
               {{ language === "ar" ? chairman.nameAr : chairman.name }}
             </h3>
 
           </div>
-          <p class="self-stretch  text-start dga-text-title-desc ">
+          <p class="self-stretch  text-start dga-text-title-desc">
             {{
             language === "ar" ? chairman.descriptionAr : chairman.description
             }}
@@ -39,10 +38,11 @@
     </div>
 
     <!-- Board members section -->
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 pb-10 lg:pb-10 relative">
+    <div class="dga-container pb-10 lg:pb-10 relative">
       <div class="grid gap-8 xl:gap-10 w-full mx-auto grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
         <ng-container *ngFor="let member of boardMembers; let i = index">
-          <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
+          <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 600"
             class="p-5 rounded-2xl dga-shadow-sm flex flex-col justify-start items-center gap-4  border-2 border-transparent bg-white transition-all ease-linear duration-300">
             <!-- member image -->
             <img class="w-[200px] h-[200px] rounded-full object-cover" [src]="member.image"
@@ -121,7 +121,6 @@
             </p>
           </div>
         </div>
-
 
       </div>
     </div>

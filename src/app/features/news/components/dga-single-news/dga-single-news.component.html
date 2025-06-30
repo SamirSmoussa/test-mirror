@@ -7,7 +7,7 @@
   <!-- Arabic News Container -->
   <ng-container *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false">
     <div *ngIf="en == 'ar' && news?.newsAr != null && news?.newsAr.isDraft == false"
-      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      class="relative overflow-hidden dga-container my-10 lg:mb-10">
       <!-- Optional: Add breadcrumb here if needed -->
       <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
         [pageName]="pageName"></app-dga-breadcrumb>
@@ -22,7 +22,7 @@
       </div>
 
       <!-- Main image with load handling -->
-      <div class="w-full mb-10">
+      <div class="w-[90%] h-[90%] mx-auto">
         <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
           class="w-full h-full object-cover rounded-lg" />
       </div>
@@ -113,9 +113,9 @@
       </div>
 
       <!-- Main image with load handling -->
-      <div class="w-full mb-10">
+      <div class="w-[90%] h-[90%] mx-auto">
         <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
-          class="w-full h-full object-cover rounded-lg" />
+          class="w-[90%] h-[90%] object-cover rounded-lg" />
       </div>
 
       <!-- Date and location separator -->
@@ -206,9 +206,9 @@
         </h1>
       </div>
       <!-- Main image with load handling -->
-      <div class="w-full mb-10">
+      <div class="w-[90%] h-[90%] mx-auto">
         <img *ngIf="news && news.newsEn?.mainImage?.fileUrl" [src]="news.newsEn?.mainImage?.fileUrl" alt="News Image"
-          class="w-full h-full object-cover rounded-lg" />
+          class="w-[90%] h-[90%] object-cover rounded-lg" />
       </div>
 
       <!-- Date and location separator -->
@@ -280,7 +280,7 @@
 
 
   <!-- News Section -->
-  <div class="max-w-7xl px-6 lg:px-24 mx-auto my-20">
+  <div class="dga-container my-20">
     <h2
       class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]  mb-7">
       {{ en == 'en' ? 'News that may interest you' : 'أخبار قد تهمك' }}

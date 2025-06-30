@@ -58,7 +58,7 @@ export class DgaAllNewsComponent implements OnInit {
 
   // Pagination state
   currentPage: number = 1;
-  itemsPerPage: number = 20; // Match the API's default pageSize
+  itemsPerPage: number = 9; // Match the API's default pageSize
   totalPages: number = 1;
   totalCount: number = 0;
   hasNext: boolean = false;

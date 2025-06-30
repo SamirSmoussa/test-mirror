@@ -1,15 +1,16 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
   <!-- About Section -->
-  <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
-      <div class="mx-auto max-w-[1500px] relative flex flex-col-reverse xl:flex-row gap-16">
+  <div id="about-us" class="overflow-hidden" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class=" relative flex flex-col-reverse xl:flex-row gap-16">
         <div class="content-center xl:w-3/6">
-          <h3 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+          <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
             class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
             {{ en == "en" ? "Overview" : "نبذة عـن الهيئة" }}
           </h3>
           <app-content>
-            <p class="dga-text-title-desc">
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+              data-aos-delay="300">
               {{
               en == "en"
               ? "The Saudi Water Authority is the competent authority in the Kingdom for all water system affairs at the
@@ -27,7 +28,7 @@
           </app-content>
         </div>
 
-        <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="100"
           class="-z-10 overflow-hidden rounded-xl xl:w-3/6">
           <div class="vdoClip">
             <video class="animate-fade w-full h-full object-cover opacity-80" preload="metadata" autoplay [muted]="true"
@@ -44,12 +45,12 @@
   </div>
 
   <!-- About Section Description -->
-  <div id="about-us-decr" class="overflow-hidden bg-[var(--gray-bg-color)]" data-aos="fade-up" data-aos-duration="300"
-    data-aos-easing="ease-in-out">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
-      <div class="mx-auto max-w-[1500px] relative flex flex-col xl:flex-row gap-16 items-center">
+  <div id="about-us-decr" class="overflow-hidden bg-[var(--gray-bg-color)]" data-aos="fade-up" data-aos-duration="800"
+    data-aos-easing="ease-out">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class=" relative flex flex-col xl:flex-row gap-16 items-center">
         <div class="w-full xl:w-[45%]">
-          <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+          <div data-aos="fade-right" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="200"
             class="-z-10 w-full overflow-hidden">
             <img loading="lazy" src="../../assets/images/about-us/about_03.png"
               [alt]="en == 'en' ? 'about us' : 'التأسيس'" class="rounded-xl w-full h-[650px]" />
@@ -58,18 +59,18 @@
 
         <div class="xl:w-[45%]">
           <div>
-            <h3 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300"
               class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
               {{ en == "en" ? "Foundation" : "التأسيس" }}
             </h3>
             <app-content>
-              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="500"
-                data-aos-easing="ease-in-out">
+              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-delay="400">
                 {{
                 en == "en"
                 ? "The Saudi Water Authority was established pursuant to Cabinet Resolution No. (918) dated 28/10/1445
-                AH, which approved the transformation of the Saline Water Conversion Corporation into an authority named
-                the Saudi Water Authority. It was designated as the regulator of water service activities in the
+                AH, which approved the transformation of the Saline Water Conversion Corporation into an authority named
+                the Saudi Water Authority. It was designated as the regulator of water service activities in the
                 Kingdom."
                 : "تأسست الهيئة السعودية للمياه بموجب قرار مجلس الوزراء رقم (918) بتاريخ 28/10/1445هـ، الصادر بالموافقة
                 على تحويل (المؤسسة العامة لتحلية المياه المالحة) إلى هيئة باسم (الهيئة السعودية للمياه)، لتكون المنظم
@@ -80,13 +81,13 @@
           </div>
 
           <div>
-            <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="500"
               class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
               {{ en == "en" ? "Vision" : "رؤيتنا" }}
             </h4>
             <app-content>
-              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="500"
-                data-aos-easing="ease-in-out">
+              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-delay="600">
                 {{
                 en == "en"
                 ? "A globally distinguished model for sustainable management of water services and enabling innovation."
@@ -97,13 +98,13 @@
           </div>
 
           <div>
-            <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+            <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="700"
               class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
               {{ en == "en" ? "Mission" : "رسالتنا" }}
             </h4>
             <app-content>
-              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="500"
-                data-aos-easing="ease-in-out">
+              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-delay="800">
                 {{
                 en == "en"
                 ? "
@@ -126,15 +127,15 @@
     </div>
   </div>
 
-  <section class="w-full" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative" data-aos="fade-up"
-      data-aos-duration="300" data-aos-easing="ease-in-out">
-      <h4
+  <section class="w-full" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Strategic objectives" : "الأهداف الاستراتيجيـة" }}
       </h4>
       <app-content>
-        <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+        <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+          data-aos-delay="300">
           {{
           en == "en"
           ? "The key objectives of the strategy that guide us towards achieving a sustainable and efficient vision."
@@ -142,7 +143,8 @@
           }}
         </p>
       </app-content>
-      <div class="self-stretch" style="position: relative">
+      <div class="self-stretch" style="position: relative" data-aos="fade-up" data-aos-duration="800"
+        data-aos-easing="ease-out" data-aos-delay="400">
         <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
           id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" autoplay-delay="4000"
           autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{
@@ -150,7 +152,9 @@
             '768': { slidesPerView: 2, spaceBetween: 20 },
             '1025': { slidesPerView: 3, spaceBetween: 20, speed: 2000 }
           }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
-          <swiper-slide *ngFor="let item of cards" class="aos-init aos-animate mb-16 px-1 py-4 h-auto">
+          <swiper-slide *ngFor="let item of cards; let i = index" class="aos-init aos-animate mb-16 px-1 py-4 h-auto"
+            [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 500">
             <div class="mb-4 h-full">
               <div
                 class="w-full p-3 flex flex-col gap-6 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white hover:scale-[1.01] transition-all ease-linear duration-300 h-full object-cover">
