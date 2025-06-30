@@ -203,11 +203,11 @@ export class DgaHomeComponent implements OnInit {
       );
     }
 
-    // if (this.isBrowser) {
-    //   setTimeout(() => {
+    if (this.isBrowser) {
+      setTimeout(() => {
         this.showContent = true;
-    //   }, 10000); // 1000ms = 1 second
-    // }
+      }, 100); // 1000ms = 1 second
+    }
 
   }
 
