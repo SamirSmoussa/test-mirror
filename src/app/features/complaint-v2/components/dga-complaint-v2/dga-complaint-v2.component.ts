@@ -530,11 +530,12 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   private handleSuccessfulSubmission(res: any): void {
-    this.sweetAlertService.successWithRating(
-      this.en == 'en' ? 'Request Submitted Successfully' : 'تم تقديم الطلب بنجاح',
+    this.sweetAlertService.successWithRatingCustom(
+      this.en == 'en' ? 'Request Submitted Successfully!' : 'تم تقديم الطلب بنجاح!',
       this.en == 'en'
         ? `Your Complaint # ${res?.data?.id} has been received. We will contact you shortly with further details.`
-        : `تم استلام الشكوى رقم # ${res?.data?.id} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
+        : `تم استلام الشكوى رقم # ${res?.data?.id} الخاص بك، سنتواصل معك قريباً لتزويدك بأي مستجدات أو معلومات إضافية.`,
+        this.en
     );
 
     this.resetForm();
@@ -1054,5 +1055,24 @@ export class DgaComplaintV2Component implements OnInit {
         }
       });
     }
+  }
+
+  // for testing
+  successWithRating(): void {
+    this.sweetAlertService.successWithRating(
+      this.en == 'en' ? 'Request Submitted Successfully' : 'تم تقديم الطلب بنجاح',
+      this.en == 'en'
+        ? `Your Complaint # ${1} has been received. We will contact you shortly with further details.`
+        : `تم استلام الشكوى رقم # ${1} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
+    );
+  }
+  successWithRatingCustom(): void {
+    this.sweetAlertService.successWithRatingCustom(
+      this.en == 'en' ? 'Request Submitted Successfully!' : 'تم تقديم الطلب بنجاح!',
+      this.en == 'en'
+        ? `Your Complaint # ${1} has been received. We will contact you shortly with further details.`
+        : `تم استلام الشكوى رقم # ${1} الخاص بك، سنتواصل معك قريباً لتزويدك بأي مستجدات أو معلومات إضافية.`,
+      this.en
+    );
   }
 }
