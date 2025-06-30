@@ -38,4 +38,10 @@ export class DgaFooterComponent {
         'lang'
       );
   }
+
+  dgaLink() {
+    if (this.isBrowser) {
+      window.open(this.en == 'ar' ? 'https://my.gov.sa/ar' : 'https://my.gov.sa/en', '_blank');
+    }
+  }
 }
