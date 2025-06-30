@@ -18,11 +18,11 @@ export class AcceptPolicyComponent {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
-      setTimeout(() => {
-        this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
-      }, 5000);
-    }
+    // if (this.isBrowser) {
+    //   setTimeout(() => {
+    //     this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
+    //   }, 5000);
+    // }
   }
 
   acceptPolicy() {
