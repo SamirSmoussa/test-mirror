@@ -63,6 +63,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   showReasons: any[] = [];
   selectedReasons: any[] = [];
   answer: boolean = false;
+  comment: string = '';
+  selectedGender: string = '';
 
   // UI state
   showSuccessMessage: boolean = false;
@@ -92,6 +94,9 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     if (this.isBrowser) {
       this.updateUrlState();
       this.getUserIp();
+
+      console.log('xxxx environment.production', environment.production);
+      console.log('xxxx environment.staging', environment.staging );
 
       if (environment.production || environment.staging) {
         this.getReasons();
@@ -140,6 +145,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.showHavePreviouslyProvidedFeedbackMsg = false;
     this.selectedReasons = [];
     this.answer = false;
+    this.comment = '';
+    this.selectedGender = '';
   }
 
   getUserIp() {
@@ -158,6 +165,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.evaluationPageService.getReasons().subscribe({
         next: (response) => {
           this.reasons = response;
+          console.log('xxxx reasons', this.reasons );
+
         },
         error: (error) => { },
       });
@@ -170,12 +179,14 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.answer = answer;
   }
 
-  submit(): void {
+  submit(): void { // todo ro
     this.evaluationPage = {
       answer: this.answer,
       fullUrl: this.fullUrl,
       ipAddress: this.userIpAddress,
       ReasonIds: this.selectedReasons,
+      comment: this.comment,
+      gender: this.selectedGender,
     };
 
     this.evaluationPageService.add(this.evaluationPage).subscribe({
@@ -228,12 +239,16 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
     if (this.isServer) {
       this.fullUrl = this.originUrl;
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
   }
 }
