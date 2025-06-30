@@ -28,12 +28,12 @@ export class EventPopupComponent {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
-      setTimeout(() => {
-        const popupState = localStorage.getItem('showEventPopup');
-        this.showEventPopup = popupState ? popupState === 'true' : false;
-      }, 3000);
-    }
+    // if (this.isBrowser) {
+    //   setTimeout(() => { شاركنا التطوير 
+    //     const popupState = localStorage.getItem('showEventPopup');
+    //     this.showEventPopup = popupState ? popupState === 'true' : false;
+    //   }, 3000);
+    // }
   }
 
   acceptEventOrNotInterest() {
