@@ -83,6 +83,10 @@ input[type="checkbox"]:checked:active {
   @apply text-[#104631];
 }
 
+.dga-container {
+  @apply mx-auto px-4 md:px-6 max-w-[1500px] lg:px-20;
+}
+
 // @import "./fontface";
 @import "./variables";
 @import "./mixin";
@@ -200,6 +204,7 @@ input[type="checkbox"]:checked:active {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden !important;
 }
 
 body {

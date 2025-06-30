@@ -1,7 +1,7 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
   [isBodyOverlapped]="true">
   <!-- tabs  -->
-  <div class="w-full overflow-x-auto mb-12 px-7">
+  <div class="w-full overflow-x-auto mb-12">
     <div class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex items-center outline-none no-scrollbar">
       <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px]">
         <!-- Loop through tabs -->
@@ -24,7 +24,7 @@
   </div>
 
   <!-- content  -->
-  <div *ngIf="currentSector" class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible p-6 sm:p-8">
+  <div *ngIf="currentSector" class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible ">
     <div class="w-full xl:w-1/2 flex flex-col justify-between">
       <div class="flex flex-col h-full">
         <!-- <div class="flex items-center gap-2 sm:gap-[8px] mb-4 sm:mb-6">
@@ -80,9 +80,9 @@
   </div>
   <!-- First Section-->
   <section *ngIf="currentSector && currentSector.id == 4"
-    class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible p-6 sm:p-8" data-aos="fade-up"
-    data-aos-duration="300" data-aos-easing="ease-in-out">
-    <div class="w-full bg-[var(--gray-bg-color)] p-6 sm:p-8 relative rounded-lg">
+    class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible " data-aos="fade-up" data-aos-duration="300"
+    data-aos-easing="ease-in-out">
+    <div class="w-full bg-[var(--gray-bg-color)]  relative rounded-lg">
       <div class="flex flex-col gap-y-10 xl:flex-row items-center gap-x-10">
         <div class="relative w-full h-auto xl:h-[348px] overflow-hidden rounded-xl me-auto" data-aos="fade-up"
           data-aos-duration="500" data-aos-easing="ease-in-out">
@@ -171,7 +171,7 @@
     </div>
   </section>
   <!-- button  -->
-  <div class="p-6 sm:p-8" *ngIf="currentSector">
+  <div class="" *ngIf="currentSector">
     <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
       <app-dga-button [color]="
           'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'

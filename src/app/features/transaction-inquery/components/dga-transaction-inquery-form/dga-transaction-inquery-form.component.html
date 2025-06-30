@@ -11,7 +11,7 @@
 
 
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
-  [isBodyOverlapped]="false">
+  [isBodyOverlapped]="true">
 
   <!-- overlapped page -->
   <section>
@@ -32,7 +32,7 @@
       <form [formGroup]="form" (ngSubmit)="submitForm()">
         <div>
           <!-- type1 -->
-          <div class=" px-5 md:px-12 my-6 ">
+          <div class="my-6 ">
             <!-- National ID/Iqama -->
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
@@ -89,7 +89,7 @@
 
             </div>
 
-            <div *ngIf="requestType == 'received'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div *ngIf="requestType == 'received'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
 
               <app-text-input-modern-2 [Disabled]="!isCheckNafath" [formControl]="$any(form.get('received_ID'))"
@@ -137,7 +137,7 @@
           </div>
 
         </div>
-        <div class="px-5 md:px-12 mt-4">
+        <div class=" mt-4">
 
           <button type="submit" [disabled]="form.invalid || !isCheckNafath  "
             class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
@@ -150,7 +150,7 @@
     </div>
 
 
-    <div *ngIf="result != null && noResult == null && requestType == 'created'  " class="px-5 md:px-12 my-6">
+    <div *ngIf="result != null && noResult == null && requestType == 'created'  " class=" my-6">
       <div class="mx-auto w-full mb-6 ">
         <h2
           class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
@@ -245,7 +245,7 @@
 
 
 
-    <div *ngIf="noResult != null && requestType == 'created'   " class="px-5 md:px-12 my-6 ">
+    <div *ngIf="noResult != null && requestType == 'created'   " class=" my-6 ">
       <div class="mx-auto w-full mb-6 ">
         <h2
           class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
@@ -353,7 +353,7 @@
       </div>
     </div>
 
-    <div *ngIf="noResult != null && requestType !== 'created'   " class="px-5 md:px-12 my-6 ">
+    <div *ngIf="noResult != null && requestType !== 'created'   " class=" my-6 ">
       <div class="mx-auto w-full mb-6 ">
         <h2
           class="dga-text-30 text-[var(--dga-black-text-color)] my-4 relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
