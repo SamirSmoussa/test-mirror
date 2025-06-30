@@ -2,8 +2,8 @@
   <app-dga-loader> </app-dga-loader>
 </div>
 
-<div class="bg-[#F7FDF9]">
-  <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 pt-8 pb-8 md:pb-10">
+<div class="bg-[var(--dga-green-light-bg-color)] min-h-56  w-full">
+  <div class="dga-container   pt-5 pb-8 md:pb-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div *ngIf="showLogo" class="w-full lg:col-span-8">
         <app-skeleton [row]="[1]"></app-skeleton>
@@ -18,14 +18,6 @@
             {{en === 'en' ? pageName.en : pageName.ar}}
 
           </h1>
-
-
-
-
-
-
-
-
         </div>
         <p class="text-[var(--dga-black-text-color)] dga-text-title-desc">
           {{en === 'en' ? description.en : description.ar}}
@@ -40,7 +32,7 @@
 
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 gap-8 relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 dga-container   gap-8 relative">
   <!-- form right Column: -->
   <div class="lg:col-span-8 my-4">
     <form [formGroup]="form" (ngSubmit)="onSubmit()">

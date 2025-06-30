@@ -5,7 +5,7 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
   [isBodyOverlapped]="true" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
   <!-- overlapped page -->
-  <section *ngIf="isInquiry" class="my-8 ">
+  <section *ngIf="isInquiry" class="my-4 ">
     <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6"
       [ngClass]="
         inquiryForm.invalid && !inquiryForm.pristine && inquiryForm.touched

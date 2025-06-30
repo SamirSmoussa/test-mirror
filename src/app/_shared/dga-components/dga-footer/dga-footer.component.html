@@ -1,6 +1,6 @@
 <footer id="footer" class="bg-[#104631] overflow-hidden relative" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="text-[14px] mx-auto max-w-7xl px-6 lg:px-8 pt-[40px] pb-[5px]">
+  <div class="text-[14px] dga-container pt-[40px] pb-[5px]">
     <!-- Footer Nav -->
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 lg:gap-8">
       <!-- First list goes here -->
@@ -136,7 +136,7 @@
         <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
         <ul role="list" class="mt-[16px] space-y-4">
           <li>
-            <a target="_blank" [href]="[en == 'ar' ? 'https://my.gov.sa/ar' : 'https://my.gov.sa/en']"
+            <a (click)="dgaLink()"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? 'المنصة الوطنية' : "National platform" }}
             </a>

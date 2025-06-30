@@ -2,8 +2,7 @@
   [isBodyOverlapped]="true">
 
   <!-- filter -->
-  <div
-    class="w-full max-w-[1350px] mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 px-4 py-3 ">
+  <div class="w-full mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 ">
 
     <!-- Request Type Section -->
     <div class="flex  w-full md:w-auto overflow-x-auto">
@@ -22,20 +21,22 @@
 
   </div>
 
-  <hr class="w-full max-w-[1350px] mx-auto my-4">
+  <hr class="dga-container my-4">
 
 
   <!-- table -->
 
   <div>
-    <div class="mx-auto w-full overflow-x-auto px-4">
-      <div class="" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
+    <div class="mx-auto w-full overflow-x-auto ">
+      <div class="" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="400">
         <div class="overflow-x-auto no-scrollbar">
           <!-- Mobile Table Wrapper -->
           <div class=" rounded-xl">
             <!-- Mobile View -->
             <div class="block h-auto md:hidden">
-              <div *ngFor="let rule of paginatedRules; let i = index"
+              <div *ngFor="let rule of paginatedRules; let i = index" [attr.data-aos]="'fade-up'"
+                [attr.data-aos-duration]="'500'" [attr.data-aos-easing]="'ease-out'"
+                [attr.data-aos-delay]="(i * 50) + 500"
                 class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm  p-4">
                 <div class="mb-4">
                   <p class="">
@@ -101,7 +102,7 @@
           </div>
 
           <!-- Table Footer -->
-          <div class="p-2 mt-4 z-50">
+          <div class=" mt-4 z-50">
             <div class="flex md:flex-row flex-col md:justify-between md:items-center items-start md:gap-0 gap-4">
               <div class="text-[#B2B2B2] text-[16px] font-medium">
                 {{ language === "ar" ? "إظهار" : "Showing" }} {{ currentPageItemsStart }}
