@@ -22,7 +22,7 @@
       </div>
 
       <!-- Main image with load handling -->
-      <div class="w-[90%] h-[90%] mx-auto">
+      <div class="w-[90%] h-[90%] mx-auto mb-4">
         <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
           class="w-full h-full object-cover rounded-lg" />
       </div>
@@ -113,7 +113,7 @@
       </div>
 
       <!-- Main image with load handling -->
-      <div class="w-[90%] h-[90%] mx-auto">
+      <div class="w-[90%] h-[90%] mx-auto mb-4">
         <img *ngIf="news && news.newsAr?.mainImage?.fileUrl" [src]="news.newsAr?.mainImage?.fileUrl" alt="News Image"
           class="w-[90%] h-[90%] object-cover rounded-lg" />
       </div>
@@ -206,10 +206,12 @@
         </h1>
       </div>
       <!-- Main image with load handling -->
-      <div class="w-[90%] h-[90%] mx-auto">
+      <div class="w-[90%] h-[90%] mx-auto mb-4">
         <img *ngIf="news && news.newsEn?.mainImage?.fileUrl" [src]="news.newsEn?.mainImage?.fileUrl" alt="News Image"
-          class="w-[90%] h-[90%] object-cover rounded-lg" />
+          class="w-full h-full object-cover rounded-lg" />
       </div>
+
+
 
       <!-- Date and location separator -->
       <div class="dga-text-title-desc flex lg:gap-5 mb-10 border-y-[1px] py-2 gap-3 justify-start lg:justify-start">
