@@ -1,18 +1,20 @@
 <!-- Header Section -->
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
   <!-- Content Section 1: مسؤوليتنا الاجتماعية -->
-  <div class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
+  <div class="flex flex-col dga-container py-5 lg:py-10 relative" data-aos="fade-up" data-aos-duration="600"
+    data-aos-easing="ease-out" data-aos-once="true">
     <div class="flex flex-col-reverse xl:flex-row justify-end items-center gap-8 xl:gap-16">
       <!-- text -->
       <div class="w-full xl:w-1/2">
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ en === "ar" ? "مسؤوليتنا الاجتماعية" : "Social Responsibility" }}
         </h2>
 
         <app-content>
           <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify" data-aos="fade-up"
-            data-aos-duration="400" data-aos-easing="ease-in-out">
+            data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
             {{
             en === "ar"
             ? "نؤمن في الهيئة السعودية للمياه أن المشاركة المجتمعية والوطنية تجسّد الالتزام بمسؤوليتها تجاه المجتمع،
@@ -28,8 +30,8 @@
         </app-content>
       </div>
 
-      <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
-        class="w-full xl:w-1/2 xl:h-[317px]">
+      <div data-aos="fade-left" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="100"
+        data-aos-once="true" class="w-full xl:w-1/2 xl:h-[317px]">
         <img src="assets/images/local-auth/مسؤوليتنا الاجتماعية.webp" alt="Social Responsibility Image"
           class="w-full h-full object-cover rounded-xl" />
       </div>
@@ -37,10 +39,12 @@
   </div>
 
   <div class="w-full bg-[var(--dga-green-light-bg-color)]">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 flex flex-col gap-8">
+    <div class="dga-container py-5 lg:py-10 flex flex-col gap-8" data-aos="fade-up" data-aos-duration="600"
+      data-aos-easing="ease-out" data-aos-once="true">
       <!-- العنوان الرئيسي مع الخط الأخضر -->
 
-      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
         {{ en === "ar" ? "مبادراتنا" : "Our Initiatives" }}
       </h2>
@@ -48,9 +52,9 @@
       <!-- محتوى المبادرات مع الخط الرمادي المتصل -->
       <div class="self-stretch flex flex-col gap-8 w-full">
         <!-- مبادرة 1 -->
-        <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+        <div data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300"
+          data-aos-once="true">
+          <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
             ? "مبادرة أكاديمية أجيال للأطفال"
@@ -58,8 +62,7 @@
             }}
           </h4>
           <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify" data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify">
               {{
               en === "ar"
               ? "إيمانًا من الهيئة بأن العمل التكاملي أساس في بناء المجتمعات المستدامة، أسسنا أكاديمية أجيال لرفع وعي
@@ -68,7 +71,7 @@
               الجهود المجتمعية."
               :
               "In line with our belief that integrated efforts are fundamental to building sustainable communities, the
-              Saudi Water Authority established Ajyal Academy to raise awareness among future generations about water
+              Saudi Water Authority established Ajyal Academy to raise awareness among future generations about water
               conservation practices and to foster a generation of innovators in the water sector. Through this academy,
               we aim to enhance social impact by promoting water resource stewardship and reinforcing sustainability
               values through active community engagement."
@@ -76,11 +79,11 @@
             </p>
           </app-content>
         </div>
-        <!-- مبادرة 2 -->
 
-        <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+        <!-- مبادرة 2 -->
+        <div data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="400"
+          data-aos-once="true">
+          <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
             ? "مبادرة رفع جودة الحياة"
@@ -88,15 +91,14 @@
             }}
           </h4>
           <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify" data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify">
               {{
               en === "ar"
               ? "نسعى في الهيئة السعودية للمياه إلى الارتقاء بالمشهد الحضري، وزيادة مساحات الغطاء النباتي في محافظات
               المملكة والمرافق العامة كافة، إضافة إلى جهودنا في رفع مستوى الوعي لتبني نمط الحياة الصحية، ودعم أهداف
               تنمية المجتمعات، كما ننظم العديد من المبادرات الإنسانية؛ إيمانًا منّا بمسؤوليتنا تجاه مجتمعنا."
               : "At the Saudi Water Authority, we are committed to improving the urban landscape and expanding green
-              spaces across the Kingdom’s governorates and public facilities. Our efforts also extend to raising
+              spaces across the Kingdom's governorates and public facilities. Our efforts also extend to raising
               awareness about healthy lifestyle choices and supporting community development goals. In addition, we
               organize a range of humanitarian initiatives as part of our firm commitment to social responsibility. "
               }}
@@ -105,10 +107,9 @@
         </div>
 
         <!-- مبادرة 3 -->
-
-        <div>
-          <h4 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
+        <div data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="500"
+          data-aos-once="true">
+          <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
             ? "مبادرة تبني المبتكرين"
@@ -116,8 +117,7 @@
             }}
           </h4>
           <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify" data-aos="fade-up"
-              data-aos-duration="400" data-aos-easing="ease-in-out">
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify">
               {{
               en === "ar"
               ? "نؤمن في الهيئة السعودية للمياه أن الابتكار ركيزة أساسية لاستدامة الأمن المائي ودعم الاقتصاد الوطني، إذ
@@ -128,7 +128,7 @@
               : "We believe that innovation is a cornerstone of water security and a driver of national economic growth.
               The Saudi Water Authority is dedicated to supporting high-impact initiatives and nurturing innovators in
               water technologies, thereby enriching local content and turning creative ideas into tangible solutions. In
-              line with this vision, we launched the SWA Thon Innovators Hackathon a program featuring five specialized
+              line with this vision, we launched the SWA Thon Innovators Hackathon a program featuring five specialized
               tracks that offers participants the opportunity to work in multidisciplinary teams to develop innovative
               solutions to water sector challenges using creative thinking methods and modern technologies."
               }}
@@ -141,16 +141,20 @@
 
   <!-- Content Section: برامجنا -->
   <div class="w-full">
-    <div class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
-      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+    <div class="flex flex-col dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600"
+      data-aos-easing="ease-out" data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
         {{ en === "ar" ? "برامجنا" : "Our Programs" }}
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" data-aos="fade-up" data-aos-duration="350"
-        data-aos-easing="ease-in-out">
-        <app-dga-news-card *ngFor="let card of cardsData" [news]="card" [btn]="false"
-          [description]="true"></app-dga-news-card>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" data-aos="fade-up" data-aos-duration="600"
+        data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
+        <app-dga-news-card *ngFor="let card of cardsData; let i = index" [news]="card" [btn]="false"
+          [description]="true" [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'600'"
+          [attr.data-aos-easing]="'ease-out'" [attr.data-aos-delay]="(i * 100) + 400"
+          [attr.data-aos-once]="'true'"></app-dga-news-card>
       </div>
     </div>
   </div>

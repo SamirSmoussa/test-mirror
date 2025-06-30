@@ -1,8 +1,8 @@
 <app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName">
 
-  <div class="overflow-hidden" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
+  <div class="overflow-hidden dga-container" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
     <div>
-      <div class="mx-auto relative flex flex-col-reverse xl:flex-row gap-8 lg:gap-12 xl:gap-16">
+      <div class="relative flex flex-col-reverse xl:flex-row gap-8 lg:gap-12 xl:gap-16">
 
 
 
@@ -41,7 +41,7 @@
     </div>
   </div>
 
-  <div class="mt-20">
+  <div class="mt-20 dga-container">
     <div class="flex flex-col gap-10">
       <div class="flex flex-col md:gap-[18px] gap-3">
         <div class="flex gap-2 items-center">
@@ -69,7 +69,7 @@
   </div>
 
 
-  <div class="mt-20">
+  <div class="mt-20 dga-container">
 
     <!-- Main Title -->
     <div class="mb-12">
@@ -240,7 +240,7 @@
         of appeal to the Data Management Office at the authority via email at'
         : 'عند رغبة الفرد في التظلم على رفض الطلب أو التمديد، يمكنه تقديم إشعار خطي أو إلكتروني بالتظلم إلى مكتب إدارة
         البيانات في الهيئة على البريد الإلكتروني' }}
-        <a href="mailto:DMO@SWA.GOV.SA" class="link-DGA underline">{{ 'DMO@SWA.GOV.SA ' }}</a>
+        <a href="mailto:DMO@SWA.GOV.SA" class="link-DGA hover:underline">{{ 'DMO@SWA.GOV.SA ' }}</a>
         {{ en === 'en'
         ? 'within a period not exceeding 10 business days from the date of receiving the decision.'
         : 'خلال فترة زمنية لا تتجاوز (10) أيام عمل من استلامه قرار الرفض.' }}

@@ -2,8 +2,7 @@
   [isBodyOverlapped]="true">
 
   <!-- Search -->
-  <div
-    class="w-full max-w-[1350px] mx-auto flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 px-4  ">
+  <div class="w-full flex flex-col-reverse  md:flex-row justify-center items-center md:justify-between gap-4 ">
 
     <!-- Dropdown Form Section -->
     <form [formGroup]="filter" class=" w-full md:w-[70%]  flex flex-col sm:flex-row xl:flex-row items-center gap-4  ">
@@ -27,12 +26,12 @@
 
   </div>
 
-  <hr class="w-full max-w-[1350px] mx-auto my-4">
+  <hr class="w-full my-4">
 
 
 
   <!-- cards -->
-  <section class="px-5 ">
+  <section>
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 ">
 
       <app-dga-news-card *ngFor="let newsItem of filteredCards" [news]="newsItem"></app-dga-news-card>
