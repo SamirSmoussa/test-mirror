@@ -58,6 +58,7 @@ import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-butto
 import { exactLengthValidator } from '../../../../_shared/_forms/custom-validation/phoneNumberValidator';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { SaudiCityApiService } from '../../../../_shared/_services/saudi-city-api.service';
+import { UtcToLocalPipe } from '../../../../_shared/pipes/utc-to-local.pipe';
 
 @Component({
   selector: 'app-dga-complaint-v2',
@@ -76,7 +77,8 @@ import { SaudiCityApiService } from '../../../../_shared/_services/saudi-city-ap
     ReactiveFormsModule,
     DgaButtonComponent,
     DropdownInputComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
+    UtcToLocalPipe
   ],
   animations: [
     trigger('fadeAnimation', [
