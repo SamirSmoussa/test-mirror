@@ -46,7 +46,7 @@ export class ReportsService {
       fileUrl: this.cdn +
         (this.en === 'ar' ?
           'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf'
-          : 'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources_en.pdf'),
+          : 'Reports/Sustainability_Report_2024_Every_Drop_Counts_Every_Step_Matters.pdf'),
       date: '2024',
       img: '/assets/images/reports/sustainability-report-2024_3.webp',
       color: '#DBA102',
