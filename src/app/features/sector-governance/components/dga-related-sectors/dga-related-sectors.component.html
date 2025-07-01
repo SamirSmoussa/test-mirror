@@ -26,7 +26,7 @@
   <!-- content  -->
   <div *ngIf="currentSector" class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible ">
     <div class="w-full xl:w-1/2 flex flex-col justify-between">
-      <div class="flex flex-col h-full">
+      <div class="flex flex-col">
         <!-- <div class="flex items-center gap-2 sm:gap-[8px] mb-4 sm:mb-6">
             <h1 class="dga-text-20 text-[var(--dga-green-text-color)] font-bold">
               {{
@@ -38,6 +38,17 @@
           </div> -->
 
         <!-- sub titles -->
+        <p *ngIf="currentSector.slug != 'swpc'" class="text-[var(--dga-green-text-color)] dga-text-30 mb-4">
+          {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
+        </p>
+        <p *ngIf="currentSector.slug != 'swpc'" class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto">
+          {{
+          en === "ar"
+          ? currentSector.descriptionAr
+          : currentSector.description
+          }}
+        </p>
+
         <div>
           <div *ngFor="
               let i of currentSector.sub_titles?.length
@@ -60,16 +71,20 @@
           </div>
         </div>
 
-        <p *ngIf="currentSector.slug != 'swpc'" class="text-[var(--dga-green-text-color)] dga-text-30 mb-4">
-          {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
-        </p>
-        <p *ngIf="currentSector.slug != 'swpc'" class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto">
-          {{
-          en === "ar"
-          ? currentSector.descriptionAr
-          : currentSector.description
-          }}
-        </p>
+
+        <!-- button  -->
+        <div class="" *ngIf="currentSector">
+          <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
+            <app-dga-button [color]="
+            'bg-[var(--dga-primary-btn-color)] mb-4 hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          " [icon]="
+            language == 'en'
+              ? 'fa-solid fa-arrow-right'
+              : 'fa-solid fa-arrow-left'
+          " [title]="en == 'en' ? 'Explore Our Website' : 'لزيارة الموقع'"></app-dga-button>
+          </a>
+        </div>
+
       </div>
     </div>
 
@@ -170,16 +185,5 @@
       </div>
     </div>
   </section>
-  <!-- button  -->
-  <div class="" *ngIf="currentSector">
-    <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
-      <app-dga-button [color]="
-          'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
-        " [icon]="
-          language == 'en'
-            ? 'fa-solid fa-arrow-right'
-            : 'fa-solid fa-arrow-left'
-        " [title]="en == 'en' ? 'Explore Our Website' : 'لزيارة الموقع'"></app-dga-button>
-    </a>
-  </div>
+
 </app-dga-page-container>
