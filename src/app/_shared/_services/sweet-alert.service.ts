@@ -317,7 +317,7 @@ export class SweetAlertService {
   //   });
   // }
 
-  successWithRating(title: string, text: string) {
+  successWithRatingV1(title: string, text: string) {
     return new Promise<void>((resolve) => {
       Swal.fire({
         width: '40rem',
@@ -385,23 +385,10 @@ export class SweetAlertService {
     });
   }
 
-  // custom design and content for complaint service
-  successWithRatingCustom(title: string, text: string, lang: string) {
+  // V2 of successWithRating
+  // new design (dga) + html content can be passed (optional)
+  successWithRating(title: string, text: string, contentHtml?: string) {
     return new Promise<void>((resolve) => {
-      const isArabic = lang === 'ar';
-
-      const contentHtml = isArabic ? `
-        <ul style="margin-top: 20px; margin-bottom: 20px; padding-right: 20px; line-height: 1.6; list-style-type: disc;">
-          <li style="margin-bottom: 12px;">يمكنك متابعة حالة الشكوى في أي وقت من خلال خدمة <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">الاستعلام عن شكوى</a> <img src="${this.icon['link']}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
-          <li>لمزيد من الدعم أو الاستفسارات، يمكنك التواصل معنا عبر الحساب الرسمي لخدمة المستفيدين <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${this.icon['link']}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
-        </ul>
-      ` : `
-        <ul style="margin-top: 20px; margin-bottom: 20px; padding-left: 20px; line-height: 1.6; list-style-type: disc;">
-          <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">complaint inquiry service</a> <img src="${this.icon['link']}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
-          <li>For more support or inquiries, you can contact us through the official beneficiaries service account <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${this.icon['link']}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
-        </ul>
-      `;
-
       Swal.fire({
         width: '35rem',
         customClass: {
@@ -421,7 +408,7 @@ export class SweetAlertService {
         html: `
           <p>${text}</p>
             
-          ${contentHtml}
+          ${contentHtml || ''}
 
           <div id="rating-dga-component-container"></div>
         `,
