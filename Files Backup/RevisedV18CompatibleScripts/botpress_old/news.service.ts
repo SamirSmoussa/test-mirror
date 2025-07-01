@@ -1,0 +1,2490 @@
+import { Injectable } from '@angular/core';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Observable, of } from 'rxjs';
+
+export interface NewsItem {
+  id: number;
+  shortTitle: string;
+  shortTitleAr: string;
+  title: string;
+  titleAr: string;
+  imageUrl: string;
+  contentImageUrl: string;
+  location: string;
+  dateEn: string;
+  date: string;
+  readTime: string;
+  content: string;
+  contentAr: string;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class NewsService {
+  en = $localize`:@@en:en`;
+
+  private newsItems: NewsItem[] = [
+    {
+      id: 3,
+      shortTitle: 'H.E. Governor of SWA',
+      shortTitleAr: 'معالي رئيس الهيئة',
+      title:
+        'H.E. President of SWA, Appreciates the Kingdom’s Leadership, Emphasizes a Remarkable Leap for the Future of the Water Sector',
+      titleAr:
+        'معالي العبدالكريم يشكر القيادة على تحويل "التحلية" الى الهيئة السعودية للمياه',
+      imageUrl: '../../assets/images/news/Governor.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'May 7, 2024',
+      date: this.en == 'ar' ? 'مايو 7, 2024' : 'May 7, 2024',
+      readTime: this.en == 'ar' ? 'دقيقتان للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-1-image.webp',
+      content: `<p>H. E. Eng. Abdullah bin Ibrahim Al-Abdulkarim, the President of the Saudi Water Authority, expressed his gratitude and appreciation to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and H. R. H. Crown Prince, Mohammed bin Salman, for the approval of the Cabinet to transform the Saline Water Conversion Corporation (SWCC) into the Saudi Water Authority (SWA) and the approval of its regulatory arrangements.</p>
+            </br>
+            <p>He stated that "The Cabinet's approval to regulate SWA represents a significant step towards developing the water system in the Kingdom and enhancing its effectiveness to ensure water security, as well as maximizing its developmental and economic roles." He noted that this approval marks a qualitative leap in a journey spanning fifty years, culminating the continuous care provided to the water sector in the Kingdom by the wise leadership. He emphasized that this transformation clearly reflects their support for developing the water sector, benefiting from the capabilities of SWA and its previous global leadership in innovation, development, industrial localization, and patents under its previous name.</p>
+            </br>
+            <p>He further added in a statement to the Saudi Press Agency that SWA will build on previous global successes and records, including the Kingdom's ranking as the top producer of desalinated water by 11.5 million cubic meters, the development of production and strategic storage systems, and many significant achievements in the water sector locally and globally. SWA will move to a new stage of advancement and prosperity, relying on its highly efficient expertise, continuous passion for excellence, innovation, and contributing to realizing Saudi Vision goals in sustainability, quality of life, and economic diversification.</p>
+            </br>
+            <p>Additionally, Al-Abdulkarim highlighted that the future roles of the SWA will focus on maximizing its supervisory and strategic role in regulating and overseeing the water sector. This includes studying and approving the cost and price structures associated with providing services in the Kingdom, regulating commercial agreements with entities related to the water sector, managing water security, conducting a comprehensive assessment of the readiness and reliability of infrastructure, and supervising natural resource assets and strategic reserves.</p>
+            </br>
+            <p>He concluded his statement by affirming that the Saudi Water Authority will contribute to completing the development of the water sector to continue its global leadership and enhance it by encouraging innovation in the water sector, supporting research and studies in its areas of specialization, as well as representing the Kingdom in relevant international entities and organizations.</p>
+            `,
+      contentAr: `
+            <p>رفع معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم شكره وتقديره لمقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود، وسمو ولي عهده الأمين - حفظهما الله - بمناسبة صدور قرار مجلس الوزراء بالموافقة على تحويل المؤسسة العامة لتحلية المياه المالحة إلى الهيئة السعودية للمياه، والموافقة على ترتيباتها التنظيمية.</p>
+            </br>
+            <p>وقال معاليه "إنّ موافقة مجلس الوزراء على هذا التحوّل يمثل خطوة مهمة لمواصلة منظومة المياه في المملكة تطورها، وتعزيز فاعليتها لضمان الأمن المائي، وتعظيم دورها التنموي والاقتصادي"، مشيراً إلى أن هذا القرار يمثل نقلة نوعية في مسيرة المؤسسة العامة لتحلية المياه المالحة الممتدة منذ تأسيسها قبل خمسين عامًا، وتتوج الرعاية المستمرة التي حظي بها قطاع المياه في المملكة من القيادة الرشيدة، كون هذا التحول يعدُّ استمراراً لدعمها قطاع المياه، والاستفادة من الأصول والمقدرات والابتكارات والخبرات المعرفية والبشرية الحالية.</p>
+            </br>
+            <p>وأضاف معاليه إلى أن الهيئة ستكون امتدادًا لما تحقق من نجاحات عالمية وأرقام قياسية، تمثلت في ريادة المملكة عالمياً في إنتاج المياه المحلاة وصل إلى 11.5 مليون متر مكعب، وتطوير منظومات الإنتاج والخزن الاستراتيجي، مستندةً إلى ما تملكه من خبرات ذات كفاءات عالية، وشغف مستمر للإنجاز والتميّز والابتكار، لتساهم في مواكبة رؤية السعودية 2030، وتحقيق أهدافها في الاستدامة، وجودة الحياة، وتنوع الاقتصاد الوطني.</p>
+            </br>
+            <p>مضيفاً أن الهيئة السعودية للمياه، ستركز على تعظيم دورها الاستراتيجي في تنظيم وتطوير قطاع المياه، والتخطيط والمراقبة لتكامل وكفاءة سلاسل إمداد المياه، وإعداد تقييم شامل لجاهزية البنية التحتية، وكفاءة الخزن الاستراتيجي، والمصادر البديلة، بالاستفادة من مبادرات توطين الأبحاث، وامتلاك التقنيات، وتشجيع الابتكار، وخلق مزيد من فرص العمل، منوهاً بمساعي توحيد المعايير الهندسية بما يواءم متطلبات القطاعات الهندسية لتحقيق مستوى متقدم من الأداء المهني ورفع كفاءة الأداء.</p>
+            </br>
+            <p>وأشار معاليه إلى أن الهيئة ستعزز استراتيجيات التنظيم والتطوير لتزيد من مساهمة قطاع المياه في المملكة في التنمية الاقتصادية، ويعزز مكانتها كقائد لحلول المياه على المستوى العالمي، عبر تعظيم مشاركة القطاع الخاص، وتعزيز دوره في التوطين وزيادة مساهمته في الناتج المحلي الوطني.</p>
+            </br>
+            <p>وختم معالي رئيس الهيئة السعودية للمياه المهندس عبدالله العبدالكريم تصريحه بالتأكيد على أن الهيئة ستساهم في استكمال ريادة قطاع المياه بالمملكة، وتعزيز المعارف والتقنيات وتمكين القدرات والكفاءات والموارد المحلية، وتعزيز مساهمتها في إدارة رشيدة وعادلة للموارد المائية والبيئية، لتحقيق مستهدفات رؤية السعودية 2030.</p>
+                        `,
+    },
+
+    {
+      id: 2,
+      shortTitle: 'H.E. MEWA Minister',
+      shortTitleAr: 'الوزير "الفضلي"',
+      title:
+        'H.E. MEWA Minister Hails Cabinet Approval to Transform SWCC into the Saudi Water Authority',
+      titleAr:
+        'معالي الوزير "الفضلي" يُثمّن موافقة مجلس الوزراء على تحويل "التحلية" إلى الهيئة السعودية للمياه',
+      // imageUrl: '../../assets/images/news/Minister.webp',
+      imageUrl: '../../assets/images/news/minister-news-5.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'May 7, 2024',
+      date: this.en == 'ar' ? 'مايو 7, 2024' : 'May 7, 2024',
+      readTime: this.en == 'ar' ? 'دقيقتان للقراءة' : '2 mins Read Time',
+      // contentImageUrl: '../../assets/images/news/minister-large.webp',
+      contentImageUrl: '../../assets/images/news/minister-news-large-4.webp',
+      content: `
+            <p>Engineer Abdulrahman bin Abdulmohsen Al-Fadli, the Minister of Environment, Water, and Agriculture, applauded the commitment and support of the wise leadership towards developing the water sector in the Kingdom. He explained that the approval of the Cabinet to transform the Saline Water Conversion Corporation (SWCC) into the Saudi Water Authority (SWA) contributes to enhancing water security and developing the water system to achieve the targets of the National Water Strategy and the aspirations of Saudi Vision 2030.</p>
+            </br>
+            <p>Al-Fadli pointed out, in a statement to the Saudi Press Agency (SPA), that under the support and empowerment of the government of the Custodian of the Two Holy Mosques, the establishment of SWA represents a pivotal step leading to assuming strategic roles to enhance water management. This includes setting plans, policies, and regulations related to it, contributing to affirming the Kingdom's leading position globally in water security fields.</p>
+            </br>
+            <p>He further clarified that the upcoming phase will witness the restructuring of the water system in the Kingdom, enhancing work development and productivity. The authority will work on formulating and developing policies, plans, programs, and initiatives related to the water sector, in addition to setting necessary regulations and requirements for issuing licenses related to its areas of specialization.</p>
+            </br>
+            <p>Al-Fadli extended his appreciation to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and to H. R. H Crown Prince Mohamed bin Salman, Prime Minister, for their attention and care for the water sector in the Kingdom. He also appreciated their efforts in ensuring water security for citizens, residents, and future generations.</p>
+                    `,
+
+      contentAr: `
+            <p>رفع معالي المهندس عبدالرحمن بن عبدالمحسن الفضلي، وزير البيئة والمياه والزراعة، رئيس مجلس إدارة الهيئة السعودية للمياه أسمى آيات الشكر والعرفان إلى مقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز، وصاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد رئيس مجلس الوزراء بمناسبة موافقة مجلس الوزراء على تحويل المؤسسة العامة لتحلية المياه المالحة إلى هيئة بمسمى (الهيئة السعودية للمياه)، واعتماد الترتيبات التنظيمية لها.</p>
+            </br>
+            <p>وأوضح معاليه أن موافقة مجلس الوزراء على تحويل المؤسسة العامة لتحلية المياه المالحة إلى الهيئة السعودية للمياه، تأتي في سياق الرعاية والاهتمام الذي تحظى به منظومة المياه من مقام خادم الحرمين الشريفين وسمو ولي عهده الأمين - حفظهما الله - مشيراً إلى المكتسبات التي تحققت في هذا المجال خلال الفترة الماضية.</p>
+            </br>
+            <p>مضيفاً معاليه أن هذا القرار يعزز الجهود الحثيثة الرامية إلى تطوير قطاع المياه على نحو يمكَّنه من مواصلة ريادته، والاستفادة من قدرات المؤسسة وما حققته في مجالات البحث والابتكار والتطوير وتوطين الصناعات وبراءات الاختراع؛ للانتقال إلى مرحلة أكثر تركيزاً وجدوى في سبيل استدامة أمن المياه وموثوقيته، بتقنيات آمنة وإمكانيات كبيرة وجهود بحثية تواكب متطلبات التنمية، وتعزز الدور الاقتصادي للمملكة ورؤيتها الطموحة، وذلك من خلال دعم جهود الهيئة السعودية للمياه، وتمكينها من تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يُسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه، ومستهدفات رؤية المملكة 2030.</p>
+            </br>
+            <p>وأشار معاليه إلى أنه ووفقاً للتنظيم الجديد فإن الهيئة السعودية للمياه تضطلع بأدوار استراتيجية وتنظيمية وتنفيذية تتمثل في قيادة تطبيق البرامج الاستراتيجية ووضع الضوابط والاشتراطات اللازمة، لما تصدره من تراخيص ذات صلة بالأنشطة المرتبطة بمجالات اختصاصها، فضلاً عن تطوير وتوحيد المعايير الفنية والهندسية المتعلقة بالأنشطة المرتبطة بمجالات المياه، والتحقق من مواءمتها مع معايير وسياسات المحتوى المحلي والاستدامة.</p>
+            </br>
+            <p>إضافةً إلى قيام الهيئة بإدارة عملية تخطيط سلسلة إمداد المياه في المملكة، ورفع التقارير والتوصيات والحلول الاستراتيجية والفنية للأداء العام لقطاع المياه، وتوطين الصناعة والخدمات المتصلة بالأنشطة المرتبطة بالقطاع، ورفع نسبة المحتوى المحلي، وتمثيل المملكة في الهيئات والمنظمات الدولية ذوات العلاقة مما سيسهم في تطوير قطاع المياه ليواصل ريادته على كافة المستويات.</p>
+            </br>
+            <p>وختم الفضلي تصريحه بالشكر لله تعالى ثم للقيادة الحكيمة على ما توليه من عناية وحرص في سبيل تقديم أفضل الخدمات للمواطنين في كافة أرجاء المملكة، سائلاً الله تعالى العون والتوفيق لجميع العاملين في القطاع.</p>
+                        `,
+    },
+    {
+      id: 1,
+      shortTitle: 'Cabinet',
+      shortTitleAr: 'مجلس الوزراء',
+      title:
+        'Saudi Cabinet Transforms Saline Water Conversion Corporation into the Saudi Water Authority',
+      titleAr:
+        'مجلس الوزراء: تحويل المؤسسة العامة لتحلية المياه المالحة إلى هيئة بمسمى "الهيئة السعودية للمياه"',
+      // imageUrl: '../../assets/images/news/King.webp',
+      imageUrl: '../../assets/images/news/king-news-4.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'May 7, 2024',
+      date: this.en == 'ar' ? 'مايو 7, 2024' : 'May 7, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      // contentImageUrl: '../../assets/images/news/king-large.webp',
+      contentImageUrl: '../../assets/images/news/king-news-large-4.webp',
+      content: `
+            <p>The Saudi Cabinet, chaired by King Salman bin Abdulaziz Al Saud, has approved the transformation of the Saline Water Conversion Corporation (SWCC) into the Saudi Water Authority (SWA), along with the adoption of its organizational frameworks.</p>
+            </br>
+            <p>The Cabinet's approval aims to enhance and sustain water security in Saudi Arabia through the support and empowerment of SWA to facilitate its oversight over water-related activities, optimizing regulations, service management, and methodological development. This will further contribute to the sustainability of water resources and the achievement of the National Water Strategy, aligning with the objectives of Saudi Vision 2030.</p>
+            </br>
+            <p>Under the new regulations, SWA will be responsible for several crucial strategic roles. It will develop and refine policies, plans, programs, and initiatives related to the water sector, set the necessary standards and regulations for licensing related to its areas of jurisdiction, and unify the technical and engineering standards of the water sector to ensure compliance with local content and sustainability standards.</p>
+            </br>
+            <p>Furthermore, the Authority is tasked with managing the strategic planning of the Kingdom's water supply, elevating reports, recommendations, and strategic solutions to improve the overall performance of the water sector. It will also focus on localizing the industry and services related to water activities, increasing the percentage of local content.</p>
+            </br>
+            <p>H.E. Eng. Abdulrahman bin Abdulmohsen Al Fadley, Minister of Environment, Water, and Agriculture and Chairman of SWA, expressed his profound gratitude to The Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and HRH Mohamed bin Salman, Crown Prince and Prime Minister, upon the Cabinet’s approval of the transformation of SWCC into the Saudi Water Authority, along with the adoption of its organizational frameworks.</p>
+            </br>
+            <p>He stated that the Cabinet's approval reflects the significant care the water sector receives from The Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and HRH Mohamed bin Salman, Crown Prince and Prime Minister, highlighting the recent achievements of the sector.</p>
+            </br>
+            <p>Al Fadley added that this decision supports the ongoing efforts to develop the water sector, allowing it to maintain its leadership and utilizing SWCC’s capabilities in research, innovation, development, localization, and patents to advance towards a more focused, sustainable, and reliable water security. This includes implementing safe technologies and substantial research efforts that align with the Kingdom’s development needs while enhancing its economic role and ambitious vision through supporting the efforts of the Saudi Water Authority and enabling it to organize, monitor, and develop the water sector in a way that contributes to achieving the objectives of the National Water Strategy and the goals of the Saudi Vision 2030.</p>
+            </br>
+            <p>Additionally, Al Fadley outlined that under the new regulations, the Saudi Water Authority will play strategic, regulatory, and executive roles, focusing on applying strategic programs, developing necessary regulations and standards for the issued licenses, and ensuring the technical and engineering standards of water-related activities meet the local content and sustainability policies.</p>
+            </br>
+            <p>SWA will also manage planning the Saudi water supply chain, submitting reports, recommendations, and strategic and technical solutions for the overall performance of the water sector while localizing the water industry, raising the percentage of local content, and representing the Kingdom in relevant international bodies and organizations, which will contribute to the development of the water sector so that it continues its leadership at all levels.</p>
+            </br>
+            <p>Concluding his statement, Al Fadley thanked the state’s leadership for their diligent care in providing top-notch services to the citizens throughout the Kingdom, asking God for success for the entire workforce of the water sector.</p>
+            </br>
+            <p>On the other side, H.E. Eng. Abdullah bin Ibrahim Al Abdulkarim, President of the Saudi Water Authority, highlighted the significance of the Cabinet's approval to transform SWCC into the Saudi Water Authority, marking a pivotal step for the ongoing development of the Saudi water sector and the efforts towards achieving water security. This transformation, he noted, signifies a substantial shift in the long-standing institution, established over 50 years ago, and reflects the continuous support and guidance from the Kingdom's leadership to benefit from its current assets, capabilities, innovations, and human expertise.</p>
+            </br>
+            <p>Al Abdulkarim added that SWA would extend the Kingdom's global success and records with its global leadership in desalinated water production at 11.5 million cubic meters daily. He stated that the Authority would continue to build on this success by relying on its highly qualified expertise and constant passion for achievement, excellence, and innovation to contribute to keeping pace with Saudi Vision 2030 and achieving its goals in sustainability, quality of life, and diversification of the national economy.</p>
+            </br>
+            <p>Al Abdulkarim emphasized that SWA will focus on maximizing its strategic role in regulating and developing the water sector, improving the integration and efficiency of the water supply chain, assessing infrastructure readiness, and enhancing strategic storage and alternative sources. He added that this will be built on the initiatives to localize research, develop technologies, and encourage innovation to create more job opportunities, highlighting the efforts to unify engineering standards and requirements to raise professional performance and efficiency.</p>
+            </br>
+            <p>Moreover, Al Abdulkarim noted that SWA would enhance regulatory and development strategies to elevate the water sector's contribution to Saudi economic development, reinforcing its position as a global leader in water solutions. This involves increasing private sector participation, enhancing its role in localization, and boosting its contribution to the national GDP.</p>
+            </br>
+            <p>In conclusion, Al Abdulkarim reaffirmed SWA’s commitment to advancing the leadership of the water sector in the Kingdom, enhancing knowledge and technology, enabling capabilities and local resources, and contributing to the attentive and diligent management of water and environmental resources to achieve the objectives of Saudi Vision 2030.</p>
+                                    `,
+
+      contentAr: `
+            <p>وافق مجلس الوزراء في جلسته المنعقدة اليوم الثلاثاء برئاسة <strong>خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود -يحفظه الله-</strong> على تحويل المؤسسة العامة لتحلية المياه المالحة إلى هيئة بمسمى (الهيئة السعودية للمياه) واعتماد الترتيبات التنظيمية لها.</p>
+            </br>
+            <p>وتأتي موافقة مجلس الوزراء بهدف تعزيز واستدامة الأمن المائي للمملكة، من خلال دعم جهود الهيئة السعودية للمياه وتمكينها من تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يُسهم في تعزيز الاستدامة وتحقيق أهداف الاستراتيجية الوطنية للمياه ، وفقًا لتطلعات رؤية السعودية 2030، من خلال الإشراف على منظومة المياه.</p>
+            </br>
+            <p>ووفقًا للتنظيم الجديد فإن الهيئة السعودية للمياه تضطلع بأدوار استراتيجية مهمة تتمثل في وضع وتطوير السياسات والخطط والبرامج والمبادرات ذات الصلة بقطاع المياه، والضوابط والاشتراطات اللازمة، لما تصدره من تراخيص ذات صلة بالأنشطة المرتبطة بمجالات اختصاصها، فضلاً عن تطوير وتوحيد المعايير الفنية والهندسية المتعلقة بالأنشطة المرتبطة بمجالات المياه، والتحقق من مواءمتها مع معايير وسياسات المحتوى المحلي والاستدامة.</p>
+            </br>
+            <p>كما تقوم الهيئة بإدارة عملية تخطيط سلسة إمداد المياه في المملكة، ورفع التقارير والتوصيات والحلول الاستراتيجية والفنية للأداء العام لقطاع المياه، وتوطين الصناعة والخدمات المتصلة بالأنشطة المرتبطة بالقطاع ورفع نسبة المحتوى المحلي فيها.</p>
+            </br>
+            <p>ورفع معالي المهندس عبدالرحمن بن عبدالمحسن الفضلي، وزير البيئة والمياه والزراعة، رئيس مجلس إدارة الهيئة السعودية للمياه أسمى آيات الشكر والعرفان إلى مقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز، وصاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد رئيس مجلس الوزراء بمناسبة موافقة مجلس الوزراء على تحويل المؤسسة العامة لتحلية المياه المالحة إلى هيئة بمسمى (الهيئة السعودية للمياه)، واعتماد الترتيبات التنظيمية لها.</p>
+            </br>
+            <p>وأوضح معاليه أن موافقة مجلس الوزراء على تحويل المؤسسة العامة لتحلية المياه المالحة إلى الهيئة السعودية للمياه، تأتي في سياق الرعاية والاهتمام الذي تحظى به منظومة المياه من مقام خادم الحرمين الشريفين وسمو ولي عهده الأمين - حفظهما الله - مشيراً إلى  المكتسبات التي تحققت في هذا المجال خلال الفترة الماضية.</p>
+            </br>
+            <p>مضيفاً معاليه أن هذا القرار يعزز الجهود الحثيثة الرامية إلى تطوير قطاع المياه على نحو يمكَّنه من مواصلة ريادته، والاستفادة من قدرات المؤسسة وما حققته في مجالات البحث والابتكار والتطوير وتوطين الصناعات وبراءات الاختراع؛ للانتقال إلى مرحلة أكثر تركيزاً وجدوى في سبيل استدامة أمن المياه وموثوقيته، بتقنيات آمنة وإمكانيات كبيرة وجهود بحثية تواكب متطلبات التنمية، وتعزز الدور الاقتصادي للمملكة ورؤيتها الطموحة، وذلك من خلال دعم جهود الهيئة السعودية للمياه، وتمكينها من تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يُسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه، ومستهدفات رؤية المملكة 2030.</p>
+            </br>
+            <p>وأشار معاليه إلى أنه ووفقاً للتنظيم الجديد فإن الهيئة السعودية للمياه تضطلع بأدوار استراتيجية وتنظيمية وتنفيذية تتمثل في قيادة تطبيق البرامج الاستراتيجية ووضع الضوابط والاشتراطات اللازمة، لما تصدره من تراخيص ذات صلة بالأنشطة المرتبطة بمجالات اختصاصها، فضلاً عن تطوير وتوحيد المعايير الفنية والهندسية المتعلقة بالأنشطة المرتبطة بمجالات المياه، والتحقق من مواءمتها مع معايير وسياسات المحتوى المحلي والاستدامة.</p>
+            </br>
+            <p>إضافةً إلى قيام الهيئة بإدارة عملية تخطيط سلسلة إمداد المياه في المملكة، ورفع التقارير والتوصيات والحلول الاستراتيجية والفنية للأداء العام لقطاع المياه، وتوطين الصناعة والخدمات المتصلة بالأنشطة المرتبطة بالقطاع، ورفع نسبة المحتوى المحلي، وتمثيل المملكة في الهيئات والمنظمات الدولية ذوات العلاقة مما سيسهم في تطوير قطاع المياه ليواصل ريادته على كافة المستويات.</p>
+            </br>
+            <p>وختم الفضلي تصريحه بالشكر لله تعالى ثم للقيادة الحكيمة على ما توليه من عناية وحرص في سبيل تقديم أفضل الخدمات للمواطنين في كافة أرجاء المملكة، سائلاً الله تعالى العون والتوفيق لجميع العاملين في القطاع.</p>
+            </br>
+            <p>من جانبه قال معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم إنّ موافقة مجلس الوزراء على هذا التحوّل يمثل خطوة مهمة لمواصلة منظومة المياه في المملكة تطورها، وتعزيز فاعليتها لضمان الأمن المائي، وتعظيم دورها التنموي والاقتصادي"، مشيراً إلى أن هذا القرار يمثل نقلة نوعية في مسيرة المؤسسة العامة لتحلية المياه المالحة الممتدة منذ تأسيسها قبل خمسين عامًا، وتتوج الرعاية المستمرة التي حظي بها قطاع المياه في المملكة من القيادة الرشيدة، كون هذا التحول يعدُّ استمراراً لدعمها قطاع المياه، والاستفادة من الأصول والمقدرات والابتكارات والخبرات المعرفية والبشرية الحالية.</p>
+            </br>
+            <p>وأضاف معاليه إلى أن الهيئة ستكون امتدادًا لما تحقق من نجاحات عالمية وأرقام قياسية، تمثلت في ريادة المملكة عالمياً في إنتاج المياه المحلاة وصل إلى 11.5 مليون متر مكعب، وتطوير منظومات الإنتاج والخزن الاستراتيجي، مستندةً إلى ما تملكه من خبرات ذات كفاءات عالية، وشغف مستمر للإنجاز والتميّز والابتكار، لتساهم في مواكبة رؤية السعودية 2030، وتحقيق أهدافها في الاستدامة، وجودة الحياة، وتنوع الاقتصاد الوطني.</p>
+            </br>
+            <p>مضيفاً أن الهيئة السعودية للمياه، ستركز على تعظيم دورها الاستراتيجي في تنظيم وتطوير قطاع المياه، والتخطيط والمراقبة لتكامل وكفاءة سلاسل إمداد المياه، وإعداد تقييم شامل لجاهزية البنية التحتية، وكفاءة الخزن الاستراتيجي، والمصادر البديلة، بالاستفادة من مبادرات توطين الأبحاث، وامتلاك التقنيات، وتشجيع الابتكار، وخلق مزيد من فرص العمل، منوهاً بمساهي توحيد المعايير الهندسية بما يواءم متطلبات القطاعات الهندسية لتحقيق مستوى متقدم من الأداء المهني ورفع كفاءة الأداء.</p>
+            </br>
+            <p>وأشار معاليه إلى أن الهيئة ستعزز استراتيجيات التنظيم والتطوير لتزيد من مساهمة قطاع المياه في المملكة في التنمية الاقتصادية، ويعزز مكانتها كقائد لحلول المياه على المستوى العالمي، عبر تعظيم مشاركة القطاع الخاص، وتعزيز دوره في التوطين وزيادة مساهمته في الناتج المحلي الوطني.</p>
+            </br>
+            <p>وختم معالي رئيس الهيئة السعودية للمياه المهندس عبدالله العبدالكريم تصريحه بالتأكيد على أن الهيئة ستساهم في استكمال ريادة قطاع المياه بالمملكة، وتعزيز المعارف والتقنيات وتمكين القدرات والكفاءات والموارد المحلية، وتعزيز مساهمتها في إدارة رشيدة وعادلة للموارد المائية والبيئية، لتحقيق مستهدفات رؤية السعودية 2030.</p>
+            `,
+    },
+    {
+      id: 4,
+      shortTitle: 'Inspection by H.E. President of SWA',
+      shortTitleAr: 'معالي رئيس الهيئة',
+      title:
+        'H.E. President of SWA Inspects Water Sector Plans and Preparations for Hajj Season',
+      titleAr:
+        'معالي رئيس الهيئة السعودية للمياه يتفقد خطط واستعدادات قطاع المياه لموسم الحج',
+      imageUrl: '../../assets/images/news/news4-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Makkah - Saudi Arabia',
+      dateEn: 'May 27, 2024',
+      date: this.en == 'ar' ? 'مايو 27, 2024' : 'May 27, 2024',
+      readTime: this.en == 'ar' ? 'دقيقتان للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news4-1.webp',
+      content: `
+            <p>In line with ensuring the readiness of the environmental, water, and agricultural systems and services provided to the pilgrims, and continuing the inspection tours of H.E. Minister of Environment, Water, and Agriculture, Eng. Abdul Rahman bin Abdul Mohsen Al-Fadhli, H.E. President of the Saudi Water Authority, Eng. Abdullah bin Ibrahim Al-Abdulkarim, inspected the operational readiness of the water system in production, transportation, storage, and distribution to serve the pilgrims in the Hajj season of 1445 AH. He conducted field visits to water service projects and operational plans in the Makkah region and the holy sites, reviewing their plans, preparations, and operational readiness to meet water demands and improve services during the Hajj season. He visited the operational areas in the holy sites and Makkah.</p>
+            </br>
+            <p>During his tour today (Sunday), he inspected the progress of operational works, project readiness, and workers' preparedness. It is expected that this year's Hajj season will witness an increase in daily production capacities available for the Makkah region within the operational plan, enhancing the ability to meet additional supply demands when needed, and employing smart solutions and advanced technologies to improve service quality for pilgrims and workers during the Hajj season. </p>
+            </br>
+            <p>He reviewed the readiness of strategic and operational water storage systems in the region, transportation systems, and supply chains. Concluding his tour, he confirmed the readiness of the Kingdom's water system for this year's Hajj season according to its prepared plans, and the complete readiness of the sector and its workers to serve the pilgrims of the Holy Mosque, making every effort to ensure the sustainability and reliability of water supply, God willing.</p>
+            </br>
+            <p>He added that this inspection tour came as part of the water system's keenness in the Kingdom to contribute to serving the pilgrims, under the supervision and follow-up of H.E. Minister of Environment, Water, and Agriculture, Eng. Abdul Rahman bin Abdul Mohsen Al-Fadhli, and to enhance the integration of all efforts of governmental and private water sectors to improve service quality and delivery, in compliance with the wise leadership's directives - may God preserve them - to make all efforts to serve the pilgrims of the Holy Mosque and achieve Saudi Vision 2030 in ensuring pilgrims perform their rituals with peace and ease.</p>
+            <div class="pt-5">
+            <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+            <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                <img src="../../assets/images/news/news4-2.webp" alt="image" class="h-full w-full object-cover object-center " />
+                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                <div class="absolute inset-0 flex items-end p-6">
+                <div>
+                    <h3 class="font-semibold text-white">
+                    <a target="_blank" href="../../assets/images/news/news4-2.webp">
+                        <span class="absolute inset-0"></span>
+                    </a>
+                    </h3>
+                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                </div>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                <img src="../../assets/images/news/news4-3.webp" alt="image" class="h-full w-full object-cover object-center " />
+                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                <div class="absolute inset-0 flex items-end p-6">
+                <div>
+                    <h3 class="font-semibold text-white">
+                    <a href="#">
+                        <span class="absolute inset-0"></span>
+                    </a>
+                    </h3>
+                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                </div>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                <img src="../../assets/images/news/news4-4.webp" alt="image" class="h-full w-full object-cover object-center  " />
+                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                <div class="absolute inset-0 flex items-end p-6">
+                <div>
+                    <h3 class="font-semibold text-white">
+                    <a href="#">
+                        <span class="absolute inset-0"></span>
+                    </a>
+                    </h3>
+                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>            `,
+      contentAr: `
+            <p>في إطار الوقوف على جاهزية منظومة البيئة والمياه والزراعة والخدمات المقدمة لضيوف الرحمن، وامتدادا للجولات التفقدية لمعالي وزير البيئة والمياه والزراعة المهندس عبد الرحمن بن عبد المحسن الفضلي، تفقد معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم مستوى استعدادات منظومة المياه التشغيلية في الإنتاج والنقل والخزن والتوزيع لخدمة ضيوف الرحمن في موسم حج 1445هـ، ووقف ميدانيًا على المشاريع والخطط التشغيلية لخدمات المياه في منطقة مكة المكرمة والمشاعر المقدسة، واطلع على خططها واستعداداتها وجاهزيتها التشغيلية لمواكبة الاحتياج المائي والارتقاء بالخدمات في موسم الحج، وزار منطقة الأعمال في المشاعر المقدسة ومكة المكرمة.</p>
+            </br>
+            <p>ووقف خلال جولته اليوم (الأحد) على سير الأعمال التشغيلية وجاهزية المشاريع والعاملين، حيث يتوقع أن يشهد موسم حج هذا العام زيادة قدرات الإنتاج اليومية المتاحة لمنطقة مكة المكرمة خلال الخطة التشغيلية، وتعزيز قدرة تلبية الإمداد الإضافي عند الاحتياج أو الطلب، وتوظيف الحلول الذكية والتقنيات المتقدمة لتحسين جودة الخدمات للحجاج والعاملين في موسم الحج. </p>
+            </br>
+            <p>واطلع معاليه على جاهزية منظومات الخزن المائي الاستراتيجي والتشغيلي في المنطقة، ومنظومات النقل وسلاسل الإمداد. مؤكداً في ختام جولته، جاهزية منظومة المياه في المملكة لموسم حج هذا العام وفق خططها المعدة لها، واكتمال استعدادات القطاع والعاملين به لخدمة حجاج بيت الله الحرام، وبذل أقصى الجهود لضمان استدامة وموثوقية الإمداد المائي بإذن الله .</p>
+            </br>
+            <p>مضيفاً  أن هذه الجولة التفقدية جاءت انطلاقاً من حرص منظومة المياه في المملكة للمساهمة في خدمة ضيوف الرحمن، بإشراف ومتابعة من معالي وزير البيئة والمياه والزراعة المهندس عبد الرحمن بن عبد المحسن الفضلي، وتعزيزاً لتكامل كافة جهود قطاعات المياه الحكومية والخاصة للارتقاء بجودة الخدمات وإيصالها، إنفاذًا لتوجيهات القيادة الرشيدة -يحفظها الله- ببذل كافة الجهود لخدمة حجاج بيت الله الحرام، وتحقيق رؤية السعودية في ضمان أداء ضيوف الرحمن مناسكهم بطمأنينة ويسر.</p>
+            <div class="py-5">
+                <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news4-2.webp" alt="image" class="h-full w-full object-cover object-center " />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                    <div>
+                        <h3 class="font-semibold text-white">
+                        <a target="_blank" href="../../assets/images/news/news4-2.webp">
+                            <span class="absolute inset-0"></span>
+                        </a>
+                        </h3>
+                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                    </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news4-3.webp" alt="image" class="h-full w-full object-cover object-center " />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                    <div>
+                        <h3 class="font-semibold text-white">
+                        <a href="#">
+                            <span class="absolute inset-0"></span>
+                        </a>
+                        </h3>
+                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                    </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news4-4.webp" alt="image" class="h-full w-full object-cover object-center  " />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                    <div>
+                        <h3 class="font-semibold text-white">
+                        <a href="#">
+                            <span class="absolute inset-0"></span>
+                        </a>
+                        </h3>
+                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            `,
+    },
+    {
+      id: 5,
+      shortTitle: 'Innovators Hackathon',
+      shortTitleAr: 'هاكاثون مبتكرون',
+      title:
+        '293 Innovators Compete in "Mubtakeron" Hackathon to Find Creative Solutions in the Water Sector',
+      titleAr:
+        '293 مبتكراً تنافسوا في هاكاثون "مبتكرون" لإيجاد حلول إبداعية في قطاع المياه',
+      imageUrl: '../../assets/images/news/news5-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'May 30, 2024',
+      date: this.en == 'ar' ? 'مايو 30, 2024' : 'May 30, 2024',
+      readTime: this.en == 'ar' ? 'دقيقتان للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news5-1.webp',
+      content: `
+                <p>The Saudi Water Authority organized the "Mubtakeron" Hackathon from May 27 to 29, with 293 competitors representing 65 teams competing over three days in 5 different tracks to find creative solutions for developing the water sector in the Kingdom, enhancing its leadership and capabilities in facing global challenges.</p>
+                </br>
+                <p>The hackathon, which was launched under the title "SWA thon" in Riyadh, concluded after intense competition among innovators who presented approximately 5,500 creative ideas and 65 innovations within five practical tracks. These tracks included harnessing the Fourth Industrial Revolution and utilizing advanced technologies such as artificial intelligence and the Internet of Things, enhancing the experience of the beneficiaries of the Authority's services, operational excellence which includes achieving and maintaining operational excellence by improving the quality of the Authority's products and processes and simplifying work procedures, enhancing environmental solutions and sustainability by focusing on developing possible ideas and solutions to create an integrated and sustainable work environment in the Authority, in addition to the track of creating an innovation culture which focuses on building and developing creative initiatives and practices in the Authority.</p>
+                </br>
+                <p>The hackathon supports the Authority's goals in adopting creative talents, driving them towards innovation and entrepreneurship, creating a motivating success environment that encourages creativity in innovating pioneering technical projects, achieving a high level of professional performance, and raising performance efficiency, in line with the Authority's strategic role in organizing and developing the water sector and enhancing the Kingdom's global leadership.</p>
+                <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news5-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news5-2.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news5-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="#">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news5-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="#">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `,
+      contentAr: `
+            <p>نظمت الهيئة السعودية للمياه فعالية هاكاثون "مبتكرون" خلال الفترة من 27 إلى 29 مايو  الجاري، بمشاركة 293 متنافساً مثّلوا 65 فريقًا تنافسوا على مدار ثلاثة أيام في 5 مسارات مختلفة، لإيجاد الحلول الإبداعية لتطوير قطاع المياه في المملكة، وتعزيز ريادته وقدراته في مواجهات التحديات العالمية.</p>
+            </br>
+            <p>واختتم الهاكاثون فعالياته التي انطلقت بعنوان "SWA thon" في مدينة الرياض، بعد منافسة محمومة بين المبتكرين الذين استعرضوا ما يقارب 5500 فكرة إبداعية و65 ابتكارًا، ضمن المسارات العملية الخمسة، التي شملت تسخير الثورة الصناعية الرابعة والاستفادة من التقنيات المتقدمة مثل الذكاء الاصطناعي وانترنت الأشياء، وتعزيز تجربة المستفيد من خدمات الهيئة، والتميز التشغيلي الذي يتضمن تحقيق التميز التشغيلي والمحافظة عليه عن طريق تحسين جودة منتجات وعمليات الهيئة وتبسيط إجراءات العمل ، وتعزيز الحلول البيئية والاستدامة بالتركيز على تطوير الأفكار والحلول الممكنة لخلق بيئة عمل متكاملة ومستدامة في الهيئة، بالإضافة لمسار خلق ثقافة الابتكار والذي يركز على بناء وتطوير المبادرات والممارسات الإبداعية في الهيئة.</p>
+            </br>
+            <p>ويدعم  الهاكثون أهداف الهيئة في تبني الكوادر المبدعة ودفعها نحو الابتكار وريادة الأعمال، وخلق بيئة نجاح محفزة تشجع على الإبداع في ابتكار مشروعات ريادية تقنية، وتحقيق مستوى متقدم من الأداء المهني، ورفع كفاءة الأداء، بما يواكب دور الهيئة الاستراتيجي في تنظيم وتطوير قطاع المياه وتعزيز ريادة المملكة العالمية.</p>
+            <div class="py-5">
+                <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                    <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                        <img src="../../assets/images/news/news5-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                        <div class="absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="font-semibold text-white">
+                                    <a target="_blank" href="../../assets/images/news/news5-2.webp">
+                                        <span class="absolute inset-0"></span>
+                                    </a>
+                                </h3>
+                                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                        <img src="../../assets/images/news/news5-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                        <div class="absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="font-semibold text-white">
+                                    <a href="#">
+                                        <span class="absolute inset-0"></span>
+                                    </a>
+                                </h3>
+                                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                        <img src="../../assets/images/news/news5-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                        <div class="absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="font-semibold text-white">
+                                    <a href="#">
+                                        <span class="absolute inset-0"></span>
+                                    </a>
+                                </h3>
+                                <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `,
+    },
+    {
+      id: 6,
+      shortTitle: 'Tarwiyah Preparations',
+      shortTitleAr: 'استعدادات موسم الحج',
+      title:
+        'Saudi Water Agencies Announce Full Readiness of Supply Systems for Hajj Season, Themed “Tarwiyah”',
+      titleAr:
+        'منظومة المياه تنهي استعداداتها لإمداد مكة المكرمة والمشاعر المقدسة بالمياه خلال موسم الحج تحت شعار "تروية"',
+      imageUrl: '../../assets/images/news/news-6-small.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Makkah - Saudi Arabia',
+      dateEn: 'June 5, 2024',
+      date: this.en == 'ar' ? 'يونيو 5, 2024' : 'June 5, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-6-2.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) has confirmed the readiness of the operational water system for the upcoming Hajj season for this year (1445/2024), including production, transmission, storage, and distribution, to meet the water demand and enhance water services. These efforts are in line with the guidance of the Saudi leadership to support pilgrims at the Holy Kaaba and fulfill the goals of Saudi Vision 2030 for seamless pilgrimage rituals.</p>
+                </br>
+                <p>SWA has increased the production capacity of desalinated water to more than 3.6 million cubic meters per day this year, through efforts exerted via its operational arm (Water Desalination) and the production systems of the Saudi Water Partnership Company and its partners in the private sector.</p>
+                </br>
+                <p>The Water Transmission and Technologies Company (WTTCO) has completed its operational readiness to supply the Makkah region with a daily supply capacity of up to 1.3 million cubic meters. This follows the initiation of operations in Al Maghmas reservoirs, which have a design capacity of over a million cubic meters, and the enhancement of pumping stations to operate at 125% of their designed limits. Moreover, operational storage levels have been raised to 98% of the design capacity, and effective business continuity plans are in place to ensure a high-quality and reliable water supply for the pilgrims.</p>
+                </br>
+                <p>Similarly, the National Water Company (NWC) is ready to execute its operational plan by supplying the required water amounts for distribution and pumping to Makkah and the holy sites during the Hajj season. Operational and strategic storage capacities are set to surpass 3.2 million cubic meters, with a daily average pumping volume exceeding 750,000 cubic meters, peaking at over a million cubic meters per day on Arafat Day and during Eid al-Adha.</p>
+                </br>
+                <p>The water system has enhanced capacities, readiness, and the performance of all operational aspects in production, transmission, storage, and distribution, under the guidance of the Saudi Water Authority and oversight of the Minister of Environment, Water, and Agriculture. These actions are part of pre-established strategies to fulfill the anticipated water demand, incorporating recent projects like the Shoaiba 5 Plant, which introduces a new production system capable of producing 600,000 cubic meters daily using RO technology.</p>
+                </br>
+                <p>Moreover, initiatives and projects have been executed to enhance the water supply through primary pipelines in Makkah and the holy sites, which will greatly improve services for pilgrims and reinforce the production, transmission, distribution, and strategic storage systems, ensuring the sustainability and reliability of water supply, with divine assistance.</p>
+            `,
+      contentAr: `
+                <p>أكدت الهيئة السعودية للمياه, اكتمال جاهزية منظومة المياه التشغيلية في الإنتاج والنقل والخزن والتوزيع، لمواكبة الاحتياج المائي والارتقاء -بمشيئة الله تعالى- بالخدمات خلال موسم حج هذا العام 1445هـ، إنفاذاً لتوجيهات القيادة الرشيدة -حفظها الله- ببذل كل الجهود لخدمة حجاج بيت الله الحرام، وتحقيق مستهدفات رؤية المملكة 2030 لضمان أداء ضيوف الرحمن مناسكهم بكل طمأنينة ويسر.</p>
+                </br>
+                <p>وأكدت الهيئة رفع الطاقة الإنتاجية للمياه المحلاة لأكثر من 3.6 ملايين متر مكعب من المياه يومياً هذا العام، من خلال الجهود المبذولة عبر ذراعها التشغيلي المرحلي (تحلية المياه) ، ومنظومات الإنتاج في الشركة السعودية لشراكات المياه وشركائها في القطاع الخاص.</p>
+                </br>
+                <p>وأكملت شركة نقل وتقنيات المياه جاهزيتها التشغيلية لإمداد منطقة مكة المكرمة بقدرات إمداد تصل إلى 1.3 مليون متر مكعب يومياً؛ بعد دخول خزانات المغمس بكامل طاقتها التي تتجاوز قدرة خزنها التصميمية أكثر من مليون متر مكعب، وزيادة كفاءة محطات الضخ إلى ما يعادل 125% من سعة الضخ التصميمية، بجانب رفع كميات الخزن التشغيلي إلى ما يعادل 98% من سعة الخزن التصميمية، وتطبيق خطط استمرارية الأعمال بكفاءة عالية، لتلبية احتياجات حجاج بيت الله الحرام من المياه بأعلى جودة وموثوقية.</p>
+                </br>
+                <p>كما أتمت شركة المياه الوطنية استعداداتها لتنفيذ خطتها التشغيلية بتوفير كميات المياه اللازمة لتوزيعها وضخها إلى مكة المكرمة والمشاعر المقدسة في موسم الحج، بكميات خزن تشغيلي وإستراتيجي يتجاوز 3.2 ملايين متر مكعب، وبمتوسط كميات ضخ يومي يتجاوز 750 ألف متر مكعب يومياً، وضخ كميات تصل إلى أكثر من مليون متر مكعب يومياً في يوم عرفة، وأيام عيد الأضحى المبارك.</p>
+                </br>
+                <p>يُشار إلى أن منظومة المياه بقيادة الهيئة السعودية للمياه وبإشراف ومتابعة معالي وزير البيئة والمياه والزراعة، عملت على زيادة القدرات ورفع جاهزية وإسهام جميع مكوناتها التشغيلية في الإنتاج والنقل والخزن والتوزيع، وفق خططها المعدّة مسبقًا لمواكبة الطلب المتوقع على المياه، وذلك عبر الاستفادة من مشاريعها التنموية الجديدة التي نفذتها أخيراً، منها مشروع "الشعيبة 5" الذي يقوم على إنشاء منظومة إنتاج جديدة بسعة 600 ألف متر مكعب يومياً بتقنية التناضح العكسي.بالإضافة إلى مشاريع تدعيم الكميات بالخطوط الرئيسية في مكة المكرمة والمشاعر المقدسة والتي سيكون لها الأثر الكبير في رفع مستوى الخدمات المقدمة لضيوف الرحمن وتعزيز منظومات الإنتاج والنقل والتوزيع والخزن الاستراتيجي، بما يضمن استدامة وموثوقية الإمداد المائي بإذن الله.</p>
+            `,
+    },
+    {
+      id: 7,
+      shortTitle: 'First Water Pump Launched',
+      shortTitleAr: 'تشغيل المضخة الأولى',
+      title:
+        'First Water Pump For Mecca Region Launched To Support Supply During Hajj Season',
+      titleAr: 'تشغيل المضخة الأولى لمحافظات منطقة مكة مع بدء موسم حج 1445هـ',
+      imageUrl: '../../assets/images/news/news-7.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'June 8, 2024',
+      date: this.en == 'ar' ? 'يونيو 8, 2024' : 'June 8, 2024',
+      readTime: this.en == 'ar' ? '2 دقائق للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-7.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) has overseen the successful initiation of the first pump at the second water pumping station in Al-Jumum governorate. The operation was led by the Water Transmission and Technologies Co. (WTTCO) and marked the start of the Hajj season 1445H.</p>
+                </br>
+                <p>This project is part of the "Rabigh-Jeddah-Mecca" water transmission system with an investment of over 4 billion SAR and a pipeline length of about 650 km.</p>
+                </br>
+                <p>The project aims to provide a reliable water supply to the areas in the Mecca region, in line with the objectives of Saudi Vision 2030.</p>
+                </br>
+                <p>WTTCO later confirmed its operational readiness to supply the Mecca region with up to 1.3 million cubic meters of water on a daily basis. This comes after the Al-Maghamis tanks reached their full operational capacity, surpassing the intended storage of over one million cubic meters, and the pumping stations improved efficiency to 125% of their design capacity.</p>
+                </br>
+                <p>Furthermore, storage levels have been raised to 98% of the design capacity, and high-efficiency plans are in place to ensure quality and reliable water supply for the pilgrims.</p>
+                </br>
+                <p>SWA has confirmed that the water system is ready for production, transmission, storage, and distribution operations to meet the expected water needs and improve services during this year's Hajj season.</p>
+            `,
+      contentAr: `
+                <p>قامت الهيئة السعودية للمياه بالإشراف على تشغيل شركة نقل وتقنيات المياه للمضخة الأولى بمحطة الضخ الثانية بمحافظة الجموم، مع بدء موسم الحج 1445هـ، ضمن مشروع نظام نقل مياه "رابغ - جدة - مكة" وذلك بقيمة تفوق 4 مليارات ريال، وبإجمالي أطوال أنابيب نحو 650 كم.</p>
+                </br>
+                <p>ويأتي ذلك لضمان إمداد المياه للمحافظات والمراكز التابعة لمنطقة مكة المكرمة، ولتحقيق رؤية المملكة 2030؛ وفقاً لوكالة أنباء السعودية "واس"، اليوم السبت.</p>
+                </br>
+                <p>وأكملت شركة نقل وتقنيات المياه في وقت لاحق جاهزيتها التشغيلية لإمداد منطقة مكة المكرمة بقدرات إمداد تصل إلى 1.3 مليون متر مكعب يومياً؛ بعد دخول خزانات المغمس بكامل طاقتها التي تتجاوز قدرة خزنها التصميمية أكثر من مليون متر مكعب، وزيادة كفاءة محطات الضخ إلى ما يعادل 125 بالمائة من سعة الضخ التصميمية، بجانب رفع كميات الخزن التشغيلي إلى ما يعادل 98 بالمائة من سعة الخزن التصميمية، وتطبيق خطط استمرارية الأعمال بكفاءة عالية، لتلبية احتياجات حجاج بيت الله الحرام من المياه بأعلى جودة وموثوقية.</p>
+                </br>
+                <p>وأكدت الهيئة السعودية للمياه اكتمال جاهزية منظومة المياه التشغيلية في الإنتاج والنقل والخزن والتوزيع، لمواكبة الاحتياج المائي والارتقاء بالخدمات خلال موسم حج هذا العام 1445هـ.</p>
+            `,
+    },
+    {
+      id: 8,
+      shortTitle: 'SWA Netherlands Tour',
+      shortTitleAr: 'جولة الهيئة في هولندا',
+      title:
+        'SWA Concludes A Strategic Collaboration and Innovation Tour To the Netherlands',
+      titleAr:
+        'الهيئة السعودية للمياه تزور هولندا وتجتمع بنخبة من الجهات والمبتكرين لتطوير منظومة المياه في المملكة',
+      imageUrl: '../../assets/images/news/news-8-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'June 9, 2024',
+      date: this.en == 'ar' ? 'يونيو 9, 2024' : 'June 9, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-8-2.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA), led by H.E. Eng. Abdullah bin Ibrahim Al Abdulkarim, concluded its tour in the Netherlands from June 5 to 6, 2024, to explore collaboration opportunities in water sector research, and discuss the global water transformation enabling sustainable growth.</p>
+                </br>
+                <p>SWA met with the Union of Water Boards to discover the Dutch experience in water sector management and discuss exchanging expertise and experiences in this field. SWA also engaged with the Deltaris Institute, known for hydraulic designs and data modeling in water management, to explore optimal strategic methods to enhance the sector's infrastructure.</p>
+                </br>
+                <p>Discussions included cooperation in research and development and exchanging expertise in innovative water management technologies with Delft University of Technology (TU Delft).</p>
+                </br>
+                <p>The tour included a visit to the Port of Rotterdam, Europe's largest green energy hub, where SWA explored opportunities to utilize green hydrogen solutions in the Kingdom's water sector and discussed possibilities for collaboration with DOT Company in renewable energy.</p>
+                </br>
+                <p>H.E. The President and SWA's personnel were briefed on the latest logistics technologies in the water and energy industries, as well as programs supporting entrepreneurship and innovation.</p>
+                </br>
+                <p>During a special meeting in the Netherlands, H.E. The President also discussed cooperation prospects in AI applications for Saudi Arabia's water sector with executive directors, innovators, and researchers.</p>
+                </br>
+                <p>The meeting covered topics such as leveraging innovations for digital water sector management, leading technologies for energy-efficient water supply chains, financial management, and innovative water service solutions to enhance the efficiency of the Kingdom's water system.</p>
+                </br>
+                <p>The visit also included tours and discussions with the Wetsus Center, specialized in environmental sustainability for water management; EWT, a Dutch wind energy technology developer and provider; the University of Twente and its research institute MESA+, specialized in water studies and research; and NX Filtration, known for purifying fresh water membranes and technology.</p>
+                <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-8-2.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="#">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="#">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+      contentAr: `
+                <p>اختتمت الهيئة السعودية للمياه برئاسة معالي المهندس عبدالله بن إبراهيم العبدالكريم جولتها في مملكة هولندا، في الفترة من 5 إلى 6 يونيو 2024 جرى خلالها استكشاف فرص التعاون والشراكات والتبادل البحثي والعلمي في مجال المياه مع عدة جهات ومراكز متخصصة، ومناقشة التحولات التي يشهدها هذا القطاع الحيوي على مستوى العالم، وسبل تحسينه وتطويره لتحقيق أهداف النمو والاستدامة.</p>
+                </br>
+                <p>واطلعت الهيئة خلال اجتماعها مع مع اتحاد مجالس المياه، على التجربة الهولندية في إدارة قطاع المياه، وناقشت إمكانية تبادل الخبرات والتجارب في هذا المجال.</p>
+                </br>
+                <p>كما بحثت مع معهد دلتاريس المتخصص في التصاميم الهيدروليكية ونمذجة البيانات في إدارة المياه، الأساليب الاستراتيجية المُثلى لتعزيز البنية التحتية للقطاع.</p>
+                </br>
+                <p>‏‎‏‎وناقشت آفاق التعاون في البحث والتطوير، وتبادل الخبرات في مجال التقنيات المبتكرة في إدارة قطاع المياه مع جامعة TU دلفت التقنية.</p>
+                </br>
+                <p>وشملت الجولة زيارة ميناء روتردام (أكبر مركز للطاقة الخضراء في أوروبا) وبحثت "الهيئة" فرص الاستفادة من حلول الهيدروجين الأخضر في قطاع المياه بالمملكة، كما بحثت سُبل التعاون مع شركة DOT في مجال الطاقة المتجددة.</p>
+                </br>
+                <p>واطلع معالي الرئيس ومنسوبو الهيئة على أحدث التقنيات اللوجستية ذات العلاقة بصناعة المياه والطاقة، وكذلك البرامج المفعلة لدعم ريادة الأعمال والابتكار والاستفادة منها.</p>
+                </br>
+                <p>من جانبه، ناقش معالي رئيس الهيئة خلال اجتماعه مع المديرين التنفيذيين والمبتكرين والباحثين آفاق التعاون في مجالات الذكاء الاصطناعي في قطاع المياه بالمملكة.</p>
+                </br>
+                <p>وتطرق اللقاء جملة من المواضيع على أساس التعاون المتبادل، منها تسخير‏‎ الابتكارات في تعزيز الإدارة الرقمية لقطاع المياه وخدماته في المملكة، والتقنيات الرائدة في تعزيز كفاءة الطاقة في سلاسل إمداد المياه، والإدارة المالية لقطاع المياه، والنماذج المبتكرة في حلول خدمات المياه لتعزيز الكفاءة لمنظومة المياه بالمملكة</p>
+                </br>
+                <p>وتضمنت الزيارة جولات ونقاشات مع  مركز ويتسوس المتخصص في الاستدامة البيئية لإدارة المياه، وشركة EWT الهولندية المتخصصة في مجال طاقة الرياح، وجامعة توينتي والمعهد البحثي التابع لها MESA+، المتخصصين في دراسات وأبحاث المياه، وشركة  NX Filtration المتخصصة في تقنيات أغشية تنقية المياه العذبة.</p>
+                </br>
+                <p>‏‎‏‎ناقشت الهيئة خلال زيارة لأكبر مركز بحثي في أوروبا لتقنية النانو، آفاق التعاون المعرفي والبحثي، وسُبل التعاون في مجالات التقنيات النانوية.</p>
+                <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-8-2.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-8-3.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-8-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a href="../../assets/images/news/news-8-4.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+    },
+    {
+      id: 9,
+      shortTitle: 'One Billion Liters Pumped',
+      shortTitleAr: 'ضخ مليار لتر من المياه',
+      title:
+        'One Billion Liters of Water Pumped into Mecca Region on Day of Tarwiyah',
+      titleAr:
+        'الهيئة السعودية للمياه تعلن عن ضخ ما يقارب مليار لتر من المياه في مكة المكرمة والمشاعر المقدسة في يوم التروية',
+      imageUrl:
+        this.en == 'ar'
+          ? '../../assets/images/news/news-9 1.webp'
+          : '../../assets/images/news/news-9 1en.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 15, 2024',
+      date: this.en == 'ar' ? 'يونيو 15, 2024' : 'June 15, 2024',
+      readTime: this.en == 'ar' ? '2 دقائق للقراءة' : '2 mins Read Time',
+      contentImageUrl:
+        this.en == 'ar'
+          ? '../../assets/images/news/news-9 2.webp'
+          : '../../assets/images/news/news-9 2en.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) announced that about one billion liters of fresh water were pumped into Mecca and the Holy Sites during the Day of Tarwiyah, June 13th, as part of its operational plan to provide a secure and sustainable supply of water for pilgrims during Hajj season 1445 AH.</p>
+                </br>
+                <p>SWA is tirelessly working to meet the water supply needs during Hajj season and is ready to increase the supply even further for peak demand events like the Day of Arafah, Eid al-Adha, and the Days of Tashriq.</p>
+                </br>
+                <p>The entire water system is consistently ensuring the reliability of the water supply around the clock through trained teams and capabilities deployed in Mecca and the Holy Sites.</p>
+            `,
+      contentAr: `
+                <p>أعلنت الهيئة السعودية للمياه عن ضخ ما يقارب مليار لتر من المياه في مكة المكرمة والمشاعر المقدسة خلال يوم التروية، في إطار خطتها التشغيلية لتأمين الإمداد لضيوف الرحمن وكافة المستفيدين في موسم الحج.</p>
+                </br>
+                <p>وتواصل «الهيئة» جهودها بتسخير كافة قدراتها وإمكاناتها وجهودها في الحج، وتستعد لمواكبة الاحتياج المائي ليوم عرفة وعيد الأضحى وأيام التشريق، بعدما أعلنت جاهزيتها برفع الإمداد إلى مستويات قياسية عن العام الماضي.</p>
+                </br>
+                <p>كما تواصل قطاعات منظومة المياه جهودها لضمان وموثوقية الإمداد على مدار الساعة وبشكل مستمر عبر فرقها وطواقمها وإمكاناتها في المشاعر المقدسة.</p>
+            `,
+    },
+    {
+      id: 10,
+      shortTitle: 'Eid Al-Adha Greetings',
+      shortTitleAr: 'تهنئة عيد الأضحى',
+      title:
+        'President of SWA Extends Eid Al-Adha Greetings to the Custodian of the Two Holy Mosques and HRH Crown Prince',
+      titleAr:
+        'رئيس الهيئة السعودية للمياه يرفع التهنئة لخادم الحرمين الشريفين وسمو ولي العهد بمناسبة عيد الأضحى المبارك',
+      imageUrl: '../../assets/images/news/news-10.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 16, 2024',
+      date: this.en == 'ar' ? 'يونيو 16, 2024' : 'June 16, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-10.webp',
+      content: `
+                <p>H.E. President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, has extended his greetings to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and to HRH Prince Mohammed bin Salman bin Abdulaziz, Crown Prince and Prime Minister on the occasion of Eid al-Adha.</p>
+                </br>
+                <p>Al-Abdulkarim prayed for their health and well-being, and success, prosperity, and security of the Kingdom and the Saudi people under their wise leadership and innovative vision known for consistent innovation across every aspect of life. He also blessed the efforts made by the state agencies, under the guidance and leadership of the Custodian of the Two Holy Mosques and HRH Crown Prince to serve the pilgrims and ensure a successful Hajj season with ease and tranquility.</p>
+                </br>
+                <p>Al-Abdulkarim highlighted the diligent work of the Kingdom's water system to meet the demand and ensure a sufficient supply in Mecca and the Holy Sites. This involved improving production capacity, maintaining strategic water storage systems, and managing transmission and supply chains to meet the higher demand during Hajj season.</p>
+                </br>
+                <p>He detailed the collaborative efforts of the water system agencies in creating and executing early preparedness plans for this year's Hajj. This was supported and guided by Eng. Abdulrahman Abdulmohsen AlFadley, Minister of Environment, Water, and Agriculture, with cooperation between the public and private water sector to offer high-quality service to the pilgrims, following the leadership's directives for their comfort, security, and ease during their rituals.</p>
+                </br>
+                <p>H.E. President of SWA highlighted the sectors' efforts to ensure the security and safety of the water supply by continuously pumping water around the clock during the Hajj season to the holy sites and the Mecca region with utmost reliability and efficiency. The supply capacity was also set to pump more water if needed, based on pre-established plans.</p>
+                </br>
+                <p>Al-Abdulkarim praised the substantial efforts in the holy sites and Mecca region by the employees and specialized workforce during the Hajj season. He congratulated them on serving the pilgrims and contributing to the success of this year's Hajj season with their dedication and commitment, praying for Allah to accept the pilgrims' Hajj and the workers' efforts, as well as for their safe return to their countries.</p>
+            `,
+      contentAr: `
+                <p>رفع معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، التهنئة لمقام خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود، ولصاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد رئيس مجلس الوزراء  - يحفظهما الله - بمناسبة عيد الأضحى المبارك، سائلا الله - عز وجل - أن يمنَّ عليهما بموفور الصحة والعافية والسداد، وأن يديم على المملكة وشعبها الرخاء والازدهار والأمن في ظل قيادتها الحكيمة ورؤيتها الطموحة وريادتها المتجددة في مختلف المجالات وعلى كافة الأصعدة، وأن يبارك الجهود التي تبذلها الدولة بكافة أجهزتها وكفاءاتها، بتوجيهات وقيادة خادم الحرمين الشريفين وسمو ولي عهده -رعاهما الله- لخدمة ضيوف الرحمن وإنجاح موسم الحج بكل يسر وطمأنينة.</p>
+                </br>
+                <p>مشيراً إلى العمل الدؤوب والمتكامل الذي تقدمه منظومة المياه في المملكة، لتلبية الاحتياج وضمان الإمداد في مكة المكرمة والمشاعر المقدسة، والمتمثل في زيادة القدرات الإنتاجية ومواكبة أنظمة تخزين المياه الاستراتيجية والتشغيلية وأنظمة النقل وسلاسل التوريد للطلب المتزايد خلال موسم الحج.</p>
+                </br>
+                <p>موضحاً تكامل جهود قطاعات منظومة المياه في رسم خطط الاستعداد المبكر لحج هذا العام وتنفيذها،  بدعم وتوجيه معالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن الفضلي، والتعاون بين قطاعي المياه الحكومي والخاص لخدمة حجاج بيت الله الحرام، بأعلى جودة، امتثالاً لتوجيهات القيادة الرشيدة ببذل كافة الجهود وتسخير الإمكانات لراحة وأمن وسهولة أداء الحجاج مناسكهم بيسر وطمأنينة.</p>
+                </br>
+                <p>لافتاً إلى جهود القطاعات في ضمان أمن وسلامة الإمداد عبر الضخ المتواصل من المياه وعلى مدار الساعة طيلة موسم الحج إلى المشاعر المقدسة ومنطقة المكرمة بكل موثوقية وكفاءة، وجاهزية قدرة الإمداد لضخ المزيد في حال الاحتياج الإضافي انطلاقاً من الخطط المعدة مسبقاً.</p>
+                </br>
+                <p>مشيداً بالجهود الميدانية الكبيرة المبذولة على أرض المشاعر المقدسة ومنطقة مكة المكرمة ومواقع قطاعات المنظومة من قبل الطواقم والفرق والبعثات العاملة في موسم الحج، مقدماً لهم التهنئة على شرف خدمة ضيوف الرحمن، وعلى إسهاماتهم في إنجاح موسم حج هذا العام بجهودهم وتفانيهم.</p>
+                </br>
+                <p>داعياً الله أن يتقبل من الحجاج حجهم، ومن العاملين عملهم، وأن يردهم سالمين غانمين.</p>
+            `,
+    },
+    {
+      id: 11,
+      shortTitle: 'Hajj Media Forum',
+      shortTitleAr: 'ملتقى إعلام الحج',
+      title:
+        'SWA Distributes the World’s First Bottled Desalinated Water at Hajj Media Forum 1445AH',
+      titleAr:
+        'في ملتقى إعلام الحج 1445 هـ .. "الهيئة السعودية للمياه" توزع أول مياه بحر محلاة معبأة في العالم',
+      imageUrl: '../../assets/images/news/news-11.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 11, 2024',
+      date: this.en == 'ar' ? 'يونيو 11, 2024' : 'June 11, 2024',
+      readTime: this.en == 'ar' ? '2 دقائق للقراءة' : '2 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-11.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) has participated in the 1445AH Hajj Media Forum, which continued its events for 6 days until the 10th of Dhu al-Hijjah, to highlight the readiness of the water sector for this year's Hajj season, and underscore its efforts to serve the pilgrims and ensure a sustainable water supply in the Mecca region and the Holy Sites, all while upholding the highest standards and employing environment-friendly technologies.</p>
+                </br>
+                <p>SWA’s pavilion received visitors, including journalists and officials from around the world, to highlight its responsibilities in enhancing water security and addressing the future challenges in the water sector.</p>
+                </br>
+                <p>The pavilion showcased the roles of various key systems within the Saudi water system and their contributions to the success of this year's Hajj season. It also offered daily updates on the activities of these sectors and provided the necessary information, data, and statistics to the media to cover their accomplishments in efforts to enrich the media content for this Hajj season. This reflects the efforts of the Saudi government and its commitment to the comfort, safety of the pilgrims, and smooth performance of the Hajj rituals.</p>
+                </br>
+                <p>SWA's participation included distributing bottles of the world's first batch of desalinated seawater. This water was produced by the Shuaibah 4 Desalination Plant and enriched with magnesium using nano-technology and ultra-fine membranes. The forum welcomed visitors and provided all media services daily from noon until 8 PM.</p>
+            `,
+      contentAr: `
+                <p>تشارك الهيئة السعودية للمياه في ملتقى إعلام الحج 1445، الذي انطلقت أعماله أمس، ويستمر حتى العاشر من ذي الحجة، في إطار مواكبتها لتسليط الضوء على جاهزية قطاعات منظومة المياه في المملكة لموسم حج هذا العام، وتعزيزاً لجهودها في خدمة ضيوف الرحمن وضمان أمن الإمداد في منطقة مكة المكرمة والمشاعر المقدسة، وفق أعلى المعايير وأحدث التقنيات الصديقة للبيئة.</p>
+                </br>
+                <p>وبدأ جناح "الهيئة" في استقبال زائريه من إعلاميين ومسؤولين من كافة دول العالم، لتسليط الضوء على مسؤوليات الهيئة في تعزيز أمن المياه ومواجهة التحديات التي تواجه قطاع المياه، واستعراض أدوار قطاعات منظومة المياه في المملكة كافة، وإسهاماتها لإنجاح حج هذا العام، وتقديم تحديثات يومية عن أعمال قطاعات المنظومة، وتوفير كافة المعلومات والبيانات والإحصائيات لوسائل الإعلام والإعلامين لتغطية أنشطتها، وإثراء المحتوى الإعلامي لتغطية موسم حج هذا العام، بما يعكس جهود حكومة المملكة، وحرصها على راحة ضيوف الرحمن وأمن الحج وأداء المناسك بكل يسر وطمأنينة.</p>
+                </br>
+                <p>وشهدت مشاركة "الهيئة السعودية للمياه" توزيع عبوات من أول مياه بحر محلاة معبأة في العالم يتم إنتاجها من منظومة الشعيبة 4 مُعززة بعنصر "المغنيسيوم" المستخلص بتقنية النانو عبر أغشية متناهية الدقة، ويواصل الملتقى استقبال زائريه وتقديم كافة الخدمات الإعلامية لوسائل الإعلام يومياً من الثانية عشرة ظهراً وحتى الثامنة مساءً.</p>
+            `,
+    },
+    {
+      id: 12,
+      shortTitle: 'New Pump for Mecca Region',
+      shortTitleAr: 'تشغيل المضخة الأولى',
+      title:
+        'SWA Initiates A New Pump to Reinforce Water Supply to Mecca Region During Hajj Season 1445AH',
+      titleAr:
+        'الهيئة السعودية للمياه تُشغل المضخة الأولى لمحافظات منطقة مكة المكرمة مع بدء موسم حج 1445',
+      imageUrl: '../../assets/images/news/news-12.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 8, 2024',
+      date: this.en == 'ar' ? 'يونيو 8, 2024' : 'June 8, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-12.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) has successfully initiated the first pump at the second pumping station in Al Jamoum Governorate, marking a significant milestone within the "Rabigh-Jeddah-Mecca" water transmission project.</p>
+                </br>
+                <p>The project, which is valued at over 4 billion SAR and spans approximately 650 kilometers of pipeline, is designed to ensure a reliable water supply to the provinces and urban centers in the Mecca region, aligning with Saudi Vision 2030's objectives.</p>
+                </br>
+                <p>The Water Transmission and Technologies Co. later finalized its operational readiness, now capable of supplying up to 1.3 million cubic meters of water daily to the Mecca region. This expansion followed the full activation of the Al Mughmas tanks, which exceeded their designed storage capacity by more than one million cubic meters.</p>
+                </br>
+                <p>Additionally, the efficiency of pumping stations was increased to 125% of their designed capacity, with operational storage levels raised to 98% of the design capacity. High-efficiency business continuity plans have been implemented to meet the water needs of the pilgrims with the utmost quality and reliability.</p>
+                </br>
+                <p>SWA has confirmed the readiness of its operational water system in production, transmission, storage, and distribution to meet the increased water demand and enhance services throughout this year's Hajj season. This effort is in accordance with the directives of the wise leadership to devote all efforts to serving the pilgrims of the Holy Mosque and achieving the goals of the Saudi Vision 2030 to ensure ease and tranquility for the pilgrims as they perform their rituals.</p>
+            `,
+      contentAr: `
+                <p>قامت الهيئة السعودية للمياه بالإشراف على تشغيل شركة نقل وتقنيات المياه للمضخة الأولى بمحطة الضخ الثانية بمحافظة الجموم، مع بدء موسم الحج 1445هـ، ضمن مشروع نظام نقل مياه "رابغ-جدة-مكة" وذلك بقيمة تفوق 4 مليارات ريال، وبإجمالي أطوال أنابيب نحو 650 كم، لضمان إمداد المياه للمحافظات والمراكز التابعة لمنطقة مكة المكرمة، ولتحقيق رؤية المملكة 2030‬.</p>
+                </br>
+                <p>وأكملت شركة نقل وتقنيات المياه في وقت لاحق جاهزيتها التشغيلية لإمداد منطقة مكة المكرمة بقدرات إمداد تصل إلى 1.3 مليون متر مكعب يومياً؛ بعد دخول خزانات المغمس بكامل طاقتها التي تتجاوز قدرة خزنها التصميمية أكثر من مليون متر مكعب، وزيادة كفاءة محطات الضخ إلى ما يعادل 125% من سعة الضخ التصميمية، بجانب رفع كميات الخزن التشغيلي إلى ما يعادل 98% من سعة الخزن التصميمية، وتطبيق خطط استمرارية الأعمال بكفاءة عالية، لتلبية احتياجات حجاج بيت الله الحرام من المياه بأعلى جودة وموثوقية.</p>
+                </br>
+                <p>وأكدت الهيئة السعودية للمياه, اكتمال جاهزية منظومة المياه التشغيلية في الإنتاج والنقل والخزن والتوزيع، لمواكبة الاحتياج المائي والارتقاء بالخدمات خلال موسم حج هذا العام 1445هـ، إنفاذاً لتوجيهات القيادة الرشيدة -حفظها الله- ببذل كل الجهود لخدمة حجاج بيت الله الحرام، وتحقيق مستهدفات رؤية المملكة 2030 لضمان أداء ضيوف الرحمن مناسكهم بكل طمأنينة ويسر.</p>
+            `,
+    },
+    {
+      id: 13,
+      shortTitle: 'Water Supply for Hajj Pilgrims',
+      shortTitleAr: 'سقيا المياه لحجاج بيت الله الحرام',
+      title: 'The Transformation Journey of Water Supply in Mecca',
+      titleAr: 'سقيا المياه لحجاج بيت الله الحرام .. من الندرة إلى الوفرة',
+      imageUrl: '../../assets/images/news/news-13.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 15, 2024',
+      date: this.en == 'ar' ? 'يونيو 15, 2024' : 'June 15, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-13.webp',
+      content: `
+                <p>The increasing number of pilgrims visiting Mecca and the surrounding Holy Sites each year has historically posed a challenge due to water scarcity, affecting the sacred journey of Hajj.</p>
+                </br>
+                <p>Over the centuries, the dry desert climate of the Arabian Peninsula only heightened the water shortage until the historic intervention of the "Ain Zubaida" project. Initiated by Zubaidah bint Jafar ibn Al-Mansur, wife of the Caliph Harun al-Rashid approximately 1200 years ago, this project facilitated water transportation from the Wadi Numan to Mecca, alleviating the pilgrims’ struggle for water.</p>
+                </br>
+                <p>Under the current government of Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, significant strides have been made in desalination technologies since the establishment of the first desalination unit in 1348 AH. This led to the development of major desalination plants on the Red Sea coast in Jeddah in 1401 AH, and later in Shuaibah in 1409 AH, marking a continuous effort to bolster the Kingdom's freshwater resources.</p>
+                </br>
+                <p>This year, the Saudi Water Authority (SWA) oversaw the initiation of the first pump at the second pumping station in Al Jamoum Governorate. This project is part of the "Rabigh-Jeddah-Mecca" water transmission project, costing over 4 billion SAR and featuring approximately 650 km of pipelines, to ensure a steady water supply for the Mecca region in line with the Saudi Vision 2030.</p>
+                </br>
+                <p>The Water Transmission and Technologies Co. later finalized its operational readiness, now capable of supplying up to 1.3 million cubic meters of water daily to the Mecca region. This expansion followed the full activation of the Al Mughmas tanks, which exceeded their designed storage capacity by more than one million cubic meters.</p>
+                </br>
+                <p>Additionally, the efficiency of pumping stations was increased to 125% of their designed capacity, with operational storage levels raised to 98% of the design capacity. High-efficiency business continuity plans have been implemented to meet the water needs of the pilgrims with the utmost quality and reliability.</p>
+                </br>
+                <p>SWA has confirmed the readiness of its operational water system in production, transmission, storage, and distribution to meet the increased water demand and enhance services throughout this year's Hajj season. This effort is in accordance with the directives of the wise leadership to devote all efforts to serving the pilgrims of the Holy Mosque and achieving the goals of the Saudi Vision 2030 to ensure ease and tranquility for the pilgrims as they perform their rituals.</p>
+                </br>
+                <p>SWA announced during the Hajj season that the water system successfully distributed approximately one billion liters in Mecca and the Holy Sites on the Day of Tarwiyah, as part of its operational plan to secure supplies for the pilgrims and all beneficiaries during the Hajj season, and also meeting the increased water demand for the Day of Arafah, Eid al-Adha, and the following days of Tashreeq, having boosted supply capacities to record highs compared to last year.</p>
+            `,
+      contentAr: `
+                <p>مع قدوم أعداد كبيرة من الحجاج والمعتمرين القاصدين لمكة المكرمة والمشاعر المقدسة وقلة مصادر المياه معاناة خاصة في موسم الحج، والذين كانوا يواجهون صعوبات جمة من نقص المياه خلال رحلتهم خاصة وقت أداء شعيرة الحج.</p>
+                </br>
+                <p>وشهد تعاقب القرون ومرور الزمان في إزداد أعداد الحجاج القاصدين للمشاعر المقدسة في ظل المناخ الصحراوي الجاف الذي عرفت به الجزيرة العربية، فزادت مشكلة نقص المياه حتى جاء الحل بأنشاء مشروع "عين زبيدة" التي تنسب إلى زبيدة بنت جعفر بن المنصور زوجة الخليفة هارون الرشيد، حيث تم خلال هذا المشروع جرّ المياه من وادي "نعمان" إلى مكة المكرمة قبل نحو 1200 عام، لتنهي معاناة الناس وقتها في تأمين الماء أثناء أداء شعيرة الحج.</p>
+                </br>
+                <p>وفي عهد حكومة خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود -حفظه الله-، انطلقت مسيرة تحلية المياه منذ إنشاء وحدة تكثيف لتقطير مياه البحر، وذلك لدعم مصادر المياه العذبة عام 1348هـ، حتى إنشاء محطات التحلية على ساحل البحر الأحمر في جدة عام 1401 هـ والشعيبة 1409 هـ وما بعدها، قامت الهيئة السعودية للمياه بالإشراف على تشغيل شركة نقل وتقنيات المياه للمضخة الأولى بمحطة الضخ الثانية بمحافظة الجموم، مع بدء موسم الحج لهذا العام 1445هـ، ضمن مشروع نظام نقل مياه "رابغ - جدة - مكة" وذلك بقيمة تفوق 4 مليارات ريال، وبإجمالي أطوال أنابيب نحو 650 كم، لضمان إمداد المياه للمحافظات والمراكز التابعة لمنطقة مكة المكرمة، ولتحقيق رؤية المملكة 2030‬م.</p>
+                </br>
+                <p>وأكملت شركة نقل وتقنيات المياه في وقت لاحق جاهزيتها التشغيلية لإمداد منطقة مكة المكرمة بقدرات إمداد تصل إلى 1.3 مليون متر مكعب يومياً؛ بعد دخول خزانات المغمس بكامل طاقتها التي تتجاوز قدرة خزنها التصميمية أكثر من مليون متر مكعب، وزيادة كفاءة محطات الضخ إلى ما يعادل 125% من سعة الضخ التصميمية، بجانب رفع كميات الخزن التشغيلي إلى ما يعادل 98% من سعة الخزن التصميمية، وتطبيق خطط استمرارية الأعمال بكفاءة عالية، لتلبية احتياجات حجاج بيت الله الحرام من المياه بأعلى جودة وموثوقية.</p>
+                </br>
+                <p>وأكدت الهيئة السعودية للمياه, اكتمال جاهزية منظومة المياه التشغيلية في الإنتاج والنقل والخزن والتوزيع، لمواكبة الاحتياج المائي والارتقاء بالخدمات خلال موسم حج هذا العام 1445هـ، إنفاذاً لتوجيهات القيادة الرشيدة -حفظها الله- ببذل كل الجهود لخدمة حجاج بيت الله الحرام، وتحقيق مستهدفات رؤية المملكة 2030 لضمان أداء ضيوف الرحمن مناسكهم بكل طمأنينة ويسر.</p>
+                </br>
+                <p>وأعلنت الهيئة أمس، عن ضخ ما يقارب مليار لتر من المياه في مكة المكرمة والمشاعر المقدسة خلال يوم التروية، في إطار خطتها التشغيلية لتأمين الإمداد لضيوف الرحمن وكافة المستفيدين في موسم الحج، بتسخير كافة قدراتها وإمكاناتها وجهودها في الحج، وتستعد لمواكبة الاحتياج المائي ليوم عرفة وعيد الأضحى وأيام التشريق، بعدما أعلنت جاهزيتها برفع الإمداد إلى مستويات قياسية عن العام الماضي.</p>
+            `,
+    },
+    {
+      id: 14,
+      shortTitle: 'Success of Hajj Water Plan',
+      shortTitleAr: 'نجاح الخطة التشغيلية لموسم الحج',
+      title:
+        "President of SWA Announces Success of the Water Sector's Operational Plan During Hajj Season 1445AH",
+      titleAr:
+        'رئيس الهيئة السعودية للمياه يعلن نجاح الخطة التشغيلية لمنظومة المياه لموسم الحج 1445 هـ',
+      imageUrl: '../../assets/images/news/news-14.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 18, 2024',
+      date: this.en == 'ar' ? 'يونيو 18, 2024' : 'June 18, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-14.webp',
+      content: `
+                <p>H.E. President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, has announced the successful implementation of the operational plan for the water system during the Hajj season 1445AH. He extended his congratulations to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, and to HRH Prince Mohammed bin Salman bin Abdulaziz, the Crown Prince and Prime Minister, praising the efforts of the Saudi government under their wise leadership, which ensured the comfort and service of the pilgrims performing their rituals with ease and tranquility, following Allah’s guidance.</p>
+                </br>
+                <p>Al-Abdulkarim highlighted the support that the water sector receives from the royal leadership and the supervision and guidance of H.E. the Minister of Environment, Water, and Agriculture, Eng. Abdulrahman bin Abdulmohsen Al-Fadley. He also noted the integration of various sectors and their joint commitment to deploying all efforts and resources to ensure the security and sustainability of the water supply, particularly during the Hajj season.</p>
+                </br>
+                <p>The President expressed his gratitude to all the employees and officials in the water sector for successfully carrying out their duties according to this season’s operational plans. He pointed out that the water system’s success in contributing to the Hajj came alongside the efforts of all sectors and agencies in the Kingdom to serve the pilgrims.</p>
+                </br>
+                <p>He particularly acknowledged the ability of the water system to increase the production, transmission, and distribution capacity of water in Mecca and the Holy Sites to nearly 5 billion liters from the day of Tarwiyah until the 12th day of Dhu al-Hijjah, with exceptional reliability and quality.</p>
+                </br>
+                <p>Al-Abdulkarim extended his gratitude to all field workers from various sectors, commending their effective efforts in serving the pilgrims and empowering the water sector to fulfill its responsibilities in successfully managing the Hajj season.</p>
+                </br>
+                <p>He prayed for Allah to bless these efforts, for the acceptance of the pilgrims’ Hajj, and for the security and prosperity of the Kingdom of Saudi Arabia, its leadership, and its people.</p>
+            `,
+      contentAr: `
+                <p>رفع معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، التهنئة لمقام خادم الحرمين الشريفين الملك سلمان بن عبد العزيز آل سعود، وصاحب السمو الملكي الأمير محمد بن سلمان بن عبد العزيز، ولي العهد رئيس مجلس الوزراء - يحفظهما الله - بمناسبة نجاح موسم حج هذا العام 1445 هـ، سائلاً الله عزَّ و جل أن يجزيهما خير الجزاء على ما تقدمه حكومة المملكة العربية السعودية في ظل قيادتها الرشيدة من جهود لراحة وخدمة ضيوف الرحمن لأداء المناسك بكل يسر وطمأنينة بعد توفيق الله، مثمنًا الدعم الذي يلقاه قطاع المياه من لدّنهما رعاهما الله، والمتابعة والاشراف من معالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، والتكامل بين جميع قطاعات الدولة، والحرص المشترك على بذل كافة الجهود وتسخير جلّ الإمكانات لضمان أمن الإمداد واستدامته في جميع الأوقات ومنها موسم الحج.</p>
+                </br>
+                <p>وقدم معاليه، الشكر لجميع العاملين والمسؤولين في قطاعات منظومة المياه خاصةً، على نجاحهم في أداء واجباتهم على أكمل وجه، وفق الخطط التشغيلية لهذا الموسم.</p>
+                </br>
+                <p>وأشار معالي رئيس الهيئة، إلى نجاح منظومة المياه في المساهمة في موسم الحج، أتى بالتوازي مع الجهود التي تبذلها كافة القطاعات والجهات في المملكة لخدمة الحجيج، بتكامل قطاعات المنظومة لتنفيذ الخطط التشغيلية لموسم الحج، لافتاً إلى تمكن منظومة المياه - بفضل الله- من رفع كميات الإنتاج والنقل والتوزيع للمياه في مكة المكرمة والمشاعر المقدسة إلى ما يقارب 5 مليار لتر بكل موثوقية وجودة ابتداءاً من يوم التروية وحتى نهاية اليوم الثاني عشر من شهر ذي الحجة.</p>
+                </br>
+                <p>مقدماً شكره لجميع العاملين في الميدان من فرق وطواقم من جميع القطاعات، ومثنياً على جهودهم الفعّالة في خدمة ضيوف الرحمن، التي ساهمت إيفاء المنظومة بمسؤولياتها في نجاح موسم الحج بحمدالله.</p>
+                </br>
+                <p>داعياً الله -عزَّ وجلَّ- أن يكلل هذه الجهود بالأجر والثواب، وأن يتقبل من ضيوف الرحمن حجهم، وأن يحفظ المملكة العربية السعودية قيادة وشعباً ويديم عليها الأمن والرخاء.</p>
+            `,
+    },
+    {
+      id: 15,
+      shortTitle: 'Water Supply During Hajj',
+      shortTitleAr: 'ضخ المياه خلال أيام الحج',
+      title: '3 Billion Liters of Water Pumped into Mecca Region Over 3 Days',
+      titleAr:
+        'منظومة المياه تضخ أكثر من 3 مليار لتر من المياه العذبة خلال يومي التروية وعرفة واليوم الأول للعيد',
+      imageUrl: '../../assets/images/news/news-15-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 19, 2024',
+      date: this.en == 'ar' ? 'يونيو 19, 2024' : 'June 19, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-15-1.webp',
+      content: `
+                <p>The Saudi Water Authority (SWA) announced that it has pumped over 3 billion liters of fresh water into Mecca and the sacred sites during the days of Tarwiyah, Arafah, and the first day of Eid al-Adha. This significant effort is part of its operational plan aimed at ensuring a sustainable supply through production, transmission, storage, and distribution systems to accommodate the pilgrims and all beneficiaries during this year's Hajj season, 1445 AH.</p>
+                </br>
+                <p>The components of the water system successfully reached this significant milestone through coordinated efforts and prepared plans. Water Desalination, the interim desalination arm of SWA, along with the production systems of the Saudi Water Partnerships Company and its partners in the private sector, managed to increase the production capacity to record levels. Simultaneously, the Water Transmission and Technologies Co. delivered the produced water to the National Water Company, which concluded the integrated efforts by distributing and pumping the required quantities of water to Mecca and the Holy Sites.</p>
+                </br>
+                <p>The water system continued to harness its collective capabilities and efforts to serve the pilgrims and personnel, in line with the wise leadership's directives to devote all efforts to serve the pilgrims of the Holy Mosque and achieve the objectives of the Saudi Vision 2030 to ensure ease and tranquility for the pilgrims as they perform their rituals.</p>
+                <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-1 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-15.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-15.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+      contentAr: `
+                <p>أعلنت الهيئة السعودية للمياه، ضخ أكثر من 3 مليار لتر من المياه العذبة في مكة المكرمة والمشاعر المقدسة، خلال يومي التروية وعرفة وأول أيام عيد الأضحى المبارك، في إطار خطتها التشغيلية لتأمين الإمداد من كافة مكونات المنظومة التشغيلية في الإنتاج والنقل والخزن والتوزيع، لخدمة وراحة ضيوف الرحمن وكافة المستفيدين في موسم حج هذا العام 1445هـ.</p>
+                </br>
+                <p>وتمكنت مكونات المنظومة من خلال تضافر الجهود، ووفق الخطط والاستعدادات المعدة مسبقاً، من تحقيق هذا الإنجاز الاستثنائي، حيث استطاعت كلٌ من "تحلية المياه" الذراع التشغيلي المرحلي للهيئة السعودية للمياه، ومنظومات الإنتاج في الشركة السعودية لشراكات المياه وشركائها في القطاع الخاص من رفع الطاقة الإنتاجية للمياه إلى مستويات قياسية، فيما قامت شركة نقل وتقنيات المياه بإمداد المياه المنتجة لشركة المياه الوطنية التي أكملت الجهود التكاملية للمنظومة بتوزيع وضخ الكميات المعلنة إلى مكة المكرمة والمشاعر المقدسة.</p>
+                </br>
+                <p>وتواصل منظومة المياه تسخير قدراتها وإمكاناتها وجهودها كافة لخدمة ضيوف الرحمن والعاملين في الحج إنفاذاً لتوجيهات القيادة الرشيدة -حفظها الله- ببذل كل الجهود لخدمة حجاج بيت الله الحرام، وتحقيق مستهدفات رؤية المملكة 2030 لضمان أداء ضيوف الرحمن مناسكهم بكل طمأنينة ويسر.</p>
+                <div class="py-5">
+                    <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-1 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                        <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                            <img src="../../assets/images/news/news-15.webp" alt="image" class="h-full w-full object-cover object-center" />
+                            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div>
+                                    <h3 class="font-semibold text-white">
+                                        <a target="_blank" href="../../assets/images/news/news-15.webp">
+                                            <span class="absolute inset-0"></span>
+                                        </a>
+                                    </h3>
+                                    <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+    },
+    {
+      id: 16,
+      shortTitle: '300 Inspection Rounds',
+      shortTitleAr: '300 جولة تفتيشية',
+      title:
+        'The Saudi Water Authority conducts over 300 inspection and monitoring rounds to ensure the safety and improvement of services during Hajj',
+      titleAr:
+        'الهيئة السعودية للمياه تنفذ أكثر من 300 جولة تفتيشية ورقابية لضمان سلامة الإمداد والارتقاء بالخدمات في الحج',
+      imageUrl: '../../assets/images/news/news-16-1.webp', // Assume the image URL
+      location:
+        this.en == 'ar'
+          ? 'مكة المكرمة - المملكة العربية السعودية'
+          : 'Mecca - Saudi Arabia',
+      dateEn: 'June 12, 2024',
+      date: this.en == 'ar' ? 'يونيو 12, 2024' : 'June 12, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-16-2.webp', // Assume the content image URL
+      content: `
+                <p>The Saudi Water Authority has intensified its oversight and inspection efforts on water supply service sites and facilities in Mecca region and the Holy Sites. These measures aim to ensure the safety and security of water supplies, enhance the quality of services provided to pilgrims during the Hajj season 1445 AH, monitor violations, and ensure the safety and readiness of the systems and feeding and distribution networks for all facilities and camps in the Holy Sites.</p>
+                </br>
+                <p>The Authority's teams have conducted numerous tours of various water system sites, including sources of production, transportation, and storage across several regions to verify their preparedness and reliability. This ensures the provision of high-quality water.</p>
+                </br>
+                <p>These tours involved visiting water service beneficiaries in camps, government agency centres, and service sectors, ensuring the readiness of all types of water networks (drinking water, cooling water, fire-fighting water, toilets, wastewater), and detecting and addressing any violations of water system regulations.</p>
+                </br>
+                <p>So far, the Authority has conducted over 25 daily inspection tours, aiming to reach 300 tours by the end of the Hajj season, facilitated by more than 12 teams and 30 inspectors and monitors to ensure the smooth operation of services.</p>
+                </br>
+                <p>These tours are part of the approved operational plan for the water system, designed to improve the quality of services for pilgrims, ensure the infrastructure's readiness, and maintain effective supply, transport, storage, and distribution chains.</p>
+                </br>
+                <p>The Authority confirms it will continue its inspections continuously through its personnel and in coordination with relevant authorities, emphasizing the readiness of all sectors to support the Hajj season and serve the pilgrims.</p>
+            `,
+      contentAr: `
+                <p>كثفت الهيئة السعودية للمياه جهودها الرقابية التفتيشية على مواقع ومرافق خدمات إمداد المياه في منطقة مكة المكرمة والمشاعر المقدسة، للوقوف على ضمان وسلامة إمدادات المياه، والارتقاء بجودة الخدمات المقدمة لحجاج بيت الله الحرام خلال موسم حج هذا العام 1445 هـ، ورصد المخالفات والتأكد من سلامة وجاهزية الأنظمة وشبكات التغذية والتوزيع لجميع المرافق والمخيمات بالمشاعر المقدسة.</p>
+                </br>
+                <p>ونفذت فرق "الهيئة" سلسلة من الجولات على عدد من المواقع التابعة لمنظومة المياه، ومصادر الإنتاج والنقل والخزن في عدة مناطق، للاطمئنان على استعدادها وجاهزيتها لتلبية الاحتياج بكل يسر وموثوقية، وضمان وصول المياه بجودة عالية.</p>
+                </br>
+                <p>وشملت الجولات زيارة الجهات المستفيدة من خدمات المياه في المخيمات، ومراكز الجهات الحكومية والقطاعات الخدمية، والتأكد من جاهزية شبكات المياه بأنواعها (مياه الشرب، مياه التبريد، مياه مكافحة الحريق، دورات المياه، مياه الصرف الصحي)، وضمان عدم وجود ما يخالف نظام المياه ولوائحه، وضبط المخالفات لإستكمال الإجراءات النظامية.</p>
+                </br>
+                <p>وبلغ مجموع الجولات التي نفذتها الهيئة بشكل يومي حتى الآن أكثر من 25 جولة تفتيشية، وتستهدف الوصول إلى 300 جولة بنهاية موسم الحج، عبر أكثر من 12 فريقاً و 30 مفتشاً ومراقباً، للوقوف على سير الأعمال بكل انسيابية.</p>
+                </br>
+                <p>وتأتي هذه الجولات في سياق الخطة التشغيلية المعتمدة لمنظومة المياه، بهدف الارتقاء بجودة الخدمات المقدمة لحجاج بيت الله الحرام وضمان جاهزية البنية التحتية لمنظومة المياه، والتأكد من فاعلية سلاسل الإمداد والنقل والخزن والتوزيع.</p>
+                </br>
+                <p>وتؤكد الهيئة مواصلة جولاتها بشكل مستمر عبر كوادرها وأجهزتها، والتنسيق مع الجهات ذات العلاقة من كافة الجهات داخل منظومة المياه وخارجها، مشددة على جاهزية كافة القطاعات لمواكبة موسم الحج وخدمة ضيوف الرحمن.</p>
+            `,
+    },
+    {
+      id: 17,
+      shortTitle: 'Tamkeen Program Conclusion',
+      shortTitleAr: 'اختتام برنامج تمكين',
+      title:
+        "Saudi Water Authority Concludes Third Edition of 'Tamkeen' Program in Riyadh",
+      titleAr:
+        'الهيئة السعودية للمياه تختتم برنامج "تمكين" بنسخته الثالثة في الرياض',
+      imageUrl: '../../assets/images/news/news-17.webp', // Assume the image URL
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'July 4, 2024',
+      date: this.en == 'ar' ? 'يوليو 4, 2024' : 'July 4, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-17.webp', // Assume the content image URL
+      content: `
+                <p>Today, Thursday, the Saudi Water Authority concluded the third edition of the “Tamkeen” program aimed at qualifying recent graduates with bachelor's and master's degrees. The event was attended by His Excellency the President of the Saudi Water Authority, Engineer Abdullah bin Ibrahim Al-Abdulkarim, along with several leaders of the authority in Riyadh. The program successfully trained 150 young men and women specializing in administration, engineering, and scientific fields across 12 sectors of the water system. This initiative, conducted over more than six months, is part of the Authority’s efforts to develop national competencies, enhance human capabilities, and equip participants with the necessary skills, knowledge, and experience to enter the labor market.</p>
+                </br>
+                <p>His Excellency the Chairman of the Authority congratulated the program participants in his speech on this occasion, stating, "The Saudi Water Authority's dedication to training outstanding young men and women is part of a broader strategy to cultivate a new generation of workers across all sectors of the water system. This aligns with the goals of Saudi Vision 2030 and the National Water Strategy." He highlighted the excellence of the “Tamkeen” program participants who, after receiving comprehensive training, have acquired valuable knowledge and skills that enhance their professional lives and pave the way for their success. He emphasized that the program serves as a gateway to the labor market and a more prosperous future, enhancing job opportunities, meeting the water sector's talent needs, and empowering young professionals to contribute to sustainable development.</p>
+                </br>
+                <p>The "Tamkeen" program, initiated by the Authority several years ago, aims to prepare young talents for the labor market and equip them for the future in various specializations. These include business and project management, human resources, law, media and marketing, accounting, engineering, physics, biology, chemistry, and information technology. Participants receive practical on-the-job training using the latest methodologies and technologies, contributing to developing a generation capable of addressing future challenges in the water sector and fostering the growth and prosperity of the Kingdom.</p>
+                </br>
+                <p>The training areas concentrated on several key sectors, including water desalination and purification, sustainability, strategy and planning, and research and innovation. These vital sectors are pivotal in achieving sustainable development goals and enhancing the Kingdom's water security.</p>
+            `,
+      contentAr: `
+                <p>اختتمت الهيئة السعودية للمياه اليوم الخميس برنامج "تمكين" لتأهيل حديثي التخرج من مرحلة البكالوريوس والماجستير في نسخته الثالثة، وذلك بحضور معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم وعدد من قيادات الهيئة في الرياض، وأهًل البرنامج 150 شاب وشابة من الكفاءات الوطنية في 22 تخصصًا إداريًا وهندسيًا وعلميًا بـ 12 قطاع بمنظومة المياه امتدت لأكثر من 6 أشهر ، ضمن مبادرات الهيئة الهادفة إلى تطوير الكفاءات الوطنية وتنمية القدرات البشرية، وتزويدهم بالمهارات والمعارف والخبرات التي تؤهلهم للانخراط في سوق العمل.</p>
+                </br>
+                <p>وهنأ معالي رئيس الهيئة الملتحقين بالبرنامج خلال كلمة ألقاها بهذه المناسبة قائلاً:" إن التزام الهيئة السعودية للمياه بتدريب الكوادر المتميزة من الشباب والشابات نابع من استراتيجية رئيسية لصناعة جيل من العاملين في كافة قطاعات منظومة المياه، وهو ما يأتي انعكاساً لمستهدفات رؤية السعودية 2030 والاستراتيجية الوطنية للمياه"، منوهاً بتميّز الملتحقين بالبرنامج "تمكين" بعد تأهيلهم وتزويدهم بالمعارف والمهارات التي تحقق قيمة مضافة لحياتهم المهنية والعملية، وتمهد طريق النجاح أمامهم، في ظل ما يمثله البرنامج من بوابة للعبور نحو سوق العمل وتحقيق مستقبل أكثر ازدهاراً؛ نظراً لارتباطه بتعزيز فرص الحصول على الوظائف وتلبية احتياجات قطاع المياه من الكفاءات، وتعزيز دور الكوادر الشابة للمساهمة في تحقيق التنمية المستدامة".</p>
+                </br>
+                <p>يُشار إلى أن برنامج "تمكين" الذي أطلقته الهيئة منذ عدة سنوات يستهدف تأهيل الكفاءات الشابة لسوق العمل وإعدادهم للمستقبل في تخصصات متعددة تشمل إدارة الأعمال والمشاريع، الموارد البشرية، والقانون، والإعلام والتسويق، والمحاسبة، بالإضافة إلى الهندسة، والفيزياء، والأحياء، والكيمياء، وتقنية المعلومات؛ حيث يتم تدريبهم على رأس العمل تدريباً عملياً باستخدام أحدث المنهجيات والتقنيات، للمساهمة في بناء جيل قادر على مواجهة التحديات المستقبلية في قطاع المياه وتعزيز نمو وازدهار المملكة.</p>
+                </br>
+                <p>فيما تركزت مجالات التدريب في عدة قطاعات شملت تحلية وتنقية المياه، الاستدامة، الاستراتيجية والتخطيط، بالإضافة إلى الأبحاث والابتكار، وغيرها من القطاعات الحيوية التي تلعب دورًا محوريًا في تحقيق مستهدفات التنمية المستدامة، وتعزيز الأمن المائي للمملكة.</p>
+            `,
+    },
+    {
+      id: 18,
+      shortTitle: 'Advanced Technology for Calcium Carbonate Production',
+      shortTitleAr: 'تقنية متقدمة لإنتاج كربونات الكالسيوم',
+      title:
+        'The Saudi Water Authority Initiates Advanced Technology to Produce Calcium Carbonate with 97% Purity',
+      titleAr:
+        'الهيئة السعودية للمياه تبدأ تطبيق تقنية متقدمة لإنتاج كربونات الكالسيوم بنقاوة 97%',
+      imageUrl: '../../assets/images/news/news-18-1.webp', // Assume the image URL
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'July 2, 2024',
+      date: this.en == 'ar' ? 'يوليو 2, 2024' : 'July 2, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-18-2.webp', // Assume the content image URL
+      content: `
+                <p>The Saudi Water Authority has initiated the implementation of advanced technology to produce calcium carbonate with a purity of 97%. Represented by its research division, Water Technologies Innovation Institute & Research Advancement (WTIIRA), the Saudi Water Authority is pioneering an innovative technology to maximize the use of cement factory by-products (ash material) and desalination water discharge. This project aims to produce high-purity calcium carbonate (Vaterite) with up to 97% purity. The initiative contributes to environmental conservation, supports the circular economy, and aligns with the Saudi Green Initiative by reducing carbon emissions.</p>
+                </br>
+                <p>The calcium carbonate extraction project is a cornerstone of the Authority’s “Zero Liquid Discharge” technology strategy, which seeks to optimise wastewater use in water desalination production systems. By integrating cement factory by-products, which are typically harmful to the environment, with desalination water reflux, the project promotes environmental innovation and the development of sustainable technologies.</p>
+                </br>
+                <p>This project results from a research partnership established in 2022 between the Saudi Water Authority, represented by WTIIRA, the South Korean company Taehyung, and the South Korean National University. The partnership involved close collaboration in engineering design, research, and feasibility studies to activate the technology. The manufacturing unit was piloted in South Korea in 2023 and underwent extensive operational tests for six months, confirming its optimal performance.</p>
+                </br>
+                <p>Additionally, by extracting valuable metals and salts from the salty backwater in its desalination production systems, the Saudi Water Authority aims to generate an added value of 1.5 billion riyals annually by 2030. This includes producing high-quality drinking water and extracting bromine, high-purity sodium chloride, potassium, magnesium, and calcium sulfate utilized in the oil and gas, pharmaceuticals, construction, food, and various chemical industries.</p>
+            `,
+      contentAr: `
+                <p>بدأت الهيئة السعودية للمياه ممثلة في ذراعها البحثي معهد ابتكار تقنيات المياه والأبحاث المتقدمة "وتيرا" تطبيق تقنية متقدمة، تهدف إلى تعظيم الاستفادة من النواتج الثانوية لمصانع الإسمنت (مادة الرماد) ورجيع مياه التحلية، لإنتاج مادة كربونات الكالسيوم من نوع (فاترايت) بنقاوة عالية تصل إلى 97%، من مشروعها الذي يعد الأول من نوعه في العالم، مما يساهم في الحفاظ على البيئة ويدعم تطبيق مفهوم الاقتصاد الدائري، وتحقيق أهداف مبادرة السعودية الخضراء من خلال خفض الانبعاثات الكربونية.</p>
+                </br>
+                <p>ويمثل مشروع استخراج كربونات الكالسيوم أحد أهم مشروعات تقنية "الصفر رجيع ملحي"، ضمن استراتيجية الهيئة لتعظيم الاستفادة من مياه الرجيع بمنظومات الإنتاج التابعة لـ"تحلية المياه"، الذراع التشغيلي المرحلي للهيئة، عن طريق دمج النواتج الثانوية لمصانع الأسمنت والتي تعتبر ضارة بالبيئة مع مياه الرجيع، مما يعزز الابتكار البيئي وتطوير التقنيات التي تدعم الاقتصاد المستدام.</p>
+                </br>
+                <p>كما يأتي المشروع تتويجًا للشراكة البحثية التي أُبرمت في العام 2022م بين الهيئة السعودية للمياه ممثلة في "وتيرا"، وشركة " تاكيونج" الكورية الجنوبية، وجامعة كوريا الجنوبية الوطنية، وشهدت تعاونًا وثيقًا في مجالات التصميم الهندسي والأبحاث ودراسة الجدوى لتفعيل هذه التقنية، أعقبه تصنيع الوحدة التجريبية في كوريا الجنوبية العام 2023م، وإخضاعها لاختبارات تشغيلية مكثفة لمدة 6 أشهر، تم خلالها التأكد من أدائها بالصورة المثلى.</p>
+                </br>
+                <p>يُشار إلى أن الهيئة السعودية للمياه تستهدف عبر تعدين مياه الرجيع الملحي واستخلاص المعادن الثمينة والأملاح من منظومات الإنتاج التابعة لذراع التشغيلي المرحلي "تحلية المياه"، تحقيق قيمة إضافية في الناتج المحلي تصل إلى 1.5 مليار ريال سنوياً في 2030، إضافة لإنتاج مياه محلاة صالحة للشرب بجودة عالية، واستخلاص معدن البرومين وكلوريد الصوديوم عالي النقاوة  والبوتاسيوم والمغنيسيوم وكبريتات الكالسيوم على مراحل مختلفة، والتي تستخدم في صناعه النفط والغاز والأدوية والإنشاءات والصناعات الغذائية والصناعات الكيميائية المختلفة.</p>
+            `,
+    },
+    {
+      id: 19,
+      shortTitle:
+        'The Saudi Water Authority and the World Bank Sign Joint Cooperation Agreement',
+      shortTitleAr:
+        'الهيئة السعودية للمياه والبنك الدولي يوقعان اتفاقية تعاون مشترك',
+      title:
+        'The Saudi Water Authority and the World Bank Sign Joint Cooperation Agreement',
+      titleAr:
+        'الهيئة السعودية للمياه والبنك الدولي يوقعان اتفاقية تعاون مشترك',
+      imageUrl: '../../assets/images/news/news-19-1.webp', // Assume the image URL
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'July 10, 2024',
+      date: this.en == 'ar' ? 'يوليو 10, 2024' : 'July 10, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-19-1.webp', // Assume the content image URL
+      content: `
+            <p>The Saudi Water Authority, represented by His Excellency Engineer Abdullah bin Ibrahim Al-Abdulkarim, has signed a cooperation agreement with the World Bank. This partnership is part of the Ministry of Finance's program for technical cooperation with the World Bank and aims to leverage the Authority’s expertise in developing the water sector and managing water resources to reduce the operational costs of water facilities. The agreement also focuses on investing in accumulated research and engineering expertise to enhance water security through knowledge transfer, experience exchange, and strategic cooperation, contributing to water sustainability goals and sharing its unique experiences with less developed countries.</p>
+                </br>
+                <p>Key elements of the agreement include documenting the development journey of the water sector in the Kingdom and utilising the capabilities of the Water Technology Innovation Institute and Research Advancement (WTIIRA) to undertake research projects aimed at improving industry economics and reducing long-term environmental impacts. Additionally, the Saudi Water Authority and the World Bank will collaborate to assess the demand for specialised training regionally and internationally, aiming to benefit from the Authority’s capacity to build the skills of personnel working in water facilities.</p>
+                </br>
+                <p>This agreement underscores the Kingdom’s commitment to achieving sustainable development goals, including “United Nations Goal Six: Clean Water and Sanitation,” by supporting research and innovation efforts to enhance the sustainability of water supplies.</p>
+                </br>
+            `,
+      contentAr: `
+            <p> وقعت الهيئة السعودية للمياه ممثلة بمعالي الرئيس المهندس عبدالله بن إبراهيم العبدالكريم، اتفاقية تعاون مع البنك الدولي ضمن برنامج وزارة المالية للتعاون الفني مع البنك الدولي، للاستفادة من خبرات الهيئة في تطوير قطاع المياه والاستفادة من تجربتها في إدارة وتخطيط الموارد المائية، بخفض التكلفة التشغيلية لمرافق المياه، واستثمار الخبرات البحثية والهندسية المتراكمة لتعزيز الأمن المائي، من خلال نقل المعرفة وتبادل الخبرات والتعاون الاستراتيجي، للمساهمة في تحقيق مستهدفات الاستدامة المائية، وتعميم تجاربها المميزة، وإتاحتها للدول الأقل نمواً.</p>
+            </br>
+            <p> وشملت الاتفاقية عدة بنود من ضمنها توثيق رحلة تطور قطاع المياه في المملكة، وتوظيف إمكانات الذراع البحثي للهيئة، معهد ابتكار تقنيات المياه والأبحاث المتقدمة(WTIIRA)، للقيام بمشاريع بحثية من شأنها تحسين اقتصاديات الصناعة وتقليل التأثيرات البيئية التراكمية طويلة المدى، بالإضافة إلى التعاون بين الهيئة السعودية للمياه والبنك الدولي لتحديد حجم الطلب على التدريب التخصصي إقليمياً ودولياً للاستفادة من إمكانات الهيئة في بناء القدرات للكوادر العاملة بمرافق المياه.</p>
+                </br>
+                <p>وتأتي هذه الاتفاقية تأكيداً لريادة المملكة نحو تحقيق أهداف التنمية المستدامة ومن ضمنها "الهدف السادس لهيئة الأمم المتحدة: المياه النظيفة والنظافة الصحية" عن طريق دعم جهود البحث والابتكار لجعل إمدادات المياه أكثر استدامة.</p>
+            `,
+    },
+    {
+      id: 20,
+      shortTitle:
+        "Saudi Water Authority Opens Registration for 'Tamkeen' Program",
+      shortTitleAr: "الهيئة السعودية للمياه تعلن بدء التسجيل في برنامج 'تمكين'",
+      title:
+        "Saudi Water Authority Opens Registration for the Fourth Edition of the 'Tamkeen' Program",
+      titleAr:
+        "الهيئة السعودية للمياه تعلن بدء التسجيل في النسخة الرابعة من برنامج 'تمكين'",
+      imageUrl: '../../assets/images/news/news-20.webp',
+      location: 'Riyadh - Saudi Arabia',
+      dateEn: 'August 5, 2024',
+      date: 'August 5, 2024',
+      readTime: '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-20.webp',
+      content: `
+                <p>The Saudi Water Authority has announced the beginning of registration for the fourth edition of the "Tamkeen" fresh graduate qualification program. This initiative provides recent graduates with bachelor's and master's degrees the opportunity to enhance their professional and personal skills through on-the-job training. Participants will enjoy benefits such as a monthly stipend, medical and social insurance, and paid leave.</p>
+                </br>
+                <p>Applicants must meet the eligibility criteria, including a minimum GPA of 4 out of 5, 3 out of 4, or 80%, and must successfully pass all personal interviews and designated tests. Registration will remain open until August 17, 2024.</p>
+                </br>
+                <p>The "Tamkeen" program is a key initiative by the Authority to enrich the water sector with highly qualified and specialised personnel. It aims to attract top talent among recent graduates, offering rewarding career opportunities for those capable of making a significant impact in their fields. The program also supports the Authority's strategic goal of empowering a generation of distinguished young professionals for future leadership.</p>
+                </br>
+                <p>The program covers various tracks, including artificial intelligence and data, sustainability and environment, talent management, systems and legislation, beneficiary care, water desalination, marketing and communication, research and innovation, information technology and digital transformation, cybersecurity, strategic project management and planning, business continuity and risk management, financial management, supply chains, and creative design.</p>
+                </br>
+                <p>The previous edition witnessed 150 trainees graduate from universities across the Kingdom, spanning 15 fields and 22 sectors. Interested candidates can register for the new edition of the program through the Authority's website at the following link: https://www.swa.gov.sa/en/tamkeen.</p>
+              `,
+      contentAr: `
+                <p>أعلنت الهيئة السعودية للمياه، بدء التسجيل في النسخة الرابعة من برنامج تأهيل حديثي التخرج "تمكين" الذي يتيح للملتحقين به من حملة البكالوريوس والماجستير، الحصول على فرص تطويرية على المستوى المهني والشخصي بالتدريب على رأس العمل؛ تمكنهم من التمتع بالمزايا والحوافز التي تشمل: مكافأةً شهريةً، وتأميناً طبياً واجتماعياً، وإجازة مدفوعة الأجر.</p>
+                </br>
+                <p>وحددت الهيئة شروط التقديم الذي يستمر حتى السابع عشر من أغسطس 2024، بالحصول على معدل لا يقل عن 4 من 5، أو 3 من 4، أو نسبة 80%، واجتياز جميع المقابلات الشخصية والاختبارات المخصصة لها.</p>
+                </br>
+                <p>ويشكل البرنامج إحدى المبادرات المهمة التي تتبناها الهيئة لرفد قطاع العمل في مجال المياه بالكوادر المؤهلة والمتخصصة، واستقطاب أفضل الكفاءات من حديثي التخرج، ضمن توجهاتها الاستراتيجية في اجتذاب القدرات المميزة، وخلق فرص مهنية مجزية ومغرية للموظفين القادرين على صناعة الفارق، وإحداث البصمة المؤثرة والابتكار في مجال عملهم، وتفعيل دورها الأكاديمي في تمكين جيل من الكفاءات الشابة المميزة للقيادة الناجحة مستقبلاً.</p>
+                </br>
+                <p>وتشمل مسارات البرنامج: الذكاء الاصطناعي والبيانات، والاستدامة والبيئة، وإدارة المواهب، والأنظمة والتشريعات، والعناية بالمستفيدين، وتحلية المياه، والتسويق والتواصل، والأبحاث والابتكار، وتقنية المعلومات والتحول الرقمي، والأمن السيبراني، وإدارة المشاريع الاستراتيجية والتخطيط، واستمرارية الأعمال وإدارة المخاطر، والإدارة المالية، وسلاسل الإمداد، والتصميم الإبداعي.</p>
+                </br>
+                <p>وشهدت النسخة الماضية من البرنامج، تخريج 150 متدرباً ومتدربةً من جامعات المملكة كافة، في 15 مجالاً و22 قطاعاً. يمكن التسجيل في النسخة الجديدة من البرنامج عبر موقع الهيئة، من خلال الرابط التالي: https://www.swa.gov.sa/ar/tamkeen</p>
+              `,
+    },
+    {
+      id: 21,
+      shortTitle: 'Water System Enhances Production in 6 Regions',
+      shortTitleAr: 'منظومة المياه تعزز الإنتاج في 6 مناطق',
+      title:
+        'Water System Enhances Production, Pumping, and Storage in 6 Regions During First Half of 2024',
+      titleAr:
+        'منظومة المياه تعزز الإنتاج والضخ والخزن في 6 مناطق خلال النصف الأول من 2024م',
+      imageUrl: '../../assets/images/news/news-21.webp',
+      location: 'Riyadh - Saudi Arabia',
+      dateEn: 'August 4, 2024',
+      date: 'August 4, 2024',
+      readTime: '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-21.webp',
+      content: `
+                <p>The Saudi Water Authority has announced significant progress in the water system during the first half of 2024. This includes increased production capacities, enhanced pumping operations, and expanded storage capacities across various regions, achieved through the implementation of new strategic projects aimed at ensuring sustainability and the quality and safety of the water supply.</p>
+                </br>
+                <p>Production has increased in six key regions: Riyadh, Mecca, the Eastern Region, the Northern Borders, Najran, Qassim, and Tabuk. This was accomplished through 12 purification stations, with daily production capacities exceeding 130,000 cubic meters. The average pumping hours in 12 sub-regions increased to over 2.6 hours, and outages decreased in 11 sub-regions.</p>
+                </br>
+                <p>This period also saw the commissioning of the Shuaiba production system (phase five), with a production capacity of over 600,000 cubic meters per day of desalinated water. Also, 26 water transfer projects were established, utilizing pipelines with a total length exceeding 1,700 kilometers. The launch and operation of 81 new tanks increased the strategic storage capacity to over 10.8 million cubic meters.</p>
+                </br>
+                <p>These achievements are part of the Authority's ongoing efforts to enhance the quality and sustainability of water supplies, ensuring continuous availability around the clock to beneficiaries throughout the Kingdom. The Authority remains committed to achieving the highest levels of reliability in water supply security.</p>
+              `,
+      contentAr: `
+                <p>أعلنت الهيئة السعودية للمياه عن تحقيق منظومة المياه تقدماً خلال النصف الأول من عام 2024؛ من خلال زيادة سعات الإنتاج، وتعزيز عمليات الضخ، وتوسيع قدرات الخزن في مختلف المناطق، وذلك من خلال تنفيذ مشاريع استراتيجية جديدة، تهدف إلى تحقيق الاستدامة، وضمان جودة وأمان الإمداد المائي.</p>
+                </br>
+                <p>وشهدت المنظومة زيادةً في الإنتاج في ست مناطق رئيسية؛ (الرياض، ومكة المكرمة، والمنطقة الشرقية، والحدود الشمالية، ونجران، والقصيم، وتبوك)، عبر 12 محطة تنقية، حيث تجاوزت سعات الإنتاج اليومي أكثر من 130 ألف متر مكعب. وارتفاع متوسط ساعات الضخ في 12 منطقة فرعية إلى أكثر من 2.6 ساعة، وانخفاض الانقطاعات في 11 منطقة فرعية.</p>
+                </br>
+                <p>كما شهدت هذه الفترة دخول منظومة إنتاج الشعيبة (المرحلة الخامسة) في الخدمة بسعة إنتاج تقدر بأكثر من 600 ألف متر مكعب يومياً من المياه المحلاة؛ وإنشاء 26 مشروعاً لنقل المياه، عبر خطوط أنابيب تجاوزت أطوالها الإجمالية 1700 كيلومتر، بالإضافة إلى تدشين وتشغيل 81 خزاناً جديداً، مما زاد من سعة التخزين الاستراتيجي إلى أكثر من 10.8 مليون متر مكعب.</p>
+                </br>
+                <p>تأتي هذه النتائج، في سياق جهود الهيئة لتعزيز جودة واستدامة إمدادات المياه، وضمان توفرها على مدار الساعة للمستفيدين في كافة أنحاء المملكة، لتواصل العمل على تحقيق أعلى مستويات الموثوقية في أمن إمدادات المياه.</p>
+              `,
+    },
+    {
+      id: 22,
+      shortTitle: 'SWA Board Meeting',
+      shortTitleAr: 'اجتماع مجلس إدارة الهيئة السعودية للمياه',
+      title:
+        'SWA Board Holds Inaugural Meeting Led by Minister of Environment, Water, and Agriculture',
+      titleAr:
+        'مجلس إدارة الهيئة السعودية للمياه يعقد اجتماعه الأول برئاسة معالي وزير البيئة والمياه والزراعة',
+      imageUrl: '../../assets/images/news/news-22-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'August 21, 2024',
+      date: this.en == 'ar' ? 'أغسطس 21, 2024' : 'August 21, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-22-1.webp',
+      content: `
+                    <p>The Saudi Water Authority (SWA) Council held its first meeting, Wednesday, chaired by His Excellency Eng. Abdulrahman Abdulmohsen AlFadley, Minister of Environment, Water, and Agriculture.</p>
+                    </br>
+                    <p>The meeting set the stage for defining SWA's future direction, with a sharp focus on transforming the water sector into a global benchmark for sustainable management, service quality enhancement, and national capability development.</p>
+                    </br>
+                    <p>During this pivotal gathering, the Council ratified SWA's strategic orientations, encapsulating 43 initiatives aimed at excelling across various facets of the water sector. These initiatives include regulatory supervision, beneficiary interests, supply security, compliance, capacity building, economic development, digital transformation, and innovation.</p>
+                    </br>
+                    <p>The session also covered a comprehensive review of the general and operational performance indicators of both the Council and the executive management. It assessed ongoing models and initiatives that are instrumental in the sector's progress.</p>
+                    </br>
+                    <p>H.E. AlFadley underscored the transformative strides being made in the water sector and emphasized the need to keep pace with these changes. He highlighted that advancing sustainability and innovation is crucial for aligning with the Saudi Vision 2030.</p>
+                    </br>
+                    <p>His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, the President of SWA, extended his gratitude to His Excellency the Chairman and the distinguished Council members for their endorsement of the strategic directions, along with its objectives, initiatives, and development models for the water sector in Saudi Arabia.</p>
+                    </br>
+                    <p>H.E. Al-Abdulkarim noted that these initiatives and objectives reflect the values of sustainability, innovation, responsibility, governance, initiative, and integration, aiming to reshape policies, activate regulations, and safeguard beneficiaries' rights. H.E. stressed the importance of continued efforts to elevate the sector and achieve sustainable objectives that contribute to the Saudi Arabia's vision for citizens well-being and security.</p>
+                    <div class="py-5">
+                        <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                            <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                                <img src="../../assets/images/news/news-22-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-3.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                                <img  src="../../assets/images/news/news-22-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-2.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                                <img  src="../../assets/images/news/news-22-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-4.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+      contentAr: `
+                    <p>عقد مجلس إدارة الهيئة السعودية للمياه اليوم (الأربعاء) اجتماعه الأول، برئاسة معالي وزير البيئة والمياه والزراعة رئيس مجلس الإدارة المهندس عبدالرحمن بن عبدالمحسن الفضلي.</p>
+                    </br>
+                    <p>واستعرض المجلس جملةً من الموضوعات المرتبطة بالمرحلة المستقبلية للهيئة، وتوجهاتها الاستراتيجية لتطوير قطاع المياه، وتمكينها من القيام بأدوارها ومسؤولياتها، بما يتماشى مع رؤيتها في تقديم نموذج متميز عالميًا في الإدارة المستدامة للمياه، وتحسين جودة الخدمات، وتعزيز القدرات الوطنية، والمساهمة في النمو الاقتصادي.</p>
+                    </br>
+                    <p>شهد الاجتماع اعتماد التوجهات الاستراتيجية للهيئة، متضمنة 43 مبادرة، تهدف إلى تحقيق رسالتها بالتميز في قطاع المياه، في عدة محاور، تشمل: الإشراف التنظيمي، مصالح المستفيدين، أمن الإمدادات، الالتزام والامتثال، بناء القدرات، تمكين التنمية الاقتصادية، الرقمنة والابتكار.</p>
+                    </br>
+                    <p>كما استعرض المجلس خلال انعقاده، مؤشرات الأداء العام للمجلس والإدارة التنفيذية والأداء التشغيلي، والنماذج والمبادرات التي يجري العمل عليها.</p>
+                    </br>
+                    <p>ونوّه معالي رئيس المجلس بالتحول الذي يشهده قطاع المياه في المملكة، وأكد أهمية مواكبته، بما يمكّن من المضي قُدماً نحو تعزيز أهداف الاستدامة والابتكار ومواكبة رؤية السعودية 2030.</p>
+                    </br>
+                    <p>ووجه معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم الشكر لمعالي رئيس مجلس الإدارة وأصحاب السعادة أعضاء المجلس على اعتماد التوجهات الاستراتيجية للهيئة السعودية للمياه، وما تضمنته من أهداف ومبادرات ونماذج لتطوير قطاع المياه والارتقاء بخدماته، انطلاقًا من قيم الاستدامة والابتكار والمسؤولية والمبادرة والحوكمة والتكامل، نحو أهداف استراتيجية تتمحور حول تطوير السياسات، وتفعيل اللوائح والإجراءات، وحماية حقوق المستفيدين ، مؤكدًا الحرص على مواصلة العمل والمبادرات التي تساهم في الارتقاء بالقطاع، وتحقيق أهداف الاستدامة ومواكبة تطلعات القيادة الرشيدة في أمن ورفاه المواطن.</p>
+                    <div class="py-5">
+                        <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                            <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                                <img src="../../assets/images/news/news-22-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-3.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                                <img src="../../assets/images/news/news-22-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-2.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                                <img src="../../assets/images/news/news-22-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                                <div class="absolute inset-0 flex items-end p-6">
+                                    <div>
+                                        <h3 class="font-semibold text-white">
+                                            <a target="_blank" href="../../assets/images/news/news-22-4.webp">
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </h3>
+                                        <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+    },
+    {
+      id: 23,
+      shortTitle: 'SWA Workshop on Water Transportation',
+      shortTitleAr: 'ورشة عمل الهيئة السعودية للمياه حول نقل المياه',
+      title:
+        'SWA Organizes a Workshop on Developing Water Transportation Services',
+      titleAr: 'الهيئة السعودية للمياه تنظم ورشة عمل لتطوير خدمات نقل المياه',
+      imageUrl: '../../assets/images/news/news-23-3.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'August 22, 2024',
+      date: this.en == 'ar' ? 'أغسطس 22, 2024' : 'August 22, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-23-3.webp',
+      content: `
+        <p>The Saudi Water Authority (SWA) organized a workshop today in Riyadh to develop water transportation services, focusing on opportunities and solutions for water tankers and distribution points. The event was attended by the National Water Company, private sector partners, and the H.E. the President of the Saudi Water Authority, Engineer Abdullah bin Ibrahim Al-Abdulkareem, along with several leaders from relevant entities.</p>
+        </br>
+        <p>The workshop aimed to integrate and coordinate ongoing efforts among all sector entities to improve water transportation services in the Kingdom. It also sought to enhance the regulatory framework, coordinate with relevant government agencies, and activate digital technologies and the Internet of Things (IoT) to improve the beneficiary experience. Additionally, it focused on leveraging best practices both locally and internationally.</p>
+        </br>
+        <p>The workshop also reviewed several roles of the Authority in regulating the water sector and developing services in line with its strategic priorities and directions, from which several supervisory and regulatory initiatives have emerged to ensure water supply and its sustainable management.</p>
+        <div class="py-5">
+            <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-3.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-1.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-1.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-2.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      `,
+      contentAr: `
+        <p>نظمت الهيئة السعودية للمياه، اليوم بالرياض، ورشة عمل لتطوير خدمات نقل المياه: الفرص والحلول للصهاريج وأشياب المياه، بمشاركة شركة المياه الوطنية وشركاء القطاع الخاص، وبحضور معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، وعدد من قيادات الجهات ذات العلاقة.</p>
+        </br>
+        <p>وتهدف الورشة إلى التكامل وتنسيق الجهود القائمة بين جميع الجهات بالقطاع لتطوير خدمات نقل المياه بالمملكة، وتحسين الإطار التنظيمي، والتنسيق مع الجهات الحكومية المعنية، وتفعيل التقنيات الرقمية وإنترنت الأشياء لتحسين تجربة المستفيدين ، بالإضافة إلى الاستفادة من أفضل الممارسات المحلية والدولية.</p>
+        </br>
+        <p>كما استعرضت الورشة عدداً من أدوار الهيئة في تنظيم قطاع المياه وتطوير الخدمات المقدمة في إطار أولوياتها وتوجهاتها الاستراتيجية، والمنبثق منها عدد من المبادرات الإشرافية والتنظيمية لتأمين إمدادات المياه والإدارة المستدامة لها.</p>
+        <div class="py-5">
+            <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-3.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-1.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-1.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                    <img src="../../assets/images/news/news-23-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                    <div class="absolute inset-0 flex items-end p-6">
+                        <div>
+                            <h3 class="font-semibold text-white">
+                                <a target="_blank" href="../../assets/images/news/news-23-2.webp">
+                                    <span class="absolute inset-0"></span>
+                                </a>
+                            </h3>
+                            <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      `,
+    },
+    {
+      id: 24,
+      shortTitle: 'SWA Imposes Fines',
+      shortTitleAr: 'الهيئة تفرض غرامات',
+      title: 'SWA Imposes Over One Million Riyals in Fines on 24 Violators',
+      titleAr:
+        'الهيئة السعودية للمياه تصدر غرامات مالية بأكثر من مليون ريال في حق (٢٤) مخالفاً',
+      imageUrl: '../../assets/images/logos/logo tall.webp',
+      location: this.en == 'ar' ? 'المملكة العربية السعودية' : 'Saudi Arabia',
+      dateEn: 'August 26, 2024',
+      date: this.en == 'ar' ? 'أغسطس 26, 2024' : 'August 26, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/logos/logo side.webp',
+      content: `
+          <p>Saudi Water Authority (SWA), represented by the committee to examine and adjudicate violations of the Water Law related to the jurisdiction of SWA, has issued a series of decisions regarding violations that were detected and referred to the committee by authorized enforcement bodies.</p>
+          </br>
+          <p>The decisions included total financial fines exceeding one million riyals against 24 violators. These penalties are in accordance with Paragraphs (12) and (14) of Article 67 of the Water Law, which stipulates unlawful connections to the water and sewage networks and damage to licensed equipment and devices.</p>
+          </br>
+          <p>SWA emphasized the importance of adhering to the provisions of the Water Law and its regulations when obtaining water and sewage services, stressing the necessity of not tampering with water meters.</p>
+          </br>
+          <p>SWA will also continue its inspection and monitoring rounds on an ongoing basis to detect such practices that violate the provisions of the Water Law and take legal action against the violators.</p>
+          </br>
+          <p>In order to improve the quality of life throughout the Kingdom and support Saudi Vision 2030, the SWA aims to increase compliance with water sector laws and regulations as one of its strategic objectives. This will ensure that water is delivered with the highest efficiency and quality, in accordance with international standards.</p>
+        `,
+      contentAr: `
+          <p>أصدرت الهيئة السعودية للمياه ممثلة بلجنة النظر والفصل في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة، مجموعة من القرارات حيال المخالفات التي تم ضبطها ورفعها إلى اللجنة، من قبل جهات الضبط المخولة.</p>
+          </br>
+          <p>وشملت القرارات غرامات مالية إجمالية بما يتجاوز (مليون) ريال لعدد (٢٤) مخالفاً، وذلك وفقًا لأحكام الفقرتين (12) و(14) من المادة (67) من نظام المياه، والمتضمنة "التوصيل بشبكة المياه والصرف الصحي بطريقة غير نظامية"، و"إلحاق الضرر بمعدات وأجهزة المرخص له".</p>
+          </br>
+          <p>وأكدت الهيئة أهمية الالتزام بأحكام نظام المياه ولوائحه بالحصول على خدمات المياه والصرف الصحي، مشددة على ضرورة عدم العبث بعدادات المياه.</p>
+          </br>
+          <p>كما ستواصل الهيئة جولاتها التفتيشية والرقابية بشكل مستمر، لضبط مثل هذه الممارسات المخالفة لأحكام نظام المياه واتخاذ الإجراءات النظامية بحق المخالفين.</p>
+          </br>
+          <p>الجدير بالذكر أن الهيئة تعمل على تنظيم قطاع المياه والإشراف عليه؛ لتعزيز حماية مصالح المستفيدين، ودعم استدامة الموارد المائية وسلسلة الإمداد، بالإضافة إلى تعزيز الأمن المائي في المملكة، كما تسعى من خلال استراتيجيتها إلى تعزيز الالتزام بالقوانين واللوائح في قطاع المياه، لضمان توفير خدمات مياه عالية الكفاءة والجودة، بما يتماشى مع أعلى المعايير العالمية، لتحقيق مستهدفات رؤية السعودية 2030.</p>
+        `,
+    },
+    {
+      id: 25,
+      shortTitle: 'Water Sector Enhances Service Quality',
+      shortTitleAr: 'منظومة المياه تعزز جودة الخدمات',
+      title:
+        'Water Sector Enhances Service Quality, Doubles Production in Dawadmi and Afif',
+      titleAr:
+        'منظومة المياه تعزز جودة الخدمات وتضاعف الإنتاج في محافظتي الدوادمي وعفيف',
+      imageUrl: '../../assets/images/logos/logo tall.webp',
+      location: this.en == 'ar' ? 'المملكة العربية السعودية' : 'Saudi Arabia',
+      dateEn: 'September 01, 2024',
+      date: this.en == 'ar' ? 'سبتمبر 01, 2024' : 'September 01, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/logos/logo side.webp',
+      content: `
+          <p>The water sector has recently improved water supply in Dawadmi and Afif, doubling production to 50,000 cubic meters per day—a 28,000 cubic meter increase—thanks to innovative initiatives that maximize existing assets without significant new investments. These improvements include enhanced hydraulic operations using national engineering expertise, leading to extended pumping hours across 54 centers and villages.</p>
+          </br>
+          <p>These efforts are part of a comprehensive strategy within the water sector, which focuses on planning, executing large infrastructure projects, and continuously seeking innovative engineering solutions to boost service reliability and operational efficiency. The Saudi Water Authority (SWA) oversees coordination across the sector, ensuring alignment with the National Water Strategy to sustainably manage water supply and protect non-renewable resources.</p>
+          </br>
+          <p>It is worth noting that the water system in the Kingdom serves 1,430 populated areas, with a production capacity of 11.5 million cubic meters of water per day. The strategic and operational storage capacity exceeds 40 million cubic meters, supported by transportation systems that span more than 14,000 kilometers. Additionally, the distribution network extends over 130,000 kilometers, and the sewage network covers more than 55,000 kilometers.</p>
+        `,
+      contentAr: `
+          <p>ضمن جهود منظومة المياه للارتقاء بمستوى الخدمات، ورفع الكفاءة التشغيلية، وتعظيم الاستفادة من الأصول القائمة، استطاعت -مؤخراً- تعزيز إمدادات المياه لمحافظتي الدوادمي وعفيف، عبر عدد من المبادرات لإيجاد حلول مبتكرة، تعظم الاستفادة من الأصول القائمة، وزيادة قدراتها وسعاتها دون استثمارات كبيرة في الأصول، وعبر تحسين العمليات الهيدروليكية، بحلول هندسية بالاستعانة بالقدرات الهندسية الوطنية التي يمتلكها القطاع.</p>
+          </br>
+          <p>ونتج عن هذا تحقيق أثر كبير، عبر زيادة كميات المياه المنتجة والمنقولة من محطة تنقية الدوادمي، بحيث تم مضاعفة كميات الإنتاج، لتصل إلى 50 ألف متر مكعب يومياً، بزيادة بلغت 28 ألف متر مكعب يومياً من المياه المنتجه والمنقولة والموزعة، حيث عززت شركة المياه الوطنية، عدد ساعات الضخ في المحافظة، لتشمل 54 مركزاً وقرية.</p>
+          </br>
+          <p>وتأتي هذه العمليات والمبادرات في إطار العمل التكاملي في قطاع المياه، الذي ينطلق من التخطيط، ثم التنفيذ لمشاريع البنى التحتية العملاقة التي يتبعها سعي دائم ومستمر لإيجاد الحلول الهندسية الابتكارية التي تساهم في الارتقاء بالخدمات والموثوقية، وزيادة الكفاءة التشغيلية، مع ضمان المحافظة على سلامة الأصول -بعد توفيق الله- بعمل متكامل يجمع الجهات المعنية كافة في القطاع، ابتداءً من الإنتاج عبر تحلية المياه وشركات القطاع الخاص، ثم النقل والخزن عبر شركة نقل وتقنيات المياه، ومن ثم التوزيع والمعالجة عبر شركة المياه الوطنية وشركات القطاع الخاص، ومن ثم إعادة الاستخدام عبر المؤسسة العامة للري، وبوجود الشركة السعودية لشراكات المياه كمشترٍ رئيس.</p>
+          </br>
+          <p>ويتم تنظيم وتنسيق الجهود ومتابعة الكفاءة -مؤخراً- عبر الهيئة السعودية للمياه مع الجهات العاملة كافة في القطاع على طول سلسلة الإمداد، وفق الاستراتيجية الوطنية للمياه، وخطط العرض والطلب، ومزيج المياه التي تديرها وزارة البيئة والمياه والزراعة.</p>
+          </br>
+          <p>وتستهدف الاستراتيجية الوطنية للمياه تحقيق مواءمة شاملة في خطة العرض والطلب، وتوفير استدامة إمدادات المياه، بتعزيز مصادرها الأساسية، والحفاظ على مصادرها غير المتجددة، بتحسين جودة وكفاءة إدارتها.</p>
+          </br>
+          <p>يذكر أن منظومة المياه في المملكة تصل بخدماتها إلى 1430 تجمع سكاني، عبر سعات انتاج تبلغ 11.5 مليون متر مكعب يومياً للمياه، وخزن استراتيجي وتشغيلي يقدر بأكثر من 40 مليون متر مكعب ومنظومات نقل تصل أطوالها لأكثر من 14 ألف كيلومتر، وشبكة توزيع تزيد على 130 ألف كيلومتر وشبكة صرف تزيد عن 55 ألف كيلومتر.</p>
+        `,
+    },
+    {
+      id: 26,
+      shortTitle: 'Saudi Water Authority Conference',
+      shortTitleAr: 'مؤتمر الهيئة السعودية للمياه',
+      title:
+        'Saudi Water Authority Announces 3rd Innovation-Driven Water Sustainability Conference',
+      titleAr:
+        'الهيئة السعودية للمياه تعلن موعد النسخة الثالثة من مؤتمر "الابتكار في قطاع المياه"',
+      imageUrl: '../../assets/images/news/news26.webp',
+      location: this.en == 'ar' ? 'المملكة العربية السعودية' : 'Saudi Arabia',
+      dateEn: 'September 09, 2024',
+      date: this.en == 'ar' ? 'سبتمبر 09, 2024' : 'September 09, 2024',
+      readTime: this.en == 'ar' ? '4 دقائق للقراءة' : '4 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news26.webp',
+      content: `
+        <p>The Saudi Water Authority (SWA) has announced that the 3rd session of the "Innovation-Driven Water Sustainability" Conference will be held from November 25 to 27 in Jeddah, under the patronage of His Excellency Eng. Abdulrahman bin Abdulmohsen Al-Fadley, Minister of Environment, Water, and Agriculture. The Conference will bring together a distinguished group of experts, innovators, and researchers, as well as leading entities in the scientific, economic, and innovation sectors, and the water industry from +20 countries.</p>
+        </br>
+        <p>This new edition of the Conference aims to broaden the horizons and topics to cover various aspects of innovation, technologies, water solutions, and sustainability. It is expected to attract more than 2,000 attendees and feature over 40 participating entities in the accompanying exhibition, in continuation to the success of the previous two sessions, which resulted in numerous initiatives, solutions, scientific projects, and agreements to develop the future of water and sustainability worldwide.</p>
+        </br>
+        <p>The Conference 3rd session is set to cover new dimensions in innovation and technology, as well as the future of water in light of the rapidly changing global landscape. It will also witness a fierce creative competition among innovators, developers, research centers, universities, and water industry companies, both locally and internationally, to win the Global Prize for Innovation in Water Desalination (GPID), organized by the SWA in partnership with its private sector partners for the second consecutive year.</p>
+        </br>
+        <p>This session of the Conference discusses the latest global practices and innovative solutions in the water industry, with the participation of +280 experts, scientists, and specialists, who emphasize the pivotal role of innovation in accelerating the future prosperity of water and achieving the Sustainable Development Goals for water and the environment. Through these experts, more than 30 scientific papers will be presented.</p>
+        </br>
+        <p>For the first time, the Conference will witness the launch of the "Water Hackathon", organized by the Saudi Water Innovation Center in partnership with leading representatives of the water sector in the Kingdom. This event aims to create a global, exciting, and competitive environment that fosters innovation and sustainability among participating teams. The Hackathon will enrich the competitive tracks to develop solutions and technologies tailored to address water challenges, promote collaboration among innovators from around the world, and facilitate the exchange of effective ideas and solutions that anticipate future water challenges and enhance sustainability, water security, and environmental protection.</p>
+        </br>
+        <p>The Saudi Water Authority announced that the next session of the Conference will honor a group of innovators working in the Kingdom's water sector. This recognition aims to highlight their efforts and contributions in achieving economic, social, or technological value-addition, reflecting the significant role of innovation in improving the quality of life and enhancing water sustainability in the Kingdom.</p>
+        </br>
+        <p>Through organizing this Conference, the SWA aims to share the impact of innovation in promoting sustainable growth and to highlight the Kingdom's commitment to sustainability as a cornerstone of its vision across all sectors, including the water sector. The SWA seeks to translate this commitment into tangible actions and on-the-ground results that enhance the Kingdom's leadership and position.</p>
+      `,
+      contentAr: `
+        <p>أعلنت الهيئة السعودية للمياه، موعد النسخة الثالثة من مؤتمر الابتكار في قطاع المياه، المقرر انعقادها خلال الفترة من 25 إلى 27 نوفمبر المقبل في مدينة جدة، برعاية معالي وزير البيئة والمياه والزراعة المهندس عبدالرحمن بن عبدالمحسن الفضلي، وبمشاركة نخبة من الخبراء والمبتكرين والباحثين، ومجموعة من الجهات الرائدة في المجالات العلمية والاقتصادية والابتكار وصناعة المياه من داخل المملكة وخارجها، من أكثر من 20 دولة.</p>
+        </br>
+        <p>ويستهدف المؤتمر في نسخته الجديدة، فتح المزيد من الآفاق والمحاور لتغطية أوجه الاهتمام بالابتكار والتقنيات وحلول المياه والاستدامة، حيث يتوقع أن يتجاوز عدد الحضور 2000 زائر، متضمنًا مشاركة أكثر من 40 جهة خلال المعرض المصاحب، وذلك امتدادًا لما حققته النسختان الماضيتان من نجاحاتٍ أثمرت العديد من المبادرات والحلول والمشاريع العلمية، وعدداً كبيراً من الاتفاقيات لتطوير مستقبل المياه والاستدامة في العالم.</p>
+        </br>
+        <p>ومن المقرر أن تغطي ندوات ومحاور النسخة الثالثة من المؤتمر، الأبعاد الجديدة في الابتكار والتقنيات، ومستقبل المياه، في ظل المتغيرات التي يشهدها العالم بشكل متسارع. كما سيشهد تنافساً إبداعياً محموماً بين المبتكرين والمطورين، ومراكز الأبحاث، والجامعات، والشركات العاملة في صناعة المياه محليًّا ودوليًّا، للفوز بجائزة الابتكار العالمية في مجالات المياه، التي تنظمها الهيئة بالشراكة مع شركائها من القطاع الخاص للسنة الثانية على التوالي.</p>
+        </br>
+        <p>وتناقش جلسات المؤتمر في هذه النسخة، أحدث الممارسات العالمية والحلول الابتكارية في صناعة المياه، بمشاركة أكثر من 280 من الخبراء والعلماء والمتخصصين، الذين يفندون الدور المحوري الذي يلعبه الابتكار في تسريع ازدهار مستقبل المياه، ويعوّل من خلاله على تحقيق أهداف التنمية المستدامة للمياه والبيئة، ليقدموا من خلالها أكثر من 30 ورقة علمية.</p>
+        </br>
+        <p>وسيشهد المؤتمر ولأول مرة، إطلاق "هاكثون المياه"، الذي ينظمه مركز الابتكار السعودي لتقنيات المياه، بالشراكة مع أبرز ممثلي قطاعات المياه في المملكة، لخلق منافسات إبداعية عالمية في أجواء حماسية، تستهدف تعزيز قيم الابتكار وحلول الاستدامة بين الفرق المشاركة، وإثراء مسارات التنافس لتطوير الحلول والتقنيات المخصصة لمواجهة التحديات المائية، وتعزيز التعاون بين المبتكرين من أنحاء العالم كافة، وتبادل الأفكار والحلول الفعالة التي تستشرف تحديات المياه، وتعزز ممكنات الاستدامة وأمن المياه والبيئة.</p>
+        </br>
+        <p>كما أعلنت الهيئة السعودية للمياه عن تكريم المؤتمر في دورته المقبلة، مجموعة من المبتكرين العاملين في قطاع المياه في المملكة، والإشارة إلى جهودهم وأدوارهم في تحقيق قيمة مضافة اقتصادياً أو اجتماعيًا أو تقنياً، تعكس الدور البارز الذي يلعبه الابتكار في تحسين جودة الحياة، وتعزيز استدامة المياه في المملكة.</p>
+        </br>
+        <p>وتتطلع الهيئة السعودية للمياه، من خلال تنظيمها لهذا المؤتمر، إلى مشاركة الأثر الذي يصنعه الابتكار في تعزيز النمو المستدام، وإبراز التزام المملكة بتحقيق الاستدامة وأهميتها كركيزة أساسية لرؤيتها في القطاعات كافة، ومن ضمنها قطاع المياه، وتحويل ذلك إلى إجراءات ملموسة ومخرجات على أرض الواقع، تعزز ريادة المملكة ومكانتها.</p>
+      `,
+    },
+    {
+      id: 27,
+      shortTitle: 'SWA and Board of Grievances Sign Agreement',
+      shortTitleAr: '"الهيئة السعودية للمياه" و"ديوان المظالم" يوقعان اتفاقية',
+      title:
+        'Saudi Water Authority, Board of Grievances Sign Agreement for Direct Integration and Joint Digital Integration',
+      titleAr:
+        '"الهيئة السعودية للمياه" و"ديوان المظالم" يوقعان اتفاقية للربط المباشر والتكامل الرقمي المشترك بين المنصات الإلكترونية لدى الطرفين',
+      imageUrl: '../../assets/images/news/news-27-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'September 09, 2024',
+      date: this.en == 'ar' ? 'سبتمبر 09, 2024' : 'September 09, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-27-1.webp',
+      content: `
+          <p>The Saudi Water Authority (SWA) and the Board of Grievances have signed a cooperation agreement aimed at achieving direct integration and electronic connectivity between the internal platform of the SWA and the Board's administrative execution platform. This is to facilitate the submission of execution requests on behalf of the Authority at the Board's headquarters in Riyadh.</p>
+          </br>
+          <p>The signing was represented by Ali Al-Ahaideb, the Secretary-General of the Administrative Judiciary Council, on behalf of the Board, and Mr. Saad Al-Muhaigl, the Vice President for Legal Affairs and Governance, on behalf of the SWA.</p>
+          </br>
+          <p>This agreement contributes to organizing the mechanism for direct linking and joint digital integration between the electronic platforms of both parties and developing judicial services related to administrative execution orders, in accordance with the execution system in front of the Board of Grievances and its executive regulations.</p>
+          </br>
+          <p>This agreement is in enforcement of a decision by the Administrative Judicial Council, stipulating that execution requests on behalf of administrative entities must be submitted through direct integration and electronic connectivity with the administrative execution platform and other joint government platforms, and no request will be accepted unless it is linked with an electronic platform.</p>
+          <div class="py-5">
+              <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                  <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-2.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-4.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-3.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        `,
+      contentAr: `
+          <p>وقّعت الهيئة السعودية للمياه وديوان المظالم اتفاقية تعاون؛ بهدف تحقيق الربط المباشر والتكامل الإلكتروني مع المنصة الداخلية لدى الهيئة، بمنصة التنفيذ الإدارية، وذلك لتقديم طلبات التنفيذ لصالح الهيئة، بمقر الديوان بالرياض.</p>
+          </br>
+          <p>مثـّل الديوان في التوقيع الأمين العام لمجلس القضاء الإداري الدكتور علي الأحيدب، ومن جانب الهيئة وكيل الرئيس للشؤون القانونية والحوكمة الأستاذ سعد المعيقل.</p>
+          </br>
+          <p>وتساهم هذه الاتفاقية في تنظيم آلية الربط والتكامل الرقمي المشترك بين المنصات الإلكترونية لدى الطرفين، وتطوير الخدمات القضائية المرتبطة بأحكام التنفيذ الإداري، وفق نظام التنفيذ أمام ديوان المظالم ولائحته التنفيذية.</p>
+          </br>
+          <p>تأتي هذه الاتفاقية إنفاذاً لقرار مجلس القضاء الإداري رقم (12/1444/سادس عشر) وتاريخ 16/12/1444هـ، المتضمن أن يتم تقديم طلبات التنفيذ لصالح الجهات الإدارية، من خلال الربط المباشر والتكامل الإلكتروني بمنصة التنفيذ الإدارية والمنصات الحكومية المشتركة، وعدم قبول أي طلب يتقدم دون الربط مع منصة إلكترونية.</p>
+          <div class="py-5">
+              <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                  <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-2.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-4.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-27-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-27-3.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        `,
+    },
+
+    {
+      id: 29,
+      shortTitle: 'Water Sector Boosts Services for Beneficiaries in Al-Aflaj',
+      shortTitleAr: '"منظومة المياه تضاعف قدرات الانتاج في محافظة الأفلاج ',
+      title: 'Water Sector Boosts Services for Beneficiaries in Al-Aflaj',
+      titleAr: '"منظومة المياه تضاعف قدرات الانتاج في محافظة الأفلاج',
+      imageUrl: '../../assets/images/news/news-28-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'September 12, 2024',
+      date: this.en == 'ar' ? 'سبتمبر 12, 2024' : 'September 12, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-28-1.webp',
+      content: `
+   <p>
+    The water sector has enhanced its services in Al-Aflaj Governorate by doubling the amount of water produced and transported from the Al-Aflaj purification plant to 22,000 cubic meters per day, representing a 175% increase compared to previous quantities.
+  </p>
+  <br/>
+  <p>
+    The system successfully increased its operational capacities and improved the level of services and its production capacity by upgrading and rehabilitating the sand filters at the plant, boosting the efficiency of production units and their components, and enhancing the overall performance of the production units at the station.
+  </p>
+  <br/>
+  <p>
+    These operations and initiatives aim to ensure the sustainability and reliability of water resources by improving the operational efficiency of the station’s systems, rehabilitating water sources, and empowering national cadres.
+  </p>
+  <br/>
+  <p>
+    These efforts are being carried out under the supervision of the Saudi Water Authority and within the framework of the collaborative work between "Water Desalination" and the "National Water Company" to elevate and develop the level of services provided, in line with the National Water Strategy and supply and demand plans managed by the Ministry of Environment, Water, and Agriculture. The goal is to enhance the quality and sustainability of water supplies and ensure continuous availability around the clock for beneficiaries across the Kingdom.
+  </p>
+  <br/>
+  <p>
+    It is worth noting that the water system in the Kingdom serves 1,430 residential communities, with a production capacity of 11.5 million cubic meters per day, strategic and operational storage of over 40 million cubic meters, transmission systems extending over 14,000 kilometers, a distribution network of 130,000 kilometers, and a sewage network exceeding 55,000 kilometers.
+  </p>
+      `,
+      contentAr: `
+       <p>
+    عززت منظومة المياه خدماتها في محافظة الأفلاج، بمضاعفة كميات المياه المنتجة والمنقولة من محطة تنقية الأفلاج إلى 22 ألف متر مكعب يومياً، بزيادة 175% عن الكميات السابقة.
+    وتمكنت المنظومة من زيادة قدراتها التشغيلية ورفع مستوى خدماتها وسعاتها، عبر أعمال تحسين وتأهيل الفلاتر الرملية للمحطة، ورفع كفاءة وحدات الإنتاج وملحقاتها، ورفع كفاءة وحدات الإنتاج بالمحطة.
+    وتعزز هذه العمليات والمبادرات ضمان استدامة الموارد المائية وموثوقيتها، من خلال رفع الكفاءة التشغيلية لأنظمة المحطة، وتأهيل مصادر المياه وتمكين الكوادر الوطنية.
+  </p>
+  <br/>
+  <p>
+    وتأتي هذه الجهود بمتابعة وإشراف من الهيئة السعودية للمياه، وضمن العمل التكاملي بين "أعمال تحلية المياه" و"شركة المياه الوطنية"، للارتقاء بمستوى الخدمات المقدمة وتطويرها، وفق الاستراتيجية الوطنية للمياه وخطط العرض والطلب، التي تديرها وزارة البيئة والمياه والزراعة بهدف تعزيز جودة واستدامة إمدادات المياه، وضمان توافرها على مدار الساعة للمستفيدين في أنحاء المملكة كافة.
+  </p>
+  <br/>
+  <p>
+    يذكر أن خدمات منظومة المياه في المملكة تصل إلى 1430 تجمعاً سكانياً، بسعات إنتاج 11.5 مليون متر مكعب يومياً، وخزن استراتيجي وتشغيلي بأكثر من 40 مليون متر مكعب، ومنظومات نقل تتجاوز أطوالها 14 ألف كيلومتر، وشبكة توزيع بلغت 130 ألف كيلومتر، وشبكة صرف تزيد على 55 ألف كيلومتر.
+  </p>
+  <br/>
+
+      `,
+    },
+
+    {
+      id: 30,
+      shortTitle:
+        'SWA President: Royal Speech Emphasizes Saudi Vision 2030’s Role in Empowering Citizens and Leading the Nation ',
+      shortTitleAr: 'الخطاب الملكي يؤكد دور رؤية السعودية 2030',
+      title:
+        'SWA President: Royal Speech Emphasizes Saudi Vision 2030’s Role in Empowering Citizensand Leading the Nation ',
+      titleAr:
+        'الخطاب الملكي يؤكد دور رؤية السعودية 2030 في تمكين المواطن وريادة الوطن',
+      imageUrl: '../../assets/images/news/news-30-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'September 19 , 2024',
+      date: this.en == 'ar' ? 'سبتمبر 19 , 2024' : 'September 19 , 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-30-1.webp',
+      content: `
+      <p>
+    His Excellency The President of the Saudi Water Authority (SWA), Eng. Abdullah bin Ibrahim Al-Abdulkarim, expressed his pride in the royal speech delivered on behalf of the Custodian of the Two Holy Mosques by His Royal Highness Prince Mohammed bin Salman bin Abdulaziz Al Saud, Crown Prince and Prime Minister. The speech highlighted the remarkable achievements of Saudi Vision 2030, gained within a record time and with incredible momentum, enabling Saudi Arabia to attain a leading international position across various fields. It also underscored the significant impact of Saudi Vision 2030 in advancing the Kingdom in several global indicators and achieving economic balance that enhances national stability and the well-being of its citizens.
+  </p>
+  <br/>
+  <p>
+    In a statement on this occasion, H.E. SWA President said: "The royal speech affirmed the central role of the citizen and the importance of empowering them in shaping the future of the nation. The citizen is both the foundation and goal of Saudi Vision 2030, reflecting the leadership's steadfast commitment to the role of its people and its dedication to achieving the highest quality of life."
+  </p>
+  <br/>
+  <p>
+    H.E. Al-Abdulkarim added: "The promising outcomes mentioned in the speech regarding the rapid progress of Saudi Vision 2030's objectives are the result of a firm will for change, genuine passion for development, and a deep belief in its goals and outputs. This progress is supported by exemplary planning and direct supervision from HRH the Crown Prince, who has made the Kingdom's rightful place and the well-being of its citizens a non-negotiable priority."
+  </p>
+  <br/>
+  <p>
+    H.E. the President also noted: "The royal speech highlighted the importance of innovation, education, and knowledge as core values of Saudi Vision 2030. The Kingdom’s growing global trust has made it a top destination for major international centers and companies, as evidenced by its selection to host Expo 2030 and its preparations to host the FIFA World Cup in 2034, among other events."
+  </p>
+  <br/>
+  <p>
+    In conclusion, H.E. emphasized that the recognition of citizens' achievements and the empowerment of national talents is a testament to the leadership's efforts to strengthen the role of citizens as key contributors to sustainable development. This includes providing the necessary educational and training opportunities to develop skills and competencies. The Saudi Water Authority believes in this role and actively promotes empowerment across all sectors of the water system, in alignment with the leadership's vision and in fulfillment of the core objectives of Saudi Vision 2030.
+  </p>
+`,
+      contentAr: `
+        <p>
+          عبَّر معالي رئيس الهيئة السعودية للمياه المهندس عبدالله بن إبراهيم العبدالكريم، عن اعتزازه بمضامين الخطاب الملكي الذي ألقاه نيابة عن خادم الحرمين الشريفين، ولي العهد رئيس مجلس الوزراء صاحب السمو الملكي الأمير محمد بن سلمان -حفظهما الله-، والذي جسد الإنجازات التي حققتها رؤية السعودية 2030 خلال فترة قياسية وبتسارع مُذهل، مما مكّنها من اعتلاء مكانة ريادية دولية في المجالات كافة، والأثر الذي أحدثته في تقدم المملكة ضمن عدة مؤشرات عالمية، وتحقيق توازن اقتصادي يعزز استقرار الوطن ورفاه المواطن.
+        </p>
+        <br/>
+        <p>
+          وقال معاليه: "أكد الخطاب الملكي، مكانة المواطن وأهمية تمكينه في رسم مستقبل بلاده، وأنه ركيزة لرؤية السعودية 2030 وهدف لها، وقد جسّد هذا الالتزام الراسخ إيمان القيادة الرشيدة بدور المواطن، وحرصها على تحقيق أعلى درجات جودة الحياة".
+        </p>
+        <br/>
+        <p>
+          وأضاف معاليه: إن المبشرات التي حملها الخطاب حول ما تحقق من مستهدفات رؤية السعودية 2030 على هذا النحو المتسارع، جاءت نتيجة لعزيمة جادة في التغيير، وشغف حقيقي في التطوير، وإيمان راسخ بأهدافها ومخرجاتها، يعضده تخطيط نموذجي وإشراف مباشر من سمو ولي العهد -يحفظه الله-.
+        </p>
+        <br/>
+        <p>
+          وأضاف: "أبرز الخطاب الملكي أهمية الابتكار والتعليم والمعرفة كقيم أساسية في رؤية السعودية 2030، وما تحظى به المملكة من ثقة عالمية كبيرة، جعلها من الوجهات الأولى للمراكز العالمية والشركات الكبرى، وهو ما يتجلى في اختيارها لاستضافة إكسبو 2030، واستعدادها لتنظيم كأس العالم 2034 وغيرها من المناسبات ".
+        </p>
+        <br/>
+        <p>
+          واختتم معاليه حديثه بالإشارة إلى أن الإشادة بإنجازات المواطن، وتمكين الكفاءات، جاءت لتؤكد سعي القيادة الرشيدة إلى تعزيز دور المواطن كمساهم رئيسي في التنمية المستدامة، وتوفير الفرص التعليمية والتدريبية اللازمة لتطوير المهارات والكفاءات، وهو دور تؤمن به وتتبناه الهيئة السعودية للمياه، وتعزز تمكينه في قطاعات منظومة المياه كافة.
+        </p>
+      `,
+    },
+
+    {
+      id: 31,
+      shortTitle:
+        'Saudi Water Sector Participates in "Asian International Water Week" to Showcase Leading Experience in Water Resource Management',
+      shortTitleAr:
+        'منظومة المياه تشارك في "أسبوع المياه الآسيوي" لاستعراض تجربتها الرائدة في إدارة الموارد المائية ',
+      title:
+        'Saudi Water Sector Participates in "Asian International Water Week" to Showcase Leading Experience in Water Resource Management',
+      titleAr:
+        'منظومة المياه تشارك في "أسبوع المياه الآسيوي" لاستعراض تجربتها الرائدة في إدارة الموارد المائية ',
+      imageUrl: '../../assets/images/news/news-31-1.webp',
+      location: this.en == 'ar' ? 'بكين ' : 'Beijing',
+      dateEn: 'September 24, 2024',
+      date: this.en == 'ar' ? 'سبتمبر 24, 2024' : 'September 24, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-31-1.webp',
+      content: `
+<p>The Saudi Water Sector (SWA), represented by the Saudi Water Authority, is participating in the "Asian International Water Week" (AIWW), which kicked off today, Tuesday, September 24, and will continue until next Saturday.</p>
+
+<p>His Excellency Eng. Abdullah bin Ibrahim Al-Abdulkarim, President of the Saudi Water Authority, is heading the Water Sector's delegation at the third edition of Asian International Water Week, which includes representatives from the Ministry of Environment, Water and Agriculture, the Saudi Water Authority, National Water Company, Water Transmission Company, Saline Water Conversion Corporation (SWCC), Saudi Water Partnership Company, and the Saudi Irrigation Organization. The participation aims to elevate efforts and cooperation in the water sector and exchange best practices and experiences in water resource management.</p>
+
+<p>Through its participation, SWA seeks to contribute to placing water issues at the forefront of the international agenda, highlighting the role of Saudi Arabia and its efforts to address water challenges, its commitment to environmental sustainability issues, and the development of the global water sector. Notably, this includes the announcement by the HRH the Crown Prince to establish a global water organization headquartered in Riyadh, aimed at integrating efforts of countries and organizations to address water challenges. Saudi Arabia has demonstrated a globally leading experience in producing, transporting, and distributing water, and in developing innovative solutions to these challenges, making it the world's largest water producer.</p>
+
+<p>This participation affirms the leading role of the authority in managing water resources, highlighted by the signing of a cooperation agreement with the World Bank. This agreement aims to leverage expertise in developing and planning the water resources sector, enhancing water security, and sharing this outstanding experience with less developed countries to achieve sustainable development goals.</p>
+
+<p>The Water sector delegation will also showcase Saudi Arabia's leadership in water resource management and modern technologies through various sessions, workshops, and a dedicated exhibition booth. The aim is to inspire the adoption of new methods to improve water sector efficiency and strengthen bilateral relations and partnerships in this field.</p>
+
+<p>Within the conference, the Saudi Water Authority seeks to enhance the role of the private sector in developing water projects and attracting investments, aligning with the sustainable development goals of Saudi Vision 2030. Additionally, the authority is exploring strategic partnerships and supporting innovation in the water sector through meetings and discussions with Chinese companies specializing in artificial intelligence applications and water service management solutions.</p>
+
+<p>It is noteworthy that "Asian International Water Week" is hosted by the Asia Water Council in collaboration with China's Ministry of Water Resources. The event brings together a distinguished group of water experts and specialists from around the world, featuring sessions, workshops, and exhibitions that highlight innovations and modern technologies in the field. It serves as a platform to discuss the challenges and opportunities facing the water sector in Asia and globally.</p>
+  <div class="py-5">
+              <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                  <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-31-3.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-31-4.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        `,
+      contentAr: `
+        <p>تشارك منظومة المياه، ممثلة في الهيئة السعودية للمياه، في فعالية "أسبوع المياه الآسيوي" (AIWW)، والذي انطلق اليوم الثلاثاء 24 سبتمبر ويستمر حتى السبت المقبل.</p>
+
+        <p>ويرأس معالي المهندس عبدالله بن إبراهيم العبدالكريم رئيس الهيئة السعودية للمياه، وفد منظومة المياه المشارك في الأسبوع الآسيوي بنسخته الثالثة، بمشاركة ممثلين من وزارة البيئة والمياه والزراعة، والهيئة السعودية للمياه، وشركة المياه الوطنية، وشركة نقل المياه، وتحلية المياه، وشركة شركات المياه، والمؤسسة العامة للري، حيث تهدف المشاركة إلى رفع مستوى الجهود والتعاون في قطاع المياه، وتبادل أفضل الممارسات والخبرات في مجال إدارة الموارد المائية.</p>
+
+        <p>كما تسعى الهيئة من خلال مشاركتها إلى المساهمة في وضع قضايا المياه على رأس الأجندة الدولية، تأكيداً لدور المملكة العربية السعودية وجهودها في التصدي لتحديات المياه، والتزامها بقضايا الاستدامة البيئية وتطوير القطاع عالمياً، والتي يأتي من أبرزها إعلان سمو ولي العهد-حفظة الله- عن تأسيس منظمة عالمية للمياه مقرها الرياض، تهدف إلى تطوير وتكامل جهود الدول والمنظمات لمعالجة تحديات المياه، وما قدمته المملكة على مدار عقود من تجربة عالمية رائدة في إنتاج ونقل وتوزيع المياه، وابتكار حلول تقنية وتحدياتها، مما مكّنها من أن تصبح أكبر منتج للمياه في العالم.</p>
+
+        <p>وتأتي هذه المشاركة لتؤكد الدور الريادي للهيئة في إدارة الموارد المائية بتوقيع اتفاقية تعاون مع البنك الدولي، للاستفادة من الخبرات في تطوير وتخطيط قطاع الموارد المائية، وتعزيز الأمن المائي، وتعميم هذه التجربة المميزة لتكون متاحة للدول الأقل نمواً، وتحقيق أهداف التنمية المستدامة.</p>
+
+        <p>كما سيستعرض وفد المنظومة، عبر مجموعة من الجلسات وورش العمل وجناح خاص في المؤتمر، ريادة المملكة في إدارة الموارد المائية والتقنيات الحديثة، بهدف التحفيز لتبني أساليب جديدة لتحسين كفاءة قطاع المياه، وتعزيز العلاقات الثنائية والشراكات في هذا الاتجاه.</p>
+
+        <p>وفي إطار المؤتمر، تسعى الهيئة السعودية للمياه إلى تعزيز دور القطاع الخاص في تطوير مشاريع المياه وجذب الاستثمارات، بما يعزز مستهدفات رؤية السعودية 2030 للتنمية المستدامة، كما تبحث على هامش الفعاليات تعزيز الشراكات الاستراتيجية ودعم الابتكار في قطاع المياه، عبر لقاءات ونقاشات مع الشركات الصينية المتخصصة في تطبيقات الذكاء الاصطناعي وحلول إدارة خدمات المياه.</p>
+
+        <p>يُذكر أن "أسبوع المياه الآسيوي" يستضيفه مجلس آسيا للمياه، بالتعاون مع وزارة موارد المياه (MWR) في الصين، ويجمع نخبة من الخبراء والمتخصصين في مجال المياه من مختلف أنحاء العالم، ويتضمن الحدث جلسات وورش عمل ومعارض، تسلط الضوء على الابتكارات والتقنيات الحديثة في هذا المجال، ويقدم منصة لمناقشة التحديات والفرص التي تواجه قطاع المياه على مستوى آسيا والعالم.</p>
+          <div class="py-5">
+              <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+                  <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-31-3.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+                      <img src="../../assets/images/news/news-31-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+                      <div class="absolute inset-0 flex items-end p-6">
+                          <div>
+                              <h3 class="font-semibold text-white">
+                                  <a target="_blank" href="../../assets/images/news/news-31-4.webp">
+                                      <span class="absolute inset-0"></span>
+                                  </a>
+                              </h3>
+                              <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        `,
+    },
+    {
+      id: 32,
+      shortTitle:
+        'SWA Enhances Supply Reliability Through "Water Transportation Code" and "Water Distribution Code"',
+      shortTitleAr:
+        'الهيئة السعودية للمياه تعزز موثوقية الإمدادات عبر "كود نشاط نقل المياه" و"كود نشاط توزيع المياه"',
+      title:
+        'SWA Enhances Supply Reliability Through "Water Transportation Code" and "Water Distribution Code"',
+      titleAr:
+        'الهيئة السعودية للمياه تعزز موثوقية الإمدادات عبر "كود نشاط نقل المياه" و"كود نشاط توزيع المياه"',
+      imageUrl: '../../assets/images/news/news-32-1.webp',
+
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'September 30, 2024',
+      date: this.en == 'ar' ? '30 سبتمبر, 2024' : 'September 30, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-32-1.webp',
+      content: `
+   
+
+      <p>
+        The Saudi Water Authority (SWA) continues its efforts to enhance coordination among operators within the water sector in the Kingdom and improve the reliability of its services. This is achieved by ensuring the sustainability of supplies through the implementation of the "Water Transportation Code" and the "Water Distribution Code" in its operations, aimed at guaranteeing the safety and sustainability of water supply.
+      </p>
+      <br/>
+      <p>
+        The "Water Transportation Code" focuses on setting standards and procedures that ensure the safety and efficiency of water transportation between various stakeholders. Meanwhile, the "Water Distribution Code" regulates the distribution processes to ensure the sustainability and efficiency of supply across networks.
+      </p>
+      <br/>
+      <p>
+        Through these codes, the SWA aims to define the responsibilities and duties of all activity operators, establishing frameworks for interaction and cooperation between producers, distributors, and consumers. This ensures the safe, optimal, and efficient use of resources.
+      </p>
+      <br/>
+      <p>
+        The SWA continues to develop the water sector in line with its primary roles, which include aligning with national strategies, supporting the localization of the water sector, enhancing local content, promoting quality of life, fostering research and innovation in water solutions, and strengthening supply chain projects and services. The Authority is also responsible for issuing licenses, permits, and operational guidelines related to the sector’s operators and assets.
+      </p>
+  
+`,
+      contentAr: `
+
+
+
+      <p>
+        تواصل الهيئة السعودية للمياه جهودها في تعزيز التنسيق بين مشغلي أنشطة قطاع المياه في المملكة، ورفع مستوى موثوقية خدماته، بالتأكيد على استدامة الإمدادات من خلال تطبيق "كود نشاط نقل المياه" و"كود نشاط توزيع المياه" في أعمالها، لضمان سلامة الإمداد واستدامته.
+      </p>
+      <br/>
+      <p>
+        إذ يقوم "كود نشاط نقل المياه" على وضع المعايير والإجراءات التي تضمن سلامة وكفاءة عمليات نقل المياه بين مختلف الأطراف المعنية، فيما يركز "كود نشاط توزيع المياه" على تنظيم عمليات توزيع المياه، لضمان استدامة وكفاءة الإمداد عبر الشبكات.
+      </p>
+      <br/>
+      <p>
+        وتسعى الهيئة من خلال العمل بهذه "الأكواد" إلى تحديد مسؤوليات وواجبات مشغلي الأنشطة كافة، ووضع أُطر التعامل والتعاون بين المنتجين والموزعين والمستهلكين على أساس متبادل، يضمن الاستخدام الآمن والأمثل والفعّال للأصول.
+      </p>
+      <br/>
+      <p>
+        وتواصل الهيئة جهودها لتطوير منظومة المياه، انطلاقاً من أدوارها الرئيسة، المتمثلة في التكامل مع الاستراتيجيات الوطنية وبرامج توطين صناعة قطاع المياه، والمساهمة في رفع نسبة المحتوى المحلي، وتعزيز ممكنات جودة الحياة والبحث والابتكار وحلول المياه، وتعضيد مشاريع وخدمات سلسلة الإمداد المائي، وإصدار التراخيص والتصاريح والأدلة المرتبطة بالجهات والأصول التشغيلية.
+      </p>
+     
+      `,
+    },
+
+    {
+      id: 33,
+      shortTitle:
+        'Saudi Water Sector Showcases Leading Innovations in Water Supply Chain Management at 2024 AIWW',
+      shortTitleAr:
+        'منظومة المياه السعودية تستعرض تجربتها الرائدة في إدارة سلسلة إمداد المياه في "أسبوع المياه الآسيوي 2024"',
+      title:
+        'Saudi Water Sector Showcases Leading Innovations in Water Supply Chain Management at 2024 Asian International Water Week in China',
+      titleAr:
+        'منظومة المياه السعودية تستعرض تجربتها الرائدة في إدارة سلسلة إمداد المياه في "أسبوع المياه الآسيوي 2024" بالصين',
+      imageUrl: '../../assets/images/news/news-33-1.webp',
+      location: this.en == 'ar' ? 'بكين - الصين' : 'Beijing - China',
+      dateEn: 'September 30, 2024',
+      date: this.en == 'ar' ? '30 سبتمبر, 2024' : 'September 30, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-33-1.webp',
+      content: `
+     
+      <p>
+        As part of its ongoing efforts to bolster international cooperation in water resource management, the Saudi Water Sector took part in the third edition of the Asian International Water Week (AIWW), held in Beijing, China.
+      </p>
+      <br/>
+      <p>
+        The sector featured a dedicated pavilion at the accompanying exhibition, with participation from key entities, including the Ministry of Environment, Water, and Agriculture, the Saudi Water Authority, National Water Company, Water Transmission and Technologies Company, Saline Water Conversion Corporation (SWCC), Saudi Water Partnership Company, and the Saudi Irrigation Organization. The pavilion served as a platform to highlight the Kingdom’s cutting-edge practices and technologies in water management. Visitors were keen to learn more about Saudi Arabia’s success in water innovation and sustainability, reinforcing the Kingdom’s reputation as a global leader in developing solutions that enhance water supply chains and ensure sustainable resources.
+      </p>
+      <br/>
+      <p>
+        In a move to further deepen ties with the Chinese private sector, the Saudi Water Authority also met with senior officials from prominent Chinese and Asian tech companies. Discussions centered on potential collaborations in developing AI-driven innovations for water management and resource optimization.
+      </p>
+      <br/>
+      <p>
+        The Saudi Water Sector’s presence at AIWW underscores its commitment to international partnerships and highlights the Kingdom’s leadership in the global water sector.
+      </p>
+
+<div class="py-5">
+  <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-6 lg:gap-6">
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-33-2.webp" alt="image" class="h-full w-full object-cover object-center aspect-[4/3]" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-33-3.webp" alt="image" class="h-full w-full object-cover object-center aspect-[4/3]" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      `,
+      contentAr: `
+     
+      <p>
+        في إطار سعيها لتعزيز العلاقات الدولية في مجال إدارة الموارد المائية، تواصل منظومة المياه مشاركاتها في فعاليات النسخة الثالثة من "أسبوع المياه الآسيوي" (AIWW) المنعقد في العاصمة الصينية بكين.
+      </p>
+      <br/>
+      <p>
+        حيث شاركت المنظومة بجناح خاص في المعرض المصاحب لفعاليات الأسبوع الآسيوي، بمشاركة ممثلين من وزارة البيئة والمياه والزراعة، والهيئة السعودية للمياه، وشركة المياه الوطنية، وشركة نقل المياه، وتحلية المياه، وشركة شراكات المياه، والمؤسسة العامة للري، وتم استعراض أحدث الممارسات والتقنيات في إدارة الموارد المائية، وحظي الجناح بزيارات متواصلة من المهتمين بالقطاع، للاطلاع على تجربة المملكة العربية السعودية في إدارة مواردها المائية، وتميزها في الابتكار في مجالات المياه واستدامة الأمن المائي، حيث يعد هذا التميز امتدادًا لريادة المملكة في تطوير حلول مبتكرة، تساهم في تعزيز سلاسل إمداد المياه، وضمان استدامة الموارد المائية على المستوى العالمي.
+      </p>
+      <br/>
+      <p>
+        وفي سياق تعزيز التعاون مع القطاع الخاص الصيني، عقدت الهيئة اجتماعًا مع كبار مسؤولي أبرز مؤسسات وشركات تطوير التقنيات المُبتكرة في الصين وآسيا، لمناقشة آفاق العمل المشترك لتطوير ابتكارات وتقنيات الذكاء الاصطناعي في صناعة المياه وإدارة الموارد المائية.
+      </p>
+      <br/>
+      <p>
+        تجدر الإشارة إلى أن مشاركة منظومة المياه في أسبوع المياه الآسيوي، تعكس التزام المنظومة بتعزيز التعاون الدولي، من منطلق ريادتها في قطاع المياه.
+      </p>
+<div class="py-5">
+  <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-6 lg:gap-6">
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-33-2.webp" alt="image" class="h-full w-full object-cover object-center aspect-[4/3]" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-33-3.webp" alt="image" class="h-full w-full object-cover object-center aspect-[4/3]" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      `,
+    },
+
+    {
+      id: 34,
+      shortTitle:
+        'SWA Organizes Saudi-Chinese Water Cooperation Forum in Beijing',
+      shortTitleAr:
+        'الهيئة السعودية للمياه تنظم المؤتمر السعودي-الصيني في بكين لتعزيز التعاون في مجال المياه',
+      title:
+        'SWA Organizes Saudi-Chinese Water Cooperation Forum in Beijing to Boost Cooperation',
+      titleAr:
+        'الهيئة السعودية للمياه تنظم المؤتمر السعودي-الصيني في بكين لتعزيز التعاون في مجال المياه',
+      imageUrl: '../../assets/images/news/news-34-1.webp',
+      location: this.en == 'ar' ? 'بكين - الصين' : 'Beijing - China',
+      dateEn: 'September 25, 2024',
+      date: this.en == 'ar' ? '25 سبتمبر, 2024' : 'September 25, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-34-1.webp',
+      content: `
+   
+      <p>
+        The Saudi Water Authority (SWA) organized the Saudi-Chinese Water Cooperation Forum on the sidelines of the 3rd Asian International Water Week in Beijing. The forum aimed to enhance collaboration between Saudi Arabia and China in the water sector and promote opportunities for investment, development, and innovation within the industry.
+      </p>
+      <br/>
+      <p>
+        The event was attended by Saudi Ambassador to China, Abdulrahman Al-Harbi, alongside representatives from the Saudi Ministry of Investment, key stakeholders in the Kingdom's water sector, and leading figures from both public and private sectors in the water industry.
+      </p>
+      <br/>
+      <p>
+        Discussions centered on investment opportunities within the water sector, with the Saudi Ministry of Investment highlighting the available prospects in Saudi Arabia and stressing the significance of international partnerships to drive progress in the sector and tackle critical global challenges.
+      </p>
+      <br/>
+      <p>
+        Chinese companies presented cutting-edge solutions, green technologies, and innovations designed to improve the efficiency of the water supply chain. The forum also explored avenues for strengthening cooperation between Saudi Arabia and China in water and renewable energy sectors.
+      </p>
+      <br/>
+      <p>
+        During the forum, six agreements were signed to bolster water partnerships between the two nations, and around 35 presentations addressed major water issues, best practices, and global trends and challenges.
+      </p>
+      <br/>
+      <p>
+        At the close of the event, Saudi water sector representatives discussed efforts to localize the water industry in the Kingdom, promote innovation in water treatment and reuse, and develop future projects across the water supply chain. These initiatives aim to support the goals of Saudi Vision 2030 and the National Water Strategy.
+      </p>
+      <br/>
+      <p>
+        The forum emphasized Saudi Arabia's commitment to advancing the global water sector and fostering international cooperation to achieve sustainable development goals, improve quality of life, and secure long-term water sustainability.
+      </p>
+
+       <div class="py-5">
+  <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+    <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <h3 class="font-semibold text-white">
+            <a target="_blank" href="../../assets/images/news/news-34-3.webp">
+              <span class="absolute inset-0"></span>
+            </a>
+          </h3>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <h3 class="font-semibold text-white">
+            <a target="_blank" href="../../assets/images/news/news-34-4.webp">
+              <span class="absolute inset-0"></span>
+            </a>
+          </h3>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      `,
+      contentAr: `
+    
+      <p>
+        نظمت الهيئة السعودية للمياه منتدى التعاون السعودي-الصيني في مجال المياه، على هامش فعاليات أسبوع المياه الآسيوي الثالث، والذي يقام في العاصمة الصينية بكين.
+      </p>
+      <br/>
+      <p>
+        ويهدف هذا المنتدى إلى تعزيز التعاون الثنائي في مجال المياه بين المملكة العربية السعودية وجمهورية الصين الشعبية، ودعم فرص الاستثمار والتطوير والابتكار في صناعة المياه.
+      </p>
+      <br/>
+      <p>
+        وشهد المنتدى حضور معالي سفير خادم الحرمين الشريفين لدى جمهورية الصين الشعبية الأستاذ عبدالرحمن الحربي، إلى جانب ممثلين عن وزارة الاستثمار وكافة جهات منظومة المياه في المملكة، وعدداً من أبرز ممثلي جهات الحكومية والخاصة في قطاع المياه.
+      </p>
+      <br/>
+      <p>
+        وشكل الاستثمار في قطاع المياه محورًا رئيسيًا للنقاشات، حيث استعرضت وزارة الاستثمار السعودية فرص المتاحة في هذا القطاع بالمملكة، وأهمية الشراكات العالمية في تعزيز تقدم قطاع المياه وتطور ابتكاراته، بما يسهم في مواجهة التحديات الأكثر إلحاحًا في العالم.
+      </p>
+      <br/>
+      <p>
+        واستعرضت الشركات الصينية أبرز الحلول الحديثة والتقنيات الخضراء والابتكارات التي تساهم في تعزيز كفاءة سلسلة إمداد المياه، بالإضافة إلى استعراض سُبل تعزيز التعاون بين المملكة والصين في كافة مجالات المياه والطاقة المتجددة.
+      </p>
+      <br/>
+      <p>
+        وتضمنت فعاليات المنتدى توقيع 6 اتفاقيات لتعزيز شراكات المياه بين المملكة والصين، كما تم تقديم نحو 35 عرضًا تتناول مجموعة من أهم قضايا المياه، من خلال استعراض أفضل الممارسات وأحدث التوجهات والفرص والتحديات العالمية.
+      </p>
+      <br/>
+      <p>
+        وفي ختام المنتدى استعرض ممثلو جهات منظومة المياه السعودية آليات توطين صناعة المياه في المملكة، وجهود تعزيز الابتكار في مجالات معالجة وإعادة استخدام المياه، والمشاريع المستقبلية في سلسلة الإمداد بداية من الإنتاج مرورا بالنقل والتوزيع والخزن وانتهاء بالمعالجة بما يسهم في تحقيق المستهدفات الوطنية لرؤية السعودية 2030 والاستراتيجية الوطنية للمياه.
+      </p>
+      <br/>
+      <p>
+        ويأتي منتدى التعاون السعودي-الصيني في مجال المياه للتأكيد على التزام المملكة بتطوير قطاع المياه العالمي وتعزيز التعاون الدولي لتحقيق أهداف التنمية المستدامة وتعزيز جودة الحياة وضمان أمن مائي مستدام للأجيال القادمة.
+      </p>
+
+      <div class="py-5">
+  <div class="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-6 lg:gap-6">
+    <div class="group relative overflow-hidden rounded-lg sm:row-span-2 transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-2.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-3.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <h3 class="font-semibold text-white">
+            <a target="_blank" href="../../assets/images/news/news-34-3.webp">
+              <span class="absolute inset-0"></span>
+            </a>
+          </h3>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+    <div class="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:scale-105">
+      <img src="../../assets/images/news/news-34-4.webp" alt="image" class="h-full w-full object-cover object-center" />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-50"></div>
+      <div class="absolute inset-0 flex items-end p-6">
+        <div>
+          <h3 class="font-semibold text-white">
+            <a target="_blank" href="../../assets/images/news/news-34-4.webp">
+              <span class="absolute inset-0"></span>
+            </a>
+          </h3>
+          <p aria-hidden="true" class="mt-1 text-sm text-white"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      `,
+    },
+
+    {
+      id: 35,
+      shortTitle:
+        'SWA Wins Two Global Awards in Project Management at PMI PMO Global Awards',
+      shortTitleAr:
+        'الهيئة السعودية للمياه تحصد جائزتين عالميتين في إدارة المشاريع ضمن جوائز PMI PMO Global Awards',
+      title:
+        'SWA Wins Two Global Awards in Project Management at PMI PMO Global Awards',
+      titleAr:
+        'الهيئة السعودية للمياه تحصد جائزتين عالميتين في إدارة المشاريع ضمن جوائز PMI PMO Global Awards',
+      imageUrl: '../../assets/images/news/news-35-1.webp',
+      location:
+        this.en == 'ar'
+          ? 'الرياض - المملكة العربية السعودية'
+          : 'Riyadh - Saudi Arabia',
+      dateEn: 'October 1, 2024',
+      date: this.en == 'ar' ? '1 أكتوبر, 2024' : 'October 1, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-35-1.webp',
+      content: `
+
+      <p>
+        The Saudi Water Authority (SWA) has achieved international recognition by winning two global awards in project management at the PMI PMO Global Awards, in recognition of the excellence of its Project Management Office in the areas of innovation and sustainable practices.
+      </p>
+      <br/>
+      <p>
+        The official website of the prize announced that the Authority, through its operational arm (Water Desalination), won the awards in the categories of "Best Project Management Office in Innovation" and "Best Project Management Office in Sustainable Practices."
+      </p>
+      <br/>
+      <p>
+        This achievement reflects the Authority’s ongoing efforts to implement the latest technological solutions and innovative practices, leading to enhanced work efficiency and the delivery of high-quality services in accordance with international standards. The Authority has also adopted sustainable strategies that aim to balance economic efficiency with environmental responsibility.
+      </p>
+      <br/>
+      <p>
+        In this context, the Authority is implementing a series of large-scale projects aimed at improving water resource management and leveraging modern technologies related to desalination and water transportation. A total of 47 projects have been completed in the fields of production, purification, transportation, and storage, with a total cost of 46.47 billion SAR. Additionally, 60 more projects are currently in the planning stage, reinforcing the Authority’s position as a leader in the development of the water sector both locally and internationally, and confirming its commitment to achieving sustainability and meeting the needs of future generations.
+      </p>
+      `,
+      contentAr: `
+
+      <p>
+        حققت الهيئة السعودية للمياه إنجازاً دولياً بحصولها على جائزتين عالميتين في إدارة المشاريع ضمن جوائز PMI PMO Global Awards، تقديراً لتميز مكتب إدارة المشاريع في الهيئة في مجالي الابتكار والممارسات المستدامة.
+      </p>
+      <br/>
+      <p>
+        وأعلن الموقع الرسمي للجائزة عن فوز الهيئة، عبر ذراعها التشغيلي (التحلية)، بالجائزتين في مساري "أفضل مكتب إدارة مشاريع في الابتكار" و"أفضل مكتب إدارة مشاريع في الممارسات المستدامة".
+      </p>
+      <br/>
+      <p>
+        يعكس هذا الإنجاز جهود الهيئة المستمرة في تطبيق أحدث الحلول التكنولوجية والممارسات المبتكرة، مما أدى إلى رفع كفاءة العمل وتقديم خدمات ذات جودة عالية وفقًا للمعايير الدولية. كما تبنت الهيئة استراتيجيات مستدامة تعتمد على تحقيق التوازن بين الكفاءة الاقتصادية والمسؤولية البيئية.
+      </p>
+      <br/>
+      <p>
+        وفي هذا السياق، تنفذ الهيئة سلسلة من المشاريع الضخمة التي تهدف إلى تحسين إدارة الموارد المائية والاعتماد على التقنيات الحديثة المتعلقة بتحلية ونقل المياه. فقد تم تنفيذ 47 مشروعاً في مجالات الإنتاج والتنقية والنقل والتخزين، بتكلفة إجمالية بلغت 46.47 مليار ريال، بينما يجري العمل حاليًا على التخطيط لـ 60 مشروعاً آخر بما تعزز مكانة الهيئة كجهة رائدة في تطوير قطاع المياه على المستويين المحلي والدولي، وتؤكد التزامها بتحقيق الاستدامة وتلبية احتياجات الأجيال القادمة.
+      </p>
+      `,
+    },
+
+    {
+      id: 36,
+      shortTitle:
+        'Statement Regarding Partial Breakage of One Terminal Pipeline in Riyadh-Qassim Water Transmission System',
+      shortTitleAr:
+        'بيان: حول الانكسار الجزئي الذي تعرض له أحد الأنابيب الطرفية لنظام نقل مياه الرياض- القصيم',
+      title:
+        'Statement Regarding Partial Breakage of One Terminal Pipeline in Riyadh-Qassim Water Transmission System',
+      titleAr:
+        'بيان: حول الانكسار الجزئي الذي تعرض له أحد الأنابيب الطرفية لنظام نقل مياه الرياض- القصيم',
+      imageUrl: '../../assets/images/logos/logo side.webp',
+      location: this.en == 'ar' ? 'القصيم - الرياض' : 'Al-Qassim - Riyadh',
+      dateEn: 'October 15, 2024',
+      date: this.en == 'ar' ? '15 أكتوبر, 2024' : 'October 15, 2024',
+      readTime: this.en == 'ar' ? '3 دقائق للقراءة' : '3 mins Read Time',
+      contentImageUrl: '../../assets/images/logos/logo side.webp',
+      content: `
+
+      <p>
+        In reference to the partial rupture of one of the terminal pipelines in the Riyadh-Qassim water transmission system on Tuesday, October 15, 2024, His Excellency the Vice President for Technical Affairs and Projects, Eng. Sharekh bin Ibrahim Al-Sharekh, who visited the breakage site at the time and today during his visit to the Emirate of Qassim Region, clarified that the rupture was partial in one of the terminal pipelines supplying water to the city of Buraydah and did not impact water supply to beneficiaries.
+      </p>
+      <br/>
+      <p>
+        Eng. Al-Sharekh added that the Water Transmission and Technologies Company immediately addressed the issue by activating emergency response and business continuity plans, initiating repair work, and it is expected that the pipeline will be back in service within 24 hours.
+      </p>
+      <br/>
+      <p>
+        He further emphasized that the Saudi Water Authority places great importance on the stability of water supplies by ensuring continuous supervision and monitoring of services around the clock, in full coordination with the relevant authorities in the water sector, to guarantee the stability of services for all beneficiaries.
+      </p>
+      `,
+      contentAr: `
+    
+      <p>
+        إشارةً إلى الانكسار الجزئي الذي تعرض له أحد الأنابيب الطرفية التابعة لنظام نقل مياه الرياض– القصيم يوم الثلاثاء 12/4/1446هـ.
+        أوضح سعادة نائب الرئيس للشؤون الفنية والمشروعات المهندس/ شارخ بن إبراهيم الشارخ، والذي وقف على موقع الانكسار في حينه وهو في زيارته هذا اليوم إلى إمارة منطقة القصيم، أن ما حدث هو عبارة عن انكسار طرفي جزئي لم يكن له تأثير على إمدادات المياه للمستفيدين، وهو لأحد الأنابيب الطرفية الناقلة للمياه إلى مدينة بريدة.
+      </p>
+      <br/>
+      <p>
+        وبيّن المهندس شارخ أنه على الفور تم التعامل مع الحالة من قبل شركة نقل المياه، وتفعيل خطط الطوارئ واستمرارية الأعمال ومباشرة أعمال الإصلاح، ومن المخطط عودة هذا الأنبوب للخدمة خلال (24) ساعة.
+      </p>
+      <br/>
+      <p>
+        كما أكد سعادته أن الهيئة السعودية للمياه حريصة على استقرار إمدادات المياه، من خلال الإشراف والمراقبة والمتابعة المستمرة لاستقرار الخدمات التي تقوم بها الجهات التشغيلية لمنظومة المياه بالمملكة على مدار الساعة، والعمل التكاملي والتنسيق التام بين الجهات ذات العلاقة في قطاع المياه.
+      </p>
+      `,
+    },
+
+    {
+      id: 37,
+      shortTitle:
+        'Delegation from GCC Secretariat General Visits Water Academy',
+      shortTitleAr:
+        'وفد من أمانة مجلس التعاون يزور أكاديمية المياه للاطلاع على قدراتها التدريبية المتخصصة في قطاع المياه',
+      title: 'Delegation from GCC Secretariat General Visits Water Academy',
+      titleAr:
+        'وفد من أمانة مجلس التعاون يزور أكاديمية المياه للاطلاع على قدراتها التدريبية المتخصصة في قطاع المياه',
+      imageUrl: '../../assets/images/news/news-37-1.webp',
+      location: this.en == 'ar' ? 'الرياض' : 'Riyadh',
+      dateEn: 'October 20, 2024',
+      date: this.en == 'ar' ? '20 أكتوبر, 2024' : 'October 20, 2024',
+      readTime: this.en == 'ar' ? '5 دقائق للقراءة' : '5 mins Read Time',
+      contentImageUrl: '../../assets/images/news/news-37-1.webp',
+      content: `
+        <p>
+          A delegation from the Gulf Cooperation Council (GCC) Secretariat General visited the headquarters of the Water Academy, the training arm of the Saudi Water Authority, in Jubail. The visit aimed to enhance cooperation and partnerships in training and implement joint programs, based on the Secretariat General’s recommendations to accredit the Academy as a center for capacity building and technical training in the water sector for GCC countries.
+        </p>
+        <br/>
+        <p>
+          The visit began with a meeting between the delegation and representatives of the Saudi Water Authority, where both parties discussed the training services provided by the Academy for recent graduates and employees in engineering and technical fields, in addition to specialized global courses in the water sector. A visual presentation followed, highlighting the Academy’s history spanning over 40 years as one of the leading training institutions in the Kingdom, along with its certifications and accreditations.
+        </p>
+        <br/>
+        <p>
+          The delegation was then given a field tour of the Academy, where they reviewed the latest facilities, workshops, laboratories, and training halls equipped to the highest global standards. These resources contribute to enhancing the readiness of the workforce across various fields and specialties within the water sector.
+        </p>
+        <br/>
+        <p>
+          The tour also included a visit to the Water Technologies Innovation Institute and Research Advancement, the research arm of the Authority, where the delegation was introduced to the institute’s human, research, and innovative capabilities. They also were briefed about the Authority’s future direction for research and innovation, aimed at optimizing environmental resources.
+        </p>
+        <br/>
+        <p>
+          At the conclusion of the visit, the delegation expressed its appreciation for the practical and technical advancements seen in the water sector in the Kingdom, recognizing the capabilities of the Saudi Water Authority, which contribute to the development and innovation within this sector. The delegation hoped for enhanced cooperation in water technology and services to address global challenges.
+        </p>
+        <br/>
+        <p>
+          It is worth noting that the Water Academy has received institutional accreditation from the Education and Training Evaluation Commission (ETEC) and has been licensed by the Technical and Vocational Training Corporation (TVTC) to train and qualify human capabilities.
+        </p>
+      `,
+      contentAr: `
+        <p>
+          زار وفد من الأمانة العامة لمجلس التعاون الخليجي مقر أكاديمية المياه، الذراع التدريبية للهيئة السعودية للمياه، بالجبيل، بهدف تعزيز التعاون والشراكات في مجالات التدريب وتنفيذ برامج مشتركة، بناءً على توصيات الأمانة العامة لاعتماد الأكاديمية كجهة لبناء القدرات والتدريب التقني في قطاع المياه بدول المجلس.
+        </p>
+        <br/>
+        <p>
+          واستهل الوفد الزيارة باجتماع مع ممثلي الهيئة، ناقش فيه الطرفان الخدمات التدريبية التي تقدمها الأكاديمية لحديثي التخرج والموظفين في المجالات الهندسية والفنية، بالإضافة إلى الدورات العالمية المتخصصة في قطاع المياه، تلاها عرض مرئي عن تاريخ الأكاديمية الممتد لأكثر من 40 عاماً، كواحدة من المؤسسات التدريبية الرائدة في المملكة والاعتمادات والشهادات التي حققتها.
+        </p>
+        <br/>
+        <p>
+          تلا ذلك جولة ميدانية في الأكاديمية، والاطلاع على أحدث التجهيزات للمرافق والورش والمعامل وقاعات التدريب المجهزة، وفق أعلى معايير الجودة العالمية، والتي ستساهم في رفع مستوى جاهزية القوى العاملة بمختلف المجالات والتخصصات في قطاع المياه.
+        </p>
+        <br/>
+        <p>
+          كما شملت الجولة زيارة معهد ابتكار تقنيات المياه والأبحاث المتقدمة، الذراع البحثية للهيئة، والتعرف على إمكانات المعهد البشرية والبحثية والابتكارية في مجال صناعة المياه، والتعرف على التوجه المستقبلي للبحث والابتكار للهيئة، للاستفادة المثلى من الموارد البيئية.
+        </p>
+        <br/>
+        <p>
+          وفي ختام الزيارة، أبدى الوفد تقديره للمستوى العملي والتقني الذي يشهده قطاع المياه في المملكة، والإمكانات التي تملكها الهيئة السعودية للمياه، والتي تساهم في تطوير هذا القطاع وتعزيز الابتكار فيه، متمنياً تعزيز التعاون في مجالات تقنية وخدمات قطاع المياه، لمواجهة التحديات التي تواجه العالم في هذا المجال.
+        </p>
+        <br/>
+        <p>
+          يذكر أن أكاديمية المياه حصلت على الاعتماد المؤسسي من هيئة تقويم التعليم والتدريب (مسار)، وعلى الترخيص لتدريب وتأهيل الكوادر البشرية من المؤسسة العامة للتدريب التقني والمهني، وتتمتع الأكاديمية بشبكة واسعة من الشراكات الاستراتيجية، مما يعزز من قدراتها على الصعيدين المحلي والدولي، لتكون مصدرًا رائدًا لمحترفي صناعة المياه، وتسهم في تعزيز الأمن المائي العالمي، تماشياً مع رؤية السعودية 2030.
+        </p>
+      `,
+    },
+
+    // Add other news items as needed
+  ];
+
+  constructor(private sanitizer: DomSanitizer) {}
+
+  sanitizeUrl(url: string): SafeUrl {
+    return this.sanitizer.bypassSecurityTrustUrl(url);
+  }
+
+  getNewsById2(id: number): NewsItem | undefined {
+    const newsItem = this.newsItems.find((item) => item.id === id);
+    return newsItem;
+  }
+
+  getNewsById(id: number): Observable<NewsItem | undefined> {
+    const newsItem = this.newsItems.find((item) => item.id === id);
+    return of(newsItem);
+  }
+
+  // getLatestNews(count: number): Observable<NewsItem[]> {
+  //     // Create a copy of the newsItems array, reverse it, and return the last 'count' items
+  //     return of([...this.newsItems].slice(-count).reverse());
+  // }
+
+  // getAllNews(): Observable<NewsItem[]> {
+  //     // Create a copy of the newsItems array and reverse it
+  //     return of([...this.newsItems].reverse());
+  // }
+
+  //Helper function to parse the date string and compare dates
+  private compareDates(a: NewsItem, b: NewsItem): number {
+    const dateA = new Date(a.dateEn).getTime();
+    const dateB = new Date(b.dateEn).getTime();
+    return dateB - dateA; // For descending order (latest first)
+  }
+
+  getLatestNews(count: number): Observable<NewsItem[]> {
+    // Create a copy of the newsItems array, sort by date, and return the first 'count' items
+    const sortedNews = [...this.newsItems].sort(this.compareDates);
+    return of(sortedNews.slice(0, count));
+  }
+
+  getAllNews(): Observable<NewsItem[]> {
+    // Create a copy of the newsItems array, sort by date
+    const sortedNews = [...this.newsItems].sort(this.compareDates);
+    return of(sortedNews);
+  }
+}
