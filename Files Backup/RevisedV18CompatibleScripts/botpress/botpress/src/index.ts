@@ -7,24 +7,24 @@ import { ReportsData, ReportsItem } from './data/reports';
 
 import { Client } from '@botpress/client';
 // Staging
-// const client = new Client({
-//   token: 'bp_pat_Dt44c5rs1b8FcqaGX162j4JXfmidQ3g6rRlG',
-//   botId: '79c561ad-5794-4a90-8612-a7947aa1799a',
-//   workspaceId: 'wkspace_01J5YTY9S7F7H166H987XPHHHA',
-// });
-
-// Production
 const client = new Client({
   token: 'bp_pat_Dt44c5rs1b8FcqaGX162j4JXfmidQ3g6rRlG',
-  botId: 'b883d4f3-cd73-48bc-a919-7f6aabc52669',
+  botId: '79c561ad-5794-4a90-8612-a7947aa1799a',
   workspaceId: 'wkspace_01J5YTY9S7F7H166H987XPHHHA',
 });
 
+// Production
+// const client = new Client({
+//   token: 'bp_pat_Dt44c5rs1b8FcqaGX162j4JXfmidQ3g6rRlG',
+//   botId: 'b883d4f3-cd73-48bc-a919-7f6aabc52669',
+//   workspaceId: 'wkspace_01J5YTY9S7F7H166H987XPHHHA',
+// });
+
 export class Main {
   //Staging
-  // private baseUrl = "https://tst.swa.gov.sa";
+  private baseUrl = "https://tst.swa.gov.sa";
   //Production
-  private baseUrl = "https://www.swa.gov.sa";
+  // private baseUrl = "https://www.swa.gov.sa";
   private newsDataInstance!: NewsData;
   private PatentsDataInstance!: PatentsData;
   private ReportsDataInstance!: ReportsData;
@@ -52,16 +52,16 @@ export class Main {
   private allEServicesDataChanges!: EServicesItem[];
 
   constructor() {
-    // this.newsDataInstance = new NewsData();
-    // this.getAllNews();
+    this.newsDataInstance = new NewsData();
+    this.getAllNews();
 
     // this.PatentsDataInstance = new PatentsData();
     // this.getAllPatents();
 
-    this.ReportsDataInstance = new ReportsData();
-    this.allReportsEn = this.ReportsDataInstance.getAllReportsEn();
-    this.allReportsAr = this.ReportsDataInstance.getAllReportsAr();
-    this.getAllReports();
+    // this.ReportsDataInstance = new ReportsData();
+    // this.allReportsEn = this.ReportsDataInstance.getAllReportsEn();
+    // this.allReportsAr = this.ReportsDataInstance.getAllReportsAr();
+    // this.getAllReports();
 
     // this.OpenDataInstance = new OpenData();
     // this.getAllOpenData();
@@ -164,20 +164,36 @@ export class Main {
     this.afterChangeNews = this.allNews
       .map((item) => ({
         NewsNo: item.id,
-        Date: this.formatDate(item.dateEn),
-        'URL English': `${this.baseUrl}/en/news/${item.id}`,
-        'URL Arabic': `${this.baseUrl}/ar/news/${item.id}`,
-        'Short Title English': item.shortTitle,
-        'Short Title Arabic': item.shortTitleAr,
-        'Title English': item.title,
-        'Title Arabic': item.titleAr,
+        Date: this.formatDate(item.newsDate),
+        'URL English': `${this.baseUrl}/en/news/${item.slug}`,
+        'URL Arabic': `${this.baseUrl}/ar/news/${item.slug}`,
+        'Short Title English': item.newsEn?.shortTitle || item.newsAr?.shortTitle || 'null',
+        'Short Title Arabic': item.newsAr?.shortTitle || item.newsEn?.shortTitle || 'null',
+        'Title English': this.stripHtml(item.newsEn?.title) || this.stripHtml(item.newsAr?.title) || 'null',
+        'Title Arabic': this.stripHtml(item.newsAr?.title) || this.stripHtml(item.newsEn?.title) || 'null',
       }))
       .sort((a, b) => {
         return new Date(b.Date).getTime() - new Date(a.Date).getTime();
       });
-    // console.log(this.afterChangeNews);
-    this.upsertNewsTable();
+    console.log(this.afterChangeNews);
+    // this.upsertNewsTable();
   }
+
+  stripHtml(html: any): string {
+  if (!html) return '';
+  
+  // Remove HTML tags using regex
+  return html
+    .replace(/<[^>]*>/g, '') // Remove HTML tags
+    .replace(/&nbsp;/g, ' ') // Replace &nbsp; with space
+    .replace(/&amp;/g, '&') // Replace &amp; with &
+    .replace(/&lt;/g, '<') // Replace &lt; with 
+    .replace(/&gt;/g, '>') // Replace &gt; with >
+    .replace(/&quot;/g, '"') // Replace &quot; with "
+    .replace(/&#39;/g, "'") // Replace &#39; with '
+    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+    .trim(); // Trim whitespace
+}
 
   async getAllPatents() {
     this.allPatents = await this.PatentsDataInstance.getAllPatents();
@@ -272,8 +288,8 @@ export class Main {
       'Title Arabic': item.TitleAr,
       'Category English': item.categoryEn,
       'Category Arabic': item.categoryAr,
-      'Url English': this.baseUrl+'/en/regulations-rules/'+item.id+'.pdf',
-      'Url Arabic': this.baseUrl+'/ar/regulations-rules/'+item.id+'.pdf'
+      'Url English': this.baseUrl+'/assets/regulationsRules/'+item.id+'.pdf',
+      'Url Arabic': this.baseUrl+'/assets/regulationsRules/'+item.id+'.pdf'
     }));
     // console.log(this.afterChangeRegulations);
     this.upsertRegulationsTable();
