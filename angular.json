@@ -134,6 +134,7 @@
                 "fonts": true
               },
               "namedChunks": true,
+              "sourceMap": true,
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
