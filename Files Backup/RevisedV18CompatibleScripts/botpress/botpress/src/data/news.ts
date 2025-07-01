@@ -16,7 +16,7 @@ export class NewsData {
   constructor() {}
 
   async getAllNews(): Promise<any[]> {
-    const temp = await fetch('http://localhost:4200/api/server/get-news').then(
+    const temp = await fetch('https://e-services-api.swa.gov.sa/api/news/news-for-nahla').then(
       (res) => res.json()
     );
     return temp;

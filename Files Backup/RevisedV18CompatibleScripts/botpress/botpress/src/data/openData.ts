@@ -14,12 +14,12 @@ export class OpenData {
 
   async getAllData(): Promise<OpenDataItem[]> {
     const list = await fetch(
-      'https://e-services-api.swa.gov.sa/api/OpenData/organizations'
+      'https://open.data.gov.sa/data/api/organizations?version=-1&organization=34a5b638-71b4-4cc9-ae56-28583334ec77'
     ).then((res) => res.json());
     // console.log(list.datasets.length);
     for (let i = 0; i < list.datasets.length; i++) {
       const temp = await fetch(
-        `https://e-services-api.swa.gov.sa/api/OpenData/resources?dataset=${list.datasets[i].id}`
+        `https://open.data.gov.sa/data/api/datasets/resources?version=-1&dataset=${list.datasets[i].id}`
       ).then((res) => res.json());
       //   console.log(temp.resources);
       for (const resource of temp.resources) {

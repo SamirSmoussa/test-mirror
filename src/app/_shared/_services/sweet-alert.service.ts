@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import Swal from 'sweetalert2';
 import { RatingComponent } from '../components/rating/rating.component';
+import { RatingDgaComponent } from '../components/rating-dga/rating-dga.component';
 import { OTPComponent } from '../components/otp/otp.component';
 
 @Injectable({
@@ -77,6 +78,8 @@ export class SweetAlertService {
     error: `../../../assets/images/toast-icon/error.svg`,
     info: "../../../assets/images/toast-icon/info.png",
     warning: "../../../assets/images/toast-icon/warning.png",
+    success2: "../../../assets/images/toast-icon/success4.svg",
+    link: "../../../assets/images/toast-icon/link.svg",
   }
   alert(title: string, message: string, confirmButtonText: string,
     cancelButtonText: string, type?: string) {
@@ -314,7 +317,7 @@ export class SweetAlertService {
   //   });
   // }
 
-  successWithRating(title: string, text: string) {
+  successWithRatingV1(title: string, text: string) {
     return new Promise<void>((resolve) => {
       Swal.fire({
         width: '40rem',
@@ -381,6 +384,80 @@ export class SweetAlertService {
       });
     });
   }
+
+  // V2 of successWithRating
+  // new design (dga) + html content can be passed (optional)
+  successWithRating(title: string, text: string, contentHtml?: string) {
+    return new Promise<void>((resolve) => {
+      Swal.fire({
+        width: '35rem',
+        customClass: {
+          popup: 'my-custom-popup dga-popup',
+          title: 'my-custom-title',
+          htmlContainer: 'my-custom-content',
+          confirmButton: 'my-custom-confirm-button',
+          cancelButton: 'my-custom-cancel-button',
+          actions: 'my-custom-actions',
+          closeButton: 'my-custom-close-button complaint-dga',
+          icon: 'my-custom-icon',
+          image: 'bg-green-50 complaint-rating-icon',
+        },
+        imageUrl: this.icon['success2'],
+        title: title,
+        text: text,
+        html: `
+          <p>${text}</p>
+            
+          ${contentHtml || ''}
+
+          <div id="rating-dga-component-container"></div>
+        `,
+        showConfirmButton: false,
+        showCloseButton: true,
+        didOpen: (modalElement) => {
+          const containerElement = modalElement.querySelector(
+            '#rating-dga-component-container'
+          );
+          if (containerElement) {
+            const componentRef = createComponent(RatingDgaComponent, {
+              environmentInjector: this.environmentInjector,
+              hostElement: containerElement as HTMLElement,
+            });
+            this.appRef.attachView(componentRef.hostView);
+            
+            const originalSubmit = componentRef.instance.submit.bind(
+              componentRef.instance
+            );
+            
+            componentRef.instance.submit = () => {
+              originalSubmit(); // Call the original submit method
+              console.log(
+                'Experience Rating:',
+                componentRef.instance.rating,
+                'Application Process Rating:',
+                componentRef.instance.applicationRating,
+                'Feedback:',
+                componentRef.instance.feedback
+              );
+              Swal.close();
+              resolve();
+            };
+            
+            componentRef.instance.close = () => {
+              Swal.close();
+              resolve();
+            };
+            
+            Swal.getPopup()?.addEventListener('swal2-hide', () => {
+              this.appRef.detachView(componentRef.hostView);
+              componentRef.destroy();
+            });
+          }
+        },
+      });
+    });
+  }
+
   // Add this method to your SweetAlertService class
   verifyOtp(title: string, text: string, phoneNumber: string) {
     return new Promise<void>((resolve, reject) => {

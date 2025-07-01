@@ -44,8 +44,9 @@ export class ReportsService {
           ? ' تقرير الاستدامة لعام 2024م'
           : 'Sustainability Report 2024',
       fileUrl: this.cdn +
-
-        'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf',
+        (this.en === 'ar' ?
+          'Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf'
+          : 'Reports/Sustainability_Report_2024_Every_Drop_Counts_Every_Step_Matters.pdf'),
       date: '2024',
       img: '/assets/images/reports/sustainability-report-2024_3.webp',
       color: '#DBA102',
@@ -57,6 +58,7 @@ export class ReportsService {
           ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
           : '2024 Semi-Annual Report | Wateera',
       fileUrl: this.cdn +
+
 
         'Reports/WTIIRA%20NL%202.pdf',
       date: '2024',
