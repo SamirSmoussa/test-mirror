@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment';
   imports: [CommonModule, FormsModule],
   template: `
     <!-- <div class="py-6 px-3 mx-auto space-y-4 max-w-md"> -->
-    <div class="space-y-4">
+    <div class="pt-3 space-y-4">
       <hr class="border-gray-200" />
 
       <!-- Experience Rating -->

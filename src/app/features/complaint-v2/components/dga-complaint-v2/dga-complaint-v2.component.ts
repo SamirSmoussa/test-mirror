@@ -530,16 +530,34 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   private handleSuccessfulSubmission(res: any): void {
-    this.sweetAlertService.successWithRatingCustom(
+    const contentHtml = this.getContentHtml();
+
+    this.sweetAlertService.successWithRating(
       this.en == 'en' ? 'Request Submitted Successfully!' : 'تم تقديم الطلب بنجاح!',
       this.en == 'en'
         ? `Your Complaint # ${res?.data?.id} has been received. We will contact you shortly with further details.`
         : `تم استلام الشكوى رقم # ${res?.data?.id} الخاص بك، سنتواصل معك قريباً لتزويدك بأي مستجدات أو معلومات إضافية.`,
-        this.en
+        contentHtml
     );
 
     this.resetForm();
     this.router.navigate(['/escalate-complaints-request']);
+  }
+
+  private getContentHtml(): any {
+    const linkIcon = this.sweetAlertService.icon['link'];
+
+    return this.en == 'ar' ? `
+    <ul style="margin-top: 20px; margin-bottom: 10px; padding-right: 20px; line-height: 1.6; list-style-type: disc;">
+      <li style="margin-bottom: 12px;">يمكنك متابعة حالة الشكوى في أي وقت من خلال خدمة <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">الاستعلام عن شكوى</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
+      <li>لمزيد من الدعم أو الاستفسارات، يمكنك التواصل معنا عبر الحساب الرسمي لخدمة المستفيدين <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
+    </ul>
+    ` : `
+      <ul style="margin-top: 20px; margin-bottom: 10px; padding-left: 20px; line-height: 1.6; list-style-type: disc;">
+        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">complaint inquiry service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+        <li>For more support or inquiries, you can contact us through the official beneficiaries service account <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+      </ul>
+    `;
   }
 
   private handleSubmissionError(err: any): void {
@@ -1058,21 +1076,36 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   // for testing
-  successWithRating(): void {
-    this.sweetAlertService.successWithRating(
+  successWithRatingV1(): void {
+    this.sweetAlertService.successWithRatingV1(
       this.en == 'en' ? 'Request Submitted Successfully' : 'تم تقديم الطلب بنجاح',
       this.en == 'en'
         ? `Your Complaint # ${1} has been received. We will contact you shortly with further details.`
         : `تم استلام الشكوى رقم # ${1} الخاص بك. سنتواصل معك قريبًا بمزيد من التفاصيل.`
     );
   }
-  successWithRatingCustom(): void {
-    this.sweetAlertService.successWithRatingCustom(
+
+  successWithRatingV2(): void {
+    const linkIcon = this.sweetAlertService.icon['link'];
+
+    const contentHtml = this.en == 'ar' ? `
+      <ul style="margin-top: 20px; margin-bottom: 10px; padding-right: 20px; line-height: 1.6; list-style-type: disc;">
+        <li style="margin-bottom: 12px;">يمكنك متابعة حالة الشكوى في أي وقت من خلال خدمة <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">الاستعلام عن شكوى</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
+        <li>لمزيد من الدعم أو الاستفسارات، يمكنك التواصل معنا عبر الحساب الرسمي لخدمة المستفيدين <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-left: 4px;"></li>
+      </ul>
+    ` : `
+      <ul style="margin-top: 20px; margin-bottom: 10px; padding-left: 20px; line-height: 1.6; list-style-type: disc;">
+        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">complaint inquiry service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+        <li>For more support or inquiries, you can contact us through the official beneficiaries service account <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+      </ul>
+    `;
+
+    this.sweetAlertService.successWithRating(
       this.en == 'en' ? 'Request Submitted Successfully!' : 'تم تقديم الطلب بنجاح!',
       this.en == 'en'
         ? `Your Complaint # ${1} has been received. We will contact you shortly with further details.`
         : `تم استلام الشكوى رقم # ${1} الخاص بك، سنتواصل معك قريباً لتزويدك بأي مستجدات أو معلومات إضافية.`,
-      this.en
+      contentHtml
     );
   }
 }
