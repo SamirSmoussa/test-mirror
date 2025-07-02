@@ -19,22 +19,22 @@ import { GALLERY_CONFIG, GalleryConfig } from 'ng-gallery';
 
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 // import { jwtInterceptor } from './_shared/_interceptors/jwt.interceptor';
-import {
-  RECAPTCHA_V3_SITE_KEY,
-  RecaptchaLoaderService,
-  ReCaptchaV3Service,
-} from 'ng-recaptcha-2';
-import { environment } from '../environments/environment';
-import * as echarts from 'echarts/core';
-import { GaugeChart } from 'echarts/charts';
-import { provideEchartsCore } from 'ngx-echarts';
-import { CanvasRenderer } from 'echarts/renderers';
+// import {
+//   RECAPTCHA_V3_SITE_KEY,
+//   RecaptchaLoaderService,
+//   ReCaptchaV3Service,
+// } from 'ng-recaptcha-2';
+// import { environment } from '../environments/environment';
+// import * as echarts from 'echarts/core';
+// import { GaugeChart } from 'echarts/charts';
+// import { provideEchartsCore } from 'ngx-echarts';
+// import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 import { platformSourceInterceptor } from './core/interceptors/platform-source.interceptor';
 import { PageVisitsService } from './core/services/page-visits.service';
 
-echarts.use([GaugeChart, CanvasRenderer]);
+// echarts.use([GaugeChart, CanvasRenderer]);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -45,12 +45,12 @@ export const appConfig: ApplicationConfig = {
         imageSize: 'cover',
       } as GalleryConfig,
     },
-    {
-      provide: RECAPTCHA_V3_SITE_KEY,
-      useValue: environment.recaptchaSiteKey,
-    },
-    ReCaptchaV3Service,
-    RecaptchaLoaderService,
+    // {
+    //   provide: RECAPTCHA_V3_SITE_KEY,
+    //   useValue: environment.recaptchaSiteKey,
+    // },
+    // ReCaptchaV3Service,
+    // RecaptchaLoaderService,
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideClientHydration(),
     provideHttpClient(
@@ -70,13 +70,13 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
       withEnabledBlockingInitialNavigation()
     ),
-    provideEchartsCore({
-      echarts,
-      // Add this to handle SSR
-      globalConfig: {
-        renderer: 'canvas',
-      },
-    } as any),
+    // provideEchartsCore({
+    //   echarts,
+    //   // Add this to handle SSR
+    //   globalConfig: {
+    //     renderer: 'canvas',
+    //   },
+    // } as any),
     PageVisitsService,
   ],
 };
