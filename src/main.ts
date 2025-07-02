@@ -15,14 +15,14 @@ const bootstrap = async () => {
     const appRef = await bootstrapApplication(AppComponent, appConfig);
 
     // Get the analytics service and initialize GA4
-    const analyticsService = appRef.injector.get(GaAnalyticsService);
-    if (environment.production) {
-      analyticsService.initialize('G-BQS9GWVTEZ');
-      analyticsService.initialize('G-W84DEBD9E0'); //SWA
-    } else if (environment.staging) {
-      analyticsService.initialize('G-K6C630W71F');
-      analyticsService.initialize('G-NZV83LMJZ7'); //SWA
-    }
+    // const analyticsService = appRef.injector.get(GaAnalyticsService);
+    // if (environment.production) {
+    //   analyticsService.initialize('G-BQS9GWVTEZ');
+    //   analyticsService.initialize('G-W84DEBD9E0'); //SWA
+    // } else if (environment.staging) {
+    //   analyticsService.initialize('G-K6C630W71F');
+    //   analyticsService.initialize('G-NZV83LMJZ7'); //SWA
+    // }
 
 
   } catch (err) {
