@@ -1,13 +1,27 @@
 import { style } from '@angular/animations';
 import { Component, OnInit, Input, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { NgxEchartsModule } from 'ngx-echarts';
+import { NgxEchartsModule, provideEchartsCore } from 'ngx-echarts';
+// import { NgxEchartsModule } from 'ngx-echarts';
 import { EChartsOption } from 'echarts';
+import * as echarts from 'echarts/core';
+import { GaugeChart } from 'echarts/charts';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([GaugeChart, CanvasRenderer]);
 
 @Component({
   selector: 'app-sawqi-chart',
   standalone: true,
   imports: [CommonModule, NgxEchartsModule],
+    providers: [
+    provideEchartsCore({
+      echarts,
+      globalConfig: {
+        renderer: 'canvas',
+      },
+    } as any)
+  ],
   template: `
     <div *ngIf="isBrowser" class="w-full flex items-center justify-center">
     <div
@@ -48,7 +62,9 @@ export class SawqiChartComponent implements OnInit {
 
   ngOnInit() {
     if (this.isBrowser) {
+      setTimeout(() => {
       this.createGaugeChart();
+      }, 600)
     }
   }
 
