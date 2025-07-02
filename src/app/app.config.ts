@@ -7,7 +7,7 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withNoHttpTransferCache} from '@angular/platform-browser';
 import {
   provideHttpClient,
   withFetch,
@@ -52,7 +52,7 @@ export const appConfig: ApplicationConfig = {
     // ReCaptchaV3Service,
     // RecaptchaLoaderService,
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideClientHydration(),
+    provideClientHydration(withNoHttpTransferCache()),
     provideHttpClient(
       withFetch(),
       withInterceptors([
