@@ -133,7 +133,7 @@ export class AppComponent implements OnInit {
 
       if (this.isBrowser) {
         setTimeout(() => {
-          AOS.refresh();
+          // AOS.refresh();
         }, 100);
 
         // Update UserWay widget visibility on route change
@@ -549,11 +549,11 @@ export class AppComponent implements OnInit {
       // });
     }
     // this.addMetaTags();
-    if (this.isBrowser) {
-      setTimeout(() => {
-        AOS.init();
-      }, 100);
-    }
+    // if (this.isBrowser) {
+    //   setTimeout(() => {
+    //     AOS.init();
+    //   }, 100);
+    // }
 
     // UserWay widget initial visibility logic
     if (this.isBrowser) {
@@ -590,6 +590,11 @@ export class AppComponent implements OnInit {
 
   ngAfterViewInit() {
     // console.log("ngAfterViewInit");
+        if (this.isBrowser) {
+      setTimeout(() => {
+        AOS.init();
+      }, 100);
+    }
   }
 
   // ngAfterViewChecked() {
