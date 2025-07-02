@@ -8,7 +8,7 @@ import AOS from 'aos';
 import { GaAnalyticsService } from './app/_shared/_services/ga-analytics.service';
 import { environment } from './environments/environment';
 
-AOS.init();
+// AOS.init();
 
 const bootstrap = async () => {
   try {
@@ -23,6 +23,9 @@ const bootstrap = async () => {
       analyticsService.initialize('G-K6C630W71F');
       analyticsService.initialize('G-NZV83LMJZ7'); //SWA
     }
+
+    AOS.init();
+
   } catch (err) {
     console.error(err);
   }
