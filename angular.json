@@ -63,7 +63,7 @@
               "src/assets/swiper/swiper-bundle.min.css",
               "node_modules/aos/dist/aos.css"
             ],
-            "scripts": ["src/assets/swiper/swiper-bundle.min.js"],
+            "scripts": [],
             "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
