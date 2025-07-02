@@ -140,7 +140,7 @@ export class AppComponent implements OnInit {
         this.updateUserWayWidgetVisibility();
       }
     });
-    this.userwayService.loadScript();
+    // this.userwayService.loadScript();
   }
 
   ngOnInit() {
@@ -1166,7 +1166,7 @@ export class AppComponent implements OnInit {
       // If the widget is not yet loaded, try again after a short delay
       setTimeout(() => {
         this.updateUserWayWidgetVisibility();
-      }, 500);
+      }, 20000);
     }
   }
 
