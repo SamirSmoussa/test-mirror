@@ -26,41 +26,39 @@
 
   <!-- Button section -->
 
-  <div class="w-full flex justify-between items-center mt-auto">
+  <div class="w-full flex  flex-col xl:flex-row justify-between  items-start xl:items-center gap-4 mt-auto">
 
-    <div class="flex gap-2 flex-wrap">
-      <div>
-        <span (click)="download(data.csvUrl)" [title]="en == 'en' ? 'Download CSV File' : 'تنزيل ملف CSV'">
-          <app-dga-button [title]="en == 'en' ? 'download' : 'تنزيل'" [color]="'bg-black text-white'"
-            [icon]="'fa-solid fa-file-csv'">
-          </app-dga-button>
-        </span>
-      </div>
+    <!-- أزرار التحميل -->
+    <div class="flex flex-row gap-2 w-full xl:w-auto">
 
+      <span class="w-full xl:w-auto" (click)="download(data.csvUrl)"
+        [title]="en == 'en' ? 'Download CSV File' : 'تنزيل ملف CSV'">
+        <app-dga-button [title]="en == 'en' ? 'download' : 'تنزيل'" [color]="'bg-black text-white w-full'"
+          [info]="'(csv)'">
+        </app-dga-button>
+      </span>
 
-
-      <div>
-        <span (click)="download(data.excelUrl)" [title]="en == 'en' ? 'Download Excel File' : 'تنزيل ملف إكسل'">
-          <app-dga-button [title]="en == 'en' ? 'download' : 'تنزيل'"
-            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
-            [icon]="'fa-solid fa-file-excel'">
-          </app-dga-button>
-        </span>
-      </div>
-
+      <span class="w-full xl:w-auto" (click)="download(data.excelUrl)"
+        [title]="en == 'en' ? 'Download Excel File' : 'تنزيل ملف إكسل'">
+        <app-dga-button [title]="en == 'en' ? 'Download ' : 'تنزيل '" [info]="'(xlsx)'"
+          [color]="'bg-[var(--dga-primary-btn-color)] w-full hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+        </app-dga-button>
+      </span>
 
     </div>
 
 
-    <div class="text-end">
-      <p *ngIf="
-            data.lastUpdated
-          " class="text-gray-400 text-[12px]" dir="rtl">
-        {{ en === "ar" ? "تم التحديث" : "updated" }} -
-        {{ data.lastUpdated | date : "dd-MM-yy" }}
+    <div class="text-start">
+      <p *ngIf="data.lastUpdated" class="text-gray-400 text-[12px]" dir="rtl">
+        {{ en === "ar" ? "تم التحديث" : "updated" }} - {{ data.lastUpdated | date : "dd-MM-yy" }}
       </p>
     </div>
+
   </div>
+
+
+  <!-- التاريخ -->
+
 
 
 </div>

@@ -35,7 +35,9 @@
     <div *ngIf="!showLogo" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3  gap-8 my-4">
       <app-dga-card-open-data *ngFor="let card of filteredList" [data]="card"> </app-dga-card-open-data>
     </div>
-
+    <div *ngIf="!showLogo && isError" class="text-red-600 text-center my-4">
+      <p>{{ en == 'en' ? 'Server Error' : 'مشكلة في السيرفر' }}</p>
+    </div>
   </div>
 
 
