@@ -143,59 +143,49 @@ export class OpenDataLibraryComponent {
         this.organization = response;
 
         if (!this.organization.datasets || this.organization.datasets.length === 0) {
-          // No datasets to process, hide logo immediately
           this.showLogo = false;
           this.filteredList = [];
           return;
         }
 
-        // Keep track of completed requests
-        let completedRequests = 0;
-        const totalRequests = this.organization.datasets.length;
-
-        // Fetch detailed data for each dataset
-        this.organization.datasets.forEach((d: any, index: number) => {
-          this.opendataservice.getDataset(d.id).subscribe({
-            next: (datasetResponse) => {
-              d.description = {
-                ar: datasetResponse.resources[0].descriptionAr,
-                en: datasetResponse.resources[0].descriptionEn
+        const datasetRequests = this.organization.datasets.map((d: any) =>
+          this.opendataservice.getDataset(d.id).pipe(
+            // هنا تقدر تعدل البيانات المسترجعة مباشرةً
+            map((datasetResponse) => {
+              return {
+                ...d,
+                description: {
+                  ar: datasetResponse.resources[0].descriptionAr,
+                  en: datasetResponse.resources[0].descriptionEn
+                },
+                excelUrl: datasetResponse.resources[0].format === 'XLSX' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl,
+                csvUrl: datasetResponse.resources[0].format === 'CSV' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl,
+                lastUpdated: datasetResponse.resources[0].updatedAt,
+                resources: datasetResponse.resources[0]
               };
-              d.excelUrl = datasetResponse.resources[0].format === 'XLSX' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl;
-              d.csvUrl = datasetResponse.resources[0].format === 'CSV' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl;
-              d.lastUpdated = datasetResponse.resources[0].updatedAt;
-              d.resources = datasetResponse.resources[0];
+            })
+          )
+        );
 
-              // Increment completed requests
-              completedRequests++;
-
-              // Check if all requests are completed
-              if (completedRequests === totalRequests) {
-                this.finalizeData();
-              }
-            },
-            error: (error) => {
-              console.error(`Error fetching dataset with ID ${d.id}:`, error);
-              d.fullResponse = null;
-              d.resources = [];
-
-              // Increment completed requests even on error
-              completedRequests++;
-
-              // Check if all requests are completed
-              if (completedRequests === totalRequests) {
-                this.finalizeData();
-              }
-            }
-          });
+        // ننتظر كل الـ Calls تخلص مع بعض، ولو واحد فشل الكل يفشل
+        forkJoin(datasetRequests).subscribe({
+          next: (results) => {
+            this.organization.datasets = results;
+            this.finalizeData();
+          },
+          error: (error) => {
+            console.error('Error fetching one or more datasets:', error);
+            this.showLogo = false;
+          }
         });
       },
       error: (error) => {
         console.error('Error fetching organization:', error);
         this.showLogo = false;
-      },
+      }
     });
   }
+
 
 
   private finalizeData() {
