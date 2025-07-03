@@ -57,17 +57,17 @@ interface botpressEvent {
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  animations: [
-    trigger('fade', [
-      state(
-        'void',
-        style({
-          opacity: 0,
-        })
-      ),
-      transition(':enter, :leave', [animate('0.3s ease-in-out')]),
-    ]),
-  ],
+  // animations: [
+  //   trigger('fade', [
+  //     state(
+  //       'void',
+  //       style({
+  //         opacity: 0,
+  //       })
+  //     ),
+  //     transition(':enter, :leave', [animate('0.3s ease-in-out')]),
+  //   ]),
+  // ],
 })
 export class AppComponent implements OnInit {
   currentLang: string = 'ar';
