@@ -19,6 +19,8 @@ export class DgaButtonComponent {
   @Input() type = 'button';
   @Input() disabled = false;
   @Input() width?: string;
+  @Input() info?: string;
+
 
 
 

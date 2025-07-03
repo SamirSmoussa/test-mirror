@@ -112,7 +112,7 @@ export class OpenDataLibraryComponent {
     ar: 'البيانات المفتوحة, الهيئة السعودية للمياه, SWA, مكتبة البيانات, الشفافية, المشاركة, رؤية 2030',
   };
 
-
+  isError = false
   selectedDataTyp: any
 
   constructor(
@@ -176,12 +176,14 @@ export class OpenDataLibraryComponent {
           error: (error) => {
             console.error('Error fetching one or more datasets:', error);
             this.showLogo = false;
+            this.isError = true
           }
         });
       },
       error: (error) => {
         console.error('Error fetching organization:', error);
         this.showLogo = false;
+        this.isError = true
       }
     });
   }
