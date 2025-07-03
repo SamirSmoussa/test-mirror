@@ -592,7 +592,7 @@ export class AppComponent implements OnInit {
     // console.log("ngAfterViewInit");
         if (this.isBrowser) {
       setTimeout(() => {
-        AOS.init();
+        // AOS.init();
       }, 100);
 
           if (this.isBrowser) {
@@ -968,7 +968,7 @@ export class AppComponent implements OnInit {
         // console.log(window.botpress);
         // console.log(window.botpress.webchatIframe);
       }
-      dummy();
+      // dummy();
 
       // window.botpress.on('customEvent', (event: botpressEvent) => {
       //   if (event.name === 'desalinated') {
@@ -1007,12 +1007,12 @@ export class AppComponent implements OnInit {
     // }
 
     // UserWay widget initial visibility logic
-    if (this.isBrowser) {
-      // Ensure the UserWay widget is loaded, then update its visibility
-      setTimeout(() => {
-        this.updateUserWayWidgetVisibility();
-      }, 0); // Adjust the delay as necessary
-    }
+    // if (this.isBrowser) {
+    //   // Ensure the UserWay widget is loaded, then update its visibility
+    //   setTimeout(() => {
+    //     this.updateUserWayWidgetVisibility();
+    //   }, 0); // Adjust the delay as necessary
+    // }
     }
   }
 
