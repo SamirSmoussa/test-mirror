@@ -217,6 +217,7 @@ export class DgaWatiiraComponent {
   }
 
   scrollLeft() {
+    if(this.isBrowser){
     // if (this.currentSlideIndex > 0) {
     //     this.currentSlideIndex--;
     //     this.swiper.nativeElement?.swiper.slideNext();
@@ -230,6 +231,7 @@ export class DgaWatiiraComponent {
     }
     this.swiper.nativeElement?.swiper.slideNext();
   }
+}
 
   scrollRight() {
     // if (this.currentSlideIndex < this.totalSlides) {

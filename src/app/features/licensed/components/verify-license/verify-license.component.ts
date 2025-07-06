@@ -1,6 +1,6 @@
-import { CommonModule } from "@angular/common";
+import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit, PLATFORM_ID } from "@angular/core";
 import { RouterModule, ActivatedRoute } from "@angular/router";
 import { Router } from "@angular/router";
 import { environment } from "../../../../../environments/environment";
@@ -67,7 +67,8 @@ export class VerifyLicenseComponent implements OnInit {
     private http: HttpClient,
     private router: Router,
     private toastr: DgaToasterService,
-    private metaService: MetaTagsService
+    private metaService: MetaTagsService,
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) { }
 
   ngOnInit(): void {
@@ -79,6 +80,7 @@ export class VerifyLicenseComponent implements OnInit {
   showLogo = false;
 
   viewPdf(category: DocumentCategory, id: string): void {
+    if(isPlatformBrowser(this.platformId)){
     let url = '';
     switch (category) {
       case DocumentCategory.License:
@@ -116,9 +118,11 @@ export class VerifyLicenseComponent implements OnInit {
         }
       );
   }
+}
 
   downloadLoading = false;
   downloadPdf(category: DocumentCategory, id: string): void {
+    if(isPlatformBrowser(this.platformId)){
     this.showLogo = true;
     let url = '';
     switch (category) {
@@ -160,6 +164,7 @@ export class VerifyLicenseComponent implements OnInit {
         }
       );
   }
+}
 
   fetchCompanyDetailsByLicense(): void {
     this.http

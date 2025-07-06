@@ -1,5 +1,5 @@
-import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ReactiveFormsModule, FormsModule, FormGroup, FormBuilder, Validators, ValidatorFn, AbstractControl, ValidationErrors } from '@angular/forms';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
@@ -56,6 +56,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
 
 
   constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
@@ -75,6 +76,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
 
   ngOnInit(): void {
     // Get the token from the URL
+    if(isPlatformBrowser(this.platformId)){
     this.route.queryParams.subscribe(params => {
       this.surveyToken = params['token'];
 
@@ -96,6 +98,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       }
       qualityFeedbackControl?.updateValueAndValidity();
     });
+  }
   }
 
   verifySurveyToken(): void {

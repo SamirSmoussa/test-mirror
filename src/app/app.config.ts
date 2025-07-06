@@ -1,5 +1,5 @@
 // app.config.ts
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import {ApplicationConfig, provideExperimentalZonelessChangeDetection, provideZoneChangeDetection } from '@angular/core';
 import {
   provideRouter,
   withComponentInputBinding,
@@ -51,7 +51,8 @@ export const appConfig: ApplicationConfig = {
     // },
     // ReCaptchaV3Service,
     // RecaptchaLoaderService,
-    provideZoneChangeDetection({ eventCoalescing: true }),
+    // provideZoneChangeDetection({ eventCoalescing: true }),
+    provideExperimentalZonelessChangeDetection(),
     provideClientHydration(withNoHttpTransferCache()),
     provideHttpClient(
       withFetch(),

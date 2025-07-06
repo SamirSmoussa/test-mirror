@@ -1048,6 +1048,7 @@ export class AppComponent implements OnInit {
 
   @HostListener('window:scroll', [])
   onWindowScroll(): void {
+    if(this.isBrowser){
     const yOffset = window.pageYOffset || document.documentElement.scrollTop;
 
     // Scroll-to-top button logic
@@ -1055,6 +1056,7 @@ export class AppComponent implements OnInit {
 
     // Update UserWay widget visibility based on scroll position
     // this.updateUserWayWidgetVisibility();
+    }
   }
 
 //   private updateUserWayWidgetVisibility(): void {
@@ -1171,8 +1173,10 @@ export class AppComponent implements OnInit {
 //   }
 
   scrollToTop(): void {
+    if(this.isBrowser){
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+}
 }
 
 //Change Test
