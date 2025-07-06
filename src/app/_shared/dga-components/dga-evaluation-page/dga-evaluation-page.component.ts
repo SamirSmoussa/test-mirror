@@ -93,9 +93,6 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.updateUrlState();
       this.getUserIp();
 
-      console.log('xxxx environment.production', environment.production);
-      console.log('xxxx environment.staging', environment.staging );
-
       if (environment.production || environment.staging) {
         this.getReasons();
         this.getEvaluationCounts();
@@ -161,8 +158,6 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.evaluationPageService.getReasons().subscribe({
         next: (response) => {
           this.reasons = response;
-          console.log('xxxx reasons', this.reasons );
-
         },
         error: (error) => { },
       });
