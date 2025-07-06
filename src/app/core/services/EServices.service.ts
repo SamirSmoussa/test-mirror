@@ -93,7 +93,7 @@ export class EServicesService {
 
         // Add Saudi Water Quality Index service
         filteredServices.push({
-          id: '26',
+          id: '260',
           serviceTitle: 'Saudi Water Quality Index',
           serviceTitleAr: 'مؤشر جودة المياه السعودي',
           serviceDescription:

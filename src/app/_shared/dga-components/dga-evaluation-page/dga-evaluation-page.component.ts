@@ -63,6 +63,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   showReasons: any[] = [];
   selectedReasons: any[] = [];
   answer: boolean = false;
+  comment: string = '';
+  selectedGender: string = '';
 
   // UI state
   showSuccessMessage: boolean = false;
@@ -143,6 +145,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.showHavePreviouslyProvidedFeedbackMsg = false;
     this.selectedReasons = [];
     this.answer = false;
+    this.comment = '';
+    this.selectedGender = '';
   }
 
   getUserIp() {
@@ -180,7 +184,9 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       answer: this.answer,
       fullUrl: this.fullUrl,
       ipAddress: this.userIpAddress,
-      ReasonIds: this.selectedReasons
+      ReasonIds: this.selectedReasons,
+      comment: this.comment,
+      gender: this.selectedGender,
     };
 
     this.evaluationPageService.add(this.evaluationPage).subscribe({
@@ -233,12 +239,16 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
     if (this.isServer) {
       this.fullUrl = this.originUrl;
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
   }
 }
