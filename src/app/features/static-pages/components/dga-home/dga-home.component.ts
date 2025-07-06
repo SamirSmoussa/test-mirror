@@ -157,9 +157,9 @@ export class DgaHomeComponent implements OnInit {
     }
   }
   getLatestNews() {
-    this.newsService.getLatestNews(6).subscribe((news) => {
-      this.news = news;
-    });
+    // this.newsService.getLatestNews(6).subscribe((news) => {
+    //   this.news = news;
+    // });
   }
 
   @HostListener('window:resize', ['$event'])
@@ -177,7 +177,7 @@ export class DgaHomeComponent implements OnInit {
   isNormalUser: boolean = false;
 
   ngOnInit() {
-    this.getLatestNews();
+    // this.getLatestNews();
 
 
     const currentPath = this.router.url;
@@ -203,11 +203,11 @@ export class DgaHomeComponent implements OnInit {
       );
     }
 
-    if (this.isBrowser) {
-      setTimeout(() => {
+    // if (this.isBrowser) {
+    //   setTimeout(() => {
         this.showContent = true;
-      }, 100); // 1000ms = 1 second
-    }
+      // }, 100); // 1000ms = 1 second
+    // }
 
   }
 
