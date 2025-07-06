@@ -28,11 +28,11 @@
 
     <ng-container *ngIf="isBrowser">
       <video *ngIf="!isSmallScreen" class="animate-fade w-full h-full object-cover object-center opacity-80"
-        preload="metadata" autoplay [muted]="true" muted loop playsinline webkit-playsinline>
+        preload="none" autoplay [muted]="true" muted loop playsinline webkit-playsinline>
         <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Website_V10_Desktop.mp4" />
         Your browser does not support the video tag.
       </video>
-      <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover object-center" preload="metadata"
+      <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover object-center" preload="none"
         autoplay [muted]="true" muted loop playsinline webkit-playsinline style="z-index: -1; opacity: 1">
         <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Website_V10_Mobile.mp4" />
       </video>
