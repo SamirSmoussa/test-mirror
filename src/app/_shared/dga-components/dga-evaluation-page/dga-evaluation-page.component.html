@@ -176,10 +176,88 @@
               </div>
             </div>
           </div>
+          <!-- Comment Section (Left Side) -->
+          <div class="flex flex-col gap-4 lg:w-1/2">
+            <p class="text-base">
+              {{ en === "ar" ? "تعليق" : "Comment" }}
+              <!-- <span class="text-gray-500 text-sm">
+                {{ en === "ar" ? " (اختياري)" : " (Optional)" }}
+              </span> -->
+            </p>
+            
+            <div class="relative">
+              <textarea 
+                id="commentTextarea"
+                rows="4"
+                maxlength="500"
+                class="w-full p-3 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-[var(--dga-green-text-color)] focus:border-transparent"
+                [placeholder]="en === 'ar' ? 'النص المدخل' : 'Enter your text'"
+                [(ngModel)]="comment">
+              </textarea>
+              
+              <!-- Character Counter -->
+              <div class="flex justify-end mt-2">
+                <span class="text-sm text-gray-500">
+                  {{ comment?.length || 0 }}/500
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gender Selection Section -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <p class="text-base">
+            {{ en === "ar" ? "أنا" : "I" }}
+          </p>
+
+          <div class="flex items-center gap-2">
+            <input 
+              id="male" 
+              name="gender" 
+              type="radio" 
+              value="male"
+              [(ngModel)]="selectedGender"
+              class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+            <label for="male" class="text-base cursor-pointer select-none">
+              {{ en === "ar" ? "ذكر" : "Male" }}
+            </label>
+          </div>
+          
+          <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+              <input 
+                id="female" 
+                name="gender" 
+                type="radio" 
+                value="female"
+                [(ngModel)]="selectedGender"
+                class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+              <label for="female" class="text-base cursor-pointer select-none">
+                {{ en === "ar" ? "أنثى" : "Female" }}
+              </label>
+            </div>
+            
+          </div>
         </div>
 
         <!-- Links Section and Submit Button -->
         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+          <!-- Links Section -->
+          <div class="flex flex-wrap gap-4 text-sm">
+            {{ en === "ar" ? "لمزيد من المعلومات يمكنك مراجعة" : "For more information you can review" }}
+            
+            <a [href]="'https://my.gov.sa/'+en+'/content/e-participation#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+              {{ en === "ar" ? "بيان المشاركة الإلكترونية" : "E-Participation Statement" }}
+            </a>
+
+            {{ en === "ar" ? "و" : "and" }}
+            
+            <a [href]="'https://my.gov.sa/'+en+'/content/subscribe#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+              {{ en === "ar" ? "قواعد الاشتراك" : "Subscription rules" }}
+            </a>
+          </div>
+
           <!-- Submit Button -->
           <div class="flex justify-end sm:justify-start">
             <app-dga-button type="button" (click)="submit()" [title]="en === 'ar' ? 'إرسال' : 'Submit'"
