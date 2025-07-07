@@ -51,7 +51,7 @@ export class ElmComplaintInquiryComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     ar: 'خدمة الاستعلام عن الشكوى',
-    en: 'Complaint inquiry service',
+    en: 'Complaint Inquiry Service',
   };
 
   inquiryForm: FormGroup;

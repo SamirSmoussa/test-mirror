@@ -215,7 +215,7 @@ export class DgaComplaintComponent implements OnInit {
       this.isInquiry = true;
       this.pageName = {
         ar: 'خدمة الاستعلام عن الشكوى',
-        en: 'Complaint inquiry service',
+        en: 'Complaint Inquiry Service',
       };
       this.form.get('beneficiaryRegion')?.disable();
       this.form.get('beneficiaryCity')?.disable();

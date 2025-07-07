@@ -47,7 +47,7 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
         ar: 'معالي م. عبدالله بن إبراهيم العبدالكريم',
       },
       title: {
-        en: 'Chairman of the Saudi Water Authority',
+        en: 'President ​ of the Saudi Water Authority',
         ar: 'رئيس الهيئة السعودية للمياه',
       },
       role: {
@@ -254,14 +254,14 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
     );
   }
   chairman = {
-    name: 'His Excellency Eng. Abdulrahman bin Abdulmohsen Al-Fadli',
+    name: 'His Excellency Eng. Abdulrahman bin Abdulmohsen AlFadley',
     nameAr: 'معالي م. عبدالرحمن بن عبدالمحسن الفضلي',
     title: 'Minister of Environment, Water, and Agriculture',
     titleAr: 'وزير البيئة والمياه والزراعة',
     role: 'Chairman of SWA Board of Directors',
     roleAr: 'رئيس مجلس الإدارة',
     description:
-      'Minister of Environment, Water, and Agriculture in Saudi Arabia. Al-Fadli focuses on supporting sustainable development in agriculture and water through initiatives aimed at improving resource efficiency. Under his leadership, the ministry has seen several strategic initiatives to enhance food and water security in the Kingdom, in line with Saudi Vision 2030.',
+      'Minister of Environment, Water, and Agriculture in Saudi Arabia. H.E. AlFadley​ focuses on supporting sustainable development in agriculture and water through initiatives aimed at improving resource efficiency. Under his leadership, The Ministry has seen several strategic initiatives to enhance food and water security in the Kingdom, in line with Saudi Vision 2030.',
     descriptionAr:
       'وزير البيئة والمياه والزراعة في المملكة العربية السعودية. يركز الفضلي على دعم التنمية المستدامة في مجالات الزراعة والمياه من خلال مبادرات تهدف إلى تحسين كفاءة استخدام الموارد. تحت قيادته، شهدت الوزارة عدة مبادرات استراتيجية لتعزيز الأمن الغذائي والمائي في المملكة، بما يتماشى مع رؤية السعودية 2030.',
     image: '/assets/images/board-directors-v2/Minister of Environment.webp',

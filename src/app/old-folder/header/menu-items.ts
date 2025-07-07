@@ -34,7 +34,7 @@ export const menuItems: MenuItem[] = [
         children: [
           {
             title: 'نبذة عن الهيئة والتأسيس',
-            titleEn: 'About the Authority and Establishment',
+            titleEn: 'Overview and Establishment of the Authority',
             url: '/about-us',
           },
           {

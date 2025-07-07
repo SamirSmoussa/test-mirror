@@ -102,7 +102,7 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "سياسة الترشيد",
           "titleen": "Conservation Policy",
           "contentar": "تهدف الهيئة السعودية للمياه إلى ترشيد استهلاك المياه من خلال إطلاق حملات توعية عامة تستهدف المجتمع بمختلف فئاته، إضافة إلى تطبيق تقنيات حديثة تساهم في تقليل الهدر المائي. تُشجع الهيئة المواطنين على استخدام أدوات الترشيد والمشاركة في برامج الحفاظ على المياه، وتعمل مع الجهات الحكومية والشركات الخاصة لتعزيز استخدام الموارد المائية بكفاءة أكبر بما يضمن استدامتها للأجيال القادمة.",
-          "contenten": "The Saudi Water Authority aims to conserve water through public awareness campaigns targeting all segments of society, along with implementing modern technologies to reduce water waste. The authority encourages citizens to use conservation tools and participate in water preservation programs, working with government agencies and private companies to promote the efficient use of water resources, ensuring their sustainability for future generations."
+          "contenten": "The Saudi Water Authority aims to conserve water through public awareness campaigns targeting all segments of society, along with implementing modern technologies to reduce water waste. The Authority encourages citizens to use conservation tools and participate in water preservation programs, working with government agencies and private companies to promote the efficient use of water resources, ensuring their sustainability for future generations."
         }
 
       ]
@@ -125,21 +125,21 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "سياسة الاستخدام",
           "titleen": "Terms of Use",
           "contentar": "تنص سياسة الاستخدام على أن جميع المستخدمين الذين يصلون إلى الموقع الإلكتروني للهيئة السعودية للمياه أو يستخدمون خدماتها يجب عليهم الالتزام بالشروط والقوانين المحلية. يُحظر استغلال الموقع لأغراض غير قانونية أو للتعدي على حقوق الغير. أي استخدام غير مصرح به للمحتويات أو الخدمات المعروضة قد يعرض المستخدم للمساءلة القانونية. تتحمل الهيئة الحق في تعديل أو تحديث سياسة الاستخدام في أي وقت، وعلى المستخدمين مراجعة السياسة بانتظام للتأكد من الامتثال للشروط.",
-          "contenten": "The Terms of Use state that all users accessing the Saudi Water Authority's website or using its services must comply with local laws and regulations. The site may not be used for illegal purposes or to infringe on the rights of others. Unauthorized use of the content or services may subject the user to legal action. The authority reserves the right to modify or update the Terms of Use at any time, and users are encouraged to review the policy regularly to ensure compliance with the conditions."
+          "contenten": "The Terms of Use state that all users accessing the Saudi Water Authority's website or using its services must comply with local laws and regulations. The site may not be used for illegal purposes or to infringe on the rights of others. Unauthorized use of the content or services may subject the user to legal action. The Authority reserves the right to modify or update the Terms of Use at any time, and users are encouraged to review the policy regularly to ensure compliance with the conditions."
         },
         {
           "id": 2,
           "titlear": "إخلاء المسؤولية",
           "titleen": "Disclaimer",
           "contentar": "لا تتحمل الهيئة السعودية للمياه أي مسؤولية عن الأضرار المباشرة أو غير المباشرة التي قد تنجم عن استخدام الموقع أو الخدمات المقدمة. المعلومات المقدمة على الموقع هي لأغراض معلوماتية فقط، ولا يُعتمد عليها في اتخاذ قرارات قانونية أو تجارية. جميع الروابط الخارجية المقدمة في الموقع هي لأغراض تسهيلية، ولا تتحمل الهيئة أي مسؤولية عن محتوى أو سياسات المواقع الخارجية. يُنصح المستخدمون بالتأكد من صلاحية ودقة المعلومات قبل اتخاذ أي إجراءات.",
-          "contenten": "The Saudi Water Authority assumes no liability for direct or indirect damages that may result from the use of the website or the services provided. The information on the site is for informational purposes only and should not be relied upon for legal or business decisions. All external links provided are for convenience, and the authority bears no responsibility for the content or policies of external sites. Users are advised to verify the accuracy and validity of the information before taking any actions."
+          "contenten": "The Saudi Water Authority assumes no liability for direct or indirect damages that may result from the use of the website or the services provided. The information on the site is for informational purposes only and should not be relied upon for legal or business decisions. All external links provided are for convenience, and the Authority bears no responsibility for the content or policies of external sites. Users are advised to verify the accuracy and validity of the information before taking any actions."
         },
         {
           "id": 3,
           "titlear": "حدود الاستخدام",
           "titleen": "Usage Limits",
           "contentar": "تحدد الهيئة السعودية للمياه حدودًا لاستخدام الموقع والخدمات التي تقدمها. يُمنع إعادة إنتاج أو نشر أي محتوى من الموقع دون إذن كتابي مسبق. يجب استخدام المعلومات المتاحة على الموقع بشكل شخصي وغير تجاري، ولا يُسمح بتوزيع أو تعديل المحتوى لأغراض تجارية. أي محاولة للاختراق أو التلاعب ببيانات الموقع ستُعد مخالفة قانونية وستتعامل الهيئة معها بحزم.",
-          "contenten": "The Saudi Water Authority sets usage limits for the site and the services it offers. Reproduction or redistribution of any content from the site without prior written consent is prohibited. Information available on the site should be used for personal and non-commercial purposes, and content cannot be distributed or modified for commercial purposes. Any attempt to hack or manipulate the site's data will be considered a legal violation and dealt with strictly by the authority."
+          "contenten": "The Saudi Water Authority sets usage limits for the site and the services it offers. Reproduction or redistribution of any content from the site without prior written consent is prohibited. Information available on the site should be used for personal and non-commercial purposes, and content cannot be distributed or modified for commercial purposes. Any attempt to hack or manipulate the site's data will be considered a legal violation and dealt with strictly by the Authority."
         },
 
       ]
@@ -158,7 +158,7 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "سياسة الخصوصية",
           "titleen": "Privacy Policy",
           "contentar": "تلتزم الهيئة السعودية للمياه بحماية خصوصية المستخدمين وضمان سرية المعلومات الشخصية التي يتم جمعها من خلال الموقع الإلكتروني أو أي من خدماتها. تُجمع المعلومات الشخصية فقط عند الضرورة، مثل تسجيل الحساب أو تقديم الطلبات، وتُستخدم لأغراض محددة ومعلنة مسبقًا. تلتزم الهيئة بعدم مشاركة أو بيع البيانات الشخصية لأي طرف ثالث بدون موافقة المستخدم، ما لم يكن ذلك مطلوبًا بموجب القانون.",
-          "contenten": "The Saudi Water Authority is committed to protecting the privacy of users and ensuring the confidentiality of personal information collected through the website or any of its services. Personal information is collected only when necessary, such as account registration or submitting requests, and is used for specific and pre-declared purposes. The authority is committed to not sharing or selling personal data to third parties without user consent, unless required by law."
+          "contenten": "The Saudi Water Authority is committed to protecting the privacy of users and ensuring the confidentiality of personal information collected through the website or any of its services. Personal information is collected only when necessary, such as account registration or submitting requests, and is used for specific and pre-declared purposes. The Authority is committed to not sharing or selling personal data to third parties without user consent, unless required by law."
         },
         {
           "id": 2,
@@ -179,7 +179,7 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "حماية البيانات",
           "titleen": "Data Protection",
           "contentar": "تطبق الهيئة السعودية للمياه إجراءات حماية متقدمة لضمان أمان المعلومات الشخصية المخزنة. يتم استخدام تقنيات التشفير وجدران الحماية لمنع الوصول غير المصرح به إلى البيانات. تلتزم الهيئة بمراجعة وتحديث أنظمة الحماية بانتظام لضمان التوافق مع أحدث المعايير الأمنية.",
-          "contenten": "The Saudi Water Authority implements advanced protection measures to ensure the security of stored personal information. Encryption technologies and firewalls are used to prevent unauthorized access to data. The authority is committed to regularly reviewing and updating its security systems to ensure compliance with the latest security standards."
+          "contenten": "The Saudi Water Authority implements advanced protection measures to ensure the security of stored personal information. Encryption technologies and firewalls are used to prevent unauthorized access to data. The Authority is committed to regularly reviewing and updating its security systems to ensure compliance with the latest security standards."
         }
 
       ]
@@ -201,28 +201,28 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "حقوق الملكية الفكرية",
           "titleen": "Intellectual Property Rights",
           "contentar": "تعد جميع المحتويات المتاحة على موقع الهيئة السعودية للمياه، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة. أي استخدام غير مصرح به قد يؤدي إلى اتخاذ إجراءات قانونية ضد المخالفين.",
-          "contenten": "All content available on the Saudi Water Authority's website, including texts, images, graphics, designs, and logos, are the property of the authority and are protected under local and international intellectual property laws. The reproduction, distribution, or modification of any of these contents without prior written consent from the authority is prohibited. Unauthorized use may result in legal action against violators."
+          "contenten": "All content available on the Saudi Water Authority's website, including texts, images, graphics, designs, and logos, are the property of the Authority and are protected under local and international intellectual property laws. The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited. Unauthorized use may result in legal action against violators."
         },
         {
           "id": 2,
           "titlear": "العلامات التجارية",
           "titleen": "Trademarks",
           "contentar": "العلامات التجارية والشعارات التي تستخدمها الهيئة السعودية للمياه هي ملك للهيئة ولا يجوز استخدامها بأي شكل من الأشكال دون إذن كتابي مسبق. أي استخدام غير مصرح به للعلامات التجارية الخاصة بالهيئة، سواء كان لأغراض تجارية أو غير تجارية، يشكل انتهاكًا لقوانين الملكية الفكرية وسيتم التعامل معه قانونيًا.",
-          "contenten": "The trademarks and logos used by the Saudi Water Authority are the property of the authority and may not be used in any way without prior written permission. Any unauthorized use of the authority's trademarks, whether for commercial or non-commercial purposes, constitutes an intellectual property violation and will be addressed legally."
+          "contenten": "The trademarks and logos used by the Saudi Water Authority are the property of the Authority and may not be used in any way without prior written permission. Any unauthorized use of the Authority's trademarks, whether for commercial or non-commercial purposes, constitutes an intellectual property violation and will be addressed legally."
         },
         {
           "id": 3,
           "titlear": "التراخيص والاستخدام العادل",
           "titleen": "Licensing and Fair Use",
           "contentar": "قد تسمح الهيئة السعودية للمياه باستخدام بعض المحتويات المتاحة على موقعها لأغراض غير تجارية، بشرط الحصول على إذن كتابي مسبق والالتزام بسياسة الاستخدام العادل. هذا الاستخدام يجب أن يكون لأغراض تعليمية أو بحثية ولا يجب أن يؤثر على حقوق الملكية الفكرية للهيئة أو أن يتسبب في أي أضرار مادية.",
-          "contenten": "The Saudi Water Authority may permit the use of some content available on its website for non-commercial purposes, provided prior written permission is obtained and the fair use policy is adhered to. Such use should be for educational or research purposes and should not infringe on the authority's intellectual property rights or cause any financial harm."
+          "contenten": "The Saudi Water Authority may permit the use of some content available on its website for non-commercial purposes, provided prior written permission is obtained and the fair use policy is adhered to. Such use should be for educational or research purposes and should not infringe on the Authority's intellectual property rights or cause any financial harm."
         },
         {
           "id": 4,
           "titlear": "انتهاكات حقوق الملكية الفكرية",
           "titleen": "Intellectual Property Violations",
           "contentar": "في حال حدوث أي انتهاك لحقوق الملكية الفكرية الخاصة بالهيئة السعودية للمياه، ستتخذ الهيئة كافة الإجراءات القانونية اللازمة لحماية حقوقها. يُنصح المستخدمون بالإبلاغ عن أي انتهاك محتمل فور اكتشافه، وسيتم التحقيق في الأمر واتخاذ التدابير المناسبة. الهيئة تحتفظ بحقها الكامل في المطالبة بالتعويضات عن أي أضرار ناتجة عن هذا الانتهاك.",
-          "contenten": "In the event of any intellectual property rights violations concerning the Saudi Water Authority, the authority will take all necessary legal actions to protect its rights. Users are encouraged to report any potential violations as soon as they are discovered, and the matter will be investigated with appropriate measures taken. The authority reserves its full right to seek compensation for any damages resulting from such violations."
+          "contenten": "In the event of any intellectual property rights violations concerning the Saudi Water Authority, the Authority will take all necessary legal actions to protect its rights. Users are encouraged to report any potential violations as soon as they are discovered, and the matter will be investigated with appropriate measures taken. The Authority reserves its full right to seek compensation for any damages resulting from such violations."
         }
 
       ]

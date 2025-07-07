@@ -119,7 +119,7 @@ export class DgaAboutUsComponent {
     },
   ];
 
-  pageName: ILocalizedItem = { en: 'About the Authority and Establishment', ar: 'نبذة عن الهيئة والتأسيس' };
+  pageName: ILocalizedItem = { en: 'Overview and Establishment of the Authority', ar: 'نبذة عن الهيئة والتأسيس' };
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,

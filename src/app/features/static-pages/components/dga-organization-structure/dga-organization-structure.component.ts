@@ -27,17 +27,17 @@ export class DgaOrganizationStructureComponent implements OnInit {
   ];
 
   headerContent: ILocalizedItem = {
-    en: 'The authority has restructured to segregate water desalination operations and support services, ensuring a seamless workflow. ',
+    en: 'The Authority has been restructured to segregate water desalination operations and their associated support services,ensuring seamless workflow and operational continuity.​',
     ar: 'تم تطوير الهيكل التنظيمي للهيئة حيث تم فصل مهام وعمليات تحلية المياه والخدمات المساندة الخاصة بها بدون التأثير على سير العمل ',
   };
 
   pageName: ILocalizedItem = {
-    en: 'Organization Structure',
+    en: 'Organizational Structure​',
     ar: 'الهيكل التنظيمي',
   };
 
   description: ILocalizedItem = {
-    en: 'Organization Structure - Saudi Water Authority Website ',
+    en: 'Organizational Structure​ - Saudi Water Authority Website ',
     ar: 'الهيكل التنظيمي  - الهيئة المياه السعودية',
   };
   keywords: ILocalizedItem = {

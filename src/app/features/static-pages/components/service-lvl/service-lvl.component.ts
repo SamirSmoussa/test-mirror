@@ -64,7 +64,7 @@ export class ServiceLvlComponent {
       "id": 2,
       "mainService": {
         "ar": "خدمة الاستعلام عن الشكوى",
-        "en": "Complaint inquiry service"
+        "en": "Complaint Inquiry Service"
       },
       "expectedTime": {
         "ar": "استعلام فوري",
@@ -319,7 +319,7 @@ export class ServiceLvlComponent {
       "id": 19,
       "mainService": {
         "ar": "تواصل مع معالي رئيس الهيئة السعودية للمياه",
-        "en": "Contact His Excellency the Chairman of the Saudi Water Authority"
+        "en": "Contact His Excellency the President  of the Saudi Water Authority"
       },
       "expectedTime": {
         "ar": "10 يوم",
