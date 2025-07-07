@@ -1,5 +1,20 @@
 <div *ngIf="!acceptPolicyValue"
-  class="flex flex-col lg:flex-row gap-20 sticky bottom-0 bg-black bg-opacity-80 z-[999] text-white backdrop-blur-md mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5">
+  class="flex flex-col gap-4 sticky bottom-0 bg-white z-[999] text-black shadow-2xl border-t-2 border-[var(--dga-gray-border-color)] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <div class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+        <img loading="lazy" class="w-full h-full" src="../../../../assets/images/dga-icons/cookie.svg" alt="">
+      </div>
+      <h2 class="text-2xl font-semibold">
+        {{ en == 'en' ? 'Manage Cookies' : 'ملفات تعريف الارتباط' }}
+      </h2>
+    </div>
+
+    <i class="fa-solid fa-xmark text-md text-[#161616] cursor-pointer" (click)="acceptPolicy()"></i>
+
+  </div>
+
+
   <p class="text-sm text-justify">
     {{ en == 'en'
     ? 'This site uses cookies to uniquely identify the user and understand their needs as a user to provide ease of
