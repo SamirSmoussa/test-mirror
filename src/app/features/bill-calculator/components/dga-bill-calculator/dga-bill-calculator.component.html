@@ -357,8 +357,7 @@
 
 
   <section *ngIf="!showLogo && result && selctedType == 'calculator' "
-    class=" bg-white rounded-lg mx-auto w-[85%] max-w-[1300px]  p-6 my-6 shadow-lg border border-[#d2d6db]"
-    [@inOutAnimation]>
+    class=" bg-white rounded-lg mx-auto w-[85%] w-full  p-6 my-6 shadow-lg border border-[#d2d6db]" [@inOutAnimation]>
 
 
 
@@ -462,7 +461,7 @@
 </app-dga-page-container>
 
 <ng-container *ngIf="selctedType !== 'calculator'">
-  <app-dga-slide-services [size]="'w-full max-w-[1420px] mx-auto px-[16px] md:px-8 lg:px-2'"></app-dga-slide-services>
+  <app-dga-slide-services [size]="'w-full  mx-auto px-[16px] md:px-8 lg:px-2'"></app-dga-slide-services>
 </ng-container>
 
 <ng-container *ngIf="selctedType !== 'calculator'">

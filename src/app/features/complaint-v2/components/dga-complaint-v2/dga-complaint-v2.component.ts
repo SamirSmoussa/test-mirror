@@ -539,7 +539,7 @@ export class DgaComplaintV2Component implements OnInit {
       this.en == 'en'
         ? `Your Complaint # ${res?.data?.id} has been received. We will contact you shortly with further details.`
         : `تم استلام الشكوى رقم # ${res?.data?.id} الخاص بك، سنتواصل معك قريباً لتزويدك بأي مستجدات أو معلومات إضافية.`,
-        contentHtml
+      contentHtml
     );
 
     this.resetForm();
@@ -622,7 +622,7 @@ export class DgaComplaintV2Component implements OnInit {
       );
     }
   }
-
+  ratingShown = false;
   inquiryComplaint() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
@@ -641,6 +641,19 @@ export class DgaComplaintV2Component implements OnInit {
                 finalize(() => {
                   this.showLogo = false;
                   this.isSending = false;
+                  if (!this.ratingShown) {
+                    this.ratingShown = true;
+                    setTimeout(() => {
+                      this.sweetAlertService.successWithRating(
+                        this.en == 'en'
+                          ? 'Rate the Service'
+                          : 'قيّم الخدمة',
+                        this.en == 'en'
+                          ? 'We appreciate your feedback on this service.'
+                          : 'نقدّر تقييمك لهذه الخدمة.'
+                      );
+                    }, 5000);
+                  }
                 })
               )
               .subscribe({

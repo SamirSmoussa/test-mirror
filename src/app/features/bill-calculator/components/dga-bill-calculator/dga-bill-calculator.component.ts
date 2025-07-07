@@ -15,6 +15,7 @@ import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
 import { EServicesService } from "../../../../core/services/EServices.service";
+import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
 
 interface IBill {
   nameEn: any;
@@ -166,6 +167,8 @@ export class DgaBillCalculatorComponent {
 
 
   constructor(private fb: FormBuilder, private metaService: MetaTagsService, @Inject(PLATFORM_ID) private platformId: Object, private eService: EServicesService,
+    private sweetAlertService: SweetAlertService,
+
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -232,22 +235,40 @@ export class DgaBillCalculatorComponent {
 
 
 
+  ratingShown = false;
+
   onSubmit() {
     this.submitForm = true;
+
     if (this.calcForm.valid) {
       this.submitForm = false;
       this.showLogo = true;
       parseFloat(this.calcForm.value.meterSize);
       this.calculateBill();
-      this.WaterConsumption = this.calcForm.value.WaterConsumption
+      this.WaterConsumption = this.calcForm.value.WaterConsumption;
       this.result = true;
+
       setTimeout(() => {
         this.showLogo = false;
-        this.calcForm.reset()
-
-      }, 2000);
+        this.calcForm.reset();
+      }, 500);
+      // بعد 3 ثواني من الإرسال الأول، أظهر التقييم إذا لم يظهر من قبل
+      if (!this.ratingShown) {
+        this.ratingShown = true;
+        setTimeout(() => {
+          this.sweetAlertService.successWithRating(
+            this.en == 'en'
+              ? 'Rate the Service'
+              : 'قيّم الخدمة',
+            this.en == 'en'
+              ? 'We appreciate your feedback on this service.'
+              : 'نقدّر تقييمك لهذه الخدمة.'
+          );
+        }, 5000);
+      }
     }
   }
+
   clear() {
     this.result = false
     this.showLogo = false
