@@ -1,0 +1,274 @@
+<div class="bg-white w-full h-fit">
+  <!-- Last Update Section -->
+  <div
+    class="flex mb-2 flex-col gap-2 text-Bright_Gray-Dark-hover text-xs sm:text-[10px] lg:text-sm font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-start">
+    <p>
+      {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
+      {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
+    </p>
+
+  </div>
+
+  <!-- Service Evaluation Results Section -->
+  @if (isService === true) {
+  <hr class="border-b-2 border-[var(--dga-green-text-color)]" />
+
+  <div class="flex items-center justify-center dga-container h-full  py-4 ">
+    <div class="w-full text-base">
+      <div class="flex flex-col lg:flex-row lg:justify-between gap-8">
+        <!-- Rating Information -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 text-center sm:text-left">
+          <!-- Rating Description -->
+          <p class="text-base font-normal text-gray-700" *ngIf="totalEvaluations > 0">
+            {{ en === "ar"
+            ? "الخدمة حصلت على تقييم " + rate + " من 5 من قِبل المستخدمين"
+            : "Users rated this service " + rate + " out of 5" }}
+          </p>
+
+          <!-- Stars and Rating Count -->
+          <div class="flex items-center justify-center sm:justify-start gap-4">
+            <app-star-rating [rating]="rate" [color]="'#166A45'"></app-star-rating>
+            <span class="text-sm text-[#6C737F]">
+              {{ totalEvaluations }}
+              {{ en === "ar"
+              ? "تقييم"
+              : totalEvaluations === 1 ? "Rating" : "Ratings" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Social Sharing Links -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <p class="text-base font-normal text-gray-700">
+            {{ en === "ar" ? "شارك الصفحة:" : "Share this page:" }}
+          </p>
+
+          <div class="flex items-center gap-4">
+            <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + fullUrl" target="_blank"
+              rel="noopener noreferrer" aria-label="Share on Facebook" class="hover:opacity-80 transition-opacity">
+              <img src="../../../../assets/images/dga-icons/facebook-black.svg" alt="Facebook" width="30" height="30" />
+            </a>
+
+            <a [href]="'https://twitter.com/intent/tweet?url=' + fullUrl" target="_blank" rel="noopener noreferrer"
+              aria-label="Share on Twitter/X" class="hover:opacity-80 transition-opacity">
+              <img src="../../../../assets/images/dga-icons/x-black.svg" alt="Twitter/X" width="30" height="30" />
+            </a>
+
+            <a [href]="'https://www.linkedin.com/sharing/share-offsite/?url=' + fullUrl" target="_blank"
+              rel="noopener noreferrer" aria-label="Share on LinkedIn" class="hover:opacity-80 transition-opacity">
+              <img src="../../../../assets/images/dga-icons/linkenin-black.svg" alt="LinkedIn" width="30" height="30" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-dga-service-rating [serviceFullUrl]="fullUrl" ></app-dga-service-rating>
+
+
+  }
+
+  <!-- Page Evaluation Questions Section -->
+  @if (isService === false) {
+  <hr class="mb-4 border-b-2 border-[var(--dga-green-text-color)]" />
+
+  <div class="text-base dga-container mb-4 relative">
+    <div class="flex flex-col" [class.gap-6]="showSubQuestions">
+
+      <!-- Close Button -->
+      <button *ngIf="showSubQuestions" (click)="showSubQuestions = !showSubQuestions"
+        class="flex items-center gap-1 cursor-pointer hover:opacity-80 transition-opacity absolute end-5 sm:end-4 lg:end-20 top-2">
+        <span>{{ en === "ar" ? "إغلاق" : "Close" }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 45 45" fill="none">
+          <path
+            d="M18.8068 16.8181C18.2576 16.2689 17.3673 16.2689 16.8181 16.8181C16.2689 17.3673 16.2689 18.2577 16.8181 18.8068L20.5112 22.5L16.8181 26.1931C16.2689 26.7423 16.2689 27.6327 16.8181 28.1818C17.3673 28.731 18.2577 28.731 18.8069 28.1818L22.5 24.4887L26.193 28.1818C26.7422 28.731 27.6326 28.731 28.1818 28.1818C28.7309 27.6326 28.7309 26.7422 28.1818 26.1931L24.4887 22.5L28.1818 18.8069C28.731 18.2577 28.731 17.3673 28.1818 16.8181C27.6326 16.269 26.7423 16.269 26.1931 16.8181L22.5 20.5113L18.8068 16.8181Z"
+            fill="#000000" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M22.5 2.34375C11.368 2.34375 2.34375 11.368 2.34375 22.5C2.34375 33.632 11.368 42.6563 22.5 42.6563C33.632 42.6563 42.6563 33.632 42.6563 22.5C42.6563 11.368 33.632 2.34375 22.5 2.34375ZM5.15625 22.5C5.15625 12.9213 12.9213 5.15625 22.5 5.15625C32.0787 5.15625 39.8438 12.9213 39.8438 22.5C39.8438 32.0787 32.0787 39.8438 22.5 39.8438C12.9213 39.8438 5.15625 32.0787 5.15625 22.5Z"
+            fill="#000000" />
+        </svg>
+      </button>
+      <!-- Main Question Section -->
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <!-- Question Text and Status Messages -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 lg:gap-8">
+          <div class="font-normal text-lg sm:text-base lg:text-2xl">
+
+            <!-- Initial Question -->
+            <div *ngIf="!showSuccessMessage && !showHavePreviouslyProvidedFeedbackMsg" class="flex items-center gap-2">
+              <p class="font-normal text-base leading-9">
+                {{ en === "ar"
+                ? "هل كانت هذه الصفحة مفيدة؟"
+                : "Was this page helpful?" }}
+              </p>
+            </div>
+
+            <!-- Success Message -->
+            <div *ngIf="showSuccessMessage && !showHavePreviouslyProvidedFeedbackMsg"
+              class="flex items-center gap-2 text-base">
+              <img src="../../../../assets/images/dga-icons/checkmark-circle-02.svg" alt="checkmark icon" />
+              {{ en === "ar"
+              ? "شكراً لك على تقييمك، نسعى دائماً لتحسين خدمتكم"
+              : "Thank you for your evaluation, we always strive to improve your service" }}
+            </div>
+
+            <!-- Previous Feedback Message -->
+            <div *ngIf="showHavePreviouslyProvidedFeedbackMsg" class="flex items-center gap-2 text-base">
+              {{ en === "ar"
+              ? "لقد قمت سابقا بتقديم ملاحظاتك"
+              : "You have previously provided feedback" }}
+            </div>
+          </div>
+
+          <!-- Yes/No Buttons -->
+          <div *ngIf="!showSuccessMessage && !showHavePreviouslyProvidedFeedbackMsg && !showSubQuestions"
+            class="flex items-center gap-3 sm:gap-2 lg:gap-6">
+            <app-dga-button type="button" (click)="likeIt(true)" [title]="en === 'ar' ? 'نعم' : 'Yes'" width="60px"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+            </app-dga-button>
+
+            <app-dga-button type="button" (click)="likeIt(false)" [title]="en === 'ar' ? 'لا' : 'No'" width="60px"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+            </app-dga-button>
+          </div>
+        </div>
+
+        <!-- Statistics and Close Button -->
+        <div class="flex">
+
+
+          <!-- Statistics -->
+          <div *ngIf="!showSubQuestions" class="font-normal text-sm text-center">
+            <span>{{ yesCount }}</span>
+            <span class="mx-1">
+              {{ en === "ar"
+              ? "من الزوار أعجبهم محتوى الصفحة من أصل"
+              : "Visitors liked the content of the page out of" }}
+            </span>
+            <span>{{ totalEvaluations }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub Questions Section -->
+      <div *ngIf="showSubQuestions && !showHavePreviouslyProvidedFeedbackMsg" class="flex flex-col gap-4">
+        <!-- Main Content Area with Comment Section and Reason Selection -->
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+          <!-- Reason Selection (Right Side) -->
+          <div class="flex flex-col gap-4 lg:w-1/2">
+            <p class="text-base">
+              {{ en === "ar" ? "من فضلك أخبرنا بالسبب" : "Please provide your reason" }}
+              <span class="text-gray-500 text-sm">
+                {{ en === "ar"
+                ? " (يمكنك تحديد خيارات متعددة)"
+                : " (You can select multiple options)" }}
+              </span>
+            </p>
+
+            <!-- Checkbox Options -->
+            <div class="flex flex-col gap-2">
+              <div *ngFor="let reason of showReasons" class="flex items-start gap-3">
+                <input [id]="reason.id" type="checkbox" (change)="onCheckboxChange(reason.id)"
+                  class="h-4 w-4 mt-1 rounded-sm text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+                <label [for]="reason.id" class="text-base cursor-pointer select-none leading-6">
+                  {{ en === "ar" ? reason.nameAr : reason.nameEn }}
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- Comment Section (Left Side) -->
+          <div class="flex flex-col gap-4 lg:w-1/2">
+            <p class="text-base">
+              {{ en === "ar" ? "تعليق" : "Comment" }}
+              <!-- <span class="text-gray-500 text-sm">
+                {{ en === "ar" ? " (اختياري)" : " (Optional)" }}
+              </span> -->
+            </p>
+            
+            <div class="relative">
+              <textarea 
+                id="commentTextarea"
+                rows="4"
+                maxlength="500"
+                class="w-full p-3 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-[var(--dga-green-text-color)] focus:border-transparent"
+                [placeholder]="en === 'ar' ? 'النص المدخل' : 'Enter your text'"
+                [(ngModel)]="comment">
+              </textarea>
+              
+              <!-- Character Counter -->
+              <div class="flex justify-end mt-2">
+                <span class="text-sm text-gray-500">
+                  {{ comment?.length || 0 }}/500
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gender Selection Section -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <p class="text-base">
+            {{ en === "ar" ? "أنا" : "I" }}
+          </p>
+
+          <div class="flex items-center gap-2">
+            <input 
+              id="male" 
+              name="gender" 
+              type="radio" 
+              value="male"
+              [(ngModel)]="selectedGender"
+              class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+            <label for="male" class="text-base cursor-pointer select-none">
+              {{ en === "ar" ? "ذكر" : "Male" }}
+            </label>
+          </div>
+          
+          <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+              <input 
+                id="female" 
+                name="gender" 
+                type="radio" 
+                value="female"
+                [(ngModel)]="selectedGender"
+                class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
+              <label for="female" class="text-base cursor-pointer select-none">
+                {{ en === "ar" ? "أنثى" : "Female" }}
+              </label>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Links Section and Submit Button -->
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+          <!-- Links Section -->
+          <div class="flex flex-wrap gap-4 text-sm">
+            {{ en === "ar" ? "لمزيد من المعلومات يمكنك مراجعة" : "For more information you can review" }}
+            
+            <a [href]="'https://my.gov.sa/'+en+'/content/e-participation#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+              {{ en === "ar" ? "بيان المشاركة الإلكترونية" : "E-Participation Statement" }}
+            </a>
+
+            {{ en === "ar" ? "و" : "and" }}
+            
+            <a [href]="'https://my.gov.sa/'+en+'/content/subscribe#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+              {{ en === "ar" ? "قواعد الاشتراك" : "Subscription rules" }}
+            </a>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex justify-end sm:justify-start">
+            <app-dga-button type="button" (click)="submit()" [title]="en === 'ar' ? 'إرسال' : 'Submit'"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+            </app-dga-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

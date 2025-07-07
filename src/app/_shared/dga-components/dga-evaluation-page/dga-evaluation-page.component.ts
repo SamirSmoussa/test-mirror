@@ -23,6 +23,7 @@ import { PageVisitCounterComponent } from '../../components/page-visit-counter/p
 import { Router, NavigationEnd } from '@angular/router';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { DgaServiceRatingComponent } from '../dga-service-rating/dga-service-rating.component';
 
 @Component({
   selector: 'app-dga-evaluation-page',
@@ -37,6 +38,7 @@ import { Subject } from 'rxjs';
     DgaButtonComponent,
     StarRatingComponent,
     PageVisitCounterComponent,
+    DgaServiceRatingComponent
   ],
 })
 export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
@@ -125,7 +127,9 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
 
   private updateUrlState(): void {
     this.url = this.router.url;
-    this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') || this.url.includes('/request-visit') || this.url.includes('/communication-channels');
+    this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') 
+    || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
+    || this.url.includes('/request-service/request-non-networked-water-license');
 
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
@@ -215,7 +219,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
           this.totalEvaluations = res.totalEvaluations;
           this.yesCount = res.yesCount;
           this.lastUpdate = res.latestPageUpdate;
-          this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
+          // this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
         },
         error: () => { },
         complete: () => { },
