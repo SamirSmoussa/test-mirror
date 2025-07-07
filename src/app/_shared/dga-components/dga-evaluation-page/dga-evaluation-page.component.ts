@@ -24,6 +24,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { DgaServiceRatingComponent } from '../dga-service-rating/dga-service-rating.component';
+import { ServiceConfigurationService } from '../../_services/service-configuration.service';
 
 @Component({
   selector: 'app-dga-evaluation-page',
@@ -57,6 +58,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   url: string = '';
   isService!: boolean;
   fullUrl: string = '';
+  serviceFullUrl: string = '';
 
   // Evaluation data
   evaluationPage: EvaluationPage | undefined;
@@ -82,6 +84,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   constructor(
     private readonly evaluationPageService: EvaluationPageService,
     private readonly ipAddressService: IpAddressService,
+    private readonly serviceConfig: ServiceConfigurationService,
     private readonly router: Router,
     @Inject(PLATFORM_ID) private platformId: Object,
     @Optional() @Inject('ORIGIN_URL') private originUrl: any
@@ -127,9 +130,21 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
 
   private updateUrlState(): void {
     this.url = this.router.url;
-    this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') 
-    || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
-    || this.url.includes('/request-service/request-non-networked-water-license');
+
+    // this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') 
+    // || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
+    // || this.url.includes('/request-service/request-non-networked-water-license');
+
+    this.isService = this.serviceConfig.isServicePageWithRating(this.url);
+    const ratingPath = this.serviceConfig.getRatingUrl(this.url);
+
+    if (ratingPath) {
+      this.serviceFullUrl = this.isBrowser ? 
+        window.location.origin + ratingPath : 
+        (this.originUrl ? new URL(this.originUrl).origin + ratingPath : ratingPath);
+    } else {
+      this.serviceFullUrl = '';
+    }
 
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
@@ -212,6 +227,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     }
   }
 
+  // This is page evaluation
   getEvaluationCounts(): void {
     if (environment.production || environment.staging) {
       this.evaluationPageService.getEvaluationCounts(this.fullUrl).subscribe({
