@@ -17,13 +17,22 @@ export class AcceptPolicyComponent {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
-  ngOnInit() {
+
+
+  ngAfterViewInit() {
     if (this.isBrowser) {
-      setTimeout(() => {
-        this.acceptPolicyValue = localStorage.getItem('acceptPolicy') === 'true';
-      }, 5000);
+      const accepted = localStorage.getItem('acceptPolicy') === 'true';
+
+      if (!accepted) {
+        setTimeout(() => {
+          this.acceptPolicyValue = false; // Show banner after 5s only if not accepted
+        }, 10000);
+      } else {
+        this.acceptPolicyValue = true; // Hide immediately
+      }
     }
   }
+
 
   acceptPolicy() {
     if (this.isBrowser) {
