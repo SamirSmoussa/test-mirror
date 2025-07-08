@@ -120,7 +120,7 @@ export class AppComponent implements OnInit {
         if (!event.urlAfterRedirects.includes('#')) {
           if (this.canShowEvaluationSection && !!this.evaluationSection) {
             this.evaluationSection.reset();
-            this.evaluationSection.getUserIp(); // todo remove
+            // this.evaluationSection.getUserIp();
             this.evaluationSection.getReasons();
             this.evaluationSection.getEvaluationCounts();
           }
