@@ -115,7 +115,7 @@ export class DgaSiteMapComponent implements OnInit {
   //       },
   //       {
   //         content: {
-  //           ar: 'الاستراتيجية الوطنية للمياه',
+  //           ar: 'الإستراتيجية الوطنية للمياه',
   //           en: 'National Water Strategy',
   //         },
   //         link: '/site-map',
@@ -244,7 +244,7 @@ export class DgaSiteMapComponent implements OnInit {
   //     ],
   //   },
   //   {
-  //     title: { ar: 'منظومة قطاع المياه', en: 'Water Sector System' },
+  //     title: { ar: 'قطاع المياه', en: 'Water Sector System' },
   //     data: [
   //       {
   //         content: { ar: 'حوكمة قطاع المياه', en: 'Water Sector Governance' },

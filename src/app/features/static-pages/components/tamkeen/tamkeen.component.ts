@@ -19,7 +19,7 @@ export class TamkeenComponent implements OnInit {
 
   fingerprint_Message_01: string = this.en == 'en' ? 'Tamkeen Program was a total enhancement and development journey of my practical skills and approaches through working hand in hand with leaders and experts as part of the water system within a supportive work environment driven by innovation and excellence.' : 'كان برنامج تمكين رحلة صقلت خلالها مهاراتي بالعمل مع قيادات ضمن فريق واحد، وساهمت في تطويري على كافة الأصعدة، ودعمتني بكافة سُبل التمكين ضمن بيئة داعمة للابتكار والتميّز لأكون جزءًا من منظومة المياه.';
 
-  fingerprint_Message_02: string = this.en == 'en' ? 'The Tamkeen program served as my entry point into the job market, particularly within the water sector. What distinguishes Tamkeen for me is the opportunity to tackle the challenges faced by experts, engage in real-world experiences, and participate in strategic transformations aimed at the sustainability of the water' : 'برنامج تمكين هو نقطة دخولي سوق العمل وبالتحديد قطاع المياه، وبالنسبة لي ما يميز تمكين هو مواجهة التحديات التي تواجه الخبراء، وخوض تجارب واقعية والمشاركة في مسيرة التحولات الاستراتيجية الهادفة إلى استدامة منظومة المياه.';
+  fingerprint_Message_02: string = this.en == 'en' ? 'The Tamkeen program served as my entry point into the job market, particularly within the water sector. What distinguishes Tamkeen for me is the opportunity to tackle the challenges faced by experts, engage in real-world experiences, and participate in strategic transformations aimed at the sustainability of the water' : 'برنامج تمكين هو نقطة دخولي سوق العمل وبالتحديد قطاع المياه، وبالنسبة لي ما يميز تمكين هو مواجهة التحديات التي تواجه الخبراء، وخوض تجارب واقعية والمشاركة في مسيرة التحولات الإستراتيجية الهادفة إلى استدامة منظومة المياه.';
 
   fingerprint_Message_03: string = this.en == 'en' ? 'Tamkeen Program is designed to achieve the objectives of the Saudi Vision 2030, empowering young Saudi talents in their first steps on a challenging path to the future. Tamkeen invested in us and motivated us to create and innovate and today we work as one unit in an encouraging environment and achieve tangible sustainable impact in the water sector.' : 'برنامج يخدم رؤية السعودية 2030، ويؤهل الكوادر السعودية الشابة، تمكين كان خطوة البداية لطريق مليء بالتحديات، استثمر فينا وحفزنا للإبداع والابتكار، واليوم نعمل بجهود متكاملة في بيئة داعمة لتحقيق أثرٍ ملموسٍ، ومستدام لقطاع المياه.';
 
@@ -276,7 +276,7 @@ export class TamkeenComponent implements OnInit {
   programDefinition: string =
     this.en == 'en'
       ? ' Tamkeen Program is a strategic initiative designed to qualify ambitious fresh graduates and young talents for the job market.'
-      : ' يعد برنامج تمكين أحد مبادراتنا الاستراتيجية التي تهدف إلـى جـذب وتـأهـيل الـكـفـاءات الـوطـنــيــة الـطـمـوحة مـن الخريجين لسوق العمل.';
+      : ' يعد برنامج تمكين أحد مبادراتنا الإستراتيجية التي تهدف إلـى جـذب وتـأهـيل الـكـفـاءات الـوطـنــيــة الـطـمـوحة مـن الخريجين لسوق العمل.';
 
   programGoalsTitle: string =
     this.en == 'en' ? 'Goals:' : 'أهداف البرنامج:';
@@ -335,7 +335,7 @@ export class TamkeenComponent implements OnInit {
       ? 'Information Technology, Digital Transformation, and Cybersecurity'
       : 'تقنية المعلومات والتحول الرقمي والأمن السيبراني',
     this.en == 'en' ? 'Project Management' : 'إدارة المشاريع',
-    this.en == 'en' ? 'Strategy and Planning' : ' الاستراتيجية والتخطيط',
+    this.en == 'en' ? 'Strategy and Planning' : ' الإستراتيجية والتخطيط',
     this.en == 'en'
       ? 'Business Continuity and Risk Management'
       : 'استمرارية الأعمال وإدارة المخاطر',

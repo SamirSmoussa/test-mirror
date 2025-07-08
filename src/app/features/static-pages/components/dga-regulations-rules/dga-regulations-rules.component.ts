@@ -85,7 +85,7 @@ export class DgaRegulationsRulesComponent {
     // },
     {
       id: '6',
-      TitleAr: 'الاستراتيجية الوطنية للمياه لعام 1439هـ',
+      TitleAr: 'الإستراتيجية الوطنية للمياه لعام 1439هـ',
       TitleEn: 'National Water Strategy 1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
@@ -106,7 +106,7 @@ export class DgaRegulationsRulesComponent {
     // },
     // {
     //   id: '9',
-    //   TitleAr: 'توجيهات بشأن الاستراتيجية الوطنية للمياه',
+    //   TitleAr: 'توجيهات بشأن الإستراتيجية الوطنية للمياه',
     //   TitleEn: 'Guidelines Regarding the National Water Strategy',
     //   categoryAr: 'الأنظمة واللوائح',
     //   categoryEn: 'Regulations and rules',
@@ -135,7 +135,7 @@ export class DgaRegulationsRulesComponent {
     // }
     {
       id: '13',
-      TitleAr: 'الأمر السامي رقم 32508 وتاريخ 4/7/1439هـ بشأن توجيهات بشأن الاستراتيجية الوطنية للمياه',
+      TitleAr: 'الأمر السامي رقم 32508 وتاريخ 4/7/1439هـ بشأن توجيهات بشأن الإستراتيجية الوطنية للمياه',
       TitleEn: 'High Order No. (32508), dated 4/7/1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',

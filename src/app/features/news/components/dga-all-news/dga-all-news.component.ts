@@ -75,7 +75,7 @@ export class DgaAllNewsComponent implements OnInit {
   // Navigation breadcrumbs
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    { title: { en: 'Media Center', ar: 'المركز الاعلامي' } },
+    { title: { en: 'Media Center', ar: 'المركز الإعلامي' } },
   ];
 
   // Page title

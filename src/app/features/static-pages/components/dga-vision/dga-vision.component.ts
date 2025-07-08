@@ -31,13 +31,13 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
   en = $localize`:@@en:en`;
   pageName: ILocalizedItem = {
     en: 'Saudi Water Authority & Saudi Vision 2030',
-    ar: 'الهيئة السعودية للمياه ورؤية السعودية 2030',
+    ar: 'الهيئة السعودية للمياه ورؤية 2030',
   };
 
   vision: string =
     this.en == 'en'
       ? 'Under Saudi Vision 2030, the Government of the Custodian of the Two Holy Mosques has given full attention and care to the Kingdom’s water security, recognizing it as an integral part of national security. This commitment is reflected through well-defined indicators and targets supported by appropriate mechanisms to ensure the protection and sustainability of water resources, while safeguarding their potability for future generations.The strategic direction of the water sector is unified through the integration of Vision 2030 initiatives with those of the National Water Strategy. The Saudi Water Authority plays a leading role in safeguarding the Kingdom’s water security through its core mandates which include regulatory oversight and supervision, sustainable water management, enhancement of service quality, capacity building, support for economic growth, innovation and technology adoption, and environmental protection. These efforts are carried out with a firm commitment to fulfilling transitional responsibilities during the sector’s transformation journey.​'
-      : 'أولت حكومة خادم الحرمين الشريفين - حفظه الله ورعاه - عبر رؤية 2030 كامل الرعاية والاهتمام لأمن المملكة المائي، والذي يعتبر جزءًا لا يتجزأ من أمنها ككل؛ وذلك عبر وضع المؤشرات والمستهدفات ضمن آليات ملائمة لها؛ لتحقيق كل ما يضمن حماية الموارد المائية واستدامتها، وضمان صلاحيتها للشرب للأجيال القادمة، ويتم توحيد التوجه الاستراتيجي للقطاع وتحقيق الأهداف الاستراتيجية من خلال تكامل مبادرات برامج الرؤية مع مبادرات الاستراتيجية الوطنية للمياه، ويأتي دور الهيئة الريادي لأمن المملكة في واجبها الذي تقوم به من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال مرحلة التحول.​ ';
+      : 'أولت حكومة خادم الحرمين الشريفين - حفظه الله ورعاه - عبر رؤية 2030 كامل الرعاية والاهتمام لأمن المملكة المائي، الذي يعتبر جزءًا لا يتجزأ من أمنها ككل؛ وذلك من خلال وضع المؤشرات والمستهدفات ضمن آليات ملائمة لها؛ لتحقيق كل ما يضمن حماية الموارد المائية واستدامتها، وضمان صلاحيتها للشرب للأجيال القادمة، ويتم توحيد التوجه الإستراتيجي للقطاع، وتحقيق الأهداف الإستراتيجية من خلال تكامل مبادرات برامج الرؤية مع مبادرات الإستراتيجية الوطنية للمياه، ويأتي دور الهيئة الريادي لأمن المملكة في واجبها الذي تقوم به من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتقنية، وحماية البيئة،​ مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال مرحلة التحول.​ ';
 
   @ViewChild('swiperRef') swiper!: any;
   currentSlideIndex = 1;
