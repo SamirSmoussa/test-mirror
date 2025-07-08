@@ -4,11 +4,12 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
-import AOS from 'aos';
+// import AOS from 'aos';
 import { GaAnalyticsService } from './app/_shared/_services/ga-analytics.service';
 import { environment } from './environments/environment';
 
-AOS.init();
+//This can be called after hydration
+// AOS.init();
 
 const bootstrap = async () => {
   try {
