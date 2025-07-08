@@ -1,12 +1,4 @@
 <div class="bg-white w-full h-fit">
-  <!-- Service Evaluation Results Section -->
-  @if (isService === true) {
-    
-    <app-dga-service-rating [serviceFullUrl]="serviceFullUrl" ></app-dga-service-rating>
-
-  }
-
-  <!-- Page Evaluation Questions Section -->
   @if (isService === false) {
   <!-- Last Update Section -->
   <div
@@ -18,6 +10,18 @@
     </p>
   </div>
 
+  }
+  <!-- Service Evaluation Results Section -->
+  @if (isService === true) {
+    
+    <app-dga-service-rating [serviceFullUrl]="serviceFullUrl" ></app-dga-service-rating>
+
+  }
+
+  <!-- Page Evaluation Questions Section -->
+  <!-- now this section appears in content pages and services pages -->
+  @if (isService === false || isService === true) { <!-- removing the flage will cause an issue (race condition) -->
+  
   <hr class="mb-4 border-b-2 border-[var(--dga-green-text-color)]" />
 
   <div class="text-base dga-container mb-4 relative">
