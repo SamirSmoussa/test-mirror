@@ -98,7 +98,6 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (this.isBrowser) {
       this.updateUrlState();
-      this.getUserIp();
 
       if (environment.production || environment.staging) {
         this.getReasons();
@@ -165,16 +164,31 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.selectedGender = '';
   }
 
-  getUserIp() {
-    this.ipAddressService.getUserIp().subscribe({
-      next: (response) => {
-        this.userIpAddress = response.ip;
-      },
-      error: (error) => {
-        this.userIpAddress = '';
-      },
+  getUserIp(): Promise<void> {
+    return new Promise((resolve) => {
+      this.ipAddressService.getUserIp().subscribe({
+        next: (response) => {
+          this.userIpAddress = response.ip;
+          resolve();
+        },
+        error: (error) => {
+          this.userIpAddress = '';
+          resolve(); // Still resolve to continue submission
+        },
+      });
     });
   }
+
+  // getUserIp() {
+  //   this.ipAddressService.getUserIp().subscribe({
+  //     next: (response) => {
+  //       this.userIpAddress = response.ip;
+  //     },
+  //     error: (error) => {
+  //       this.userIpAddress = '';
+  //     },
+  //   });
+  // }
 
   getReasons() {
     if (environment.production || environment.staging) {
@@ -193,27 +207,30 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.answer = answer;
   }
 
-  submit(): void { // todo ro
-    this.evaluationPage = {
-      answer: this.answer,
-      fullUrl: this.fullUrl,
-      ipAddress: this.userIpAddress,
-      ReasonIds: this.selectedReasons,
-      comment: this.comment,
-      gender: this.selectedGender,
-    };
-
-    this.evaluationPageService.add(this.evaluationPage).subscribe({
-      next: () => {
-        this.showSubQuestions = false;
-        this.showSuccessMessage = true;
-        this.getEvaluationCounts();
-      },
-      error: (res) => {
-        this.showSubQuestions = false;
-        this.showHavePreviouslyProvidedFeedbackMsg = true;
-      },
-      complete: () => { },
+  submit(): void {
+    // get IP only when submitting
+    this.getUserIp().then(() => {
+      this.evaluationPage = {
+        answer: this.answer,
+        fullUrl: this.fullUrl,
+        ipAddress: this.userIpAddress,
+        ReasonIds: this.selectedReasons,
+        comment: this.comment,
+        gender: this.selectedGender,
+      };
+  
+      this.evaluationPageService.add(this.evaluationPage).subscribe({
+        next: () => {
+          this.showSubQuestions = false;
+          this.showSuccessMessage = true;
+          this.getEvaluationCounts();
+        },
+        error: (res) => {
+          this.showSubQuestions = false;
+          this.showHavePreviouslyProvidedFeedbackMsg = true;
+        },
+        complete: () => { },
+      });
     });
   }
 
