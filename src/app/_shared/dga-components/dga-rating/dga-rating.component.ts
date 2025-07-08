@@ -5,7 +5,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 
 @Component({
-  selector: 'app-rating-dga',
+  selector: 'app-dga-rating',
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
@@ -113,7 +113,7 @@ import { environment } from '../../../../environments/environment';
     </div>
   `,
 })
-export class RatingDgaComponent implements OnInit {
+export class DgaRatingComponent implements OnInit {
   en = $localize`:@@en:en`;
   private apiUrl = environment.apiUrl;
 

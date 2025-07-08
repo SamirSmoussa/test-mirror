@@ -8,8 +8,8 @@ import {
 } from '@angular/core';
 import Swal from 'sweetalert2';
 import { RatingComponent } from '../components/rating/rating.component';
-import { RatingDgaComponent } from '../components/rating-dga/rating-dga.component';
 import { OTPComponent } from '../components/otp/otp.component';
+import { DgaRatingComponent } from '../dga-components/dga-rating/dga-rating.component';
 
 @Injectable({
   providedIn: 'root',
@@ -419,7 +419,7 @@ export class SweetAlertService {
             '#rating-dga-component-container'
           );
           if (containerElement) {
-            const componentRef = createComponent(RatingDgaComponent, {
+            const componentRef = createComponent(DgaRatingComponent, {
               environmentInjector: this.environmentInjector,
               hostElement: containerElement as HTMLElement,
             });
