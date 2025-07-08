@@ -136,22 +136,38 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
 
     this.isService = this.serviceConfig.isServicePageWithRating(this.url);
     const ratingPath = this.serviceConfig.getRatingUrl(this.url);
-
+  
+    // console.log("yyyyyy router.url: " + this.url);
+    // console.log("yyyyyy ratingPath: " + ratingPath);
+  
     if (ratingPath) {
+      // Use window.location.pathname to get the FULL path with language
+      const fullPath = this.isBrowser ? window.location.pathname : this.url;
+      const languagePrefix = this.extractLanguagePrefix(fullPath);
+      const fullRatingPath = languagePrefix + ratingPath;
+      
+      // console.log("yyyyyy fullPath: " + fullPath);
+      // console.log("yyyyyy xxxxxx languagePrefix: " + languagePrefix);
+      // console.log("yyyyyy fullRatingPath: " + fullRatingPath);
+  
       this.serviceFullUrl = this.isBrowser ? 
-        window.location.origin + ratingPath : 
-        (this.originUrl ? new URL(this.originUrl).origin + ratingPath : ratingPath);
-    } else {
-      this.serviceFullUrl = '';
-    }
-
+        window.location.origin + fullRatingPath : 
+        (this.originUrl ? new URL(this.originUrl).origin + fullRatingPath : fullRatingPath);
+    } 
+  
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
     } else if (this.isServer && this.originUrl) {
       this.fullUrl = this.originUrl;
     }
+  
+    // console.log("yyyyyy serviceFullUrl: " + this.serviceFullUrl);
+    // console.log("yyyyyy fullUrl: " + this.fullUrl);
+  }
 
-    console.log("test" + this.isService);
+  private extractLanguagePrefix(url: string): string {
+    const match = url?.match(/^\/(ar|en)\//);
+    return match ? `/${match[1]}` : '';
   }
 
   private resetComponentState(): void {
