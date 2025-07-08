@@ -260,10 +260,15 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  getScaledYesCount(total: number, yes: number): number {
-    if (total === 0) return 0; // Avoid division by zero
-    return Math.round((yes / total) * 5 * 10) / 10;
+  getYesPercentage(): number {
+    if (this.totalEvaluations === 0) return 0;
+    return Math.round((this.yesCount / this.totalEvaluations) * 100);
   }
+
+  // getScaledYesCount(total: number, yes: number): number {
+  //   if (total === 0) return 0; // Avoid division by zero
+  //   return Math.round((yes / total) * 5 * 10) / 10;
+  // }
 
   reset(): void {
     if (this.isBrowser) {

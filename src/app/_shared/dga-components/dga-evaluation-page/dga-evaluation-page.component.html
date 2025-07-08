@@ -1,4 +1,16 @@
 <div class="bg-white w-full h-fit">
+  @if (isService === false) {
+  <!-- Last Update Section -->
+  <div
+    class="flex mb-2 flex-col gap-2 text-Bright_Gray-Dark-hover text-xs sm:text-[10px] lg:text-sm font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-start">
+    <p>
+      {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
+      {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
+      {{ en === "ar" ? "بتوقيت السعودية" : "Saudi Arabia time" }}
+    </p>
+  </div>
+
+  }
   <!-- Service Evaluation Results Section -->
   @if (isService === true) {
     
@@ -7,16 +19,9 @@
   }
 
   <!-- Page Evaluation Questions Section -->
-  @if (isService === false) {
-  <!-- Last Update Section -->
-  <div
-    class="flex mb-2 flex-col gap-2 text-Bright_Gray-Dark-hover text-xs sm:text-[10px] lg:text-sm font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-start">
-    <p>
-      {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
-      {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
-    </p>
-  </div>
-
+  <!-- now this section appears in content pages and services pages -->
+  @if (isService === false || isService === true) { <!-- removing the flage will cause an issue (race condition) -->
+  
   <hr class="mb-4 border-b-2 border-[var(--dga-green-text-color)]" />
 
   <div class="text-base dga-container mb-4 relative">
@@ -86,13 +91,16 @@
 
           <!-- Statistics -->
           <div *ngIf="!showSubQuestions" class="font-normal text-sm text-center">
-            <span>{{ yesCount }}</span>
+            <span>{{ getYesPercentage() }}%</span>
             <span class="mx-1">
               {{ en === "ar"
-              ? "من الزوار أعجبهم محتوى الصفحة من أصل"
-              : "Visitors liked the content of the page out of" }}
+                ? "من المستخدمين قالوا نعم من"
+                : "of users said yes out of" }}
             </span>
             <span>{{ totalEvaluations }}</span>
+            <span class="mx-1">
+              {{ en === "ar" ? "تقييماً" : "ratings" }}
+            </span>
           </div>
         </div>
       </div>
