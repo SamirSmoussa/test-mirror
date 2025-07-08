@@ -1,0 +1,62 @@
+<!-- Last Update Section -->
+<div
+  class="flex mb-2 flex-col gap-2 text-Bright_Gray-Dark-hover text-xs sm:text-[10px] lg:text-sm font-normal mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 text-start">
+  <p>
+    {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
+    {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
+    {{ en === "ar" ? "بتوقيت السعودية" : "Saudi Arabia time" }}
+  </p>
+</div>
+
+<hr class="border-b-2 border-[var(--dga-green-text-color)]" />
+
+<div class="flex items-center justify-center dga-container h-full  py-4 ">
+  <div class="w-full text-base">
+    <div class="flex flex-col lg:flex-row lg:justify-between gap-8">
+      <!-- Rating Information -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 text-center sm:text-left">
+        <!-- Rating Description -->
+        <p class="text-base font-normal text-gray-700" *ngIf="totalRatings > 0">
+          {{ en === "ar"
+          ? "الخدمة حصلت على تقييم " + averageRating + " من 5 من قِبل المستخدمين"
+          : "Users rated this service " + averageRating + " out of 5" }}
+        </p>
+
+        <!-- Stars and Rating Count -->
+        <div class="flex items-center justify-center sm:justify-start gap-4">
+          <app-star-rating [rating]="averageRating" [color]="'#166A45'"></app-star-rating>
+          <span class="text-sm text-[#6C737F]">
+            {{ totalRatings }}
+            {{ en === "ar"
+            ? "تقييم"
+            : totalRatings === 1 ? "Rating" : "Ratings" }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Social Sharing Links -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <p class="text-base font-normal text-gray-700">
+          {{ en === "ar" ? "شارك الصفحة:" : "Share this page:" }}
+        </p>
+
+        <div class="flex items-center gap-4">
+          <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + serviceFullUrl" target="_blank"
+            rel="noopener noreferrer" aria-label="Share on Facebook" class="hover:opacity-80 transition-opacity">
+            <img src="../../../../assets/images/dga-icons/facebook-black.svg" alt="Facebook" width="30" height="30" />
+          </a>
+
+          <a [href]="'https://twitter.com/intent/tweet?url=' + serviceFullUrl" target="_blank" rel="noopener noreferrer"
+            aria-label="Share on Twitter/X" class="hover:opacity-80 transition-opacity">
+            <img src="../../../../assets/images/dga-icons/x-black.svg" alt="Twitter/X" width="30" height="30" />
+          </a>
+
+          <a [href]="'https://www.linkedin.com/sharing/share-offsite/?url=' + serviceFullUrl" target="_blank"
+            rel="noopener noreferrer" aria-label="Share on LinkedIn" class="hover:opacity-80 transition-opacity">
+            <img src="../../../../assets/images/dga-icons/linkenin-black.svg" alt="LinkedIn" width="30" height="30" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
