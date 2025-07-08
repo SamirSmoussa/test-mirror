@@ -17,7 +17,7 @@
       <div
         class="flex flex-wrap gap-1 md:gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold">
         <p class="flex items-center gap-1">
-          <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" />
+          <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" loading="lazy"/>
           {{
           en == "en"
           ? "Official website of the Kingdom of Saudi Arabia"
@@ -45,7 +45,7 @@
       }" [ngClass]="Verify ? ' py-10' : ''">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out">
         <div class="flex items-start gap-4">
-          <img src="../../../../assets/svg/https.svg" alt="https" />
+          <img src="../../../../assets/svg/https.svg" alt="https" loading="lazy"/>
 
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
@@ -70,7 +70,7 @@
         </div>
 
         <div class="flex items-start gap-4">
-          <img src="../../../../assets/svg/link-04.svg" alt="link" />
+          <img src="../../../../assets/svg/link-04.svg" alt="link" loading="lazy"/>
 
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
@@ -117,7 +117,7 @@
 
       <!-- Semrush showing open data website broken link, we will avoid it by using click event -->
       <div class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3">
-        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" />
+        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" loading="lazy"/>
         <h2 class="text-[16px] text-center md:text-start font-normal leading-relaxed">
           {{
           en == "en"
@@ -139,7 +139,7 @@
       <!-- Desktop Logo -->
       <div class="hidden px-0 xl:block absolute p-1">
         <a href="/" (click)="scrollToSection('home', $event)" (click)="closeMobileMenu()">
-          <img [src]="imageSource" [ngClass]="{
+          <img [src]="imageSource" loading="lazy" [ngClass]="{
                           'duration-300 ease-in-out' : isHomePage && !isHomeScrolled && !openDesktopMenu ,
                           }" class="cursor-pointer h-9 xl:h-[58px] !w-auto mt-1" alt="SWA" />
         </a>
@@ -147,7 +147,7 @@
 
       <div class="xl:hidden py-1 absolute end-0 items-center transition-all duration-[300ms] ease-in-out">
         <a href="/" (click)="scrollToSection('home', $event)" (click)="closeMobileMenu()">
-          <img [src]="imageSourceMobile" style="width: 60px; height: 58px"
+          <img [src]="imageSourceMobile" loading="lazy" style="width: 60px; height: 58px"
             class="cursor-pointer h-9 xl:h-[58px] !w-auto mt-1" alt="SWA" />
         </a>
       </div>
