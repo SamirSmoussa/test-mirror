@@ -14,6 +14,7 @@
     <p>
       {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
       {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
+      {{ en === "ar" ? "بتوقيت السعودية" : "Saudi Arabia time" }}
     </p>
   </div>
 
@@ -86,13 +87,16 @@
 
           <!-- Statistics -->
           <div *ngIf="!showSubQuestions" class="font-normal text-sm text-center">
-            <span>{{ yesCount }}</span>
+            <span>{{ getYesPercentage() }}%</span>
             <span class="mx-1">
               {{ en === "ar"
-              ? "من الزوار أعجبهم محتوى الصفحة من أصل"
-              : "Visitors liked the content of the page out of" }}
+                ? "من المستخدمين قالوا نعم من"
+                : "of users said yes out of" }}
             </span>
             <span>{{ totalEvaluations }}</span>
+            <span class="mx-1">
+              {{ en === "ar" ? "تقييماً" : "ratings" }}
+            </span>
           </div>
         </div>
       </div>
