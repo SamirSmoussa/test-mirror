@@ -16,7 +16,7 @@
 
         <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('beneficiaryId'))"
           [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
           [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
           [startsWith]="['1', '2']">
@@ -358,7 +358,7 @@
             <app-text-input-modern-2 [isDisabled]="isInquiry"
               [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
               [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-              [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+              [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
               [isNumericOnly]="true" (input)="onIdNumberInput($event)"
               [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
               [startsWith]="['1', '2']">
@@ -398,7 +398,7 @@
               *ngIf="form.get('relatedAuthorityName')?.value != '3'"
               [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
               [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [placeholder]="
-                en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'
+                en == 'en' ? 'Enter complaint number' : 'ادخل رقم الشكوى'
               " [isRequired]="true" [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength"
               [minLength]="minLength" [exactLength]="excaxt">
             </app-text-input-modern-2>
@@ -477,7 +477,7 @@
           class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
           successWithRatingV1
         </button>
-        
+
        <button type="button" (click)="successWithRatingV2()"
           class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
           successWithRatingV2

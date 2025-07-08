@@ -68,7 +68,7 @@ export class SawqiServiceRequestComponent {
     },
     {
       en: 'Input Accurate Measurement Values for Selected Parameters',
-      ar: 'أدخل القيم الدقيقة للمعايير المختارة'
+      ar: 'ادخل القيم الدقيقة للمعايير المختارة'
     },
     {
       en: 'Initiate Comprehensive Water Quality Analysis',

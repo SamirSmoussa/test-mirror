@@ -40,14 +40,14 @@
         <!-- First Name -->
         <app-text-input-modern-2 [formControl]="$any(form.get('FirstName'))"
           [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
-          [placeholder]="en == 'en' ? 'Enter your first name' : 'أدخل اسمك الأول'" [isRequired]="true" [maxLength]="100"
+          [placeholder]="en == 'en' ? 'Enter your first name' : 'ادخل اسمك الأول'" [isRequired]="true" [maxLength]="100"
           [customErrorMsg]="en === 'en' ? 'First name is required and must be maximum 100 characters' : 'الاسم الأول مطلوب ويجب ألا يتجاوز 100 حرف'">
         </app-text-input-modern-2>
 
         <!-- Last Name -->
         <app-text-input-modern-2 [formControl]="$any(form.get('LastName'))"
           [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
-          [placeholder]="en == 'en' ? 'Enter your last name' : 'أدخل اسم العائلة'" [isRequired]="true" [maxLength]="100"
+          [placeholder]="en == 'en' ? 'Enter your last name' : 'ادخل اسم العائلة'" [isRequired]="true" [maxLength]="100"
           [customErrorMsg]="en === 'en' ? 'Last name is required and must be maximum 100 characters' : 'اسم العائلة مطلوب ويجب ألا يتجاوز 100 حرف'">
         </app-text-input-modern-2>
 
@@ -74,7 +74,7 @@
 
         <!-- Subject -->
         <app-text-input-modern-2 [formControl]="$any(form.get('Subject'))" [label]="en == 'en' ? 'Subject' : 'الموضوع'"
-          [placeholder]="en == 'en' ? 'Enter message subject' : 'أدخل موضوع الرسالة'" [isRequired]="true"
+          [placeholder]="en == 'en' ? 'Enter message subject' : 'ادخل موضوع الرسالة'" [isRequired]="true"
           [maxLength]="200"
           [customErrorMsg]="en === 'en' ? 'Subject is required and must be maximum 200 characters' : 'الموضوع مطلوب ويجب ألا يتجاوز 200 حرف'">
         </app-text-input-modern-2>
