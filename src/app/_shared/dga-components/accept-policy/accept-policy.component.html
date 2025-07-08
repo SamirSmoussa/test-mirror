@@ -1,36 +1,40 @@
 <div *ngIf="!acceptPolicyValue"
-  class="flex flex-col gap-4 sticky bottom-0 bg-white z-[999] text-black shadow-2xl border-t-2 border-[var(--dga-gray-border-color)] mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5">
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <div class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
-        <img loading="lazy" class="w-full h-full" src="../../../../assets/images/dga-icons/cookie.svg" alt="">
+  class="fixed bottom-0 bg-white shadow-2xl border-t-2 border-[var(--dga-gray-border-color)] z-[99999] w-full">
+  <div class="flex flex-col gap-4  text-black  dga-container py-5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+          <img loading="lazy" class="w-full h-full" src="../../../../assets/images/dga-icons/cookie.svg" alt="">
+        </div>
+        <h2 class="text-2xl font-semibold">
+          {{ en == 'en' ? 'Manage Cookies' : 'ملفات تعريف الارتباط' }}
+        </h2>
       </div>
-      <h2 class="text-2xl font-semibold">
-        {{ en == 'en' ? 'Manage Cookies' : 'ملفات تعريف الارتباط' }}
-      </h2>
+
+      <i class="fa-solid fa-xmark text-md text-[#161616] cursor-pointer" (click)="acceptPolicy()"></i>
+
     </div>
 
-    <i class="fa-solid fa-xmark text-md text-[#161616] cursor-pointer" (click)="acceptPolicy()"></i>
 
+    <p class="text-sm text-justify">
+      {{ en == 'en'
+      ? 'This site uses cookies to uniquely identify the user and understand their needs as a user to provide ease of
+      access and a better user experience. By continuing to use this site, you agree to the privacy policy of this site.
+      Additionally, the user can refuse the use of cookies by adjusting browser settings.'
+      : 'يستخدم هذا الموقع ملفات تعريف الارتباط للتعرف على المستخدم بشكل فريد و فهم احتياجاته كمستخدم لتوفير سهولة
+      الوصول
+      و تجربة مستخدم أفضل. من خلال الاستمرار في استخدام هذا الموقع فإنك توافق على' }}
+      <a class="underline text-[var(--dga-green-text-color)]" [routerLink]="['/privacy-policy']">
+        {{ en == 'en' ? 'the privacy policy' : 'سياسة الخصوصية' }}
+      </a>
+      {{ en == 'en'
+      ? 'of this site.'
+      : 'لهذا الموقع. بالإضافة إلى ذلك, يستطيع المستخدم رفض استخدام ملفات تعريف الارتباط عن طريق ضبط إعدادات المتصفح.'
+      }}
+    </p>
+    <button (click)="acceptPolicy()"
+      class="text-[14px] font-bold px-8 py-2 bg-[var(--dga-primary-btn-color)] text-white hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] transition-all duration-300 rounded">
+      {{ en == 'en' ? 'Accept' : 'قبول' }}
+    </button>
   </div>
-
-
-  <p class="text-sm text-justify">
-    {{ en == 'en'
-    ? 'This site uses cookies to uniquely identify the user and understand their needs as a user to provide ease of
-    access and a better user experience. By continuing to use this site, you agree to the privacy policy of this site.
-    Additionally, the user can refuse the use of cookies by adjusting browser settings.'
-    : 'يستخدم هذا الموقع ملفات تعريف الارتباط للتعرف على المستخدم بشكل فريد و فهم احتياجاته كمستخدم لتوفير سهولة الوصول
-    و تجربة مستخدم أفضل. من خلال الاستمرار في استخدام هذا الموقع فإنك توافق على' }}
-    <a class="underline text-[var(--dga-green-text-color)]" [routerLink]="['/privacy-policy']">
-      {{ en == 'en' ? 'the privacy policy' : 'سياسة الخصوصية' }}
-    </a>
-    {{ en == 'en'
-    ? 'of this site.'
-    : 'لهذا الموقع. بالإضافة إلى ذلك, يستطيع المستخدم رفض استخدام ملفات تعريف الارتباط عن طريق ضبط إعدادات المتصفح.' }}
-  </p>
-  <button (click)="acceptPolicy()"
-    class="text-[14px] font-bold px-8 py-2 bg-[var(--dga-primary-btn-color)] text-white hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] transition-all duration-300 rounded">
-    {{ en == 'en' ? 'Accept' : 'قبول' }}
-  </button>
 </div>
