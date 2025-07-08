@@ -96,7 +96,7 @@ export class EventSectionComponent implements OnInit, OnDestroy {
   @ViewChild('swiperRef2') swiper2!: any;
   ngOnInit() {
     if (this.isBrowser) {
-      this.startCountdown();
+      // this.startCountdown();
     }
   }
 
