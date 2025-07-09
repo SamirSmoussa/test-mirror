@@ -6,7 +6,7 @@
     <p>
       {{ en === "ar" ? "تاريخ آخر تحديث:" : "Last update date:" }}
       {{ lastUpdate | date : "dd/MM/yyyy hh:mm" }}
-      {{ en === "ar" ? "بتوقيت السعودية" : "Saudi Arabia time" }}
+      <span *ngIf="lastUpdate">{{ en === "ar" ? "بتوقيت السعودية" : "Saudi Arabia time" }}</span>
     </p>
   </div>
 
@@ -19,7 +19,7 @@
   }
 
   <!-- Page Evaluation Questions Section -->
-  @if (isService === false) { 
+  @if (isService === false || isServiceDetails === true) { 
   
   <hr class="mb-4 border-b-2 border-[var(--dga-green-text-color)]" />
 

@@ -162,6 +162,15 @@ export class ServiceConfigurationService {
   }
 
   /**
+   * Check if the current URL is specifically a service details page (not the service itself)
+   */
+  isServiceDetails(currentUrl: string): boolean {
+    return this.services.some(service => 
+      service.detailsUrl && this.urlMatches(currentUrl, service.detailsUrl)
+    );
+  }
+
+  /**
    * Get service configuration by URL (checks serviceUrl first, then detailsUrl)
    */
   getServiceByUrl(currentUrl: string): ServiceConfig | null {
