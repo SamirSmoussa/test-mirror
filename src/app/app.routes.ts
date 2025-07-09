@@ -494,7 +494,12 @@ export const routes: Routes = [
       ).then((m) => m.WaterIncidentReportAiComponent),
   },
 
-  // Bill Calculator
+  // Bill Calculator with red
+  {
+    path: 'water-bill-calculator',
+    redirectTo: '/services/service-calculator/water-bill-calculator',
+    pathMatch: 'full',
+  },
   {
     path: 'services/service-calculator/water-bill-calculator',
     loadComponent: () =>
