@@ -50,6 +50,7 @@ export class DgaLatestNewsComponent {
   }
 
   ngAfterViewInit(): void {
+    this.getLatestNews();
     // Initialize Swiper instances
     if (this.isBrowser) {
       this.initializeSwipers();
@@ -130,7 +131,6 @@ export class DgaLatestNewsComponent {
   }
 
   ngOnInit() {
-    this.getLatestNews();
   }
 
   getLatestNews() {
