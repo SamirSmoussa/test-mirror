@@ -496,6 +496,11 @@ export const routes: Routes = [
 
   // Bill Calculator
   {
+    path: 'water-bill-calculator',
+    redirectTo: '/services/service-calculator/water-bill-calculator',
+    pathMatch: 'full',
+  },
+  {
     path: 'services/service-calculator/water-bill-calculator',
     loadComponent: () =>
       import(

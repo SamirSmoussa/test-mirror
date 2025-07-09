@@ -43,7 +43,7 @@ export class DgaSlideServicesComponent {
     if (this.isBrowser) {
       this.eService.loadAllServices().subscribe((data: any) => {
         console.log(data);
-        this.serviceData = data.filter((item: any) => item.id == '18' || item.id == '26' || item.id == '23' || item.id == '21' || item.id == '260' || item.id == '2')
+        this.serviceData = data.filter((item: any) => item.id == '18' || item.id == '26' || item.id == '23' || item.id == '21' || item.id == '22' || item.id == '2')
 
       });
     }
