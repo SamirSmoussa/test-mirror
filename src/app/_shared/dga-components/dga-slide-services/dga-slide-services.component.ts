@@ -40,6 +40,7 @@ export class DgaSlideServicesComponent {
   selctedType = 'All';
 
   ngOnInit(): void {
+    // ser
     if (this.isBrowser) {
       this.eService.loadAllServices().subscribe((data: any) => {
         console.log(data);
