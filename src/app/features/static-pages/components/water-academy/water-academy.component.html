@@ -1,0 +1,484 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+  <!-- About Section -->
+  <div id="about-us-decr" data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out" data-aos-once="true">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class="relative flex flex-col-reverse xl:flex-row xl:justify-between gap-16">
+        <!-- Left Column -->
+        <div class="xl:w-[45%]">
+          <div>
+            <h1 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1200" data-aos-easing="ease-out"
+              data-aos-once="true"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ pageName[en] }}
+            </h1>
+
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000"
+                data-aos-easing="ease-out" data-aos-once="true">
+                {{ description[en] }}
+              </p>
+            </app-content>
+
+            <app-dga-button (click)="openLink('https://www.watercademy.com/')" [title]="pageName[en]"
+              [icon]="'fa-solid fa-arrow-up-right-from-square'"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+              data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
+              data-aos-once="true">
+            </app-dga-button>
+          </div>
+
+          <div class="mt-16">
+            <h3 data-aos="fade-in" data-aos-delay="800" data-aos-duration="1000" data-aos-easing="ease-out"
+              data-aos-once="true"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == 'en' ? 'Our Numbers' : 'ارقامنا' }}
+            </h3>
+
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="1000" data-aos-duration="1000"
+                data-aos-easing="ease-out" data-aos-once="true">
+                {{
+                en == 'en'
+                ? 'We are excited about our diverse training content and its ability to counter the challenges of our
+                students.'
+                : 'نحن فخورون بتأثيرنا المتزايد في تمكين المتدربين من خلال محتوى تدريبي غني ومتجدد يعكس طموحاتنا.'
+                }}
+              </p>
+            </app-content>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-6xl mx-auto text-center px-4">
+              <div class="flex flex-col items-center gap-3 sm:gap-4" data-aos="fade-in" data-aos-delay="1200"
+                data-aos-duration="800" data-aos-easing="ease-out" data-aos-once="true">
+                <div class="flex items-center gap-2">
+                  <p class="dga-text-30 text-[var(--dga-green-text-color)]" dir="ltr">100.000+</p>
+                  <p class="dga-text-title-desc">{{ en == 'en' ? 'Trainees' : 'متدرب ومتدربة' }}</p>
+                </div>
+                <h4 class="text-[16px] font-bold leading-snug text-center">
+                  {{ en === 'en' ? 'They had a unique learning experience with us' : 'خاضوا تجربة تعلم فريدة معنا' }}
+                </h4>
+              </div>
+
+              <div class="flex flex-col items-center gap-3 sm:gap-4" data-aos="fade-in" data-aos-delay="1400"
+                data-aos-duration="800" data-aos-easing="ease-out" data-aos-once="true">
+                <div class="flex items-center gap-2">
+                  <p class="dga-text-30 text-[var(--dga-green-text-color)]" dir="ltr">7.000+</p>
+                  <p class="dga-text-title-desc">{{ en == 'en' ? 'Training Program' : 'برنامج تدريبي' }}</p>
+                </div>
+                <h4 class="text-[16px] font-bold leading-snug text-center">
+                  {{ en === 'en' ? 'Carefully designed for our trainees' : 'مصممة بعناية لمتدربينا' }}
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (Image) -->
+        <div class="w-full xl:w-[45%]">
+          <div class="w-full overflow-hidden" data-aos="fade-in" data-aos-delay="300" data-aos-duration="1200"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img loading="lazy" src="../../assets/images/water-academy/WaterAcademy.jpg" [alt]="pageName[en]"
+              class="rounded-xl w-full h-auto xl:h-[650px] object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="w-full overflow-hidden bg-[var(--gray-bg-color)]" data-aos="fade-in" data-aos-duration="1000"
+    data-aos-easing="ease-out" data-aos-once="true">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class="self-stretch" style="position: relative" data-aos="fade-in" data-aos-duration="1200"
+        data-aos-easing="ease-out" data-aos-delay="200" data-aos-once="true">
+        <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
+          id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" autoplay-delay="4000"
+          autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{
+            '600': { slidesPerView: 1, spaceBetween: 0, speed: 500 },
+            '768': { slidesPerView: 1, spaceBetween: 20 },
+            '1025': { slidesPerView: 1, spaceBetween: 20, speed: 2000 }
+          }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
+          <swiper-slide *ngFor="let item of firstSwiper; let i = index"
+            class="aos-init aos-animate mb-16 px-1 py-4 h-auto" data-aos="fade-in" data-aos-duration="1000"
+            data-aos-easing="ease-out" [attr.data-aos-delay]="(i * 150) + 400" data-aos-once="true">
+            <div>
+              <div class="relative flex flex-col xl:flex-row gap-16">
+                <div class="w-full xl:w-[45%]">
+                  <div class="w-full overflow-hidden" data-aos="fade-in" data-aos-delay="200" data-aos-duration="1200"
+                    data-aos-easing="ease-out" data-aos-once="true">
+                    <img loading="lazy" [src]="item.img" [alt]="en == 'en' ? item.title.en : item.title.ar"
+                      class="rounded-xl w-full h-auto xl:h-[450px] object-cover" />
+                  </div>
+                </div>
+                <div class="xl:w-[45%]">
+                  <div>
+                    <h2 data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000" data-aos-easing="ease-out"
+                      data-aos-once="true"
+                      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+                      {{ en == 'en' ? item.title.en : item.title.ar }}
+                    </h2>
+
+                    <app-content>
+                      <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="600"
+                        data-aos-duration="1000" data-aos-easing="ease-out" data-aos-once="true">
+                        {{ en == 'en' ? item.desc.en : item.desc.ar }}
+                      </p>
+                    </app-content>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+        </swiper-container>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full overflow-hidden">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div>
+        <h2 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1000" data-aos-easing="ease-out"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+          {{ en == 'en' ? 'Our Objectives' : 'أهدافنا' }}
+        </h2>
+
+        <app-content>
+          <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000"
+            data-aos-easing="ease-out" data-aos-once="true">
+            {{ en == 'en' ? "At the Water Academy, we are dedicated to creating lasting impact in the water sector by: "
+            : 'في أكاديمية المياه، نسعى لتحقيق الأثر المستدام في قطاع المياه من خلال:'}}
+          </p>
+        </app-content>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div *ngFor="let item of Objectives; let i = index"
+          class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300"
+          data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800" data-aos-easing="ease-out"
+          data-aos-once="true">
+
+          <!-- icon -->
+          <div class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+            <img loading="lazy" [src]="item.icon" class="w-full h-full">
+          </div>
+
+          <div>
+            <div class="text-[16px] inline " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+              <span class="font-bold">{{ en == 'en' ? item.title.en : item.title.ar }} </span>
+              <span class="font-normal">{{ en == 'en' ? item.desc.en : item.desc.ar }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full bg-[var(--gray-bg-color)] pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{ en == 'en' ? 'Our Values' : 'قيمنا' }}
+      </h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-5">
+        <ng-container *ngFor="let value of values; let i = index">
+          <div data-aos="fade-in" data-aos-duration="800" data-aos-easing="ease-out"
+            [attr.data-aos-delay]="(i * 100) + 400" data-aos-once="true"
+            class="flex gap-6 flex-col items-center justify-start w-[90%]">
+            <div
+              class="w-12 h-12 p-3 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+              <img loading="lazy" [src]="value.icon" [alt]="value.en" class="w-full h-full">
+            </div>
+            <h3 class="text-[24px] text-center font-normal text-[var(--dga-green-text-color-darker)]">
+              {{language === "ar" ? value.ar : value.en}}
+            </h3>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full min-h-[600px] max-h-fit overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+      style="background-image: url(../../../../../assets/images/water-academy/waterbg.webp);">
+    </div>
+    <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+    <div class="dga-container py-5 lg:py-10">
+      <div class="relative w-full md:w-1/2 z-20 flex flex-col h-full text-white md:ml-auto">
+        <p data-aos="fade-in" data-aos-delay="200" data-aos-duration="1000" data-aos-easing="ease-out"
+          data-aos-once="true" class="dga-text-30 text-white relative border-s-[6px] ps-4 border-white mb-7">
+          {{ en == 'en' ? 'Our Facilities' : 'كياننا' }}
+        </p>
+
+        <div class="grid grid-cols-3 gap-y-10 gap-x-4 text-white text-center">
+          <div *ngFor="let item of facilities; let i = index" class="flex w-fit flex-col items-center gap-2"
+            data-aos="fade-in" [attr.data-aos-delay]="400 + (i * 100)" data-aos-duration="800"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <!-- الأيقونة -->
+            <div class="w-12 h-12 p-3 flex items-center justify-center rounded-full bg-white/10">
+              <img loading="lazy" [src]="item.icon" [alt]="item.type.en" class="w-full h-full">
+            </div>
+
+            <!-- الرقم -->
+            <p class="text-2xl font-bold">{{ item.value | number }}</p>
+
+            <!-- العنوان -->
+            <p class="text-sm w-24 leading-tight">
+              {{ en == 'en' ? item.type.en : item.type.ar }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full" data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out"
+    data-aos-once="true">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class="relative flex flex-col xl:flex-row gap-16">
+        <div class="w-full xl:w-[45%]">
+          <div class="w-full overflow-hidden" data-aos="fade-in" data-aos-delay="200" data-aos-duration="1200"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img loading="lazy" src="../../assets/images/water-academy/trainingAreas.webp"
+              [alt]="en == 'en' ? 'Training Fields' : 'مجالات التدريب'"
+              class="rounded-xl w-full h-[350px] object-cover" />
+          </div>
+        </div>
+        <div class="xl:w-[45%]">
+          <div>
+            <h2 data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000" data-aos-easing="ease-out"
+              data-aos-once="true"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == 'en' ? 'Training Fields' : 'مجالات التدريب' }}
+            </h2>
+
+            <ul class="space-y-3">
+              <li *ngFor="let item of trainingAreas; let i = index" class="flex items-center gap-2" data-aos="fade-in"
+                [attr.data-aos-delay]="600 + (i * 80)" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-once="true">
+                <span class="w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full"></span>
+                <span>{{ en == 'en' ? item.en : item.ar }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full bg-[#F3FCF6] overflow-hidden">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class="relative flex flex-col-reverse xl:flex-row xl:justify-between gap-16">
+        <div class="xl:w-[45%]">
+          <div>
+            <h2 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1000" data-aos-easing="ease-out"
+              data-aos-once="true"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{en == 'en' ? 'Our Social Responsibility ' : 'مسؤوليتـــنا الاجتماعيــة '}}
+            </h2>
+
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000"
+                data-aos-easing="ease-out" data-aos-once="true">
+                {{en == 'en' ? 'We are committed to enhancing the sustainability of water security and addressing the
+                challenges of water scarcity, to help safeguard current and future generations from risks that threaten
+                their lives and well-being. This is achieved through impactful programs tailored for all segments of
+                society, including: ' : 'نعمــــــل على تعزيــــــز استدامـــــــة الأمــــن المائي، ومواجهــــــة
+                تحديـــــــات نقـــــص الموارد المـــــــائيــــــة للمســـــاهمــــــة في حمـــــايــــة الأجيــــــال
+                حـــــاضرًا ومستقبـــلًا من أي مخـــــــاطر تهـــــدد حيــــــاتهم ووجودهـــــــم، عبر تقديم برامج نوعية
+                لجميع الفئات:'}}
+              </p>
+            </app-content>
+
+            <div>
+              <ul class="space-y-3 mb-6">
+                <li *ngFor="let item of Responsibility; let i = index" class="flex items-center gap-2"
+                  data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 80)" data-aos-duration="600"
+                  data-aos-easing="ease-out" data-aos-once="true">
+                  <span class="w-2 h-2 bg-[var(--dga-green-text-color)] rounded-full"></span>
+                  <span>{{ en == 'en' ? item.en : item.ar }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <app-dga-button
+              (click)="openLink('https://x.com/wa_academy/status/1833805541832888451?s=46&t=zhE0QqXgXOXQWN0gB5-EIw')"
+              [title]="en == 'en' ? 'Explore' : 'للمزيد'" [icon]="'fa-solid fa-arrow-up-right-from-square'"
+              [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+              data-aos="fade-in" data-aos-delay="800" data-aos-duration="800" data-aos-easing="ease-out"
+              data-aos-once="true">
+            </app-dga-button>
+          </div>
+        </div>
+
+        <div class="w-full xl:w-[45%]">
+          <div class="w-full overflow-hidden" data-aos="fade-in" data-aos-delay="300" data-aos-duration="1200"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img loading="lazy" src="../../assets/images/water-academy/Responsibility.webp" [alt]="'Responsibility'"
+              class="rounded-xl w-full h-auto xl:h-[350px] object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-water-academy-partner></app-water-academy-partner>
+
+  <section class="w-full overflow-hidden bg-[var(--gray-bg-color)]" data-aos="fade-in" data-aos-duration="1000"
+    data-aos-easing="ease-out" data-aos-once="true">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <h2 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1000" data-aos-easing="ease-out"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == 'en' ? 'Certifications and Approvals' : 'التراخيص والاعتمادات' }}
+      </h2>
+    </div>
+
+    <div class="dga-container">
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-10">
+        <!-- Column 1 - الجهة -->
+        <div class="flex flex-col">
+          <h3
+            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+            data-aos="fade-in" data-aos-delay="400" data-aos-duration="800" data-aos-easing="ease-out"
+            data-aos-once="true">
+            {{ en == 'en' ? 'Approvals' : 'الجهة' }}
+          </h3>
+          <div class="flex-1 space-y-4">
+            <div *ngFor="let item of Approvals; let i = index"
+              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
+              data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800"
+              data-aos-easing="ease-out" data-aos-once="true">
+              <div class="text-start flex-1 flex items-center justify-center">
+                <img [src]="item" alt="approvals" class="max-h-16 max-w-full object-contain">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 - ترخيص/اعتماد مقدم خدمات -->
+        <div class="flex flex-col">
+          <h3
+            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+            data-aos="fade-in" data-aos-delay="500" data-aos-duration="800" data-aos-easing="ease-out"
+            data-aos-once="true">
+            {{ en == 'en' ? 'Service Provider Licensing / Accreditation' : 'ترخيص/اعتماد مقدم خدمات' }}
+          </h3>
+          <div class="flex-1 space-y-4">
+            <div *ngFor="let item of Licensing; let i = index"
+              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
+              data-aos="fade-in" [attr.data-aos-delay]="700 + (i * 100)" data-aos-duration="800"
+              data-aos-easing="ease-out" data-aos-once="true">
+              <div class="text-start flex-1">
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  {{ en == 'en' ? item.en : item.ar }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3 - اعتماد مؤسسي -->
+        <div class="flex flex-col">
+          <h3
+            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+            data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
+            data-aos-once="true">
+            {{ en == 'en' ? 'Institutional Accreditation' : 'اعتماد مؤسسي' }}
+          </h3>
+          <div class="flex-1 space-y-4">
+            <div *ngFor="let item of InstitutionalAccreditation; let i = index"
+              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
+              data-aos="fade-in" [attr.data-aos-delay]="800 + (i * 100)" data-aos-duration="800"
+              data-aos-easing="ease-out" data-aos-once="true">
+              <div class="text-start flex-1">
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  {{ en == 'en' ? item.en : item.ar }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4 - اعتماد برامجي -->
+        <div class="flex flex-col">
+          <h3
+            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+            data-aos="fade-in" data-aos-delay="700" data-aos-duration="800" data-aos-easing="ease-out"
+            data-aos-once="true">
+            {{ en == 'en' ? 'Programmatic Accreditation' : 'اعتماد برامجي' }}
+          </h3>
+          <div class="flex-1 space-y-4">
+            <div *ngFor="let item of ProgrammaticAccreditation; let i = index"
+              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
+              data-aos="fade-in" [attr.data-aos-delay]="900 + (i * 100)" data-aos-duration="800"
+              data-aos-easing="ease-out" data-aos-once="true">
+              <div class="text-start flex-1">
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  {{ en == 'en' ? item.en : item.ar }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative w-full overflow-hidden">
+    <div class="dga-container py-5 lg:py-10">
+      <div
+        class="w-full p-3 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300"
+        data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true">
+
+        <!-- icon -->
+        <div class="w-12 p-3 mb-6 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+          <img class="w-full h-full" src="../../assets/images/dga-icons/telephone.svg" alt=" icon">
+        </div>
+
+        <!-- content -->
+        <div class="text-[var(--dga-black-text-color)]" [ngClass]="language === 'ar' ? 'text-justify' : ''">
+          <h4 class="text-md font-bold"> {{ communicationChannels[language] }}</h4>
+        </div>
+
+        <!-- desc -->
+        <div>
+          <p class="text-sm" [ngClass]="language === 'ar' ? 'text-justify' : ''">
+            {{ contactMsg[language] }}
+          </p>
+        </div>
+
+        <div class="w-full flex flex-wrap gap-y-4 gap-x-10 text-[var(--dga-green-text-color)]">
+          <div class="flex gap-2 items-center" data-aos="fade-in" data-aos-delay="400" data-aos-duration="600"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img src="../../assets/images/dga-icons/globe-02.svg" alt="mail" srcset="" />
+            <span (click)="openLink('https://www.watercademy.com/')"
+              class="font-normal text-base link-DGA hover:cursor-pointer ">{{
+              "www.watercademy.com"
+              }}</span>
+          </div>
+          <div class="flex gap-2 items-center" data-aos="fade-in" data-aos-delay="500" data-aos-duration="600"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img src="../../assets/images/dga-icons/mail.svg" alt="mail" srcset="" />
+            <a href="mailto:wa@watercademy.com" class="font-normal text-base link-DGA hover:cursor-pointer">{{
+              "wa@watercademy.com"
+              }}</a>
+          </div>
+          <div class="flex gap-2 items-center" data-aos="fade-in" data-aos-delay="600" data-aos-duration="600"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img src="../../assets/images/dga-icons/phone.svg" alt="phone" srcset="" />
+            <a href="tel:0114631111" class="font-normal text-base link-DGA hover:cursor-pointer">0114631111</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</app-dga-page-container>
