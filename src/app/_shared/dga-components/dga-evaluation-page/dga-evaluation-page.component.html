@@ -19,8 +19,7 @@
   }
 
   <!-- Page Evaluation Questions Section -->
-  <!-- now this section appears in content pages and services pages -->
-  @if (isService === false || isService === true) { <!-- removing the flage will cause an issue (race condition) -->
+  @if (isService === false) { 
   
   <hr class="mb-4 border-b-2 border-[var(--dga-green-text-color)]" />
 
