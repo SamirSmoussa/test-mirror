@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { RatingEventService } from '../../_services/rating-event.service';
 
 @Component({
-  selector: 'app-rating-dga',
+  selector: 'app-dga-rating',
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
@@ -113,7 +114,7 @@ import { environment } from '../../../../environments/environment';
     </div>
   `,
 })
-export class RatingDgaComponent implements OnInit {
+export class DgaRatingComponent implements OnInit {
   en = $localize`:@@en:en`;
   private apiUrl = environment.apiUrl;
 
@@ -131,7 +132,8 @@ export class RatingDgaComponent implements OnInit {
   submitError: string = '';
   submitSuccess: boolean = false;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, 
+    private ratingEventService: RatingEventService) { }
 
   ngOnInit() {
     this.fullUrl = window.location.href;
@@ -176,6 +178,10 @@ export class RatingDgaComponent implements OnInit {
           console.log('Rating submitted successfully:', response);
           this.submitSuccess = true;
           this.submitError = '';
+
+          // notification
+          this.ratingEventService.notifyRatingUpdate(this.fullUrl);
+
           // You might want to reset the form or close the component here
         },
         (error: HttpErrorResponse) => {

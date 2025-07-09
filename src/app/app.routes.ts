@@ -494,7 +494,12 @@ export const routes: Routes = [
       ).then((m) => m.WaterIncidentReportAiComponent),
   },
 
-  // Bill Calculator
+  // Bill Calculator with red
+  {
+    path: 'water-bill-calculator',
+    redirectTo: '/services/service-calculator/water-bill-calculator',
+    pathMatch: 'full',
+  },
   {
     path: 'services/service-calculator/water-bill-calculator',
     loadComponent: () =>
@@ -686,6 +691,14 @@ export const routes: Routes = [
       import(
         './features/community-participation/components/community-participation/community-participation.component'
       ).then((m) => m.CommunityParticipationComponent),
+  },
+
+  {
+    path: 'water-academy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/water-academy/water-academy.component'
+      ).then((m) => m.WaterAcademyComponent),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },

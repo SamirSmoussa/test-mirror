@@ -23,6 +23,8 @@ import { PageVisitCounterComponent } from '../../components/page-visit-counter/p
 import { Router, NavigationEnd } from '@angular/router';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { DgaServiceRatingComponent } from '../dga-service-rating/dga-service-rating.component';
+import { ServiceConfigurationService } from '../../_services/service-configuration.service';
 
 @Component({
   selector: 'app-dga-evaluation-page',
@@ -37,6 +39,7 @@ import { Subject } from 'rxjs';
     DgaButtonComponent,
     StarRatingComponent,
     PageVisitCounterComponent,
+    DgaServiceRatingComponent
   ],
 })
 export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
@@ -54,7 +57,10 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   // URL and routing
   url: string = '';
   isService!: boolean;
+  isServiceDetails!: boolean;
+  // isServiceWithRating!: boolean;
   fullUrl: string = '';
+  serviceFullUrl: string = '';
 
   // Evaluation data
   evaluationPage: EvaluationPage | undefined;
@@ -63,6 +69,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   showReasons: any[] = [];
   selectedReasons: any[] = [];
   answer: boolean = false;
+  comment: string = '';
+  selectedGender: string = '';
 
   // UI state
   showSuccessMessage: boolean = false;
@@ -78,6 +86,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   constructor(
     private readonly evaluationPageService: EvaluationPageService,
     private readonly ipAddressService: IpAddressService,
+    private readonly serviceConfig: ServiceConfigurationService,
     private readonly router: Router,
     @Inject(PLATFORM_ID) private platformId: Object,
     @Optional() @Inject('ORIGIN_URL') private originUrl: any
@@ -89,12 +98,11 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (this.isBrowser) {
-      this.updateUrlState();
-      this.getUserIp();
+  }
 
-      console.log('xxxx environment.production', environment.production);
-      console.log('xxxx environment.staging', environment.staging );
+  ngAfterViewInit(){
+      if (this.isBrowser) {
+      this.updateUrlState();
 
       if (environment.production || environment.staging) {
         this.getReasons();
@@ -126,15 +134,46 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
 
   private updateUrlState(): void {
     this.url = this.router.url;
-    this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') || this.url.includes('/request-visit') || this.url.includes('/communication-channels');
 
+    // this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') 
+    // || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
+    // || this.url.includes('/request-service/request-non-networked-water-license');
+
+    this.isServiceDetails = this.serviceConfig.isServiceDetails(this.url);
+    this.isService = this.serviceConfig.isServicePageWithRating(this.url);
+    const ratingPath = this.serviceConfig.getRatingUrl(this.url);
+  
+    // console.log("yyyyyy router.url: " + this.url);
+    // console.log("yyyyyy ratingPath: " + ratingPath);
+  
+    if (ratingPath) {
+      // Use window.location.pathname to get the FULL path with language
+      const fullPath = this.isBrowser ? window.location.pathname : this.url;
+      const languagePrefix = this.extractLanguagePrefix(fullPath);
+      const fullRatingPath = languagePrefix + ratingPath;
+      
+      // console.log("yyyyyy fullPath: " + fullPath);
+      // console.log("yyyyyy xxxxxx languagePrefix: " + languagePrefix);
+      // console.log("yyyyyy fullRatingPath: " + fullRatingPath);
+  
+      this.serviceFullUrl = this.isBrowser ? 
+        window.location.origin + fullRatingPath : 
+        (this.originUrl ? new URL(this.originUrl).origin + fullRatingPath : fullRatingPath);
+    } 
+  
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
     } else if (this.isServer && this.originUrl) {
       this.fullUrl = this.originUrl;
     }
+  
+    // console.log("yyyyyy serviceFullUrl: " + this.serviceFullUrl);
+    // console.log("yyyyyy fullUrl: " + this.fullUrl);
+  }
 
-    console.log("test" + this.isService);
+  private extractLanguagePrefix(url: string): string {
+    const match = url?.match(/^\/(ar|en)\//);
+    return match ? `/${match[1]}` : '';
   }
 
   private resetComponentState(): void {
@@ -143,26 +182,41 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.showHavePreviouslyProvidedFeedbackMsg = false;
     this.selectedReasons = [];
     this.answer = false;
+    this.comment = '';
+    this.selectedGender = '';
   }
 
-  getUserIp() {
-    this.ipAddressService.getUserIp().subscribe({
-      next: (response) => {
-        this.userIpAddress = response.ip;
-      },
-      error: (error) => {
-        this.userIpAddress = '';
-      },
+  getUserIp(): Promise<void> {
+    return new Promise((resolve) => {
+      this.ipAddressService.getUserIp().subscribe({
+        next: (response) => {
+          this.userIpAddress = response.ip;
+          resolve();
+        },
+        error: (error) => {
+          this.userIpAddress = '';
+          resolve(); // Still resolve to continue submission
+        },
+      });
     });
   }
+
+  // getUserIp() {
+  //   this.ipAddressService.getUserIp().subscribe({
+  //     next: (response) => {
+  //       this.userIpAddress = response.ip;
+  //     },
+  //     error: (error) => {
+  //       this.userIpAddress = '';
+  //     },
+  //   });
+  // }
 
   getReasons() {
     if (environment.production || environment.staging) {
       this.evaluationPageService.getReasons().subscribe({
         next: (response) => {
           this.reasons = response;
-          console.log('xxxx reasons', this.reasons );
-
         },
         error: (error) => { },
       });
@@ -175,25 +229,30 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.answer = answer;
   }
 
-  submit(): void { // todo ro
-    this.evaluationPage = {
-      answer: this.answer,
-      fullUrl: this.fullUrl,
-      ipAddress: this.userIpAddress,
-      ReasonIds: this.selectedReasons
-    };
-
-    this.evaluationPageService.add(this.evaluationPage).subscribe({
-      next: () => {
-        this.showSubQuestions = false;
-        this.showSuccessMessage = true;
-        this.getEvaluationCounts();
-      },
-      error: (res) => {
-        this.showSubQuestions = false;
-        this.showHavePreviouslyProvidedFeedbackMsg = true;
-      },
-      complete: () => { },
+  submit(): void {
+    // get IP only when submitting
+    this.getUserIp().then(() => {
+      this.evaluationPage = {
+        answer: this.answer,
+        fullUrl: this.fullUrl,
+        ipAddress: this.userIpAddress,
+        ReasonIds: this.selectedReasons,
+        comment: this.comment,
+        gender: this.selectedGender,
+      };
+  
+      this.evaluationPageService.add(this.evaluationPage).subscribe({
+        next: () => {
+          this.showSubQuestions = false;
+          this.showSuccessMessage = true;
+          this.getEvaluationCounts();
+        },
+        error: (res) => {
+          this.showSubQuestions = false;
+          this.showHavePreviouslyProvidedFeedbackMsg = true;
+        },
+        complete: () => { },
+      });
     });
   }
 
@@ -207,6 +266,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     }
   }
 
+  // This is page evaluation
   getEvaluationCounts(): void {
     if (environment.production || environment.staging) {
       this.evaluationPageService.getEvaluationCounts(this.fullUrl).subscribe({
@@ -214,7 +274,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
           this.totalEvaluations = res.totalEvaluations;
           this.yesCount = res.yesCount;
           this.lastUpdate = res.latestPageUpdate;
-          this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
+          // this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
         },
         error: () => { },
         complete: () => { },
@@ -222,10 +282,15 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  getScaledYesCount(total: number, yes: number): number {
-    if (total === 0) return 0; // Avoid division by zero
-    return Math.round((yes / total) * 5 * 10) / 10;
+  getYesPercentage(): number {
+    if (this.totalEvaluations === 0) return 0;
+    return Math.round((this.yesCount / this.totalEvaluations) * 100);
   }
+
+  // getScaledYesCount(total: number, yes: number): number {
+  //   if (total === 0) return 0; // Avoid division by zero
+  //   return Math.round((yes / total) * 5 * 10) / 10;
+  // }
 
   reset(): void {
     if (this.isBrowser) {
@@ -233,12 +298,16 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
     if (this.isServer) {
       this.fullUrl = this.originUrl;
       this.showHavePreviouslyProvidedFeedbackMsg = false;
       this.showSubQuestions = false;
       this.showSuccessMessage = false;
+      this.comment = '';
+      this.selectedGender = '';
     }
   }
 }

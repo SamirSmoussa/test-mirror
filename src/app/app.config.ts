@@ -19,11 +19,11 @@ import { GALLERY_CONFIG, GalleryConfig } from 'ng-gallery';
 
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 // import { jwtInterceptor } from './_shared/_interceptors/jwt.interceptor';
-import {
-  RECAPTCHA_V3_SITE_KEY,
-  RecaptchaLoaderService,
-  ReCaptchaV3Service,
-} from 'ng-recaptcha-2';
+// import {
+//   RECAPTCHA_V3_SITE_KEY,
+//   RecaptchaLoaderService,
+//   ReCaptchaV3Service,
+// } from 'ng-recaptcha-2';
 import { environment } from '../environments/environment';
 import * as echarts from 'echarts/core';
 import { GaugeChart } from 'echarts/charts';
@@ -45,12 +45,13 @@ export const appConfig: ApplicationConfig = {
         imageSize: 'cover',
       } as GalleryConfig,
     },
-    {
-      provide: RECAPTCHA_V3_SITE_KEY,
-      useValue: environment.recaptchaSiteKey,
-    },
-    ReCaptchaV3Service,
-    RecaptchaLoaderService,
+    //Will be enabled if required (Recaptcha)
+    // {
+    //   provide: RECAPTCHA_V3_SITE_KEY,
+    //   useValue: environment.recaptchaSiteKey,
+    // },
+    // ReCaptchaV3Service,
+    // RecaptchaLoaderService,
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideClientHydration(withNoHttpTransferCache()),
     provideHttpClient(
@@ -70,6 +71,7 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
       withEnabledBlockingInitialNavigation()
     ),
+    //This can be moved to component level (But may need to adjust on how it is preloaded before calling the actual component )
     provideEchartsCore({
       echarts,
       // Add this to handle SSR
