@@ -1,0 +1,33 @@
+<section id="swiper-partner" class="w-full overflow-hidden" data-aos="fade-up" data-aos-duration="800"
+  data-aos-easing="ease-out">
+  <div class="dga-container py-5 lg:py-10 relative">
+    <h1 data-aos="fade-in" data-aos-delay="100"
+      class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+      {{ en == 'en' ? 'Our Partners' : 'شركاؤنا' }}
+    </h1>
+    <div class="self-stretch" style="position: relative" data-aos="fade-up" data-aos-duration="800"
+      data-aos-easing="ease-out" data-aos-delay="400">
+      <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
+        id="swiper-partner" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" autoplay-delay="4000"
+        autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{
+        '600': { slidesPerView: 1, spaceBetween: 0, speed: 500 },
+        '768': { slidesPerView: 1, spaceBetween: 20 },
+        '1025': { slidesPerView: 1, spaceBetween: 20, speed: 2000 }
+      }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
+        <swiper-slide *ngFor="let items of partner; let i = index" class="aos-init aos-animate mb-16 px-1 py-4 h-auto"
+          [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+          [attr.data-aos-delay]="(i * 100) + 500">
+          <div
+            class="grid justify-center grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+            <div *ngFor="let item of items; let i = index"
+              class="w-full max-w-[280px] mx-auto aspect-[2/1] bg-white rounded-2xl border-2  border-[var(--dga-border-color)] shadow-md  hover:shadow-lg transition-shadow duration-300 flex items-center justify-center p-3 sm:p-4">
+              <img [src]="item" alt="partner" class="w-full h-full object-contain">
+            </div>
+          </div>
+
+
+        </swiper-slide>
+      </swiper-container>
+    </div>
+  </div>
+</section>

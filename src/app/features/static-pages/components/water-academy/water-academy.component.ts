@@ -7,15 +7,15 @@ import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.inter
 import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
-import { ICard } from '../../../../_shared/components/cards-slider/ICard.interface';
 import { register } from 'swiper/element/bundle';
+import { WaterAcademyPartnerComponent } from './components/water-academy-partner/water-academy-partner.component';
 
 register();
 
 @Component({
   selector: 'app-water-academy',
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaButtonComponent],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaButtonComponent, WaterAcademyPartnerComponent],
   templateUrl: './water-academy.component.html',
   styleUrl: './water-academy.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -23,6 +23,7 @@ register();
 })
 export class WaterAcademyComponent {
   @ViewChild('swiperRef') swiper!: any;
+  @ViewChild('swiperRef2') swiper2!: any;
 
   language: string = $localize`:@@en:en`;
   isBrowser: boolean;
@@ -46,6 +47,7 @@ export class WaterAcademyComponent {
     en: 'Water Academy, Saudi Water Authority, training, capacity building, innovation, water sector, sustainable development, international standards, professional workforce, knowledge empowerment, technical training, future of water',
     ar: 'أكاديمية المياه، الهيئة السعودية للمياه، تدريب، بناء القدرات، ابتكار، قطاع المياه، تنمية مستدامة، معايير دولية، قوة عاملة مهنية، تمكين معرفي، تدريب تقني، مستقبل المياه',
   };
+  private observer?: IntersectionObserver;
 
   swiperId: number = 1;
   totalSlides: number = 0;
@@ -371,10 +373,106 @@ export class WaterAcademyComponent {
   ];
 
 
+  InstitutionalAccreditation = [
+    {
+      ar: 'شهادة المواصفة الدولية ISO 21001 لمؤسسات التدريب',
+      en: 'ISO 21001 Certification for Educational and Training Organizations'
+    },
+    {
+      ar: 'اعتماد من هيئة الاعتماد الدولي للتعليم والتدريب المستمر IACET ',
+      en: 'Accreditation from the International Association for Continuing Education and Training (IACET) '
+    },
+    {
+      ar: 'اعتماد من هيئة تقويم التعليم والتدريب – مركز مسار',
+      en: 'Accreditation from the Education & Training Evaluation Commission – Masar Center '
+    }
+  ]
+
+  Licensing = [
+    {
+      ar: 'الأمانة العامة لمجلس التعاون الخليجي ',
+      en: 'The General Secretariat of the Gulf Cooperation Council (GCC) '
+    },
+    {
+      ar: 'المؤسسة العامة للتدريب التقني والمهني TVTC',
+      en: 'Technical and Vocational Training Corporation (TVTC) '
+    },
+    {
+      ar: 'المركز الوطني للرقابة على الالتزام البيئي',
+      en: 'اNational Center for Environmental Compliance (NCEC) '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات للاختبارات الهندسية والفنية والتشغيلية من PROMETRIC ',
+      en: 'Service Provider Accreditation for Engineering, Technical, and Operational Testing by PROMETRIC '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات الاختبارات للقوى العاملة لدى مقاولي سوق العمل من شركة تكامل للخدمات التجارية التابعة لوزارة الموارد البشرية والاجتماعية ',
+      en: 'Service Provider Accreditation for Workforce Testing for Labor Market Contractors by Takamol Holding, a Subsidiary of the Ministry of Human Resources and Social Development '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات الاختبارات من الشركة العربية للامتحانات الإلكترونية PROEXAM ',
+      en: 'Accredited Testing Service Provider by the Arab Company for Electronic Exams (PROEXAM) '
+    },
+    {
+      ar: 'اعتماد مقدم الخدمات التدريبية والاختبارات للقوى العاملة لدى مقاولي الشركة السعودية للكهرباء – SEC  ',
+      en: 'Accredited Training and Testing Service Provider for Workforce Contractors of the Saudi Electricity Company (SEC) '
+    },
+    {
+      ar: 'رخصة المركز الوطني للتعليم الالكتروني  ',
+      en: 'License from the National eLearning Center (NeLC) '
+    }
+  ]
+
+  ProgrammaticAccreditation = [
+    {
+      ar: 'مدينة الملك عبد الله للطاقة الذرية والمتجددة K.A. CARE ',
+      en: 'King Abdullah City for Atomic and Renewable Energy (K.A. CARE) '
+    },
+    {
+      ar: 'اعتماد دولي من City &Guilds للتدريب على أنظمة التناضح العكسي',
+      en: 'International Accreditation from City & Guilds for Training on Reverse Osmosis Systems '
+    },
+    {
+      ar: 'اعتماد دولي من ABB للتدريب على أنظمة التحكم التوزيعي  ',
+      en: 'International Accreditation from ABB for Training on Distributed Control Systems (DCS) '
+    },
+    {
+      ar: 'اعتماد من المعهد القانوني لإدارة البيئة والمياه CIWEM ',
+      en: 'Accreditation from the Chartered Institution of Water and Environmental Management (CIWEM), the leading royal professional body dedicated to the sustainable management of the environment worldwide '
+    },
+    {
+      ar: 'اعتماد من المركز السعودي لكفاءة الطاقة – كفاءة ',
+      en: 'Accreditation from the Saudi Energy Efficiency Center (SEEC)'
+    },
+
+  ]
+
+  Approvals = [
+    "../../../../../assets/images/water-academy/approve-1.svg",
+    "../../../../../assets/images/water-academy/approve-2.svg",
+    "../../../../../assets/images/water-academy/approve-3.svg",
+    "../../../../../assets/images/water-academy/approve-4.svg",
+    "../../../../../assets/images/water-academy/approve-5.svg",
+    "../../../../../assets/images/water-academy/approve-6.svg",
+    "../../../../../assets/images/water-academy/approve-7.svg",
+    "../../../../../assets/images/water-academy/approve-8.svg",
+
+  ]
+
+
+  communicationChannels: ILocalizedItem = {
+    en: 'Communication channels',
+    ar: 'قنـوات التواصـل',
+  };
+  contactMsg: ILocalizedItem = {
+    en: 'You can contact the Water Academy through the following channels:',
+    ar: 'يمكنك التواصل مع أكاديمية المياه عبر الوسائل التالية:',
+  };
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private metaService: MetaTagsService, private elRef: ElementRef,
-
+    private metaService: MetaTagsService,
+    private elRef: ElementRef,
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -389,63 +487,62 @@ export class WaterAcademyComponent {
   }
 
   ngAfterViewInit(): void {
-    // Initialize Swiper instances
-    this.initializeSwipers();
+    if (!this.isBrowser) return;
 
-    // Select the section to observe
-    const section = document.querySelector('#swiper-section');
+    // Use setTimeout to ensure DOM is fully rendered
+    setTimeout(() => {
+      this.initializeSwipers();
+      this.setupIntersectionObserver();
+    }, 100);
+  }
 
-    // Create an IntersectionObserver to detect when the section is in view
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Section is in view, start Swiper autoplay
-            this.startSwiperAutoplay();
-          } else {
-            // Section is out of view, stop Swiper autoplay
-            this.stopSwiperAutoplay();
-          }
-        });
-      },
-      {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
-      }
-    );
-
-    // Observe the Swiper section
-    if (section) {
-      observer.observe(section);
+  ngOnDestroy(): void {
+    this.stopSwiperAutoplay();
+    if (this.observer) {
+      this.observer.disconnect();
     }
   }
 
   // Function to initialize Swiper instances
   initializeSwipers(): void {
-    this.swiper?.nativeElement?.initialize();
+    this.initializeSingleSwiper(this.swiper, 'swiper');
+    this.initializeSingleSwiper(this.swiper2, 'swiper2');
   }
 
-  // Function to start Swiper autoplay
-  startSwiperAutoplay(): void {
-    if (this.swiper?.nativeElement?.passedParams?.autoplay) {
-      this.swiper.nativeElement.passedParams.autoplay.enabled = true;
-      this.swiper.nativeElement.swiper.autoplay.start(); // Start autoplay
+  // Helper function to initialize individual swiper
+  initializeSingleSwiper(swiperRef: any, swiperName: string): void {
+    try {
+      if (swiperRef?.nativeElement) {
+        // Check if swiper is already initialized
+        if (!swiperRef.nativeElement.swiper) {
+          // Initialize if not already initialized
+          if (typeof swiperRef.nativeElement.initialize === 'function') {
+            swiperRef.nativeElement.initialize();
+          }
+        }
+      }
+    } catch (error) {
+      console.warn(`${swiperName} initialization error:`, error);
+      // Fallback: try to initialize after a short delay
+      setTimeout(() => {
+        try {
+          if (swiperRef?.nativeElement?.initialize) {
+            swiperRef.nativeElement.initialize();
+          }
+        } catch (retryError) {
+          console.warn(`${swiperName} retry initialization failed:`, retryError);
+        }
+      }, 500);
     }
   }
 
-  // Function to stop Swiper autoplay
-  stopSwiperAutoplay(): void {
-    if (this.swiper?.nativeElement?.passedParams?.autoplay) {
-      this.swiper.nativeElement.passedParams.autoplay.enabled = false;
-      this.swiper.nativeElement.swiper.autoplay.stop(); // Stop autoplay
-    }
-  }
-  OnDestroy(): void {
-    // Stop Swiper autoplay
-    this.stopSwiperAutoplay();
-
-    // Disconnect the IntersectionObserver
+  // Setup intersection observer
+  setupIntersectionObserver(): void {
     const section = document.querySelector('#swiper-section');
-    const observer = new IntersectionObserver(
+
+    if (!section) return;
+
+    this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -459,16 +556,73 @@ export class WaterAcademyComponent {
         threshold: 0.5 // Start autoplay when 50% of the section is visible
       }
     );
-    if (section) {
-      observer.disconnect();
+
+    this.observer.observe(section);
+  }
+
+  // Function to start Swiper autoplay
+  startSwiperAutoplay(): void {
+    this.startSingleSwiperAutoplay(this.swiper, 'swiper');
+    this.startSingleSwiperAutoplay(this.swiper2, 'swiper2');
+  }
+
+  // Helper function to start individual swiper autoplay
+  startSingleSwiperAutoplay(swiperRef: any, swiperName: string): void {
+    try {
+      if (swiperRef?.nativeElement?.swiper) {
+        const swiperInstance = swiperRef.nativeElement.swiper;
+
+        // Enable autoplay if it exists
+        if (swiperInstance.autoplay) {
+          swiperInstance.autoplay.start();
+        }
+
+        // Alternative method if the above doesn't work
+        if (swiperInstance.params?.autoplay) {
+          swiperInstance.params.autoplay.enabled = true;
+          if (swiperInstance.autoplay?.start) {
+            swiperInstance.autoplay.start();
+          }
+        }
+      }
+    } catch (error) {
+      console.warn(`Error starting ${swiperName} autoplay:`, error);
     }
   }
 
+  // Function to stop Swiper autoplay
+  stopSwiperAutoplay(): void {
+    this.stopSingleSwiperAutoplay(this.swiper, 'swiper');
+    this.stopSingleSwiperAutoplay(this.swiper2, 'swiper2');
+  }
+
+  // Helper function to stop individual swiper autoplay
+  stopSingleSwiperAutoplay(swiperRef: any, swiperName: string): void {
+    try {
+      if (swiperRef?.nativeElement?.swiper) {
+        const swiperInstance = swiperRef.nativeElement.swiper;
+
+        // Stop autoplay if it exists
+        if (swiperInstance.autoplay) {
+          swiperInstance.autoplay.stop();
+        }
+
+        // Alternative method if the above doesn't work
+        if (swiperInstance.params?.autoplay) {
+          swiperInstance.params.autoplay.enabled = false;
+          if (swiperInstance.autoplay?.stop) {
+            swiperInstance.autoplay.stop();
+          }
+        }
+      }
+    } catch (error) {
+      console.warn(`Error stopping ${swiperName} autoplay:`, error);
+    }
+  }
 
   openLink(link: string) {
     if (this.isBrowser) {
       window.open(link, '_blank');
     }
   }
-
 }
