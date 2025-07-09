@@ -47,8 +47,36 @@ export class DgaSlideServicesComponent {
 
     if (this.isBrowser) {
       this.eService.loadAllServices().subscribe((data: any) => {
-        // console.log(data);
-        this.serviceData = data.filter((item: any) => item.id == '18' || item.id == '26' || item.id == '23' || item.id == '21' || item.id == '22' || item.id == '2')
+        console.log(data);
+        this.serviceData = data.filter((service: any) => service.beneficiaries == 'Individual');
+
+        this.serviceData.sort((a, b) => {
+          // Check if service has beneficiaries array
+          const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
+          const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+
+          // Check if service is AI
+          const isAiA = a.isAi === true;
+          const isAiB = b.isAi === true;
+
+          // Primary sort: AI services first
+          if (isAiA && !isAiB) {
+            return -1; // a comes before b
+          } else if (!isAiA && isAiB) {
+            return 1;  // b comes before a
+          }
+
+          // Secondary sort: Individual services first (within same AI category)
+          if (hasIndividualA && !hasIndividualB) {
+            return -1; // a comes before b
+          } else if (!hasIndividualA && hasIndividualB) {
+            return 1;  // b comes before a
+          }
+
+          // If both conditions are equal, maintain original order
+          return 0;
+        });
+
       });
       // Initialize Swiper instances
 

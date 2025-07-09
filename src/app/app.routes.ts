@@ -692,6 +692,14 @@ export const routes: Routes = [
         './features/community-participation/components/community-participation/community-participation.component'
       ).then((m) => m.CommunityParticipationComponent),
   },
+
+  {
+    path: 'water-academy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/water-academy/water-academy.component'
+      ).then((m) => m.WaterAcademyComponent),
+  },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 
