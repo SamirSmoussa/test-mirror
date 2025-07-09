@@ -95,9 +95,9 @@
         <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
           id="swiper-section" pagination-clickable="true" [autoplay]="{ pauseOnMouseEnter: true }" autoplay-delay="4000"
           autoplay-disable-on-interaction="false" navigation="false" [breakpoints]="{
-            '600': { slidesPerView: 1, spaceBetween: 0, speed: 500 },
+            '600': { slidesPerView: 1, spaceBetween: 0, speed: 4000 },
             '768': { slidesPerView: 1, spaceBetween: 20 },
-            '1025': { slidesPerView: 1, spaceBetween: 20, speed: 2000 }
+            '1025': { slidesPerView: 1, spaceBetween: 20, speed: 4000 }
           }" [autoplay]="{ pauseOnMouseEnter: true, pauseOnTouch: true }" [allowTouchMove]="true">
           <swiper-slide *ngFor="let item of firstSwiper; let i = index"
             class="aos-init aos-animate mb-16 px-1 py-4 h-auto" data-aos="fade-in" data-aos-duration="1000"
