@@ -57,6 +57,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   // URL and routing
   url: string = '';
   isService!: boolean;
+  isServiceDetails!: boolean;
+  // isServiceWithRating!: boolean;
   fullUrl: string = '';
   serviceFullUrl: string = '';
 
@@ -137,6 +139,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     // || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
     // || this.url.includes('/request-service/request-non-networked-water-license');
 
+    this.isServiceDetails = this.serviceConfig.isServiceDetails(this.url);
     this.isService = this.serviceConfig.isServicePageWithRating(this.url);
     const ratingPath = this.serviceConfig.getRatingUrl(this.url);
   
