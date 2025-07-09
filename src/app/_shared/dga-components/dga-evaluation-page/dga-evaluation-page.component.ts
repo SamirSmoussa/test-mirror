@@ -96,7 +96,10 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (this.isBrowser) {
+  }
+
+  ngAfterViewInit(){
+      if (this.isBrowser) {
       this.updateUrlState();
 
       if (environment.production || environment.staging) {
