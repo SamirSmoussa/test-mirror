@@ -11,7 +11,8 @@ import {
   OnInit,
   OnChanges,
   SimpleChanges,
-  AfterViewInit
+  AfterViewInit,
+  TemplateRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -34,22 +35,21 @@ import {
         [for]="label"
         class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
       >
-      <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
+        <span *ngIf="isRequired" class="text-[#b52218] pe-1">*</span>
 
         {{ label }}
-
       </label>
       <div
-      [attr.tabindex]="disabled || !options?.length ? -1 : 0"
-      #dropdownTrigger
-      (click)="!disabled && options?.length && toggleDropdown()"
-      (keydown)="onKeyDown($event)"
+        [attr.tabindex]="disabled || !options?.length ? -1 : 0"
+        #dropdownTrigger
+        (click)="!disabled && options?.length && toggleDropdown()"
+        (keydown)="onKeyDown($event)"
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
           'text-gray-400': !selectedOption,
           'text-[#161616]': selectedOption,
-           'bg-gray-50': disabled || !options?.length,
+          'bg-gray-50': disabled || !options?.length,
           'cursor-not-allowed': disabled || !options?.length,
           'cursor-pointer': !disabled && options?.length
         }"
@@ -89,40 +89,64 @@ import {
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
           <ng-container *ngIf="filteredOptions.length > 0; else noData">
-          <li
-            *ngFor="let option of filteredOptions; let i = index"
-            (click)="!option.disabled && handleOptionClick(option)"
-            (mouseover)="!option.disabled && (highlightedIndex = i)"
-            (mouseout)="!option.disabled && (highlightedIndex = -1)"
-            class="p-2"
-            [ngClass]="{
-              'cursor-pointer hover:bg-gray-100': !option.disabled,
-              'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
-              'font-semibold': option.value === selectedOption?.value && !option.disabled,
-              'bg-gray-100': i === highlightedIndex && !option.disabled && option.value !== selectedOption?.value
-            }"
-          >
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-4">
-                <span>{{ option.label }}</span>
-                <!-- Optional: Add disabled indicator -->
-                <span *ngIf="option.disabled" class="text-xs text-red-600">
-                  ( {{ option.disabledMsg }} )
-                </span>
+            <li
+              *ngFor="let option of filteredOptions; let i = index"
+              (click)="!option.disabled && handleOptionClick(option)"
+              (mouseover)="!option.disabled && (highlightedIndex = i)"
+              (mouseout)="!option.disabled && (highlightedIndex = -1)"
+              class="p-2"
+              [ngClass]="{
+                'cursor-pointer hover:bg-gray-100': !option.disabled,
+                'cursor-not-allowed text-gray-400 bg-gray-50': option.disabled,
+                'font-semibold':
+                  option.value === selectedOption?.value && !option.disabled,
+                'bg-gray-100':
+                  i === highlightedIndex &&
+                  !option.disabled &&
+                  option.value !== selectedOption?.value
+              }"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <span>{{ option.label }}</span>
+                  <!-- Optional: Add disabled indicator -->
+                  <span *ngIf="option.disabled" class="text-xs text-red-600">
+                    ( {{ option.disabledMsg }} )
+                  </span>
+                </div>
+                <!-- Check icon or X icon for selected option -->
+                <ng-container *ngIf="option.value === selectedOption?.value">
+                  <!-- X icon when hovering over the selected item -->
+                  <svg
+                    *ngIf="i === highlightedIndex"
+                    class="w-5 h-5 text-black"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <!-- Check icon when not hovering -->
+                  <svg
+                    *ngIf="i !== highlightedIndex"
+                    class="w-5 h-5 text-black"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </ng-container>
               </div>
-              <!-- Check icon or X icon for selected option -->
-              <ng-container *ngIf="option.value === selectedOption?.value">
-                <!-- X icon when hovering over the selected item -->
-                <svg *ngIf="i === highlightedIndex" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-                </svg>
-                <!-- Check icon when not hovering -->
-                <svg *ngIf="i !== highlightedIndex" class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-              </ng-container>
-            </div>
-          </li>
+            </li>
           </ng-container>
           <ng-template #noData>
             <li class="p-4 text-center text-gray-500">
@@ -131,20 +155,32 @@ import {
           </ng-template>
         </ul>
       </div>
+      <!-- Description section -->
+      <div *ngIf="description" class="text-[13px] text-gray-500 mt-2">
+        <ng-container *ngIf="isTemplateRef(description); else plainText">
+          <ng-container *ngTemplateOutlet="description"></ng-container>
+        </ng-container>
+        <ng-template #plainText>
+          <span [innerHTML]="description"></span>
+        </ng-template>
+      </div>
       <div
         *ngIf="control.touched && control.invalid"
         class="text-[#b52218] text-sm mt-1"
       >
         <div *ngIf="control.errors?.['required']">
-        {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
+          {{ en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
         </div>
       </div>
     </div>
   `,
 })
-export class DropdownInputComponent implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit {
+export class DropdownInputComponent
+  implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit
+{
   @Input() label = '';
   @Input() placeholder = '';
+  @Input() description: string | TemplateRef<any> | null = null;
   @Input() options: any[] = [];
   @Input() isRequired = false;
   @Input() isDisabled = false;
@@ -209,7 +245,9 @@ export class DropdownInputComponent implements ControlValueAccessor, OnInit, OnC
       }
     }
   }
-
+ isTemplateRef(value: any): value is TemplateRef<any> {
+    return value instanceof TemplateRef;
+  }
   private setValidators(): void {
     const validators = [];
     if (this.isRequired) {
@@ -248,8 +286,8 @@ export class DropdownInputComponent implements ControlValueAccessor, OnInit, OnC
     this.onTouched = fn;
   }
 
-  onChange: any = () => { };
-  onTouched: any = () => { };
+  onChange: any = () => {};
+  onTouched: any = () => {};
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
@@ -355,7 +393,10 @@ export class DropdownInputComponent implements ControlValueAccessor, OnInit, OnC
           this.highlightedIndex < this.filteredOptions.length
         ) {
           const selectedOption = this.filteredOptions[this.highlightedIndex];
-          if (this.selectedOption && selectedOption.value === this.selectedOption.value) {
+          if (
+            this.selectedOption &&
+            selectedOption.value === this.selectedOption.value
+          ) {
             this.unselectOption();
           } else {
             this.selectOption(selectedOption);

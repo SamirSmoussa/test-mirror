@@ -177,7 +177,8 @@ export class DgaHomeComponent implements OnInit {
   isNormalUser: boolean = false;
 
   ngOnInit() {
-    this.getLatestNews();
+    //Unnecessary API Call
+    // this.getLatestNews();
 
 
     const currentPath = this.router.url;
