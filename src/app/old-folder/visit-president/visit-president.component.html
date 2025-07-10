@@ -122,7 +122,7 @@
         <!-- National ID/Iqama -->
         <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
           [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
+          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onIdNumberInput($event)">
         </app-text-input-modern-2>
 
@@ -164,7 +164,7 @@
         [placeholder]="
           en == 'en'
             ? 'Enter primary identity number'
-            : 'أدخل رقم الهوية / الإقامة الأساسي'
+            : 'ادخل رقم الهوية / الإقامة الأساسي'
         "
         [exactLength]="10"
         [isNumericOnly]="true"
@@ -180,7 +180,7 @@
         [label]="en == 'en' ? 'Primary Mobile Number' : 'رقم الجوال الأساسي'"
         [isRequired]="form.get('onBehalf')?.value === true"
         [placeholder]="
-          en == 'en' ? 'Enter primary mobile number' : 'أدخل رقم الجوال الأساسي'
+          en == 'en' ? 'Enter primary mobile number' : 'ادخل رقم الجوال الأساسي'
         "
         [startsWith]="'05'"
         [exactLength]="10"
@@ -210,7 +210,7 @@
         <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
           [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
           [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
-          [placeholder]="en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'" [isRequired]="false">
+          [placeholder]="en == 'en' ? 'Enter complaint number' : 'ادخل رقم الشكوى'" [isRequired]="false">
         </app-text-input-modern-2>
 
         <!-- Has Met Relevant Party -->

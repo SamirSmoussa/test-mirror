@@ -42,8 +42,8 @@ export class DgaAboutUsComponent {
   cards: ICard[] = [
     {
       title: {
-        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem ',
-        ar: 'دعم تطوير السياسات وتطوير وتفعيل اللوائح والإجراءات داخل قطاع المياه',
+        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem.',
+        ar: 'دعم تطوير السياسات، وتحديث اللوائح والإجراءات، وتفعيلها داخل قطاع المياه.',
       },
       content: {
         en: '',
@@ -53,8 +53,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Provide integrated water management and enable sustainable supply for all consumers',
-        ar: 'توفير إدارة متكاملة للمياه وتمكين الإمدادات المستدامة لجميع المستهلكين',
+        en: 'Provide integrated water management and enable sustainable supply for all consumers.',
+        ar: 'توفير إدارة متكاملة للمياه، وتمكين الإمدادات المستدامة لجميع المستهلكين.​',
       },
       content: {
         en: '',
@@ -64,8 +64,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Safeguard beneficiaries interests in the water ecosystem',
-        ar: 'حماية مصالح المستفيدين في منظومة المياه',
+        en: 'Safeguard beneficiaries interests in the water ecosystem.',
+        ar: 'حماية مصالح المستفيدين في منظومة المياه.​',
       },
       content: {
         en: '',
@@ -75,8 +75,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Monitor water ecosystem and ensure compliance with regulations',
-        ar: 'مراقبة منظومة المياه وجودة البيانات وضمان الامتثال',
+        en: 'Monitor water ecosystem and ensure compliance with regulations.',
+        ar: 'مراقبة منظومة المياه، وضمان جودة البيانات، والامتثال​.',
       },
       content: {
         en: '',
@@ -86,8 +86,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Build capabilities to enhance efficiency in the water ecosystem',
-        ar: 'تطوير وتعزيز القدرات لرفع الكفاءة',
+        en: 'Build capabilities to enhance efficiency in the water ecosystem.',
+        ar: 'تطوير القدرات وتعزيزها؛ لرفع الكفاءة.​',
       },
       content: {
         en: '',
@@ -97,8 +97,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Enable water sector contribution to economic development and local content',
-        ar: 'المساهمة في التنمية الاقتصادية وتمكين المحتوى المحلي في قطاع المياه',
+        en: 'Enable water sector contribution to economic development and local content.',
+        ar: 'الإسهام في التنمية الاقتصادية، وتمكين المحتوى المحلي في قطاع المياه.​',
       },
       content: {
         en: '',
@@ -108,8 +108,8 @@ export class DgaAboutUsComponent {
     },
     {
       title: {
-        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem',
-        ar: 'تعزيز الابتكار، والرقمنة وتمكين التكنولوجيا داخل منظومة المياه',
+        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem.',
+        ar: 'تعزيز الابتكار، والرقمنة، وتمكين التقنية داخل منظومة المياه​.',
       },
       content: {
         en: '',
@@ -119,7 +119,34 @@ export class DgaAboutUsComponent {
     },
   ];
 
-  pageName: ILocalizedItem = { en: 'About the Authority and Establishment', ar: 'نبذة عن الهيئة والتأسيس' };
+  valuesTitle: ILocalizedItem = {
+    en: 'Values',
+    ar: 'القيـم',
+  };
+
+  values = [
+    {
+      en: 'Responsibility',
+      ar: 'المسؤولية',
+      icon: '../../assets/images/dga-icons/user-star-01.svg',
+    },
+    {
+      en: 'Sustainability',
+      ar: 'الاستدامة',
+      icon: '../../assets/images/dga-icons/plant-03.svg',
+    },
+    {
+      en: 'Integration and Communication',
+      ar: 'التكامل و التواصل',
+      icon: '../../assets/images/dga-icons/user-group.svg'
+    },
+    {
+      en: 'Innovation',
+      ar: 'الابتكار',
+      icon: '../../assets/images/dga-icons/give-star.svg',
+    },
+  ];
+  pageName: ILocalizedItem = { en: 'Overview and Establishment of the Authority', ar: 'نبذة عن الهيئة والتأسيس' };
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,

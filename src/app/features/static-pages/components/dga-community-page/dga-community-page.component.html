@@ -1,6 +1,6 @@
 <!-- Header Section -->
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
-  <!-- Content Section 1: مسؤوليتنا الاجتماعية -->
+  <!-- Content Section 1: المسؤولية الاجتماعية​ -->
   <div class="flex flex-col dga-container py-5 lg:py-10 relative" data-aos="fade-up" data-aos-duration="600"
     data-aos-easing="ease-out" data-aos-once="true">
     <div class="flex flex-col-reverse xl:flex-row justify-end items-center gap-8 xl:gap-16">
@@ -9,7 +9,7 @@
         <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
           data-aos-once="true"
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
-          {{ en === "ar" ? "مسؤوليتنا الاجتماعية" : "Social Responsibility" }}
+          {{ en === "ar" ? "المسؤولية الاجتماعية​" : "Social Responsibility" }}
         </h2>
 
         <app-content>
@@ -17,9 +17,9 @@
             data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
             {{
             en === "ar"
-            ? "نؤمن في الهيئة السعودية للمياه أن المشاركة المجتمعية والوطنية تجسّد الالتزام بمسؤوليتها تجاه المجتمع،
-            وتعمّق ارتباطنا ومستهدفات رؤية السعودية 2030 وبرامجها الطموحة، إذ نعمل من خلال مبادراتنا المتنوعة على
-            التكامل مع الجهات كافة، بما يُسهم في تعزيز الوعي المجتمعي تجاه قضايا الأمن المائي والاستدامة."
+            ? " تجسّد الالتزام بمسؤوليتنا تجاه المجتمع،
+            وتعمّق ارتباطنا بمستهدفات رؤية السعودية 2030 وبرامجها الطموحة، إذ نعمل من خلال مبادراتنا المتنوعة على
+            التكامل مع الجهات كافة، بما يُسهم في تعزيز الوعي المجتمعي نحو قضايا الأمن المائي والاستدامة."
 
             : "At the Saudi Water Authority, we believe that community and national engagement embodies our commitment
             to social responsibility and strengthens our alignment with the objectives of Saudi Vision 2030 and its
@@ -46,7 +46,7 @@
       <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
         data-aos-once="true"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
-        {{ en === "ar" ? "مبادراتنا" : "Our Initiatives" }}
+        {{ en === "ar" ? "المبادرات" : "Initiatives" }}
       </h2>
 
       <!-- محتوى المبادرات مع الخط الرمادي المتصل -->
@@ -57,17 +57,18 @@
           <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
-            ? "مبادرة أكاديمية أجيال للأطفال"
-            : "Ajyal Academy Initiative for Children"
+            ? "أكاديمية المياه"
+            : "Water Academy"
             }}
           </h4>
           <app-content>
             <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify">
               {{
               en === "ar"
-              ? "إيمانًا من الهيئة بأن العمل التكاملي أساس في بناء المجتمعات المستدامة، أسسنا أكاديمية أجيال لرفع وعي
+              ? "نؤمن في الهيئة السعودية للمياه أن العمل التكاملي أساس بناء المجتمعات المستدامة، لذلك أسّسنا (أكاديمية
+              الأجيال)؛ لرفع وعي
               الأجيال الواعدة بممارسات ترشيد استهلاك المياه، وبناء جيل مبتكر في قطاع المياه، إذ نسعى من خلال الأكاديمية
-              إلى تعزيز الأثر المجتمعي، بما يسهم في تعزيز العناية بالموارد المائية، وإعلاء قيم الاستدامة من خلال تكثيف
+              إلى تعزيز الأثر المجتمعي، والمساهمة في تعزيز العناية بالموارد المائية، وإعلاء قيم الاستدامة من خلال تكثيف
               الجهود المجتمعية."
               :
               "In line with our belief that integrated efforts are fundamental to building sustainable communities, the
@@ -86,8 +87,8 @@
           <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
-            ? "مبادرة رفع جودة الحياة"
-            : "Quality of Life Enhancement Initiative"
+            ? "رفع جودة الحياة"
+            : "Quality of Life Enhancement"
             }}
           </h4>
           <app-content>
@@ -96,7 +97,7 @@
               en === "ar"
               ? "نسعى في الهيئة السعودية للمياه إلى الارتقاء بالمشهد الحضري، وزيادة مساحات الغطاء النباتي في محافظات
               المملكة والمرافق العامة كافة، إضافة إلى جهودنا في رفع مستوى الوعي لتبني نمط الحياة الصحية، ودعم أهداف
-              تنمية المجتمعات، كما ننظم العديد من المبادرات الإنسانية؛ إيمانًا منّا بمسؤوليتنا تجاه مجتمعنا."
+              تنمية المجتمعات، كما ننظم العديد من المبادرات الإنسانية."
               : "At the Saudi Water Authority, we are committed to improving the urban landscape and expanding green
               spaces across the Kingdom's governorates and public facilities. Our efforts also extend to raising
               awareness about healthy lifestyle choices and supporting community development goals. In addition, we
@@ -112,19 +113,21 @@
           <h4 class="dga-text-24 text-[var(--dga-green-text-color)] mb-2">
             {{
             en === "ar"
-            ? "مبادرة تبني المبتكرين"
-            : "Innovation Support Initiative"
+            ? "تبنّي المبتكرين"
+            : "Innovation Support"
             }}
           </h4>
           <app-content>
             <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] text-justify">
               {{
               en === "ar"
-              ? "نؤمن في الهيئة السعودية للمياه أن الابتكار ركيزة أساسية لاستدامة الأمن المائي ودعم الاقتصاد الوطني، إذ
-              نحرص على احتضان المبتكرين ودعم المبادرات عالية الأثر في تقنيات المياه، بما يُسهم في إثراء المحتوى المحلي
-              وتحويل الأفكار المبتكرة إلى واقع، وامتدادًا لهذا التوجّه أطلقنا برنامج (هاكاثون مبتكرون SWA Thon)، الذي
+              ? "
+              نؤمن في الهيئة السعودية للمياه أن الابتكار ركيزة أساسية لاستدامة الأمن المائي، ودعم الاقتصاد الوطني؛​
+              إذ نحرص على احتضان المبتكرين، ودعم​ المبادرات عالية الأثر في تقنيات المياه، بما يُسهم في إثراء المحتوى
+              المحلي،
+              وتحويل الأفكار المبتكرة إلى واقع. وامتدادًا لهذا التوجّه أطلقنا برنامج (هاكاثون مبتكرون SWA Thon)، الذي
               يضم خمسة مسارات تخصصية، ويتيح للمشاركين فرصة العمل ضمن فرق متعددة التخصصات؛ لتقديم حلول مبتكرة لتحديات
-              قطاع المياه باستخدام أساليب التفكير الإبداعي والتقنيات الحديثة."
+              قطاع المياه باستخدام أساليب التفكير الإبداعي، والتقنيات​ الحديثة."
               : "We believe that innovation is a cornerstone of water security and a driver of national economic growth.
               The Saudi Water Authority is dedicated to supporting high-impact initiatives and nurturing innovators in
               water technologies, thereby enriching local content and turning creative ideas into tangible solutions. In
@@ -152,7 +155,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" data-aos="fade-up" data-aos-duration="600"
         data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
         <app-dga-news-card *ngFor="let card of cardsData; let i = index" [news]="card" [btn]="false"
-          [description]="true" [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'600'"
+          [description]="false" [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'600'"
           [attr.data-aos-easing]="'ease-out'" [attr.data-aos-delay]="(i * 100) + 400"
           [attr.data-aos-once]="'true'"></app-dga-news-card>
       </div>

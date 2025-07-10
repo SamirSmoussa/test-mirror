@@ -91,7 +91,7 @@ export class DgaReportsComponent implements OnInit {
     },
   ];
   pageName: ILocalizedItem = {
-    en: 'Water Authority Reports',
+    en: 'Saudi Water Authority Reports',
     ar: 'تقارير قطاع المياه',
   };
 

@@ -19,6 +19,12 @@
 
   </div>
 
+  <div *ngIf="description" class="mt-auto">
+    <p class="text-sm " [ngClass]="en === 'ar' ? 'text-justify' : ''">
+      {{en === 'en' ? news.content.en : news.content.ar}}
+    </p>
+  </div>
+
   <div *ngIf="btn" class="mt-2 flex justify-between items-center">
 
     <!-- <a [href]="'/news/'+news.slug"> -->

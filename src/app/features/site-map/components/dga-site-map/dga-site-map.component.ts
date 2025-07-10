@@ -38,12 +38,12 @@ export class DgaSiteMapComponent implements OnInit {
 
   listSite: any = [];
   morelink = {
-    title: 'اخرى',
+    title: 'أخرى',
     titleEn: 'Other',
     url: '',
     children: [
       {
-        title: 'اخرى',
+        title: 'أخرى',
         titleEn: 'Other',
         hasTitle: true,
         children: [
@@ -52,7 +52,7 @@ export class DgaSiteMapComponent implements OnInit {
           { title: 'سياسة الخصوصية', titleEn: 'Privacy Policy', url: '/privacy-policy' },
           { title: 'حقوق الملكية الفكرية', titleEn: 'Intellectual Property Rights', url: '/intellectual-property-rights' },
           { title: "اتفاقية مستوى الخدمات", titleEn: "Service Level Agreement", url: '/service-level-agreement' },
-          { title: 'كل الاخبار', titleEn: 'All News', url: '/all-news' },
+          { title: 'كل الأخبار', titleEn: 'All News', url: '/all-news' },
           { title: 'بوابة التوظيف', titleEn: 'Job Portal', url: 'https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&', external: true },
           { title: 'بوابة الموظفين', titleEn: 'Employees\' Portal', url: 'https://sts.swcc.gov.sa/adfs/ls/?SAMLRequest=hZLRbtsgFEB%2FxaLPBozd1EFOpGxR1UjtFjXZHvaGgSRI9iXl4nj9%2B9G0U%2FrS9hF0ru45gmYxxAM82qfBYswWiDZE5%2BG7Bxx6GzY2nJy2vx7vZ%2BQQ4xElY0ofjDl1%2BEyV1n6AiNSDsb0CQ7XvGaq%2BE8yZYyLxK5pk6%2BCj17775sA42M%2FIEEB6hQ4lqN6ijFpuFg%2F3UlAu21cI5d12u87XPzdbki2TuQP1on2RxLQHR63p3p8oKqbMDlmHjGSr5Yxs6roV%2FEbzvCjLSV7V0zJXrW7zNp2FmE7Ktr5OKOJgV4BRQZwRwUWV82nOq21RyLKW1TWd8Js%2FJPttA563J0WS%2Fe07wM8zjm%2FNb7AEFJ8PqP8Pc5moXmNT6ziOdCypD3smOC8Yr1iCLOirC11%2BQHPGpy%2B0Qbe%2FIvMmmchzdph%2F8XINe8c2P5Lyarn2ndPP2a0PvYofFxW0ON84k%2B%2FOqBwAj1a7nbOGsHnD3v%2FK%2BT8%3D&RelayState=__HOST-arcacfe1c&SigAlg=http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256&Signature=RsWQh2bt%2By7ih8WWkUApZM7sLRUFZh4pXZX7nbGtY2FsG2Zjs6HWHualMwcJJ%2FeEHkzjgQ%2BjIF%2FTgZxh8aYg%2BO%2BgWrWOPEY2h6RQXcRSeXomYTetL8nOVOimTT8aWHTixFxcnk%2BOX8acJBRhH535pGn9sXf1wdK96VnFmUDKGjO6CsM7tv85cSyDZCoaqCxo%2F96vXd3QpJOXddr3h%2BoHqLBRQqL62SHbWOzTzU18kzMyegNuvpuUaAZe9rqj2TrbSQ2PpQ2iIpdITe8w8USUH3MCY9PjPGUWUKXeFK8DrRHHDWZ0Uxk7TTPb8OufqPSjvQz57hoWo6slB6VaVgCLxw%3D%3D', external: true },
 
@@ -115,7 +115,7 @@ export class DgaSiteMapComponent implements OnInit {
   //       },
   //       {
   //         content: {
-  //           ar: 'الاستراتيجية الوطنية للمياه',
+  //           ar: 'الإستراتيجية الوطنية للمياه',
   //           en: 'National Water Strategy',
   //         },
   //         link: '/site-map',
@@ -244,7 +244,7 @@ export class DgaSiteMapComponent implements OnInit {
   //     ],
   //   },
   //   {
-  //     title: { ar: 'منظومة قطاع المياه', en: 'Water Sector System' },
+  //     title: { ar: 'قطاع المياه', en: 'Water Sector System' },
   //     data: [
   //       {
   //         content: { ar: 'حوكمة قطاع المياه', en: 'Water Sector Governance' },

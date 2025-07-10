@@ -55,7 +55,7 @@ export class SawqiUiComponent implements OnInit {
   ];
   pageName: ILocalizedItem = {
     en: 'National Water Strategy',
-    ar: 'الاستراتيجية الوطنية للمياه'
+    ar: 'الإستراتيجية الوطنية للمياه'
   };
 
   // LSI Required Parameters

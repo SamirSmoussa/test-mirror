@@ -49,6 +49,43 @@ export class DgaRegulationsRulesComponent {
 
   ruleList = [
     {
+      id: 'Rules_and_Conditions_for_Off-Grid_Water_Distribution_Activities',
+      TitleAr: 'قواعد وشروط مزاولة نشاط توزيع المياه اللاشبكية',
+      TitleEn: 'Rules and Conditions for Off-Grid Water Distribution Activities',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'Rules_and_Conditions_for_the_License_to_Collect_and_Transport_Wastewater',
+      TitleAr: 'قواعد وشروط رخصة تجميع ونقل مياه الصرف الصحي',
+      TitleEn: 'Rules and Conditions for the License to Collect and Transport Wastewater',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
+      TitleAr: 'اللائحة التنفيذية لنظام المياه  الخاصة بتنظيم أنشطة تقديم الخدمة',
+      TitleEn: 'Executive Regulations of the Water Law for Regulating Service Provision Activities',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'Regulatory_Framework_for_Off-Grid_Water_Services',
+      TitleAr: 'الإطار التنظيمي لخدمات المياه اللاشبكية',
+      TitleEn: 'Regulatory Framework for Off-Grid Water Services',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+
+
+
+
+
+    {
       id: 'water_distribution_activity_code',
       TitleAr: 'كود نشاط توزيع المياه',
       TitleEn: 'Water Distribution Activity Code',
@@ -90,7 +127,7 @@ export class DgaRegulationsRulesComponent {
 
     {
       id: '1',
-      TitleAr: 'قرار مجلس الوزراء رقم (918) وتاريخ 28/10/1445هـ والترتيبات التنظيمية للهيئة السعودية للمياه',
+      TitleAr: 'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات​ التنظيمية للهيئة السعودية للمياه',
       TitleEn: 'Council of Ministers Resolution No. (918), dated 28/10/1445H (The Regulatory Arrangements of Saudi Water Authority)',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
@@ -125,7 +162,7 @@ export class DgaRegulationsRulesComponent {
     // },
     {
       id: '6',
-      TitleAr: 'الاستراتيجية الوطنية للمياه لعام 1439هـ',
+      TitleAr: 'الإستراتيجية الوطنية للمياه لعام 1439هـ',
       TitleEn: 'National Water Strategy 1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
@@ -146,7 +183,7 @@ export class DgaRegulationsRulesComponent {
     // },
     // {
     //   id: '9',
-    //   TitleAr: 'توجيهات بشأن الاستراتيجية الوطنية للمياه',
+    //   TitleAr: 'توجيهات بشأن الإستراتيجية الوطنية للمياه',
     //   TitleEn: 'Guidelines Regarding the National Water Strategy',
     //   categoryAr: 'الأنظمة واللوائح',
     //   categoryEn: 'Regulations and rules',
@@ -175,14 +212,14 @@ export class DgaRegulationsRulesComponent {
     // }
     {
       id: '13',
-      TitleAr: 'الأمر السامي رقم 32508 وتاريخ 4/7/1439هـ بشأن توجيهات بشأن الاستراتيجية الوطنية للمياه',
+      TitleAr: 'الأمر السامي رقم 32508، بتاريخ 4/ 7/ 1439هـ، بشأن توجيهات الإستراتيجية​ الوطنية للمياه',
       TitleEn: 'High Order No. (32508), dated 4/7/1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
     },
     {
       id: '14',
-      TitleAr: 'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة والتحقيق فيها',
+      TitleAr: 'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة، والتحقيق​ فيها',
       TitleEn: 'Rules for Recording and Verifying Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction and for Conducting Investigations',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
@@ -196,14 +233,14 @@ export class DgaRegulationsRulesComponent {
     },
     {
       id: '16',
-      TitleAr: 'قواعد عمل لجان النظر والفصل في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
+      TitleAr: 'قواعد عمل لجان النظر، والفصل​ في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
       TitleEn: 'Rules Governing the Operation of Committees for Reviewing and Adjudicating Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },
     {
       id: '17',
-      TitleAr: 'قواعد إدارة المخاطر والطوارئ واستمرارية الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
+      TitleAr: 'قواعد إدارة المخاطر والطوارئ، واستمرارية​ الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
       TitleEn: 'Rules for Risk Management, Emergency Response, and Business Continuity for Entities Licensed to Provide Water Services Activities',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',

@@ -31,17 +31,17 @@ export class ServiceLvlComponent {
 
   ServiceLevelTitle = {
     en: 'Saudi Water Authority (SWA) is keen to improve the quality of services provided in portal, and in accordance with the government’s instructions to achieve client satisfaction, the SWA is working to extend swift and user-friendly e-services through the SWA Portal, electronic channels, and apps for mobile devices, recognizing that this time does not include completing the missing information in case the customer does not provide all required information, as well as the time to be taken by a third party, such as the government authorities, if the applications require such processing. This list will be continually updated to include all e-services.',
-    ar: 'تحرص الهيئة السعودية للمياه على الارتقاء بجودة الخدمات المقدمة لزوار الموقع سواء من (الأفراد أو الأعمال)، عبر تسخير التقنية لأتمتة الخدمات الإلكترونية وكذلك الأجهزة الذكية بأسهل وأسرع الطرق، علماً بأن هذا الزمن لا يشمل استكمال النواقص في حال لم يقدم العميل كافة المعلومات المطلوبة، كما لا يشمل الزمن المستغرق في معالجة الطلب من قبل طرف ثالث في حال استدعى طبيعة الطلب ذلك وسيتم إضافة كافة الخدمات الإلكترونية تباعاً إلى هذه القائمة.',
+    ar: 'تحرص الهيئة السعودية للمياه على الارتقاء بجودة الخدمات المقدمة لزوار الموقع سواء من (الأفراد أو الأعمال)، عبر تسخير التقنية لأتمتة الخدمات الإلكترونية، وكذلك الأجهزة الذكية بأسهل وأسرع الطرق، علمًا بأن هذا الزمن لا يشمل استكمال النواقص في حال لم يقدم العميل كافة المعلومات المطلوبة، كما لا يشمل الزمن المستغرق في معالجة الطلب من قبل طرف ثالث في حال استدعى طبيعة الطلب ذلك، وسيتم​ إضافة كافة الخدمات الإلكترونية تباعًا إلى هذه القائمة.',
   }
 
   Privacy = {
     en: 'The management of SWA portal is committed to protecting the privacy of all portal users and visitors in order to deliver the highest possible quality of service to all beneficiaries, as outlined in its Privacy and confidentiality of information',
-    ar: 'تضع بوابة الهيئة السعودية للمياه سرية معلومات مستخدميها وزوارها على رأس قائمة الأولويات، وتبذل إدارة البوابة كل جهودها لتقديم خدمات ذات جودة عالية لكل المستفيدين من خلال سياسة الخصوصية وسرية المعلومات.'
+    ar: 'تضع بوابة الهيئة السعودية للمياه سرية معلومات مستخدميها وزوارها على رأس قائمة الأولويات، وتبذل إدارة البوابة كل جهودها؛ لتقديم​ خدمات ذات جودة عالية لكل المستفيدين من خلال سياسة الخصوصية، وسرية​ المعلومات.'
   }
 
   Support = {
     en: 'Help is available through the portal by clicking on this',
-    ar: 'نسعد بخدمتكم والاجابة على استفساراتكم على هذا'
+    ar: 'نسعد بخدمتكم والإجابة عن​ استفساراتكم على هذا'
   }
 
   services = [
@@ -52,7 +52,7 @@ export class ServiceLvlComponent {
         "en": "Escalating Complaints Request"
       },
       "expectedTime": {
-        "ar": "10 يوم",
+        "ar": "10 أيام",
         "en": "10 days"
       },
       "serviceAvailability": {
@@ -64,7 +64,7 @@ export class ServiceLvlComponent {
       "id": 2,
       "mainService": {
         "ar": "خدمة الاستعلام عن الشكوى",
-        "en": "Complaint inquiry service"
+        "en": "Complaint Inquiry Service"
       },
       "expectedTime": {
         "ar": "استعلام فوري",
@@ -127,7 +127,7 @@ export class ServiceLvlComponent {
         "en": "Non-Networked Water Services License Request (Tanker)"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -142,7 +142,7 @@ export class ServiceLvlComponent {
         "en": "Co-op Training Program"
       },
       "expectedTime": {
-        "ar": "20 يوم",
+        "ar": "20 يومًا",
         "en": "20 days"
       },
       "serviceAvailability": {
@@ -157,7 +157,7 @@ export class ServiceLvlComponent {
         "en": "Production of Desalinated Water"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -172,7 +172,7 @@ export class ServiceLvlComponent {
         "en": "Production of Purified Water"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -187,7 +187,7 @@ export class ServiceLvlComponent {
         "en": "Transport of Desalinated and Purified Water"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -202,7 +202,7 @@ export class ServiceLvlComponent {
         "en": "Strategic Water Storage"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -217,7 +217,7 @@ export class ServiceLvlComponent {
         "en": "Distribution of Desalinated and Purified Water"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -232,7 +232,7 @@ export class ServiceLvlComponent {
         "en": "Collecting and Transmitting of Sewage Wastewater"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -247,7 +247,7 @@ export class ServiceLvlComponent {
         "en": "Wastewater Treatment"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -262,7 +262,7 @@ export class ServiceLvlComponent {
         "en": "Transport and Distribution of Treated Water"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -277,7 +277,7 @@ export class ServiceLvlComponent {
         "en": "Production of Purified Water from small stations"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -292,7 +292,7 @@ export class ServiceLvlComponent {
         "en": "Production of Desalinated Water from small stations"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -307,7 +307,7 @@ export class ServiceLvlComponent {
         "en": "Organization Support Request"
       },
       "expectedTime": {
-        "ar": "15 يوم",
+        "ar": "15 يومًا",
         "en": "15 days"
       },
       "serviceAvailability": {
@@ -319,10 +319,10 @@ export class ServiceLvlComponent {
       "id": 19,
       "mainService": {
         "ar": "تواصل مع معالي رئيس الهيئة السعودية للمياه",
-        "en": "Contact His Excellency the Chairman of the Saudi Water Authority"
+        "en": "Contact His Excellency the President  of the Saudi Water Authority"
       },
       "expectedTime": {
-        "ar": "10 يوم",
+        "ar": "10 أيام",
         "en": "10 days"
       },
       "serviceAvailability": {
@@ -337,7 +337,7 @@ export class ServiceLvlComponent {
         "en": "Request Open Data"
       },
       "expectedTime": {
-        "ar": "10 يوم",
+        "ar": "10 أيام",
         "en": "10 days"
       },
       "serviceAvailability": {

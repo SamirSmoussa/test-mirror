@@ -438,7 +438,7 @@ export class DgaComplaintV2Component implements OnInit {
       this.isInquiry = true;
       this.pageName = {
         ar: 'خدمة الاستعلام عن الشكوى',
-        en: 'Complaint inquiry service',
+        en: 'Complaint Inquiry Service',
       };
       this.form.get('beneficiaryRegion')?.disable();
       this.form.get('beneficiaryCity')?.disable();
@@ -556,7 +556,7 @@ export class DgaComplaintV2Component implements OnInit {
     </ul>
     ` : `
       <ul style="margin-top: 20px; margin-bottom: 10px; padding-left: 20px; line-height: 1.6; list-style-type: disc;">
-        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">complaint inquiry service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">Complaint Inquiry Service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
         <li>For more support or inquiries, you can contact us through the official beneficiaries service account <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
       </ul>
     `;
@@ -652,7 +652,7 @@ export class DgaComplaintV2Component implements OnInit {
                           ? 'We appreciate your feedback on this service.'
                           : 'نقدّر تقييمك لهذه الخدمة.'
                       );
-                    }, 5000);
+                    }, 30000);
                   }
                 })
               )
@@ -1110,7 +1110,7 @@ export class DgaComplaintV2Component implements OnInit {
       </ul>
     ` : `
       <ul style="margin-top: 20px; margin-bottom: 10px; padding-left: 20px; line-height: 1.6; list-style-type: disc;">
-        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">complaint inquiry service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
+        <li style="margin-bottom: 12px;">You can track the complaint status at any time through the <a href="services/inquiry-complaints" target="_blank" class="link-DGA" style="text-decoration: none;">Complaint Inquiry Service</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
         <li>For more support or inquiries, you can contact us through the official beneficiaries service account <a href="https://x.com/swa_care" target="_blank" class="link-DGA" style="text-decoration: none;">@swa_care</a> <img src="${linkIcon}" alt="link" style="display: inline; width: 16px; height: 15px; margin-right: 4px;"></li>
       </ul>
     `;

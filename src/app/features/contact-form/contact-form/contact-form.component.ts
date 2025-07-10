@@ -48,7 +48,7 @@ export class ContactFormComponent {
   // start Meta Data
   description: ILocalizedItem = {
     en: 'This page presents the official communication channels approved by the Saudi Water Authority, ensuring clear and effective interaction with stakeholders.',
-    ar: 'تستعرض هذه الصفحة قنوات الاتصال المعتمدة من قبل الهيئة السعودية للمياه، والتي تضمن تواصلًا واضحًا وفعالًا مع الأطراف المعنيّة',
+    ar: 'تستعرض هذه الصفحة قنوات الاتصال المعتمدة من قبل الهيئة السعودية للمياه؛ لتضمن​ تضمن تواصلًا واضحًا، وفعّالًا مع الأطراف المعنية.​',
   };
 
   keywords: ILocalizedItem = {

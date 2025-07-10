@@ -37,8 +37,8 @@ export class CustomerCharterComponent implements OnInit {
   };
 
   commitmentContent: ILocalizedItem = {
-    en: "This charter reflects the Saudi Water Authority's commitment to the highest standards of transparency, quality, and sustainability. The Authority's digital portal serves as a key point of interaction with all beneficiaries. The Authority aims for global leadership in water management through advanced oversight and supervision, innovation, and continuous improvement of service quality. It remains firmly dedicated to protecting the environment and supporting economic development. This approach reflects our commitment to leading transformation in the water sector and driving sustainable excellence.",
-    ar: 'يجسد هذا الميثاق التزام الهيئة السعودية للمياه بأعلى معايير الشفافية والجودة والاستدامة، حيث تمثل بوابتها الإلكترونية نقطة التقاء فاعلة مع جميع المستفيدين. وتهدف الهيئة إلى الريادة العالمية في إدارة المياه، من خلال الرقابة والإشراف المتقدم، والابتكار، وتحسين جودة الخدمات، مع الحرص الدائم على حماية البيئة، وتعزيز التنمية الاقتصادية. هذا النهج يعكس التزامنا بقيادة التحول في قطاع المياه، وتحفيز التميز المستدام.',
+    en: "This charter reflects the Saudi Water Authority’s commitment to the highest standards of transparency, quality, and sustainability. Its digital portal serves as an effective point of engagement with all beneficiaries.",
+    ar: 'يجسد هذا الميثاق التزام الهيئة السعودية للمياه بأعلى معايير الشفافية والجودة والاستدامة، حيث تمثل بوابتها الإلكترونية نقطة التقاء فاعلة مع جميع المستفيدين.',
   };
 
   // Authority Commitments section
@@ -55,7 +55,7 @@ export class CustomerCharterComponent implements OnInit {
 
   supportContent: ILocalizedItem = {
     en: 'Beneficiaries can easily access services and receive support through email or via dedicated service sections. The Authority also provides a comprehensive information center, open data services, knowledge materials, and important links such as service-specific FAQs, all designed to ensure a smooth and rich user experience.',
-    ar: 'يمكن الاستفادة من الخدمات من خلال المستفيدين بكل سهولة، والحصول على الدعم، عبر البريد الإلكتروني، أو من خلال الأقسام المخصصة لكل خدمة، كما توفر الهيئة مركزًا متكاملًا للمعلومات، بالإضافة إلى خدمة البيانات المفتوحة وطلبها، ومواد معرفية وروابط مهمة مثل الأسئلة الشائعة المصممة خصيصًا لكل خدمة، لضمان تجربة سلسة وثرية للجميع.',
+    ar: 'يمكن الاستفادة من الخدمات من خلال المستفيدين بكل سهولة، والحصول على الدعم، عبر البريد الإلكتروني، أو من خلال الأقسام المخصصة لكل خدمة، كما توفر الهيئة مركزًا متكاملًا للمعلومات، بالإضافة إلى خدمة البيانات المفتوحة وطلبها، ومواد معرفية، وروابط مهمة، مثل:​ الأسئلة الشائعة المصممة خصيصًا لكل خدمة؛ لضمان​ تجربة سلسة وثرية للجميع.',
   };
 
   // Commitment B
@@ -66,7 +66,7 @@ export class CustomerCharterComponent implements OnInit {
 
   privacyContent: ILocalizedItem = {
     en: 'In line with its commitment to protecting personal data, the Saudi Water Authority has developed a privacy policy based on the Personal Data Protection Law and its executive regulations. This document outlines the policies and procedures for collecting and processing personal data, including types of data collected, purposes of use, methods of storage and protection, and rules for sharing or disclosing such data.\n\nThe Authority is committed to safeguarding the confidentiality and privacy of information, and to empowering individuals with rights related to their personal data in accordance with the highest standards of transparency and reliability.',
-    ar: 'انطلاقًا من التزام الهيئة السعودية للمياه بأهمية حماية البيانات الشخصية للمستفيدين، أعدت الهيئة وثيقة لحماية المستفيدين؛ استنادًا إلى نظام حماية البيانات الشخصية ولوائحه التنفيذية، حيث تهدف هذه الوثيقة إلى توضيح السياسات والإجراءات المعتمدة لجمع ومعالجة البيانات الشخصية، بما يشمل تحديد أنواع البيانات التي يتم جمعها، وأغراض استخدامها، وآليات حفظها وحمايتها، والضوابط المتعلقة بمشاركتها أو الإفصاح عنها.\n\nكما تلتزم الهيئة بضمان سرية وخصوصية المعلومات، وتمكين الأفراد من حقوقهم المتعلقة ببياناتهم الشخصية، وذلك وفقًا لأعلى معايير الشفافية والموثوقية.',
+    ar: 'انطلاقًا من التزام الهيئة السعودية للمياه بأهمية حماية البيانات الشخصية للمستفيدين، أعدت الهيئة وثيقة لحماية المستفيدين؛ استنادًا إلى نظام حماية البيانات الشخصية ولوائحه التنفيذية، حيث تهدف هذه الوثيقة إلى توضيح السياسات والإجراءات المعتمدة لجمع ومعالجة البيانات الشخصية، بما يشمل تحديد أنواع البيانات التي يتم جمعها، وأغراض استخدامها، وآليات حفظها وحمايتها، والضوابط المتعلقة بمشاركتها، أو ​ الإفصاح عنها.\n\nكما تلتزم الهيئة بضمان سرية وخصوصية المعلومات، وتمكين الأفراد من حقوقهم المتعلقة ببياناتهم الشخصية، وذلك وفقًا لأعلى معايير الشفافية والموثوقية.',
   };
 
   privacyLinkText: ILocalizedItem = {
@@ -82,7 +82,7 @@ export class CustomerCharterComponent implements OnInit {
 
   transparencyContent: ILocalizedItem = {
     en: "To enhance transparency and promote knowledge in the water sector, the Saudi Water Authority has established a comprehensive Information Center. It features annual and specialized reports reflecting the state and progress of the water sector, in addition to pioneering research papers that support scientific research and innovation. The center also includes detailed user guides to help beneficiaries navigate the platform and benefit from its services effectively, making it a trusted reference for researchers and stakeholders in the development of Saudi Arabia's water sector.",
-    ar: 'انطلاقًا من حرصها على تعزيز الشفافية وتطوير المعرفة في قطاع المياه، أنشأت الهيئة السعودية للمياه مركزاً متكاملًا للمعلومات، يتضمن التقارير السنوية والتقارير المتخصصة التي تعكس واقع وتطورات قطاع المياه، بالإضافة إلى أوراق بحثية رائدة، تسهم في دعم البحث العلمي والابتكار. كما يضم المركز أدلة إرشادية مفصلة، تساعد المستفيدين على استخدام المنصة والاستفادة من خدماتها بكفاءة، ليكون بذلك مرجعًا معرفيًّا ووجهة موثوقة لكل باحث ومهتم بتطوير قطاع المياه في المملكة.',
+    ar: 'انطلاقًا من حرصها على تعزيز الشفافية، وتطوير​ المعرفة في قطاع المياه، أنشأت الهيئة السعودية للمياه مركزًا​ متكاملًا للمعلومات، يتضمن التقارير السنوية، والتقارير​ المتخصصة التي تعكس واقع وتطورات قطاع المياه، بالإضافة إلى أوراق بحثية رائدة، تسهم في دعم البحث العلمي والابتكار. كما يضم المركز أدلة إرشادية مفصلة، تساعد المستفيدين على استخدام المنصة، والاستفادة من خدماتهابكفاءة؛ ليكون بذلك مرجعًا معرفيًّا ووجهة موثوقة لكل باحث ومهتم بتطوير قطاع المياه في المملكة.',
   };
 
   infoCenterText: ILocalizedItem = {
@@ -98,7 +98,7 @@ export class CustomerCharterComponent implements OnInit {
 
   communicationContent: ILocalizedItem = {
     en: 'The Saudi Water Authority places high importance on prompt interaction with beneficiary inquiries and suggestions through its "Contact Us" page and community engagement platforms. A direct channel is also available to communicate with His Excellency the President of the Authority, along with a digital service to request a meeting, reflecting the Authority\'s commitment to beneficiary interests, service quality, and operational excellence.',
-    ar: 'تولي الهيئة السعودية للمياه أهمية كبيرة للتفاعل السريع مع استفسارات واقتراحات المستفيدين عبر صفحة "تواصل معنا" وقنوات المشاركة المجتمعية، كما تتيح قناة مباشرة للتواصل مع معالي رئيس الهيئة، وخدمة رقمية لطلب مقابلة معالي الرئيس، بما يعكس التزام الهيئة برعاية مصالح المستفيدين وتطوير جودة الخدمات وتحقيق التميز في أعمال الهيئة.',
+    ar: 'تولي الهيئة السعودية للمياه أهمية كبيرة للتفاعل السريع مع استفسارات واقتراحات المستفيدين عبر صفحة "تواصل معنا"، وقنوات​ المشاركة المجتمعية، كما تتيح قناة مباشرة للتواصل مع معالي رئيس الهيئة، وخدمة رقمية لطلب مقابلة معالي الرئيس، بما يعكس التزام الهيئة برعاية مصالح المستفيدين، وتطوير جودة الخدمات، وتحقيق التميز في أعمال الهيئة.',
   };
 
   communicationChannelsText: ILocalizedItem = {
@@ -128,7 +128,7 @@ export class CustomerCharterComponent implements OnInit {
     },
     {
       en: 'Compatibility with various devices and platforms, including desktop, mobile, and tablets.',
-      ar: 'دعم مختلف الأجهزة والمنصات مثل الأجهزة المكتبية، والأجهزة الذكية، والأجهزة اللوحية.',
+      ar: 'دعم مختلف الأجهزة والمنصات، مثل:​ الأجهزة المكتبية، والأجهزة الذكية، والأجهزة اللوحية.',
     },
     {
       en: 'Compliance with international WCAG standards to ensure accessibility for persons with disabilities.',
@@ -150,15 +150,15 @@ export class CustomerCharterComponent implements OnInit {
   rightsList: ILocalizedItem[] = [
     {
       en: 'Using the portal in accordance with regulations, the usage policy, and the disclaimer.',
-      ar: 'الالتزام باستخدام البوابة، ضمن الأطر النظامية وسياسة الاستخدام وإخلاء المسؤولية.',
+      ar: 'الالتزام باستخدام البوابة، ضمن الأطر النظامية، وسياسة الاستخدام، وإخلاء​ المسؤولية.',
     },
     {
       en: 'Reviewing and adhering to the privacy and confidentiality policies.',
-      ar: 'الاطلاع على سياسات الخصوصية وسرية المعلومات، والالتزام بما ورد فيها.',
+      ar: 'الاطلاع على سياسات الخصوصية، وسرية​ المعلومات، والالتزام بما ورد فيها.',
     },
     {
       en: "Following the Authority's official guidelines and instructions as outlined in the user support pages.",
-      ar: 'مراجعة الصفحات والإرشادات المخصصة للمستخدمين والالتزام بالتعليمات المعتمدة من الهيئة السعودية للمياه.',
+      ar: 'مراجعة الصفحات والإرشادات المخصصة للمستخدمين، والالتزام​ بالتعليمات المعتمدة من الهيئة السعودية للمياه.',
     },
   ];
 
@@ -175,18 +175,18 @@ export class CustomerCharterComponent implements OnInit {
 
   improvementContent: ILocalizedItem = {
     en: 'The Authority regularly measures beneficiary satisfaction with its services and actively engages users in improvement processes. It also leverages the latest technologies and provides a dedicated platform for community participation, enabling users to contribute to decision-making by submitting meaningful suggestions that enhance the quality of current and future services and projects.',
-    ar: 'تلتزم الهيئة بقياس رضا المستفيدين بشكل دوري بشأن الخدمات المقدمة لهم في القطاع، من خلال قنوات الهيئة، مع إشراكهم في عمليات التحسين والاستفادة من أحدث التقنيات، عبر صفحة مخصصة للمشاركة المجتمعية، تمكّن من الإسهام المباشر في دعم عملية صنع القرار، من خلال تقديم معلومات ومقترحات جادّة، تصبّ في تحسين جودة الخدمات والمشاريع الحالية والمستقبلية.',
+    ar: 'تلتزم الهيئة بقياس رضا المستفيدين بشكل دوري بشأن الخدمات المقدمة لهم في القطاع، من خلال قنوات الهيئة، مع إشراكهم في عمليات التحسين، والاستفادة​ من أحدث التقنيات، عبر صفحة مخصصة للمشاركة المجتمعية، تمكّن من الإسهام المباشر في دعم عملية صنع القرار، من خلال تقديم معلومات ومقترحات جادّة، تصبّ في تحسين جودة الخدمات، والمشاريع​ الحالية والمستقبلية.',
   };
 
   // Service Level Agreement section
   slaTitle: ILocalizedItem = {
     en: 'Service Level Agreements and Quality Assurance',
-    ar: 'اتفاقية مستوى الخدمة وضمان الجودة',
+    ar: 'اتفاقية مستوى الخدمة، وضمان الجودة',
   };
 
   slaContent: ILocalizedItem = {
     en: 'The Saudi Water Authority is committed to the continuous enhancement of service quality for website visitors from both individuals and the business sector, by leveraging the latest technologies to automate digital services and deliver them through smart devices in the easiest and fastest ways possible.\n\nService Level Agreements (SLAs) have been established for each service to guarantee the highest standards of quality and reliability in the delivery of all digital services.',
-    ar: 'تلتزم الهيئة السعودية للمياه بالارتقاء المستمر بجودة الخدمات المقدمة لزوار الموقع من الأفراد وقطاع الأعمال، من خلال تسخير أحدث التقنيات لأتمتة الخدمات الإلكترونية، وتوفيرها عبر الأجهزة الذكية بأيسر وأسرع الطرق الممكنة، كما وضعت الهيئة اتفاقيات مستوى الخدمة (SLA) لكل خدمة؛ لضمان تحقيق أعلى معايير الجودة والموثوقية في تقديم جميع الخدمات الرقمية.',
+    ar: 'تلتزم الهيئة السعودية للمياه بالارتقاء المستمر بجودة الخدمات المقدمة لزوار الموقع من الأفراد وقطاع الأعمال، من خلال تسخير أحدث التقنيات لأتمتة الخدمات الإلكترونية، وتوفيرها عبر الأجهزة الذكية بأيسر وأسرع الطرق الممكنة، كما وضعت الهيئة اتفاقيات مستوى الخدمة (SLA) لكل خدمة؛ لضمان تحقيق أعلى معايير الجودة، والموثوقية​ في تقديم جميع الخدمات الرقمية.',
   };
 
   description: ILocalizedItem = {

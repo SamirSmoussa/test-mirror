@@ -102,85 +102,84 @@ export class DgaServiceDetailComponent implements OnInit {
     {
       id: 1,
       descriptionEn: 'Click on “Start Service.”',
-      descriptionAr: 'اضغط على "بدء الخدمة"'
+      descriptionAr: 'اضغط على "بدء الخدمة".'
     },
     {
       id: 2,
-      descriptionEn: 'Log in through the National Single Sign-On (Nafath). ',
-      descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد'
+      descriptionEn: 'Log in through the National Single Sign-On (Nafath).',
+      descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد.'
     },
     {
       id: 3,
       descriptionEn: 'Fill in the asset data related to the activity (if any).',
-      descriptionAr: 'قم بتعبئة بيانات الأصول المرتبطة بالنشاط (إن وُجدت)'
+      descriptionAr: 'قم بتعبئة بيانات الأصول المرتبطة بالنشاط (إن وُجدت).'
     },
     {
       id: 4,
       descriptionEn: 'Ensure that all conditions and requirements are met.',
-      descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة'
+      descriptionAr: 'تأكد من مطابقة الشروط، والمتطلبات​ اللازمة.'
     },
     {
       id: 5,
       descriptionEn: 'Submit the application and attach the required files.',
-      descriptionAr: 'التقديم على النشاط وأرفاق الملفات المطلوبة'
+      descriptionAr: 'التقديم على النشاط، وإرفاق​ الملفات المطلوبة.'
     },
     {
       id: 6,
       descriptionEn: 'Pay the fees (if any).',
-      descriptionAr: 'ادفع الرسوم (إن وُجدت)'
+      descriptionAr: 'ادفع الرسوم (إن وُجدت).'
     },
     {
       id: 7,
       descriptionEn: 'Share your feedback about the service (optional).',
-      descriptionAr: 'شاركنا تقييم الخدمة (اختياري)'
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).'
     }
   ];
 
   stepsLicenseNonNetwork = [
     {
       id: 1,
-      descriptionAr: "اضغط على \"بدء الخدمة\"",
-      descriptionEn: "Click on \"Start Service\""
+      descriptionAr: 'اضغط على "بدء الخدمة".',
+      descriptionEn: 'Click on "Start Service".'
     },
     {
       id: 2,
-      descriptionAr: "قم بتعبئة البيانات وإرفاق الملفات المطلوبة",
-      descriptionEn: "Fill in the data and attach the required files"
+      descriptionAr: 'قم بتعبئة البيانات وإرفاق الملفات المطلوبة.',
+      descriptionEn: 'Fill in the data and attach the required files.'
     },
     {
       id: 3,
-      descriptionAr: "تأكد من مطابقة الشروط والمتطلبات اللازمة",
-      descriptionEn: "Ensure compliance with the necessary conditions and requirements"
+      descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة.',
+      descriptionEn: 'Ensure compliance with the necessary conditions and requirements.'
     },
     {
       id: 4,
-      descriptionAr: "تأكيد الطلب عبر النفاذ الوطني الموحد",
-      descriptionEn: "Confirm the request through the Unified National Access"
+      descriptionAr: 'تأكيد الطلب عبر النفاذ الوطني الموحد.',
+      descriptionEn: 'Confirm the request through the Unified National Access.'
     }
-  ]
-
+  ];
 
   steepNotLicense = [
     {
       id: 1,
-      descriptionEn: 'Click on "Start Service"',
-      descriptionAr: 'الضغط على خيار بدء الخدمة',
+      descriptionEn: 'Click on "Start Service".',
+      descriptionAr: 'الضغط على خيار بدء الخدمة.'
     },
     {
       id: 2,
       descriptionEn: 'Log in through the National Single Sign-On (Nafath).',
-      descriptionAr: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد',
+      descriptionAr: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد.'
     },
     {
       id: 3,
-      descriptionEn: 'Fill out the Complaint Escalation Form. ',
-      descriptionAr: 'قم بتعبئة نموذج تصعيد الشكوى',
+      descriptionEn: 'Fill out the Complaint Escalation Form.',
+      descriptionAr: 'قم بتعبئة نموذج تصعيد الشكوى.'
     },
     {
       id: 4,
-      descriptionEn: 'Optionally, share your feedback on the service',
-      descriptionAr: 'شاركنا تقييم الخدمة (اختياري)',
-    },
+      descriptionEn: 'Optionally, share your feedback on the service.',
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).'
+    }
   ];
 
 

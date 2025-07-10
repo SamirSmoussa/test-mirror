@@ -40,8 +40,8 @@ export class WaterAcademyComponent {
   pageName: ILocalizedItem = { en: 'Water Academy', ar: 'أكاديمية المياه' };
 
   description: ILocalizedItem = {
-    ar: 'في أكاديميــة الميــاه -الذراع التدريبي للهيئة السعودية للمياه-، نحــن نلتزم بصناعة مســتقبل صناعــة الميــاه مــن خلال التــميز في التدريــب والابتــكار. وتتمثل مهمتنــا في بناء القدرات وتطوير الكفاءات في قطــاع الميــاه عبر تزويــد الأفــراد بالمعرفــة، وتمكين الشركات بقوة عاملة مهنية متخصصة وفعالة، تدعم الابتكار وتواكب أحدث التقنيــات والمعايير الدولية. ســواء كنــت مهندساً، فنياً، أو قائــداً بأي جهة محليــة أو دولية، فإننــا نوفر فرصــاً تدريبية شــاملة تمكّــن الأفراد مــن إحــداث تــأثير إيجــابي في المجتمــع، والبيئــة والاقتصــاد. انضم إلينا  في رحلتنــا نحو مســتقبل مســتدام يُلهم الأجيـال القادمة.',
-    en: 'At the Water Academy — the training arm of the Saudi Water Authority — we are committed to shaping the future of the water industry through excellence in training and innovation. Our mission is to build capabilities and develop competencies across the water sector by equipping individuals with knowledge and empowering organizations with a specialized, professional workforce that drives innovation and aligns with the latest technologies and international standards. Whether you are an engineer, technician, or leader from a local or international entity, we offer comprehensive training opportunities that enable individuals to make a positive impact on society, the environment, and the economy.'
+    ar: 'في أكاديميــة الميــاه -الذراع التدريبي للهيئة السعودية للمياه-، نحن نلتزم بصناعة مستقبل قطاع المياه مــن خلال التــميز في التدريــب والابتــكار. وتتمثل مهمتنــا في بناء القدرات وتطوير الكفاءات في قطــاع الميــاه عبر تزويــد الأفــراد بالمعرفــة، وتمكين الشركات بقوى عاملة مهنية متخصصة وفعالة، تدعم الابتكار وتواكب أحدث التقنيــات والمعايير الدولية. سواء كنت قائداً، مهندساً، فنياً، أو طالباً في جهة محلية أو دولية، فإننــا نوفر فرصــاً تدريبية شــاملة تمكٌن الأفراد والجهات من إحداث تأثير إيجابي في المجتمــع، والبيئــة والاقتصــاد. انضم إلينا  في رحلتنــا نحو مســتقبل مســتدام يُلهم الأجيـال القادمة.',
+    en: 'At the Water Academy — the training arm of the Saudi Water Authority — we are committed to shaping the future of the water industry through excellence in training and innovation. Our mission is to build capabilities and develop competencies across the water sector by equipping individuals with knowledge and empowering companies with a specialized, professional workforce that drives innovation and aligns with the latest technologies and international standards. Whether you are a leader, engineer or technician from a local or international entity, we offer comprehensive training opportunities that enable individuals to make a positive impact on society, the environment, and the economy. Join us on our journey toward a sustainable future that inspires generations to come.'
   };
   keywords: ILocalizedItem = {
     en: 'Water Academy, Saudi Water Authority, training, capacity building, innovation, water sector, sustainable development, international standards, professional workforce, knowledge empowerment, technical training, future of water',
@@ -247,7 +247,7 @@ export class WaterAcademyComponent {
       icon: "../../../../../assets/images/dga-icons/building-02.svg",
       value: 32,
       type: {
-        en: 'Training Classrooms',
+        en: 'Training Halls',
         ar: 'قاعة تدريبية'
       }
     },
@@ -281,19 +281,19 @@ export class WaterAcademyComponent {
     {
       id: 5,
       icon: "../../../../../assets/images/dga-icons/lab2.svg",
-      value: 1,
+      value: 80,
       type: {
-        en: 'Testing Lab',
-        ar: 'معمل للاختبارات'
+        en: 'Testing Stations at the Testing Center',
+        ar: 'وحدة اختبار في مركز الاختبارات'
       }
     },
     {
       id: 6,
-      icon: "../../../../../assets/images/dga-icons/Facility.svg",
-      value: 1,
+      icon: "../../../../../assets/images/dga-icons/building-02.svg",
+      value: 700,
       type: {
-        en: 'Laboratory Facility',
-        ar: 'معمل مختبرات'
+        en: 'Seat Auditorium Capacity',
+        ar: 'سعة مقاعد المسرح'
       }
     },
     {
@@ -308,20 +308,20 @@ export class WaterAcademyComponent {
     {
       id: 8,
       icon: "../../../../../assets/images/dga-icons/Restaurant.svg",
-      value: 1,
+      value: 7,
       type: {
-        en: 'Restaurant and Auditorium',
-        ar: 'مطعم و مسرح'
+        en: 'Food and Beverage Services',
+        ar: 'خدمات مأكولات ومشروبات'
       }
     },
 
     {
       id: 9,
       icon: "../../../../../assets/images/dga-icons/Trainers.png",
-      value: 1,
+      value: 160,
       type: {
-        en: 'Hospitality Services',
-        ar: 'خدمات الضيافة'
+        en: 'Residential Rooms for Trainees',
+        ar: 'غرفة سكنية للمتدربين'
       }
     }
   ];
@@ -387,6 +387,11 @@ export class WaterAcademyComponent {
       en: 'Accreditation from the Education & Training Evaluation Commission – Masar Center '
     }
   ]
+  InstitutionalAccreditationPartner = [
+    "../../../../../assets/images/water-academy/ISO545.webp",
+    "../../../../../assets/images/water-academy/IACET.png",
+    "../../../../../assets/images/water-academy/msar.jpg",
+  ]
 
   Licensing = [
     {
@@ -446,7 +451,13 @@ export class WaterAcademyComponent {
     },
 
   ]
-
+  ProgrammaticAccreditationParts = [
+    "../../../../../assets/images/water-academy/CARE.png",
+    "../../../../../assets/images/water-academy/City&Guilds.png",
+    "../../../../../assets/images/water-academy/abb.webp",
+    "../../../../../assets/images/water-academy/CIWEM.webp",
+    "../../../../../assets/images/water-academy/kafah.svg",
+  ]
   Approvals = [
     "../../../../../assets/images/water-academy/approve-1.svg",
     "../../../../../assets/images/water-academy/approve-2.svg",
