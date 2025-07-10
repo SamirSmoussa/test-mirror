@@ -127,7 +127,34 @@
     </div>
   </div>
 
-  <section class="w-full" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out">
+  <!-- Second Section -->
+  <section class="relative w-full   pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)] ">
+        {{ valuesTitle[language] }}
+      </h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-[24px] w-[80%] md:w-full mx-auto">
+        <ng-container *ngFor="let value of values; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 300" [attr.data-aos-once]="'true'"
+            class=" flex gap-6 flex-col items-center justify-start">
+            <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
+            <h3 class="text-[24px] text-center xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
+              {{language === "ar" ? value.ar : value.en}}
+            </h3>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="w-full bg-[var(--gray-bg-color)]" data-aos="fade-up" data-aos-duration="800"
+    data-aos-easing="ease-out">
     <div class="dga-container py-5 lg:py-10 relative">
       <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">

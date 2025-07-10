@@ -119,7 +119,33 @@ export class DgaAboutUsComponent {
     },
   ];
 
+  valuesTitle: ILocalizedItem = {
+    en: 'Values',
+    ar: 'القيـم',
+  };
 
+  values = [
+    {
+      en: 'Responsibility',
+      ar: 'المسؤولية',
+      icon: '../../assets/images/dga-icons/user-star-01.svg',
+    },
+    {
+      en: 'Sustainability',
+      ar: 'الاستدامة',
+      icon: '../../assets/images/dga-icons/plant-03.svg',
+    },
+    {
+      en: 'Integration and Communication',
+      ar: 'التكامل و التواصل',
+      icon: '../../assets/images/dga-icons/user-group.svg'
+    },
+    {
+      en: 'Innovation',
+      ar: 'الابتكار',
+      icon: '../../assets/images/dga-icons/give-star.svg',
+    },
+  ];
   pageName: ILocalizedItem = { en: 'Overview and Establishment of the Authority', ar: 'نبذة عن الهيئة والتأسيس' };
 
   constructor(

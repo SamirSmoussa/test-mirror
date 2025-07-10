@@ -38,7 +38,7 @@ export class CustomerCharterComponent implements OnInit {
 
   commitmentContent: ILocalizedItem = {
     en: "This charter reflects the Saudi Water Authority’s commitment to the highest standards of transparency, quality, and sustainability. Its digital portal serves as an effective point of engagement with all beneficiaries.",
-    ar: 'يجسد هذا الميثاق التزام الهيئة السعودية للمياه بأعلى معايير الشفافية، والجودة، والاستدامة​، حيث تمثل بوابتها الإلكترونية نقطة التقاء فاعلة مع جميع المستفيدين.',
+    ar: 'يجسد هذا الميثاق التزام الهيئة السعودية للمياه بأعلى معايير الشفافية والجودة والاستدامة، حيث تمثل بوابتها الإلكترونية نقطة التقاء فاعلة مع جميع المستفيدين.',
   };
 
   // Authority Commitments section

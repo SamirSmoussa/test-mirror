@@ -70,7 +70,7 @@ export class DgaHomeComponent implements OnInit {
   };
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
-    ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه والبيئة وتقوم بعدة أدوار وهي:',
+    ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه وتقوم بعدة أدوار وهي:',
   }
   cardsData: ICardWithContent[] = [
     {

@@ -521,10 +521,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-open-data',
-    loadComponent: () =>
-      import(
-        './features/open-data/components/dga-open-data-request/dga-open-data-request.component'
-      ).then((m) => m.DgaOpenDataRequestComponent),
+    redirectTo: 'open-data-request'
   },
 
   // الاستعلام عن معاملة
