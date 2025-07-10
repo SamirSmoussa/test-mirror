@@ -145,7 +145,9 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   
     // console.log("yyyyyy router.url: " + this.url);
     // console.log("yyyyyy ratingPath: " + ratingPath);
-  
+    // console.log("yyyyyy isServiceDetails? " + this.isServiceDetails);
+    // console.log("yyyyyy isService? " + this.isService);
+
     if (ratingPath) {
       // Use window.location.pathname to get the FULL path with language
       const fullPath = this.isBrowser ? window.location.pathname : this.url;
