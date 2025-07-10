@@ -196,7 +196,7 @@ export class DgaTransactionInqueryFormComponent {
             return {
               value: dept.DEPT_NO,
               // label: dept.DEPT_DSCR_AR // or DEPT_DSCR based on language preference
-               label: dept.DEPT_DSCR
+              label: dept.DEPT_DSCR
             };
           });
 
@@ -366,7 +366,7 @@ export class DgaTransactionInqueryFormComponent {
       })
     }
   }
-
+  ratingShown = false
   submitForm() {
     this.noResult = null
     this.result = null
@@ -428,6 +428,19 @@ export class DgaTransactionInqueryFormComponent {
         if (response.ErrorCode == null) {
 
           this.result = response;
+          if (!this.ratingShown) {
+            this.ratingShown = true;
+            setTimeout(() => {
+              this.sweetAlertService.successWithRating(
+                this.en == 'en'
+                  ? 'Rate the Service'
+                  : 'قيّم الخدمة',
+                this.en == 'en'
+                  ? 'We appreciate your feedback on this service.'
+                  : 'نقدّر تقييمك لهذه الخدمة.'
+              );
+            }, 5000);
+          }
         }
         else {
 
