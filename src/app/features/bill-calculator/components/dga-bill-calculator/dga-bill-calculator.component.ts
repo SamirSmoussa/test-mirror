@@ -264,7 +264,7 @@ export class DgaBillCalculatorComponent {
               ? 'We appreciate your feedback on this service.'
               : 'نقدّر تقييمك لهذه الخدمة.'
           );
-        }, 5000);
+        }, 30000);
       }
     }
   }
