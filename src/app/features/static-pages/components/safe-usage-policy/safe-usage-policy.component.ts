@@ -96,7 +96,7 @@ export class SafeUsagePolicyComponent implements OnInit {
       ar: 'استخدام البوابة من أجل انتحال شخصية، أو ما شبه في أنشطة غير شرعية ومشبوهة تخالف الأمن الوطني.',
     },
     {
-      en: 'Engaging in questionable activities through the portal or misusing its data in violation of intellectual property rights or personal and public data ownership rights.',
+      en: 'Engaging in questionable activities through the portal or misusing its data in violation of Intellectual Property Rights or personal and public data ownership rights.',
       ar: 'استخدام البوابة الخاصة بالهيئة في أعمال مشبوهة، أو استخدام​ البيانات التي تحتويها بشكل مسيء بحقوق الملكية الفكرية، أو الحقوق​ العامة والخاصة بالمالكين للبيانات.',
     },
     {

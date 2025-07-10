@@ -341,92 +341,144 @@
 
     <div class="dga-container">
       <!-- Main Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pb-10">
-        <!-- Column 1 - الجهة -->
-        <div class="flex flex-col">
-          <h3
-            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
-            data-aos="fade-in" data-aos-delay="400" data-aos-duration="800" data-aos-easing="ease-out"
-            data-aos-once="true">
-            {{ en == 'en' ? 'Approvals' : 'الجهة' }}
-          </h3>
-          <div class="flex-1 space-y-4">
-            <div *ngFor="let item of Approvals; let i = index"
-              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
-              data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800"
-              data-aos-easing="ease-out" data-aos-once="true">
-              <div class="text-start flex-1 flex items-center justify-center">
-                <img [src]="item" alt="approvals" class="max-h-16 max-w-full object-contain">
+      <div class="flex w-full flex-col xl:flex-row gap-6 pb-10">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-2 rounded-xl">
+          <div class="flex flex-col">
+            <h3
+              class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+              data-aos="fade-in" data-aos-delay="400" data-aos-duration="800" data-aos-easing="ease-out"
+              data-aos-once="true">
+              {{ en == 'en' ? 'Approvals' : 'الجهة' }}
+            </h3>
+            <div class="flex-1 space-y-4">
+              <div *ngFor="let item of Approvals; let i = index"
+                class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800"
+                data-aos-easing="ease-out" data-aos-once="true">
+                <div class="text-start flex-1 flex items-center justify-center">
+                  <img [src]="item" alt="approvals" class="max-h-16 max-w-full object-contain">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 - ترخيص/اعتماد مقدم خدمات -->
+          <div class="flex flex-col">
+            <h3
+              class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+              data-aos="fade-in" data-aos-delay="500" data-aos-duration="800" data-aos-easing="ease-out"
+              data-aos-once="true">
+              {{ en == 'en' ? 'Service Provider Licensing / Accreditation' : 'ترخيص/اعتماد مقدم خدمات' }}
+            </h3>
+            <div class="flex-1 space-y-4">
+              <div *ngFor="let item of Licensing; let i = index"
+                class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                data-aos="fade-in" [attr.data-aos-delay]="700 + (i * 100)" data-aos-duration="800"
+                data-aos-easing="ease-out" data-aos-once="true">
+                <div class="text-start flex-1">
+                  <p class="text-sm text-gray-600 leading-relaxed">
+                    {{ en == 'en' ? item.en : item.ar }}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Column 2 - ترخيص/اعتماد مقدم خدمات -->
-        <div class="flex flex-col">
-          <h3
-            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
-            data-aos="fade-in" data-aos-delay="500" data-aos-duration="800" data-aos-easing="ease-out"
-            data-aos-once="true">
-            {{ en == 'en' ? 'Service Provider Licensing / Accreditation' : 'ترخيص/اعتماد مقدم خدمات' }}
-          </h3>
-          <div class="flex-1 space-y-4">
-            <div *ngFor="let item of Licensing; let i = index"
-              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
-              data-aos="fade-in" [attr.data-aos-delay]="700 + (i * 100)" data-aos-duration="800"
-              data-aos-easing="ease-out" data-aos-once="true">
-              <div class="text-start flex-1">
-                <p class="text-sm text-gray-600 leading-relaxed">
-                  {{ en == 'en' ? item.en : item.ar }}
-                </p>
+
+
+        <div class="flex flex-col w-full gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4  bg-white  p-2 rounded-xl">
+            <div class="flex flex-col">
+              <h3
+                class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+                data-aos="fade-in" data-aos-delay="400" data-aos-duration="800" data-aos-easing="ease-out"
+                data-aos-once="true">
+                {{ en == 'en' ? 'Approvals' : 'الجهة' }}
+              </h3>
+              <div class="flex-1 space-y-4">
+                <div *ngFor="let item of InstitutionalAccreditationPartner; let i = index"
+                  class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                  data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800"
+                  data-aos-easing="ease-out" data-aos-once="true">
+                  <div class="text-start flex-1 flex items-center justify-center">
+                    <img [src]="item" alt="approvals" class="max-h-16 max-w-full object-contain">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 3 - اعتماد مؤسسي -->
+            <div class="flex flex-col">
+              <h3
+                class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+                data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
+                data-aos-once="true">
+                {{ en == 'en' ? 'Institutional Accreditation' : 'اعتماد مؤسسي' }}
+              </h3>
+              <div class="flex-1 space-y-4">
+                <div *ngFor="let item of InstitutionalAccreditation; let i = index"
+                  class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                  data-aos="fade-in" [attr.data-aos-delay]="800 + (i * 100)" data-aos-duration="800"
+                  data-aos-easing="ease-out" data-aos-once="true">
+                  <div class="text-start flex-1">
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                      {{ en == 'en' ? item.en : item.ar }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white  p-2 rounded-xl">
+            <div class="flex flex-col">
+              <h3
+                class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+                data-aos="fade-in" data-aos-delay="400" data-aos-duration="800" data-aos-easing="ease-out"
+                data-aos-once="true">
+                {{ en == 'en' ? 'Approvals' : 'الجهة' }}
+              </h3>
+              <div class="flex-1 space-y-4">
+                <div *ngFor="let item of ProgrammaticAccreditationParts; let i = index"
+                  class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                  data-aos="fade-in" [attr.data-aos-delay]="600 + (i * 100)" data-aos-duration="800"
+                  data-aos-easing="ease-out" data-aos-once="true">
+                  <div class="text-start flex-1 flex items-center justify-center">
+                    <img [src]="item" alt="approvals" class="max-h-16 max-w-full object-contain">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 4 - اعتماد برامجي -->
+            <div class="flex flex-col">
+              <h3
+                class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
+                data-aos="fade-in" data-aos-delay="700" data-aos-duration="800" data-aos-easing="ease-out"
+                data-aos-once="true">
+                {{ en == 'en' ? 'Programmatic Accreditation' : 'اعتماد برامجي' }}
+              </h3>
+              <div class="flex-1 space-y-4">
+                <div *ngFor="let item of ProgrammaticAccreditation; let i = index"
+                  class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 border transform hover:-translate-y-1 h-28 flex items-center"
+                  data-aos="fade-in" [attr.data-aos-delay]="900 + (i * 100)" data-aos-duration="800"
+                  data-aos-easing="ease-out" data-aos-once="true">
+                  <div class="text-start flex-1">
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                      {{ en == 'en' ? item.en : item.ar }}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Column 3 - اعتماد مؤسسي -->
-        <div class="flex flex-col">
-          <h3
-            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
-            data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
-            data-aos-once="true">
-            {{ en == 'en' ? 'Institutional Accreditation' : 'اعتماد مؤسسي' }}
-          </h3>
-          <div class="flex-1 space-y-4">
-            <div *ngFor="let item of InstitutionalAccreditation; let i = index"
-              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
-              data-aos="fade-in" [attr.data-aos-delay]="800 + (i * 100)" data-aos-duration="800"
-              data-aos-easing="ease-out" data-aos-once="true">
-              <div class="text-start flex-1">
-                <p class="text-sm text-gray-600 leading-relaxed">
-                  {{ en == 'en' ? item.en : item.ar }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Column 4 - اعتماد برامجي -->
-        <div class="flex flex-col">
-          <h3
-            class="text-xl font-semibold text-[var(--dga-black-text-color)] bg-[#F3F4F6] text-center mb-6 py-4 rounded-xl"
-            data-aos="fade-in" data-aos-delay="700" data-aos-duration="800" data-aos-easing="ease-out"
-            data-aos-once="true">
-            {{ en == 'en' ? 'Programmatic Accreditation' : 'اعتماد برامجي' }}
-          </h3>
-          <div class="flex-1 space-y-4">
-            <div *ngFor="let item of ProgrammaticAccreditation; let i = index"
-              class="bg-white rounded-xl shadow-lg p-6 shadow-lg p-2 transform hover:-translate-y-1 h-28 flex items-center"
-              data-aos="fade-in" [attr.data-aos-delay]="900 + (i * 100)" data-aos-duration="800"
-              data-aos-easing="ease-out" data-aos-once="true">
-              <div class="text-start flex-1">
-                <p class="text-sm text-gray-600 leading-relaxed">
-                  {{ en == 'en' ? item.en : item.ar }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   </section>

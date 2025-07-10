@@ -45,7 +45,7 @@ export class DgaPoliciesComponent implements OnInit {
     {
       name:
         this.en === 'en'
-          ? 'Intellectual property rights'
+          ? 'Intellectual Property Rights'
           : 'حقوق الملكية الفكرية',
       url: '/intellectual-property-rights',
     },
@@ -188,10 +188,10 @@ export class DgaPoliciesComponent implements OnInit {
     if (this.currentRoute === 'intellectual-property-rights') {
       this.title =
         this.en === 'en'
-          ? 'Intellectual property rights'
+          ? 'Intellectual Property Rights'
           : 'حقوق الملكية الفكرية';
 
-      this.pageName = { en: 'Intellectual property rights', ar: 'حقوق الملكية الفكرية' };
+      this.pageName = { en: 'Intellectual Property Rights', ar: 'حقوق الملكية الفكرية' };
 
       // array for policies content
       this.policies = [
@@ -215,14 +215,14 @@ export class DgaPoliciesComponent implements OnInit {
           "titlear": "التراخيص والاستخدام العادل",
           "titleen": "Licensing and Fair Use",
           "contentar": "قد تسمح الهيئة السعودية للمياه باستخدام بعض المحتويات المتاحة على موقعها لأغراض غير تجارية، بشرط الحصول على إذن كتابي مسبق، والالتزام​ بسياسة الاستخدام العادل. هذا الاستخدام يجب أن يكون لأغراض تعليمية، أو ​ بحثية، ولا يجب أن يؤثر في حقوق الملكية للهيئة، أو​ أن يتسبب في أي أضرار مادية.",
-          "contenten": "The Saudi Water Authority may permit the use of some content available on its website for non-commercial purposes, provided prior written permission is obtained and the fair use policy is adhered to. Such use should be for educational or research purposes and should not infringe on the Authority's intellectual property rights or cause any financial harm."
+          "contenten": "The Saudi Water Authority may permit the use of some content available on its website for non-commercial purposes, provided prior written permission is obtained and the fair use policy is adhered to. Such use should be for educational or research purposes and should not infringe on the Authority's Intellectual Property Rights or cause any financial harm."
         },
         {
           "id": 4,
           "titlear": "انتهاكات حقوق الملكية الفكرية",
           "titleen": "Intellectual Property Violations",
           "contentar": "في حال حدوث أي انتهاك لحقوق الملكية الفكرية الخاصة بالهيئة السعودية للمياه، ستتخذ الهيئة كافة الإجراءات القانونية اللازمة لحماية حقوقها. يُنصح المستخدمون بالإبلاغ عن أي انتهاك محتمل فور اكتشافه، وسيتم التحقيق في الأمر، واتخاذ​ التدابير المناسبة. الهيئة تحتفظ بحقها الكامل في المطالبة بالتعويضات عن أي أضرار ناتجة عن هذا الانتهاك.",
-          "contenten": "In the event of any intellectual property rights violations concerning the Saudi Water Authority, the Authority will take all necessary legal actions to protect its rights. Users are encouraged to report any potential violations as soon as they are discovered, and the matter will be investigated with appropriate measures taken. The Authority reserves its full right to seek compensation for any damages resulting from such violations."
+          "contenten": "In the event of any Intellectual Property Rights violations concerning the Saudi Water Authority, the Authority will take all necessary legal actions to protect its rights. Users are encouraged to report any potential violations as soon as they are discovered, and the matter will be investigated with appropriate measures taken. The Authority reserves its full right to seek compensation for any damages resulting from such violations."
         }
 
       ]
@@ -235,7 +235,7 @@ export class DgaPoliciesComponent implements OnInit {
     // tags data
     const title = this.en === 'en' ? 'SWA | ' + this.pageName[this.en] : 'الهيئة السعودية للمياه | ' + this.pageName[this.en];
     const description: ILocalizedItem = {
-      en: 'The Saudi Water Authority provides comprehensive terms of use, privacy policies, and intellectual property rights protections to ensure user trust and compliance with global standards. As sustainability is one of our core values, we follow an ambitious roadmap aligned with the Kingdom of Saudi Arabia’s Vision 2030, ensuring transparency and security in every aspect of our operations. ' + this.pageName[this.en],
+      en: 'The Saudi Water Authority provides comprehensive terms of use, privacy policies, and Intellectual Property Rights protections to ensure user trust and compliance with global standards. As sustainability is one of our core values, we follow an ambitious roadmap aligned with the Kingdom of Saudi Arabia’s Vision 2030, ensuring transparency and security in every aspect of our operations. ' + this.pageName[this.en],
       ar: 'توفر الهيئة السعودية للمياه شروط استخدام شاملة، وسياسات خصوصية، وحماية لحقوق الملكية الفكرية لضمان ثقة المستخدمين والامتثال للمعايير العالمية. كون الاستدامة إحدى قيمنا الأساسية، فإننا نتبع خارطة طريق طموحة تتماشى مع رؤية المملكة العربية السعودية 2030، مما يضمن الشفافية والأمان في كل جانب من جوانب عملياتنا.' + this.pageName[this.en],
     };
     const keywords: ILocalizedItem = {

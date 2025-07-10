@@ -48,7 +48,7 @@ export class DgaSlideServicesComponent {
     if (this.isBrowser) {
       this.eService.loadAllServices().subscribe((data: any) => {
         console.log(data);
-        this.serviceData = data.filter((service: any) => service.beneficiaries == 'Individual');
+        this.serviceData = data.filter((service: any) => service.beneficiaries.includes('Individual'));
 
         this.serviceData.sort((a, b) => {
           // Check if service has beneficiaries array
