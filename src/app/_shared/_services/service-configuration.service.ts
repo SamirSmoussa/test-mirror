@@ -42,7 +42,7 @@ export class ServiceConfigurationService {
       id: 5,
       serviceUrl: '/services/request-service/inquiry-citizens-violation-report',
       detailsUrl: '/services/inquiry-citizens-violation-report',
-      hasRating: false,
+      hasRating: true,
       nameEn: 'Inquiry Citizens Violation Report',
       nameAr: 'خدمة الاستعلام عن بلاغ'
     },
