@@ -73,13 +73,13 @@ interface MenuItem {
                 [href]="changeLang('ar')"
                 class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F8F9FA] hover:bg-[var(--dga-gray-border-color)] text-[var(--dga-black-text-color)] transition-all">
                 <img   src="../../../../assets/images/dga-icons/Leading Icon.svg"
-                class="w-5 h-5" alt="language" />
+                class="w-5 h-5" alt="language" loading="lazy"/>
                 <span class="text-sm">العربية</span>
               </a>
               <a *ngIf="en == 'ar'"
                 [href]="changeLang('en')"
                 class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F8F9FA] hover:bg-[var(--dga-gray-border-color)] text-[var(--dga-black-text-color)] transition-all">
-                <img src="../../../../assets/images/dga-icons/Leading Icon.svg" class="w-5 h-5" alt="language" />
+                <img src="../../../../assets/images/dga-icons/Leading Icon.svg" class="w-5 h-5" alt="language" loading="lazy"/>
                 <span class="text-sm">EN</span>
               </a>
 

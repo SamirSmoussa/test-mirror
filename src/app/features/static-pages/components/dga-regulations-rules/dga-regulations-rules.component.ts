@@ -47,7 +47,47 @@ export class DgaRegulationsRulesComponent {
 
   pageName: ILocalizedItem = { en: 'Rules, regulations and decisions', ar: 'الأنظمة واللوائح والقرارات' };
 
-  ruleList: Object[] = [
+  ruleList = [
+    {
+      id: 'water_distribution_activity_code',
+      TitleAr: 'كود نشاط توزيع المياه',
+      TitleEn: 'Water Distribution Activity Code',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
+      TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
+      TitleEn: 'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'code_for_the_transmission_of_desalinated_and_treated-water',
+      TitleAr: 'كود نقل المياه المحلاة والمنقاة',
+      TitleEn: 'Code for the Transmission of Desalinated and Treated Water',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'rules_document_for_the_provision_of_water_and_wastewater_services_to_approved-developments',
+      TitleAr: 'وثيقة قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة',
+      TitleEn: 'Rules Document for the Provision of Water and Wastewater Services to Approved Developments',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+
+
+
+
+
+
+
+
     {
       id: '1',
       TitleAr: 'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات​ التنظيمية للهيئة السعودية للمياه',
@@ -185,7 +225,7 @@ export class DgaRegulationsRulesComponent {
   showDotsAfter = false;
   paginatedRules: any;
   selectedTab: string = 'All';
-  bkRuleList: Object[] = [];
+  bkRuleList: any[] = [];
   form = this.fb.group({
     search: [''],
   });

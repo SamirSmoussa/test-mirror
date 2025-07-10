@@ -117,8 +117,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'أكاديمية المياه',
             titleEn: 'Water Academy',
-            url: 'https://www.swacademy.com/ar',
-            external: true,
+            url: '/water-academy',
           },
 
           {

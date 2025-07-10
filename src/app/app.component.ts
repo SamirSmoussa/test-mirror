@@ -120,7 +120,7 @@ export class AppComponent implements OnInit {
         if (!event.urlAfterRedirects.includes('#')) {
           if (this.canShowEvaluationSection && !!this.evaluationSection) {
             this.evaluationSection.reset();
-            this.evaluationSection.getUserIp();
+            // this.evaluationSection.getUserIp();
             this.evaluationSection.getReasons();
             this.evaluationSection.getEvaluationCounts();
           }
@@ -132,9 +132,9 @@ export class AppComponent implements OnInit {
       }
 
       if (this.isBrowser) {
-        setTimeout(() => {
-          AOS.refresh();
-        }, 100);
+        // setTimeout(() => {
+        //   AOS.refresh();
+        // }, 100);
 
         // Update UserWay widget visibility on route change
         this.updateUserWayWidgetVisibility();
@@ -144,7 +144,33 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
+    // this.router.events.subscribe(event => {
+    //   AOS.refresh();
+    // });
+
+    // if (isPlatformBrowser(this.platformId)) {
+    //   this.userwayService.loadUserway('bottom-right');
+    // }
+  }
+
+  ngOnChanges() {
+    // console.log(`ngOnChanges - data is `);
+  }
+
+  // ngDoCheck() {
+  //   console.log("ngDoCheck")
+  // }
+
+  ngAfterContentInit() {
+    // console.log("ngAfterContentInit");
+  }
+
+  // ngAfterContentChecked() {
+  //   console.log("ngAfterContentChecked");
+  // }
+
+  ngAfterViewInit() {
+        if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
       const lang = this.currentLang;
@@ -562,34 +588,6 @@ export class AppComponent implements OnInit {
         this.updateUserWayWidgetVisibility();
       }, 0); // Adjust the delay as necessary
     }
-
-    // this.router.events.subscribe(event => {
-    //   AOS.refresh();
-    // });
-
-    // if (isPlatformBrowser(this.platformId)) {
-    //   this.userwayService.loadUserway('bottom-right');
-    // }
-  }
-
-  ngOnChanges() {
-    // console.log(`ngOnChanges - data is `);
-  }
-
-  // ngDoCheck() {
-  //   console.log("ngDoCheck")
-  // }
-
-  ngAfterContentInit() {
-    // console.log("ngAfterContentInit");
-  }
-
-  // ngAfterContentChecked() {
-  //   console.log("ngAfterContentChecked");
-  // }
-
-  ngAfterViewInit() {
-    // console.log("ngAfterViewInit");
   }
 
   // ngAfterViewChecked() {
@@ -742,7 +740,7 @@ export class AppComponent implements OnInit {
       // If the widget is not yet loaded, try again after a short delay
       setTimeout(() => {
         this.updateUserWayWidgetVisibility();
-      }, 500);
+      }, 1000);//How frequent userway widget connection has to be checked
     }
   }
 
