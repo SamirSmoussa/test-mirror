@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class ServiceConfigurationService {
-  
+
   private readonly services: ServiceConfig[] = [
     {
       id: 1,
@@ -18,7 +18,7 @@ export class ServiceConfigurationService {
       id: 2,
       serviceUrl: '/services/service-calculator/water-bill-calculator',
       detailsUrl: null,
-      hasRating: false,
+      hasRating: true,
       nameEn: 'Water Bill Calculator',
       nameAr: 'حاسبة فاتورة المياه'
     },
@@ -26,7 +26,7 @@ export class ServiceConfigurationService {
       id: 3,
       serviceUrl: '/services/request-service/inquiry-complaints',
       detailsUrl: '/services/inquiry-complaints',
-      hasRating: false,
+      hasRating: true,
       nameEn: 'Inquiry Complaints Service',
       nameAr: 'خدمة الاستعلام عن الشكوى'
     },
@@ -42,7 +42,7 @@ export class ServiceConfigurationService {
       id: 5,
       serviceUrl: '/services/request-service/inquiry-citizens-violation-report',
       detailsUrl: '/services/inquiry-citizens-violation-report',
-      hasRating: false,
+      hasRating: true,
       nameEn: 'Inquiry Citizens Violation Report',
       nameAr: 'خدمة الاستعلام عن بلاغ'
     },
@@ -58,7 +58,7 @@ export class ServiceConfigurationService {
       id: 7,
       serviceUrl: '/services/request-service/request-saudi-water-quality-index/sawqi',
       detailsUrl: '/services/request-service/request-saudi-water-quality-index',
-      hasRating: false,
+      hasRating: true,
       nameEn: 'Saudi Water Quality Index Service',
       nameAr: 'خدمة مؤشر جودة المياه السعودي'
     },
@@ -141,7 +141,8 @@ export class ServiceConfigurationService {
       hasRating: true,
       nameEn: 'Submit Citizens Violation Report',
       nameAr: 'خدمة تقديم البلاغات'
-    }
+    },
+
   ];
 
   constructor() { }
@@ -165,7 +166,7 @@ export class ServiceConfigurationService {
    * Check if the current URL is specifically a service details page (not the service itself)
    */
   isServiceDetails(currentUrl: string): boolean {
-    return this.services.some(service => 
+    return this.services.some(service =>
       service.detailsUrl && this.urlMatches(currentUrl, service.detailsUrl)
     );
   }
@@ -175,13 +176,13 @@ export class ServiceConfigurationService {
    */
   getServiceByUrl(currentUrl: string): ServiceConfig | null {
     // STEP 1: First check if current URL matches any serviceUrl (exact match)
-    let matchedService = this.services.find(service => 
+    let matchedService = this.services.find(service =>
       this.urlMatches(currentUrl, service.serviceUrl)
     );
 
     // STEP 2: If no serviceUrl match, then check detailsUrl
     if (!matchedService) {
-      matchedService = this.services.find(service => 
+      matchedService = this.services.find(service =>
         service.detailsUrl && this.urlMatches(currentUrl, service.detailsUrl)
       );
     }
@@ -224,8 +225,8 @@ export class ServiceConfigurationService {
     const normalizedConfig = normalizeUrl(configUrl);
 
     // Check exact match or if current URL starts with config URL
-    return normalizedCurrent === normalizedConfig || 
-           normalizedCurrent.startsWith(normalizedConfig);
+    return normalizedCurrent === normalizedConfig ||
+      normalizedCurrent.startsWith(normalizedConfig);
   }
 }
 
