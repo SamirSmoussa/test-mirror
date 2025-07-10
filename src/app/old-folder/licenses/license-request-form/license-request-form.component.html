@@ -35,18 +35,18 @@
 
       <app-text-input-modern-2 [formControl]="$any(form.get('companyName'))"
         [label]="en == 'en' ? 'Company Name' : 'اسم الشركة'"
-        [placeholder]="en == 'en' ? 'Enter company name' : 'أدخل اسم الشركة'"
+        [placeholder]="en == 'en' ? 'Enter company name' : 'ادخل اسم الشركة'"
         [isRequired]="true"></app-text-input-modern-2>
 
       <app-text-input-modern-2 [formControl]="$any(form.get('commercialRegisterNumber'))" [label]="
           en == 'en' ? 'Commercial Register Number' : 'رقم السجل التجاري'
         " [placeholder]="
-          en == 'en' ? 'Enter register number' : 'أدخل رقم السجل التجاري'
+          en == 'en' ? 'Enter register number' : 'ادخل رقم السجل التجاري'
         " [isRequired]="true" [isNumericOnly]="true"></app-text-input-modern-2>
 
       <app-text-input-modern-2 [formControl]="$any(form.get('fullName'))"
         [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
-        [placeholder]="en == 'en' ? 'Enter full name' : 'أدخل الاسم الكامل'"
+        [placeholder]="en == 'en' ? 'Enter full name' : 'ادخل الاسم الكامل'"
         [isRequired]="true"></app-text-input-modern-2>
 
       <app-text-input-modern-2 [formControl]="$any(form.get('mobileNumber'))" [type]="'tel'"
@@ -55,7 +55,7 @@
 
       <app-text-input-modern-2 [formControl]="$any(form.get('email'))" [type]="'email'"
         [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" [placeholder]="
-          en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'
+          en == 'en' ? 'Enter email address' : 'ادخل البريد الإلكتروني'
         " [isRequired]="true"></app-text-input-modern-2>
 
       <div class="flex flex-col gap-5 lg:col-span-2">

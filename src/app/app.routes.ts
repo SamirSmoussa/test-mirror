@@ -229,12 +229,11 @@ export const routes: Routes = [
   // Open Data
   {
     path: 'open-data',
+
     loadComponent: () =>
       import(
-        './features/open-data/components/dga-open-data/dga-open-data.component'
-      ).then((m) => m.DgaOpenDataComponent),
-    canActivate: [SkipPrerenderGuard],
-    data: { skipPrerender: false },
+        './features/new-open-data/components/open-data-library/open-data-library.component'
+      ).then((m) => m.OpenDataLibraryComponent),
   },
 
   // Strategies
@@ -522,10 +521,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-open-data',
-    loadComponent: () =>
-      import(
-        './features/open-data/components/dga-open-data-request/dga-open-data-request.component'
-      ).then((m) => m.DgaOpenDataRequestComponent),
+    redirectTo: 'open-data-request'
   },
 
   // الاستعلام عن معاملة

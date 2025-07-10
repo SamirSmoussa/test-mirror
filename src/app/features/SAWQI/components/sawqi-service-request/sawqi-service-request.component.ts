@@ -32,11 +32,11 @@ export class SawqiServiceRequestComponent {
   // Start Meta Data
   description: ILocalizedItem = {
     en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية، حيث توفر رؤى​ حول السلامة، والمخاطر، والصحة البيئية؛​لدعم اتخاذ القرارات المستنيرة.',
   };
   keywords: ILocalizedItem = {
     en: 'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
-    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.'
+    ar: 'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية، حيث توفر رؤى​ حول السلامة، والمخاطر، والصحة البيئية؛​لدعم اتخاذ القرارات المستنيرة.'
   };
 
   // End Meta Data
@@ -68,7 +68,7 @@ export class SawqiServiceRequestComponent {
     },
     {
       en: 'Input Accurate Measurement Values for Selected Parameters',
-      ar: 'أدخل القيم الدقيقة للمعايير المختارة'
+      ar: 'ادخل القيم الدقيقة للمعايير المختارة'
     },
     {
       en: 'Initiate Comprehensive Water Quality Analysis',
@@ -146,7 +146,7 @@ export class SawqiServiceRequestComponent {
       this.serviceData.durationAr = 'حساب فوري';
       this.serviceData.duration = 'Immediate Calculation';
       this.serviceData.serviceDescriptionAr =
-        'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.';
+        'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية، حيث توفر رؤى​ حول السلامة، والمخاطر، والصحة البيئية؛​لدعم اتخاذ القرارات المستنيرة.';
       this.serviceData.serviceDescription =
         'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.';
       this.showLogo = false

@@ -13,7 +13,7 @@
 
     <!-- Search Input -->
     <form class="w-full md:w-[35%] lg:w-[30%]" [formGroup]="form">
-      <app-search-input [placeholder]="en == 'en' ? 'Search for news' : 'بحث عن الاخبار'"
+      <app-search-input [placeholder]="en == 'en' ? 'Search for news' : 'بحث عن الأخبار'"
         [formControl]="$any(form.get('search'))" (input)="onSearch($event)">
       </app-search-input>
     </form>

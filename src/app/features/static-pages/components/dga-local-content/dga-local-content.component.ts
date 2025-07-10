@@ -44,7 +44,7 @@ export class DgaLocalContentComponent {
     {
       title: {
         en: 'Diversifying the economy, reducing dependence on oil, and increasing localization levels.',
-        ar: 'تنويع الاقتصاد وتقليل الاعتماد على النفط وزيادة مستويات التوطين.',
+        ar: 'تنويع الاقتصاد، وتقليل الاعتماد على النفط، وزيادة مستويات التوطين.​',
       },
       img: '../../assets/images/local-content-icon/icon1.svg',
     },
@@ -58,21 +58,21 @@ export class DgaLocalContentComponent {
     {
       title: {
         en: 'Increasing exports and boosting global competitiveness.',
-        ar: 'زيادة الصادرات وتعزيز المنافسة عالميًا.',
+        ar: 'زيادة الصادرات، وتعزيز المنافسة العالمية.​',
       },
       img: '../../assets/images/local-content-icon/icon3.svg',
     },
     {
       title: {
         en: 'Supporting research, development, training, and fostering innovation.',
-        ar: 'دعم البحث والتطوير والتدريب، وتعزيز الابتكار.',
+        ar: 'دعم البحث، والتطوير والتدريب،​',
       },
       img: '../../assets/images/local-content-icon/icon4.svg',
     },
     {
       title: {
         en: 'Reinvesting profits to increase the Gross Domestic Product (GDP).',
-        ar: 'إعادة استثمار الأرباح لزيادة الناتج المحلي.',
+        ar: 'إعادة استثمار الأرباح؛ لزيادة الناتج المحلي.​',
       },
       img: '../../assets/images/local-content-icon/icon5.svg',
     },
@@ -86,24 +86,24 @@ export class DgaLocalContentComponent {
     {
       title: {
         en: 'Utilizing local resources to achieve self-sufficiency.',
-        ar: 'استغلال الموارد المحلية للاكتفاء الذاتي.',
+        ar: 'استغلال الموارد المحلية؛ للاكتفاء الذاتي.​',
       },
       img: '../../assets/images/local-content-icon/icon7.svg',
     },
     {
       title: {
         en: 'Increasing the total gross capital formation.',
-        ar: 'زيادة إجمالي تكوين رأس المال الإجمالي.',
+        ar: 'الزيادة في تكوين رأس المال من خلال نمو الاستثمار في الأصول الإنتاجية في القطاع.​',
       },
       img: '../../assets/images/local-content-icon/icon8.svg',
     },
-    {
-      title: {
-        en: 'Growing investment in new productive assets within the water sector.',
-        ar: 'نمو الاستثمار في الأصول الإنتاجية الجديدة في قطاع المياه.',
-      },
-      img: '../../assets/images/local-content-icon/icon2.svg',
-    },
+    // {
+    //   title: {
+    //     en: 'Growing investment in new productive assets within the water sector.',
+    //     ar: 'نمو الاستثمار في الأصول الإنتاجية الجديدة في قطاع المياه.',
+    //   },
+    //   img: '../../assets/images/local-content-icon/icon2.svg',
+    // },
   ];
 
   waterSectorData = [
@@ -129,7 +129,7 @@ export class DgaLocalContentComponent {
     },
     {
       en: 'Building strategic partnerships',
-      ar: 'بنـــاء الشراكــات الاستراتيجــة',
+      ar: 'بنـــاء الشراكــات الإستراتيجية',
       img: '../../assets/images/dga-icons/peer-to-peer-02.svg',
     },
   ];
@@ -167,7 +167,7 @@ export class DgaLocalContentComponent {
     },
     {
       en: 'Strategic partnerships with local and global private sectors',
-      ar: 'الشراكات الاستراتيجية مع القطاع الخاص المحلي والعالمي.',
+      ar: 'الشراكات الإستراتيجية مع القطاع الخاص المحلي والعالمي.',
       img: '../../assets/images/dga-icons/handshake-regular.svg',
     },
   ];

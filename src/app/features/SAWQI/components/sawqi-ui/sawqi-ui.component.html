@@ -94,7 +94,7 @@
                     <app-text-input-modern-2 [isDisabled]="true"
                       [formControl]="$any(analysisForm.get('min_' + param.id.toString()))"
                       (input)="onlyNumbersAndDecimal($event)"
-                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      [placeholder]="language === 'ar' ? 'ادخل القيمة' : 'Enter value'">
                     </app-text-input-modern-2>
                   </ng-container>
                 </div>
@@ -118,7 +118,7 @@
                     <app-text-input-modern-2 [isDisabled]="true"
                       [formControl]="$any(analysisForm.get('max_' + param.id.toString()))"
                       (input)="onlyNumbersAndDecimal($event)"
-                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      [placeholder]="language === 'ar' ? 'ادخل القيمة' : 'Enter value'">
                     </app-text-input-modern-2>
                   </ng-container>
                 </div>
@@ -155,7 +155,7 @@
                       [isRequired]="true" [formControlName]="param.id.toString()" [customErrorMsg]="record.get(param.id.toString())?.errors?.['min']
                    ? (language === 'ar' ? 'القيمة يجب أن تكون أكبر من الصفر' : 'Value must be greater than zero')
                    : ''" (change)="onlyNumbersAndDecimal($event)"
-                      [placeholder]="language === 'ar' ? 'أدخل القيمة' : 'Enter value'">
+                      [placeholder]="language === 'ar' ? 'ادخل القيمة' : 'Enter value'">
                     </app-text-input-modern-2>
                   </ng-container>
 
@@ -183,7 +183,7 @@
                   <ng-container class="w-[100px]" *ngIf="param.id !== 23; else lsiWI">
                     <app-text-input-modern-2 [formControl]="$any(analysisForm.get('wi_' + param.id.toString()))"
                       (input)="onlyNumbersAndDecimal($event)"
-                      [placeholder]="language === 'ar' ? 'أدخل الوزن' : 'Enter weight'">
+                      [placeholder]="language === 'ar' ? 'ادخل الوزن' : 'Enter weight'">
                     </app-text-input-modern-2>
                   </ng-container>
                 </div>

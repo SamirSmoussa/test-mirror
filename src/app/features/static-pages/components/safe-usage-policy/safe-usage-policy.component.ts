@@ -40,7 +40,7 @@ export class SafeUsagePolicyComponent implements OnInit {
   // Introduction section
   introContent: ILocalizedItem = {
     en: 'This electronic portal of the Authority has been established to serve you. To ensure the security of your data and the safety of your browsing experience, access to the Authority’s portal, navigation of any related pages, uploading of materials, or copying of any information is subject to the Safe Usage Policy, which includes the usage guidelines outlined below. We kindly ask that you read these rules and policies carefully before using this portal.  Please note that by simply accessing the portal, you are considered bound by the terms and conditions detailed below.   If you do not agree to these terms, you are requested not to access the portal or view any of its pages.',
-    ar: 'وُجِدت هذه البوابة الإلكترونية الخاصة بالهيئة لخدمتك. ولضمان سلامة البيانات وسلامة تصفحك في البوابة، تخضع عملية النفاذ إلى بوابة الهيئة، أو التصفح في أي صفحات مرتبطة به، أو رفع مواد، أو نسخ أي معلومات لسياسة الاستخدام الآمن، والتي تحتوي على ضوابط الاستخدام الآمن المنصوص عليها أدناه، لذا يرجى قراءة هذه الضوابط والسياسات بعناية قبل استخدام هذه البوابة، علماً بأنه لمجرد دخولك للبوابة فإن ذلك يعني أنك ملزم بالتقيد بالضوابط الموضحة أدناه، وفي حال عدم موافقتك عليها يرجى عدم الدخول إلى هذه البوابة أو الاطلاع على أي صفحات منها.',
+    ar: 'وُجِدت هذه البوابة الإلكترونية الخاصة بالهيئة لخدمتك. ولضمان سلامة البيانات وسلامة تصفحك في البوابة، تخضع عملية النفاذ إلى بوابة الهيئة، أو التصفح في أي صفحات مرتبطة به، أو رفع مواد، أو نسخ أي معلومات لسياسة الاستخدام الآمن التي​ تحتوي على ضوابط الاستخدام الآمن المنصوص عليها أدناه؛ لذا​ يرجى قراءة هذه الضوابط والسياسات بعناية قبل استخدام هذه البوابة، علمًا بأنه لمجرد دخولك للبوابة، فإن ذلك يعني أنك ملزم بالتقيد بالضوابط الموضحة أدناه، وفي حال عدم موافقتك عليها يرجى عدم الدخول إلى هذه البوابة، أو الاطلاع​ على أي صفحات منها.',
   };
 
   // Safe Usage Guidelines section
@@ -61,23 +61,23 @@ export class SafeUsagePolicyComponent implements OnInit {
     },
     {
       en: 'Uploading files that contain malware, spyware, or data and information not owned by the user, with prior knowledge of that.',
-      ar: 'رفع ملفات تحتوي على برمجيات خبيثة أو برمجيات تجسس أو بيانات ومعلومات ليست مملوكة للزائر وعلى معرفة بذلك.',
+      ar: 'رفع ملفات تحتوي على برمجيات خبيثة، أو برمجيات تجسس، أو بيانات​ ومعلومات ليست مملوكة للزائر - وعلى معرفة بذلك -',
     },
     {
       en: 'Engaging in unlawful or illegal activities through the portal.',
-      ar: 'الاشتراك عن طريق بوابة الهيئة في أنشطة غير مشروعة أو غير قانونية.',
+      ar: 'الاشتراك عن طريق بوابة الهيئة في أنشطة غير مشروعة، أو غير قانونية.​',
     },
     {
       en: "Intentionally disrupting or attempting to disrupt the portal by any means, such as malware, hacking, or promoting services or products that compromise the portal's integrity.",
-      ar: 'تعطيل بوابة الهيئة بقصد أو المشاركة والعمل على تعطيلها باستخدام أي وسيلة كانت؛ سواء برمجيات خبيثة أو اختراقا، أو الإعلان على بوابة الهيئة عن أي منتج أو خدمة تجعل البوابة في وضع الانتهاك.',
+      ar: 'تعطيل بوابة الهيئة بقصد، أو المشاركة​ والعمل على تعطيلها باستخدام أي وسيلة كانت؛ سواء برمجيات خبيثة أو اختراقا، أو الإعلان على بوابة الهيئة عن أي منتج أو خدمة تجعل البوابة في وضع الانتهاك.',
     },
     {
       en: "Uploading content that contains viruses, trojans, or any code, files, or programs that may damage, alter, or impair the portal or users' devices and systems.",
-      ar: 'استخدام البوابة لرفع أي مادة فيها برامج تحتوي على فيروسات، أو "أحصنة طروادة"، أو أي شفرات حاسوبية أو ملفات أو برامج قد تعمل على تغيير أو إتلاف أو إعاقة عمل البوابة أو أي جهاز أو برنامج عائد إلى أي شخص يدخل إلى البوابة.',
+      ar: 'استخدام البوابة لرفع أي مادة فيها برامج تحتوي على فيروسات، أو "أحصنة طروادة"، أو أي شفرات حاسوبية، أو ملفات، أو برامج​ قد تعمل على تغيير، أو إتلاف، أو إعاقة عمل البوابة، أو جهاز، أو برنامج​ عائد إلى أي شخص يدخل إلى البوابة.',
     },
     {
       en: "Placing an excessive or unreasonable load on the portal's infrastructure through repeated or inappropriate actions.",
-      ar: 'القيام بأي إجراء يفرض حملاً غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة الهيئة.',
+      ar: 'القيام بأي إجراء يفرض حملًا​ غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة الهيئة.',
     },
     {
       en: 'Modifying, destroying, deleting, or tampering with data or information on the portal.',
@@ -85,19 +85,19 @@ export class SafeUsagePolicyComponent implements OnInit {
     },
     {
       en: 'Using the portal in association with suspicious or illegal websites, either within or outside Saudi Arabia.',
-      ar: 'استخدام بوابة الهيئة في مواقع مشبوهة أو غير شرعية داخل المملكة العربية السعودية أو خارجها.',
+      ar: 'استخدام بوابة الهيئة في مواقع مشبوهة، أو غير شرعية​ داخل المملكة العربية السعودية أو خارجها.',
     },
     {
       en: 'Falsely claiming affiliation with or representing any organization or entity without proper authorization.',
-      ar: 'التظاهر والادعاء بالارتباط مع، أو تمثيل أي شركة أو جمعية أو هيئة من دون أن تكون مخولاً بادعاء تلك العلاقة أو ذلك التمثيل.',
+      ar: 'التظاهر والادعاء بالارتباط مع، أو تمثيل أيّ شركة، أو جمعية، أو هيئة من دون أن تكون مخولاً بادعاء تلك العلاقة، أو ذلك التمثيل.',
     },
     {
       en: 'Impersonating others or using the portal for unlawful or suspicious activities that threaten national security.',
-      ar: 'استخدام البوابة من أجل انتحال شخصية أو ما شابه في أنشطة غير شرعية ومشبوهة تخالف الأمن الوطني.',
+      ar: 'استخدام البوابة من أجل انتحال شخصية، أو ما شبه في أنشطة غير شرعية ومشبوهة تخالف الأمن الوطني.',
     },
     {
       en: 'Engaging in questionable activities through the portal or misusing its data in violation of intellectual property rights or personal and public data ownership rights.',
-      ar: 'استخدام البوابة الخاصة بالهيئة في أعمال مشبوهة واستخدام البيانات التي تحتويها بشكل مسيء بحقوق الملكية الفكرية أو الحقوق العامة والخاصة بالمالكين للبيانات.',
+      ar: 'استخدام البوابة الخاصة بالهيئة في أعمال مشبوهة، أو استخدام​ البيانات التي تحتويها بشكل مسيء بحقوق الملكية الفكرية، أو الحقوق​ العامة والخاصة بالمالكين للبيانات.',
     },
     {
       en: 'Interfering with the methods used by the Authority to present its data and services.',
@@ -105,7 +105,7 @@ export class SafeUsagePolicyComponent implements OnInit {
     },
     {
       en: 'Committing any action that violates the Anti-Cybercrime Law or any other applicable regulations within the Kingdom of Saudi Arabia.',
-      ar: 'كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية أو أي نظام آخر ذي علاقة في المملكة.',
+      ar: 'كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية، أو أيّ نظام​ آخر ذي علاقة في المملكة.',
     },
   ];
 
@@ -117,17 +117,17 @@ export class SafeUsagePolicyComponent implements OnInit {
 
   privacyPolicyContent1: ILocalizedItem = {
     en: 'This website does not collect any personal information about you when you visit it, unless you choose to knowingly and explicitly provide such information to us. If you do choose to provide information, it will only be used to fulfill your request for information or services from the Authority.',
-    ar: 'لا يقوم هذا الموقع بجمع معلومات شخصية عنك عندما تقوم بزيارة الموقع، إلا إذا اخترت تحديداً وبمعرفتك تقديم هذه المعلومات لنا. وفي حال اخترت تقديم معلومات لنا، فإننا لا نستخدمها إلا لإنجاز طلبك للحصول على معلومات أو خدمات من قبل الهيئة.',
+    ar: 'لا يقوم هذا الموقع بجمع معلومات شخصية عنك عندما تقوم بزيارته، إلا إذا اخترت تحديدًا وبمعرفتك تقديم هذه المعلومات لنا. وفي حال اخترت تقديم معلوماتك، فإننا لا نستخدمها إلا لإنجاز طلبك للحصول على  معلومات، أو​ خدمات من قبل الهيئة.',
   };
 
   privacyPolicyContent2: ILocalizedItem = {
     en: 'By using this website, you agree to the terms of this Privacy Policy. Please note that any information you submit may be shared with other national entities if required to complete your request, without the need to refer back to any involved party.',
-    ar: 'وباستخدامك هذا الموقع، فإنك توافق على شروط سياسة الخصوصية هذه، مع ملاحظة أن المعلومات المرسلة من قبلك قد يتم مشاركتها مع الجهات الوطنية الأخرى، في حال تطلب إنجاز طلبك لذلك، ودون الرجوع إلى أي طرف من الأطراف.',
+    ar: 'وباستخدامك هذا الموقع، فإنك توافق على شروط سياسة الخصوصية، مع ملاحظة أن المعلومات المرسلة من قبلك قد يتم مشاركتها مع الجهات الوطنية الأخرى، - في حال إنجاز المطلوب – دون الرجوع لأي طرف.',
   };
 
   privacyPolicyContent3: ILocalizedItem = {
     en: 'All information provided by website visitors is considered the property of the Authority, which reserves the right to use this information for any purpose. The Authority may also utilize any ideas, concepts, expertise, or techniques contained in any information submitted by a visitor to this website.',
-    ar: 'تعد جميع المعلومات المقدمة من زوار الموقع ملكاً للمؤسسة التي يحق لها استخدام هذه المعلومات لأي غرض، وكذلك استخدام أي أفكار أو مفاهيم أو أي خبرة أو تقنية تحتويها أي معلومات يوفرها أي زائر لهذا الموقع.',
+    ar: 'تعد جميع المعلومات المقدمة من زوار الموقع ملكًا للمؤسسة التي يحق لها استخدام هذه المعلومات لأي غرض، وكذلك استخدام أيّ أفكار، أو مفاهيم، أو أيّ خبرة، أو تقنية تحتويها أيّ معلومات يوفرها أيّ زائر لهذا الموقع.',
   };
 
   // Roles and Responsibilities section
@@ -138,7 +138,7 @@ export class SafeUsagePolicyComponent implements OnInit {
 
   rolesContent: ILocalizedItem = {
     en: "In addition to what is stated in the Authority's Roles and Responsibilities document regarding cybersecurity, all departments and employees within the Authority shall implement the provisions of this policy and actively contribute to enhancing the level of maturity and compliance in the field of cybersecurity. This aims to reduce cyber risks to the Authority's information technology (IT) and operational technology (OT) assets and protect them from both internal and external threats.",
-    ar: 'بالإضافة إلى ما ورد في وثيقة أدوار ومسؤوليات جهات الهيئة تجاه الأمن السيبراني، تقوم جميع الجهات والعاملين في الهيئة بتطبيق ما ذكر في هذه السياسة والمشاركة الفعَّالة للرفع من مستوى النضج والالتزام في مجال الأمن السيبراني، وذلك بهدف خفض المخاطر السيبرانية على أصول الهيئة التقنية (IT) والتقنية التشغيلية (OT) وحمايتها من التهديدات الداخلية والخارجية.',
+    ar: 'بالإضافة إلى ما ورد في وثيقة أدوار ومسؤوليات جهات الهيئة تجاه الأمن السيبراني، تقوم جميع الجهات والعاملين في الهيئة بتطبيق ما ذكر في هذه السياسة، والمشاركة الفعالة؛ لرفع مستوى النضج، والالتزام​ في مجال الأمن السيبراني، بهدف خفض المخاطر السيبرانية على أصول الهيئة التقنية (IT)، والتقنية التشغيلية (OT)، وحمايتها من التهديدات الداخلية والخارجية.',
   };
 
   // Compliance section
@@ -149,7 +149,7 @@ export class SafeUsagePolicyComponent implements OnInit {
 
   complianceContent: ILocalizedItem = {
     en: 'Adherence to this document is mandatory. Compliance will be subject to periodic review by the Executive Cybersecurity Management. In the event of any violation of this policy, the necessary corrective actions will be taken, and any disciplinary measures will be applied in accordance with the Work Regulation.',
-    ar: 'يعتبر التقيُّد بهذه الوثيقة إلزامياً، وستخضع عملية الالتزام للمراجعة الدورية من قبل الإدارة التنفيذية للأمن السيبراني، وفي حال اكتشاف أي مخالفة لهذه السياسة، سيتم اتخاذ الإجراءات التصحيحية اللازمة، على أن يكون مستوى الإجراءات الجزائية المطبقة حسب لائحة تنظيم العمل.',
+    ar: 'يعتبر التقيُّد بهذه الوثيقة إلزاميًّا، وستخضع عملية الالتزام للمراجعة الدورية من قبل الإدارة التنفيذية للأمن السيبراني، وفي حال اكتشاف أي مخالفة لهذه السياسة، سيتم اتخاذ الإجراءات التصحيحية اللازمة، على أن يكون مستوى الإجراءات الجزائية المطبقة حسب لائحة تنظيم العمل.',
   };
 
   // Exception Criteria section

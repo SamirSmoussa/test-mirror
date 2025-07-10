@@ -22,7 +22,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Water sector system', ar: 'منظومة قطاع المياه' },
+      title: { en: 'Water sector system', ar: 'قطاع المياه' },
     },
   ];
 
@@ -43,14 +43,14 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
   // Strategy and Policies
   strategyAndPoliciesTitle: ILocalizedItem = {
     en: 'Strategy and Policies',
-    ar: 'الاستراتيجية والسياسات ',
+    ar: 'الإستراتيجية والسياسات ',
 
   };
   strategyAndPolicies = [
     {
       title: {
         en: 'National Water Strategy',
-        ar: 'استراتيجية المياه الوطنية',
+        ar: 'إستراتيجية المياه الوطنية',
       },
       img: '../../assets/images/dga-icons/user-star-01.svg'
     },

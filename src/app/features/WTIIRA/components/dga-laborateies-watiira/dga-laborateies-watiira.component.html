@@ -5,12 +5,14 @@
       <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
         class="overflow-hidden rounded-xl xl:w-3/6">
         <img src="../../assets/images/dga-image/wattira.webp"
-          [alt]="en == 'en' ? 'About the laboratories' : 'نبذة عن المختبرات'" class="w-full h-full object-cover">
+          [alt]="en == 'en' ? 'About the The Water Technologies Innovation Institute and Research Advancements (WTIIRA)​' : 'نبذة عن المختبرات'"
+          class="w-full h-full object-cover">
       </div>
       <div class="flex-1 max-w-full xl:max-w-[724px]">
         <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
-          {{en == "en" ? "About the laboratories" : "نبذة عن المختبرات"}}
+          {{en == "en" ? "About the The Water Technologies Innovation Institute and Research Advancements (WTIIRA)​" :
+          "نبذة عن المختبرات"}}
         </h2>
         <app-content>
           <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify" data-aos="fade-up"
@@ -60,7 +62,7 @@
             class="flex gap-6 flex-col items-center justify-center">
             <img [src]="value.icon" [alt]="value.en" class="w-[43px]">
             <h3 class="text-[24px] xl:text-[36px] text-[var(--dga-green-text-color-darker)] text-center">
-              {{language === "ar" ? value.ar : value.en}}
+              {{language === "ar" ? value.ar : value.en }}
             </h3>
           </div>
         </ng-container>

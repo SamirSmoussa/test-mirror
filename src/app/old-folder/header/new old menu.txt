@@ -115,7 +115,7 @@
                         {{
                           en == "en"
                             ? "Water Authority Strategy"
-                            : "استراتيجية هيئة المياه"
+                            : "إستراتيجية هيئة المياه"
                         }}
                       </a>
                     </li>
@@ -139,7 +139,7 @@
                         {{
                           en == "en"
                             ? "National Water Strategy"
-                            : "الاستراتيجية الوطنية للمياه"
+                            : "الإستراتيجية الوطنية للمياه"
                         }}
                       </a>
                     </li>
@@ -456,7 +456,7 @@
           <!-- منظومات قطاع المياه -->
           <li appDropdown class="relative list-none">
             <a class="nav-dropdown-toggle">
-              {{ en == "en" ? "Water Sector System" : "منظومة قطاع المياه" }}
+              {{ en == "en" ? "Water Sector System" : "قطاع المياه" }}
               <i
                 class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
               ></i>
@@ -547,10 +547,10 @@
             </div>
           </li>
 
-          <!-- المركز الاعلامي -->
+          <!-- المركز الإعلامي -->
           <li appDropdown class="relative list-none">
             <a class="nav-dropdown-toggle">
-              {{ en == "en" ? "Media Center" : "المركز الاعلامي" }}
+              {{ en == "en" ? "Media Center" : "المركز الإعلامي" }}
               <i
                 class="fa-solid fa-angle-down ms-1 transition-transform duration-300"
               ></i>

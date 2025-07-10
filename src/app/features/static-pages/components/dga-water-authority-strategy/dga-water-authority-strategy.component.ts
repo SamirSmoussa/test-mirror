@@ -44,7 +44,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   pageName: ILocalizedItem = {
     en: 'Saudi Water Authority Strategy',
-    ar: 'استراتيجية الهيئة السعودية للمياه',
+    ar: 'إستراتيجية الهيئة السعودية للمياه',
   };
 
   vision: ILocalizedItem = {
@@ -97,7 +97,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   strategicDirectionsTitle: ILocalizedItem = {
     en: 'Strategic Directions',
-    ar: 'التوجهــات الاستراتيجية',
+    ar: 'التوجهــات الإستراتيجية',
   };
 
   strategicDirections = [
@@ -187,14 +187,14 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   strategicObjectivesTitle: ILocalizedItem = {
     en: 'Strategic objectives ',
-    ar: ' الأهداف الاستراتيجيـة',
+    ar: ' الأهداف الإستراتيجية',
   };
 
   cards: ICard[] = [
     {
       title: {
-        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem ',
-        ar: 'دعم تطوير السياسات وتطوير وتفعيل اللوائح والإجراءات داخل قطاع المياه',
+        en: 'Support development of policies and develop and activate regulations and procedures across the water ecosystem.',
+        ar: 'دعم تطوير السياسات، وتحديث اللوائح والإجراءات، وتفعيلها داخل قطاع المياه.',
       },
       content: {
         en: '',
@@ -204,8 +204,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Provide integrated water management and enable sustainable supply for all consumers',
-        ar: 'توفير إدارة متكاملة للمياه وتمكين الإمدادات المستدامة لجميع المستهلكين',
+        en: 'Provide integrated water management and enable sustainable supply for all consumers.',
+        ar: 'توفير إدارة متكاملة للمياه، وتمكين الإمدادات المستدامة لجميع المستهلكين.​',
       },
       content: {
         en: '',
@@ -215,8 +215,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Safeguard beneficiaries interests in the water ecosystem',
-        ar: 'حماية مصالح المستفيدين في منظومة المياه',
+        en: 'Safeguard beneficiaries interests in the water ecosystem.',
+        ar: 'حماية مصالح المستفيدين في منظومة المياه.​',
       },
       content: {
         en: '',
@@ -226,8 +226,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Monitor water ecosystem and ensure compliance with regulations',
-        ar: 'مراقبة منظومة المياه وجودة البيانات وضمان الامتثال',
+        en: 'Monitor water ecosystem and ensure compliance with regulations.',
+        ar: 'مراقبة منظومة المياه، وضمان جودة البيانات، والامتثال​.',
       },
       content: {
         en: '',
@@ -237,8 +237,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Build capabilities to enhance efficiency in the water ecosystem',
-        ar: 'تطوير وتعزيز القدرات لرفع الكفاءة',
+        en: 'Build capabilities to enhance efficiency in the water ecosystem.',
+        ar: 'تطوير القدرات وتعزيزها؛ لرفع الكفاءة.​',
       },
       content: {
         en: '',
@@ -248,8 +248,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Enable water sector contribution to economic development and local content',
-        ar: 'المساهمة في التنمية الاقتصادية وتمكين المحتوى المحلي في قطاع المياه',
+        en: 'Enable water sector contribution to economic development and local content.',
+        ar: 'الإسهام في التنمية الاقتصادية، وتمكين المحتوى المحلي في قطاع المياه.​',
       },
       content: {
         en: '',
@@ -259,8 +259,8 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     },
     {
       title: {
-        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem',
-        ar: 'تعزيز الابتكار، والرقمنة وتمكين التكنولوجيا داخل منظومة المياه',
+        en: 'Promote innovation, digitalization, and tech enablement within the water ecosystem.',
+        ar: 'تعزيز الابتكار، والرقمنة، وتمكين التقنية داخل منظومة المياه​.',
       },
       content: {
         en: '',
@@ -272,12 +272,12 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   description: ILocalizedItem = {
     en: 'This page outlines the strategic vision and mission of the Saudi Water Authority. It highlights our commitment to sustainable water management, innovation, regulatory oversight, and the continuous improvement of service quality, aiming to set a global standard in the water sector.',
-    ar: 'تستعرض هذه الصفحة الرؤية والرسالة الاستراتيجية لهيئة المياه السعودية. وتبرز التزامنا بالإدارة المستدامة للمياه، والابتكار، والرقابة التنظيمية، والتحسين المستمر لجودة الخدمات، بهدف وضع معيار عالمي في قطاع المياه.',
+    ar: 'تستعرض هذه الصفحة الرؤية والرسالة الإستراتيجية لهيئة المياه السعودية. وتبرز التزامنا بالإدارة المستدامة للمياه، والابتكار، والرقابة التنظيمية، والتحسين المستمر لجودة الخدمات، بهدف وضع معيار عالمي في قطاع المياه.',
   };
 
   keywords: ILocalizedItem = {
     en: 'water strategy, sustainable management, innovation, regulatory oversight, service quality, global standard',
-    ar: 'استراتيجية المياه، الإدارة المستدامة، الابتكار، الرقابة التنظيمية، جودة الخدمات، معيار عالمي',
+    ar: 'إستراتيجية المياه، الإدارة المستدامة، الابتكار، الرقابة التنظيمية، جودة الخدمات، معيار عالمي',
   };
 
   @ViewChild('swiperRef') swiper!: ElementRef;
