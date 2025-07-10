@@ -101,7 +101,7 @@ export class DgaTransactionInqueryComponent {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
       this.serviceData.durationAr = 'استعلام فوري'
-      this.serviceData.beneficiariesAr = ['الأفراد', 'القطاع الخاص و القطاع العام'],
+      this.serviceData.beneficiariesAr = ['الأفراد', 'القطاع الخاص، والقطاع​ العام'],
         this.serviceData.beneficiaries = ['Individual', 'Public sector and private sector'],
         this.serviceData.duration = 'Immediate Inquiry'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
