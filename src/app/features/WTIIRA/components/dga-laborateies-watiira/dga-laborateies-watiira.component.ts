@@ -47,7 +47,7 @@ export class DgaLaborateiesWatiiraComponent {
 
   ];
   pageName: ILocalizedItem = {
-    en: 'Water Technologies Innovation and Advanced Research Institute Laboratories',
+    en: 'Water Technologies Innovation Institute and Research Advancements (WTIIRA) Laboratories ',
     ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث',
   };
 
@@ -58,7 +58,7 @@ export class DgaLaborateiesWatiiraComponent {
       ar: 'في عام 1987، تم إنشاء مركز البحث والتطوير في نفس موقع محطات الطاقة والتحلية في الجبيل. كانت هذه الخطوة البارزة اعترافًا بالطبيعة المعقدة لصناعة التحلية ونموها المتسارع في السعة. يتمتع مركز البحث والتطوير ببنية تحتية ومرافق فريدة، ويُعتبر مركزًا للتميز يعزز التطور التكنولوجي لصناعة التحلية على مستوى العالم.',
     },
     {
-      en: 'The Water Technologies Innovation and Research Institute (WTIIRA), the research arm of the Saudi Water Authority, has played a pivotal role in serving the authority through its diverse research activities, significantly contributing to the sustainability of the desalination and water industry. The institute has carried out numerous applied research projects to enhance the cost-effectiveness of environmentally friendly desalination technologies. Additionally, the institute has collaborated with desalination plants under the Saline Water Conversion Corporation (SWCC) to improve material consumption and address operational issues, resulting in significant financial savings.',
+      en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA), the research arm of the Saudi Water Authority, has played a pivotal role in serving the authority through its diverse research activities, significantly contributing to the sustainability of the desalination and water industry. The institute has carried out numerous applied research projects to enhance the cost-effectiveness of environmentally friendly desalination technologies. Additionally, the institute has collaborated with desalination plants under the Saline Water Conversion Corporation (SWCC) to improve material consumption and address operational issues, resulting in significant financial savings.',
 
       ar: 'لقد لعب معهد الابتكار وتطوير أبحاث تقنيات المياه (WTIIRA)، الجناح البحثي للهيئة السعودية للمياه، دورًا محوريًا في خدمة الهيئة من خلال أنشطته البحثية المتنوعة، مما ساهم بشكل كبير في تعزيز استدامة صناعة التحلية والمياه. وقد نفذ المعهد العديد من مشاريع الأبحاث التطبيقية لزيادة فعالية التكلفة لتقنيات التحلية الصديقة للبيئة. كما تعاون المعهد مع محطات تحلية المياه التابعة للمؤسسة العامة لتحلية المياه المالحة (SWCC) لتحسين استهلاك المواد ومعالجة المشكلات التشغيلية، مما أسفر عن تحقيق وفورات مالية كبيرة.',
     },
@@ -92,7 +92,7 @@ export class DgaLaborateiesWatiiraComponent {
       icon: '../../assets/images/dga-icons/list-setting.svg'
     },
     {
-      en: 'trust',
+      en: 'Trust',
       ar: 'الثقة',
       icon: '../../assets/images/dga-icons/hand-prayer.svg'
 
@@ -454,7 +454,7 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
     {
       descAr: `
           المختبر المتنقل تم تصميمه وتصنيعه بهدف تحسين جودة المياه المنتجة وتحقيق الاستدامة البيئية، ويعتبر وسيلة مبتكرة لإجراء التحاليل الكيميائية والبيولوجية للمياه المنتجة ومياه البحر في كافة مصانع شركة مياه الشرب والصرف الصحي، كما يقدم خدماته للعملاء الخارجيين بالإضافة إلى المشاركة في الفعاليات الوطنية المختلفة.
-          يعتبر المختبر المتنقل جزءاً من استراتيجية الشركة لتحقيق أهدافها في تحسين جودة المياه المنتجة والحفاظ على البيئة، ويحتوي على وحدة متنقلة مجهزة بأحدث التقنيات والأجهزة العلمية لتحليل جودة المياه بدقة وموثوقية عالية.<br><br>
+          يعتبر المختبر المتنقل جزءاً من إستراتيجية الشركة لتحقيق أهدافها في تحسين جودة المياه المنتجة والحفاظ على البيئة، ويحتوي على وحدة متنقلة مجهزة بأحدث التقنيات والأجهزة العلمية لتحليل جودة المياه بدقة وموثوقية عالية.<br><br>
           المختبر المتنقل قادر على إجراء التحاليل الكيميائية والبيولوجية المختلفة للمياه في الموقع بشكل سريع ودقيق، ويقوم فريق المختبر بإجراء الاختبارات المختلفة باستخدام تقنيات متقدمة، مما يساهم في تقييم جودة المياه وضمان توفر المياه النظيفة بشكل مستدام. يعزز المختبر المتنقل القدرة على تلبية احتياجات العملاء بشكل أكثر فعالية، ويساعد على تحسين جودة المياه من خلال تلبية المواصفات والمعايير المعمول بها. ويعتبر المختبر المتنقل إضافة هامة ومبتكرة في مجال تحلية المياه، حيث يمكنه العمل في مواقع مختلفة وتقديم الخدمات التحليلية اللازمة بشكل مرن وفعال.
         `,
       descEn: `

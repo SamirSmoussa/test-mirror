@@ -38,7 +38,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
               <app-text-input-modern-2 [formControl]="$any(form.get('id'))"
                 [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-                [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+                [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
                 [isNumericOnly]="true" (input)="onIdNumberInput($event)"
                 [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
                 [startsWith]="['1', '2']">

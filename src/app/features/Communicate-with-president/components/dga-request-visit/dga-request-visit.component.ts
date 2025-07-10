@@ -31,11 +31,11 @@ export class DgaRequestVisitComponent {
   // Start Meta Data
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'This page provides information on how to contact His Excellency the Chairman of the Saudi Water Authority. It allows users to escalate their concerns or requests directly to the Chairman for effective communication and resolution.',
+    en: 'This page provides information on how to contact His Excellency the President  of the Saudi Water Authority. It allows users to escalate their concerns or requests directly to the President  for effective communication and resolution.',
     ar: 'توفر هذه الصفحة معلومات حول كيفية التواصل مع معالي رئيس الهيئة السعودية للمياه. تتيح للمستخدمين تصعيد شكاويهم أو طلباتهم مباشرة إلى رئيس الهيئة لضمان التواصل الفعّال وحل المشكلات.',
   };
   keywords: ILocalizedItem = {
-    en: 'contact chairman, Saudi Water Authority, escalate concerns, communication, issue resolution, direct contact',
+    en: 'contact President , Saudi Water Authority, escalate concerns, communication, issue resolution, direct contact',
     ar: 'تواصل مع الرئيس، هيئة المياه السعودية، تصعيد الشكاوى، التواصل، حل المشكلات، الاتصال المباشر',
   };
   // End Meta Data
@@ -50,7 +50,7 @@ export class DgaRequestVisitComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Contact His Excellency the Chairman of the Saudi Water Authority',
+    en: 'Contact His Excellency the President  of the Saudi Water Authority',
     ar: 'تواصل مع معالي رئيس الهيئة السعودية للمياه ',
   };
 

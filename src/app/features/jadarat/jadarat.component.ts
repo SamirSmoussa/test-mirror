@@ -10,7 +10,7 @@ import { ContentComponent } from '../../_shared/dga-components/components-list/c
 @Component({
   selector: 'app-jadarat',
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent,ContentComponent],
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent],
   templateUrl: './jadarat.component.html',
   styleUrl: './jadarat.component.scss',
 })
@@ -21,11 +21,11 @@ export class JadaratComponent implements OnInit {
   // start Meta Data
   description: ILocalizedItem = {
     en: 'At the Saudi Water Authority, we believe that human capital is the driving force behind achievement and excellence. That’s why we strive to attract top talent to help us achieve our strategic goals in developing the water sector, contributing to the realization of Saudi Vision 2030, within an inspiring work environment that fosters sustainability and innovation',
-    ar: 'نؤمن في الهيئة السعودية للمياه بأن الكوادر البشرية هي المحرك الأساسي للإنجاز والتميز؛ لذلك نسعى إلى استقطاب أفضل الكفاءات لتحقيق أهدافنا الاستراتيجية لتطوير قطاع المياه؛ سعيًا إلى تحقيق رؤية 2030، في بيئة عمل ملهمة تعزز الاستدامة والابتكار.',
+    ar: 'نؤمن في الهيئة السعودية للمياه بأن الكوادر البشرية هي المحرك الأساسي للإنجاز والتميز؛ لذلك نسعى إلى استقطاب أفضل الكفاءات لتحقيق أهدافنا الإستراتيجية لتطوير قطاع المياه؛ سعيًا إلى تحقيق رؤية 2030، في بيئة عمل ملهمة تعزز الاستدامة والابتكار.',
   };
   keywords: ILocalizedItem = {
     en: 'human capital, top talent, strategic goals, water sector, Saudi Vision 2030, inspiring work environment, sustainability, innovation, Saudi Water Authority',
-    ar: 'رأس المال البشري، الكفاءات، الأهداف الاستراتيجية، قطاع المياه، رؤية السعودية 2030، بيئة عمل ملهمة، الاستدامة، الابتكار، الهيئة السعودية للمياه',
+    ar: 'رأس المال البشري، الكفاءات، الأهداف الإستراتيجية، قطاع المياه، رؤية السعودية 2030، بيئة عمل ملهمة، الاستدامة، الابتكار، الهيئة السعودية للمياه',
   };
   //end Meta Data
 
@@ -37,7 +37,7 @@ export class JadaratComponent implements OnInit {
     ar: 'المنصة الوطنية الموحدة للتوظيف',
   };
 
-    transparency: ILocalizedItem = {
+  transparency: ILocalizedItem = {
     en: 'ُEmployment',
     ar: 'التوظيف',
   };

@@ -34,7 +34,7 @@ export const menuItems: MenuItem[] = [
         children: [
           {
             title: 'نبذة عن الهيئة والتأسيس',
-            titleEn: 'About the Authority and Establishment',
+            titleEn: 'Overview and Establishment of the Authority',
             url: '/about-us',
           },
           {
@@ -74,7 +74,7 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: [
           {
-            title: 'استراتيجية الهيئة السعودية للمياه',
+            title: 'إستراتيجية الهيئة السعودية للمياه',
             titleEn: 'Saudi Water Authority Strategy',
             url: '/swa-strategy',
           },
@@ -84,7 +84,7 @@ export const menuItems: MenuItem[] = [
             url: '/vision',
           },
           {
-            title: 'الاستراتيجية الوطنية للمياه',
+            title: 'الإستراتيجية الوطنية للمياه',
             titleEn: 'National Water Strategy',
             url: '/water-strategy',
           },
@@ -275,7 +275,7 @@ export const menuItems: MenuItem[] = [
     ],
   },
   {
-    title: 'منظومة قطاع المياه',
+    title: 'قطاع المياه',
     titleEn: 'Water Sector System',
     url: '',
     children: [
@@ -328,7 +328,7 @@ export const menuItems: MenuItem[] = [
     ],
   },
   {
-    title: 'المركز الاعلامي',
+    title: 'المركز الإعلامي',
     titleEn: 'Media Center',
     url: '',
     children: [

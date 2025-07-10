@@ -30,7 +30,7 @@
                 <!-- National ID/Iqama -->
                 <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
                     [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-                    [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'" [isRequired]="true"
+                    [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'" [isRequired]="true"
                     [exactLength]="10" [isNumericOnly]="true"
                     (input)="onNumberInputChange($event, 'beneficiaryIdentityNumber')"
                     [customErrorMsg]="en === 'en' ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
@@ -74,7 +74,7 @@
                 <app-text-input-modern-2 [type]="'numeric'"
                     [formControl]="$any(form.get('relatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
                     [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
-                    [placeholder]="en == 'en' ? 'Enter complaint number' : 'أدخل رقم الشكوى'" [isRequired]="true"
+                    [placeholder]="en == 'en' ? 'Enter complaint number' : 'ادخل رقم الشكوى'" [isRequired]="true"
                     [exactLength]="10" [customErrorMsg]="getCustomErrorMsg(null, 10)"
                     (input)="onNumberInputChange($event, 'relatedAuthorityComplaintNumber')">
                 </app-text-input-modern-2>
@@ -82,7 +82,7 @@
                 <!-- Account ID -->
                 <app-text-input-modern-2 [formControl]="$any(form.get('relatedAuthorityAccountId'))"
                     [label]="en == 'en' ? 'Service Provider Account ID' : 'رقم الحساب لدى مقدم الخدمة'"
-                    [placeholder]="en == 'en' ? 'Enter Service Provider Account ID' : 'أدخل رقم الحساب لدى مقدم الخدمة'"
+                    [placeholder]="en == 'en' ? 'Enter Service Provider Account ID' : 'ادخل رقم الحساب لدى مقدم الخدمة'"
                     [isRequired]="true" [minLength]="1" [maxLength]="15" [isNumericOnly]="true"
                     (input)="onNumberInputChange($event, 'relatedAuthorityAccountId', 1, 15)"
                     [customErrorMsg]="en === 'en' ? 'Please enter a valid ID number' : 'يرجى إدخال رقم صحيح'">
@@ -125,7 +125,7 @@
                     <app-text-input-modern-2 [formControl]="$any(form.get('invoiceNumber'))"
                         [label]="en == 'en' ? 'Invoice Number (Optional)' : 'رقم الفاتورة (اختياري)'" [minLength]="10"
                         [maxLength]="15" [isNumericOnly]="true"
-                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'أدخل رقم الفاتورة'"
+                        [placeholder]="en == 'en' ? 'Enter invoice number' : 'ادخل رقم الفاتورة'"
                         [customErrorMsg]="getCustomErrorMsg(10, 15)"
                         (input)="onNumberInputChange($event, 'invoiceNumber', 10, 15)">
                     </app-text-input-modern-2>
@@ -141,7 +141,7 @@
 
                     <app-text-input-modern-2 [formControl]="$any(form.get('tankerRequestNumber'))"
                         [label]="en == 'en' ? 'Tanker Request Number' : 'رقم طلب الصهريج'"
-                        [placeholder]="en == 'en' ? 'Enter tanker request number' : 'أدخل رقم طلب الصهريج'"
+                        [placeholder]="en == 'en' ? 'Enter tanker request number' : 'ادخل رقم طلب الصهريج'"
                         [isRequired]="true" [minLength]="10" [maxLength]="15" [isNumericOnly]="true"
                         [customErrorMsg]="getCustomErrorMsg(10, 15)"
                         (input)="onNumberInputChange($event, 'tankerRequestNumber', 10, 15)">
@@ -159,7 +159,7 @@
                     <app-text-input-modern-2 *ngIf="isQualityOfServiceOther"
                         [formControl]="$any(form.get('serviceQualityNote'))"
                         [label]="en == 'en' ? 'Service Quality Note' : 'ملاحظات حول جودة الخدمة'"
-                        [placeholder]="en == 'en' ? 'Enter details about service quality issue' : 'أدخل تفاصيل حول مشكلة جودة الخدمة'"
+                        [placeholder]="en == 'en' ? 'Enter details about service quality issue' : 'ادخل تفاصيل حول مشكلة جودة الخدمة'"
                         [isRequired]="true" [rows]="6" [type]="'textarea'"
                         [customErrorMsg]="en == 'en' ? 'Note must be between 10 and 200 characters' : 'يجب أن تكون الملاحظة بين 10 و 200 حرف'"
                         [maxLength]="200" [minLength]="10"
@@ -171,14 +171,14 @@
                 <ng-container *ngIf="showViolationFields">
                     <app-text-input-modern-2 [formControl]="$any(form.get('violationNumber'))"
                         [label]="en == 'en' ? 'Violation Number' : 'رقم المخالفة'" [isRequired]="true"
-                        [placeholder]="en == 'en' ? 'Enter violation number' : 'أدخل رقم المخالفة'" [isRequired]="true"
+                        [placeholder]="en == 'en' ? 'Enter violation number' : 'ادخل رقم المخالفة'" [isRequired]="true"
                         [maxLength]="15" [minLength]="10" [isNumericOnly]="true"
                         [customErrorMsg]="getCustomErrorMsg(10, 15)"
                         (input)="onNumberInputChange($event, 'violationNumber', 10, 15)">
                     </app-text-input-modern-2>
                     <app-text-input-modern-2 [formControl]="$any(form.get('violationReason'))"
                         [label]="en == 'en' ? 'Violation Reason' : 'سبب المخالفة'"
-                        [placeholder]="en == 'en' ? 'Enter violation reason' : 'أدخل سبب المخالفة'" [isRequired]="true"
+                        [placeholder]="en == 'en' ? 'Enter violation reason' : 'ادخل سبب المخالفة'" [isRequired]="true"
                         [isRequired]="true" [rows]="6" [type]="'textarea'"
                         [customErrorMsg]="en == 'en' ? 'Reason must be between 10 and 200 characters' : 'يجب أن يكون السبب بين 10 و 200 حرف'"
                         [maxLength]="200" [minLength]="10"

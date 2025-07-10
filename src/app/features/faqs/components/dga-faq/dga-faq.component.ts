@@ -71,8 +71,8 @@ export class DgaFAQComponent implements OnInit {
             </ol>`,
         ar: ` <p >في الحالات التالية:</p>
               <ol class="list-decimal list-inside" >
-               <li class="my-2">في حال عدم رضا المستهلك من إجراء "مقدم الخدمة" وذلك خلال (10) يوم عمل من تاريخ إغلاق الشكوى.</li>
-               <li class="my-2">في حال عدم الرد على شكوى المستهلك من قبل مقدم الخدمة بعد (10) يوم عمل من رفع الشكوى.</li>
+               <li class="my-2">في حال عدم رضا المستهلك من إجراء "مقدم الخدمة" خلال (10) أيام عمل من تاريخ إغلاق الشكوى.</li>
+               <li class="my-2">في حال عدم الرد على شكوى المستهلك من قبل مقدم الخدمة بعد (10) أيام عمل من رفع الشكوى.</li>
               </ol>`,
       },
     },
@@ -91,9 +91,9 @@ export class DgaFAQComponent implements OnInit {
               <li class="my-2">The account number for the complainant must not be available with the service provider.</li>
             </ul>`,
         ar: ` <ul class="list-none" >
-                <li class="my-2">عند تصعيد شكوى سبق وان تم تصعيدها على "مقدم الخدمة"(تحمل نفس الرقم المرجعي ).</li>
-                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ "مقدم الخدمة" (10) يوم عمل دون اتخاذ إجراء. </li>
-                <li class="my-2">ان لا يكون  مقدم الشكوى هو المستهلك او المالك.</li>
+                <li class="my-2">عند تصعيد شكوى سابقة، على "مقدم الخدمة"(تحمل نفس الرقم المرجعي ).</li>
+                <li class="my-2">عدم تجاوز الشكوى المقدمة لـ "مقدم الخدمة" (10) أيام عمل دون اتخاذ إجراء. </li>
+                <li class="my-2">ألّا​ يكون مقدم الشكوى هو المستهلك، أو المالك​.</li>
                 <li class="my-2">عدم توفر رقم حساب لصاحب الشكوى لدى مقدم الخدمة.</li>
               </ul>`,
       },
@@ -107,7 +107,7 @@ export class DgaFAQComponent implements OnInit {
       },
       answer: {
         en: 'Submit accurate, correct, and updated information to the Saudi Water Authority related to the complaint and attach the necessary documents.',
-        ar: 'تقديم معلومات وبيانات صحيحة ودقيقة ومحدثة لـ "الهيئة السعودية للمياه" مرتبطة بالشكوى وارفاق المستندات اللازمة.',
+        ar: 'تقديم معلومات، وبيانات صحيحة، ودقيقة،​ ومحدثة لـ "الهيئة السعودية للمياه" مرتبطة بالشكوى، وإرفاق​ وارفاق المستندات اللازمة.',
       },
     },
     {
@@ -127,8 +127,8 @@ export class DgaFAQComponent implements OnInit {
         ar: `<p>يجب التأكد من توافر الشروط التالية:</p>
               <ul class="list-disc list-inside">
                   <li class="my-2">التقدم بشكوى لمقدم الخدمة أولاً عبر القنوات المتاحة لمقدم الخدمة.</li>
-                  <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (10) يوم عمل دون اتخاذ إجراء.</li>
-                  <li class="my-2">ألا تتجاوز فترة التصعيد عن (30) يوم من تاريخ إغلاق الشكوى من مقدم الخدمة.</li>
+                  <li class="my-2">تصعيد الشكوى لدى الهيئة السعودية للمياه في حال تجاوز مقدم الخدمة (10) أيام عمل دون اتخاذ إجراء.</li>
+                  <li class="my-2">ألا تتجاوز فترة التصعيد عن (30) يومًا​ من تاريخ إغلاق الشكوى من مقدم الخدمة.</li>
               </ul>`,
       },
     },
@@ -149,11 +149,11 @@ export class DgaFAQComponent implements OnInit {
       category: 'escalate',
       question: {
         en: 'If facing issues with escalation and needing assistance, how can I get help?',
-        ar: 'في حال مواجهة مشكلة في التصعيد والرغبة في التواصل للمساعدة، كيف يمكنني ذلك؟',
+        ar: 'في حال مواجهة مشكلة في التصعيد، والرغبة​ في التواصل للمساعدة، كيف يمكنني ذلك؟',
       },
       answer: {
         en: 'If you encounter difficulty in escalation and need assistance, you can contact the Saudi Water Authority through their official website SWA.GOV.SA, social media accounts @swa_care, or by calling the unified number 0181188111 for inquiries.',
-        ar: 'عند مواجهتك صعوبة في التصعيد وترغب في الحصول على مساعدة يمكنكم التواصل من خلال الموقع الرسمي SWA.GOV.SA أو حسابات التواصل الاجتماعي @swa_care أو عبر الاتصال على الرقم الموحد 0181188111 للإجابة على الاستفسارات.',
+        ar: 'عند مواجهتك صعوبة في التصعيد، وترغب​ في الحصول على المساعدة، يمكنكم​ التواصل من خلال الموقع الرسمي SWA.GOV.SA ، أو حسابات​ التواصل الاجتماعي @swa_care ، أو عبر​ الاتصال على الرقم الموحد 0181188111 للإجابة عن الاستفسارات.',
       },
     },
     {
@@ -177,7 +177,7 @@ export class DgaFAQComponent implements OnInit {
       },
       answer: {
         en: 'Yes, the individuals have the right to appeal in case their request is rejected, by submitting the appeal to the Data Management Office at the Authority.',
-        ar: 'نعم يحق للفرد طلب الاستئناف في حال الرفض، إلى مكتب إدارة البيانات في الهيئة.',
+        ar: 'نعم،​ يحق للفرد طلب الاستئناف في حال الرفض، إلى مكتب إدارة البيانات في الهيئة.',
       },
     },
     {
@@ -189,7 +189,7 @@ export class DgaFAQComponent implements OnInit {
       },
       answer: {
         en: 'A decision regarding the information request shall be made within thirty (30) days of submitting the request.',
-        ar: 'خلال (30) يوماً من تقديم الطلب يتم اتخاذ القرار في طلب الحصول على المعلومات.',
+        ar: 'خلال (30) يومًا ​من تقديم الطلب يتم اتخاذ القرار في طلب الحصول على المعلومات.',
       },
     },
     {
