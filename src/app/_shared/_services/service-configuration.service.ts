@@ -141,8 +141,7 @@ export class ServiceConfigurationService {
       hasRating: true,
       nameEn: 'Submit Citizens Violation Report',
       nameAr: 'خدمة تقديم البلاغات'
-    },
-
+    }
   ];
 
   constructor() { }
@@ -166,8 +165,8 @@ export class ServiceConfigurationService {
    * Check if the current URL is specifically a service details page (not the service itself)
    */
   isServiceDetails(currentUrl: string): boolean {
-    return this.services.some(service =>
-      service.detailsUrl && this.urlMatches(currentUrl, service.detailsUrl)
+    return this.services.some(service => 
+      service.detailsUrl && this.urlMatchesExact(currentUrl, service.detailsUrl)
     );
   }
 
@@ -176,14 +175,14 @@ export class ServiceConfigurationService {
    */
   getServiceByUrl(currentUrl: string): ServiceConfig | null {
     // STEP 1: First check if current URL matches any serviceUrl (exact match)
-    let matchedService = this.services.find(service =>
-      this.urlMatches(currentUrl, service.serviceUrl)
+    let matchedService = this.services.find(service => 
+      this.urlMatchesExact(currentUrl, service.serviceUrl)
     );
 
     // STEP 2: If no serviceUrl match, then check detailsUrl
     if (!matchedService) {
-      matchedService = this.services.find(service =>
-        service.detailsUrl && this.urlMatches(currentUrl, service.detailsUrl)
+      matchedService = this.services.find(service => 
+        service.detailsUrl && this.urlMatchesExact(currentUrl, service.detailsUrl)
       );
     }
 
@@ -225,8 +224,24 @@ export class ServiceConfigurationService {
     const normalizedConfig = normalizeUrl(configUrl);
 
     // Check exact match or if current URL starts with config URL
-    return normalizedCurrent === normalizedConfig ||
-      normalizedCurrent.startsWith(normalizedConfig);
+    return normalizedCurrent === normalizedConfig || 
+           normalizedCurrent.startsWith(normalizedConfig);
+  }
+
+  /**
+   * Helper method for exact URL matching only (no startsWith)
+   */
+  private urlMatchesExact(currentUrl: string, configUrl: string): boolean {
+    // Remove protocol and domain for comparison
+    const normalizeUrl = (url: string): string => {
+      return url.replace(/^https?:\/\/[^\/]+/, '').toLowerCase();
+    };
+
+    const normalizedCurrent = normalizeUrl(currentUrl);
+    const normalizedConfig = normalizeUrl(configUrl);
+
+    // Only exact match, no startsWith
+    return normalizedCurrent === normalizedConfig;
   }
 }
 
