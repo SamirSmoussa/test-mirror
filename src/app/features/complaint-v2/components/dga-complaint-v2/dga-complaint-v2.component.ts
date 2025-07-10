@@ -652,7 +652,7 @@ export class DgaComplaintV2Component implements OnInit {
                           ? 'We appreciate your feedback on this service.'
                           : 'نقدّر تقييمك لهذه الخدمة.'
                       );
-                    }, 5000);
+                    }, 30000);
                   }
                 })
               )

@@ -1349,7 +1349,7 @@ export class SawqiUiComponent implements OnInit {
                 ? 'We appreciate your feedback on this service.'
                 : 'نقدّر تقييمك لهذه الخدمة.'
             );
-          }, 5000);
+          }, 30000);
         }
 
         this.showLogo = false;
