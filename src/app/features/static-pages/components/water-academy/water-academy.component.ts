@@ -247,7 +247,7 @@ export class WaterAcademyComponent {
       icon: "../../../../../assets/images/dga-icons/building-02.svg",
       value: 32,
       type: {
-        en: 'Training Classrooms',
+        en: 'Training Halls',
         ar: 'قاعة تدريبية'
       }
     },
@@ -281,19 +281,19 @@ export class WaterAcademyComponent {
     {
       id: 5,
       icon: "../../../../../assets/images/dga-icons/lab2.svg",
-      value: 1,
+      value: 80,
       type: {
-        en: 'Testing Lab',
-        ar: 'معمل للاختبارات'
+        en: 'Testing Stations at the Testing Center',
+        ar: 'وحدة اختبار في مركز الاختبارات'
       }
     },
     {
       id: 6,
-      icon: "../../../../../assets/images/dga-icons/Facility.svg",
-      value: 1,
+      icon: "../../../../../assets/images/dga-icons/building-02.svg",
+      value: 700,
       type: {
-        en: 'Laboratory Facility',
-        ar: 'معمل مختبرات'
+        en: 'Seat Auditorium Capacity',
+        ar: 'سعة مقاعد المسرح'
       }
     },
     {
@@ -308,20 +308,20 @@ export class WaterAcademyComponent {
     {
       id: 8,
       icon: "../../../../../assets/images/dga-icons/Restaurant.svg",
-      value: 1,
+      value: 7,
       type: {
-        en: 'Restaurant and Auditorium',
-        ar: 'مطعم و مسرح'
+        en: 'Food and Beverage Services',
+        ar: 'خدمات مأكولات ومشروبات'
       }
     },
 
     {
       id: 9,
       icon: "../../../../../assets/images/dga-icons/Trainers.png",
-      value: 1,
+      value: 160,
       type: {
-        en: 'Hospitality Services',
-        ar: 'خدمات الضيافة'
+        en: 'Residential Rooms for Trainees',
+        ar: 'غرفة سكنية للمتدربين'
       }
     }
   ];
@@ -387,6 +387,11 @@ export class WaterAcademyComponent {
       en: 'Accreditation from the Education & Training Evaluation Commission – Masar Center '
     }
   ]
+  InstitutionalAccreditationPartner = [
+    "../../../../../assets/images/water-academy/ISO545.webp",
+    "../../../../../assets/images/water-academy/IACET.png",
+    "../../../../../assets/images/water-academy/msar.jpg",
+  ]
 
   Licensing = [
     {
@@ -446,7 +451,13 @@ export class WaterAcademyComponent {
     },
 
   ]
-
+  ProgrammaticAccreditationParts = [
+    "../../../../../assets/images/water-academy/CARE.png",
+    "../../../../../assets/images/water-academy/City&Guilds.png",
+    "../../../../../assets/images/water-academy/abb.webp",
+    "../../../../../assets/images/water-academy/CIWEM.webp",
+    "../../../../../assets/images/water-academy/kafah.svg",
+  ]
   Approvals = [
     "../../../../../assets/images/water-academy/approve-1.svg",
     "../../../../../assets/images/water-academy/approve-2.svg",
