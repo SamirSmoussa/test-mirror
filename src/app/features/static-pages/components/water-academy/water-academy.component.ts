@@ -393,40 +393,7 @@ export class WaterAcademyComponent {
     "../../../../../assets/images/water-academy/msar.jpg",
   ]
 
-  Licensing = [
-    {
-      ar: 'الأمانة العامة لمجلس التعاون الخليجي ',
-      en: 'The General Secretariat of the Gulf Cooperation Council (GCC) '
-    },
-    {
-      ar: 'المؤسسة العامة للتدريب التقني والمهني TVTC',
-      en: 'Technical and Vocational Training Corporation (TVTC) '
-    },
-    {
-      ar: 'المركز الوطني للرقابة على الالتزام البيئي',
-      en: 'اNational Center for Environmental Compliance (NCEC) '
-    },
-    {
-      ar: 'اعتماد مقدم خدمات للاختبارات الهندسية والفنية والتشغيلية من PROMETRIC ',
-      en: 'Service Provider Accreditation for Engineering, Technical, and Operational Testing by PROMETRIC '
-    },
-    {
-      ar: 'اعتماد مقدم خدمات الاختبارات للقوى العاملة لدى مقاولي سوق العمل من شركة تكامل للخدمات التجارية التابعة لوزارة الموارد البشرية والاجتماعية ',
-      en: 'Service Provider Accreditation for Workforce Testing for Labor Market Contractors by Takamol Holding, a Subsidiary of the Ministry of Human Resources and Social Development '
-    },
-    {
-      ar: 'اعتماد مقدم خدمات الاختبارات من الشركة العربية للامتحانات الإلكترونية PROEXAM ',
-      en: 'Accredited Testing Service Provider by the Arab Company for Electronic Exams (PROEXAM) '
-    },
-    {
-      ar: 'اعتماد مقدم الخدمات التدريبية والاختبارات للقوى العاملة لدى مقاولي الشركة السعودية للكهرباء – SEC  ',
-      en: 'Accredited Training and Testing Service Provider for Workforce Contractors of the Saudi Electricity Company (SEC) '
-    },
-    {
-      ar: 'رخصة المركز الوطني للتعليم الالكتروني  ',
-      en: 'License from the National eLearning Center (NeLC) '
-    }
-  ]
+
 
   ProgrammaticAccreditation = [
     {
@@ -469,6 +436,41 @@ export class WaterAcademyComponent {
     "../../../../../assets/images/water-academy/approve-8.svg",
 
   ]
+  Licensing = [
+    {
+      ar: 'الأمانة العامة لمجلس التعاون الخليجي ',
+      en: 'The General Secretariat of the Gulf Cooperation Council (GCC) '
+    },
+    {
+      ar: 'المؤسسة العامة للتدريب التقني والمهني TVTC',
+      en: 'Technical and Vocational Training Corporation (TVTC) '
+    },
+    {
+      ar: 'المركز الوطني للرقابة على الالتزام البيئي',
+      en: 'اNational Center for Environmental Compliance (NCEC) '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات للاختبارات الهندسية والفنية والتشغيلية من PROMETRIC ',
+      en: 'Service Provider Accreditation for Engineering, Technical, and Operational Testing by PROMETRIC '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات الاختبارات للقوى العاملة لدى مقاولي سوق العمل من شركة تكامل للخدمات التجارية التابعة لوزارة الموارد البشرية والاجتماعية ',
+      en: 'Service Provider Accreditation for Workforce Testing for Labor Market Contractors by Takamol Holding, a Subsidiary of the Ministry of Human Resources and Social Development '
+    },
+    {
+      ar: 'اعتماد مقدم خدمات الاختبارات من الشركة العربية للامتحانات الإلكترونية PROEXAM ',
+      en: 'Accredited Testing Service Provider by the Arab Company for Electronic Exams (PROEXAM) '
+    },
+    {
+      ar: 'اعتماد مقدم الخدمات التدريبية والاختبارات للقوى العاملة لدى مقاولي الشركة السعودية للكهرباء – SEC  ',
+      en: 'Accredited Training and Testing Service Provider for Workforce Contractors of the Saudi Electricity Company (SEC) '
+    },
+    {
+      ar: 'رخصة المركز الوطني للتعليم الالكتروني  ',
+      en: 'License from the National eLearning Center (NeLC) '
+    }
+  ]
+
 
 
   communicationChannels: ILocalizedItem = {
