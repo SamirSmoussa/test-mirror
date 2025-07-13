@@ -31,8 +31,8 @@ import { provideEchartsCore } from 'ngx-echarts';
 import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
-import { platformSourceInterceptor } from './core/interceptors/platform-source.interceptor';
 import { PageVisitsService } from './core/services/page-visits.service';
+import { customHeadersInterceptor } from './core/interceptors/custom-headers.interceptor';
 
 echarts.use([GaugeChart, CanvasRenderer]);
 
@@ -59,7 +59,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([
         errorInterceptor,
         loadingInterceptor,
-        platformSourceInterceptor,
+        customHeadersInterceptor,
       ])
     ),
     provideAnimations(),
