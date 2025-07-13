@@ -120,7 +120,19 @@ export class EServicesService {
             beneficiaries: ['Individual', 'Public sector and private sector'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
-          });
+          },
+            {
+              id: '270',
+              serviceTitle: 'Co-op Training Program',
+              serviceTitleAr: 'برنامج التدريب التعاوني',
+              serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+              serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+              beneficiariesAr: ['الأفراد'],
+              beneficiaries: ['Individual'],
+              icon: '../../assets/images/dga-icons/droplet.svg',
+              slug: 'request-coop-training-program',
+            }
+          );
 
           // Commented out Co-op Training Program service kept for reference
           // but removed from the actual code for clarity
