@@ -1,4 +1,4 @@
-import { finalize, map, take } from 'rxjs';
+import { catchError, finalize, forkJoin, map, of, take, tap } from 'rxjs';
 import { trigger, state, style, transition, animate } from "@angular/animations";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Component, Inject, PLATFORM_ID, ChangeDetectorRef } from "@angular/core";
@@ -102,6 +102,7 @@ export class DgaCoopTrainingFormComponent {
   UniversityMajorList: { value: string; label: string }[] = [];
   UniversityNameList: { value: string; label: string }[] = [];
   TrainingFieldList: { value: string; label: string }[] = [];
+  LocationList: { value: string; label: string }[] = [];
   genderOptions: { value: string, labelEn: string, labelAr: string }[] = [
   ];
   UniversityQualificationOptions: { value: string, labelEn: string, labelAr: string }[] = [
@@ -122,6 +123,7 @@ export class DgaCoopTrainingFormComponent {
 
     { id: 3, name: 100 }
   ]
+
 
 
 
@@ -170,15 +172,7 @@ export class DgaCoopTrainingFormComponent {
     //   }
     // )
 
-    //Get All Cities - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllCities().subscribe(
-      {
-        next: (response) => response.forEach((city: any) => {
-          this.provinces.push({ value: city.id, label: city.name });
-        }),
-      }
-    );
-
+    this.loadInitialData()
     //Get All Departments - Sector ID to be passed from Sectors lookup & language can be 1 (Arabic) or 2 (English)
     // this.coopTrainingService.getAllDepartments(1, 1).subscribe(
     //   (response) => console.log('Departments response:', response),
@@ -186,24 +180,10 @@ export class DgaCoopTrainingFormComponent {
     // );
 
     // Get All Genders - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllGender().subscribe(
-      {
-        next: (response) => response.forEach((gender: any) => {
-          this.genderOptions.push({ value: gender.id, labelEn: gender.name, labelAr: gender.name });
-        }),
-        error: (error) => console.error('Error fetching Genders:', error)
-      }
-    );
+
 
     //Get All Universities - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllUniversities().subscribe({
-      next: (response) => response.forEach((university: any) => {
-        this.UniversityNameList.push({ value: university.id, label: university.name });
-      }),
-      error: (error) => console.error('Error fetching Universities:', error)
-    }
 
-    )
 
     //Get All GPA Types - language can be 1 (Arabic) or 2 (English)
     // this.coopTrainingService.getGPATypes(1).subscribe(
@@ -211,35 +191,7 @@ export class DgaCoopTrainingFormComponent {
     //   (error) => console.error('Error fetching GPA Types:', error)
     // );
 
-    // Get All Qualifications - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getQualifications().subscribe(
-      {
-        next: (response) => response.forEach((qualification: any) => {
-          this.UniversityQualificationOptions.push({ value: qualification.id, labelEn: qualification.name, labelAr: qualification.name });
-        }),
-        error: (error) => console.error('Error fetching Qualifications:', error)
-      }
-    );
 
-    //Get All Required Training List - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getRequiredTrainingList().subscribe(
-      {
-        next: (response) => response.forEach((sector: any) => {
-          this.TrainingFieldList.push({ value: sector.id, label: sector.name });
-        }),
-        error: (error) => console.error('Error fetching Sectors:', error)
-      }
-    );
-
-    //Get All Specialization - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getSpecialization().subscribe(
-      {
-        next: (response) => response.forEach((sector: any) => {
-          this.UniversityMajorList.push({ value: sector.id, label: sector.name });
-        }),
-        error: (error) => console.error('Error fetching Sectors:', error)
-      }
-    );
 
 
     //This will create a dummy file to test
@@ -260,6 +212,7 @@ export class DgaCoopTrainingFormComponent {
       universityQualificationId: 1, //Mandatory
       specializationId: 1, //Mandatory
       requiredTrainingAreaId: 1, // Mandatory
+      LocationID: 1, // Mandatory
       universityId: 1, //Mandatory
       // otherUniversity: 'Other University Name', //Optional - to be passed only if university id is 187(Undefined)
       gpatypeId: 1, //Mandatory
@@ -283,6 +236,103 @@ export class DgaCoopTrainingFormComponent {
 
   }
 
+  loadInitialData() {
+    this.showLogo = true;
+
+    const apiCalls = [
+      // Load all cities
+      this.coopTrainingService.getAllCities().pipe(
+        tap((response) => response.forEach((city: any) => {
+          this.provinces.push({ value: city.id, label: city.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Cities:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all genders
+      this.coopTrainingService.getAllGender().pipe(
+        tap((response) => response.forEach((gender: any) => {
+          this.genderOptions.push({ value: gender.id, labelEn: gender.name, labelAr: gender.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Genders:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all universities
+      this.coopTrainingService.getAllUniversities().pipe(
+        tap((response) => response.forEach((university: any) => {
+          this.UniversityNameList.push({ value: university.id, label: university.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Universities:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all qualifications
+      this.coopTrainingService.getQualifications().pipe(
+        tap((response) => response.forEach((qualification: any) => {
+          this.UniversityQualificationOptions.push({
+            value: qualification.id,
+            labelEn: qualification.name,
+            labelAr: qualification.name
+          });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Qualifications:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all required training list
+      this.coopTrainingService.getRequiredTrainingList().pipe(
+        tap((response) => response.forEach((sector: any) => {
+          this.TrainingFieldList.push({ value: sector.id, label: sector.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Training Fields:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all required training list
+      this.coopTrainingService.getLocation().pipe(
+        tap((response) => response.forEach((sector: any) => {
+          this.LocationList.push({ value: sector.id, label: sector.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Training Fields:', error);
+          return of(null);
+        })
+      ),
+
+      // Load all specializations
+      this.coopTrainingService.getSpecialization().pipe(
+        tap((response) => response.forEach((sector: any) => {
+          this.UniversityMajorList.push({ value: sector.id, label: sector.name });
+        })),
+        catchError((error) => {
+          console.error('Error fetching Specializations:', error);
+          return of(null);
+        })
+      )
+    ];
+
+    // Wait for all API calls to complete
+    forkJoin(apiCalls).subscribe({
+      next: () => {
+        this.showLogo = false;
+      },
+      error: (error) => {
+        console.error('Error in data loading:', error);
+        this.showLogo = false;
+      }
+    });
+  }
 
   loadConstants() {
     // allProvinces
@@ -592,6 +642,7 @@ export class DgaCoopTrainingFormComponent {
 
       graduationDate: ['', [Validators.required]],
       requiredTrainingAreaId: ['', [Validators.required]],
+      LocationID: ['', [Validators.required]],
       startTrainingDate: ['', [Validators.required]],
       endTrainingDate: ['', [Validators.required]],
 
@@ -687,6 +738,7 @@ export class DgaCoopTrainingFormComponent {
     formData.append('UniversityQualificationId', formValues.universityQualificationId.toString());
     formData.append('SpecializationId', formValues.specializationId.toString());
     formData.append('requiredTrainingAreaId', formValues.requiredTrainingAreaId.toString());
+    formData.append('LocationID', formValues.LocationID.toString());
     formData.append('UniversityId', formValues.universityId.toString());
 
     if (formValues.universityId == 187) {
@@ -716,49 +768,61 @@ export class DgaCoopTrainingFormComponent {
 
 
     this.showLogo = true;
+    this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
+      next: (res: any) => {
+
+        console.log('Success:', res);
+        this.sendForm(res.model);
+        this.showLogo = false;
+      },
+      error: (error) => {
+        // this.errorAlert(error?.errors);
+        this.showLogo = false;
+      }
+    });
     console.log(formValues.requesterIdentityId)
-    this.nafathService
-      .startNafathAuthentication(formValues.requesterIdentityId.toString())
-      .pipe(
-        take(1), // Take only the first emission and then complete
-      ).subscribe((status) => {
-        switch (status) {
-          case 'COMPLETED':
-            // Submit the form
-            this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
-              next: (res: any) => {
+    // this.nafathService
+    //   .startNafathAuthentication(formValues.requesterIdentityId.toString())
+    //   .pipe(
+    //     take(1), // Take only the first emission and then complete
+    //   ).subscribe((status) => {
+    //     switch (status) {
+    //       case 'COMPLETED':
+    //         // Submit the form
+    //         this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
+    //           next: (res: any) => {
 
-                console.log('Success:', res);
-                this.sendForm(res.model);
-                this.showLogo = false;
-              },
-              error: (error) => {
-                // this.errorAlert(error?.errors);
-                this.showLogo = false;
-              }
-            });
+    //             console.log('Success:', res);
+    //             this.sendForm(res.model);
+    //             this.showLogo = false;
+    //           },
+    //           error: (error) => {
+    //             // this.errorAlert(error?.errors);
+    //             this.showLogo = false;
+    //           }
+    //         });
 
-            break;
-          case 'CANCELLED':
-            console.log('2 ---');
-            this.showLogo = false;
+    //         break;
+    //       case 'CANCELLED':
+    //         console.log('2 ---');
+    //         this.showLogo = false;
 
-            break;
-          case 'EXPIRED':
-          case 'NOTFOUND':
-          case 'ERROR':
-            console.log("kjhgfghjk")
-            this.showLogo = false;
+    //         break;
+    //       case 'EXPIRED':
+    //       case 'NOTFOUND':
+    //       case 'ERROR':
+    //         console.log("kjhgfghjk")
+    //         this.showLogo = false;
 
-            break;
+    //         break;
 
-          default:
-            console.log('4 ---');
-            this.showLogo = false;
+    //       default:
+    //         console.log('4 ---');
+    //         this.showLogo = false;
 
-            break;
-        }
-      });
+    //         break;
+    //     }
+    //   });
 
 
 
@@ -794,7 +858,7 @@ export class DgaCoopTrainingFormComponent {
     const confirmButtonText = isEnglish ? 'OK' : 'حسناً';
 
     // Show success message
-    this.sweetAlertService.success(title, message, confirmButtonText);
+    this.sweetAlertService.successWithRating(title, message);
 
     // Update UI state
     this.dataAccuracyChecked = false;

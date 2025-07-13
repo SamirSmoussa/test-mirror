@@ -13,6 +13,7 @@ export interface CooperativeTrainingRequest {
   universityQualificationId: number;
   specializationId: number;
   requiredTrainingAreaId: number;
+  LocationID: number;
   universityId: number;
   otherUniversity?: string;
   gpatypeId: number;
@@ -30,7 +31,7 @@ export interface CooperativeTrainingRequest {
   providedIn: 'root'
 })
 export class CoopTrainingService {
-  private baseUrl = environment.url;
+  private baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -38,7 +39,7 @@ export class CoopTrainingService {
 
   //Get All Sectors
   getSectors(): Observable<[]> {
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSector`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupSector`);
   }
 
   //Get All Departments
@@ -46,7 +47,7 @@ export class CoopTrainingService {
     const params = new HttpParams()
       .set('sectorId', sectorId.toString())
 
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupDepartment`, {
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupDepartment`, {
       params: params,
     });
   }
@@ -55,47 +56,51 @@ export class CoopTrainingService {
   getQualifications(): Observable<[]> {
 
 
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupQualification`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupQualification`);
   }
 
   //Get Required Training area
   getRequiredTrainingList(): Observable<[]> {
 
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupRequiredTrainingArea`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupRequiredTrainingArea`);
   }
 
   //Get All Specialization
   getSpecialization(): Observable<[]> {
 
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupSpecialization`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupSpecialization`);
   }
 
 
   //Get All Gender
   // Get All Gender
   getAllGender(): Observable<[]> {
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupGender`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupGender`);
   }
 
   // Get All Universities
   getAllUniversities(): Observable<[]> {
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetLookupUniversity`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetLookupUniversity`);
   }
 
   // Get All Cities
   getAllCities(): Observable<[]> {
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetKsaCity`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetKsaCity`);
   }
 
   // Get GPA Types
   getGPATypes(): Observable<[]> {
-    return this.http.get<[]>(`${this.baseUrl}/api/CooperativeTraining/GetGpaType`);
+    return this.http.get<[]>(`${this.baseUrl}/api/CoopTraining/GetGpaType`);
   }
 
   // Submit Cooperative Training Form
   saveCooperativeTraining(formData: any): Observable<any> {
     console.log('Training data:', formData);
-    return this.http.post(`${this.baseUrl}/api/CooperativeTraining/SaveCooperativeTraining`, formData);
+    return this.http.post(`${this.baseUrl}/api/CoopTraining/SaveCooperativeTraining`, formData);
+  }
+
+  getLocation(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/api/CoopTraining/GetLookupLocation`);
   }
 
 
