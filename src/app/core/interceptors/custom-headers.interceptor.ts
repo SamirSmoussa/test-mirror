@@ -3,7 +3,8 @@ import { HttpInterceptorFn } from '@angular/common/http';
 export const customHeadersInterceptor: HttpInterceptorFn = (req, next) => {
   // Skip external APIs
   const isExternalApi =
-    req.url.includes('api.ipify.org') || !req.url.startsWith('/'); // Skip all absolute URLs
+    req.url.includes('api.ipify.org')  // Skip all absolute URLs
+  // we comment this || !req.url.startsWith('/');
 
   if (isExternalApi) {
     return next(req); // Send original request without modification
