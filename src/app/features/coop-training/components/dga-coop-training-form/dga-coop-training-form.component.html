@@ -32,7 +32,7 @@
           [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onIdNumberInput($event)"
           [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية)'"
-          [startsWith]="['1', '2']">
+          [startsWith]="['1']">
         </app-text-input-modern-2>
 
         <app-text-input-modern-2 [formControl]="$any(form.get('requesterPhoneNumber'))" [type]="'tel'"
