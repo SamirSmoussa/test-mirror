@@ -23,6 +23,7 @@ export class DgaServiceRatingComponent implements OnInit, OnDestroy { // ✅ Add
   
   @Input() serviceFullUrl: string = '';
   @Input() isService: boolean = false;
+  @Input() slug?: string; 
 
   // Statistics
   totalRatings: number = 0;
@@ -53,7 +54,27 @@ export class DgaServiceRatingComponent implements OnInit, OnDestroy { // ✅ Add
   }
 
   getRatingsCounts(): void {
+    if (this.slug) {
+      this.getRatingsCountsBySlug(this.slug);
+    } else {
+      this.getRatingsCountsByFullUrl();
+    }
+  }
+
+  getRatingsCountsByFullUrl(): void {
     this.ratingService.getRatingsCounts(this.serviceFullUrl).subscribe({
+      next: (res) => {
+        this.totalRatings = res.totalRatings;
+        this.averageRating = res.averageRating;
+        this.lastUpdate = res.latestRating;
+      },
+      error: () => { },
+      complete: () => { },
+    });
+  }
+
+  getRatingsCountsBySlug(slug: string): void {
+    this.ratingService.getRatingsCountsBySlug(slug).subscribe({
       next: (res) => {
         this.totalRatings = res.totalRatings;
         this.averageRating = res.averageRating;
