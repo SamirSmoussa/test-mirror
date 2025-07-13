@@ -157,6 +157,15 @@ export const errorInterceptor: HttpInterceptorFn = (
       if (error) {
         switch (error.status) {
           case 400:
+            if (error.error?.RequesterIdentityId) {
+              console.log(error.error?.RequesterIdentityId)
+              sweetAlertService.error(
+                en === 'en' ? 'Error' : 'خطأ',
+                error.error?.RequesterIdentityId[0],
+                en === 'en' ? 'OK' : 'موافق'
+              );
+              break;
+            }
             try {
               // Handle rate limiting errors first
               if (error.error.remainingSeconds) {
