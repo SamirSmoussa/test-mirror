@@ -127,6 +127,11 @@ export const menuItems: MenuItem[] = [
             url: '/licensed-entities',
             external: false,
           },
+          {
+            title: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة',
+            titleEn: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)',
+            url: '/wtiira',
+          },
         ],
       },
     ],
@@ -153,11 +158,6 @@ export const menuItems: MenuItem[] = [
             title: 'تقارير قطاع المياه',
             titleEn: 'Water Sector Reports',
             url: '/reports',
-          },
-          {
-            title: 'ابتكار تقنيات المياه والأبحاث',
-            titleEn: 'Water Technology Innovation and Research',
-            url: '/wtiira',
           },
         ],
       },

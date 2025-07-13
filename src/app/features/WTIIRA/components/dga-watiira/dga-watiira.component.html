@@ -1,71 +1,162 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
 
-  <!-- About Section-->
-  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative">
-    <div class="flex flex-col-reverse xl:flex-row items-center gap-8">
+  <div class="dga-container xl:py-20 relative">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-16">
 
-      <!-- title -->
-      <div class="flex-1 max-w-full xl:max-w-[724px]">
-
+      <!-- Content -->
+      <div class="order-2 xl:order-1">
         <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
           {{ en == "en" ? "About Institute" : "نبذة عن المعهد" }}
         </h2>
 
         <app-content>
-          <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify "
-            data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
-            {{en == "en" ?
-            "The Saudi Water Authority (SWA) relies heavily on the activities of the Research and Development Center
-            to support its facilities in the fields of desalination and power generation, in addition to water
-            treatment units. The activities of the Research and Development Center aim to ensure scientific excellence
-            in research and development applications, develop water technologies and pioneer contributions to the
-            Kingdom’s innovations in water technology."
-            : "تعتمد الهيئة السعودية للمياه (SWA) بشكل كبير على أنشطة مركز البحث والتطوير لدعم مرافقها في مجالي
-            التحلية وتوليد الطاقة، بالإضافة إلى وحدات معالجة المياه. تهدف أنشطة مركز البحث والتطوير إلى ضمان التفوق
-            العلمي في تطبيقات البحث والتطوير، وتطوير تقنيات المياه والمساهمة الرائدة في ابتكارات المملكة في تكنولوجيا
-            المياه."}}
-          </p>
+          <div class="space-y-4 text-justify leading-relaxed text-[var(--dga-black-text-color)]">
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="0" data-aos-duration="400">
+              {{ en == 'en' ?
+              'The Water Technologies Innovation Institute and Research Advancements (WTIIRA) was established in 1987 in
+              Jubail as a specialized center for research and innovation. Its founding came in response to the growing
+              need for advanced solutions in the water sector and the increasing complexity and rapid development of the
+              industry. Since its inception, the Institute has stood out for its unique infrastructure and advanced
+              research facilities, positioning it as a key contributor to the advancement of water technologies both
+              locally and internationally.' :
+              'تأسس معهد ابتكار تقنيات المياه والأبحاث المتقدمة عام 1987 في مدينة الجبيل، كمركز متخصص في البحث
+              والابتكار، وجاء تأسيسه استجابة للحاجة المتزايدة إلى حلول متقدمة في قطاع المياه، والتعامل مع تعقيدات هذه
+              الصناعة ونموها المتسارع. ومنذ انطلاقه، تميز المعهد بامتلاكه بنية تحتية فريدة من نوعها ومرافق بحثية متقدمة،
+              ما أهّله ليكون مساهمًا رئيسيًا في تطوير تقنيات المياه على الصعيدين المحلي والدولي.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="100" data-aos-duration="400">
+              {{ en == 'en' ?
+              'The Saudi Water Authority relies heavily on the Institute to support its facilities across the water
+              sector. The Institute\'s research programs and activities are designed to meet the highest standards of
+              scientific excellence, with a strong focus on the practical application of research and technological
+              innovation. These efforts contribute to the development of high-impact solutions in water technologies and
+              reinforce the Kingdom\'s leadership in this vital field.' :
+              'تعتمد الهيئة السعودية للمياه على المعهد بشكل كبير في دعم مرافقها في قطاع المياه، وتُصمم البرامج والأنشطة
+              البحثية في المعهد لتواكب أعلى معايير التميز العلمي، مع التركيز على التطبيقات الفعلية للأبحاث والابتكار
+              التقني، بما يُسهم في تقديم حلول نوعية في مجال تقنيات المياه، وتعزيز ريادة المملكة في هذا القطاع الحيوي.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="200" data-aos-duration="400">
+              {{ en == 'en' ?
+              'Over the years, the Institute has played a pivotal role in supporting the Authority by executing a wide
+              range of research projects aimed at ensuring the sustainability of water production. These projects have
+              included applied research to improve the efficiency of desalination technologies and reduce their
+              operational costs, with a particular emphasis on environmentally friendly solutions.' :
+              'على مر السنوات، لعب المعهد دورًا محوريًا في خدمة الهيئة من خلال تنفيذ سلسلة واسعة من المشاريع البحثية،
+              التي أسهمت في دعم استدامة قطاع إنتاج المياه. وقد شملت هذه المشاريع أبحاثًا تطبيقية هدفت إلى رفع كفاءة
+              تقنيات التحلية، وتقليل تكلفتها التشغيلية، مع التركيز على تقنيات صديقة للبيئة.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="300" data-aos-duration="400">
+              {{ en == 'en' ?
+              'Among its most notable contributions is the Institute\'s direct support to seawater production systems on
+              both the eastern and western coasts of the Kingdom. This includes improving material efficiency and
+              addressing operational challenges, efforts that have resulted in significant cost savings and improved
+              operational performance.' :
+              'ومن أبرز مساهمات المعهد، دعمه المباشر لمنظومات إنتاج مياه البحر على الساحلين الشرقي والغربي للمملكة، من
+              خلال تحسين كفاءة استهلاك المواد، ومعالجة التحديات التشغيلية، الأمر الذي نتج عنه تحقيق وفورات مالية كبيرة،
+              إلى جانب رفع كفاءة الأداء التشغيلي.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="400" data-aos-duration="400">
+              {{ en == 'en' ?
+              'The Institute\'s research efforts also include delivering precise technical analyses, assisting in
+              solving operational problems, and evaluating and testing materials and equipment used in desalination
+              systems. Its services extend to conducting comprehensive analyses to ensure the quality and safety of
+              produced water, in line with approved local and international drinking water standards, including
+              chemical, physical, and microbiological assessments.' :
+              'كما تتضمن جهود المعهد البحثية تقديم تحليلات فنية دقيقة، والمشاركة في معالجة المشكلات التشغيلية، وتقييم
+              واختبار المواد والمعدات المستخدمة في منظومات التحلية. ويمتد نطاق خدماته إلى إجراء تحاليل شاملة تضمن سلامة
+              المياه المنتجة، من حيث الخصائص الكيميائية والفيزيائية والميكروبيولوجية، بما يتماشى مع معايير مياه الشرب
+              المعتمدة محليًا وعالميًا.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="500" data-aos-duration="400">
+              {{ en == 'en' ?
+              'Academically and scientifically, the Institute boasts a strong research record, having published over 339
+              peer-reviewed scientific papers and participated in numerous local, regional, and international
+              conferences, which has bolstered its scientific presence across various platforms. The Institute also
+              holds 74 patents (granted or registered) and has received multiple awards and honors in recognition of its
+              research contributions.' :
+              'وعلى المستوى الأكاديمي والعلمي، حقق المعهد سجلًا بحثيًا متميزًا بنشره أكثر من 339 ورقة علمية محكمة، إلى
+              جانب مشاركته في عدد كبير من المؤتمرات المحلية والإقليمية والدولية، ما عزز حضوره العلمي على مختلف الأصعدة.
+              كما حصل المعهد على 74 براءة اختراع بين مسجلة وممنوحة، ونال عددًا من الجوائز والتكريمات تقديرًا لإسهاماته
+              البحثية.'
+              }}
+            </p>
+
+            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="600" data-aos-duration="400">
+              {{ en == 'en' ?
+              'Moreover, the Institute is an active partner in various collaborative research and development programs
+              with national, regional, and international organizations and industries. This reflects its ongoing
+              commitment to driving innovation in water desalination and supporting the Kingdom\'s vision of sustainable
+              water resource management.' :
+              'بالإضافة إلى ذلك، يُعد المعهد شريكًا فاعلًا في عدد من البرامج البحثية والتطويرية التعاونية مع جهات
+              ومؤسسات وصناعات وطنية وإقليمية ودولية، مما يعكس التزامه الدائم بتعزيز الابتكار في مجال تحلية المياه، ودعم
+              رؤية المملكة في تحقيق استدامة مواردها المائية.'
+              }}
+            </p>
+
+          </div>
+
         </app-content>
       </div>
 
-
-
-      <div class="w-full xl:w-1/2 rounded-xl overflow-hidden">
-        <video class="animate-fade w-full h-full object-cover opacity-80" preload="metadata" autoplay muted loop
-          playsInline [playsInline]="true" [preload]="true" [autoplay]="true" [muted]="true" [loop]="true">
-          <source *ngIf="language != 'en'" src="https://swcc-cdn.swcc.gov.sa/about-us-video.mp4" />
-          <source *ngIf="language == 'en'"
-            src="https://swcc-cdn.swcc.gov.sa/swa/SWA%20English%20840%20x%20672%20Render.MP4" />
-          Your browser does not support the video tag.
-        </video>
+      <!-- Image -->
+      <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+        class="order-1 xl:order-2 overflow-hidden w-full h-fit rounded-xl mt-0 xl:mt-20">
+        <img src="../../assets/images/dga-image/wittra.webp" alt="wittra" class="w-full h-auto object-cover">
       </div>
 
     </div>
   </div>
 
+  <div class="w-full lg:py-16 xl:py-20 relative bg-[var(--gray-bg-color)]">
+    <div class="dga-container grid grid-cols-1 xl:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-16">
 
-  <!-- history Section-->
-
-  <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative bg-[var(--gray-bg-color)]">
-    <div class="flex flex-col xl:flex-row gap-8 w-full h-full">
-
+      <!-- Image -->
       <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
-        class="overflow-hidden rounded-xl xl:w-3/6 ">
-        <img src="../../assets/images/dga-image/wattira.webp" alt="wattira" class="w-full h-full object-cover">
+        class="overflow-hidden w-full h-fit rounded-xl">
+        <img src="../../assets/images/dga-image/witrra-vision.webp" alt="witrra-vision"
+          class="w-full h-auto object-cover">
       </div>
 
-      <div class="flex-1 max-w-full xl:max-w-[724px]">
-
+      <!-- Content -->
+      <div>
+        <!-- Vision -->
         <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
-          {{ en == "en" ? "History of the institute" : "تاريخ المعهد" }}
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
+          {{ en == "en" ? "Vision" : "الرؤية" }}
         </h2>
 
-        <app-content *ngFor="let item of Establishment">
-          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify" data-aos="fade-up"
-            data-aos-duration="400" data-aos-easing="ease-in-out">
-            {{ en == "en" ? item?.en : item?.ar }}
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-8 text-justify leading-relaxed sm:leading-loose"
+            data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{en == "en" ?"To be a global leader in water technology research, innovation, and environmental
+            solutions.​": "أن نكون روادًا عالميين في البحث والابتكار في تقنيات المياه والحلول البيئية.​"}}
+          </p>
+        </app-content>
+
+        <!-- Mission -->
+        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
+          {{ en == "en" ? "Message" : "الرسالة" }}
+        </h2>
+
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-0 text-justify leading-relaxed sm:leading-loose"
+            data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out"
+            [innerHTML]="en == 'en'
+            ? 'To drive innovation in water technologies and green solutions through sustainable, high-efficiency, and cost-effective methods that ensure continuity across the Kingdom and around the world.<br/> <br/>To lead advanced research, technology development, and innovation activities at a global level, delivering cutting-edge water and green technology solutions that support long-term water security and sustainability goals.'
+            : 'قيادة الابتكار في تقنيات المياه والتقنيات الخضراء بطرق تضمن الاستدامة، والكفاءة العالية، والتكلفة المنخفضة، والاستمرارية في المملكة وحول العالم.<br/>قيادة الأبحاث المتقدمة، وتطوير التكنولوجيا، وأنشطة الابتكار على مستوى عالمي بهدف تقديم حلول متطورة للمياه والتقنيات الخضراء لتحقيق أهداف الأمن المائي والاستدامة على المدى الطويل.'">
           </p>
         </app-content>
       </div>
@@ -73,79 +164,107 @@
     </div>
   </div>
 
-
-  <section class="relative w-full">
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300"
-      data-aos-easing="ease-in-out">
+  <section class=" py-8 sm:py-12 lg:py-16 xl:py-20 relative w-full bg-[var(--gray-bg-color)]">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out">
       <h2
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)] ">
-        {{en == 'ar' ? ' الابتكار وتطوير أبحاث تقنيات المياه في أرقام' : 'Water Technologies Innovation and
-        Research Institute in Numbers'}} </h2>
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{en == 'en' ? "Our Values" : "قيمنا"}}
+      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[80px] px-16 md:w-full mx-auto">
-        <ng-container *ngFor="let value of numbers; let i = index">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-[24px] gap-y-[80px] w-[80%] md:w-full mx-auto">
+        <ng-container *ngFor="let value of values; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
-            class="bg-white w-[230px] flex gap-6 flex-col items-center ">
-            <img [src]="value.img" [alt]="value.en" class="w-[43px]">
-            <h3 class="text-[24px] xl:text-[48px] font-bold text-[var(--dga-green-text-color-darker)]">
-              {{value.value}}
+            class="flex gap-6 flex-col items-center justify-center">
+            <img [src]="value.icon" [alt]="value.en" class="w-[43px]">
+            <h3 class="text-[24px] xl:text-[36px] text-[var(--dga-green-text-color-darker)] text-center">
+              {{language === "ar" ? value.ar : value.en}}
             </h3>
-            <p class="text-center ">{{ en == 'ar' ? value.ar : value.en}}</p>
           </div>
         </ng-container>
       </div>
     </div>
   </section>
 
-
-
-
-  <div
-    class="flex flex-col mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10 relative bg-[var(--gray-bg-color)]">
-
-    <!-- title -->
-    <div class="flex-1 max-w-full md:max-w-[724px]">
-
-      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
-        {{
-        en == "en"
-        ? "Institute objectives"
-        : "أهداف المعهد"
-        }}
-
+  <section class="relative dga-container">
+    <div class=" py-8 sm:py-12 lg:py-16 xl:py-20" data-aos="fade-up" data-aos-duration="300"
+      data-aos-easing="ease-in-out">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{en == 'ar' ? ' معهد ابتكار تقنيات المياه والأبحاث المتقدمة في أرقام' : 'Water Technologies Innovation
+        Institute and Research
+        Advancements (WTIIRA)​​'}}
       </h2>
 
-      <app-content>
-        <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify " data-aos="fade-up"
-          data-aos-duration="400" data-aos-easing="ease-in-out">
-          {{ en == "en" ? 'Learn about the innovative solutions used by the Water Technology Innovation and Research
-          Institute to treat water and recover resources using advanced technology to reduce costs and increase
-          efficiency and sustainability:' : 'تعرف على الحلول المبتكرة التي استخدمها معهد ابتكار تقنيات المياه والبحث
-          لمعالجة المياه واستعادة الموارد باستخدام تكنولوجيا متقدمة لتقليل التكاليف وزيادة الكفاءة والاستدامة وهي:'
-          }}
-        </p>
-      </app-content>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[80px] px-16 md:w-full mx-auto">
+        <ng-container *ngFor="let value of numbers; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
+            class="bg-white w-[230px] flex gap-6 flex-col items-center">
+            <img [src]="value.img" [alt]="value.en" class="w-[43px]">
+            <h3 dir="ltr" class="text-[24px] xl:text-[48px] font-bold text-[var(--dga-green-text-color-darker)]">
+              {{value.value}}
+            </h3>
+            <p class="text-center">{{ en == 'ar' ? value.ar : value.en}}</p>
+          </div>
+        </ng-container>
+      </div>
     </div>
+  </section>
 
+  <div class="w-full bg-[var(--gray-bg-color)]">
+    <div class="dga-container flex flex-col py-5 lg:py-10 relative">
 
+      <div class="flex-1 max-w-full md:max-w-[724px]">
+        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ en == "en" ? "Strategic Objectives" : "الأهداف الاستراتيجية​" }}
+        </h2>
+      </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" data-aos="fade-up" data-aos-duration="400"
-      data-aos-easing="ease-in-out">
-
-      <ng-container *ngFor="let value of cards; let i = index">
-        <div class="min-h-60">
-          <app-dga-card-info [data]="value"></app-dga-card-info>
-        </div>
-      </ng-container>
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" data-aos="fade-up" data-aos-duration="400"
+        data-aos-easing="ease-in-out">
+        <ng-container *ngFor="let value of Strategic_Objectives; let i = index">
+          <app-dga-card-info [data]="value" [desc]="false"></app-dga-card-info>
+        </ng-container>
+      </div>
 
     </div>
-
 
   </div>
 
+  <div class="w-full bg-[var(--gray-bg-color)]">
+    <div class="dga-container flex flex-col  py-5 lg:py-10 relative ">
 
+      <div class="flex-1 max-w-full md:max-w-[724px]">
+        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ en == "en" ? "Institute objectives" : "أهداف المعهد" }}
+        </h2>
 
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 text-justify" data-aos="fade-up"
+            data-aos-duration="400" data-aos-easing="ease-in-out">
+            {{ en == "en" ? 'Learn about the innovative solutions used by the Water Technologies Innovation Institute
+            and Research Advancements (WTIIRA)​ to treat water and recover resources using advanced technology to reduce
+            costs and increase
+            efficiency and sustainability:' : 'تعرف على الحلول المبتكرة التي استخدمها معهد ابتكار تقنيات المياه والبحث
+            لمعالجة المياه واستعادة الموارد باستخدام تكنولوجيا متقدمة لتقليل التكاليف وزيادة الكفاءة والاستدامة وهي:' }}
+          </p>
+        </app-content>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" data-aos="fade-up" data-aos-duration="400"
+        data-aos-easing="ease-in-out">
+        <ng-container *ngFor="let value of cards; let i = index">
+          <div class="min-h-60">
+            <app-dga-card-info [data]="value"></app-dga-card-info>
+          </div>
+        </ng-container>
+      </div>
+
+    </div>
+  </div>
 
 
 </app-dga-page-container>
