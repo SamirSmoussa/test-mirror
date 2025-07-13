@@ -768,61 +768,50 @@ export class DgaCoopTrainingFormComponent {
 
 
     this.showLogo = true;
-    this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
-      next: (res: any) => {
 
-        console.log('Success:', res);
-        this.sendForm(res.model);
-        this.showLogo = false;
-      },
-      error: (error) => {
-        // this.errorAlert(error?.errors);
-        this.showLogo = false;
-      }
-    });
     console.log(formValues.requesterIdentityId)
-    // this.nafathService
-    //   .startNafathAuthentication(formValues.requesterIdentityId.toString())
-    //   .pipe(
-    //     take(1), // Take only the first emission and then complete
-    //   ).subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         // Submit the form
-    //         this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
-    //           next: (res: any) => {
+    this.nafathService
+      .startNafathAuthentication(formValues.requesterIdentityId.toString())
+      .pipe(
+        take(1), // Take only the first emission and then complete
+      ).subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            // Submit the form
+            this.coopTrainingService.saveCooperativeTraining(formData).subscribe({
+              next: (res: any) => {
 
-    //             console.log('Success:', res);
-    //             this.sendForm(res.model);
-    //             this.showLogo = false;
-    //           },
-    //           error: (error) => {
-    //             // this.errorAlert(error?.errors);
-    //             this.showLogo = false;
-    //           }
-    //         });
+                console.log('Success:', res);
+                this.sendForm(res.model);
+                this.showLogo = false;
+              },
+              error: (error) => {
+                // this.errorAlert(error?.errors);
+                this.showLogo = false;
+              }
+            });
 
-    //         break;
-    //       case 'CANCELLED':
-    //         console.log('2 ---');
-    //         this.showLogo = false;
+            break;
+          case 'CANCELLED':
+            console.log('2 ---');
+            this.showLogo = false;
 
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         console.log("kjhgfghjk")
-    //         this.showLogo = false;
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            console.log("kjhgfghjk")
+            this.showLogo = false;
 
-    //         break;
+            break;
 
-    //       default:
-    //         console.log('4 ---');
-    //         this.showLogo = false;
+          default:
+            console.log('4 ---');
+            this.showLogo = false;
 
-    //         break;
-    //     }
-    //   });
+            break;
+        }
+      });
 
 
 
