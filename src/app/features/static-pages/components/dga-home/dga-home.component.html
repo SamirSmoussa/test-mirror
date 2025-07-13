@@ -44,7 +44,7 @@
 </div>
 
 <!-- no event now -->
-<app-event-popup></app-event-popup>
+<!-- <app-event-popup></app-event-popup> -->
 
 <!-- founding art day  -->
 <!-- <section class="relative h-[500px] sm:h-[550px] lg:h-[500px] w-full bg-[#F4EADA] overflow-hidden">
@@ -172,6 +172,7 @@ transition-transform duration-500 ease-out">
 </section>
 
 
+<app-dga-slide-services [color]="'bg-white'"></app-dga-slide-services>
 
 <!-- SWA News Section -->
 <section class="bg-[var(--gray-bg-color)]">
@@ -182,7 +183,7 @@ transition-transform duration-500 ease-out">
       <h2
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
         data-aos="fade-up" data-aos-duration="800" data-aos-delay="0" data-aos-easing="ease-in-out">
-        {{ en == "en" ? "Latest News" : "آخر الأخبار" }}
+        {{ en == "en" ? "Press Releases​" : "الأخبار الصحفية" }}
       </h2>
 
       <a [routerLink]="['/', 'news']">
@@ -198,8 +199,8 @@ transition-transform duration-500 ease-out">
       data-aos-duration="800" data-aos-delay="200" data-aos-easing="ease-in-out">
       {{
       en == "en"
-      ? "Stay up to date with the latest events and decisions of the Saudi Water Authority."
-      : "كن على اطلاع دائم بآخر الأحداث والقرارات الخاصة بالهيئة السعودية للمياه."
+      ? "News and Press Statements of the Saudi Water Authority."
+      : "الأخبار والبيانات الصحفية للهيئة السعودية للمياه.​"
       }}
     </p>
 
@@ -210,6 +211,4 @@ transition-transform duration-500 ease-out">
   </div>
 </section>
 
-<app-event-section></app-event-section>
-
-<app-dga-slide-services [color]="'bg-white'"></app-dga-slide-services>
+<!-- <app-event-section></app-event-section> -->

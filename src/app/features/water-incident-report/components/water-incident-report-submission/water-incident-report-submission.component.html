@@ -21,14 +21,14 @@
           [label]="en == 'en' ? 'Reference Number' : 'رقم المرجع'" [placeholder]="
             en == 'en'
               ? 'Enter reference number (e.g. WIR-XXXXXX-XXXX)'
-              : 'أدخل رقم المرجع'
+              : 'ادخل رقم المرجع'
           " [isRequired]="true" (input)="onQueryRefNumberInput($event)">
         </app-text-input-modern-2>
 
         <!-- ID Number Input for Inquiry -->
         <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('identityNumber'))"
           [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'" [placeholder]="
-            en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'
+            en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'
           " [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
           [customErrorMsg]="
             en === 'en'
@@ -120,7 +120,7 @@
             <!-- ID Number -->
             <app-text-input-modern-2 [isDisabled]="isInquiry" [formControl]="$any(form.get('identityNumber'))" [label]="
                 en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'
-              " [placeholder]="en == 'en' ? 'Enter ID number' : 'أدخل رقم الهوية'" [isRequired]="true"
+              " [placeholder]="en == 'en' ? 'Enter ID number' : 'ادخل رقم الهوية'" [isRequired]="true"
               [exactLength]="10" [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="
                 en === 'en'
                   ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'

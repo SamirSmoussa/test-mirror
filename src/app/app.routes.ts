@@ -229,12 +229,11 @@ export const routes: Routes = [
   // Open Data
   {
     path: 'open-data',
+
     loadComponent: () =>
       import(
-        './features/open-data/components/dga-open-data/dga-open-data.component'
-      ).then((m) => m.DgaOpenDataComponent),
-    canActivate: [SkipPrerenderGuard],
-    data: { skipPrerender: false },
+        './features/new-open-data/components/open-data-library/open-data-library.component'
+      ).then((m) => m.OpenDataLibraryComponent),
   },
 
   // Strategies
@@ -504,7 +503,12 @@ export const routes: Routes = [
       ).then((m) => m.WaterIncidentReportAiComponent),
   },
 
-  // Bill Calculator
+  // Bill Calculator with red
+  {
+    path: 'water-bill-calculator',
+    redirectTo: '/services/service-calculator/water-bill-calculator',
+    pathMatch: 'full',
+  },
   {
     path: 'services/service-calculator/water-bill-calculator',
     loadComponent: () =>
@@ -527,10 +531,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-open-data',
-    loadComponent: () =>
-      import(
-        './features/open-data/components/dga-open-data-request/dga-open-data-request.component'
-      ).then((m) => m.DgaOpenDataRequestComponent),
+    redirectTo: 'open-data-request'
   },
 
   // الاستعلام عن معاملة
@@ -696,6 +697,14 @@ export const routes: Routes = [
       import(
         './features/community-participation/components/community-participation/community-participation.component'
       ).then((m) => m.CommunityParticipationComponent),
+  },
+
+  {
+    path: 'water-academy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/water-academy/water-academy.component'
+      ).then((m) => m.WaterAcademyComponent),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },

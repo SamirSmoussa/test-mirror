@@ -93,13 +93,13 @@ export class EServicesService {
 
         // Add Saudi Water Quality Index service
         filteredServices.push({
-          id: '26',
+          id: '260',
           serviceTitle: 'Saudi Water Quality Index',
           serviceTitleAr: 'مؤشر جودة المياه السعودي',
           serviceDescription:
             'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.',
           serviceDescriptionAr:
-            'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية. توفر رؤى حول السلامة والمخاطر والصحة البيئية لدعم اتخاذ القرارات المستنيرة.',
+            'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية، حيث توفر رؤى​ حول السلامة، والمخاطر، والصحة البيئية؛​لدعم اتخاذ القرارات المستنيرة.',
           beneficiariesAr: ['الأفراد'],
           beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/calc.svg',

@@ -56,7 +56,7 @@ export class ReportsService {
       description:
         this.en === 'ar'
           ? 'التقرير النصف سنوي ٢٠٢٤ | وتيرا'
-          : '2024 Semi-Annual Report | Wateera',
+          : '2024 Semi-Annual Report | WTIIRA',
       fileUrl: this.cdn +
 
 
@@ -124,7 +124,7 @@ export class ReportsService {
     },
     {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
-      description: this.en === 'ar' ? 'تقرير النشرة الإخبارية الدورية للربع الثاني 2023 - معهد الابتكار' : 'Newsletter for Q2 2023 - Innovation Institute',
+      description: this.en === 'ar' ? 'تقرير النشرة الإخبارية الدورية للربع الثاني 2023 - معهد الابتكار' : 'Newsletter for Q2 2023 - WTIIRA',
       fileUrl: this.cdn + 'Reports/النشرة الإخبارية الدورية للربع الثاني من عام 2023.pdf',
       date: '2023',
       img: "/assets/images/reports/4.webp",

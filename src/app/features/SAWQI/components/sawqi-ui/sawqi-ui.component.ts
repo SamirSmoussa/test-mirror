@@ -14,6 +14,7 @@ import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-component
 import { SawqiChartComponent } from "../sawqi-chart/sawqi-chart.component";
 import * as XLSX from 'xlsx';
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
+import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
 
 // Interface defining the structure of a parameter
 interface Parameter {
@@ -242,6 +243,8 @@ export class SawqiUiComponent implements OnInit {
     private fb: FormBuilder,
     private toast: DgaToasterService,
     private metaService: MetaTagsService,
+    private sweetAlertService: SweetAlertService,
+
 
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -1285,6 +1288,7 @@ export class SawqiUiComponent implements OnInit {
   A = 0;
   D = 0;
   LSI_Value = 0;
+  ratingShown = false;
 
   calculateAQI(lsivalue: number) {
     this.showLogo = true;
@@ -1332,6 +1336,20 @@ export class SawqiUiComponent implements OnInit {
               : "القيم المدخلة تعطي نتيجة سالبة أو لا متناهية، الرجاء إدخال بيانات تتوافق مع المعايير.",
             9000
           );
+        }
+        // بعد 3 ثواني من الإرسال الأول، أظهر التقييم إذا لم يظهر من قبل
+        if (!this.ratingShown) {
+          this.ratingShown = true;
+          setTimeout(() => {
+            this.sweetAlertService.successWithRating(
+              this.en == 'en'
+                ? 'Rate the Service'
+                : 'قيّم الخدمة',
+              this.en == 'en'
+                ? 'We appreciate your feedback on this service.'
+                : 'نقدّر تقييمك لهذه الخدمة.'
+            );
+          }, 30000);
         }
 
         this.showLogo = false;
@@ -1452,4 +1470,5 @@ export class SawqiUiComponent implements OnInit {
     // Show a success message
 
   }
+
 }

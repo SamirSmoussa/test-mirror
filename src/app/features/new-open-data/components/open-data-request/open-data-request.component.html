@@ -9,9 +9,9 @@
 
       <div *ngIf="step == 1" class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Entity Name -->
-        <app-text-input-modern-2 formControlName="entityName" [label]="en == 'en' ? 'Entity Name' : 'إسم الجهة'"
+        <app-text-input-modern-2 formControlName="entityName" [label]="en == 'en' ? 'Entity Name' : 'اسم الجهة'"
           [placeholder]="
-            en == 'en' ? 'Official Entity Name' : 'الإسم الرسمي للجهة'
+            en == 'en' ? 'Official Entity Name' : 'الاسم الرسمي للجهة'
           " [isRequired]="true" [minLength]="3" [maxLength]="200" [customErrorMsg]="
             en === 'en'
               ? 'Entity name must be between 3 and 200 characters'
@@ -26,8 +26,8 @@
 
         <!-- Applicant Name -->
         <app-text-input-modern-2 formControlName="applicantName"
-          [label]="en == 'en' ? 'Applicant Name' : 'إسم مقدم الطلب'"
-          [placeholder]="en == 'en' ? 'Full Name' : 'الإسم الثلاثي'" [isRequired]="true" [minLength]="3"
+          [label]="en == 'en' ? 'Applicant Name' : 'اسم مقدم الطلب'"
+          [placeholder]="en == 'en' ? 'Full Name' : 'الاسم الثلاثي'" [isRequired]="true" [minLength]="3"
           [maxLength]="100" [customErrorMsg]="
             en === 'en'
               ? 'Applicant name must be between 3 and 100 characters'
@@ -80,11 +80,11 @@
           [label]="
             en == 'en'
               ? 'Clarifications of the importance of the request'
-              : 'توضيحات أهمية الطلب'
+              : 'توضيح أهمية الطلب'
           " [isRequired]="false" [maxLength]="250" [customErrorMsg]="
             en === 'en'
               ? 'Clarifications cannot exceed 500 characters'
-              : 'لا يمكن أن تتجاوز التوضيحات 250 حرف'
+              : 'لا يمكن أن يتجاوز التوضيح 250 حرف'
           ">
         </app-text-input-modern-2>
 
@@ -104,7 +104,7 @@
         <app-text-input-modern-2 class="lg:col-span-1" formControlName="dataPurpose" [type]="'textarea'" [label]="
             en == 'en'
               ? 'What is the purpose of the data request and where will it be used?'
-              : 'ما الغرض من طلب البيانات وأين سيتم استخدامها؟'
+              : 'ما الغرض من طلب البيانات؟ وأين ستستخدم؟​'
           " [isRequired]="true" [minLength]="10" [maxLength]="250" [customErrorMsg]="
             en === 'en'
               ? 'Purpose description must be between 10 and 500 characters'

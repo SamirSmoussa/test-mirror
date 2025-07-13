@@ -32,7 +32,7 @@ export class DgaWatiiraLayoutComponent {
   pages = [
     {
       ar: 'نبذة عن المعهد',
-      en: 'About the institute',
+      en: 'About the Institute',
       route: '../about-institute',
       img: '../../assets/images/dga-icons/building-05.svg'
 

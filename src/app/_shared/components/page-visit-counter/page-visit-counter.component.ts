@@ -63,6 +63,9 @@ export class PageVisitCounterComponent implements OnInit {
 
 
   ngOnInit(): void {
+  }
+
+  ngAfterViewInit(): void{
     // Only subscribe to page stats in browser environment
     if (isPlatformBrowser(this.platformId)) {
       this.pageVisitsService.currentPageStats$.subscribe((stats) => {

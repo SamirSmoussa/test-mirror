@@ -101,7 +101,7 @@
                 class="text-[var(--dga-green-text-color)] ring-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)]" />
               <span class="--dga-black-text-color"
                 [ngClass]="{'text-[var(--dga-green-text-color)]': calcForm.get('units')?.value === 'more'}">
-                {{ language === "ar" ? ' أدخل عدد الوحدات' : 'Enter number of units' }}
+                {{ language === "ar" ? ' ادخل عدد الوحدات' : 'Enter number of units' }}
               </span>
             </label>
 
@@ -289,7 +289,7 @@
                   {{language === 'en' ? 'Service cost' : 'تكلفة الخدمة'}}
                 </p>
                 <p class="text-[--dga-black-text-color] font-bold">
-                  {{language === 'en' ? 'free' : 'مجانا' }}
+                  {{language === 'en' ? 'free' : 'مجانًا' }}
                 </p>
 
               </div>
@@ -357,8 +357,7 @@
 
 
   <section *ngIf="!showLogo && result && selctedType == 'calculator' "
-    class=" bg-white rounded-lg mx-auto w-[85%] max-w-[1300px]  p-6 my-6 shadow-lg border border-[#d2d6db]"
-    [@inOutAnimation]>
+    class=" bg-white rounded-lg mx-auto w-[85%] w-full  p-6 my-6 shadow-lg border border-[#d2d6db]" [@inOutAnimation]>
 
 
 
@@ -462,7 +461,8 @@
 </app-dga-page-container>
 
 <ng-container *ngIf="selctedType !== 'calculator'">
-  <app-dga-slide-services [size]="'w-full max-w-[1420px] mx-auto px-[16px] md:px-8 lg:px-2'"></app-dga-slide-services>
+
+  <app-dga-slide-services></app-dga-slide-services>
 </ng-container>
 
 <ng-container *ngIf="selctedType !== 'calculator'">

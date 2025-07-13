@@ -31,7 +31,7 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   ];
   pageName: ILocalizedItem = {
     en: 'National Water Strategy',
-    ar: 'الاستراتيجية الوطنية للمياه',
+    ar: 'الإستراتيجية الوطنية للمياه',
   };
   // Message data
   message: ILocalizedItem = {
@@ -47,43 +47,43 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
 
   strategicObjectivesTitle: ILocalizedItem = {
     en: 'Strategic Objectives',
-    ar: 'الأهداف الاستراتيجية',
+    ar: 'الأهداف الإستراتيجية',
   };
   strategicObjectives = [
     {
       en: 'Ensure continuous access to adequate quantities of safe water in normal and emergency situations.',
-      ar: 'ضمان الوصول المستمر إلى كميات كافـية من المياه المؤمنـة في الحـالات العادية، وفي حالات الطوارئ',
+      ar: 'ضمان الوصول المستمر إلى كميات كافـية من المياه المؤمَّنة في الحالات العادية، والطارئة. ​',
       img: '../../assets/images/dga-image/tanker.webp',
     },
     {
       en: 'Improve water demand management across all uses.',
-      ar: 'تحسين إدارة الطلب على المياه في جميع الاستخدامات',
+      ar: 'تحسين إدارة الطلب على المياه في جميع الاستخدامات. ​',
       img: '../../assets/images/dga-image/dga-water-strategy-2.webp',
     },
     {
       en: 'Provide high-quality and cost-effective water and wastewater services to ensure affordable pricing.',
-      ar: ' تقديم خدمات مياه وصرف صحي عالية الجودة وموفرة للتكلفة لضمان أسعار مقبولة​',
+      ar: 'تقديم خدمات المياه، والصرف الصحي بجودة عالية، وموفرة للتكلفة؛ لضمان أسعار مقبولة. ​',
       img: '../../assets/images/dga-image/dga-water-strategy-3.webp',
     },
     {
       en: 'Preserve water resources and improve their utilization, while maintaining the local environment for the benefit of the Saudi community both now and in the future.',
-      ar: 'المحافظـــة على موارد الميـــاه وتحسين استخدامها، مع المحافظة على البيئة المحـليــــــــة لمـا فيـه مصــلحـــة المجـتمــــع السعودي حالياً ومستقبلاً',
+      ar: 'المحافظة على موارد المياه، وتحسين استخدامها، مع الاهتمام بالبيئة المحلية؛ لما فيه مصلحة المجتمع السعودي حاليًا ومستقبلًا. ​',
       img: '../../assets/images/dga-image/dga-water-strategy-4.webp',
     },
     {
       en: 'Ensure the competitiveness of the water sector and its positive contribution to the national economy by promoting effective governance, private sector participation, localization of capabilities, and innovation.',
-      ar: 'ضمان تنافسية قطاع المياه ومساهمته الإيجابية في الاقتصاد الوطني من خلال تعزيز الحوكمة الفعالة، ومشاركة القطاع الخاص وتوطين القدرات والابتكار​',
+      ar: 'ضمان تنافسية قطاع المياه، ومساهمته الإيجابية في الاقتصاد الوطني من خلال تعزيز الحوكمة الفعالة، ومشاركة القطاع الخاص، وتوطين القدرات، وتعزيز الابتكار. ​',
       img: '../../assets/images/dga-image/dga-water-strategy-5.webp',
     },
   ];
   description: ILocalizedItem = {
     en: 'This page previews the strategic goals of the Saudi Water Authority, which aim to enhance water resources management, improve water services, and ensure sustainability for future generations.',
-    ar: 'تستعرض هذه الصفحة الأهداف الاستراتيجية لهيئة المياه السعودية، والتي تهدف إلى تعزيز إدارة الموارد المائية، وتحسين خدمات المياه، وضمان الاستدامة للأجيال القادمة.',
+    ar: 'تستعرض هذه الصفحة الأهداف الإستراتيجية لهيئة المياه السعودية، والتي تهدف إلى تعزيز إدارة الموارد المائية، وتحسين خدمات المياه، وضمان الاستدامة للأجيال القادمة.',
     img: '../../assets/images/dga-image/dga-water-strategy-6.webp',
   };
   keywords: ILocalizedItem = {
     en: 'water management, water services, strategic goals, Saudi Water Authority',
-    ar: 'إدارة المياه،  خدمات المياه، الأهداف الاستراتيجية، هيئة المياه السعودية',
+    ar: 'إدارة المياه،  خدمات المياه، الأهداف الإستراتيجية، هيئة المياه السعودية',
     img: 'assets/images/dga/strategic-goals.webp',
   };
   constructor(

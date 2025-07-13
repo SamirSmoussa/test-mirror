@@ -234,7 +234,7 @@ export class DgaWatiiraComponent {
     ar: ' عن معهد ابتكار تقنيات المياه والأبحاث',
   };
   description: ILocalizedItem = {
-    en: 'About Water Technology Innovation and Research Institute',
+    en: 'About Water Water Technologies Innovation Institute and Research Advancements (WTIIRA)​',
     ar: 'حول معهد تقنيات المياه والأبحاث',
   };
   keywords: ILocalizedItem = {

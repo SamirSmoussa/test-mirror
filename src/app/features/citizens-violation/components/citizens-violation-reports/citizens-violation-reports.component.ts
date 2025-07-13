@@ -328,6 +328,8 @@ export class CitizensViolationReportsComponent implements OnInit {
       this.isSending = false;
     }
   }
+
+  ratingShown = false;
   inquiryReport() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
@@ -341,6 +343,20 @@ export class CitizensViolationReportsComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isSending = false;
+
+          if (!this.ratingShown) {
+            this.ratingShown = true;
+            setTimeout(() => {
+              this.sweetAlertService.successWithRating(
+                this.en == 'en'
+                  ? 'Rate the Service'
+                  : 'قيّم الخدمة',
+                this.en == 'en'
+                  ? 'We appreciate your feedback on this service.'
+                  : 'نقدّر تقييمك لهذه الخدمة.'
+              );
+            }, 30000);
+          }
         })
       )
       .subscribe({

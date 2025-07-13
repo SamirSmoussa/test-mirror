@@ -60,7 +60,7 @@ export class DgaHomeComponent implements OnInit {
 
   aboutAuthorityArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority regulate activities and services related to water operations, oversees them, and develops methodologies that contribute to achieving the objectives of the National Water Strategy in line with the aspirations of Saudi Vision 2030.',
-    ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
+    ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الإستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
   };
 
   // Roles Section Data
@@ -70,7 +70,7 @@ export class DgaHomeComponent implements OnInit {
   };
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
-    ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه والبيئة وتقوم بعدة أدوار وهي:',
+    ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه وتقوم بعدة أدوار وهي:',
   }
   cardsData: ICardWithContent[] = [
     {
@@ -87,7 +87,7 @@ export class DgaHomeComponent implements OnInit {
     {
       title: {
         en: 'Supervising the Implementation of Strategic Directions',
-        ar: 'الإشراف على تنفيذ التوجهات الاستراتيجية',
+        ar: 'الإشراف على تنفيذ التوجهات الإستراتيجية',
       },
       content: {
         en: 'Integration with national strategies, programmes to localise the water sector industry and raise the percentage of local content, programmes to apply environmental, social and quality of life standards, and programmes to enhance research, innovation and international cooperation for water solutions.',
@@ -177,7 +177,8 @@ export class DgaHomeComponent implements OnInit {
   isNormalUser: boolean = false;
 
   ngOnInit() {
-    this.getLatestNews();
+    //Unnecessary API Call
+    // this.getLatestNews();
 
 
     const currentPath = this.router.url;

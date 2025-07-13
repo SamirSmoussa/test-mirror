@@ -2,42 +2,18 @@
   class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100 dga-shadow-sm transition-all ease-in-out duration-300 ">
 
   <!-- file format -->
-  <div class="w-full flex justify-between items-center">
-
-
-
-    <div class="flex items-center justify-center px-2 py-1 border rounded" [ngClass]="{
-      'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF] ': data.format === 'CSV',
-      'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]': data.format === 'XLSX'
-    }">
-      <span class="text-xs font-bold">{{data.format}}</span>
-    </div>
-    <!-- date -->
-    <div class="text-end">
-      <p class="text-gray-400 text-[14px]">
-        {{ en === "ar" ? "الاصدار" : "release" }} -
-        {{ data.createdAt | date : "dd-MM-yy" }}
-      </p>
-      <p *ngIf="
-            data.updatedAt && data.updatedAt != data.createdAt
-          " class="text-gray-400 text-[14px]" dir="rtl">
-        {{ en === "ar" ? "تم التحديث" : "updated" }} -
-        {{ data.updatedAt | date : "dd-MM-yy" }}
-      </p>
-    </div>
-  </div>
 
 
 
   <!-- content -->
   <div class="text-[#161b26] flex-grow my-4">
     <h2 class="text-[16px] font-bold">
-      {{ en == "en" ? data.descriptionEn : data.descriptionAr }}
+      {{ en == "ar" ? data.titleAr : data.titleEn }}
 
     </h2>
 
     <p class="text-sm mt-4">
-      {{ en == "ar" ? data.serviceDescriptionAr : data.serviceDescription }}
+      {{en == "ar" ? data?.description?.ar : data?.description?.en }}
     </p>
   </div>
 
@@ -49,11 +25,40 @@
 
 
   <!-- Button section -->
-  <div class="mt-auto">
-    <a [href]="data.downloadUrl">
-      <app-dga-button [title]="en == 'en' ? 'Download' : 'تنزيل'"
-        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
-    </a>
+
+  <div class="w-full flex  flex-col xl:flex-row justify-between  items-start xl:items-center gap-4 mt-auto">
+
+    <!-- أزرار التحميل -->
+    <div class="flex flex-row gap-2 w-full xl:w-auto">
+
+      <span class="w-full xl:w-auto" (click)="download(data.csvUrl)"
+        [title]="en == 'en' ? 'Download CSV File' : 'تنزيل ملف CSV'">
+        <app-dga-button [title]="en == 'en' ? 'download' : 'تنزيل'" [color]="'bg-black text-white w-full'"
+          [info]="'(csv)'">
+        </app-dga-button>
+      </span>
+
+      <span class="w-full xl:w-auto" (click)="download(data.excelUrl)"
+        [title]="en == 'en' ? 'Download Excel File' : 'تنزيل ملف إكسل'">
+        <app-dga-button [title]="en == 'en' ? 'Download ' : 'تنزيل '" [info]="'(xlsx)'"
+          [color]="'bg-[var(--dga-primary-btn-color)] w-full hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+        </app-dga-button>
+      </span>
+
+    </div>
+
+
+    <div class="text-start">
+      <p *ngIf="data.lastUpdated" class="text-gray-400 text-[12px]" dir="rtl">
+        {{ en === "ar" ? "تم التحديث" : "updated" }} - {{ data.lastUpdated | date : "dd-MM-yy" }}
+      </p>
+    </div>
 
   </div>
+
+
+  <!-- التاريخ -->
+
+
+
 </div>

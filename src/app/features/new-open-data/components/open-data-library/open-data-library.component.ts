@@ -112,7 +112,7 @@ export class OpenDataLibraryComponent {
     ar: 'البيانات المفتوحة, الهيئة السعودية للمياه, SWA, مكتبة البيانات, الشفافية, المشاركة, رؤية 2030',
   };
 
-
+  isError = false
   selectedDataTyp: any
 
   constructor(
@@ -130,196 +130,92 @@ export class OpenDataLibraryComponent {
   }
 
   ngOnInit(): void {
-
-    this.allData()
     this.getOrganization();
 
 
   }
 
-  navigateTo(link: ILink) {
-    this.router.navigate([link.path], { fragment: link.fragment });
-  }
-
-  calculateTotalPages() {
-    const totalItems = this.dataset[0]?.resources.length || 0;
-    this.totalPages = Math.ceil(totalItems / this.itemsPerPage);
-  }
-
-  allData() {
-    this.showLogo = true;
-    this.allFilterd = []; // Reset the array before fetching
-
-    this.opendataservice.getOrganization().pipe(
-      switchMap(response => {
-        this.all = response.datasets;
-        if (!this.all.length) {
-          return of([]); // Return empty array if no datasets
-        }
-
-        // Create an array of dataset requests
-        const datasetRequests = this.all.map((d: any) =>
-          this.opendataservice.getDataset(d.id).pipe(
-            map(response => response.resources.slice(0, 2)) // Get first 2 resources
-          )
-        );
-
-        return forkJoin(datasetRequests);
-      }),
-      finalize(() => {
-        this.showLogo = false;
-      })
-    ).subscribe({
-      next: (responses: any) => {
-        // Flatten the array of resources
-        this.allFilterd = responses.flat();
-        this.filteredList = this.allFilterd;
-        this.total = this.filteredList.length;
-        this.filter = this.fb.group({
-          dataType: ['0'],
-          fileType: [''],
-        });
-        this.selectedDatasetId = '0';
-        this.selectedDataTyp = null;
-
-      },
-      error: (error) => {
-        console.error('Error fetching data:', error);
-      },
-      complete: () => {
-        this.showLogo = false;
-      }
-    });
-  }
   getOrganization() {
     this.showLogo = true;
 
     this.opendataservice.getOrganization().subscribe({
       next: (response) => {
         this.organization = response;
-        this.showLogo = false;
 
-        this.organization.datasets.map((d: any) => {
-          this.dataType.push({
-            value: d.id,
-            label: this.en === 'ar' ? d.titleAr : d.titleEn,
-          });
-        });
+        if (!this.organization.datasets || this.organization.datasets.length === 0) {
+          this.showLogo = false;
+          this.filteredList = [];
+          return;
+        }
 
-        this.filter = this.fb.group({
-          dataType: [''],
-          fileType: [''],
+        const datasetRequests = this.organization.datasets.map((d: any) =>
+          this.opendataservice.getDataset(d.id).pipe(
+            // هنا تقدر تعدل البيانات المسترجعة مباشرةً
+            map((datasetResponse) => {
+              return {
+                ...d,
+                description: {
+                  ar: datasetResponse.resources[0].descriptionAr,
+                  en: datasetResponse.resources[0].descriptionEn
+                },
+                excelUrl: datasetResponse.resources[0].format === 'XLSX' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl,
+                csvUrl: datasetResponse.resources[0].format === 'CSV' ? datasetResponse.resources[0].downloadUrl : datasetResponse.resources[1].downloadUrl,
+                lastUpdated: datasetResponse.resources[0].updatedAt,
+                resources: datasetResponse.resources[0]
+              };
+            })
+          )
+        );
+
+        // ننتظر كل الـ Calls تخلص مع بعض، ولو واحد فشل الكل يفشل
+        forkJoin(datasetRequests).subscribe({
+          next: (results) => {
+            this.organization.datasets = results;
+            this.finalizeData();
+          },
+          error: (error) => {
+            console.error('Error fetching one or more datasets:', error);
+            this.showLogo = false;
+            this.isError = true
+          }
         });
       },
       error: (error) => {
+        console.error('Error fetching organization:', error);
         this.showLogo = false;
-      },
-    });
-  }
-
-  sendDatasetId(id: any) {
-    if (!id) {
-      return;
-    }
-
-    if (this.selectedDatasetId === id) {
-      return;
-    }
-    this.selectedDatasetId = id;
-    this.showLogo = true;
-
-    if (this.selectedDatasetId == '0') {
-      this.allData()
-    } else {
-      // Fetch the dataset
-      this.opendataservice.getDataset(id).subscribe({
-        next: (response) => {
-          this.dataset = response;
-          this.filteredList = response.resources;
-          this.total = this.filteredList.length;
-          this.filter.get('fileType')?.setValue("");
-          this.selectedDataTyp = null;
-
-
-
-        },
-        error: (error) => {
-          console.error('Error fetching dataset:', error);
-          // Optionally reset state on error
-          this.dataset = null;
-          this.filteredList = [];
-          this.total = 0;
-        },
-        complete: () => {
-          this.showLogo = false;
-        }
-      });
-    }
-
-
-  }
-
-  downloadUrl(downloadUrl: any) {
-    // window.location.href = downloadUrl;
-    // window.open(downloadUrl, '_blank');
-    this.opendataservice.downloadFile(downloadUrl);
-  }
-
-  search(event: any) {
-
-
-    const searchText = (event.target.value || '').toLowerCase().trim();
-
-    // If search text is empty, reset to original list
-    if (!searchText) {
-      if (this.selectedDatasetId == '0') {
-        this.filteredList = this.allFilterd
+        this.isError = true
       }
-      else {
-        this.filteredList = this.dataset.resources
-      }
-      return;
-    }
-
-    this.filteredList = this.filteredList.filter((resource: any) => {
-      // Get the appropriate description based on language
-      const description = this.en === 'en'
-        ? resource.descriptionEn
-        : resource.descriptionAr;
-
-      // Check if description exists before searching
-      return description
-        ? description.toLowerCase().includes(searchText)
-        : false;
     });
   }
 
-  rate(star: number): void {
-    this.rating = star; // Set the rating to the clicked star
+
+
+  private finalizeData() {
+    // Sort the datasets by last updated date
+    this.filteredList = this.organization.datasets.sort((a: any, b: any) => {
+      const dateA = new Date(a.lastUpdated);
+      const dateB = new Date(b.lastUpdated);
+      return dateB.getTime() - dateA.getTime();
+    });
+
+    // Hide logo only after all data is processed
+    this.showLogo = false;
+
   }
 
 
-  fileTypeChanged(type: any) {
+  onSearch() {
+    const searchValue = (this.form.value.search || '').trim().toLowerCase();
 
-    if (!type) {
+    if (!searchValue) {
+      this.filteredList = this.organization.datasets;
       return;
     }
-    if (this.selectedDataTyp === type) {
-      return;
-    }
 
-    // Update selected dataset id and show loading
-    this.selectedDataTyp = type;
-    if (this.selectedDatasetId == '0') {
-      this.filteredList = this.allFilterd
-    }
-    else {
-      this.filteredList = this.dataset.resources
-    }
-    let fileType = this.selectedDataTyp === '0' ? 'XLSX' : 'CSV';
-    this.filteredList = this.filteredList.filter((resource: any) => {
-      return resource.format === fileType;
-    });
+    this.filteredList = this.organization.datasets.filter((item: any) =>
+    (item.titleEn?.toLowerCase().includes(searchValue) ||
+      item.titleAr?.toLowerCase().includes(searchValue))
+    );
   }
 
   setMetaTags() {

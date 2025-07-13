@@ -110,10 +110,10 @@ export class DgaCommunityPageComponent {
       imageUrl: 'assets/images/local-auth/برنامج خدمة حجاج بيت الله.webp',
     },
     {
-      title: 'Empowerment Program',
+      title: 'Tamkeen  Program',
       titleAr: 'برنامج تمكين',
       content: {
-        en: 'The Saudi Water Authority attracts national talents to prepare them for promising job opportunities, believing that the core of building, developing, and advancing societies lies in investing in the knowledge of its individuals to achieve social, environmental, and economic development. The fourth edition of the Empowerment Program targets fifteen key tracks, most notably artificial intelligence and data, sustainability and environment, research and innovation, cybersecurity, and supply chains.',
+        en: '​It is a strategic initiative aimed at engaging top recent graduates and providing them with hands-on training opportunities in the water sector through a comprehensive development program, now in its fourth edition',
         ar: 'تستقطب الهيئة السعودية للمياه الكفاءات الوطنية، لتأهيلهم للفرص الوظيفية الواعدة، إيماناً بأن النواة الأساسية في تكوين المجتمعات، وتطويرها، ونهضتها، هو الاستثمار في معرفة أفرادها لتحقيق التنمية الاجتماعية، والبيئية، والاقتصادية. ويستهدف برنامج تمكين في نسخته الرابعة خمسة عشر مساراً أساسياً، من أبرزها الذكاء الاصطناعي والبيانات، والاستدامة والبيئة، والأبحاث والابتكار، والأمن السيبراني، وسلاسل الإمداد.'
       },
       imageUrl: 'assets/images/local-auth/برنامج-تمكين.webp',
