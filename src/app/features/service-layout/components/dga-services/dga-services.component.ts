@@ -216,20 +216,20 @@ export class DgaServicesComponent implements OnInit {
             icon: '../../assets/images/ai-card-icon.svg',
             slug: 'services/request-service/submit-citizens-violation-report-ai',
             isAi: true
+          },
+
+
+          {
+            id: '270',
+            serviceTitle: 'Co-op Training Program',
+            serviceTitleAr: 'برنامج التدريب التعاوني',
+            serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+            serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/dga-icons/droplet.svg',
+            slug: 'request-coop-training-program',
           }
-
-
-          // {
-          //   id: '270',
-          //   serviceTitle: 'Co-op Training Program',
-          //   serviceTitleAr: 'برنامج التدريب التعاوني',
-          //   serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          //   serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-          //   beneficiariesAr: ['الأفراد'],
-          //   beneficiaries: ['Individual'],
-          //   icon: '../../assets/images/dga-icons/droplet.svg',
-          //   slug: 'request-coop-training-program',
-          // }
 
           // show it
         );

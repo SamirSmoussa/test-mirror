@@ -171,7 +171,7 @@ export class DgaCoopTrainingFormComponent {
     // )
 
     //Get All Cities - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllCities(1).subscribe(
+    this.coopTrainingService.getAllCities().subscribe(
       {
         next: (response) => response.forEach((city: any) => {
           this.provinces.push({ value: city.id, label: city.name });
@@ -186,7 +186,7 @@ export class DgaCoopTrainingFormComponent {
     // );
 
     // Get All Genders - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllGender(1).subscribe(
+    this.coopTrainingService.getAllGender().subscribe(
       {
         next: (response) => response.forEach((gender: any) => {
           this.genderOptions.push({ value: gender.id, labelEn: gender.name, labelAr: gender.name });
@@ -196,7 +196,7 @@ export class DgaCoopTrainingFormComponent {
     );
 
     //Get All Universities - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getAllUniversities(1).subscribe({
+    this.coopTrainingService.getAllUniversities().subscribe({
       next: (response) => response.forEach((university: any) => {
         this.UniversityNameList.push({ value: university.id, label: university.name });
       }),
@@ -212,7 +212,7 @@ export class DgaCoopTrainingFormComponent {
     // );
 
     // Get All Qualifications - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getQualifications(1).subscribe(
+    this.coopTrainingService.getQualifications().subscribe(
       {
         next: (response) => response.forEach((qualification: any) => {
           this.UniversityQualificationOptions.push({ value: qualification.id, labelEn: qualification.name, labelAr: qualification.name });
@@ -222,7 +222,7 @@ export class DgaCoopTrainingFormComponent {
     );
 
     //Get All Required Training List - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getRequiredTrainingList(1).subscribe(
+    this.coopTrainingService.getRequiredTrainingList().subscribe(
       {
         next: (response) => response.forEach((sector: any) => {
           this.TrainingFieldList.push({ value: sector.id, label: sector.name });
@@ -232,7 +232,7 @@ export class DgaCoopTrainingFormComponent {
     );
 
     //Get All Specialization - language can be 1 (Arabic) or 2 (English)
-    this.coopTrainingService.getSpecialization(1).subscribe(
+    this.coopTrainingService.getSpecialization().subscribe(
       {
         next: (response) => response.forEach((sector: any) => {
           this.UniversityMajorList.push({ value: sector.id, label: sector.name });

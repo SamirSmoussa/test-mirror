@@ -1,6 +1,8 @@
 // app.routes.ts - Direct lazy loading without creating new files
 import { Routes } from '@angular/router';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
+import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
+import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
 
 export const routes: Routes = [
   // Home - Keep eager loaded if critical
@@ -605,21 +607,28 @@ export const routes: Routes = [
   // { path: 'event/:community/registration', component: DgaEventFormComponent },
 
   // co-op transaction
-  // {
-  //   path: 'request-coop-training-program',
-  //   redirectTo: '/services/request-service/request-coop-training-program',
-  // },
-  // {
-  //   path: 'services/request-service/request-coop-training-program',
-  //   component: DgaCoopTrainingComponent,
-  // },
-  // {
-  //   path: 'services/request-service/request-coop-training-program/coop-training',
-  //   component: DgaCoopTrainingFormComponent,
-  // },
-  // { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
-  // { path: 'services/request-service/request-coop-training-program', component: DgaCoopTrainingComponent, },
-  // { path: 'services/request-service/request-coop-training-program/coop-training', component: DgaCoopTrainingFormComponent },
+  {
+    path: 'request-coop-training-program',
+    redirectTo: '/services/request-service/request-coop-training-program',
+  },
+  {
+    path: 'services/request-service/request-coop-training-program',
+    loadComponent: () =>
+      import(
+        './features/coop-training/components/dga-coop-training/dga-coop-training.component'
+      ).then((m) => m.DgaCoopTrainingComponent),
+  },
+  {
+    path: 'services/request-service/request-coop-training-program/coop-training',
+    loadComponent: () =>
+      import(
+        './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
+      ).then((m) => m.DgaCoopTrainingFormComponent
+      )
+  },
+  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
+  { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
 
   // License Service
   {
