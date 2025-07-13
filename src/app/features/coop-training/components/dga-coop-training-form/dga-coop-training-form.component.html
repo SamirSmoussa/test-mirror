@@ -28,10 +28,10 @@
 
         <!-- الهوية الوطنية - National ID -->
         <app-text-input-modern-2 formControlName="requesterIdentityId"
-          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'" [isRequired]="true" [exactLength]="10"
+          [label]="en == 'en' ? 'National ID' : 'رقم الهوية'"
+          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
           [isNumericOnly]="true" (input)="onIdNumberInput($event)"
-          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'"
+          [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID)' :'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية)'"
           [startsWith]="['1', '2']">
         </app-text-input-modern-2>
 
