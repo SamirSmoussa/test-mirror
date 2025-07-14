@@ -88,10 +88,10 @@ import {
           [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
-          <ng-container *ngIf="filteredOptions.length > 0; else noData">
+          <ng-container *ngIf="filteredOptions.length > 0 ; else noData">
             <li
-              *ngFor="let option of filteredOptions; let i = index"
-              (click)="!option.disabled && handleOptionClick(option)"
+            *ngFor="let option of filteredOptions; let i = index; trackBy: trackByOption"
+                          (click)="!option.disabled && handleOptionClick(option)"
               (mouseover)="!option.disabled && (highlightedIndex = i)"
               (mouseout)="!option.disabled && (highlightedIndex = -1)"
               class="p-2"
@@ -176,8 +176,7 @@ import {
   `,
 })
 export class DropdownInputComponent
-  implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit
-{
+  implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit {
   @Input() label = '';
   @Input() placeholder = '';
   @Input() description: string | TemplateRef<any> | null = null;
@@ -245,7 +244,7 @@ export class DropdownInputComponent
       }
     }
   }
- isTemplateRef(value: any): value is TemplateRef<any> {
+  isTemplateRef(value: any): value is TemplateRef<any> {
     return value instanceof TemplateRef;
   }
   private setValidators(): void {
@@ -286,8 +285,8 @@ export class DropdownInputComponent
     this.onTouched = fn;
   }
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
@@ -407,5 +406,8 @@ export class DropdownInputComponent
         this.closeDropdown();
         break;
     }
+  }
+  trackByOption(index: number, option: any): any {
+    return option.value || option.id || index;
   }
 }
