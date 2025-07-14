@@ -225,7 +225,7 @@ export class DgaRegulationsRulesComponent {
       categoryEn: 'Regulations and rules',
     },
     {
-      id: '15',
+      id: 'Licensing_Rules_and_Procedures',
       TitleAr: 'قواعد وإجراءات الرخص',
       TitleEn: 'Licensing Rules and Procedures',
       categoryAr: 'الأنظمة واللوائح',
