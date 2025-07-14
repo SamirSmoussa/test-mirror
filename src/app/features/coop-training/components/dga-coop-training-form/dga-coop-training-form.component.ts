@@ -244,33 +244,21 @@ export class DgaCoopTrainingFormComponent {
       this.coopTrainingService.getAllCities().pipe(
         tap((response) => response.forEach((city: any) => {
           this.provinces.push({ value: city.id, label: city.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Cities:', error);
-          return of(null);
-        })
+        }))
       ),
 
       // Load all genders
       this.coopTrainingService.getAllGender().pipe(
         tap((response) => response.forEach((gender: any) => {
           this.genderOptions.push({ value: gender.id, labelEn: gender.name, labelAr: gender.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Genders:', error);
-          return of(null);
-        })
+        }))
       ),
 
       // Load all universities
       this.coopTrainingService.getAllUniversities().pipe(
         tap((response) => response.forEach((university: any) => {
           this.UniversityNameList.push({ value: university.id, label: university.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Universities:', error);
-          return of(null);
-        })
+        }))
       ),
 
       // Load all qualifications
@@ -281,55 +269,50 @@ export class DgaCoopTrainingFormComponent {
             labelEn: qualification.name,
             labelAr: qualification.name
           });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Qualifications:', error);
-          return of(null);
-        })
+        }))
       ),
 
       // Load all required training list
       this.coopTrainingService.getRequiredTrainingList().pipe(
         tap((response) => response.forEach((sector: any) => {
           this.TrainingFieldList.push({ value: sector.id, label: sector.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Training Fields:', error);
-          return of(null);
-        })
+        }))
       ),
 
-      // Load all required training list
+      // Load all locations
       this.coopTrainingService.getLocation().pipe(
         tap((response) => response.forEach((sector: any) => {
           this.LocationList.push({ value: sector.id, label: sector.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Training Fields:', error);
-          return of(null);
-        })
+        }))
       ),
 
       // Load all specializations
       this.coopTrainingService.getSpecialization().pipe(
         tap((response) => response.forEach((sector: any) => {
           this.UniversityMajorList.push({ value: sector.id, label: sector.name });
-        })),
-        catchError((error) => {
-          console.error('Error fetching Specializations:', error);
-          return of(null);
-        })
+        }))
       )
     ];
 
-    // Wait for all API calls to complete
+    // Wait for all API calls to complete successfully
     forkJoin(apiCalls).subscribe({
       next: () => {
+        // Only set to false if ALL API calls succeeded
         this.showLogo = false;
       },
       error: (error) => {
-        console.error('Error in data loading:', error);
         this.showLogo = false;
+        console.error('Error in data loading:', error);
+        this.sweetAlertService.error(
+          this.en == 'en' ? 'Connection Error' : 'خطأ في الاتصال',
+          this.en == 'en' ? 'Unable to load required data. Please try again.' : 'تعذر تحميل البيانات المطلوبة. يرجى المحاولة مرة أخرى.',
+          this.en == 'en' ? 'OK' : 'موافق'
+        ).then(() => {
+          this.router.navigate(['services/request-service/request-coop-training-program']);
+        })
+        // Keep showLogo as true since not all API calls succeeded
+        // Optionally show an error message to the user
+        // this.showErrorMessage = true;
       }
     });
   }
