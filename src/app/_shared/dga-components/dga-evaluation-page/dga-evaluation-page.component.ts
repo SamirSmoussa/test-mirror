@@ -61,6 +61,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   // isServiceWithRating!: boolean;
   fullUrl: string = '';
   serviceFullUrl: string = '';
+  slug?: string;
 
   // Evaluation data
   evaluationPage: EvaluationPage | undefined;
@@ -141,22 +142,20 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
 
     this.isServiceDetails = this.serviceConfig.isServiceDetails(this.url);
     this.isService = this.serviceConfig.isServicePageWithRating(this.url);
+
+    // Get the service configuration to check if it's internal and get the slug
+    if (this.isService){
+      const service = this.serviceConfig.getServiceByUrl(this.url);
+      this.slug = service?.isInternal ? service.slug : undefined;
+    }
+
     const ratingPath = this.serviceConfig.getRatingUrl(this.url);
-  
-    // console.log("yyyyyy router.url: " + this.url);
-    // console.log("yyyyyy ratingPath: " + ratingPath);
-    // console.log("yyyyyy isServiceDetails? " + this.isServiceDetails);
-    // console.log("yyyyyy isService? " + this.isService);
 
     if (ratingPath) {
       // Use window.location.pathname to get the FULL path with language
       const fullPath = this.isBrowser ? window.location.pathname : this.url;
       const languagePrefix = this.extractLanguagePrefix(fullPath);
       const fullRatingPath = languagePrefix + ratingPath;
-      
-      // console.log("yyyyyy fullPath: " + fullPath);
-      // console.log("yyyyyy xxxxxx languagePrefix: " + languagePrefix);
-      // console.log("yyyyyy fullRatingPath: " + fullRatingPath);
   
       this.serviceFullUrl = this.isBrowser ? 
         window.location.origin + fullRatingPath : 
