@@ -16,4 +16,7 @@ export class RatingService {
     return this.http.get(`${this.baseUrl}ratings-counts?fullUrl=${fullUrl}`);
   }
 
+  getRatingsCountsBySlug(slug: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}ratings-counts-by-slug?slug=${slug}`);
+  }
 }
