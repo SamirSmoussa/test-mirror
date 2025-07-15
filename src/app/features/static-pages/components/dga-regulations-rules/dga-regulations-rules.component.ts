@@ -10,6 +10,7 @@ import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dg
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
 import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-regulations-rules',
@@ -20,6 +21,7 @@ import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-butto
 })
 export class DgaRegulationsRulesComponent {
   en = $localize`:@@en:en`;
+  cdn = environment.cdnUrl
 
   language: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
@@ -42,12 +44,49 @@ export class DgaRegulationsRulesComponent {
       value: 'Decisions',
       label: this.en === 'en' ? 'Decisions' : 'القرارات',
     },
+    {
+      value: 'Guides',
+      label: this.en === 'en' ? 'Guides' : 'الادلة',
+    },
+
 
   ];
 
   pageName: ILocalizedItem = { en: 'Rules, regulations and decisions', ar: 'الأنظمة واللوائح والقرارات' };
 
   ruleList = [
+    {
+      TitleAr: 'الدليل الإرشادي لخدمة تصعيد الشكاوى',
+      TitleEn: 'Complaints Escalation Service Guide',
+      categoryAr: 'الادلة',
+      categoryEn: 'Guides',
+      id: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
+    },
+    {
+      TitleAr: 'دليل مصطلحات قطاع المياه',
+      TitleEn: 'Water Sector Terminology Guide',
+      categoryAr: 'الادلة',
+      categoryEn: 'Guides',
+      id: this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
+    },
+    {
+      TitleAr: 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه',
+      TitleEn: 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
+      categoryAr: 'الادلة',
+      categoryEn: 'Guides',
+      id: this.cdn + 'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
+
+
+    }, {
+      TitleAr: 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه',
+      TitleEn: 'Guidelines for Environmental Compliance in the Water Sector',
+      categoryAr: 'الادلة',
+      categoryEn: 'Guides',
+      id: this.cdn + 'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
+    },
+
+
+
     {
       id: 'Rules_and_Conditions_for_Off-Grid_Water_Distribution_Activities',
       TitleAr: 'قواعد وشروط مزاولة نشاط توزيع المياه اللاشبكية',
@@ -410,5 +449,28 @@ export class DgaRegulationsRulesComponent {
 
     this.updatePageList();
   }
+
+
+
+  getBackgroundColor(color: string): string {
+    // Creates a very light version of the color for the background
+    return this.hexToRgba(color, 0.1);
+  }
+
+  getLighterColor(color: string): string {
+    // Creates a slightly stronger version for the border
+    return this.hexToRgba(color, 0.4);
+  }
+
+  hexToRgba(hex: string, alpha: number): string {
+    // Convert hex to rgb
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+
+    // Return as rgba
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
 
 }
