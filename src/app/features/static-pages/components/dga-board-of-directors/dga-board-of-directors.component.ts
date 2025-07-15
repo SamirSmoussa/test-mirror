@@ -51,8 +51,8 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
         ar: 'رئيس الهيئة السعودية للمياه',
       },
       role: {
-        en: '',
-        ar: '',
+        en: 'Board Member',
+        ar: 'عضو مجلس الإدارة',
       },
       image: '/assets/images/board-directors-v2/معالي عبدالله العبدالكريم.webp',
       biography: {
