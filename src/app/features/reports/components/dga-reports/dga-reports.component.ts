@@ -88,8 +88,8 @@ export class DgaReportsComponent implements OnInit {
     },
   ];
   pageName: ILocalizedItem = {
-    en: 'Saudi Water Authority Reports',
-    ar: 'تقارير قطاع المياه',
+    en: 'Research papers and reports',
+    ar: 'الأوراق البحثية والتقارير',
   };
 
   handleAiDialogRequest(data: { report: any, event: MouseEvent }): void {
@@ -326,9 +326,10 @@ export class DgaReportsComponent implements OnInit {
   setMetaTags() {
     const title =
       this.en === 'en'
-        ? 'SWA | Reports'
-        : 'الهيئة السعودية للمياه | تقارير قطاع المياه';
-    const description = this.en === 'en' ? 'Reports' : 'تقارير قطاع المياه';
+        ? 'SWA | ' + this.pageName.en
+        : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
+    const description =
+      this.en == 'en' ? this.pageName.en : this.pageName.ar;
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
@@ -344,10 +345,7 @@ export class DgaReportsComponent implements OnInit {
     // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content:
-        this.en === 'en'
-          ? 'Saudi Water Authority, SWA, Reports'
-          : 'الهيئة السعودية للمياه, SWA, تقارير',
+      content: title
     });
 
     this.metaService.updateTag({ name: 'description', content: description });

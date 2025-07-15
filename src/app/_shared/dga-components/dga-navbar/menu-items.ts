@@ -149,8 +149,8 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: [
           {
-            title: 'تقارير قطاع المياه',
-            titleEn: 'Water Sector Reports',
+            title: 'الأوراق البحثية والتقارير',
+            titleEn: 'Research papers and reports',
             url: '/reports',
           },
           {
