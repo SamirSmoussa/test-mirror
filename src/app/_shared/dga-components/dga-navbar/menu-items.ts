@@ -150,7 +150,7 @@ export const menuItems: MenuItem[] = [
         children: [
           {
             title: 'الأوراق البحثية والتقارير',
-            titleEn: 'Water Sector Reports',
+            titleEn: 'Research papers and reports',
             url: '/reports',
           },
           {
