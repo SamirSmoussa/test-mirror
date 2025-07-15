@@ -105,7 +105,7 @@ export class DgaRegulationsRulesComponent {
 
     {
       id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
-      TitleAr: 'اللائحة التنفيذية لنظام المياه  الخاصة بتنظيم أنشطة تقديم الخدمة',
+      TitleAr: 'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
       TitleEn: 'Executive Regulations of the Water Law for Regulating Service Provision Activities',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
