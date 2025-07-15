@@ -64,10 +64,7 @@ export class DgaReportsComponent implements OnInit {
     {
       value: this.en === 'en' ? 'Research Papers' : 'الأوراق البحثية',
       label: this.en === 'en' ? 'Research Papers' : 'الأوراق البحثية',
-    }, {
-      value: this.en === 'en' ? 'Guides' : 'الإرشادات',
-      label: this.en === 'en' ? 'Guides' : 'الإرشادات',
-    },
+    }
   ];
   // categories!: Category[];
   // cardData!: ReportsData[];

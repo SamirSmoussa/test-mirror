@@ -13,9 +13,10 @@
     <!-- Search Input -->
 
     <form class=" relative w-full md:w-[320px]" [formGroup]="form">
-      <app-search-input
-        [placeholder]="language == 'en' ? 'Search for Regulations, Laws and Decisions' : 'ابحث عن القرارات والأنظمة واللوائح'"
-        [formControl]="$any(form.get('search'))" (input)="search($event)" (click)="search($event)"></app-search-input>
+      <app-search-input [placeholder]="language === 'en'
+      ? 'Search for Regulations, Laws and Decisions'
+      : 'ابحث عن القرارات والأنظمة واللوائح والأدلة'" [formControl]="$any(form.get('search'))" (input)="search($event)"
+        (click)="search($event)"></app-search-input>
     </form>
 
 
@@ -45,10 +46,15 @@
                 </div>
                 <div class="mb-4">
 
-                  <span class="border py-1 px-2 rounded text-sm relative"
-                    [ngClass]="rule.categoryAr == 'القرارات' ? 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]' : 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]'">
-                    {{ language == "en" ? rule.categoryEn : rule.categoryAr }}
-                  </span>
+
+                  <div class="flex w-fit items-center justify-center px-2 py-1 border rounded" [ngStyle]="{
+                      backgroundColor: getBackgroundColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9'),
+                      color: rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9' ,
+                      borderColor: getLighterColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9')
+                    }">
+                    <span class="text-xs font-medium">{{ language == "en" ? rule.categoryEn : rule.categoryAr
+                      }}</span>
+                  </div>
                 </div>
                 <div class="mb-4">
                   <a [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank" class="w-full"
@@ -83,19 +89,36 @@
                       {{ language == "en" ? rule.TitleEn : rule.TitleAr }}
                     </td>
                     <td class="px-4 py-2">
-                      <span class="border py-1 px-2 rounded text-sm relative"
-                        [ngClass]="rule.categoryAr == 'القرارات' ? 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]' : 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]'">
-                        {{ language == "en" ? rule.categoryEn : rule.categoryAr }}
-                      </span>
+
+                      <div class="flex w-fit items-center justify-center px-2 py-1 border rounded" [ngStyle]="{
+                        backgroundColor: getBackgroundColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9'),
+                        color: rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9' ,
+                        borderColor: getLighterColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9')
+                      }">
+                        <span class="text-xs font-medium">{{ language == "en" ? rule.categoryEn : rule.categoryAr
+                          }}</span>
+                      </div>
                     </td>
                     <td class="px-4 py-2">
-                      <a [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank"
-                        [download]="rule.id + '.pdf'">
-                        <app-dga-button [title]="language == 'en' ? 'Download' : 'تنزيل'"
-                          [color]="'hover:bg-[#F3F4F6] active:bg-[#F3F4F6] border-2 border-[#EDEDED]'"></app-dga-button>
-                      </a>
+                      <div class="w-fit h-fit flex items-center justify-center">
+                        <a *ngIf="rule.categoryEn != 'Guides' "
+                          [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank"
+                          [download]="rule.id + '.pdf'">
+                          <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
+                            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+                          </app-dga-button>
+                        </a>
+                        <a *ngIf="rule.categoryEn == 'Guides' " [href]="rule.id" target="_blank">
+                          <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
+                            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+                          </app-dga-button>
+                        </a>
+                      </div>
+
                     </td>
+
                   </tr>
+
                 </tbody>
               </table>
             </div>
