@@ -46,7 +46,7 @@ export class DgaRegulationsRulesComponent {
     },
     {
       value: 'Guides',
-      label: this.en === 'en' ? 'Guides' : 'الادلة',
+      label: this.en === 'en' ? 'Guides' : 'الأدلة',
     },
 
 
@@ -58,21 +58,21 @@ export class DgaRegulationsRulesComponent {
     {
       TitleAr: 'الدليل الإرشادي لخدمة تصعيد الشكاوى',
       TitleEn: 'Complaints Escalation Service Guide',
-      categoryAr: 'الادلة',
+      categoryAr: 'الأدلة',
       categoryEn: 'Guides',
       id: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
     },
     {
       TitleAr: 'دليل مصطلحات قطاع المياه',
       TitleEn: 'Water Sector Terminology Guide',
-      categoryAr: 'الادلة',
+      categoryAr: 'الأدلة',
       categoryEn: 'Guides',
       id: this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
     },
     {
       TitleAr: 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه',
       TitleEn: 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
-      categoryAr: 'الادلة',
+      categoryAr: 'الأدلة',
       categoryEn: 'Guides',
       id: this.cdn + 'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
 
@@ -80,7 +80,7 @@ export class DgaRegulationsRulesComponent {
     }, {
       TitleAr: 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه',
       TitleEn: 'Guidelines for Environmental Compliance in the Water Sector',
-      categoryAr: 'الادلة',
+      categoryAr: 'الأدلة',
       categoryEn: 'Guides',
       id: this.cdn + 'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
     },
