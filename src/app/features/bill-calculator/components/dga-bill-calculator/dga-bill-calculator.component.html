@@ -189,9 +189,9 @@
 
 
 
-    <div *ngIf="selctedType !== 'calculator'" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10">
+    <div *ngIf="selctedType !== 'calculator'" class="grid grid-cols-1 xl:grid-cols-12 gap-8 pb-10">
 
-      <div class="lg:col-span-8 ">
+      <div class="xl:col-span-8 ">
 
         <div
           class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
@@ -240,7 +240,7 @@
 
 
       <!-- left side  -->
-      <div class="lg:col-span-4 bg-white p-4 border-2 border-gray-200 rounded-lg">
+      <div class="xl:col-span-4 bg-white p-4 border-2 border-gray-200 rounded-lg">
         <app-service-box-detail [service]="serviceData"></app-service-box-detail>
         <!-- <div class="p-6">
 
@@ -347,7 +347,7 @@
 
   </section>
 
-  <!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center ">
+  <!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 xl:z-[100] flex items-center justify-center ">
     <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
   </div> -->
 
@@ -467,8 +467,7 @@
 
 <ng-container *ngIf="selctedType !== 'calculator'">
 
-  <div data-aos="fade-up" data-aos-duration="400" data-aos-easing="ease-in-out"
-    class="w-[85%] max-w-[1300px] mx-auto  py-6">
+  <div class="dga-container py-4">
     <app-dga-suggestions></app-dga-suggestions>
   </div>
 </ng-container>

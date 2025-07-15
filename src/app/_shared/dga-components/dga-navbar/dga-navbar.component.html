@@ -13,11 +13,11 @@
 
   <!-- Verify  -->
   <div class="bg-[#F3F4F6]">
-    <div class="mx-auto max-w-[1500px] flex flex-col justify-center bg-[#F3F4F6] px-4 xl:px-12 py-2">
+    <div class="mx-auto max-w-[1500px] flex flex-col justify-center bg-[#F3F4F6] px-4 2xl:px-12 py-2">
       <div
         class="flex flex-wrap gap-1 md:gap-4 items-center justify-center md:justify-start text-[14px] md:text-[16px] font-semibold">
         <p class="flex items-center gap-1">
-          <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" loading="lazy"/>
+          <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" loading="lazy" />
           {{
           en == "en"
           ? "Official website of the Kingdom of Saudi Arabia"
@@ -38,14 +38,14 @@
     <hr class="border-gray-300" />
     <!-- Verification Content with Bilingual Support -->
     <div
-      class="verify-content mx-auto max-w-[1500px] bg-[#F3F4F6] overflow-hidden transition-all duration-300 ease-in-out px-4 xl:px-12"
+      class="verify-content mx-auto max-w-[1500px] bg-[#F3F4F6] overflow-hidden transition-all duration-300 ease-in-out px-4 2xl:px-12"
       [ngStyle]="{
         'max-height': Verify ? '700px' : '0',
         opacity: Verify ? '1' : '0'
       }" [ngClass]="Verify ? ' py-10' : ''">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out">
         <div class="flex items-start gap-4">
-          <img src="../../../../assets/svg/https.svg" alt="https" loading="lazy"/>
+          <img src="../../../../assets/svg/https.svg" alt="https" loading="lazy" />
 
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
@@ -70,7 +70,7 @@
         </div>
 
         <div class="flex items-start gap-4">
-          <img src="../../../../assets/svg/link-04.svg" alt="link" loading="lazy"/>
+          <img src="../../../../assets/svg/link-04.svg" alt="link" loading="lazy" />
 
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
@@ -117,7 +117,7 @@
 
       <!-- Semrush showing open data website broken link, we will avoid it by using click event -->
       <div class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3">
-        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" loading="lazy"/>
+        <img src="../../../../assets/svg/Gov_Logo.svg" alt="Gov_Logo" loading="lazy" />
         <h2 class="text-[16px] text-center md:text-start font-normal leading-relaxed">
           {{
           en == "en"
@@ -134,28 +134,28 @@
 
   <!-- ------------------ -->
 
-  <div class="mx-auto max-w-[1500px] px-4 xl:px-12">
+  <div class="mx-auto max-w-[1500px] px-4 2xl:px-12">
     <div class="items-center justify-between text-center relative h-[72px] transition-all ease-in-out duration-300">
       <!-- Desktop Logo -->
-      <div class="hidden px-0 xl:block absolute p-1">
+      <div class="hidden px-0 2xl:block absolute p-1">
         <a href="/" (click)="scrollToSection('home', $event)" (click)="closeMobileMenu()">
           <img [src]="imageSource" loading="lazy" [ngClass]="{
                           'duration-300 ease-in-out' : isHomePage && !isHomeScrolled && !openDesktopMenu ,
-                          }" class="cursor-pointer h-9 xl:h-[58px] !w-auto mt-1" alt="SWA" />
+                          }" class="cursor-pointer h-9 2xl:h-[58px] !w-auto mt-1" alt="SWA" />
         </a>
       </div>
 
-      <div class="xl:hidden py-1 absolute end-0 items-center transition-all duration-[300ms] ease-in-out">
+      <div class="2xl:hidden py-1 absolute end-0 items-center transition-all duration-[300ms] ease-in-out">
         <a href="/" (click)="scrollToSection('home', $event)" (click)="closeMobileMenu()">
           <img [src]="imageSourceMobile" loading="lazy" style="width: 60px; height: 58px"
-            class="cursor-pointer h-9 xl:h-[58px] !w-auto mt-1" alt="SWA" />
+            class="cursor-pointer h-9 2xl:h-[58px] !w-auto mt-1" alt="SWA" />
         </a>
       </div>
 
       <!-- Desktop Menu -->
-      <div class="hidden xl:flex start-[40px] opacity-100 xl:px-0 absolute items-center h-full w-auto select-none">
-        <div class="xl:flex xl:ms-16 ltr:text-xs rtl:xl:gap-0 ltr:xl:gap-0 items-center h-full justify-center">
-          <!-- <a (click)="closeOverlay()" [routerLink]="['/']" class="relative list-none xl:flex rounded-[4px] h-full justify-center items-center px-4 group
+      <div class="hidden 2xl:flex start-[40px] opacity-100 2xl:px-0 absolute items-center h-full w-auto select-none">
+        <div class="2xl:flex 2xl:ms-16 ltr:text-xs rtl:2xl:gap-0 ltr:2xl:gap-0 items-center h-full justify-center">
+          <!-- <a (click)="closeOverlay()" [routerLink]="['/']" class="relative list-none 2xl:flex rounded-[4px] h-full justify-center items-center px-4 group
              text-base font-semibold transition
             duration-200 cursor-pointer "
             [ngClass]="isActiveRoute('/') ? 'text-[#fff] !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
@@ -323,8 +323,8 @@
             ? 'opacity-100 end-0'
             : ' end-[200px] opacity-0'
         "
-        class="hidden xl:flex xl:absolute end-0 h-full items-center justify-between transition-all ease-in-out duration-300">
-        <div class="w-full h-full xl:flex text-base font-semibold !text-[var(--dga-black-text-color)]">
+        class="hidden 2xl:flex 2xl:absolute end-0 h-full items-center justify-between transition-all ease-in-out duration-300">
+        <div class="w-full h-full 2xl:flex text-base font-semibold !text-[var(--dga-black-text-color)]">
           <!-- Searchbar (Desktop Screen) -->
           <button (click)="onOpenOverlay()"
             class="relative list-none h-full flex rounded-[4px] justify-center items-center px-4 group gap-2 active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)]"
@@ -381,7 +381,7 @@
       <!-- Mobile Icon -->
       <div
         class="absolute items-center transition-all ease-in-out duration-300 start-0 top-1/2 transform -translate-y-1/2">
-        <button aria-label="Menu" class="relative group border-0 xl:hidden" (click)="toggleMenu2()">
+        <button aria-label="Menu" class="relative group border-0 2xl:hidden" (click)="toggleMenu2()">
           <i class="fa fa-solid fa-bars cursor-pointer hover:text-[var(--dga-black-text-color)] text-xl"></i>
         </button>
       </div>

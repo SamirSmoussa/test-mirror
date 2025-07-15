@@ -4,12 +4,12 @@
 
 <div class="bg-[var(--dga-green-light-bg-color)] min-h-56  w-full">
   <div class="dga-container   pt-5 pb-8 md:pb-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <div *ngIf="showLogo" class="w-full lg:col-span-8">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+      <div *ngIf="showLogo" class="w-full xl:col-span-8">
         <app-skeleton [row]="[1]"></app-skeleton>
       </div>
 
-      <div class="w-full lg:col-span-8">
+      <div class="w-full xl:col-span-8">
         <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
           [noLink]="'text-[#9DA4AE]'" [language]="language" [pageName]="pageName">
         </app-dga-breadcrumb>
@@ -32,11 +32,11 @@
 
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 dga-container   gap-8 relative">
+<div class="grid grid-cols-1 xl:grid-cols-12 dga-container   gap-8 relative">
   <!-- form right Column: -->
-  <div class="lg:col-span-8 my-4">
+  <div class="xl:col-span-8 my-4">
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
         <!-- First Name -->
         <app-text-input-modern-2 [formControl]="$any(form.get('FirstName'))"
           [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -110,7 +110,7 @@
     </form>
   </div>
   <!-- left Column: Information Section -->
-  <div class="lg:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg relative lg:-top-[190px]">
+  <div class="xl:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg relative xl:-top-[190px]">
 
     <div class="p-6">
       <div class="mb-6">
