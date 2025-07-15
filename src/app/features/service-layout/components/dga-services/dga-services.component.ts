@@ -79,8 +79,8 @@ export class DgaServicesComponent implements OnInit {
     ar: 'الخدمات الإلكترونية',
   };
   buttonContent: ILocalizedItem = {
-    en: 'Electronic Services',
-    ar: 'الخدمات الإلكترونية',
+    en: 'Click here to access the e-services',
+    ar: 'انقر هنا للوصول الى الخدمات الألكترونية',
   };
 
   environment = environment;
