@@ -231,7 +231,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
     },
     {
       title: { en: 'Water Reuse', ar: 'إعادة استخدام المياه' },
-      logos: ['assets/images/water-sector-governance/logos/المؤسسة_العامة_للري.png'],
+      logos: ['assets/images/water-sector-governance/logos/sio.png'],
     },
   ];
 
