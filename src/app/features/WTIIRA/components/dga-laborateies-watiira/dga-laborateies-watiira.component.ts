@@ -39,7 +39,7 @@ export class DgaLaborateiesWatiiraComponent {
     },
     {
       title: {
-        en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
+        en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)', ar: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة '
       },
       link: { path: '/wtiira' }
 
@@ -47,8 +47,8 @@ export class DgaLaborateiesWatiiraComponent {
 
   ];
   pageName: ILocalizedItem = {
-    en: 'Water Technologies Innovation Institute and Research Advancements (WTIIRA) Laboratories ',
-    ar: 'مختبرات  ابتكار تقنيات المياه والأبحاث',
+    en: 'Water Technologies Innovation Institute and Research Advancements (WTIIRA) Laboratories ​',
+    ar: 'المختبرات المركزية​',
   };
 
   Establishment = [
@@ -85,43 +85,19 @@ export class DgaLaborateiesWatiiraComponent {
     },
   ];
 
-  values = [
-    {
-      en: 'Accuracy',
-      ar: 'الدقة',
-      icon: '../../assets/images/dga-icons/list-setting.svg'
-    },
-    {
-      en: 'Trust',
-      ar: 'الثقة',
-      icon: '../../assets/images/dga-icons/hand-prayer.svg'
 
-    },
-    {
-      en: 'Honesty',
-      ar: 'الصدق',
-      icon: '../../assets/images/dga-icons/user-shield-01.svg'
-
-    },
-    {
-      en: 'Commitment',
-      ar: 'الالتزام',
-      icon: '../../assets/images/dga-icons/security-validation.svg'
-
-    },
-    {
-      en: 'Responsibility',
-      ar: 'المسؤولية',
-      icon: '../../assets/images/dga-icons/user-group.svg'
-
-    },
-  ];
 
   analytical_services = [
     {
       en: 'Water',
       ar: 'المياه',
       icon: '../../assets/images/dga-icons/water-pump (1).svg'
+
+    },
+    {
+      en: 'Chemicals​',
+      ar: 'المواد الكيميائية',
+      icon: '../../assets/images/dga-icons/test-tube-02.svg'
 
     },
     {
@@ -142,12 +118,7 @@ export class DgaLaborateiesWatiiraComponent {
       icon: '../../assets/images/dga-icons/island.svg'
 
     },
-    {
-      en: 'Chemicals',
-      ar: 'المواد الكيميائية',
-      icon: '../../assets/images/dga-icons/test-tube-02.svg'
 
-    },
     {
       en: 'Polymers',
       ar: 'البوليمرات',
@@ -156,7 +127,7 @@ export class DgaLaborateiesWatiiraComponent {
     },
     {
       en: 'Disinfectant Products',
-      ar: 'منتجات المطهرات',
+      ar: 'منتجات التعقيم',
       icon: '../../assets/images/dga-icons/test-tube-03.svg'
 
     },
@@ -166,13 +137,13 @@ export class DgaLaborateiesWatiiraComponent {
 
     {
       image: '../../assets/images/dga-image/certificates-v2.webp',
-      title: 'Saudi Accreditation Center SAAC',
-      titleAr: 'مركز الاعتماد السعودي SAAC',
+      title: ' Saudi Accreditation Center (SAAC)​',
+      titleAr: ' المركز السعودي للاعتماد (SAAC)',
     },
     {
       image: '../../assets/images/wtiira/certificates-v1.png',
-      title: 'International Accreditation Service IAS',
-      titleAr: 'خدمة الاعتماد الدولي IAS',
+      title: 'International Accreditation Service (IAS)​',
+      titleAr: 'خدمة الاعتماد الدولية (IAS)',
     },
 
 
@@ -256,6 +227,16 @@ export class DgaLaborateiesWatiiraComponent {
       isActive: false
     },
     {
+      en: 'Reverse Osmosis Laboratory​',
+      ar: 'مختبر التناضح العكسي​',
+      isActive: false
+    },
+    {
+      en: 'Thermal Analysis Laboratory​​',
+      ar: 'مختبر التحليل الحراري​',
+      isActive: false
+    },
+    {
       en: 'Mobile Lab',
       ar: 'المختبر المتنقل',
       isActive: false
@@ -269,294 +250,285 @@ export class DgaLaborateiesWatiiraComponent {
     {
       descAr: `
       <p>
-      يحتوي مختبر الكيمياء على مجموعة كاملة من أدوات البحث المستخدمة في العلوم الأساسية التي تهدف إلى فهم الظواهر الكيميائية والبيولوجية في نظام المياه. كما يغطي مختبر الكيمياء البحوث التطبيقية التي تركز على تطوير وتحسين المعالجات الهندسية. يوفر مختبر الأبحاث جميع أنواع التحليلات، الكمية والنوعية، لمراقبة جودة مياه المنتج من جميع محطات تحلية المياه وخطوط الأنابيب التابعة لمؤسسة المياه الجوفية، ومراقبة التلوث البيئي، ودعم الأقسام الأخرى في WTIRA من خلال إجراء تحليلات بحثية، وتوفير تحليل تجاري للعملاء الآخرين.
+      يتميز مختبر الكيمياء والجودة بتجهيزه بمجموعة متكاملة من أدوات البحث المستخدمة في العلوم الأساسية، التي تهدف إلى فهم الظواهر الكيميائية والفيزيائية في نظام المياه، حيث يوفر المختبر جميع أنواع التحليلات، سواءً الكمية أو النوعية؛ لمراقبة جودة المياه المنتجة من مختلف المصادر وعلى طول سلسلة الإمداد، كما يسهم في مراقبة التلوث البيئي، ويدعم الأقسام الأخرى في وتيرا من خلال إجراء تحليلات بحثية، بالإضافة إلى تقديم خدمات التحليل التجاري للعملاء الآخرين.​
       </p>
       `,
       descEn: `
       <p>
-      The Chemistry Laboratory is equipped with a full range of research tools used in fundamental sciences aimed at understanding the chemical and biological phenomena in water systems. The laboratory also covers applied research focused on developing and improving engineering treatments. The research lab provides all types of analyses, both quantitative and qualitative, to monitor the quality of water produced from all desalination plants and pipelines belonging to the Groundwater Authority, monitor environmental pollution, and support other departments within WT IRA by conducting research analyses and providing commercial analysis for other clients.
+      The Chemistry and Quality Laboratory is equipped with a full range of research tools used in basic sciences aimed at understanding chemical and physical phenomena in the water system. The laboratory provides all types of analyses, both quantitative and qualitative, to monitor the water quality of all water sources and on the supply chain, monitor environmental pollution, support other departments at WTIIRA by conducting research analyses, and provide commercial analysis for other clients.​
       </p>
       `,
 
       Areas: [
         {
-          en: 'Ion Chromatography',
-          ar: 'كروماتوغرافيا الأيونات',
+          en: 'Chromatography (IC).',
+          ar: 'كروماتوغرافيا الأيونات (IC).',
         },
         {
-          en: 'Gas Chromatography-Mass Spectrometry with Purge and Trap',
-          ar: 'مطياف الكتلة الغازية مع جهاز الطرد والاسترجاع',
+          en: 'Gas Chromatography with Centrifugation and Recovery.',
+          ar: 'مطياف الكتلة الغازية المقترن بجهاز الطرد والاسترجاع.',
         },
         {
-          en: 'Inductively Coupled Plasma Optical Emission Spectrometry (ICP-OES)',
-          ar: 'مطياف الانبعاث الذري بالبلازما المقترن (ICP-OES)',
+          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES).',
+          ar: 'مطياف الانبعاث الذري بالبلازما المقترنة (ICP-OES).',
         },
         {
-          en: 'Inductively Coupled Plasma Mass Spectrometry (ICP-MS)',
-          ar: 'مطياف الكتلة البلازماي المقترن (ICP-MS)',
+          en: 'Inductively Coupled Plasma Mass Spectrometry (ICP-MS).',
+          ar: 'مطياف الكتلة بالبلازما المقترنة (ICP-MS).',
         },
         {
-          en: 'Excellence in Titration',
-          ar: 'التفوق في المعايرة',
+          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES) – High Dissolved Solids (TDS).',
+          ar: 'مطياف الانبعاث الذري بالبلازما المقترنة (ICP-OES) – بتركيز عالٍ للمواد الصلبة الذائبة (TDS).',
         },
         {
-          en: 'ICP-OES/High TDS Concentration',
-          ar: 'ICP-OES/ تركيز عالي للمواد الصلبة الذائبة (TDS)',
+          en: 'Nuclear Magnetic Resonance (NMR).',
+          ar: 'مطياف الرنين المغناطيسي النووي (NMR).',
         },
         {
-          en: 'Nuclear Magnetic Resonance (NMR)',
-          ar: 'الرنين المغناطيسي النووي (NMR)',
+          en: 'Polymer Chromatography (GPC).',
+          ar: 'كروماتوغرافيا البلمرة (GPC).',
         },
         {
-          en: 'Gel Permeation Chromatography (GPC)',
-          ar: 'كروماتوغرافيا البلمرة (GPC)',
+          en: 'Multiparameter Instrument.',
+          ar: 'جهاز متعدد المعايير.',
         },
         {
-          en: 'Multi-Parameter Analyzer',
-          ar: 'جهاز متعدد المعايير',
+          en: 'Capillary Electrophoresis (CE).',
+          ar: 'الرحلان الكهربائي الشعري (CE).',
         },
         {
-          en: 'Capillary Electrophoresis',
-          ar: 'الرحلان الكهربي الشعري',
+          en: 'Extraction System.',
+          ar: 'نظام الاستخلاص.',
         },
         {
-          en: 'Extraction System',
-          ar: 'نظام الاستخلاص',
+          en: 'Physiometry and Conductivity Meter.',
+          ar: 'مقياس الحموضة والتوصيل.',
         },
         {
-          en: 'pH and Conductivity Meter',
-          ar: 'مقياس الحموضة والتوصيل',
+          en: 'Turbidity Meter.',
+          ar: 'مقياس التعكر.',
         },
         {
-          en: 'Turbidity Meter',
-          ar: 'مقياس التعكر',
-        },
-        {
-          en: 'UV Spectrophotometer',
-          ar: 'مطياف الأشعة فوق البنفسجية',
+          en: 'UV Spectrometer.',
+          ar: 'مطياف الأشعة فوق البنفسجية (UV).',
         },
       ],
 
-      img: '../../assets/images/dga-image/Chemistry.webp',
+      img: '../../assets/images/dga-image/Chemistryv2.webp',
     },
     {
       descAr: `
       <p>
-      يقوم مختبر الأحياء البحرية بدراسة التأثير المتبادل بين محطات التحلية والبيئات المحيطة بها، كما يقوم بدراسة التلوث البيولوجي وتحديد أسبابه وسبل السيطرة عليه ودراسة جودة المياه للتأكد من سلامتها من الميكروبات، ومتابعة الظواهر الطبيعية المفاجئة مثل المد الأحمر وانتشار قناديل البحر وإجراء تحليل السمية الميكروبية والمياه. يركز مختبر البيئة والأحياء البحرية على دراسة التأثير المتبادل بين محطات التحلية والبيئات المحيطة بها. تحليل التلوث البيولوجي بهدف تحديد الأسباب وتنفيذ إجراءات السيطرة عليه. دراسة جودة المياه للتأكد من سلامتها من التهديدات الميكروبية. مراقبة الظواهر الطبيعية المفاجئة مثل المد الأحمر وانتشار قناديل البحر. علاوة على ذلك، إجراء تحليل شامل للسمية الميكروبية والمياه.
+      يقوم مختبر البيئة والأحياء بدراسة التأثير المتبادل بين منظومات انتاج المياه والبيئات المحيطة بها، كما يقوم بدراسة التلوث البيولوجي، وتحديد أسبابه وسبل السيطرة عليه، ودراسة جودة المياه؛ للتأكد من سلامتها من الميكروبات، ومتابعة الظواهر الطبيعية المفاجئة مثل: ( المد الأحمر وانتشار قناديل البحر وإجراء تحليل السمية الميكروبية). يركز مختبر البيئة والأحياء على دراسة وتحليل التلوث البيولوجي؛ بهدف تحديد الأسباب وتنفيذ إجراءات السيطرة عليه، ودراسة جودة المياه للتأكد من سلامتها من التهديدات الميكروبية، كما يدعم المختبر المشاريع البحثية المتعلقة بالبيئة والأحياء.​
       </p>
       `,
       descEn: `
       <p>
-      The Marine Biology Laboratory studies the interaction between desalination plants and their surrounding environments, as well as biological pollution, its causes, and control measures. It also examines water quality to ensure its safety from microbial threats and monitors sudden natural phenomena such as red tide and jellyfish outbreaks. Additionally, the laboratory conducts microbial toxicity and water analysis.
-<br><br>
-The Environmental and Marine Biology Laboratory focuses on studying the reciprocal impact between desalination plants and their surrounding environments. It analyzes biological pollution to determine its causes and implement control measures. The lab examines water quality to ensure it is free from microbial threats and monitors sudden natural phenomena like red tides and jellyfish blooms. Furthermore, it performs comprehensive microbial toxicity and water analysis.
+     The Environment and Biology Laboratory studies the interaction between water production plants and the surrounding environments. It also studies biological pollution, identifies its causes and control methods, studies water quality to ensure it is free of microbes, monitors sudden natural phenomena such as red tides and jellyfish outbreaks, and conducts microbial and water toxicity analyses. The lab provides the analysis for biological pollution to identify its causes and implement control measures. The lab also supports all environment and biology researchers.​
       </p>
       `,
 
       Areas: [
         {
-          en: 'LC-OCD-OND System',
-          ar: 'نظام LC-OCD-OND',
+          en: 'LC-OCD-OND System.',
+          ar: 'نظام LC-OCD-OND.',
         },
         {
-          en: 'Autoclave (Sterilizer)',
-          ar: 'جهاز التعقيم (الأوتوكلاف)',
+          en: 'Steam Sterilizer.',
+          ar: 'جهاز التعقيم بالبخار.',
         },
         {
-          en: 'Heated Incubator',
-          ar: 'الحاضنة المسخنة',
+          en: 'Heated Incubator.',
+          ar: 'حاضنة مُسخّنة.',
         },
         {
-          en: 'Photobioreactor',
-          ar: 'مفاعل حيوي ضوئي',
+          en: 'Photobioreactor.',
+          ar: 'مفاعل حيوي ضوئي.',
         },
         {
-          en: 'Particle Analyzer',
-          ar: 'محلل الجسيمات',
+          en: 'Particle Analyzer.',
+          ar: 'محلل الجسيمات.',
         },
         {
-          en: 'Microscope',
-          ar: 'المجهر',
-        },
-        {
-          en: 'Total Organic Carbon (TOC) Analyzer',
-          ar: 'جهاز قياس الكربون العضوي الكلي (TOC)',
+          en: 'Microscope.',
+          ar: 'مجهر.',
         },
       ],
 
-      img: '../../assets/images/dga-image/Environmental.webp',
+
+      img: '../../assets/images/dga-image/Environmentalv2.webp',
     },
     {
       descAr: `
       <p>
-      يقوم مختبر المواد والتآكل بدراسة سلوك التآكل للمواد المختلفة وتحديد آليته وحساب معدله. كما يقوم هذا المختبر بتقييم أداء طرق الحماية من التآكل بما في ذلك المواد المضافة والمثبطات والطلاءات على آلية التآكل للمواد المختلفة. يتم تحديد الخصائص المعدنية من خلال الفحوصات الدقيقة وقياس التركيب والصلابة.
+     يقوم مختبر المواد والتآكل بدراسة سلوك التآكل للمواد المختلفة وتحديد آليته وحساب معدله. كما يقوم هذا المختبر بتقييم أداء طرق الحماية من التآكل بما في ذلك المواد المضافة والمثبطات والطلاءات على آلية التآكل للمواد المختلفة. يتم تحديد الخصائص المعدنية من خلال الفحوصات الدقيقة وقياس التركيب والصلابة.​
       </p>
       `,
       descEn: `
       <p>
-The Materials and Corrosion Laboratory studies the corrosion behavior of various materials, determining its mechanisms and calculating corrosion rates. This lab also evaluates the effectiveness of corrosion protection methods, including additives, inhibitors, and coatings, on the corrosion mechanisms of different materials. The metallic properties are identified through detailed testing, compositional analysis, and hardness measurements.
+The Advanced Materials and Corrosion Laboratory studies the corrosion behaviour of various materials, identifies its mechanism, and calculates its rate. This laboratory also evaluates the performance of corrosion protection methods, including additives, inhibitors, and coatings on the corrosion mechanism of various materials. Metallurgical properties are determined through microscopic examinations and measurements of composition and hardness.​
 </p>
       `,
 
       Areas: [
         {
-          en: 'Scanning Electron Microscope with Energy Dispersive X-ray Analysis (SEM-EDX)',
-          ar: 'المجهر الإلكتروني الماسح مع التحليل الطاقي بالأشعة السينية (SEM-EDX)',
+          en: 'Scanning Electron Microscope (SEM/EDX).',
+          ar: 'جهاز المجهر الإلكتروني الماسح SEM/EDX.',
         },
         {
-          en: 'Optical Emission Spectrometer - Fixed Metal',
-          ar: 'مطياف الانبعاث الضوئي - المعدن الثابت',
+          en: 'Voltage MeterX-ray Diffraction (XRD)​.',
+          ar: 'جهاز حيود الأشعة السينية XRD.',
         },
         {
-          en: 'X-ray Fluorescence Spectrometer (XRF)',
-          ar: 'مطياف الأشعة السينية الفلورية (XRF)',
+          en: 'X-ray Fluorescence (XRF)​.',
+          ar: 'جهاز فلوريسنت الأشعة السينية XRF.',
         },
         {
-          en: 'X-ray Diffraction (XRD)',
-          ar: 'حيود الأشعة السينية (XRD)',
+          en: 'Ion Spray MeterHardness Tester​.',
+          ar: 'جهاز رش الأيونات.',
         },
         {
-          en: 'Total Carbon and Sulfur Analyzer',
-          ar: 'مقياس الكربون والكبريت الكلي',
+          en: 'Hardness Tester.',
+          ar: 'جهاز اختبار الصلابة.',
         },
         {
-          en: 'Surface Grinding Machine',
-          ar: 'آلة طحن السطح',
-        },
-        {
-          en: 'Electrochemical/ Galvanostat Autolab',
-          ar: 'جهاز الجهد الإحصائي/الجلفانوستات أوتولاب',
-        },
-        {
-          en: 'Ion Spraying Device',
-          ar: 'جهاز الرش الأيوني',
-        },
-        {
-          en: 'Hardness Tester',
-          ar: 'جهاز اختبار الصلابة',
-        },
-        {
-          en: 'Differential Scanning Calorimeter (DSC)',
-          ar: 'محلل حراري (DSC)',
-        },
-        {
-          en: 'Metallurgical Microscope',
-          ar: 'المجهر المعدني',
-        },
-        {
-          en: 'EcoMet 250',
-          ar: 'جهاز EcoMet 250',
+          en: 'Electrochemical/ Galvanostat Autolab.',
+          ar: 'جهاز قياس الجهد.',
         },
       ],
 
-      img: '../../assets/images/dga-image/Materials.webp',
+
+      img: '../../assets/images/dga-image/Materialsv2.webp',
     },
+
     {
       descAr: `
-          المختبر المتنقل تم تصميمه وتصنيعه بهدف تحسين جودة المياه المنتجة وتحقيق الاستدامة البيئية، ويعتبر وسيلة مبتكرة لإجراء التحاليل الكيميائية والبيولوجية للمياه المنتجة ومياه البحر في كافة مصانع شركة مياه الشرب والصرف الصحي، كما يقدم خدماته للعملاء الخارجيين بالإضافة إلى المشاركة في الفعاليات الوطنية المختلفة.
-          يعتبر المختبر المتنقل جزءاً من إستراتيجية الشركة لتحقيق أهدافها في تحسين جودة المياه المنتجة والحفاظ على البيئة، ويحتوي على وحدة متنقلة مجهزة بأحدث التقنيات والأجهزة العلمية لتحليل جودة المياه بدقة وموثوقية عالية.<br><br>
-          المختبر المتنقل قادر على إجراء التحاليل الكيميائية والبيولوجية المختلفة للمياه في الموقع بشكل سريع ودقيق، ويقوم فريق المختبر بإجراء الاختبارات المختلفة باستخدام تقنيات متقدمة، مما يساهم في تقييم جودة المياه وضمان توفر المياه النظيفة بشكل مستدام. يعزز المختبر المتنقل القدرة على تلبية احتياجات العملاء بشكل أكثر فعالية، ويساعد على تحسين جودة المياه من خلال تلبية المواصفات والمعايير المعمول بها. ويعتبر المختبر المتنقل إضافة هامة ومبتكرة في مجال تحلية المياه، حيث يمكنه العمل في مواقع مختلفة وتقديم الخدمات التحليلية اللازمة بشكل مرن وفعال.
+      <p>
+      مختبر متخصص في تطوير واختبار أغشية معالجة وتحلية المياه، حيث تُدرس كفاءة الأغشية في عمليات الفصل والتنقية، ويُحلل مقاومتها للتلوث البيولوجي والكيميائي، ويُختبر محاليلها لتحسين أدائها في ظل ظروف تشغيلية مختلفة.​​
+      </p>
+      `,
+      descEn: `
+      <p>
+It is a laboratory specializing in the development and testing of water treatment and desalination membranes. The laboratory studies the efficiency of membranes in separation and purification processes, analysing their resistance to biological and chemical contamination, and tests their solutions to improve their performance under various operating conditions.​
+</p>
+      `,
+
+      Areas: [
+        {
+          en: 'Contact angle.​',
+          ar: 'Contact angle.​',
+        },
+        {
+          en: 'Jar test.​',
+          ar: 'Jar test.​',
+        },
+
+      ],
+
+
+      img: '../../assets/images/dga-image/ReverseOsmosisLaboratory​.webp',
+    },
+
+    {
+      descAr: `
+      <p>
+      يركز على دراسة تأثير الحرارة على أداء المواد والأغشية، وتحليل التحولات الحرارية، وتطوير مواد تتحمل الظروف الحرارية القاسية لتحسين كفاءة الأنظمة.​
+      </p>
+      `,
+      descEn: `
+      <p>It focuses on studying the effect of heat on the performance of materials and membranes, analysing thermal transformations, and developing materials that withstand harsh thermal conditions to improve system efficiency.​
+
+​
+</p>
+      `,
+
+      Areas: [
+        {
+          en: 'Differential Scanning Calorimeter (DSC).',
+          ar: 'محلل حراري (DSC).',
+        },
+        {
+          en: 'Temperature Gravity Analyzer (TGA).',
+          ar: 'جهاز تحليل الوزن الجزيئي (TGA).',
+        },
+        {
+          en: 'Microscope.',
+          ar: 'مجهر.',
+        },
+        {
+          en: 'Melting Point Meter.',
+          ar: 'جهاز قياس درجة الانصهار.',
+        },
+      ],
+
+
+      img: '../../assets/images/dga-image/ThermalAnalysisLaboratory​.webp',
+    },
+
+
+
+    {
+      descAr: `
+         صُمم المختبر المتنقل وصُنع بهدف تحسين جودة المياه، وتحقيق الاستدامة البيئية، وهو وسيلةً مبتكرةً لإجراء التحاليل الكيميائية والبيولوجية لعينات المياه من جميع قطاعات المياه، حيث يُقدم خدماتٍ للعملاء الخارجيين، بالإضافة إلى مشاركته في الفعاليات الوطنية المختلفة.​
         `,
       descEn: `
-          The Mobile Laboratory has been designed and manufactured with the aim of improving the quality of produced water and achieving environmental sustainability. It is an innovative tool for conducting chemical and biological analyses of produced and seawater at all drinking water and sanitation company facilities. Additionally, it provides services to external clients and participates in various national events.<br><br>
-          The mobile laboratory is part of the company's strategy to achieve its goals of enhancing water quality and environmental preservation. It is equipped with the latest technologies and scientific instruments for precise and reliable water quality analysis.<br><br>
-          The mobile laboratory can perform a range of chemical and biological analyses on-site quickly and accurately. The laboratory team conducts various tests using advanced techniques, contributing to the evaluation of water quality and ensuring the sustainable availability of clean water. The mobile laboratory enhances the ability to meet customer needs more effectively and helps improve water quality by meeting existing specifications and standards. It represents a significant and innovative addition to the field of water desalination, offering flexible and effective analytical services at different locations.
+         The mobile laboratory was designed and built with the goal of improving water quality and achieving environmental sustainability. It is an innovative means of conducting chemical and biological analyses of water samples from all water sectors. It also provides services to external clients and participates in various national events, and contains the following equipment’s: ​
         `,
 
-      Areas1: [
+      Areas: [
         {
-          en: 'Reducing equipment Transmission costs',
-          ar: 'تقليل تكاليف نقل المعدات',
+          en: 'Total Organic Carbon Meter.',
+          ar: 'جهاز قياس مجموع الكربون العضوي.',
         },
         {
-          en: 'Accelerating delivery times',
-          ar: 'تسريع عملية التسليم',
+          en: 'Ion Chromatography.',
+          ar: 'جهاز كروماتوغرافيا الأيونات.',
         },
         {
-          en: 'Reaching remote areas',
-          ar: 'الوصول إلى المناطق النائية',
+          en: 'Automatic Titration Meter.',
+          ar: 'جهاز المعايرة التلقائية.',
         },
         {
-          en: 'Collecting more data',
-          ar: 'جمع المزيد من البيانات',
+          en: 'UV-Vis Spectrometer.',
+          ar: 'جهاز مطياف الأشعة فوق البنفسجية والمرئية.',
         },
         {
-          en: 'Ensuring quality control and making on-site decisions',
-          ar: 'ضمان التحكم في جودة العمل واتخاذ القرارات المناسبة في الموقع',
+          en: 'pH Meter.',
+          ar: 'جهاز قياس الرقم الهيدروجيني.',
         },
         {
-          en: 'Performing advanced tests with high precision and reliability',
-          ar: 'إجراء اختبارات متقدمة بدقة وموثوقية عالية',
+          en: 'Conductivity Meter.',
+          ar: 'جهاز قياس الموصلية.',
         },
         {
-          en: 'Expanding the customer base and exploring new opportunities',
-          ar: 'توسيع قاعدة العملاء واستكشاف آفاق جديدة',
+          en: 'Turbidity Meter.',
+          ar: 'جهاز قياس العكارة.',
         },
         {
-          en: 'Enhancing efficiency and speed in project execution',
-          ar: 'تعزيز الكفاءة والسرعة في تنفيذ المشروع',
+          en: 'Bacteria Counter.',
+          ar: 'جهاز عداد البكتيريا.',
         },
         {
-          en: 'Analyzing samples that are difficult to transport to the main laboratory',
-          ar: 'تحليل العينات التي يصعب نقلها إلى المختبر الرئيسي',
+          en: 'Microscope.',
+          ar: 'جهاز المجهر.',
         },
         {
-          en: 'Immediate response to environmental or natural hazards at various locations',
-          ar: 'الاستجابة الفورية للحوادث أو المخاطر البيئية أو الطبيعية في مواقع مختلفة',
-        },
-      ],
-      Areas2: [
-        {
-          en: 'TOC Analyzer',
-          ar: 'جهاز TOC',
+          en: 'Multi-parameter Meter.',
+          ar: 'جهاز قياس متعدد المعاملات.',
         },
         {
-          en: 'Ion Chromatography',
-          ar: 'كروماتوغرافيا الأيونات',
+          en: 'Particle Size Counter.',
+          ar: 'جهاز عداد حجم الجسيمات.',
         },
         {
-          en: 'Automatic Titrator',
-          ar: 'جهاز المعايرة التلقائية',
-        },
-        {
-          en: 'IJV-VIS Spectrophotometer',
-          ar: 'مطياف IJV-VIS',
-        },
-        {
-          en: 'pH Meter',
-          ar: 'جهاز قياس الأس الهيدروجيني',
-        },
-        {
-          en: 'Conductivity Meter',
-          ar: 'جهاز قياس الموصلية',
-        },
-        {
-          en: 'Turbidity Meter',
-          ar: 'جهاز قياس العكارة',
-        },
-        {
-          en: 'Bacteria Counter',
-          ar: 'عداد البكتيريا',
-        },
-        {
-          en: 'Microscope',
-          ar: 'ميكروسكوب',
-        },
-        {
-          en: 'Multi-Parameter Meter',
-          ar: 'جهاز قياس متعدد المعلمات',
-        },
-        {
-          en: 'Particle Size Counter',
-          ar: 'عداد حجم الجسيمات',
-        },
-        {
-          en: 'Cytobuoy',
-          ar: 'جهاز Cytobuoy',
+          en: 'Cellular Float.',
+          ar: 'جهاز العوامة الخلوية.',
         },
       ],
 
-      img: '../../assets/images/related-sectors/5.png',
+
+
+      img: '../../assets/images/dga-image/swa_lab.webp',
     },
   ];
   content = this.tabData[0];
@@ -664,9 +636,7 @@ The Materials and Corrosion Laboratory studies the corrosion behavior of various
 
   setMetaTags() {
     const title =
-      this.language === 'en'
-        ? 'Laboratories of the Water Technology Innovation and Research Institute'
-        : 'مختبرات  ابتكار تقنيات المياه والأبحاث | مختبرات';
+      this.language === 'en' ? 'SWA | ' + '(WTIIRA) Laboratories' : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
       this.language === 'en'
         ? 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.'

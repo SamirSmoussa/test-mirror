@@ -1,0 +1,43 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+
+
+  <div class="dga-container">
+    <!-- tabs  -->
+    <div class=" w-full overflow-x-auto mb-6">
+      <div
+        class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex  items-center outline-none no-scrollbar">
+        <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px] ">
+          <!-- Loop through tabs -->
+          <button *ngFor="let tab of Tabs; let i = index" (click)="selectTab(tab , i)"
+            class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+            [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
+            {{ language === "ar" ? tab.ar : tab.en }}
+            <p [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+              class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block">
+            </p>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- content Section-->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-6">
+
+      <div *ngFor="let image of content"
+        class="group p-3 bg-white transition-all flex items-center justify-center overflow-hidden">
+
+        <img [src]="image.src" [alt]="image.alt"
+          class="w-30 h-30 object-cover group-hover:scale-105 transition-transform duration-300">
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+
+
+</app-dga-page-container>
