@@ -79,8 +79,8 @@ export class DgaServicesComponent implements OnInit {
     ar: 'الخدمات الإلكترونية',
   };
   buttonContent: ILocalizedItem = {
-    en: 'Electronic Services',
-    ar: 'الخدمات الإلكترونية',
+    en: 'Click here to access the e-services',
+    ar: 'انقر هنا للوصول الى الخدمات الألكترونية',
   };
 
   environment = environment;
@@ -91,7 +91,7 @@ export class DgaServicesComponent implements OnInit {
       label: this.en === 'en' ? 'All' : 'الكل',
     },
     {
-      value: 'Public sector and private sector',
+      value: 'Business',
       label: this.en === 'en' ? 'Business' : 'الأعمال',
     },
     {
@@ -186,6 +186,17 @@ export class DgaServicesComponent implements OnInit {
           icon: '../../assets/images/dga-icons/calc.svg',
           slug: 'request-saudi-water-quality-index',
         },
+        {
+          id: '270',
+          serviceTitle: 'Co-op Training Program',
+          serviceTitleAr: 'برنامج التدريب التعاوني',
+          serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+          serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'request-coop-training-program',
+        }
       )
       if (environment.staging) {
         // Active only in staging
@@ -198,8 +209,8 @@ export class DgaServicesComponent implements OnInit {
               'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
             serviceDescriptionAr:
               'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-            beneficiariesAr: ['الأفراد', 'القطاع الخاص، والقطاع​ العام'],
-            beneficiaries: ['Individual', 'Public sector and private sector'],
+            beneficiariesAr: ['الأفراد', 'الأعمال'],
+            beneficiaries: ['Individual', 'Business'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
@@ -216,20 +227,10 @@ export class DgaServicesComponent implements OnInit {
             icon: '../../assets/images/ai-card-icon.svg',
             slug: 'services/request-service/submit-citizens-violation-report-ai',
             isAi: true
-          }
+          },
 
 
-          // {
-          //   id: '270',
-          //   serviceTitle: 'Co-op Training Program',
-          //   serviceTitleAr: 'برنامج التدريب التعاوني',
-          //   serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          //   serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-          //   beneficiariesAr: ['الأفراد'],
-          //   beneficiaries: ['Individual'],
-          //   icon: '../../assets/images/dga-icons/droplet.svg',
-          //   slug: 'request-coop-training-program',
-          // }
+
 
           // show it
         );

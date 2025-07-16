@@ -17,7 +17,7 @@ interface ToggleOption {
 
         *ngFor="let option of options"
         type="button"
-        class="px-4 py-2 font-normal text-[16px] w-full md:w-auto  transition-all duration-200 ease-in-out text-wrap"
+        class="px-4 py-2 font-normal text-[16px] w-full md:w-auto  transition-all duration-200 ease-in-out text-nowrap"
         [ngClass]="{
           'bg-black text-white shadow-lg': selectedValue === option.value,
           'text-gray-700 hover:bg-gray-200': selectedValue !== option.value

@@ -52,35 +52,35 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
         en: 'National Water Strategy',
         ar: 'إستراتيجية المياه الوطنية',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/dga-icons/give-blood.svg'
     },
     {
       title: {
         en: 'Long-term Supply and Demand Plan',
         ar: 'خطة العرض والطلب طويلة المدى',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/dga-icons/computer-programming-02.svg'
     },
     {
       title: {
         en: 'Water Mix',
         ar: 'مزيج المياه',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/dga-icons/water-energy.svg'
     },
     {
       title: {
         en: 'Water Sector Policies',
         ar: 'سياسات قطاع المياه',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/dga-icons/check-list.svg'
     },
     {
       title: {
         en: 'Water Sector Balance Sheet',
         ar: 'حساب موازنة قطاع المياه',
       },
-      img: '../../assets/images/dga-icons/user-star-01.svg'
+      img: '../../assets/images/dga-icons/payment-02 2.svg'
     }
   ];
 
@@ -91,70 +91,115 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
     ar: 'الإشراف التنظيمي والتخطيطي',
   };
 
-  regulatoryAndPlanningOversight1: ILocalizedItem[] = [
+  regulatoryAndPlanningOversight1 = [
     {
-      en: 'Guidelines and Regulations',
-      ar: 'الأدلة واللوائح التنظيمية',
+      title: {
+        en: 'Guidelines and Regulations',
+        ar: 'الأدلة واللوائح التنظيمية',
+      },
+      img: '../../assets/images/dga-icons/document-validation.svg'
     },
     {
-      en: 'Licenses and Permits',
-      ar: 'التراخيص والتصاريح',
+      title: {
+        en: 'Licenses and Permits',
+        ar: 'التراخيص والتصاريح',
+      },
+      img: '../../assets/images/dga-icons/certificate-01.svg'
     },
     {
-      en: 'Water Projects Portfolio Management',
-      ar: 'إدارة محافظ مشاريع المياه',
+      title: {
+        en: 'Water Projects Portfolio Management',
+        ar: 'إدارة محافظ مشاريع المياه',
+      },
+      img: '../../assets/images/dga-icons/water-energy.svg'
     },
     {
-      en: 'Technical Standards and Operating Codes',
-      ar: 'المعايير الفنية والأكواد التشغيلية',
+      title: {
+        en: 'Technical Standards and Operating Codes',
+        ar: 'المعايير الفنية والأكواد التشغيلية',
+      },
+      img: '../../assets/images/dga-icons/check-list.svg'
     },
     {
-      en: 'Research, Development, and Applied Solutions Support',
-      ar: 'دعم البحث والتطوير والحلول التطبيقية',
+      title: {
+        en: 'Research, Development, and Applied Solutions Support',
+        ar: 'دعم البحث والتطوير والحلول التطبيقية',
+      },
+      img: '../../assets/images/dga-icons/file-search.svg'
     },
     {
-      en: 'Compliance and Water Quality Monitoring',
-      ar: 'مراقبة الامتثال وجودة المياه',
+      title: {
+        en: 'Compliance and Water Quality Monitoring',
+        ar: 'مراقبة الامتثال وجودة المياه',
+      },
+      img: '../../assets/images/dga-icons/chart-breakout-square.svg'
     },
     {
-      en: 'Revenue and Definitions Requirements',
-      ar: 'متطلبات الإيرادات والتعريفات',
+      title: {
+        en: 'Revenue and Definitions Requirements',
+        ar: 'متطلبات الإيرادات والتعريفات',
+      },
+      img: '../../assets/images/dga-icons/give-blood.svg'
     },
     {
-      en: 'Strengthening sector capabilities',
-      ar: 'تعزيز قدرات القطاع',
+      title: {
+        en: 'Strengthening sector capabilities',
+        ar: 'تعزيز قدرات القطاع',
+      },
+      img: '../../assets/images/dga-icons/nano-technology.svg'
+    },
+    {
+      title: {
+        en: 'Consumer Protection and Licensees',
+        ar: 'حماية المستهلك والمرخص لهم',
+      },
+      img: '../../assets/images/dga-icons/user-shield-01.svg'
+    },
+    {
+      title: {
+        en: 'Water Security Management',
+        ar: 'إدارة الأمن المائي',
+      },
+      img: '../../assets/images/dga-icons/water-energy.svg'
+    },
+    {
+      title: {
+        en: 'Support for Localization and Economic Development',
+        ar: 'دعم التوطين والتنمية الإقتصادية',
+      },
+      img: '../../assets/images/dga-icons/chart-line-data-02.svg'
+    },
+    {
+      title: {
+        en: 'Integrated Planning for Infrastructure',
+        ar: 'التخطيط التكاملي للبنية التحتية',
+      },
+      img: '../../assets/images/dga-icons/nano-technology.svg'
+    },
+    {
+      title: {
+        en: 'Monitoring Performance Indicators and Financial Sustainability of the Sector',
+        ar: 'مراقبة مؤشرات الأداء والاستدامة الماليه للقطاع',
+      },
+      img: '../../assets/images/dga-icons/presentation-online.svg'
+    },
+    {
+      title: {
+        en: 'Management and Automation of Water System Data',
+        ar: 'إدارة وأتمتة بيانات منظومة المياه',
+      },
+      img: '../../assets/images/dga-icons/support.svg'
+    },
+    {
+      title: {
+        en: 'Environmental, Social, and Governance Practices',
+        ar: 'الممارسات البيئية والاجتماعية والحكومة',
+      },
+      img: '../../assets/images/dga-icons/green.svg'
     },
   ];
-  regulatoryAndPlanningOversight2: ILocalizedItem[] = [
-    {
-      en: 'Consumer Protection and Licensees',
-      ar: 'حماية المستهلك والمرخص لهم',
-    },
-    {
-      en: 'Water Security Management',
-      ar: 'إدارة الأمن المائي',
-    },
-    {
-      en: 'Support for Localization and Economic Development',
-      ar: 'دعم التوطين والتنمية الإقتصادية',
-    },
-    {
-      en: 'Integrated Planning for Infrastructure',
-      ar: 'التخطيط التكاملي للبنية التحتية',
-    },
-    {
-      en: 'Monitoring Performance Indicators and Financial Sustainability of the Sector',
-      ar: 'مراقبة مؤشرات الأداء والاستدامة الماليه للقطاع',
-    },
-    {
-      en: 'Management and Automation of Water System Data',
-      ar: 'إدارة وأتمتة بيانات منظومة المياه',
-    },
-    {
-      en: 'Environmental, Social, and Governance Practices',
-      ar: 'الممارسات البيئية والاجتماعية والحكومة',
-    },
-  ];
+
+
   // Operations
   operationsTitle: ILocalizedItem = {
     en: 'Operations',
@@ -167,28 +212,26 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
         // 'assets/images/water-sector-governance/logos/3.svg',
         // 'assets/images/water-sector-governance/logos/8.svg',
         // 'assets/images/water-sector-governance/logos/1.svg',
-        'assets/images/water-sector-governance/logos/LOGO_SWCC-01.png',
+        'assets/images/water-sector-governance/logos/swcc.svg',
 
 
 
       ],
-      extraLogo: 'assets/images/water-sector-governance/logos/وأخرى.svg',
-
     },
     {
       title: { en: 'Transmission and Storage', ar: 'النقل والتخزين' },
-      logos: ['assets/images/water-sector-governance/logos/5.svg'],
+      logos: ['assets/images/water-sector-governance/logos/WTCO_Logo_CMYK.svg'],
     },
     {
       title: {
         en: 'Distribution & Wastewater Treatment',
         ar: 'التوزيع و معالجة مياه الصرف الصحي',
       },
-      logos: ['assets/images/water-sector-governance/logos/6.svg'],
+      logos: ['assets/images/water-sector-governance/logos/nwc.png'],
     },
     {
       title: { en: 'Water Reuse', ar: 'إعادة استخدام المياه' },
-      logos: ['assets/images/water-sector-governance/logos/7.svg'],
+      logos: ['assets/images/water-sector-governance/logos/sio.png'],
     },
   ];
 

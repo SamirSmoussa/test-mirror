@@ -51,7 +51,7 @@ interface MenuItem {
     <nav>
       <!-- Mobile Menu Overlay -->
       <div *ngIf="initialized"
-      class="xl:hidden fixed inset-0 z-[1000] transition-all duration-300 ease-in-out"
+      class="2xl:hidden fixed inset-0 z-[1000] transition-all duration-300 ease-in-out"
     [ngClass]="{
       'bg-black/40 opacity-100 pointer-events-auto': isOpen,
       'bg-black/0 opacity-0 pointer-events-none': !isOpen

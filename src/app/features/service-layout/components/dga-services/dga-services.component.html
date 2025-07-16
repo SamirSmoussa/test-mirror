@@ -1,6 +1,6 @@
 <!--Loading-->
 <!-- <div *ngIf="showLogo" [@fadeAnimation]
-  class="fixed inset-0 bg-black bg-opacity-50 z-50 lg:z-[100] flex items-center justify-center">
+  class="fixed inset-0 bg-black bg-opacity-50 z-50 xl:z-[100] flex items-center justify-center">
   <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
 </div> -->
 
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Search Input Section -->
-    <form class="w-full md:w-[320px] lg:w-[350px]" [formGroup]="form">
+    <form class="w-full md:w-[320px] xl:w-[350px]" [formGroup]="form">
       <app-search-input [placeholder]="language == 'en' ? 'Search for data' : 'بحث عن الخدمات'"
         [formControl]="$any(form.get('search'))" (input)="onSearch($event)" (click)="onSearch($event)">
       </app-search-input>
@@ -36,7 +36,7 @@
   <div class="">
 
     <!-- Skeletons during loading with smooth fade-up -->
-    <div *ngIf="showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+    <div *ngIf="showLogo" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 w-full">
       <app-skeleton-card *ngFor="let item of [1, 2, 3, 4, 5]; let i = index" data-aos="fade-up" data-aos-once="true"
         data-aos-offset="30" data-aos-anchor-placement="top-bottom" [attr.data-aos-delay]="i * 100"
         data-aos-duration="600" data-aos-easing="ease-in-out">
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Real Service Cards with smooth fade-up -->
-    <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-[--title] mt-4">
+    <div *ngIf="!showLogo" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 text-[--title] mt-4">
       <ng-container *ngFor="let service of filterdService; let i = index">
 
         <!-- Regular Service Card -->

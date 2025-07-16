@@ -167,7 +167,7 @@ A research group focused on the use of advanced materials in the water industry,
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
 
     {

@@ -447,25 +447,6 @@ export class ReportsService {
 
     },
     {
-      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
-      description: this.en === 'ar'
-        ? 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه'
-        : 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
-      fileUrl: this.cdn + 'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
-      date: '2024',
-      img: '/assets/images/reports/Sustainability.webp',
-      color: '#1848a8'
-    }, {
-      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
-      description: this.en === 'ar'
-        ? 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه'
-        : 'Guidelines for Environmental Compliance in the Water Sector',
-      fileUrl: this.cdn + 'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
-      date: '2024',
-      img: '/assets/images/reports/Environmental-Compliance-in-the-Water.webp',
-      color: '#1848a8'
-    },
-    {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
@@ -477,28 +458,8 @@ export class ReportsService {
       img: '/assets/images/reports/تقرير التميز التشغيلي.jpg',
       color: '#1B8354'
     },
-    {
-      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
-      description: this.en === 'ar'
-        ? 'الدليل الإرشادي لخدمة تصعيد الشكاوى'
-        : 'Complaints Escalation Service Guide',
-      fileUrl: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
-      date: '2025',
-      img: this.en == 'en' ? '/assets/images/reports/Complaints-Escalation-Service-Guide-en.webp' : '/assets/images/reports/Complaints-Escalation-Service-Guide.webp',
-      color: '#1848a8'
-    },
-    {
-      title: this.en === 'ar' ? 'الإرشادات' : 'Guides',
-      description: this.en === 'ar'
-        ? 'دليل مصطلحات قطاع المياه'
-        : 'Water Sector Terminology Guide',
-      // fileUrl: 'https://swa-book.swa.gov.sa/books/sgrk/#p=1',
-      fileUrl: this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
-      date: '2025',
-      img: '/assets/images/reports/fliphtml-report.webp',
-      color: '#1848a8'
-    }
-    ,
+
+
 
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',

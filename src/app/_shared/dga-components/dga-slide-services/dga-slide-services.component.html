@@ -55,7 +55,7 @@
           <swiper-slide *ngFor="let item of serviceData" class="aos-init aos-animate mb-16 h-auto">
             <div class="mb-4 h-full">
               <app-dga-card-service [data]="item" [tags]="true"
-                [link]="item.slug == 'water-bill-calculator-details' ? '/services/service-calculator/water-bill-calculator' : item.slug == 'request-saudi-water-quality-index' ? '/services/request-service/request-saudi-water-quality-index' : '/services/' + item.slug"></app-dga-card-service>
+                [link]="item.slug == 'water-bill-calculator-details' ? '/services/service-calculator/water-bill-calculator' : item.slug == 'request-saudi-water-quality-index' ? '/services/request-service/request-saudi-water-quality-index' : item.slug == 'request-coop-training-program' ? '/services/request-service/request-coop-training-program' : '/services/' + item.slug"></app-dga-card-service>
             </div>
           </swiper-slide>
         </swiper-container>

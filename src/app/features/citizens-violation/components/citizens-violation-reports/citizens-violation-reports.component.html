@@ -255,9 +255,9 @@
             </app-dropdown-input>
 
             <!-- LeakAmount -->
-            <app-dropdown-input formControlName="leakAmount" [label]="en == 'en' ? 'Leak Amount ' : 'كمية التسرب'"
+            <app-dropdown-input formControlName="leakAmount" [label]="en == 'en' ? 'Type of Leakage ' : 'نوعية التسريب'"
               [options]="leakAmount" [placeholder]="
-                en == 'en' ? 'Select Leak Amount' : 'اختر كمية التسرب '
+                en == 'en' ? 'Select Type of Leakage' : 'اختر نوعية التسريب '
               " [isRequired]="true" [isDisabled]="isInquiry">
             </app-dropdown-input>
             @if(isInquiry ? form.get('description')?.value != null : true){
@@ -282,7 +282,7 @@
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
               <app-file-dropzone [control]="$any(form.get('attachmentFile'))"
-                [label]="en == 'en' ? 'Leak Image' : ' صورة التسرب'" [maxFileSize]="2 * 1024 * 1024"
+                [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
                 [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
                   en == 'en'
                     ? 'If Combine all your files in 1 PDF document.'

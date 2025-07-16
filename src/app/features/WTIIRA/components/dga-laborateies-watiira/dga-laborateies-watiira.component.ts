@@ -35,7 +35,7 @@ export class DgaLaborateiesWatiiraComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
     {
       title: {

@@ -1,64 +1,169 @@
-<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
-</app-page-container>
-<div class="container mx-auto px-4 py-8">
-  <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">
-    {{ pageName[language] }}
-  </h2>
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
 
-  <div *ngIf="loading" class="text-center">
-    <p class="text-gray-600">
-      {{ language == "en" ? "Loading entities..." : "جاري تحميل المنشآت..." }}
-    </p>
-  </div>
+  <div class=" relative">
+    <!-- Search -->
+    <div class="w-full mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4">
 
-  <div *ngIf="error" class="text-center text-red-500 mb-4">
-    {{ error }}
-  </div>
+      <!-- Search Input Section -->
+      <form class="w-full md:w-[320px] xl:w-[350px]" [formGroup]="form">
+        <app-search-input [placeholder]="language == 'en' ? 'Search for licensed entities' : 'بحث عن الجهات المرخصة'"
+          [formControl]="$any(form.get('search'))" (input)="onSearch($event)" (click)="onSearch($event)">
+        </app-search-input>
+      </form>
+    </div>
 
-  <div *ngIf="!loading && !error" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div *ngFor="let entity of entities"
-      class="bg-white shadow-dashboard-card hover:shadow-dashboard-card-strong rounded-lg overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105"
-      (click)="navigateToDetails(entity.id)">
-      <div class="p-6">
-        <h3 class="text-xl font-semibold mb-2 text-gray-800">
-          {{
-          language == "en" ? entity.companyNameEnglish : entity.companyName
-          }}
-        </h3>
-        <p class="text-sm text-gray-500">
-          {{
-          language == "en"
-          ? "Commercial Register No.: " + entity.commercialRegisterNumber
-          : "رقم السجل التجاري: " + entity.commercialRegisterNumber
-          }}
-        </p>
-        <p class="text-sm text-gray-500">
-          {{
-          language == "en"
-          ? "Registration Date: " +
-          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
-          : "تاريخ التسجيل: " +
-          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
-          }}
-        </p>
-        <div class="mt-4">
-          <span class="text-sm font-semibold text-blue-600">
-            {{
-            language == "en"
-            ? "Number of Licenses: " + entity.licenses.length
-            : "عدد التراخيص: " + entity.licenses.length
-            }}
-          </span>
+    <hr class="w-full mx-auto my-4">
+
+    <div *ngIf="loading == true" class="text-center py-12">
+      <div class="inline-flex items-center gap-3">
+        <div
+          class="animate-spin rounded-full h-6 w-6 border-2 border-[var(--dga-green-text-color)] border-t-transparent">
         </div>
+        <p class="text-gray-600 text-lg">
+          {{
+          language == 'en' ? 'Loading entities...' : 'جاري تحميل المنشآت...'
+          }}
+        </p>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="text-center text-red-500 mb-4 p-4 bg-red-50 rounded-lg border border-red-200">
+      <svg class="w-6 h-6 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+          clip-rule="evenodd" />
+      </svg>
+      {{ error }}
+    </div>
+
+    <!-- Enhanced Cards Grid -->
+    <div *ngIf="loading == false && entities.length > 0">
+      <div *ngIf="loading == false && !error && entities.length > 0"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let entity of entities; let i = index"
+          class="group relative  rounded-2xl border border-gray-200 bg-white">
+
+          <!-- Card Header with Number Badge -->
+          <div class="relative p-6 pb-4">
+
+
+            <!-- Company Name -->
+            <h3
+              class="text-lg font-semibold text-gray-900 leading-tight group-hover:text-[var(--dga-green-text-color)] transition-colors duration-200">
+              {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}
+            </h3>
+          </div>
+
+          <!-- Licenses Section -->
+          <div class="px-6 pb-4">
+            <div class="relative">
+              <!-- Dropdown Toggle Button -->
+              <button (click)="toggleLicenseDropdown(i)"
+                class="flex items-center justify-between w-full p-3 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg hover:from-[var(--dga-green-text-color)]/10 hover:to-[var(--dga-green-text-color)]/5 hover:border-[var(--dga-green-text-color)]/30 transition-all duration-200 group/button">
+
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[var(--dga-green-text-color)]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                      d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 1a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm4-4a1 1 0 100 2h.01a1 1 0 100-2H13zM9 9a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zM7 8a1 1 0 000 2h.01a1 1 0 000-2H7z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span
+                    class="text-sm font-medium text-gray-700 group-hover/button:text-[var(--dga-green-text-color)] transition-colors">
+                    {{ language == 'en' ? 'Licenses' : 'التراخيص' }}
+                  </span>
+                  <span class="text-xs bg-[var(--dga-green-text-color)] text-white px-2 py-1 rounded-full">
+                    {{ entity.licenses.length }}
+                  </span>
+                </div>
+
+                <!-- Dropdown Arrow -->
+                <svg
+                  class="w-5 h-5 text-gray-400 transition-transform duration-200 group-hover/button:text-[var(--dga-green-text-color)]"
+                  [class.rotate-180]="isLicenseDropdownOpen[i]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <!-- Dropdown Content -->
+              <div *ngIf="isLicenseDropdownOpen[i]"
+                class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-30 overflow-y-auto">
+
+                <div class="p-2 space-y-2">
+                  <div *ngFor="let license of entity.licenses; let licenseIndex = index"
+                    class="group/license relative p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+
+                    <!-- License Number Badge -->
+                    <div class="flex items-start gap-3">
+                      <span
+                        class="flex-shrink-0 w-6 h-6 bg-[var(--dga-green-text-color)] text-white text-xs font-semibold rounded-full flex items-center justify-center">
+                        {{ licenseIndex + 1 }}
+                      </span>
+
+                      <div class="flex-1 min-w-0">
+                        <div
+                          class="text-sm font-medium text-gray-800 group-hover/license:text-[var(--dga-green-text-color)] transition-colors leading-tight">
+                          {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                          <i class="fa-solid fa-star-of-life"></i>
+                          <span>{{ language == 'en' ? 'License #' : 'رقم الترخيص' }} {{ license.licenseNumber }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- No licenses message (if empty) -->
+                <div *ngIf="entity.licenses.length === 0" class="p-4 text-center text-gray-500 text-sm">
+                  {{ language == 'en' ? 'No licenses available' : 'لا توجد تراخيص متاحة' }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Section -->
+          <div class="px-6 pb-6">
+            <div
+              class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl group-hover:bg-[var(--dga-green-text-color)]/5 transition-colors duration-200">
+              <svg class="w-5 h-5 text-[var(--dga-green-text-color)] mt-0.5 flex-shrink-0" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clip-rule="evenodd" />
+              </svg>
+              <div>
+                <div class="text-sm font-medium text-gray-700 mb-1">
+                  {{ language == 'en' ? 'Head Office' : 'المكتب الرئيسي' }}
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  {{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Enhanced Empty State -->
+    <div *ngIf="loading == false && !error && entities.length === 0" class="text-center py-16">
+      <div class="max-w-md mx-auto">
+        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">
+          {{ language == 'en' ? 'No Licensed Entities' : 'لا توجد منشآت مرخصة' }}
+        </h3>
+        <p class="text-gray-600">
+          {{ language == 'en' ? 'No licensed entities are currently available.' : 'لا توجد منشآت مرخصة حالياً.' }}
+        </p>
       </div>
     </div>
   </div>
 
-  <div *ngIf="!loading && !error && entities.length === 0" class="text-center text-gray-600">
-    {{
-    language == "en"
-    ? "No licensed entities currently available."
-    : "لا توجد منشآت مرخصة حالياً."
-    }}
-  </div>
-</div>
+</app-dga-page-container>
