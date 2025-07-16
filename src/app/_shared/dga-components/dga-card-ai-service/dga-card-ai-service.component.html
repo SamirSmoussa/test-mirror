@@ -18,7 +18,7 @@
 
     <div *ngIf="tags" class="flex flex-wrap gap-2">
       <div *ngFor="let beneficiary of en === 'en' ? data.beneficiaries : data.beneficiariesAr; let i = index"
-        class="flex items-center justify-center px-2 py-1 border rounded" [ngClass]="data.beneficiaries[i] === 'Public sector and private sector'
+        class="flex items-center justify-center px-2 py-1 border rounded" [ngClass]="data.beneficiaries[i] === 'Business'
           ? 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF]'
           : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
         <span class="text-xs font-medium">{{ beneficiary }}</span>
