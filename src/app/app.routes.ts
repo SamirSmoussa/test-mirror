@@ -400,6 +400,16 @@ export const routes: Routes = [
       ).then((m) => m.DgaPilotPlantComponent),
   },
 
+  { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
+
+  // {
+  //   path: 'wtiira/wtiira-partnership',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/WTIIRA/components/wtiira-partnership/wtiira-partnership.component'
+  //     ).then((m) => m.WtiiraPartnershipComponent),
+  // },
+
   // Licensed
   {
     path: 'licensed-entities',
