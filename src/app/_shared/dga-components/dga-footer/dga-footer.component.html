@@ -54,6 +54,17 @@
             </a>
           </li>
           <li>
+            <a [routerLink]="['/', 'freedom-of-information-overview']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "حق الوصول إلى المعلومات"
+              : "Right to Access Information"
+              }}
+            </a>
+          </li>
+
+          <li>
             <a [routerLink]="['/', 'safe-usage-policy']"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{

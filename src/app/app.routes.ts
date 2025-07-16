@@ -220,6 +220,12 @@ export const routes: Routes = [
         './features/static-pages/components/dga-vision/dga-vision.component'
       ).then((m) => m.DgaVisionComponent),
   },
+
+  {
+    path: 'swcc',
+    redirectTo: 'related-sectors/swcc'
+
+  },
   {
     path: 'related-sectors/:slug',
     loadComponent: () =>

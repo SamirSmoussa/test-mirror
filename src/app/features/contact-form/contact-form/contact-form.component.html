@@ -38,25 +38,45 @@
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
         <!-- First Name -->
-        <app-text-input-modern-2 [formControl]="$any(form.get('FirstName'))"
-          [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
-          [placeholder]="en == 'en' ? 'Enter your first name' : 'ادخل اسمك الأول'" [isRequired]="true" [maxLength]="100"
-          [customErrorMsg]="en === 'en' ? 'First name is required and must be maximum 100 characters' : 'الاسم الأول مطلوب ويجب ألا يتجاوز 100 حرف'">
-        </app-text-input-modern-2>
 
-        <!-- Last Name -->
-        <app-text-input-modern-2 [formControl]="$any(form.get('LastName'))"
-          [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
-          [placeholder]="en == 'en' ? 'Enter your last name' : 'ادخل اسم العائلة'" [isRequired]="true" [maxLength]="100"
-          [customErrorMsg]="en === 'en' ? 'Last name is required and must be maximum 100 characters' : 'اسم العائلة مطلوب ويجب ألا يتجاوز 100 حرف'">
-        </app-text-input-modern-2>
+        <div class="col-span-1 xl:col-span-2 grid grid-cols-1  xl:grid-cols-3 gap-6 ">
+          <app-text-input-modern-2 [formControl]="$any(form.get('FirstName'))"
+            [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
+            [placeholder]="en == 'en' ? 'Enter your first name' : 'ادخل اسمك الأول'" [isRequired]="true"
+            [maxLength]="100"
+            [customErrorMsg]="en === 'en' ? 'First name is required and must be maximum 100 characters' : 'الاسم الأول مطلوب ويجب ألا يتجاوز 100 حرف'">
+          </app-text-input-modern-2>
+
+          <!-- Last Name -->
+          <app-text-input-modern-2 [formControl]="$any(form.get('LastName'))"
+            [label]="en == 'en' ? 'Last Name' : 'اسم العائلة'"
+            [placeholder]="en == 'en' ? 'Enter your last name' : 'ادخل اسم العائلة'" [isRequired]="true"
+            [maxLength]="100"
+            [customErrorMsg]="en === 'en' ? 'Last name is required and must be maximum 100 characters' : 'اسم العائلة مطلوب ويجب ألا يتجاوز 100 حرف'">
+          </app-text-input-modern-2>
+
+          <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryId'))"
+            [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'" [placeholder]="
+            en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'
+          " [isRequired]="true" [exactLength]="10" [isNumericOnly]="true" (input)="onQueryIdNumberInput($event)"
+            [customErrorMsg]="
+            en === 'en'
+              ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+              : 'يرجى إدخال رقم صحيح مكون من 10 أرقام يبدأ بـ 1 (للهوية الوطنية) أو 2 (للإقامة)'
+          " [startsWith]="['1', '2']">
+          </app-text-input-modern-2>
+        </div>
+
 
         <!-- Email -->
+
         <app-text-input-modern-2 [formControl]="$any(form.get('Email'))"
           [customErrorMsg]="en === 'en' ? 'Please enter a valid email address (example: name@gmail.com)' : 'يرجى إدخال عنوان بريد إلكتروني صالح (مثال: name@gmail.com)'"
           [label]="en == 'en' ? 'Email Address' : 'البريد الإلكتروني'" placeholder="example@gmail.com"
           [isRequired]="true">
         </app-text-input-modern-2>
+
+
 
         <!-- Phone Number -->
         <app-text-input-modern-2 [formControl]="$any(form.get('PhoneNumber'))" [type]="'tel'"
