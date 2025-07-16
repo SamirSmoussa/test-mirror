@@ -127,7 +127,7 @@ export class EServicesService {
             serviceDescriptionAr:
               'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
             beneficiariesAr: ['الأفراد', 'القطاع الخاص و القطاع العام'],
-            beneficiaries: ['Individual', 'Public sector and private sector'],
+            beneficiaries: ['Individual', 'Business'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
