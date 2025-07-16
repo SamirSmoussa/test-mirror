@@ -37,7 +37,14 @@ export class WaterAcademyPartnerComponent implements OnDestroy {
   private observer?: IntersectionObserver;
 
   partner = [
-    ['../../../../../../../assets/images/water-academy/SWALogo.svg', '../../../../../../../assets/images/water-academy/transimition.svg', '../../../../../../../assets/images/water-academy/1-3.png', '../../../../../../../assets/images/water-academy/1-4.png', '../../../../../../../assets/images/water-academy/1-5.png', '../../../../../../../assets/images/water-academy/1.6.svg', '../../../../../../../assets/images/water-academy/1.7.svg', '../../../../../../../assets/images/water-academy/1.9.svg'],
+    ['../../../../../../../assets/images/water-academy/SWALogo.svg',
+      '../../../../../../../assets/images/water-sector-governance/logos/WTCO_Logo_CMYK.svg',
+      '../../../../../../../assets/images/water-academy/1-3.png',
+      '../../../../../../../assets/images/water-academy/1-4.png',
+      '../../../../../../../assets/images/water-sector-governance/logos/swcc.svg',
+      '../../../../../../../assets/images/water-academy/1.6.svg',
+      '../../../../../../../assets/images/water-academy/1.7.svg',
+      '../../../../../../../assets/images/water-academy/1.9.svg'],
 
     ['../../../../../../../assets/images/water-academy/Marafiq-01.svg', '../../../../../../../assets/images/water-academy/Logo-engie.svg.svg', '../../../../../../../assets/images/water-academy/RGB_VEOLIA_HD.svg', '../../../../../../../assets/images/water-academy/SUEZ_HD-1.png.svg', '../../../../../../../assets/images/water-academy/IMG_6698.svg', '../../../../../../../assets/images/water-academy/advanced.svg', '../../../../../../../assets/images/water-academy/awael.svg', '../../../../../../../assets/images/water-academy/nama -logos.svg'],
 

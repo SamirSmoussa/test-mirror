@@ -123,8 +123,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'تحلية المياه',
             titleEn: 'Water Desalination',
-            url: 'https://www.swcc.gov.sa/ar',
-            external: true,
+            url: '/swcc',
           },
         ],
       },
@@ -185,25 +184,13 @@ export const menuItems: MenuItem[] = [
             title: 'طلب مشاركة البيانات',
             titleEn: 'Request for Data Sharing',
             url: '/open-data-request'
-          }
-
-        ],
-      }, {
-        title: 'حرية المعلومات',
-        titleEn: 'Freedom of Information',
-        hasTitle: true,
-        url: '',
-        children: [
-          {
-            title: 'لمحة عن حرية المعلومات',
-            titleEn: 'Overview of Freedom of Information',
-            url: '/freedom-of-information-overview'
           },
           {
             title: 'طلب بيانات عامة',
             titleEn: 'Public Data Request',
             url: '/public-data-request'
           }
+
         ],
       }
 
