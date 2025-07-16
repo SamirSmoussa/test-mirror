@@ -61,12 +61,13 @@ export class DgaWatiiraLayoutComponent {
       en: 'Pilot Plant',
       route: '../pilot-plant',
       img: '../../assets/images/dga-icons/physics.svg'
-    }, {
-      ar: 'الشراكات​',
-      en: 'Partnerships​',
-      route: '../wtiira-partnership',
-      img: '../../assets/images/dga-icons/agreement-01.svg'
     },
+    // {
+    //   ar: 'الشراكات​',
+    //   en: 'Partnerships​',
+    //   route: '../wtiira-partnership',
+    //   img: '../../assets/images/dga-icons/agreement-01.svg'
+    // },
 
 
   ]

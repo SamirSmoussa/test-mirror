@@ -402,13 +402,13 @@ export const routes: Routes = [
 
   { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
 
-  {
-    path: 'wtiira/wtiira-partnership',
-    loadComponent: () =>
-      import(
-        './features/WTIIRA/components/wtiira-partnership/wtiira-partnership.component'
-      ).then((m) => m.WtiiraPartnershipComponent),
-  },
+  // {
+  //   path: 'wtiira/wtiira-partnership',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/WTIIRA/components/wtiira-partnership/wtiira-partnership.component'
+  //     ).then((m) => m.WtiiraPartnershipComponent),
+  // },
 
   // Licensed
   {
