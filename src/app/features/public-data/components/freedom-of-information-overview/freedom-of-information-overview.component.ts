@@ -35,13 +35,14 @@ export class FreedomOfInformationOverviewComponent {
   language: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    {
-      title: { en: 'Information Center', ar: ' مركز المعلومات' },
-    },
   ];
-  pageName: ILocalizedItem = {
+  overview: ILocalizedItem = {
     en: 'Overview of Freedom of Information',
     ar: 'لمحة عن حرية المعلومات'
+  };
+  pageName: ILocalizedItem = {
+    en: 'Right to Access Information',
+    ar: "حق الوصول إلى المعلومات"
   };
 
   keywords: ILocalizedItem = {
