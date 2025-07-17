@@ -7,13 +7,14 @@ import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 
 @Component({
   selector: 'app-dga-sustainability',
   templateUrl: './dga-sustainability.component.html',
   styleUrls: ['./dga-sustainability.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaButtonComponent]
 })
 export class DgaSustainabilityComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -95,7 +96,7 @@ export class DgaSustainabilityComponent implements OnInit {
         { en: 'Environmental Compliance.', ar: ' الالتزام البيئي.' },
         { en: 'Circular Economy.', ar: ' الاقتصاد الدائري.' },
         { en: 'Water Resources Management.', ar: ' إدارة الموارد المائية.' },
-        { en: 'Water Quality & Safety.', ar: ' جودة المياه، وسلامتها. ​' },
+        { en: 'Water Quality & Facilities Safety.', ar: 'جودة المياه وسلامة إمداداتها​' },
         { en: 'Water Pollution Control & Wastewater Treatment.', ar: 'إدارة التلوث، ومعالجة المياه. ​' },
       ],
       img: '/assets/images/sustainability/card1.webp',
@@ -103,24 +104,24 @@ export class DgaSustainabilityComponent implements OnInit {
     {
       title: { en: 'Social', ar: 'المجتمــع' },
       list: [
-        { en: 'Beneficiary Interests.', ar: ' مصالح المستفيدين.' },
+        { en: 'Beneficiary Interests.', ar: 'خدمات المستفيدين.' },
         { en: 'Occupational Health & Safety.', ar: ' السلامة، والصحة المهنية. ​' },
         { en: 'Equitable Access to Clean Water & Sanitation.', ar: ' الإمداد العادل للمياه النظيفة، والصرف الصحي. ​' },
         { en: 'Public Awareness and Capacity Building.', ar: ' التوعية، وبناء القدرات. ​' },
         { en: 'Social Inclusion and Workforce Empowerment.', ar: ' المساهمة المجتمعية، وتمكين القوى العاملة. ​' },
         { en: 'Stakeholder Engagement.', ar: ' إشراك أصحاب المصلحة.' },
       ],
-      img: '/assets/images/sustainability/المجتمع.jpg',
+      img: '/assets/images/sustainability/شفافية.jpg',
     },
     {
       title: { en: 'Governance', ar: 'الحوكمـــة' },
       list: [
-        { en: 'Innovation, Research and Development.', ar: ' البحث والابتكار والتطوير.' },
         { en: 'Governance & Risk Management.', ar: ' الحوكمة المؤسسية، وإدارة المخاطر. ​' },
         { en: 'Policy Development and Regulatory Compliance.', ar: ' تطوير السياسات، والامتثال التنظيمي. ​' },
-        { en: 'Public-Private Partnerships.', ar: ' الشراكات بين القطاعين(العام، والخاص).' },
-        { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
         { en: 'Transparency and Reporting.', ar: ' الشفافية، والإفصاح. ​' },
+        { en: 'Innovation, Research and Development.', ar: ' البحث والابتكار والتطوير.' },
+        { en: 'Public-Private Partnerships.', ar: 'مشاركة القطاع العام والخاص.' },
+        { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
 
       ],
       img: '/assets/images/sustainability/card3.JPG',
