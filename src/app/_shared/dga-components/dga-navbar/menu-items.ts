@@ -157,6 +157,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Research papers and reports',
             url: '/reports',
           },
+          {
+            titleEn: 'Consumption Tariff',
+            title: 'تعريفة الاستهلاك',
+            url: '/consumption-tariff',
+          },
         ],
       },
       {

@@ -721,6 +721,13 @@ export const routes: Routes = [
         './features/static-pages/components/water-academy/water-academy.component'
       ).then((m) => m.WaterAcademyComponent),
   },
+  {
+    path: 'consumption-tariff',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/consumption-tariff/consumption-tariff.component'
+      ).then((m) => m.ConsumptionTariffComponent),
+  },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 
