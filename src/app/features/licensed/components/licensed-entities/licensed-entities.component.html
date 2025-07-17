@@ -82,25 +82,28 @@
                     </span>
                   </td>
 
-                  <!-- Licensed Services -->
                   <td class="px-4 py-4 text-center">
-                    <div class="space-y-1">
-                      <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center">
-                        <div class="flex items-center text-sm">
+                    <div class="space-y-2">
+                      <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center ">
+                        <div class="flex items-center text-sm flex-1">
                           <!-- Service Icon -->
                           <div
-                            class="flex mx-2 justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+                            class="flex justify-center items-center w-6 h-6 rounded-full bg-[var(--dga-green-light-bg-color)] me-2 flex-shrink-0">
                             <img [src]="getIconForService(license.licenseServiceNameAr)" loading="lazy" class="w-4 h-4"
                               alt="">
                           </div>
-                          <span class="text-gray-900">
-                            {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
-                          </span>
+                          <div class="text-gray-900 flex flex-col   text-start">
+                            <span> {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+                            </span>
+                            <span class="text-xs text-gray-500 flex-shrink-0">({{ license.licenseNumber }})</span>
+
+                          </div>
+
                         </div>
-                        <span class="text-xs text-gray-500 mr-2">({{ license.licenseNumber }})</span>
                       </div>
                     </div>
                   </td>
+
 
                   <!-- Main Office -->
                   <td class="px-4 py-4 text-center">
@@ -115,7 +118,7 @@
                       class="inline-flex items-center py-1 px-3 rounded-full text-sm font-medium relative text-[var(--dga-green-text-color-darker)] bg-[#dff5e6]">
                       <span
                         class="absolute top-1/2 translate-y-[-50%] start-2 w-[8px] h-[8px] rounded-full bg-[var(--dga-green-text-color-darker)]"></span>
-                      <span class="mr-4">{{ language == "en" ? 'Licensed' : 'مرخصة' }}</span>
+                      <span class="ms-4">{{ language == "en" ? 'Licensed' : 'مرخصة' }}</span>
                     </span>
                   </td>
                 </tr>
@@ -131,18 +134,22 @@
             <div class="mb-4">
               <p>{{ i + 1 }} - {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}</p>
             </div>
-            <div class="space-y-1">
-              <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center">
-                <div class="flex items-center text-sm">
+            <div class="space-y-2">
+              <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center ">
+                <div class="flex items-center text-sm flex-1">
                   <!-- Service Icon -->
-                  <div class="flex mx-2 justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
+                  <div
+                    class="flex justify-center items-center w-6 h-6 rounded-full bg-[var(--dga-green-light-bg-color)] me-2 flex-shrink-0">
                     <img [src]="getIconForService(license.licenseServiceNameAr)" loading="lazy" class="w-4 h-4" alt="">
                   </div>
-                  <span class="text-gray-900">
-                    {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
-                  </span>
+                  <div class="text-gray-900 flex flex-col   text-start">
+                    <span> {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+                    </span>
+                    <span class="text-xs text-gray-500 flex-shrink-0">({{ license.licenseNumber }})</span>
+
+                  </div>
+
                 </div>
-                <span class="text-xs text-gray-500 mr-2">({{ license.licenseNumber }})</span>
               </div>
             </div>
 
