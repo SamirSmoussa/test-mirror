@@ -36,7 +36,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
 
   vision: string =
     this.en == 'en'
-      ? 'Water security is one of the top priorities addressed by policies, aiming to safeguard it from future challenges arising from global changes. The government of the Custodian of the Two Holy Mosques, and through Saudi Vision 2030, has placed significant focus and care on securing its water future, recognizing it as an integral part of national security.This is reflected through setting clear indicators and targets, supported by effective mechanisms to ensure the protection, sustainability, and long - term potability of water resources for future generations.The Saudi Water Authority plays a leading role in upholding the Kingdom’s water security.Its mandate includes regulatory oversight and supervision, sustainable water management, service quality enhancement, capacity building, economic growth, innovation and technology advancement, and environmental protection, all while maintaining full commitment to its transitional responsibilities during the sector’s transformation phase.​'
+      ? 'Water security is one of the most critical priorities addressed by national policies, aiming to safeguard it against future challenges arising from today’s rapidly changing world.Under the leadership of the Custodian of the Two Holy Mosques — may God protect him — and through Saudi Vision 2030, the Kingdom has placed water security at the heart of its strategic priorities, recognizing it as an integral part of national security. This commitment is reflected in the establishment of clear indicators and measurable targets within appropriate frameworks designed to ensure the protection, sustainability, and safe and potable water for future generations. In this context, the Authority plays a leading role in strengthening the Kingdom’s water security through regulatory oversight and supervision, sustainable water management, service quality enhancement, capacity building and economic growth, as well as the promotion of innovation, technology, and environmental protection — all while remaining fully committed to its transitional responsibilities during the national transformation phase. '
       : 'يعد الأمن المائي للدول من أهم ما تعمل عليه السياسات المتنوعة للاعتناء به وصونه من أي تحديات مستقبلية نتيجة المتغيرات في عالمنا اليوم؛ وقد أولت حكومة خادم الحرمين الشريفين - حفظه الله ورعاه - عبر رؤية 2030 كامل الرعاية والاهتمام لأمن المملكة المائي، والذي يعتبر جزءًا لا يتجزأ من أمنها ككل؛ وذلك عبر وضع المؤشرات والمستهدفات ضمن آليات ملائمة لها؛ لتحقيق كل ما يضمن حماية الموارد المائية واستدامتها، وضمان صلاحيتها للشرب للأجيال القادمة، ومن هنا جاء دور الهيئة الريادي لأمن المملكة في واجبها الذي تقوم به من خلال الرقابة التنظيمية والإشراف، وإدارة المياه المستدامة، وتحسين جودة الخدمات، وتعزيز القدرات والنمو الاقتصادي، والابتكار والتكنولوجيا، وحماية البيئة مع الحفاظ على التزامنا بالمسؤوليات المرحلية خلال مرحلة التحول.';
 
   @ViewChild('swiperRef') swiper!: any;
@@ -103,7 +103,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'تساهم الهيئة من خلال إدارة الأمن المائي والتخطيط التكاملي للبنية التحتية لإمدادات المياه لضمان استدامة الموارد المائية وتحسين كفاءة إدارة الطلب على المياه. كما تدعم الهيئة التحول الرقمي عن طريق إدارة وأتمتة بيانات منظومة المياه.',
-          en: 'The Authority contributes by managing water security and integrated infrastructure planning to ensure the sustainability of water resources and improve demand management efficiency. It also supports digital transformation through managing and automating water system data.',
+          en: 'The Authority contributes through water security management and integrated infrastructure planning for water supply, aiming to ensure the sustainability of water resources and improve the efficiency of water demand management. The Authority also supports digital transformation by managing and automating water system data.',
         },
         img: 'assets/images/vision/التحول الوطني.svg',
       },
@@ -114,7 +114,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'تدعم الهيئة التنمية الاقتصادية عبر تمكين المحتوى المحلي بقطاع المياه بطرح فرص وتوطين صناعة المياه، ودعم تطوير تقنيات متقدمة لمعالجة مياه الصرف الصحي ورفع نسبة إعادة استخدام المياه المعالجة للأغراض الصناعية، وذلك لتلبية احتياجات المناطق الاقتصادية والمدن الصناعية.',
-          en: 'The Authority supports economic development by enabling local content in the water sector, creating opportunities, localizing water-related industries, and developing advanced wastewater treatment technologies to increase reuse for industrial purposes and meet the needs of economic zones and industrial cities.',
+          en: 'The Authority supports economic development by enabling local content in the water sector through the introduction of investment opportunities and the localization of the water industry. It also supports the development of advanced technologies for wastewater treatment and works to increase the reuse rate of treated water for industrial purposes, in order to meet the needs of economic zones and industrial cities.',
         },
         img: 'assets/images/vision/تطوير الصناعة.svg',
       },
@@ -125,7 +125,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'تساهم الهيئة من خلال تقديم برامج تدريبية متخصصة وشهادات مهنية احترافية لتطوير الكوادر الوطنية في قطاع المياه وتلبية احتياج سوق العمل الحالي والمستقبلي، وتعزيز الابتكار والبحث العلمي في مجال إدارة الموارد المائية.',
-          en: 'The Authority contributes by offering specialized training programs and professional certifications to develop national talent in the water sector, meet current and future labor market needs, and promote innovation and scientific research in water resource management.',
+          en: 'The Authority contributes by offering specialized training programs and professional certifications to develop national talent in the water sector and meet current and future labor market needs. It also works to promote innovation and scientific research in the field of water resources management. ',
         },
         img: 'assets/images/vision/تنمية القدرات.svg',
       },
@@ -136,7 +136,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'تعمل الهيئة على تحسين جودة الحياة من خلال ضبط جودة المياه بمراقبة الالتزام والامتثال ورفع كفاءة خدمات المياه والصرف الصحي، وضمان استدامة الإمدادات المائية، وتحسين البيئة المحلية والصحة العامة عن طريق مراقبة الالتزام والامتثال للمعايير التشغيلية البيئية.',
-          en: 'The Authority enhances quality of life by ensuring water quality through compliance monitoring, improving the efficiency of water and sanitation services, ensuring sustainable water supply, and protecting the environment and public health by enforcing environmental operational standards.',
+          en: 'The Authority works to enhance quality of life by regulating water quality through compliance monitoring, improving the efficiency of water and sanitation services, and ensuring the sustainability of water supply. It also contributes to improving the local environment and public health by monitoring adherence to environmental operational standards.',
         },
         img: 'assets/images/vision/Group.svg',
       },
@@ -147,7 +147,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'تدعم الهيئة جهود القطاع الصحي من خلال توفير مياه نظيفة وصحية للمستشفيات والمرافق الصحية. كما تعمل على تطوير تقنيات لمعالجة مياه الصرف الصحي بشكل آمن وصديق للبيئة، مما يساهم في الحفاظ على الصحة العامة.',
-          en: 'The Authority supports the health sector by providing clean and safe water to hospitals and healthcare facilities. It also works on developing eco-friendly wastewater treatment technologies, contributing to the protection of public health.',
+          en: 'The Authority supports the healthcare sector by providing clean and safe water to hospitals and healthcare facilities. It also works on developing environmentally friendly and safe technologies for wastewater treatment, contributing to the protection of public health. ',
         },
         img: 'assets/images/vision/medcal.png',
       },
@@ -158,7 +158,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
         },
         content: {
           ar: 'بضمان جودة المياه وتلبية احتياج منطقتي مكة المكرمة والمدينة المنورة من المياه خلال موسم الحج، مما يساهم في إثراء تجربة ضيوف الرحمن وضمان راحتهم وسلامتهم.',
-          en: 'Ensuring high-quality water supply and meeting the needs of Makkah and Madinah during the Hajj season, thereby enriching the experience of pilgrims and ensuring their comfort and safety.',
+          en: 'By ensuring water quality and meeting the water needs of the Makkah and Madinah regions during the Hajj season, the Authority contributes to enriching the experience of pilgrims while safeguarding their comfort and safety.',
         },
         img: 'assets/images/vision/haram.png',
       },
