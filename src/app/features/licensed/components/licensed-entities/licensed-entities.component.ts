@@ -22,10 +22,11 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
   templateUrl: './licensed-entities.component.html',
   styleUrls: ['./licensed-entities.component.scss'],
 })
+
 export class LicensedEntitiesComponent implements OnInit {
   entities: any[] = [];
   allEntities: any[] = []; // النسخة الأصلية من البيانات
-  loading: boolean = false;
+  loading: boolean = true;
   error: string | null = null;
 
   language: string = $localize`:@@en:en`;
@@ -45,15 +46,23 @@ export class LicensedEntitiesComponent implements OnInit {
 
   city = this.SaudiCities.getAllCities();
 
-  isLicenseDropdownOpen: boolean[] = [];
+  iconList = [
+    { type: 'توزيع', img: '../../../../../assets/images/dga-icons/water-energy.svg' },
+    { type: 'تجميع', img: '../../../../../assets/images/dga-icons/database-02.svg' },
+    { type: 'إنتاج', img: '../../../../../assets/images/dga-icons/droplet.svg' },
+    { type: 'معالجة', img: '../../../../../assets/images/dga-icons/future.svg' },
+  ];
 
   form = this.fb.group({
     search: [''],
   });
 
 
+  getIconForService(serviceType: string): string {
+    const match = this.iconList.find(icon => serviceType?.includes(icon.type));
+    return match ? match.img : '../../../../../assets/images/dga-icons/droplet.svg'; // fallback icon
+  }
   constructor(private http: HttpClient, private router: Router, private metaService: MetaTagsService, private SaudiCities: SaudiCitiesService, private fb: FormBuilder,
-
   ) { }
 
   ngOnInit(): void {
@@ -64,23 +73,22 @@ export class LicensedEntitiesComponent implements OnInit {
       this.keywords,
       this.language
     );
-    this.initializeDropdownStates();
-
     // console.log(this.city);
   }
+  onSearch(event: Event): void {
+    const searchTerm = this.form.get('search')?.value?.toLowerCase() || '';
 
-  private initializeDropdownStates() {
-    this.isLicenseDropdownOpen = new Array(this.entities.length).fill(false);
-  }
+    if (!searchTerm) {
+      this.entities = [...this.allEntities]; // إعادة كل البيانات
+      return;
+    }
 
-  toggleLicenseDropdown(index: number) {
-    this.isLicenseDropdownOpen[index] = !this.isLicenseDropdownOpen[index];
-
-    // Optional: Close other dropdowns when opening one (uncomment if needed)
-    this.isLicenseDropdownOpen.forEach((_, i) => {
-      if (i !== index) {
-        this.isLicenseDropdownOpen[i] = false;
-      }
+    this.entities = this.allEntities.filter((entity) => {
+      const nameAr = entity.companyName?.toLowerCase() || '';
+      const nameEn = entity.companyNameEnglish?.toLowerCase() || '';
+      const addressAr = entity.headOfficeAddress?.toLowerCase() || '';
+      const addressEn = entity.headOfficeAddressEn?.toLowerCase() || '';
+      return nameAr.includes(searchTerm) || nameEn.includes(searchTerm) || addressAr.includes(searchTerm) || addressEn.includes(searchTerm);
     });
   }
   fetchEntities(): void {
@@ -112,24 +120,6 @@ export class LicensedEntitiesComponent implements OnInit {
       }
     );
   }
-
-  onSearch(event: Event): void {
-    const searchTerm = this.form.get('search')?.value?.toLowerCase() || '';
-
-    if (!searchTerm) {
-      this.entities = [...this.allEntities]; // إعادة كل البيانات
-      return;
-    }
-
-    this.entities = this.allEntities.filter((entity) => {
-      const nameAr = entity.companyName?.toLowerCase() || '';
-      const nameEn = entity.companyNameEnglish?.toLowerCase() || '';
-      const addressAr = entity.headOfficeAddress?.toLowerCase() || '';
-      const addressEn = entity.headOfficeAddressEn?.toLowerCase() || '';
-      return nameAr.includes(searchTerm) || nameEn.includes(searchTerm) || addressAr.includes(searchTerm) || addressEn.includes(searchTerm);
-    });
-  }
-
 
 
   getArabicStatus(status: string): string {
