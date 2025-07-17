@@ -160,7 +160,7 @@ export class DgaBillCalculatorComponent {
     ar: 'حاسبة فاتورة المياه تساعد المستخدمين في تقدير فاتورة المياه بناءً على استهلاكهم، حيث تحسب التكاليف وفقًا للاستهلاك والتعريفات المطبقة، مما يسهل إدارة نفقات المياه.',
   };
   keywords: ILocalizedItem = {
-    en: 'Water Bill Calculator, Water Consumption, Tariffs, Expenses, Saudi Arabia',
+    en: 'Water Bill Calculator, Consumption Period, Tariffs, Expenses, Saudi Arabia',
     ar: 'حاسبة فاتورة المياه, استهلاك المياه, التعريفات, النفقات, السعودية',
   };
   isBrowser: boolean;
@@ -447,7 +447,7 @@ export class DgaBillCalculatorComponent {
     this.bills = [
       {
         nameAr: 'استهلاك المياه',
-        nameEn: 'Water Consumption',
+        nameEn: 'Consumption Period',
         beforeVAT: this.variableWaterCharges.toFixed(2),
         vat: this.vat,
         vatValue: (this.variableWaterCharges * this.beforeVAT).toFixed(2), // VAT value (SAR)
@@ -550,7 +550,7 @@ export class DgaBillCalculatorComponent {
     },
     {
       "ar": "حجم عداد المياه: هو حجم عداد المياه المتوفر لديك، والذي يؤثر على تكلفة استهلاك المياه.",
-      "en": "Water Meter Size: This refers to the size of the water meter available to you, which affects the cost of water consumption."
+      "en": "Water Water Meter Diameter: This refers to the size of the water meter available to you, which affects the cost of Consumption Period."
     },
     {
       "ar": "عدد الوحدات المستخدمة: هذا الحقل يتيح للمستخدم تحديد عدد الوحدات السكنية أو الوحدات في المبنى التي تستخدم المياه.",
@@ -566,7 +566,7 @@ export class DgaBillCalculatorComponent {
     },
     {
       "ar": "كمية استهلاكك للمياه: وهي كمية استهلاك المستخدم للمياه بالمتر المكعب (م3) لتحديد قيمة الفاتورة.",
-      "en": "Your Water Consumption Amount: This is the user's amount of water consumption in cubic meters (m³) to determine the bill value."
+      "en": "Your Consumption Period Amount: This is the user's amount of Consumption Period in cubic meters (m³) to determine the bill value."
     }
   ];
 
