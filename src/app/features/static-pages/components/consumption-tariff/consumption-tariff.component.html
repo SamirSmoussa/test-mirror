@@ -20,8 +20,7 @@
 
   <div class="relative overflow-hidden dga-container py-5">
     <ng-container *ngFor="let sector of sectors; let i = index">
-      <div data-aos="fade-up" [attr.data-aos-duration]="50 * i + 300" data-aos-easing="ease-in-out"
-        data-aos-offset="-50" class="bg-white border-[var(--dga-border-color)] border-b">
+      <div class="bg-white border-[var(--dga-border-color)] border-b">
         <h2>
           <button type="button"
             class="flex items-center  hover:bg-[var(--bg-gray-card-hover)] justify-between w-full p-5 font-bold text-md rtl:text-right active:bg-[var(--bg-gray-card-active)] gap-3 transition-all duration-300"
