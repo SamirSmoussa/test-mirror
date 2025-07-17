@@ -70,7 +70,7 @@
             </p>
             <div class="w-fit">
               <a target="_blank"
-                href="https://swa-cdn.swa.gov.sa/Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf">
+                [href]="language == 'ar' ? 'https://swa-cdn.swa.gov.sa/Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf' : 'https://swa-cdn.swa.gov.sa/Reports/Sustainability_Report_2024_Every_Drop_Counts_Every_Step_Matters.pdf'">
                 <app-dga-button
                   [title]="language === 'en' ? 'View Sustainability Report' : 'الاطلاع على تقرير الاستدامــة'"
                   [icon]="'fa-regular fa-file-pdf'"
