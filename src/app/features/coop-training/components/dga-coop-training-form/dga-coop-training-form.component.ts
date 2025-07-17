@@ -59,19 +59,21 @@ export class DgaCoopTrainingFormComponent {
   showLogo = false;
 
   headerContent: ILocalizedItem = {
-    en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+    en: 'The Saudi Water Authority offers a cooperative training program, allowing applicants to submit and track their training requests seamlessly.',
+    ar: 'توفر الهيئة السعودية للمياه برنامج تدريب تعاوني يتيح للمستفيدين تقديم طلباتهم ومتابعتها بسهولة.'
   };
 
   description: ILocalizedItem = {
-    en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+    en: 'This service provides students with the opportunity to apply for cooperative training at the Saudi Water Authority and monitor the status and details of their applications.',
+    ar: 'توفر هذه الخدمة فرصة للطلاب للتقديم على التدريب التعاوني لدى الهيئة السعودية للمياه، ومتابعة حالة الطلب وتفاصيله.'
   };
 
   keywords: ILocalizedItem = {
-    en: 'Co-op training, water sector internship, practical skills development, student training program, professional mentorship, industry experience',
-    ar: 'التدريب التعاوني، التدريب الداخلي في قطاع المياه، تطوير المهارات العملية، برنامج تدريب الطلاب، الإرشاد المهني، الخبرة في الصناعة'
+    en: 'cooperative training, student internship, water authority, professional experience, skills development, government training program',
+    ar: 'التدريب التعاوني، تدريب طلاب، الهيئة السعودية للمياه، اكتساب الخبرة، تطوير المهارات، برنامج تدريب حكومي'
   };
+
+
 
   isBodyOverlapped: boolean = true;
   language: string = $localize`:@@en:en`;
