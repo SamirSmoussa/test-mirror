@@ -49,8 +49,8 @@
       <div class="flex w-full flex-col gap-y-10 xl:flex-row items-center gap-x-10">
         <div class="relative w-full xl:w-[40%]  xl:h-[450px] overflow-hidden rounded-xl" data-aos="fade-up"
           data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="200" data-aos-once="true">
-          <img src="/assets/images/sustainability/شفافية.jpg" class="object-cover object-center w-full h-full"
-            alt="transparency" srcset="" />
+          <img src="/assets/images/about-authority/تعزيز الابتكار والرقمنة.jpg"
+            class="object-cover object-center w-full h-full" alt="transparency" srcset="" />
         </div>
 
         <div class="w-full xl:w-[70%] ">
@@ -62,10 +62,24 @@
           </h2>
           <app-content>
 
-            <p class=" w-full  dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
-              data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="400" data-aos-once="true">
+            <p class="w-full flex flex-wrap items-center gap-2 dga-text-title-desc text-[var(--dga-black-text-color)] mb-2"
+              data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="400"
+              data-aos-once="true">
               {{ transparencyArticle[language] }}
+
             </p>
+            <div class="w-fit">
+              <a target="_blank"
+                href="https://swa-cdn.swa.gov.sa/Reports/Sustainability_Report_2024_For_Growing_Generations_and_Inexhaustible_Resources.pdf">
+                <app-dga-button
+                  [title]="language === 'en' ? 'View Sustainability Report' : 'الاطلاع على تقرير الاستدامــة'"
+                  [icon]="'fa-regular fa-file-pdf'"
+                  [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+                  data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
+                  data-aos-once="true">
+                </app-dga-button>
+              </a>
+            </div>
           </app-content>
 
         </div>
