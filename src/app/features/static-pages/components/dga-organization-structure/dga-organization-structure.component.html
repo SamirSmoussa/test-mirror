@@ -2,17 +2,18 @@
   [headerContent]="headerContent">
 
 
-  <!-- First Section-->
   <section class="w-full h-full overflow-hidden bg-[#FAFAFA]">
     <!-- صورة لسطح المكتب بناءً على اللغة -->
-
-    <div class="w-auto pb-0 relative hidden md:block">
-      <img src="assets/images/o_s_web_2_{{ language }}.svg" alt="{{ language }} Image" class="mx-auto h-[100vh]" />
+    <div class="w-full relative hidden md:block">
+      <img src="assets/images/o_s_web_2_{{ language }}.webp" alt="{{ language }} Image"
+        class="mx-auto w-full max-h-screen object-contain" />
     </div>
 
     <!-- صورة للجوال بناءً على اللغة والحجم -->
-    <div class=" pb-14 relative scale1-125 md:hidden">
-      <img src="assets/images/o_s_phone_2_{{ language }}.svg" alt="Mobile Image" class="mx-auto" />
+    <div class="relative pb-14 scale-125 md:hidden">
+      <img src="assets/images/o_s_phone_2_{{ language }}.webp" alt="Mobile Image"
+        class="mx-auto w-full object-contain" />
     </div>
   </section>
+
 </app-dga-page-container>
