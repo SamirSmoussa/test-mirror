@@ -223,8 +223,8 @@ export const routes: Routes = [
 
   {
     path: 'swcc',
-    redirectTo: 'related-sectors/swcc'
-
+    redirectTo: 'related-sectors/swcc',
+    pathMatch: 'full'
   },
   {
     path: 'related-sectors/:slug',
@@ -529,6 +529,8 @@ export const routes: Routes = [
   {
     path: 'escalate-complaints-request',
     redirectTo: '/services/escalate-complaints-request',
+    pathMatch: 'full',
+
   },
   {
     path: 'request-visit',
@@ -539,7 +541,9 @@ export const routes: Routes = [
   },
   {
     path: 'request-open-data',
-    redirectTo: 'open-data-request'
+    redirectTo: 'open-data-request',
+    pathMatch: 'full',
+
   },
 
   // الاستعلام عن معاملة
@@ -568,6 +572,8 @@ export const routes: Routes = [
   {
     path: 'request-saudi-water-quality-index',
     redirectTo: '/services/request-service/request-saudi-water-quality-index',
+    pathMatch: 'full',
+
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index',
@@ -626,6 +632,8 @@ export const routes: Routes = [
   {
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
+    pathMatch: 'full',
+
   },
   {
     path: 'services/request-service/request-coop-training-program',
@@ -642,7 +650,9 @@ export const routes: Routes = [
       ).then((m) => m.DgaCoopTrainingFormComponent
       )
   },
-  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  {
+    path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program', pathMatch: 'full',
+  },
   { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
   { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
 
@@ -650,6 +660,8 @@ export const routes: Routes = [
   {
     path: 'request-non-networked-water-license',
     redirectTo: 'services/request-non-networked-water-license',
+    pathMatch: 'full',
+
   },
   {
     path: 'request-service/request-non-networked-water-license',
