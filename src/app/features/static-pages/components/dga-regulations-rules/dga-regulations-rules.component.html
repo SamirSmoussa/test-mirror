@@ -57,11 +57,16 @@
                   </div>
                 </div>
                 <div class="mb-4">
-                  <a [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank" class="w-full"
-                    [download]="rule.id + '.pdf'">
+                  <a *ngIf="rule.categoryEn != 'Guides' " [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'"
+                    target="_blank" [download]="rule.id + '.pdf'">
                     <app-dga-button [title]="language == 'en' ? 'Download' : 'تنزيل'"
                       [color]="'hover:bg-[#F3F4F6] active:bg-[#F3F4F6] border-2 border-[#EDEDED] w-full'"></app-dga-button>
                   </a>
+                  <a *ngIf="rule.categoryEn == 'Guides' " [href]="rule.id" target="_blank">
+                    <app-dga-button [title]="language == 'en' ? 'Download' : 'تنزيل'"
+                      [color]="'hover:bg-[#F3F4F6] active:bg-[#F3F4F6] border-2 border-[#EDEDED] w-full'"></app-dga-button>
+                  </a>
+
                 </div>
               </div>
             </div>
