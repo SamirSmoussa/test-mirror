@@ -561,7 +561,7 @@ export class DgaBillCalculatorComponent {
       "en": "Sewage Connection: Refers to the system through which used water or waste is disposed of from homes or buildings to public sewage networks. Having a sewage connection means that the building or residential unit is connected to the public sewage system managed by the relevant authorities."
     },
     {
-      "ar": "عدد أيام دورة الفوترة: أي الفترة الزمنية التي يتم فيها حساب الاستهلاك لتلك الفاتورة.",
+      "ar": "عدد أيام فترة الاستهلاك: أي الفترة الزمنية التي يتم فيها حساب الاستهلاك لتلك الفاتورة.",
       "en": "Number of Billing Cycle Days: This refers to the time period during which consumption is calculated for that bill."
     },
     {

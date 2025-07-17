@@ -36,7 +36,7 @@
     </div>
   </div>
 
-  <!-- <div class="bg-[var(--gray-bg-color)]">
+  <div class="bg-[var(--gray-bg-color)]">
     <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
       <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
@@ -53,7 +53,7 @@
           {{
           en == "en"
           ? "The Saudi Water Authority aligns with Saudi Vision 2030 in several key areas:"
-          : "تواكب الهيئة رؤية السعودية 2030 في عدة محاور رئيسية:"
+          : "تساهم الهيئة بشكل فعال في تحقيق أهداف عدة برامج لرؤية السعودية 2030: "
           }}
         </p>
       </app-content>
@@ -61,8 +61,8 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         <div *ngFor="let data of cards; let i = index"
           class="w-full h-full p-4 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
-          <div class="mb-10">
-            <img class="w-40 object-cover" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar" />
+          <div class="mb-4">
+            <img class="w-40  object-cover" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar" />
           </div>
 
           <div class="text-[var(--dga-black-text-color)]">
@@ -79,5 +79,5 @@
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
 </app-dga-page-container>

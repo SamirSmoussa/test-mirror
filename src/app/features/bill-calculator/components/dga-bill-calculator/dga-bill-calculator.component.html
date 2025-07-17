@@ -50,7 +50,7 @@
             leading-[14px] text-gray-700 mb-2 flex items-center">
             <span class="text-[#b52218]  pe-1">*</span>
 
-            {{ language === "ar" ? "حجم العداد (مم)" : "Meter size (mm)" }}
+            {{ language === "ar" ? "قطر عداد المياه (مم)​" : "Meter size (mm)" }}
 
           </label>
 
@@ -146,9 +146,9 @@
       <div class="w-full grid grid-cols-1 md:grid-cols-2  gap-6 mt-14">
         <div>
 
-          <app-text-input-modern-2 [label]="language === 'ar' ? 'دورة الفوترة (أيام)' : 'Billing cycle (days)'"
+          <app-text-input-modern-2 [label]="language === 'ar' ? 'فترة الاستهلاك (أيام)' : 'Billing cycle (days)'"
             [type]="'numeric'" [formControl]="$any(calcForm.get('BillingCycle'))"
-            [placeholder]="language === 'ar' ? 'ادخل عدد دورة الفوترة' : 'Enter billing cycle'" [isRequired]="true">
+            [placeholder]="language === 'ar' ? 'ادخل عدد فترة الاستهلاك' : 'Enter billing cycle'" [isRequired]="true">
           </app-text-input-modern-2>
 
         </div>
