@@ -240,6 +240,418 @@ export class DgaRelatedSectorsComponent implements OnInit {
     },
   ];
 
+
+  rules = [
+    {
+      en: 'Regulations and rules',
+      ar: 'تقديم خدمات المياه والصرف الصحي وفقًا لأحدث المعايير العالمية.​',
+    },
+    {
+      en: 'Regulations and rules',
+      ar: 'ربط جميع العملاء بشبكات المياه والصرف الصحي.​',
+    }, {
+      en: '',
+      ar: 'الحفاظ على موارد المياه الطبيعية وحماية البيئة.​',
+    }
+  ]
+
+
+  pagesMap: any = {
+    nwc: {
+      id: 1,
+      name: {
+        en: 'National Water Company',
+        ar: 'شركة المياه الوطنية',
+      },
+      desc: {
+        en: 'The National Water Company is a Saudi joint-stock company, fully owned by the state through the Public Investment Fund (PIF). Established in 2008, the company provides water and wastewater services based on sound commercial principles and in line with the latest international standards.',
+        ar: 'شركة المياه الوطنية (شركة مساهمة سعودية، مملوكة بالكامل للدولة متمثلة في صندوق الاستثمارات العامة)، تأسست عام 2008، تقدّم خدمات المياه والصرف الصحي على أسس تجارية سليمة وفقًا لأحدث المعايير العالمية.',
+      },
+      Roles: [
+        {
+          ar: 'تقديم خدمات المياه والصرف الصحي وفقًا لأحدث المعايير العالمية.',
+          en: 'Providing water and sanitation services in line with the latest international standards.'
+        },
+        {
+          ar: 'ربط جميع العملاء بشبكات المياه والصرف الصحي.',
+          en: 'Connecting all customers to water and sanitation networks.'
+        },
+        {
+          ar: 'الحفاظ على موارد المياه الطبيعية وحماية البيئة.',
+          en: 'Preserving natural water resources and protecting the environment.'
+        }
+      ],
+      Vision: {
+        ar: "تقديم خدمات مياه مستدامة ذات جودة عالية في كافة مناطق المملكة؛ لتحسين جودة الحياة اليوم، وفي المستقبل.​",
+        en: "To deliver high-quality, sustainable water services across all regions of the Kingdom, enhancing quality of life today and into the future.​"
+      },
+      Mission: {
+        ar: 'نسـعى إلى توفير المـياه وخـدماتها، وتحـسين مـستوى الـجودة في جـميع أنحاء المملـكة بالتعاون مع شركائنا من خلال رفع الكفاءة، والفعالية، وتحقيق الاستدامة المالية.​'
+        , en: 'We aim to provide water and related services, and to continuously improve service quality across the Kingdom in collaboration with our partners, by enhancing efficiency and effectiveness while achieving financial sustainability.​'
+      },
+
+      Values: [
+        {
+          ar: 'العميل أولًا',
+          en: 'Customer First'
+        },
+        {
+          ar: 'الاحترام المتبادل',
+          en: 'Mutual Respect'
+        },
+        {
+          ar: 'الشفافية',
+          en: 'Transparency'
+        },
+        {
+          ar: 'الالتزام',
+          en: 'Committed Teamwork'
+        },
+        {
+          ar: 'الابتكار',
+          en: 'Innovation'
+        }
+      ],
+      Objectives: [
+        {
+          ar: 'تحســين جــودة خدمــات الميــاه',
+          en: 'Improving the quality of water services.'
+        },
+        {
+          ar: 'توســيع شــبكات الميــاه والصــرف الصحــي',
+          en: 'Expanding water and sanitation networks.'
+        },
+        {
+          ar: 'خفض الأثر البيئي الناتج عن عملياتنــا',
+          en: 'Minimizing the environmental impact of our operations.'
+        }
+      ]
+
+
+
+
+    },
+    wttco: {
+      id: 2,
+      name: {
+        en: 'Water Transmission Company​',
+        ar: 'شركة نقل المياه',
+      },
+      desc: {
+        en: 'It is an independent company fully owned by the Government of Saudi Arabia, the Water Transmission Company represents the Supervisory Committee for the Privatization of the Environment, Water, and Agriculture Sector.Its establishment is one of the key outcomes of the Privatization Program in support of Saudi Vision 2030, aligned with the National Water Strategy’s strategic objectives. The company aims to position Saudi Arabia as a leader in water transmission and storage, while contributing to long-term water security.​',
+        ar: 'شركة مستقلة مملوكة بالكامل لحكومة المملكة، وتُمثل: اللجنة الإشرافية لتخصيص قطاع البيئة والمياه والزراعة، ويُعدُّ تأسيس الشركة إحدى نتائج برنامج التخصيص لتحقيق رؤية المملكة 2030 من خلال الأهداف الإستراتيجية الوطنية للمياه، وتسعى الشركة لتحقيق ريادة المملكة في مجال نقل وخزن المياه، والمساهمة في ضمان أمنها المائي على المدى الطويل.​',
+      },
+      Roles: [
+        {
+          ar: 'تطوير المشاريع ​',
+          en: 'Project Development​'
+        },
+        {
+          ar: 'نقل المياه ​',
+          en: 'Water Transmission​'
+        }, {
+          ar: '​التصميم الهندسي والإشراف',
+          en: 'Engineering Design and Supervision​'
+        },
+        {
+          ar: 'إمداد المياه ​​',
+          en: 'Water Supply​​'
+        }
+      ],
+      Vision: {
+        ar: "شركة رائدة في نقل المياه بشكل مستدام وموثوق، ملتزمة بتعظيم القيمة للمستفيدين، والشركاء، والمساهمين.​​",
+        en: "To be a leading company in sustainable and reliable water transmission, committed to maximizing value for beneficiaries, partners, and stakeholders.​​"
+      },
+      Mission: {
+        ar: 'تطوير بنية تحتية عالية الجودة؛ لضمان إمدادات مياه آمنة، ومستمرة ذات قيمة اقتصادية، نلتزم بقيمنا، ونحافظ على بيئتنا وسلامتها.​​'
+        , en: 'We develop high-quality infrastructure to ensure safe, continuous, and economically valuable water supply, upholding our values and preserving safety and the environment.​​'
+      },
+
+      Values: [
+        {
+          ar: 'الاستدامة',
+          en: 'Sustainability'
+        },
+        {
+          ar: 'النزاهة',
+          en: 'Integrity'
+        },
+        {
+          ar: 'العمل بروح الفريق',
+          en: 'One Team​'
+        },
+        {
+          ar: 'التوجه التجاري​',
+          en: 'Commercial Orientation​'
+        },
+        {
+          ar: 'المرونة',
+          en: 'Flexibility '
+        },
+        {
+          ar: 'التميز ',
+          en: 'Excellence'
+        },
+      ],
+      Objectives: [
+        {
+          ar: 'التميز التشغيلي والتجاري',
+          en: 'Operational and commercial excellence​'
+        },
+        {
+          ar: 'تطوير النظام التجاري​',
+          en: 'Development of the commercial system​'
+        },
+        {
+          ar: 'تعزيز فاعلية المنظمة​',
+          en: 'Enhancing organizational effectiveness​'
+        },
+        {
+          ar: 'النمو المالي المستدام',
+          en: 'Sustainable financial growth​'
+        },
+        {
+          ar: 'تطوير الأعمال التجارية ​',
+          en: 'Business development​'
+        },
+        {
+          ar: 'الالتزام بمسؤوليات البيئة​',
+          en: 'Commitment to environmental responsibilities​'
+        },
+      ]
+
+
+
+
+    },
+    swpc: {
+      id: 3,
+      name: {
+        en: 'Saudi Water Partnership Company (SWPC)​​',
+        ar: 'الشركة السعودية لشراكات المياه',
+      },
+      desc: {
+        en: 'It is a leading entity in the water sector of Saudi Arabia, fully owned by the Ministry of Finance. SWPC was established to align with the Kingdom’s Vision by promoting Public-Private Partnerships (PPP) in water and wastewater infrastructure projects. ​​',
+        ar: 'هي كيان رائد في قطاع المياه في المملكة العربية السعودية، تعود ملكيتها إلى وزارة المالية. تأسست الشركة لتواكب رؤية المملكة من خلال تعزيز الشراكة بين القطاعين العام والخاص في مشروعات البنية التحتية من المياه والصرف الصحي ضمن إطار الشراكة بين القطاعين تحت نظام (PPP) .​​',
+      },
+      Roles: [
+        {
+          ar: 'المشتري الرئيس لجميع أنواع المياه بما في ذلك المياه المحلاة، المنقاة، والمعالجة .. وغيرها.​ ​',
+          en: 'Acts as the primary off-taker for all types of water, including desalinated, treated, and purified water.​'
+        },
+        {
+          ar: '-طرح وإدارة عقود مشاريع المياه، الصرف الصحي، خطوط النقل، الخزن الإستراتيجي، والسدود.​ ​',
+          en: 'Responsible for tendering and managing contracts for water and wastewater projects, transmission pipelines, strategic storage, and dams.​'
+        }, {
+          ar: 'تقدم الشركة خدمات استشارية متخصصة في مجالات الخصخصة، تطوير المشاريع، وإدارة العقود، ما يساهم في تطوير البنى التحتية.​',
+          en: 'Provides specialized consulting services in privatization, project development, and contract management, contributing to infrastructure development.​​'
+        },
+
+      ],
+      Vision: {
+        ar: "نسعى لتحقيق الريادة في مجال توفير المياه باستدامة وموثوقية بالشراكة مع القطاعين العام والخاص.​​​",
+        en: "To be a pioneer in providing sustainable and reliable water in partnership with the public and private sectors.​​​"
+      },
+      Mission: {
+        ar: 'ضمان شراء المياه، وخدماتها بتكلفة مقبولة من خلال المنافسات الشفافة، مع المحافظة على الاستدامة البيئية، والمالية.​​'
+        , en: 'To ensure cost-effective procurement of water and related services through transparent bidding, while maintaining environmental and financial sustainability.​​​'
+      },
+
+      Values: [
+        {
+          ar: 'المجتمع',
+          en: 'Community'
+        },
+        {
+          ar: 'الشفافية',
+          en: 'Transparency'
+        },
+        {
+          ar: 'النزاهة',
+          en: 'Integrity'
+        },
+        {
+          ar: 'الموثوقية',
+          en: 'Reliability'
+        },
+        {
+          ar: 'المسؤولية المجتمعية',
+          en: 'Social Responsibility'
+        },
+      ],
+      Objectives: [
+        {
+          ar: 'تعزيز مكانة الشركة بصفتها المشتري الرئيس.​',
+          en: 'Strengthen the company’s position as the primary offtaker​​'
+        },
+        {
+          ar: 'تحسين أداء قطاع طرح المناقصات والمشاريع.​',
+          en: 'Improve performance in project tendering and development​'
+        },
+        {
+          ar: 'الارتقاء بمعدلات الاستقرار المالي.​',
+          en: 'Enhance financial stability​'
+        },
+        {
+          ar: 'تحقيق التميز التنظيمي.​',
+          en: 'Achieve organizational excellence.​​'
+        },
+
+      ]
+
+
+
+
+    },
+    sio: {
+      id: 4,
+      name: {
+        en: 'Saudi Irrigation Organization​',
+        ar: 'المؤسسة العامة للري',
+      },
+      desc: {
+        en: 'The Saudi Irrigation Organization is a public governmental institution established by the Council of Ministers’ Resolution No. (542) dated 26/08/1438 AH, succeeding the Irrigation and Drainage Authority in Al-Ahsa, which was founded in 1392 AH to manage irrigation and drainage operations in the region. The organization enjoys legal personality and administrative and financial independence. It operates under the close affiliation of the Ministry of Environment, Water and Agriculture and is responsible for managing, operating, and developing irrigation activities across the Kingdom. All responsibilities and tasks related to irrigation have been transferred to the organization, which is diligently working to achieve its strategic objectives and advance the irrigation sector, reclaimed water use, and dam management in Saudi Arabia. The organization adopts an ambitious vision aimed at ensuring the sustainability of water resources, improving usage efficiency, and preserving natural resources. This aligns with efforts to promote the use of non-conventional water sources, maximize the benefits of dam water, and expand their use to meet the needs of agricultural, industrial, and urban sectors. The organization is also working to develop water infrastructure and enhance its quality, with a strong focus on innovation, the adoption of modern irrigation systems, continuous improvement, and boosting overall effectiveness and efficiency.',
+        ar: 'المؤسسة العــامة للــري مؤسسة حكــومية عـــامة استحـدثت بموجب قــرار مجلس الـوزراء رقم (542) 26 / 08 / 1438هـ لتحل محل هيئة الري والصرف بالأحساء التي أنشئت عام 1392هـ لإدارة أعمال تشغيل وصيانة الري والصرف بالأحساء، حيث تتسم المؤسسة بشخصيتها االاعتبارية، والاستقلال​ الإداري والمالي، وترتبط ارتباطًا وثيقًا بوزارة البيئة والمياه والزراعة، وتتولى إدارة نشاط الري في عموم المملكة، وتقوم بتشغيله، وتطويره، وتنقل إليها جميع المسؤوليات، والمهام​ المتعلقة بالري، وتسعى بجدية لتحقيق أهدافها الإستراتيجية، وتطوير​ قطاع الري والمياه المجددة والسدود في المملكة.  وتتبنى المؤسسة رؤية طموحة تهدف إلى استدامة الموارد المائية، وتحسين كفاءة الاستخدام، والحفاظ على الموارد الطبيعية. يأتي ذلك في إطار تعزيز استخدام المياه غير التقليدية والاستفادة من مياه السدود وتوسيع نطاقها لتلبية احتياجات القطاعات الزراعية والصناعية والحضرية. كما تعمل المؤسسة على تطوير البنية التحتية لشبكة المياه وتحسين جودتها، مع التركيز على الابتكار وتبني أنظمة الري الحديثة، والتحسين المستمر، وتعزيز فعاليتها، وكفاءتها.'
+      },
+      Vision: {
+        en: '  Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
+        ar: 'التميز في إدارة وتطوير قطاعات الري، وإعادة​ استخدام المياه المجددة والسدود؛ لتحقيق​ الاستدامة.',
+      },
+      Mission: {
+        en: 'Expanding the use of sustainable water resources by developing an integrated network for water transmission and distribution, utilizing advanced technologies to enhance field efficiency and ensure a safe and continuous water supply for all sectors.',
+        ar: 'التوسع باستخدام موارد المياه المستدامة عن طريق تطوير شبكة متكاملة؛ لنقل المياه، وتوزيعها​ بالاعتماد على تقنيات جديدة؛ لتعزيز​ الكفاءة الحقلية، وضمان توفير إمدادات مياه آمنة ومستمرة لجميع القطاعات ',
+      },
+
+      Values: [
+        {
+          en: 'Responsibility',
+          ar: 'المسؤولية',
+        },
+        {
+          en: 'Efficiency',
+          ar: 'الكفاءة',
+        },
+        {
+          en: 'Customer focus',
+          ar: 'التركيز على العملاء',
+        },
+        {
+          en: 'Professionalism',
+          ar: 'الاحترافية',
+        },
+        {
+          en: 'Sustainability',
+          ar: 'الاستدامة',
+        },
+      ],
+      Objectives: [
+        {
+          en: 'Resource sustainability',
+          ar: 'استدامة الموارد',
+        },
+        {
+          en: 'Service quality and availability',
+          ar: 'الجودة وتوفر الخدمات',
+        },
+        {
+          en: 'Social well-being',
+          ar: 'الرفاه الاجتماعي',
+        },
+        {
+          en: 'Economic contribution',
+          ar: 'الإسهام الاقتصادي',
+        },
+        {
+          en: 'Awareness',
+          ar: 'التوعية',
+        },
+        {
+          en: 'Safety',
+          ar: 'السلامة',
+        },
+
+      ]
+
+
+
+
+    },
+    swcc: {
+      id: 5,
+      name: {
+        en: 'Water Desalination​​',
+        ar: 'تحليــة الميــاه​',
+      },
+      desc: {
+        en: 'The Kingdom of Saudi Arabia views the sea as a strategic source of potable water. Since the inception of utilizing seawater to meet its growing water needs, the Kingdom has maintained a leading position in desalinated water production. Today, it stands as the world’s largest producer of desalinated water, with a daily output exceeding 11.1 million cubic meters ,an achievement built on decades of innovation, development, and unwavering commitment.​ Water Desalination, the transitional operational arm of the Saudi Water Authority, plays a vital role in securing the Kingdom’s water supply. It operates and maintains modern desalination systems along both the eastern and western coastlines and develops systems for desalinating groundwater and surface water. Backed by over half a century of technical expertise and a national vision rooted in sustainability and innovation, Water Desalination continues to drive progress in the sector.​ Saudi Arabia has made significant strides in the desalination industry, not only expanding production , but also enhancing efficiency and pioneering cutting-edge technologies. Water Desalination has achieved a remarkable milestone by producing more water with less energy and at lower operational costs.​ As part of the broader water ecosystem in the Kingdom, Water Desalination serves as a strategic pillar of Saudi Vision 2030. It reflects the Kingdom’s ability to overcome environmental and engineering challenges in service of people and sustainable development, setting a global benchmark in natural resource management.​​',
+        ar: 'تنظُر المملكة العربية السعودية إلى البحر بوصفه موردًا إستراتيجيًّا للمياه المحلاة، فمنذ أن بدأت فكرة استثماره لتأمين حاجتها من الإمداد المائي، ما تزال المملكة تتبوأ مركز الريادة في إنتاج المياه المحلاة، حتى أصبحت اليوم أكبر منتج للمياه المحلاة في العالم، بطاقةٍ يومية تتجاوز 11.1 مليون متر مكعب، نتيجة لعقود من العمل، والتطوير، والرهان على الابتكار.​ وتعمل "تحلية المياه" الذراع التشغيلي المرحلي للهيئة السعودية للمياه على تأمين الإمداد المائي للمملكة، من خلال تشغيل وصيانة منظومات التحلية الحديثة على السواحل الشرقية والغربية لتحلية مياه البحر، إلى جانب تطوير منظومات تحلية المياه الجوفية والسطحية، مستندة إلى خبرة تقنية رائدة تجاوزت نصف قرن، وإرادة وطنية من أولوياتها الاستدامة والابتكار.​ وسجّلت المملكة قفزات نوعية في صناعة التحلية، تعدت حجم الإنتاج إلى تعزيز الكفاءة، والتقنيات المبتكرة، فيما استطاعت "تحلية المياه" أن تحقّق إنجازًا فريدًا من خلال إنتاج كميات مياه أكثر باستهلاك طاقةٍ أقل، وتكلفة تشغيلية منخفضة.​ وتبرز "تحلية المياه" ضمن منظومة المياه في المملكة التي تعدُّ ركيزة إستراتيجية لرؤية السعودية 2030، وشاهدًا على قدرة السعودية في تطويع التحديات البيئية والهندسية لخدمة الإنسان والتنمية، وابتكار نموذج يحتذى به في إدارة الموارد الطبيعية على المستوى العالمي.​'
+      },
+      Vision: {
+        en: 'To lead and excel globally in the water desalination industry.​',
+        ar: 'الريادة والتميز عالمياً في صناعة تحلية المياه.​',
+      },
+      Mission: {
+        en: 'To efficiently and reliably meet our customers’ needs for desalinated water, at the lowest possible cost and with the highest economic return.​ We are committed to investing effectively in our human capital, empowering and motivating our workforce, advancing the desalination industry, contributing to economic and social development, and upholding the highest standards of safety and environmental responsibility.​',
+        ar: 'تلبية احتياجات عملائنا من المياه المحلاة بكفاءة وموثوقية، وبأقل تكلفة ممكنة وأعلى مردود​ اقتصادي، والاستثمار الفعال في مواردنا البشرية، وتحفيزها، وتطوير صناعة التحلية، والمساهمة في​ التنمية الاقتصادية والاجتماعية، والالتزام بمعايير السلامة والبيئة.​',
+      },
+
+      Values: [
+        {
+          en: 'Quality',
+          ar: 'الجودة',
+        },
+        {
+          en: 'Innovation',
+          ar: 'التمكين',
+        },
+        {
+          en: 'Sustainability',
+          ar: 'الاستدامة',
+        },
+        {
+          en: 'Empowerment',
+          ar: 'الابتكار',
+        },
+        {
+          en: 'Safety',
+          ar: 'السلامة',
+        },
+      ],
+      Objectives: [
+        {
+          en: 'Apply the highest standards of safety, environmental protection, and occupational health.​',
+          ar: ' تطبيق أعلى معايير السلامة والبيئة والصحة المهنية​',
+        },
+        {
+          en: 'Optimize investment in human capital.​',
+          ar: 'الاستثمار الأمثل لرأس المال البشري​',
+        },
+        {
+          en: 'Enhance operational efficiency and improve process management.​',
+          ar: 'رفع الكفاء التشغيلية وتحسين إدارة العمليات​',
+        },
+        {
+          en: 'Comply with approved water quality standards.​',
+          ar: 'الامتثال لمعايير جودة المياه القياسية المعتمدة​',
+        },
+        {
+          en: 'Ensure water supply security.​',
+          ar: 'أمن إمدادات المياه​',
+        },
+        {
+          en: 'Financial sustainability.​',
+          ar: 'الاستدامة المالية​',
+        },
+
+      ]
+
+
+
+
+    },
+
+  };
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -249,12 +661,12 @@ export class DgaRelatedSectorsComponent implements OnInit {
   ) {
     this.initializeSectors();
   }
-
+  slugId = '';
   ngOnInit(): void {
     this.route.params.subscribe((params) => {
       const slug = params['slug'];
       this.currentSector = this.sectors.find((sector) => sector.slug === slug);
-
+      this.slugId = slug
       if (!this.currentSector) {
         this.router.navigate(['/home']);
       }
