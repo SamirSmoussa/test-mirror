@@ -440,7 +440,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
           en: 'Acts as the primary off-taker for all types of water, including desalinated, treated, and purified water.​'
         },
         {
-          ar: '-طرح وإدارة عقود مشاريع المياه، الصرف الصحي، خطوط النقل، الخزن الإستراتيجي، والسدود.​ ​',
+          ar: 'طرح وإدارة عقود مشاريع المياه، الصرف الصحي، خطوط النقل، الخزن الإستراتيجي، والسدود.​ ​',
           en: 'Responsible for tendering and managing contracts for water and wastewater projects, transmission pipelines, strategic storage, and dams.​'
         }, {
           ar: 'تقدم الشركة خدمات استشارية متخصصة في مجالات الخصخصة، تطوير المشاريع، وإدارة العقود، ما يساهم في تطوير البنى التحتية.​',

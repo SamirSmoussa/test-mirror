@@ -58,18 +58,19 @@
         {{ language === 'ar' ? 'العمليات' : 'Operations' }}
       </h2>
 
-      <div class="flex flex-wrap justify-between items-stretch">
-        <div *ngFor="let item of operations; let i = index"
-          class="w-full md:w-1/4 p-4 flex flex-col items-center justify-start" data-aos="fade-up"
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div *ngFor="let item of operations; let i = index" class="flex flex-col h-full" data-aos="fade-up"
           [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'" [attr.data-aos-delay]="(i * 150) + 300"
           [attr.data-aos-once]="'true'">
-          <h2 class="text-xl font-bold mb-4 text-center">
+          <h2 class="text-xl font-bold mb-4 text-center h-14 flex items-center justify-center">
             {{ item.title[language] }}
           </h2>
-          <div
-            [ngClass]="{'grid grid-cols-4 gap-4': item.logos.length > 1, 'flex justify-center': item.logos.length === 1}">
-            <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
-              class="w-60 h-40 object-contain object-center mx-auto" />
+          <div class="flex-1 flex items-center justify-center">
+            <div class="grid gap-4 w-full"
+              [ngClass]="{'grid-cols-2': item.logos.length > 1, 'grid-cols-1': item.logos.length === 1}">
+              <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
+                class="w-full h-40 object-contain object-center mx-auto" />
+            </div>
           </div>
         </div>
       </div>
