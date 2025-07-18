@@ -2,32 +2,32 @@ import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
-import { CheckboxInputComponent } from '../../_shared/_forms/checkbox-input/checkbox-input.component';
-import { DropdownInputComponent } from '../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { FileDropzoneComponent } from '../../_shared/_forms/file-dropzone/file-dropzone.component';
-import { TextInputModernComponent2 } from '../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { DgaButtonComponent } from '../../_shared/dga-components/dga-button/dga-button.component';
-import { DgaLoaderComponent } from '../../_shared/dga-components/dga-loader/dga-loader.component';
-import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { ILocalizedItem } from '../../_shared/_models/ILocalizedItem.interface';
-import { IPreviousRoutes } from '../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
-import { SaudiCitiesService } from '../../_shared/_services/saudi-cities.service';
-import { SaudiCityApiService } from '../../_shared/_services/saudi-city-api.service';
-import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
+import { CheckboxInputComponent } from '../../../_shared/_forms/checkbox-input/checkbox-input.component';
+import { DropdownInputComponent } from '../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { TextInputModernComponent2 } from '../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ILocalizedItem } from '../../../_shared/_models/ILocalizedItem.interface';
+import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
+import { SaudiCitiesService } from '../../../_shared/_services/saudi-cities.service';
+import { SaudiCityApiService } from '../../../_shared/_services/saudi-city-api.service';
+import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { LicenseService } from './license.service';
+import { LicenseService } from '../license.service';
 import { Meta, Title } from '@angular/platform-browser';
-import { UrlService } from '../../core/services/url.service';
-import { TextInputModernTempComponent } from '../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
-import { Pattern, PATTERN_KEYS } from '../../_shared/_helpers/pattern-validator';
-import { NafathService } from '../../_shared/_services/nafath.service';
+import { UrlService } from '../../../core/services/url.service';
+import { TextInputModernTempComponent } from '../../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
+import { Pattern, PATTERN_KEYS } from '../../../_shared/_helpers/pattern-validator';
+import { NafathService } from '../../../_shared/_services/nafath.service';
 import { take } from 'rxjs';
-import { LeafletMapChooseComponent } from '../../_shared/components/leaflet-map-choose/leaflet-map-choose.component';
-import { LeafletMapComponent } from '../../_shared/components/leaflet-map/leaflet-map.component';
+import { LeafletMapChooseComponent } from '../../../_shared/components/leaflet-map-choose/leaflet-map-choose.component';
+import { LeafletMapComponent } from '../../../_shared/components/leaflet-map/leaflet-map.component';
 
 @Component({
-  selector: 'app-license-service-request',
-  templateUrl: './license-service-request.component.html',
+  selector: 'app-non-network-water-license-request',
+  templateUrl: './non-network-water-license-request.component.html',
   standalone: true,
   imports: [
     CommonModule,
@@ -67,7 +67,7 @@ import { LeafletMapComponent } from '../../_shared/components/leaflet-map/leafle
     ])
   ]
 })
-export class LicenseServiceRequestComponent implements OnInit {
+export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   en = $localize`:@@en:en`;
   patternKeys = PATTERN_KEYS;
   form: FormGroup;
@@ -101,16 +101,20 @@ export class LicenseServiceRequestComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Non-Networked Water Services License Request (Tanker)',
-    ar: 'طلب ترخيص خدمات المياه اللاشبكية ( صهريج)',
+    ar: 'طلب ترخيص خدمات المياه اللاشبكية (صهريج)',
   };
   
   headerContent: ILocalizedItem = {
     en: 'This service allows applicants to request a license for non-networked water services using tankers, including potable water, non-potable water, treated water, and wastewater collection.',
-    ar: 'تتيح هذه الخدمة لمقدمي الطلبات طلب ترخيص لخدمات المياه اللاشبكية باستخدام الصهاريج، بما في ذلك المياه الصالحة للشرب، والمياه غير الصالحة للشرب، والمياه المعالجة، وتجميع مياه الصرف.',
+    ar: 'تتيح هذه الخدمة لمقدمي الطلب طلب ترخيص لخدمات المياه اللاشبكية باستخدام الصهاريج، بما في ذلك المياه الصالحة للشرب، والمياه غير الصالحة للشرب، والمياه المعالجة، وتجميع مياه الصرف.',
   };
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Services', ar: 'الخدمات الإلكترونية' },
+      link: { path: '/services' },
+    },
   ];
 
   // licenseTypes: { value: string; label: ILocalizedItem }[] = [
@@ -517,7 +521,7 @@ export class LicenseServiceRequestComponent implements OnInit {
     const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
 
     // Prepare the request model
-    const requestModel: CreateLicenseRequest = {
+    const requestModel: CreateNonNetworkWaterLicenseRequest = {
       ...formValue,
       licenseActivityNameAr: licenseTypeAr,
       licenseActivityNameEn: licenseTypeEn, 
@@ -527,7 +531,7 @@ export class LicenseServiceRequestComponent implements OnInit {
 
     console.log('model data', requestModel);
 
-    this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
+    this.licenseService.createNonNetworkWaterLicenseRequest(requestModel).subscribe({
       next: (response: any) => {
         this.isSubmitting = false;
         this.showLoadingLogo = false;
@@ -712,11 +716,11 @@ export class LicenseServiceRequestComponent implements OnInit {
     const title =
       this.en === 'en'
         ? 'SWA | Non-Networked Water Services License Request (Tanker)'
-        : 'الهيئة السعودية للمياه | طلب ترخيص خدمات المياه الاشبكية ( صهريج)';
+        : 'الهيئة السعودية للمياه | طلب ترخيص خدمات المياه الاشبكية (صهريج)';
     const description =
       this.en === 'en'
         ? 'Non-Networked Water Services License Request (Tanker)'
-        : 'الهيئة السعودية للمياه | طلب ترخيص خدمات المياه الاشبكية ( صهريج)';
+        : 'الهيئة السعودية للمياه | طلب ترخيص خدمات المياه الاشبكية (صهريج)';
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
@@ -774,8 +778,10 @@ export class LicenseServiceRequestComponent implements OnInit {
   }
 }
 
-export interface CreateLicenseRequest {
+export interface CreateNonNetworkWaterLicenseRequest {
   id?: number;
+  // requesterType: string;
+
   // activity info
   licenseActivityId: string;
   licenseActivityNameAr: string;
@@ -792,6 +798,8 @@ export interface CreateLicenseRequest {
   nationalIdOrUnifiedNumber: string;
   region: string;
   city: string;
+
+  // info
   transportAuthorityPermitNumber: string;
   tankerCapacity?: number;
 
