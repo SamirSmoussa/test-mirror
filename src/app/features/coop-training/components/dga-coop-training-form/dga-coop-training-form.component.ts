@@ -88,7 +88,7 @@ export class DgaCoopTrainingFormComponent {
       title: {
         en: 'Cooperative Training Request',
         ar: 'طلب تدريب تعاوني',
-      }, link: { path: '/request-coop-training-program' }
+      }, link: { path: '/services/request-service/request-coop-training-program' }
     },
   ];
 

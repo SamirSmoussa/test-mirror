@@ -385,6 +385,10 @@ export class DgaSiteMapComponent implements OnInit {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
+  formatUrl(url: string): string {
+    return url.startsWith('/') ? url : '/' + url;
+  }
+
   ngOnInit(): void {
     this.metaService.setMetaTags(
       this.pageName,

@@ -36,7 +36,7 @@
                     <span class="text-sm text-orange-500">dev</span>
                   </ng-container>
                 </a>
-                <a *ngIf="!subChild.external" [routerLink]="[subChild.url]"
+                <a *ngIf="!subChild.external" [routerLink]="[formatUrl(subChild.url)]"
                   class="cursor-pointer link-DGA hover:underline">
                   {{ language === "en" ? subChild.titleEn : subChild.title }}
                   <ng-container *ngIf="subChild.url === '/TBD'">
