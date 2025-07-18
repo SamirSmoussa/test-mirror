@@ -222,11 +222,6 @@ export const routes: Routes = [
   },
 
   {
-    path: 'swcc',
-    redirectTo: 'related-sectors/swcc',
-    pathMatch: 'full'
-  },
-  {
     path: 'related-sectors/:slug',
     loadComponent: () =>
       import(
