@@ -123,7 +123,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'تحلية المياه',
             titleEn: 'Water Desalination',
-            url: '/swcc',
+            url: 'related-sectors/swcc',
           },
         ],
       },
