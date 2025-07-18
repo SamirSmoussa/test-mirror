@@ -667,8 +667,8 @@ export const routes: Routes = [
     path: 'request-service/request-non-networked-water-license',
     loadComponent: () =>
       import(
-        './features/license-service-request/license-service-request.component'
-      ).then((m) => m.LicenseServiceRequestComponent),
+        './features/license-request/non-network-water/non-network-water-license-request.component'
+      ).then((m) => m.NonNetworkWaterLicenseRequestComponent),
   },
 
   // New Open Data
