@@ -670,6 +670,19 @@ export const routes: Routes = [
         './features/license-request/non-network-water/non-network-water-license-request.component'
       ).then((m) => m.NonNetworkWaterLicenseRequestComponent),
   },
+  {
+    path: 'request-non-potable-water-license',
+    redirectTo: 'services/request-non-potable-water-license',
+    pathMatch: 'full',
+
+  },
+  {
+    path: 'request-service/request-non-potable-water-license',
+    loadComponent: () =>
+      import(
+        './features/license-request/non-potable-water/non-potable-water-license-request.component'
+      ).then((m) => m.NonPotableWaterLicenseRequestComponent),
+  },
 
   // New Open Data
   {

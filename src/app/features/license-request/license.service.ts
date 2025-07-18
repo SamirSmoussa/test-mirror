@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CreateLicenseRequest } from './non-network-water/non-network-water-license-request.component';
+import { CreateNonPotableWaterLicenseRequest } from './non-potable-water/non-potable-water-license-request.component';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,13 @@ export class LicenseService {
     return this.http.post<CreateLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
   }
 
-  private createFormData(request: CreateLicenseRequest): FormData {
+  // todo
+  createNonPotableWaterLicenseRequest(requestModel: CreateNonPotableWaterLicenseRequest): Observable<CreateNonPotableWaterLicenseRequest> {
+    const formData = this.createFormData(requestModel);
+    return this.http.post<CreateNonPotableWaterLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
+  }
+
+  private createFormData(request: CreateLicenseRequest | CreateNonPotableWaterLicenseRequest): FormData {
     const formData = new FormData();
 
     try {
