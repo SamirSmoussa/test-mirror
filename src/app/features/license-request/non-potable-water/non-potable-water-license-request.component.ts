@@ -86,6 +86,16 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه لإنتاج المياه غير الصالحة للشرب، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بإنتاج مياه غير صالحة للشرب تلبي معايير الجودة المحددة والاستجابة للطلبات الواردة عن طريق تطبيق مياه، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
   };
 
+  activityTypes: { value: string; label: string }[] = [
+    { value: 'commercial', label: 'تجاري' },
+    { value: 'private', label: 'خاص' }
+  ];
+  
+  activityTypesEn: { value: string; label: string }[] = [
+    { value: 'commercial', label: 'Commercial' },
+    { value: 'private', label: 'Private' }
+  ];
+
   pageName: ILocalizedItem = {
     en: 'Non-Potable Water Production License Request',
     ar: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
@@ -93,7 +103,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
   
   headerContent: ILocalizedItem = {
     en: 'This service allows applicants to request a license for producing non-potable water.',
-    ar: 'تتيح هذه الخدمة لمقدمي الطلبات طلب ترخيص لإنتاج المياه غير الصالحة للشرب.',
+    ar: 'تتيح هذه الخدمة لمقدمي الطلب طلب ترخيص لإنتاج المياه غير الصالحة للشرب.',
   };
 
   previousRoutes: IPreviousRoutes[] = [
@@ -154,8 +164,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
   initForm() {
     return this.fb.group({
       id: [0],
-      waterSourceType: [null, Validators.required],
       requesterType: [null, Validators.required],
+      activityType: [null, Validators.required],
 
       requesterName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       nationalIdOrUnifiedNumber: [null, Validators.required],
@@ -167,8 +177,6 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
       
-      landArea: [null, [Validators.required, Validators.min(1)]],
-      facilityArea: [null, [Validators.required, Validators.min(1)]],
       plants: this.fb.array([]), 
 
       nationalIdFile: [null],
@@ -185,7 +193,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     this.form.patchValue({
       id: 0,
       requesterType: 'establishment',
-      waterSourceType: 'groundwater',
+      activityType: 'commercial',
 
       requesterName: 'Industrial Water Solutions LLC',
       nationalIdOrUnifiedNumber: '7001234567',
@@ -196,16 +204,16 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       contactNationalId: '1097405276',
       contactPhoneNumber: '0565423373',
       contactEmail: 'ahmed.mohammed@example.com',
-      
-      landArea: 5000,
-      facilityArea: 2000
+
     });
   
     // Add test production plant
     this.addTestPlant({
       name: 'Main Production Plant',
       latitude: '24.7136',
-      longitude: '46.6753'
+      longitude: '46.6753',
+      landArea: 5000,
+      plantArea: 2000
     });
   
     console.log('Test data initialized for non-potable water license');
@@ -216,7 +224,9 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     const plant = this.fb.group({
       name: [plantData.name, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       latitude: [plantData.latitude, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
-      longitude: [plantData.longitude, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]]
+      longitude: [plantData.longitude, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
+      landArea: [plantData.landArea, [Validators.required, Validators.min(1)]],
+      plantArea: [plantData.plantArea, [Validators.required, Validators.min(1)]]
     });
 
     this.plants.push(plant);
@@ -257,8 +267,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       name: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
       latitude: [null, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
       longitude: [null, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
-      treatmentMethod: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
-      capacity: [null, [Validators.required, Validators.min(1)]],
+      landArea: [null, [Validators.required, Validators.min(1)]],
+      plantArea: [null, [Validators.required, Validators.min(1)]]
     });
 
     this.plants.push(plant);
@@ -563,6 +573,9 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 export interface CreateNonPotableWaterLicenseRequest {
   id?: number;
 
+  // requesterType: string;
+  activityType: string;
+
   // contact info
   contactName: string;
   contactNationalId: string;
@@ -574,10 +587,6 @@ export interface CreateNonPotableWaterLicenseRequest {
   nationalIdOrUnifiedNumber: string;
   region: string;
   city: string;
-
-  // production info
-  landArea: number;
-  facilityArea: number;
 
   // files
   nationalIdFile?: File;
@@ -596,6 +605,6 @@ interface Plant {
   name: string;
   latitude: string;
   longitude: string;
-  // treatmentMethod: string;
-  // capacity: number;
+  landArea: number;
+  plantArea: number;
 }

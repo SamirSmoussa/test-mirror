@@ -106,7 +106,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   
   headerContent: ILocalizedItem = {
     en: 'This service allows applicants to request a license for non-networked water services using tankers, including potable water, non-potable water, treated water, and wastewater collection.',
-    ar: 'تتيح هذه الخدمة لمقدمي الطلبات طلب ترخيص لخدمات المياه اللاشبكية باستخدام الصهاريج، بما في ذلك المياه الصالحة للشرب، والمياه غير الصالحة للشرب، والمياه المعالجة، وتجميع مياه الصرف.',
+    ar: 'تتيح هذه الخدمة لمقدمي الطلب طلب ترخيص لخدمات المياه اللاشبكية باستخدام الصهاريج، بما في ذلك المياه الصالحة للشرب، والمياه غير الصالحة للشرب، والمياه المعالجة، وتجميع مياه الصرف.',
   };
 
   previousRoutes: IPreviousRoutes[] = [
@@ -531,7 +531,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
     console.log('model data', requestModel);
 
-    this.licenseService.createExternalLicenseRequest(requestModel).subscribe({
+    this.licenseService.createNonNetworkWaterLicenseRequest(requestModel).subscribe({
       next: (response: any) => {
         this.isSubmitting = false;
         this.showLoadingLogo = false;
@@ -780,6 +780,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
 export interface CreateNonNetworkWaterLicenseRequest {
   id?: number;
+  // requesterType: string;
+
   // activity info
   licenseActivityId: string;
   licenseActivityNameAr: string;

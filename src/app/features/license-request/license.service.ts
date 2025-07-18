@@ -13,15 +13,14 @@ export class LicenseService {
   baseUrl = environment.apiUrl;
   constructor(private http: HttpClient) {}
 
-  createExternalLicenseRequest(requestModel: CreateNonNetworkWaterLicenseRequest): Observable<CreateNonNetworkWaterLicenseRequest> {
+  createNonNetworkWaterLicenseRequest(requestModel: CreateNonNetworkWaterLicenseRequest): Observable<CreateNonNetworkWaterLicenseRequest> {
     const formData = this.createFormData(requestModel);
-    return this.http.post<CreateNonNetworkWaterLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
+    return this.http.post<CreateNonNetworkWaterLicenseRequest>(this.baseUrl + '/api/NonNetworkWaterLicenseRequest', formData);
   }
 
-  // todo
   createNonPotableWaterLicenseRequest(requestModel: CreateNonPotableWaterLicenseRequest): Observable<CreateNonPotableWaterLicenseRequest> {
     const formData = this.createFormData(requestModel);
-    return this.http.post<CreateNonPotableWaterLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
+    return this.http.post<CreateNonPotableWaterLicenseRequest>(this.baseUrl + '/api/NonPotableWaterLicenseRequest', formData);
   }
 
   private createFormData(request: CreateNonNetworkWaterLicenseRequest | CreateNonPotableWaterLicenseRequest): FormData {

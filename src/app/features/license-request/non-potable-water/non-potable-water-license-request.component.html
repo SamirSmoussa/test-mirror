@@ -9,11 +9,11 @@
     <form [formGroup]="form" class="my-6">
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
-        <!-- Water Source Type -->
-        <!-- <app-dropdown-input formControlName="waterSourceType" [label]="en == 'en' ? 'Water Source Type' : 'نوع مصدر المياه'"
-          [options]="en == 'ar' ? waterSources : waterSourcesEn"
-          [placeholder]="en == 'en' ? 'Select water source type' : 'اختر نوع مصدر المياه'" [isRequired]="true">
-        </app-dropdown-input> -->
+        <!-- License Type -->
+        <app-dropdown-input formControlName="activityType" [label]="en == 'en' ? 'Activity Type' : 'نوع النشاط'"
+          [options]="en == 'ar' ? activityTypes : activityTypesEn"
+          [placeholder]="en == 'en' ? 'Activity Type' : 'اختر نوع النشاط'" [isRequired]="true">
+        </app-dropdown-input>
 
         <!-- Applicant Type -->
         <div class="mb-4">
@@ -125,26 +125,6 @@
         </app-text-input-modern-temp>
       </div>
 
-      <!-- Production Information Section -->
-      <h3 class="my-4 text-lg font-bold"> {{ en == 'en' ? 'Production Information' : 'معلومات الإنتاج' }} </h3>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-text-input-modern-temp [formControl]="$any(form.get('landArea'))" [type]="'numeric'"
-          [minValue]="1" [maxValue]="1000000000" 
-          [label]="en == 'en' ? 'Land Area (m²)' : 'مساحة الأرض (م²)'"
-          [placeholder]="en == 'en' ? 'Enter land area' : 'أدخل مساحة الأرض'"
-          [tooltip]="en == 'en' ? 'Must be a positive number representing the total land area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل إجمالي مساحة الأرض بالمتر المربع.'"
-          [isRequired]="true">
-        </app-text-input-modern-temp>
-
-        <app-text-input-modern-temp [formControl]="$any(form.get('facilityArea'))" [type]="'numeric'"
-          [minValue]="1" [maxValue]="1000000000" 
-          [label]="en == 'en' ? 'Facility/Plant Area (m²)' : 'مساحة المحطة أو الشيب (م²)'"
-          [placeholder]="en == 'en' ? 'Enter facility area' : 'أدخل مساحة المحطة'"
-          [tooltip]="en == 'en' ? 'Must be a positive number representing the facility area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل مساحة المحطة بالمتر المربع.'"
-          [isRequired]="true">
-        </app-text-input-modern-temp>
-      </div>
-
       <!-- Plant Information Section -->
       <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
       <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6>
@@ -176,6 +156,22 @@
             <app-text-input-modern-temp [formControl]="$any(plant.get('name'))" [label]="en == 'en' ? 'Name' : 'الاسم'"
               [minLength]="3" [maxLength]="150" [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
               [patternKey]="patternKeys.TEXT" [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(plant.get('landArea'))" [type]="'numeric'"
+              [minValue]="1" [maxValue]="1000000000" 
+              [label]="en == 'en' ? 'Land Area (m²)' : 'مساحة الأرض (م²)'"
+              [placeholder]="en == 'en' ? 'Enter land area' : 'أدخل مساحة الأرض'"
+              [tooltip]="en == 'en' ? 'Must be a positive number representing the total land area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل إجمالي مساحة الأرض بالمتر المربع.'"
+              [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <app-text-input-modern-temp [formControl]="$any(plant.get('plantArea'))" [type]="'numeric'"
+              [minValue]="1" [maxValue]="1000000000" 
+              [label]="en == 'en' ? 'Plant Area (m²)' : 'مساحة المحطة أو الشيب (م²)'"
+              [placeholder]="en == 'en' ? 'Enter plant area' : 'أدخل مساحة المحطة'"
+              [tooltip]="en == 'en' ? 'Must be a positive number representing the plant area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل مساحة المحطة بالمتر المربع.'"
+              [isRequired]="true">
             </app-text-input-modern-temp>
 
             <!-- Coordinates and Map Button -->
@@ -270,7 +266,7 @@
 
         <!-- Water Source License -->
         <app-file-dropzone [control]="$any(form.get('waterSourceLicense'))"
-          [label]="en == 'en' ? 'Water Source License (If any)' : 'رخصة المصدر المائي (إن وجدت)'"
+          [label]="en == 'en' ? 'Water Source License (If any)' : 'رخصة المصدر المائي (إن وُجد)'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
           [isRequired]="false">
         </app-file-dropzone>
