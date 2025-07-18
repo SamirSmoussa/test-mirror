@@ -220,6 +220,7 @@ export const routes: Routes = [
         './features/static-pages/components/dga-vision/dga-vision.component'
       ).then((m) => m.DgaVisionComponent),
   },
+
   {
     path: 'related-sectors/:slug',
     loadComponent: () =>
@@ -394,6 +395,16 @@ export const routes: Routes = [
       ).then((m) => m.DgaPilotPlantComponent),
   },
 
+  { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
+
+  // {
+  //   path: 'wtiira/wtiira-partnership',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/WTIIRA/components/wtiira-partnership/wtiira-partnership.component'
+  //     ).then((m) => m.WtiiraPartnershipComponent),
+  // },
+
   // Licensed
   {
     path: 'licensed-entities',
@@ -513,6 +524,8 @@ export const routes: Routes = [
   {
     path: 'escalate-complaints-request',
     redirectTo: '/services/escalate-complaints-request',
+    pathMatch: 'full',
+
   },
   {
     path: 'request-visit',
@@ -523,7 +536,9 @@ export const routes: Routes = [
   },
   {
     path: 'request-open-data',
-    redirectTo: 'open-data-request'
+    redirectTo: 'open-data-request',
+    pathMatch: 'full',
+
   },
 
   // الاستعلام عن معاملة
@@ -552,6 +567,8 @@ export const routes: Routes = [
   {
     path: 'request-saudi-water-quality-index',
     redirectTo: '/services/request-service/request-saudi-water-quality-index',
+    pathMatch: 'full',
+
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index',
@@ -610,6 +627,8 @@ export const routes: Routes = [
   {
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
+    pathMatch: 'full',
+
   },
   {
     path: 'services/request-service/request-coop-training-program',
@@ -626,7 +645,9 @@ export const routes: Routes = [
       ).then((m) => m.DgaCoopTrainingFormComponent
       )
   },
-  { path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program' },
+  {
+    path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program', pathMatch: 'full',
+  },
   { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
   { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
 
@@ -634,6 +655,8 @@ export const routes: Routes = [
   {
     path: 'request-non-networked-water-license',
     redirectTo: 'services/request-non-networked-water-license',
+    pathMatch: 'full',
+
   },
   {
     path: 'request-service/request-non-networked-water-license',
@@ -704,6 +727,13 @@ export const routes: Routes = [
       import(
         './features/static-pages/components/water-academy/water-academy.component'
       ).then((m) => m.WaterAcademyComponent),
+  },
+  {
+    path: 'consumption-tariff',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/consumption-tariff/consumption-tariff.component'
+      ).then((m) => m.ConsumptionTariffComponent),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },

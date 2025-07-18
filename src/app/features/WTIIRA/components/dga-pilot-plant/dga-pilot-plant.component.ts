@@ -19,11 +19,11 @@ export class DgaPilotPlantComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
     {
       title: {
-        en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
+        en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)', ar: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة '
       },
       link: { path: '/wtiira' }
 
@@ -46,7 +46,7 @@ export class DgaPilotPlantComponent {
     },
     {
       en: 'Advanced technology units',
-      ar: 'وحدات التكنولوجيا المتقدمة',
+      ar: 'وحدات التقنية المتقدمة',
       isActive: false
     },
 
@@ -61,32 +61,37 @@ export class DgaPilotPlantComponent {
           titleAr: 'وحدة المعالجة المسبقة لمرشح الوسائط المزدوجة (DMF)',
           titleEn: 'Dual Media Filter (DMF) Pretreatment Unit',
           infoAr: 'سنة التشغيل 2023 - السعة 100 م³/ساعة',
-          infoEn: 'Year of Operation 2023 - Capacity 100 m³/hour',
+          infoEn: 'In Operation Since: 2023 - Capacity: 100 m³/hou',
           descAr: `
       <p>
-      الغرض الرئيسي من مرشحات الوسائط المزدوجة (DMFs) هو تقليل مستوى SDI (مؤشر كثافة الطمي) قبل أن يتجه ماء البحر نحو وحدة التناضح العكسي (RO). تحتوي مياه البحر عادةً على إجمالي المواد الصلبة العالقة (TSS) التي يمكن أن تؤثر سلبًا على عملية التناضح العكسي. تشمل المواد الصلبة العالقة جزيئات صغيرة، مثل الطمي والطين والحصى والمواد العضوية والطحالب والكائنات الحية الدقيقة الأخرى. من خلال إزالة المواد الصلبة العالقة، يمكننا تقليل انخفاض الضغط العالي وضمان فعالية معدات الترشيح في مجرى النهر مثل المرشحات الدقيقة وأغشية التناضح العكسي.
+      الغرض الرئيس من مرشحات الوسائط المزدوجة (DMFs) هو تقليل مستوى SDI (مؤشر الكثافة الطمي) قبل أن يتجه ماء البحر نحو وحدة التناضح العكسي (RO). تحتوي مياه البحر عادةً على إجمالي المواد الصلبة العالقة (TSS) التي يمكن أن تؤثر سلبًا على عملية التناضح العكسي. تشمل المواد الصلبة العالقة جزيئات صغيرة، مثل: الطمي، الطين، الحصى، المواد العضوية، الطحالب، والكائنات الحية الدقيقة الأخرى​. من خلال إزالة المواد الصلبة العالقة، يمكننا تقليل انخفاض الضغط العالي، وضمان فعالية معدات الترشيح في مجرى النهر، مثل: المرشحات الدقيقة، وأغشية التناضح​ العكسي.
       </p>
       `,
           descEn: `
       <p>
-      The main purpose of Dual Media Filters (DMFs) is to reduce the SDI (Silt Density Index) level before seawater proceeds to the Reverse Osmosis (RO) unit. Seawater typically contains Total Suspended Solids (TSS) that can negatively impact the reverse osmosis process. Suspended solids include small particles such as silt, clay, gravel, organic matter, algae, and other microorganisms. By removing suspended solids, we can reduce high-pressure drops and ensure the effectiveness of filtration equipment such as microfilters and reverse osmosis membranes.
+      The Dual Media Filter (DMF) is designed to lower the Silt Density Index (SDI) of seawater before it enters the Reverse Osmosis (RO) system. Seawater often contains
+Total Suspended Solids (TSS) such as silt, clay, sand, organic materials, algae, and microorganisms that can interfere with the RO process. By removing these
+suspended particles, the DMF helps prevent pressure drops and protects downstream filtration components like microfilters and RO membranes, improving overall
+system performance.​
       </p>
       `,
           img: '../../assets/images/related-sectors/5.png',
         },
         {
           titleAr: 'وحدة غشاء التناضح العكسي 1',
-          titleEn: 'Reverse osmosis membrane unit 1',
+          titleEn: 'Reverse Osmosis (RO) Membrane Unit 1​',
           infoAr: 'سنة التشغيل 2011 - السعة 10 م3/ساعة',
-          infoEn: 'Year of Operation: 2011 - Capacity: 10 m³/hour',
+          infoEn: 'In Operation Since: 2011 - Capacity: 10 m³/hour​​',
           descAr: `
       <p>
-     ترمز (RO) تعني التناضح العكسي، وهو ما يعني الترشيح العكسي ضد الضغط الأسموزي. يعمل غشاء التناضح العكسي كغربال جزيئي لإزالة ما يصل إلى 99.5% من المواد الصلبة والميكروبات والجزيئات الصغيرة والمركبات العضوية ذات الأوزان الجزيئية التي تزيد عن 300 ميكرون أو الجسيمات التي يزيد حجمها عن 0.001 ميكرون. ويستخدم غشاء شبه نافذ لفصل جزيئات الماء عن المواد العالقة والمذابة الأخرى عن طريق تطبيق الضغط للتغلب على الضغط الأسموزي.
+     يُرمز (RO) للتناضح العكسي،  وهو يعني الترشيح العكسي ضد الضغط الأسموزي. يعمل غشاء التناضح العكسي كغربال جزيئي لإزالة ما يصل إلى 99.5% من المواد الصلبة، والميكروبات، والجزيئات الصغيرة، والمركبات​ العضوية ذات الأوزان الجزيئية التي تزيد عن 300 ميكرون، أو الجسيمات التي يزيد حجمها عن 0.001 ميكرون. ويستخدم غشاء شبه نافذ لفصل جزيئات الماء عن المواد االعالقة، والمذابة​ الأخرى عن طريق تطبيق الضغط؛ للتغلب​ على الضغط الأسموزي.
       </p>
       `,
           descEn: `
       <p>
-      RO stands for Reverse Osmosis, which means reverse filtration against osmotic pressure. A reverse osmosis membrane acts as a molecular sieve, removing up to 99.5% of solids, microbes, small particles, and organic compounds with molecular weights greater than 300 microns or particles larger than 0.001 microns. A semipermeable membrane is used to separate water molecules from suspended and dissolved materials by applying pressure to overcome osmotic pressure.
+      RO stands for Reverse Osmosis, which means reverse filtration against osmotic pressure. A reverse osmosis membrane acts as a molecular sieve, removing up to
+99.5% of dissolved solids, bacteria, and organic compounds with molecular weights above 300 or particles larger than 0.001 microns. This process ensures the
+removal of even the tiniest impurities, delivering high-purity water.​
       </p>
       `,
           img: '../../assets/images/related-sectors/5.png',
@@ -245,7 +250,7 @@ export class DgaPilotPlantComponent {
 
 
   title: ILocalizedItem = {
-    en: 'Pilot Plant | Water Technology Innovation and Research Institute',
+    en: 'Pilot Plant',
     ar: 'مختبرات ومحطة معهد ابتكار تقنيات المياه والأبحاث',
   };
 

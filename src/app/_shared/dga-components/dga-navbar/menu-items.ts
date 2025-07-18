@@ -117,14 +117,18 @@ export const menuItems: MenuItem[] = [
           {
             title: 'تحلية المياه',
             titleEn: 'Water Desalination',
-            url: 'https://www.swcc.gov.sa/ar',
-            external: true,
+            url: 'related-sectors/swcc',
           },
           {
             title: 'الجهات المرخصة',
             titleEn: 'Licensed Entities',
             url: '/licensed-entities',
             external: false,
+          },
+          {
+            title: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة',
+            titleEn: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)',
+            url: '/wtiira',
           },
         ],
       },
@@ -154,9 +158,9 @@ export const menuItems: MenuItem[] = [
             url: '/reports',
           },
           {
-            title: 'ابتكار تقنيات المياه والأبحاث',
-            titleEn: 'Water Technology Innovation and Research',
-            url: '/wtiira',
+            titleEn: 'Consumption Tariff',
+            title: 'تعريفة الاستهلاك',
+            url: '/consumption-tariff',
           },
         ],
       },
@@ -192,25 +196,13 @@ export const menuItems: MenuItem[] = [
             title: 'طلب مشاركة البيانات',
             titleEn: 'Request for Data Sharing',
             url: '/open-data-request'
-          }
-
-        ],
-      }, {
-        title: 'حرية المعلومات',
-        titleEn: 'Freedom of Information',
-        hasTitle: true,
-        url: '',
-        children: [
-          {
-            title: 'لمحة عن حرية المعلومات',
-            titleEn: 'Overview of Freedom of Information',
-            url: '/freedom-of-information-overview'
           },
           {
             title: 'طلب بيانات عامة',
             titleEn: 'Public Data Request',
             url: '/public-data-request'
           }
+
         ],
       }
 

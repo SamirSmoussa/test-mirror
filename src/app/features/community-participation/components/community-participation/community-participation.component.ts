@@ -12,6 +12,7 @@ import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service
 
 interface Channel {
   title: ILocalizedItem;
+  desc: ILocalizedItem;
   link: string;
   icon: string;
   inside: boolean;
@@ -101,8 +102,47 @@ export class CommunityParticipationComponent {
     // },
     {
       title: {
+        en: '',
+        ar: 'منصة استطلاع'
+      },
+      desc: {
+        en: 'Share in Saudi Water Authority Water and Waste Water Projects and Suggestions from the Platform.',
+        ar: 'شارك في استطلاعات الهيئة السعودية للمياه وإبداء الرأي حول مشاريعها ومبادراتها من خلال المنصة.'
+      },
+      link: 'https://istitlaa.ncc.gov.sa/ar/Civil/SWA/Pages/default.aspx',
+      icon: '../../../../../assets/images/dga-icons/chart-histogram.svg', // 💬 تواصل
+      inside: false,
+      btnName: {
+        en: 'Share Your Feedback',
+        ar: 'شارك رأيك'
+      }
+    },
+
+    {
+      title: {
+        en: 'E-Participation',
+        ar: 'منصة تفاعل'
+      },
+      desc: {
+        en: 'Submit your feedback and suggestions directly to Saudi Water Authority for Water services through the E-Participation platform.',
+        ar: 'قدّم ملاحظاتك واقتراحاتك على خدمات الهيئة السعودية للمياه مباشرة عبر منصة تفاعل.'
+      },
+      link: 'https://my.gov.sa/ar/agencies/17348',
+      icon: '../../../../../assets/images/dga-icons/license-third-party.svg',
+      inside: false,
+      btnName: {
+        en: 'Share Your Feedback',
+        ar: 'شارك رأيك'
+      }
+    },
+    {
+      title: {
         en: 'Channels of Communication',
         ar: 'قنوات التواصل'
+      },
+      desc: {
+        en: 'Contact us directly through the official channels to submit proposals or inquiries about Saudi Water Authority for Water services.',
+        ar: 'تواصل معنا مباشرة عبر القنوات الرسمية لتقديم المقترحات أو الاستفسارات حول خدمات الهيئة السعودية للمياه.'
       },
       link: '/communication-channels',
       icon: '../../../../../assets/images/dga-icons/customer-support.svg', // 💬 تواصل
@@ -112,32 +152,23 @@ export class CommunityParticipationComponent {
         ar: 'تواصل معنا'
       }
     },
-    {
-      title: {
-        en: 'Public Consultations',
-        ar: 'مرئيات العموم'
-      },
-      link: 'https://eparticipation.my.gov.sa/e-consultations',
-      icon: '../../../../../assets/images/dga-icons/license-third-party.svg',
-      inside: false,
-      btnName: {
-        en: 'Visit',
-        ar: 'زيارة'
-      }
-    },
-    {
-      title: {
-        en: 'Visitor Satisfaction Feedback',
-        ar: 'التغذية الراجعة لرضى الزوار'
-      },
-      link: '/visitor-satisfaction-feedback',
-      icon: '../../../../../assets/images/dga-icons/user-group (1).svg',
-      inside: true,
-      btnName: {
-        en: 'View',
-        ar: 'عرض'
-      }
-    },
+    // {
+    //   title: {
+    //     en: 'Visitor Satisfaction Feedback',
+    //     ar: 'التغذية الراجعة لرضى الزوار'
+    //   },
+    //   desc: {
+    //     en: 'Review visitor feedback and previous responses about how well the pages are matched, to support content and services provided.',
+    //     ar: 'راجع نتائج تقييمات الزوار وإجاباتهم السابقة حول مدى ملائمة الصفحات، لدعم تحسين المحتوى والخدمات المقدمة.'
+    //   },
+    //   link: '/visitor-satisfaction-feedback',
+    //   icon: '../../../../../assets/images/dga-icons/user-group (1).svg',
+    //   inside: true,
+    //   btnName: {
+    //     en: 'View Results',
+    //     ar: 'عرض النتائج'
+    //   }
+    // },
   ];
 
 

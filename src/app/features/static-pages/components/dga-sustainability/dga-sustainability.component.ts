@@ -7,13 +7,14 @@ import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service
 import { RouterModule } from '@angular/router';
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 
 @Component({
   selector: 'app-dga-sustainability',
   templateUrl: './dga-sustainability.component.html',
   styleUrls: ['./dga-sustainability.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, ContentComponent, DgaButtonComponent]
 })
 export class DgaSustainabilityComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -58,7 +59,7 @@ export class DgaSustainabilityComponent implements OnInit {
   };
   transparencyArticle: ILocalizedItem = {
     en: 'We strive to ensure the application of transparency that frames our corporate governance, and we are committed to spreading the culture of disclosure, through the annual sustainability reports that we issue; to provide stakeholders with insights and ideas about our journey in enhancing sustainability practices, to reflect our efforts in managing our sustainable operations. Our concept of managing our operations is also constantly evolving, and this is reflected in our adoption of the best international standards in the field of environment, social responsibility, and governance (ESG) with transparency; to continue improving performance.',
-    ar: 'نعمـل جاهديـن مـن أجل ضمان تطبيق الشـفافية التي تؤطر حوكمتنـا المؤسسية، ونلتزم بنشـر ثقافة الإفصاح، من خلال تقارير الاستدامة السنوية التي نصدرها؛ لتزويد أصحاب المصلحة بالرؤى، والأفكار حول رحلتنا في تعزيز ممارسات الاستدامة؛ لنعكس جهودنا في إدارة العمليات ذات الطابع المستدام، كما أن مفهومنا لإدارة العمليات يتطور باستمرار، من خلال تبنّي​ أفضل المعايير العالمية في مجال البيئة، والمسؤولية الاجتماعية، والحوكمة (ESG) بشفافية؛ لمواصلة تحسين الأداء.',
+    ar: 'نعمـل جاهديـن مـن أجل ضمان تطبيق الشـفافية التي تؤطر حوكمتنـا المؤسسية، ونلتزم بنشـر ثقافة الإفصاح، من خلال تقارير الاستدامة السنوية التي نصدرها؛ لتزويد أصحاب المصلحة بالرؤى، والأفكار حول رحلتنا في تعزيز ممارسات الاستدامة؛ لنعكس جهودنا في إدارة العمليات ذات الطابع المستدام، كما إن​ مفهومنا لإدارة العمليات يتطور باستمرار، من خلال تبنّي​ أفضل المعايير العالمية في مجال البيئة، والمسؤولية الاجتماعية، والحوكمة (ESG) بشفافية؛ لمواصلة تحسين الأداء.',
   };
 
   // section 3 data
@@ -67,8 +68,8 @@ export class DgaSustainabilityComponent implements OnInit {
     ar: ' الاستدامة في الهيئة',
   };
   authoritySustainabilityArticle: ILocalizedItem = {
-    en: 'As sustainability is one of our core values, we are proceeding based on an ambitious roadmap that meets the aspirations and leadership of the Authority globally; according to a sustainable strategy and approach, based on the main foundations of the Authority’s strategy, the Kingdom of Saudi Arabia’s Vision 2030, and the United Nations Sustainable Development Goals (SDGs). We also realize our leading position in the water sector; therefore, we support the innovation of many advanced technologies in the water sector, and the development of operational processes; to achieve a balance between preserving the environment and meeting the growing needs for water. We have our significant contributions to increasing local content, adopting renewable energy, and working ambitiously to address climate change. We work to improve the efficiency of resource use, reduce their environmental impact, and encourage sustainable practices among stakeholders and the local community.',
-    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق إستراتيجية ونهج مستدامين، يرتكزان على أسس رئيسة، هي: إستراتيجية​ الهيئة، ورؤية السعودية 2030م، وأهداف الأمم المتحدة للتنمية المستدامة (SDG’s)، كما أننا ندرك موقعنا الريادي في قطاع المياه؛ لذلك ندعم ابتكار العديد من التقنيات المتقدمة في قطاع المياه، وتطوير العمليات التشغيلية؛ لنحقق التوازن بين الحفاظ على البيئة، وتلبية الاحتياجات المتزايدة للمياه. ولدينا إسهامات كبيرة​ في زيادة المحتوى المحلي، وتبني الطاقة المتجددة، والعمل بطموح من أجل التصدي للتغير المناخي، ونعمل على تحسين كفاءة استخدام الموارد، وتقليل تأثيرها البيئي، وتشجيع الممارسات المستدامة لدى أصحاب المصلحة، والمجتمع المحلي.',
+    en: 'As sustainability is one of our core values, we are proceeding based on an ambitious roadmap that meets the aspirations and leadership of the Authority globally; according to a sustainable strategy and approach, based on the main foundations of the Authority’s strategy, the Kingdom of Saudi Arabia’s Vision 2030, and the United Nations Sustainable Development Goals (SDG`s). We also realize our leading position in the water sector; therefore, we support the innovation of many advanced technologies in the water sector, and the development of operational processes; to achieve a balance between preserving the environment and meeting the growing needs for water. We have our significant contributions to increasing local content, adopting renewable energy, and working ambitiously to address climate change. We work to improve the efficiency of resource use, reduce their environmental impact, and encourage sustainable practices among stakeholders and the local community.',
+    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق إستراتيجية ونهج مستدامين، يرتكزان على أسس رئيسة، هي: إستراتيجية​ الهيئة، ورؤية السعودية 2030م، وأهداف الأمم المتحدة للتنمية المستدامة (SDG`s)، كما إننا​ ندرك موقعنا الريادي في قطاع المياه؛ لذلك ندعم ابتكار العديد من التقنيات المتقدمة في قطاع المياه، وتطوير العمليات التشغيلية؛ لنحقق التوازن بين الحفاظ على البيئة، وتلبية الاحتياجات المتزايدة للمياه. ولدينا إسهامات كبيرة​ في زيادة المحتوى المحلي، وتبني الطاقة المتجددة، والعمل بطموح من أجل التصدي للتغير المناخي، ونعمل على تحسين كفاءة استخدام الموارد، وتقليل تأثيرها البيئي، وتشجيع الممارسات المستدامة لدى أصحاب المصلحة، والمجتمع المحلي.',
   };
   communicationChannels: ILocalizedItem = {
     en: 'Communication channels',
@@ -95,7 +96,7 @@ export class DgaSustainabilityComponent implements OnInit {
         { en: 'Environmental Compliance.', ar: ' الالتزام البيئي.' },
         { en: 'Circular Economy.', ar: ' الاقتصاد الدائري.' },
         { en: 'Water Resources Management.', ar: ' إدارة الموارد المائية.' },
-        { en: 'Water Quality & Safety.', ar: ' جودة المياه، وسلامتها. ​' },
+        { en: 'Water Quality & Facilities Safety.', ar: 'جودة المياه وسلامة إمداداتها​' },
         { en: 'Water Pollution Control & Wastewater Treatment.', ar: 'إدارة التلوث، ومعالجة المياه. ​' },
       ],
       img: '/assets/images/sustainability/card1.webp',
@@ -103,24 +104,24 @@ export class DgaSustainabilityComponent implements OnInit {
     {
       title: { en: 'Social', ar: 'المجتمــع' },
       list: [
-        { en: 'Beneficiary Interests.', ar: ' مصالح المستفيدين.' },
+        { en: 'Beneficiary Interests.', ar: 'خدمات المستفيدين.' },
         { en: 'Occupational Health & Safety.', ar: ' السلامة، والصحة المهنية. ​' },
         { en: 'Equitable Access to Clean Water & Sanitation.', ar: ' الإمداد العادل للمياه النظيفة، والصرف الصحي. ​' },
         { en: 'Public Awareness and Capacity Building.', ar: ' التوعية، وبناء القدرات. ​' },
         { en: 'Social Inclusion and Workforce Empowerment.', ar: ' المساهمة المجتمعية، وتمكين القوى العاملة. ​' },
         { en: 'Stakeholder Engagement.', ar: ' إشراك أصحاب المصلحة.' },
       ],
-      img: '/assets/images/sustainability/المجتمع.jpg',
+      img: '/assets/images/sustainability/شفافية.jpg',
     },
     {
       title: { en: 'Governance', ar: 'الحوكمـــة' },
       list: [
-        { en: 'Innovation, Research and Development.', ar: ' البحث والابتكار والتطوير.' },
         { en: 'Governance & Risk Management.', ar: ' الحوكمة المؤسسية، وإدارة المخاطر. ​' },
         { en: 'Policy Development and Regulatory Compliance.', ar: ' تطوير السياسات، والامتثال التنظيمي. ​' },
-        { en: 'Public-Private Partnerships.', ar: ' الشراكات بين القطاعين(العام، والخاص).' },
-        { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
         { en: 'Transparency and Reporting.', ar: ' الشفافية، والإفصاح. ​' },
+        { en: 'Innovation, Research and Development.', ar: ' البحث والابتكار والتطوير.' },
+        { en: 'Public-Private Partnerships.', ar: 'مشاركة القطاع العام والخاص.' },
+        { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
 
       ],
       img: '/assets/images/sustainability/card3.JPG',

@@ -51,7 +51,7 @@ export class DgaWatiiraLayoutComponent {
       img: '../../assets/images/dga-icons/idea.svg'
     },
     {
-      ar: 'مختبرات ابتكار تقنيات المياه والأبحاث',
+      ar: 'المختبرات المركزية​',
       en: 'Laboratories of the Water Technology Innovation and Research Institute',
       route: '../laborateis-watiira',
       img: '../../assets/images/dga-icons/test-tube-01.svg'
@@ -62,6 +62,12 @@ export class DgaWatiiraLayoutComponent {
       route: '../pilot-plant',
       img: '../../assets/images/dga-icons/physics.svg'
     },
+    // {
+    //   ar: 'الشراكات​',
+    //   en: 'Partnerships​',
+    //   route: '../wtiira-partnership',
+    //   img: '../../assets/images/dga-icons/agreement-01.svg'
+    // },
 
 
   ]
@@ -71,11 +77,11 @@ export class DgaWatiiraLayoutComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
 
   ];
-  pageName: ILocalizedItem = { en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث' };
+  pageName: ILocalizedItem = { en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)', ar: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة ' };
 
   ngOnInit() {
     this.metaService.setMetaTags(

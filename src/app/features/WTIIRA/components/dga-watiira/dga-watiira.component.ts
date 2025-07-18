@@ -33,17 +33,17 @@ export class DgaWatiiraComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
     {
       title: {
-        en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
+        en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)', ar: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة '
       },
       link: { path: '/wtiira' },
     },
 
   ];
-  pageName: ILocalizedItem = { en: 'About Institute ', ar: 'نبذة عن المعهد والتأسيس' };
+  pageName: ILocalizedItem = { en: 'About Institute ', ar: 'نبذة عن المعهد ' };
 
   Establishment = [
     {
@@ -126,60 +126,112 @@ export class DgaWatiiraComponent {
 
   ];
 
+  Strategic_Objectives: any[] = [
+    {
+      img: '../../assets/images/dga-icons/file-search.svg',
+      title: { en: 'Develop a comprehensive strategy for sustainable water management​', ar: 'إنشاء استراتيجية شاملة لإدارة المياه المستدامة​' },
+    },
+
+    {
+      img: '../../assets/images/dga-icons/agreement-01.svg',
+      title: { en: 'Strengthen the open innovation ecosystem to enhance research collaboration​​', ar: 'تعزيز منظومة الابتكار المفتوح لتعزيز التعاون البحثي​' },
+    },
+
+    {
+      img: '../../assets/images/dga-icons/nano-technology.svg',
+      title: { en: '​Develop and implement a self-sustaining business model for research initiatives​', ar: 'تطوير وتنفيذ نموذج أعمال ذاتي الاستدامة للمبادرات البحثية​' },
+    },
+
+  ];
+
 
   numbers = [
     {
-      ar: 'مشاريع البحوث التطبيقية',
-      en: ' Applied Research Projects',
-      value: 220,
+      ar: 'مشاريع تطبيقية​',
+      en: 'Applied Projects​',
+      value: 228,
       img: '../../assets/images/dga-icons/file-search.svg'
 
     },
     {
-      ar: 'براءات الاختراع الممنوحة والمودعة',
-      en: 'IP Granted and Filed',
-      value: 46,
+      ar: 'براءة اختراع',
+      en: 'Patents',
+      value: 74,
       img: '../../assets/images/dga-icons/certificate-01.svg'
 
     },
+
     {
-      ar: 'عروض المؤتمرات',
-      en: 'Presentations',
-      value: 325,
-      img: '../../assets/images/dga-icons/co-present.svg'
-    },
-    {
-      ar: 'أوراق علمية منشورة',
-      en: 'Publiched scientific papers',
-      value: 199,
+      ar: 'ورقة علمية​',
+      en: 'Published Scientific Papers',
+      value: 339,
       img: '../../assets/images/dga-icons/labs.svg'
     },
     {
-      ar: 'مشاريع التقييم',
-      en: 'Evaluation Projects',
-      value: 122,
+      ar: ' مشروع مقيم​',
+      en: 'Evaluated Projects​',
+      value: "122+",
       img: '../../assets/images/dga-icons/check-list.svg'
     },
+
     {
-      ar: 'استكشاف الأخطاء وإصلاحها وتحليل المشاريع',
-      en: 'troubleshooting and fixing projects',
+      ar: 'اتفاقية تعاون​',
+      en: 'Cooperation Agreements​',
+      value: "28+",
+      img: '../../assets/images/dga-icons/agreement-01.svg'
+    },
+    {
+      ar: 'مشاريع اصلاح الخلل​',
+      en: 'Fault Resolution Projects',
       value: 419,
       img: '../../assets/images/dga-icons/chart-line-data-02.svg'
     },
     {
-      ar: 'اتفاقية البحوث المحلية والعالمية',
-      en: 'domestic and global research agreement',
-      value: 220,
-      img: '../../assets/images/dga-icons/agreement-01.svg'
+      ar: 'عروض المؤتمرات',
+      en: 'Conference Presentations​',
+      value: 325,
+      img: '../../assets/images/dga-icons/co-present.svg'
     },
 
   ]
 
+
+  values = [
+    {
+      en: 'Accuracy',
+      ar: 'الدقة',
+      icon: '../../assets/images/dga-icons/list-setting.svg'
+    },
+    {
+      en: 'Trust',
+      ar: 'الثقة',
+      icon: '../../assets/images/dga-icons/hand-prayer.svg'
+
+    },
+    {
+      en: 'Honesty',
+      ar: 'الصدق',
+      icon: '../../assets/images/dga-icons/user-shield-01.svg'
+
+    },
+    {
+      en: 'Commitment',
+      ar: 'الالتزام',
+      icon: '../../assets/images/dga-icons/security-validation.svg'
+
+    },
+    {
+      en: 'Responsibility',
+      ar: 'المسؤولية',
+      icon: '../../assets/images/dga-icons/user-group.svg'
+
+    },
+  ];
   clickCount: number = 0;
 
   title: ILocalizedItem = {
-    en: 'About | Water Water Technologies Innovation Institute and Research Advancements (WTIIRA)​',
-    ar: 'حول | معهد ابتكار تقنيات المياه والأبحاث',
+    en: 'About WTIIRA',
+    ar: ' عن معهد ابتكار تقنيات المياه والأبحاث',
   };
   description: ILocalizedItem = {
     en: 'About Water Water Technologies Innovation Institute and Research Advancements (WTIIRA)​',

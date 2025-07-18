@@ -23,167 +23,116 @@
     </div>
   </div>
 
-  <!-- content  -->
-  <div *ngIf="currentSector" class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible ">
-    <div class="w-full xl:w-1/2 flex flex-col justify-between">
-      <div class="flex flex-col">
-        <!-- <div class="flex items-center gap-2 sm:gap-[8px] mb-4 sm:mb-6">
-            <h1 class="dga-text-20 text-[var(--dga-green-text-color)] font-bold">
-              {{
-              en === "ar"
-              ? currentSector.type.titleAr
-              : currentSector.type.title
-              }}
-            </h1>
-          </div> -->
 
-        <!-- sub titles -->
-        <p *ngIf="currentSector.slug != 'swpc'" class="text-[var(--dga-green-text-color)] dga-text-30 mb-4">
-          {{ en === "ar" ? currentSector.titleAr : currentSector.title }}
+  <div *ngIf="currentSector  " class="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-12">
+    <!-- Content Section -->
+    <div class="order-2 xl:order-1 space-y-6">
+      <!-- Header Card -->
+      <div class="bg-white">
+        <h1 class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 leading-tight">
+          {{ pagesMap[slugId]?.name[en] }}
+        </h1>
+        <p class="dga-text-title-desc text-gray-600 leading-relaxed">
+          {{ pagesMap[slugId]?.desc[en] }}
         </p>
-        <p *ngIf="currentSector.slug != 'swpc'" class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto">
-          {{
-          en === "ar"
-          ? currentSector.descriptionAr
-          : currentSector.description
-          }}
-        </p>
+      </div>
 
-        <div>
-          <div *ngFor="
-              let i of currentSector.sub_titles?.length
-                ? [].constructor(currentSector.sub_titles?.length)
-                : [];
-              let index = index
-            ">
-            <h1 class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6">
-              {{ en === "ar" ? currentSector.sub_titlesAr?.[index] ?? '' : currentSector.sub_titles?.[index] ?? '' }}
-            </h1>
-            <!-- <p
-              class="text-[#535353] text-base sm:text-lg font-normal font-['IBM Plex Sans Arabic'] leading-normal mb-6 sm:mb-8 flex-grow overflow-auto text-justify">
-              {{ en === "ar" ? currentSector.sub_descriptionsAr?.[index] ?? '' : currentSector.sub_descriptions?.[index]
-              ?? '' }}
-            </p> -->
-            <p class="dga-text-title-desc mb-6 sm:mb-8 flex-grow overflow-auto text-justify"
-              [innerHTML]="en == 'en' ? currentSector.sub_descriptions?.[index] : currentSector.sub_descriptionsAr?.[index]">
-            </p>
-            <!-- <p [innerHTML]="currentSector.sub_descriptions?.[0]"></p> -->
+
+
+      <!-- Dynamic Content -->
+      <div class="bg-white rounded-2xl shadow-lg" *ngIf="pagesMap[slugId]?.content">
+        <div [innerHTML]="pagesMap[slugId]?.content" class="prose prose-sm max-w-none"></div>
+      </div>
+
+      <div class="bg-white" *ngIf="pagesMap[slugId]?.Roles !== undefined">
+        <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+          {{ this.en === 'en' ? 'Roles' : 'الأدوار' }}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+            *ngFor="let role of pagesMap[slugId]?.Roles">
+            <span class="text-gray-700">{{ this.en === 'en' ? role.en : role.ar }}</span>
           </div>
         </div>
-
-
-        <!-- button  -->
-        <div class="" *ngIf="currentSector">
-          <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer">
-            <app-dga-button [color]="
-            'bg-[var(--dga-primary-btn-color)] mb-4 hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
-          " [icon]="
-            language == 'en'
-              ? 'fa-solid fa-arrow-right'
-              : 'fa-solid fa-arrow-left'
-          " [title]="en == 'en' ? 'Explore Our Website' : 'لزيارة الموقع'"></app-dga-button>
-          </a>
+      </div>
+      <!-- Information Grid -->
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Vision Card -->
+        <div class="bg-[var(--dga-green-light-bg-color)] rounded-xl p-4" *ngIf="pagesMap[slugId]?.Vision">
+          <div class="flex items-center mb-3">
+            <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg">
+              {{ this.en === 'en' ? 'Vision' : 'الرؤية' }}
+            </h3>
+          </div>
+          <p class="dga-text-title-desc text-gray-700 leading-relaxed">
+            {{ pagesMap[slugId]?.Vision?.[en] }}
+          </p>
         </div>
 
+        <!-- Mission Card -->
+        <div class="bg-[var(--dga-green-light-bg-color)] rounded-xl p-4" *ngIf="pagesMap[slugId]?.Mission">
+          <div class="flex items-center mb-3">
+            <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg">
+              {{ this.en === 'en' ? 'Mission' : 'الرسالة' }}
+            </h3>
+          </div>
+          <p class="dga-text-title-desc text-gray-700 leading-relaxed">
+            {{ pagesMap[slugId]?.Mission?.[en] }}
+          </p>
+        </div>
       </div>
     </div>
 
-    <!-- img -->
-    <div class="w-full xl:w-1/2 xl:h-[480px] overflow-hidden rounded-xl mx-auto mb-7">
-      <img [src]="currentSector.image" [alt]="currentSector.title" class="w-full h-full object-center rounded-xl" />
+
+    <!-- Image Section -->
+    <div class="order-1 xl:order-2">
+      <div class="relative group">
+        <img [src]="currentSector.image" [alt]="currentSector.title"
+          class="w-full h-[400px] xl:h-[600px] object-cover overflow-hidden rounded-xl mx-auto mb-7" />
+      </div>
     </div>
   </div>
-  <!-- First Section-->
-  <section *ngIf="currentSector && currentSector.id == 4"
-    class="flex flex-col-reverse xl:flex-row xl:gap-10 overflow-visible " data-aos="fade-up" data-aos-duration="300"
-    data-aos-easing="ease-in-out">
-    <div class="w-full bg-[var(--gray-bg-color)]  relative rounded-lg">
-      <div class="flex flex-col gap-y-10 xl:flex-row items-center gap-x-10">
-        <div class="relative w-full h-auto xl:h-[348px] overflow-hidden rounded-xl me-auto" data-aos="fade-up"
-          data-aos-duration="500" data-aos-easing="ease-in-out">
-          <img src="/assets/images/sioLogo.png" class="object-contain object-center h-full w-full" alt="message"
-            srcset="" />
-        </div>
-        <div class="grow lg:ms-5">
-          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
-            class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6">
-            {{ vision[language] }}
-          </h2>
-          <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
-              data-aos-duration="500" data-aos-easing="ease-in-out">
-              {{ visionArticle[language] }}
-            </p>
-          </app-content>
 
-          <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
-            class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6">
-            {{ message[language] }}
-          </h2>
-          <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
-              data-aos-duration="500" data-aos-easing="ease-in-out">
-              {{ messageArticle[language] }}
-            </p>
-          </app-content>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div *ngIf="currentSector" class="space-y-4 my-6">
 
-  <section *ngIf="currentSector && currentSector.id == 4">
-    <!-- Objectives Section -->
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
-      <div class="flex flex-col gap-16">
-        <div class="flex gap-2 items-center">
-          <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6">
-            {{ en == "en" ? "Strategic Goals" : "الأهداف الإستراتيجية" }}
-          </h2>
-        </div>
-
-        <div class="flex flex-col lg:gap-10 sm:gap-6 gap-2">
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-[80px] px-16 md:w-full mx-auto">
-            <ng-container *ngFor="let value of strategicThemes; let i = index">
-              <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
-                class="flex gap-6 flex-col items-center justify-center">
-                <h3 class="text-[20px] text-[var(--dga-black-text-color)] text-center">
-                  {{ en == "en" ? value.en : value.ar }}
-                </h3>
-              </div>
-            </ng-container>
-          </div>
+    <div class="bg-white" *ngIf="pagesMap[slugId]?.Values">
+      <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+        {{ this.en === 'en' ? 'Values' : 'القيم' }}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+          *ngFor="let value of pagesMap[slugId]?.Values">
+          <span class="text-gray-700">{{ this.en === 'en' ? value.en : value.ar }}</span>
         </div>
       </div>
     </div>
 
-    <!-- Local Section -->
-
-    <div class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10">
-      <div class="flex flex-col gap-16">
-        <div class="flex gap-2 items-center">
-          <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-            class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 sm:mb-6">
-            {{
-            en == "en" ? "Values" : "القيم"
-            }}
-          </h2>
-        </div>
-
-        <div class="flex flex-col lg:gap-10 sm:gap-6 gap-2">
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-[80px] px-16 md:w-full mx-auto">
-            <ng-container *ngFor="let value of coreValues; let i = index">
-              <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
-                class="flex gap-6 flex-col items-center justify-center">
-                <h3 class="text-[20px] text-[var(--dga-black-text-color)] text-center">
-                  {{ en == "en" ? value.en : value.ar }}
-                </h3>
-              </div>
-            </ng-container>
-          </div>
+    <!-- Objectives -->
+    <div class="bg-white" *ngIf="pagesMap[slugId]?.Objectives">
+      <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+        {{ this.en === 'en' ? 'Objectives' : 'الاهداف' }}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+          *ngFor="let objective of pagesMap[slugId]?.Objectives">
+          <span class="text-gray-700">{{ this.en === 'en' ? objective.en : objective.ar }}</span>
         </div>
       </div>
     </div>
-  </section>
+
+
+    <div class="bg-white mt-4" *ngIf="currentSector">
+      <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <app-dga-button
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white transform hover:scale-105 transition-all duration-200 shadow-lg'"
+          [icon]="language == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+          [title]="en == 'en' ? 'Explore Our Website' : 'لزيارة الموقع'">
+        </app-dga-button>
+      </a>
+    </div>
+  </div>
+
+
+
 
 </app-dga-page-container>

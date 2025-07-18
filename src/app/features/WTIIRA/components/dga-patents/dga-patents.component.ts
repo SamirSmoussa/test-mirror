@@ -25,11 +25,11 @@ export class DgaPatentsComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Information Center', ar: 'مركز المعلومات' },
+      title: { en: 'About SWA', ar: 'عن الهيئة' },
     },
     {
       title: {
-        en: 'Water Technology Innovation and Research', ar: 'ابتكار تقنيات المياه والأبحاث'
+        en: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)', ar: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة '
       },
       link: { path: '/wtiira' }
 
@@ -38,11 +38,10 @@ export class DgaPatentsComponent {
   ];
 
   headerContent: ILocalizedItem = {
-    en: 'The Institute for Water Technology Innovation and Research Development has made remarkable strides in patenting, both nationally and internationally. WTIIRA has successfully obtained numerous patents recognized globally and locally, with many more patents currently undergoing the registration process.',
-
-    ar: 'لقد حقق معهد ابتكار تقنيات المياه وتطوير الأبحاث الخطوات ملحوظة في تسجيل براءات الاختراع، على المستويين الوطني والدولي. نجحت WTIIRA في الحصول على العديد من براءات الاختراع المعترف بها عالميًا ومحليًا، مع وجود العديد من براءات الاختراع الأخرى التي تخضع حاليًا لعملية التسجيل',
+    en: 'The Water Technologies Innovation Institute and Research Advancements has achieved notable milestones in registering patents both locally and internationally, reflecting its commitment to research, innovation, and the development of new technologies that enhance the efficiency of water resource utilization.​It is also worth noting that several other patents are currently under the registration process, further demonstrating the Institute’s ongoing dedication to innovation and research.​​',
+    ar: 'حقق معهد ابتكار تقنيات المياه والأبحاث المتقدمة إنجازات بارزة في تسجيل براءات الاختراع على مستويين المحلي والدولي، مما يعكس التزامه بالبحث والابتكار وتطوير تقنيات جديدة تعزز كفاءة استخدام الموارد المائية. بالإضافة إلى وجود مجموعة من براءات الاختراع الأخرى التي تخضع حاليًا لعملية التسجيل، مما يظهر توجه المعهد المستمر نحو البحث والابتكار.​',
   };
-  pageName: ILocalizedItem = { en: 'List of Patents', ar: 'براءات الاختراع' };
+  pageName: ILocalizedItem = { en: 'Patents', ar: 'براءات الاختراع' };
   patentsList: any = []
   patentsListBackup: any = []
   currentPage = 1;

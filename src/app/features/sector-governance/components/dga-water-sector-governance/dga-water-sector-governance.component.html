@@ -10,11 +10,6 @@
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ strategyAndPoliciesTitle[language] }}
         </h2>
-
-        <!-- Logo -->
-        <img src="/assets/images/water-sector-governance/logos/وزارة البيئة.png" alt="Logo"
-          class="w-[100px] sm:w-[100px] xl:w-[298px] h-auto xl:my-[40px] justify-self-end" data-aos="fade-up"
-          data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px] md:w-full mx-auto">
@@ -38,55 +33,16 @@
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ regulatoryAndPlanningOversightTitle[language] }}
         </h2>
-
-        <img src="/assets/images/logos/logo side.webp" alt="Logo"
-          class="w-[100px] sm:w-[100px] xl:w-[298px] h-auto xl:my-[40px] xl:ml-10 justify-self-end" data-aos="fade-up"
-          data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true" />
       </div>
 
       <!-- part 1 -->
-      <div class="flex flex-col xl:flex-row gap-[32px] xl:gap-[64px] justify-betwen items-start xl:items-center">
-        <div class="flex-1 max-w-full xl:max-w-[724px]">
-          <div class="flex flex-col gap-[10px] xl:gap-[16px] items-start">
-            <ng-container *ngFor="let item of regulatoryAndPlanningOversight1; let i = index">
-              <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
-                [attr.data-aos-delay]="(i * 100) + 400" [attr.data-aos-once]="'true'"
-                class="dga-text-24 text-[var(--dga-black-text-color)] flex gap-[15px]">
-                <span class="flex-none text-[var(--dga-green-text-color)]">•</span>
-                <p class="">{{ item[language] }}</p>
-              </div>
-            </ng-container>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px] md:w-full mx-auto">
+        <ng-container *ngFor="let pillar of regulatoryAndPlanningOversight1; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 400" [attr.data-aos-once]="'true'">
+            <app-dga-card-info [desc]="false" [data]="pillar"></app-dga-card-info>
           </div>
-        </div>
-
-        <div data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
-          data-aos-once="true" class="overflow-hidden rounded-xl xl:w-3/6">
-          <img src="/assets/images/water-sector-governance/img1.webp" alt="wattira" class="w-full h-full object-cover">
-        </div>
-      </div>
-
-      <!-- part 2 -->
-      <div
-        class="flex flex-col-reverse xl:flex-row gap-[32px] xl:gap-[64px] justify-betwen items-start xl:items-center mt-10 xl:mt-20">
-
-        <div data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
-          data-aos-once="true" class="overflow-hidden rounded-xl xl:w-3/6">
-          <img src="/assets/images/water-sector-governance/img2.webp " alt="wattira" class="w-full h-full object-cover">
-        </div>
-
-        <div class="flex-1 max-w-full xl:max-w-[724px]">
-          <div class="flex flex-col gap-[10px] xl:gap-[16px] items-start">
-            <ng-container *ngFor="let item of regulatoryAndPlanningOversight2; let i = index">
-              <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
-                [attr.data-aos-delay]="(i * 100) + 600" [attr.data-aos-once]="'true'"
-                class="dga-text-24 text-[var(--dga-black-text-color)] flex gap-[15px]">
-                <span class="flex-none text-[var(--dga-green-text-color)]">•</span>
-                <p class="">{{ item[language] }}</p>
-              </div>
-            </ng-container>
-          </div>
-        </div>
-
+        </ng-container>
       </div>
     </div>
   </section>
@@ -102,21 +58,19 @@
         {{ language === 'ar' ? 'العمليات' : 'Operations' }}
       </h2>
 
-      <div class="flex flex-wrap justify-between items-stretch">
-        <div *ngFor="let item of operations; let i = index"
-          class="w-full md:w-1/4 p-4 flex flex-col items-center justify-start" data-aos="fade-up"
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div *ngFor="let item of operations; let i = index" class="flex flex-col h-full" data-aos="fade-up"
           [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'" [attr.data-aos-delay]="(i * 150) + 300"
           [attr.data-aos-once]="'true'">
-          <h2 class="text-xl font-bold mb-4 text-center">
+          <h2 class="text-xl font-bold mb-4 text-center h-14 flex items-center justify-center">
             {{ item.title[language] }}
           </h2>
-          <div
-            [ngClass]="{'grid grid-cols-4 gap-4': item.logos.length > 1, 'flex justify-center': item.logos.length === 1}">
-            <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
-              class="w-auto mx-auto h-16 object-center" />
-            <h3 class="text-xl font-bold mt-4 text-gray-400 " *ngIf="item.extraLogo">
-              {{ language == 'en' ? "And More" : "واخرى" }}
-            </h3>
+          <div class="flex-1 flex items-center justify-center">
+            <div class="grid gap-4 w-full"
+              [ngClass]="{'grid-cols-2': item.logos.length > 1, 'grid-cols-1': item.logos.length === 1}">
+              <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
+                class="w-full h-40 object-contain object-center mx-auto" />
+            </div>
           </div>
         </div>
       </div>

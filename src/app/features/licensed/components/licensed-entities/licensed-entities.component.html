@@ -1,64 +1,181 @@
-<app-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
-</app-page-container>
-<div class="container mx-auto px-4 py-8">
-  <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">
-    {{ pageName[language] }}
-  </h2>
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
 
-  <div *ngIf="loading" class="text-center">
-    <p class="text-gray-600">
-      {{ language == "en" ? "Loading entities..." : "جاري تحميل المنشآت..." }}
-    </p>
-  </div>
+  <div class=" relative">
+    <!-- Search -->
+    <div class="w-full mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4">
 
-  <div *ngIf="error" class="text-center text-red-500 mb-4">
-    {{ error }}
-  </div>
+      <!-- Search Input Section -->
+      <form class="w-full md:w-[320px] xl:w-[350px]" [formGroup]="form">
+        <app-search-input [placeholder]="language == 'en' ? 'Search for licensed entities' : 'بحث عن الجهات المرخصة'"
+          [formControl]="$any(form.get('search'))" (input)="onSearch($event)" (click)="onSearch($event)">
+        </app-search-input>
+      </form>
+    </div>
 
-  <div *ngIf="!loading && !error" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div *ngFor="let entity of entities"
-      class="bg-white shadow-dashboard-card hover:shadow-dashboard-card-strong rounded-lg overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105"
-      (click)="navigateToDetails(entity.id)">
-      <div class="p-6">
-        <h3 class="text-xl font-semibold mb-2 text-gray-800">
+    <hr class="w-full mx-auto my-4">
+
+    <div *ngIf="loading == true" class="text-center py-12">
+      <div class="inline-flex items-center gap-3">
+        <div
+          class="animate-spin rounded-full h-6 w-6 border-2 border-[var(--dga-green-text-color)] border-t-transparent">
+        </div>
+        <p class="text-gray-600 text-lg">
           {{
-          language == "en" ? entity.companyNameEnglish : entity.companyName
-          }}
-        </h3>
-        <p class="text-sm text-gray-500">
-          {{
-          language == "en"
-          ? "Commercial Register No.: " + entity.commercialRegisterNumber
-          : "رقم السجل التجاري: " + entity.commercialRegisterNumber
+          language == 'en' ? 'Loading entities...' : 'جاري تحميل المنشآت...'
           }}
         </p>
-        <p class="text-sm text-gray-500">
-          {{
-          language == "en"
-          ? "Registration Date: " +
-          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
-          : "تاريخ التسجيل: " +
-          (entity.commercialRegisterEntryDate | date : "yyyy-MM-dd")
-          }}
-        </p>
-        <div class="mt-4">
-          <span class="text-sm font-semibold text-blue-600">
-            {{
-            language == "en"
-            ? "Number of Licenses: " + entity.licenses.length
-            : "عدد التراخيص: " + entity.licenses.length
-            }}
-          </span>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="text-center text-red-500 mb-4 p-4 bg-red-50 rounded-lg border border-red-200">
+      <svg class="w-6 h-6 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+          clip-rule="evenodd" />
+      </svg>
+      {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error && entities.length > 0" class="mx-auto w-full overflow-x-auto px-4">
+      <div>
+        <!-- Desktop Table Wrapper -->
+        <div class="hidden xl:block">
+          <div class="min-w-[600px] h-auto overflow-auto no-scrollbar border border-[#D2D6DB] rounded-xl bg-white">
+            <table class="w-full text-wrap overflow-hidden">
+              <!-- Table Header -->
+              <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
+                <tr class="text-md font-bold">
+                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 w-16">{{ language == 'en' ? '#' : 'الرقم'
+                    }}</th>
+                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[200px]">{{ language == 'en' ?
+                    'Entity Name' : 'اسم الجهة' }}</th>
+                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 w-32">{{ language == 'en' ? 'Number of
+                    Licenses' : 'عدد التراخيص' }}</th>
+                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[300px]">{{ language == 'en' ?
+                    'Licensed Services' : 'الخدمات المرخصة' }}</th>
+                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[150px]">{{ language == 'en' ? 'Main
+                    Office' : 'المكتب الرئيسي' }}</th>
+                  <th class="text-center px-4 py-3 w-24">{{ language == 'en' ? 'Status' : 'الحالة' }}</th>
+                </tr>
+              </thead>
+              <!-- Table Body -->
+              <tbody>
+                <tr *ngFor="let entity of entities; let i = index"
+                  [ngClass]="entities.length - 1 == i ? 'hover:bg-[var(--dga-green-light-bg-color)]' : 'border-b border-[#EDEDED] hover:bg-[var(--dga-green-light-bg-color)]'"
+                  class="text-center transition-colors duration-200">
+
+                  <!-- Row Number -->
+                  <td class="px-4 py-4 text-sm font-medium text-gray-900">{{ i + 1 }}</td>
+
+                  <!-- Entity Name -->
+                  <td class="px-4 py-4 text-center">
+                    <span class="text-sm font-medium text-gray-900">
+                      {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}
+                    </span>
+                  </td>
+
+                  <!-- License Count -->
+                  <td class="px-4 py-4">
+                    <span class="text-sm font-medium text-gray-900">
+                      {{ entity.licenses.length }}
+                    </span>
+                  </td>
+
+                  <td class="px-4 py-4 text-center">
+                    <div class="space-y-2">
+                      <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center ">
+                        <div class="flex items-center text-sm flex-1">
+                          <!-- Service Icon -->
+                          <div
+                            class="flex justify-center items-center w-6 h-6 rounded-full bg-[var(--dga-green-light-bg-color)] me-2 flex-shrink-0">
+                            <img [src]="getIconForService(license.licenseServiceNameAr)" loading="lazy" class="w-4 h-4"
+                              alt="">
+                          </div>
+                          <div class="text-gray-900 flex flex-col   text-start">
+                            <span> {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+                            </span>
+                            <span class="text-xs text-gray-500 flex-shrink-0">({{ license.licenseNumber }})</span>
+
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+
+
+                  <!-- Main Office -->
+                  <td class="px-4 py-4 text-center">
+                    <span class="text-sm text-gray-900">
+                      {{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}
+                    </span>
+                  </td>
+
+                  <!-- Status -->
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center py-1 px-3 rounded-full text-sm font-medium relative text-[var(--dga-green-text-color-darker)] bg-[#dff5e6]">
+                      <span
+                        class="absolute top-1/2 translate-y-[-50%] start-2 w-[8px] h-[8px] rounded-full bg-[var(--dga-green-text-color-darker)]"></span>
+                      <span class="ms-4">{{ language == "en" ? 'Licensed' : 'مرخصة' }}</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mobile Table View -->
+        <div class="block xl:hidden h-auto">
+          <div *ngFor="let entity of entities; let i = index"
+            class="mb-7 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white dga-shadow-sm p-4">
+            <div class="mb-4">
+              <p>{{ i + 1 }} - {{ language == 'en' ? entity.companyNameEnglish : entity.companyName }}</p>
+            </div>
+            <div class="space-y-2">
+              <div *ngFor="let license of entity.licenses ; let i = index" class="flex items-center ">
+                <div class="flex items-center text-sm flex-1">
+                  <!-- Service Icon -->
+                  <div
+                    class="flex justify-center items-center w-6 h-6 rounded-full bg-[var(--dga-green-light-bg-color)] me-2 flex-shrink-0">
+                    <img [src]="getIconForService(license.licenseServiceNameAr)" loading="lazy" class="w-4 h-4" alt="">
+                  </div>
+                  <div class="text-gray-900 flex flex-col   text-start">
+                    <span> {{ language == 'en' ? license.licenseServiceName : license.licenseServiceNameAr }}
+                    </span>
+                    <span class="text-xs text-gray-500 flex-shrink-0">({{ license.licenseNumber }})</span>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="flex mt-4 justify-between items-center">
+              <!-- <div class="mb-2">
+              <a *ngIf="entity.mobileNumber.length > 0 " [href]="'tel:' + entity.mobileNumber" class="text-[var(--dga-green-text-color)] active:text-[var(--dga-green-text-color-darker)] font-normal mt-1 hover:underline" >
+                    {{ entity.mobileNumber }}
+                  </a>
+
+                  <p *ngIf="entity.mobileNumber == '' " class="text-[var(--dga-green-text-color)]  font-normal mt-1" >
+                    {{ language == 'en' ? 'N/A' : 'غير متوفر' }}
+                  </p>
+              </div> -->
+              <div>
+                <p class="text-sm">{{ language == 'ar' ? entity.headOfficeAddress : entity.headOfficeAddressEn }}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && !error && entities.length === 0" class="text-center text-gray-600 mt-4">
+      {{ language == 'en' ? 'No licensed entities currently available.' : 'لا توجد منشآت مرخصة حالياً.' }}
+    </div>
   </div>
 
-  <div *ngIf="!loading && !error && entities.length === 0" class="text-center text-gray-600">
-    {{
-    language == "en"
-    ? "No licensed entities currently available."
-    : "لا توجد منشآت مرخصة حالياً."
-    }}
-  </div>
-</div>
+</app-dga-page-container>

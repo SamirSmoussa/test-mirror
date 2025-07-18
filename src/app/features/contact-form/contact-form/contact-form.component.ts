@@ -16,8 +16,9 @@ import { FileDropzoneComponent } from '../../../_shared/_forms/file-dropzone/fil
 import { ContactService } from './contact.service';
 import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
 import { DgaToasterService } from '../../../_shared/_dga-toaster/services/dga-toaster.service';
-import { finalize } from 'rxjs';
+import { finalize, take } from 'rxjs';
 import { MetaTagsService } from '../../../_shared/_services/meta-tags.service';
+import { NafathService } from '../../../_shared/_services/nafath.service';
 
 @Component({
   selector: 'app-contact-form',
@@ -41,6 +42,8 @@ import { MetaTagsService } from '../../../_shared/_services/meta-tags.service';
 export class ContactFormComponent {
 
   showLogo: boolean = false;
+  isSending = false;
+
   language: string = $localize`:@@en:en`;
 
   en = $localize`:@@en:en`;
@@ -98,7 +101,8 @@ export class ContactFormComponent {
     private contactService: ContactService,
     private sweetAlertService: SweetAlertService,
     private toastr: DgaToasterService,
-    private metaService: MetaTagsService
+    private metaService: MetaTagsService,
+    private nafathService: NafathService
 
 
 
@@ -107,6 +111,7 @@ export class ContactFormComponent {
     this.form = this.fb.group({
       FirstName: ['', [Validators.required, Validators.maxLength(100)]],
       LastName: ['', [Validators.required, Validators.maxLength(100)]],
+      beneficiaryId: ['', [Validators.required]],
       Email: ['', [Validators.required, Validators.email]],
       PhoneNumber: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
       Subject: ['', [Validators.required, Validators.maxLength(200)]],
@@ -177,6 +182,12 @@ export class ContactFormComponent {
     this.form.get('PhoneNumber')?.setValue(input.value);
   }
 
+  onQueryIdNumberInput(event: any) {
+    const input = event.target as HTMLInputElement;
+    input.value = input.value.replace(/[^0-9]/g, '');
+    this.form.get('beneficiaryId')?.setValue(input.value);
+  }
+
   onSubmit() {
     this.showLogo = true;
 
@@ -201,36 +212,68 @@ export class ContactFormComponent {
         formData.append(key, value.toString());
       }
     });
+    this.nafathService
+      .startNafathAuthentication(this.form.value.beneficiaryId)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            console.log('Nafath verification completed ---');
+            console.log('1 ---');
+            // Send FormData
+            this.contactService.sendMessage(formData).pipe(
+              finalize(() => {
+                this.showLogo = false;
+              })
+            ).subscribe({
+              next: (response) => {
+                console.log('Success:', response);
+                this.sweetAlertService.successWithRating(
+                  this.en == 'en'
+                    ? 'Message Sent Successfully!'
+                    : 'تم إرسال رسالتك بنجاح!',
+                  this.en == 'en'
+                    ? 'Thank you for contacting us. We will respond to you shortly.'
+                    : 'شكراً لك على التواصل معنا. سنرد عليك في أقرب وقت.'
+                );
 
-    // Send FormData
-    this.contactService.sendMessage(formData).pipe(
-      finalize(() => {
-        this.showLogo = false;
-      })
-    ).subscribe({
-      next: (response) => {
-        console.log('Success:', response);
-        this.sweetAlertService.successWithRating(
-          this.en == 'en'
-            ? 'Message Sent Successfully!'
-            : 'تم إرسال رسالتك بنجاح!',
-          this.en == 'en'
-            ? 'Thank you for contacting us. We will respond to you shortly.'
-            : 'شكراً لك على التواصل معنا. سنرد عليك في أقرب وقت.'
-        );
+                // Optionally reset form after successful submission
+                this.form.reset();
+                this.form.markAsUntouched();
+                this.form.markAsPristine();
+              },
+              error: (error) => {
+                let title = this.en == 'en' ? 'Error' : 'خطأ';
+                this.toastr.error(
+                  title,
+                  error.error.message ? error.error.message : (this.en == 'en' ? 'An error occurred while sending your message.' : 'حدث خطأ أثناء إرسال رسالتك.')
+                );
+              }
+            });
 
-        // Optionally reset form after successful submission
-        this.form.reset();
-        this.form.markAsUntouched();
-        this.form.markAsPristine();
-      },
-      error: (error) => {
-        let title = this.en == 'en' ? 'Error' : 'خطأ';
-        this.toastr.error(
-          title,
-          error.error.message ? error.error.message : (this.en == 'en' ? 'An error occurred while sending your message.' : 'حدث خطأ أثناء إرسال رسالتك.')
-        );
-      }
-    });
+            break;
+          case 'CANCELLED':
+            console.log('2 ---');
+            this.nafathService.showAuthenticationError(status);
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.nafathService.showAuthenticationError(status);
+            console.log('3 ---');
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+
+          default:
+            console.log('4 ---');
+            this.isSending = false;
+            break;
+        }
+      });
+
+
   }
 }
