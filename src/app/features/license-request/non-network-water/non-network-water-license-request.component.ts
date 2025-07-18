@@ -521,7 +521,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     const licenseTypeEn = this.licenseTypesEn.find(type => type.value === selectedLicenseId)?.label || null;
 
     // Prepare the request model
-    const requestModel: CreateLicenseRequest = {
+    const requestModel: CreateNonNetworkWaterLicenseRequest = {
       ...formValue,
       licenseActivityNameAr: licenseTypeAr,
       licenseActivityNameEn: licenseTypeEn, 
@@ -778,7 +778,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   }
 }
 
-export interface CreateLicenseRequest {
+export interface CreateNonNetworkWaterLicenseRequest {
   id?: number;
   // activity info
   licenseActivityId: string;
@@ -796,6 +796,8 @@ export interface CreateLicenseRequest {
   nationalIdOrUnifiedNumber: string;
   region: string;
   city: string;
+
+  // info
   transportAuthorityPermitNumber: string;
   tankerCapacity?: number;
 

@@ -86,20 +86,6 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه لإنتاج المياه غير الصالحة للشرب، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بإنتاج مياه غير صالحة للشرب تلبي معايير الجودة المحددة والاستجابة للطلبات الواردة عن طريق تطبيق مياه، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
   };
 
-  // waterSources: { value: string; label: string }[] = [
-  //   { value: 'groundwater', label: 'مياه جوفية' },
-  //   { value: 'surface-water', label: 'مياه سطحية' },
-  //   { value: 'desalinated-water', label: 'مياه محلاة' },
-  //   { value: 'recycled-water', label: 'مياه معاد تدويرها' }
-  // ];
-
-  // waterSourcesEn: { value: string; label: string }[] = [
-  //   { value: 'groundwater', label: 'Groundwater' },
-  //   { value: 'surface-water', label: 'Surface Water' },
-  //   { value: 'desalinated-water', label: 'Desalinated Water' },
-  //   { value: 'recycled-water', label: 'Recycled Water' }
-  // ];
-
   pageName: ILocalizedItem = {
     en: 'Non-Potable Water Production License Request',
     ar: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
@@ -181,12 +167,16 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
       
-      plants: this.fb.array([]), // Production facilities
       landArea: [null, [Validators.required, Validators.min(1)]],
       facilityArea: [null, [Validators.required, Validators.min(1)]],
+      plants: this.fb.array([]), 
 
       nationalIdFile: [null],
       commercialRegisterFile: [null],
+      ownershipDocument: [null, Validators.required],
+      municipalLicense: [null, Validators.required],
+      transitLicense: [null, Validators.required],
+      waterSourceLicense: [null]
     });
   }
 
@@ -355,16 +345,9 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       };
     }) || [];
 
-    // // Find the selected water source type to get the name in both languages
-    // const selectedSourceId = formValue.waterSourceType;
-    // const waterSourceAr = this.waterSources.find(source => source.value === selectedSourceId)?.label || null;
-    // const waterSourceEn = this.waterSourcesEn.find(source => source.value === selectedSourceId)?.label || null;
-
     // Prepare the request model
     const requestModel: CreateNonPotableWaterLicenseRequest = {
       ...formValue,
-      // waterSourceNameAr: waterSourceAr,
-      // waterSourceNameEn: waterSourceEn, 
       plantsJson: JSON.stringify(plants)
     };
 
@@ -599,6 +582,11 @@ export interface CreateNonPotableWaterLicenseRequest {
   // files
   nationalIdFile?: File;
   commercialRegisterFile?: File;
+
+  ownershipDocument?: File; // صك الملكية / عقد الإيجار
+  municipalLicense?: File; // رخصة البلدية
+  transitLicense?: File; // رخصة المرور
+  waterSourceLicense?: File; // رخصة المصدر المائي
 
   // Json
   plantsJson?: string;

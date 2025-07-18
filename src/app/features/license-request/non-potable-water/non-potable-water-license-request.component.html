@@ -147,7 +147,7 @@
 
       <!-- Plant Information Section -->
       <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
-      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'الشيب أو المحطة' }} </h6>
+      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6>
 
       <!-- Supplier/Plant Section -->
       <div formArrayName="plants">
@@ -233,15 +233,46 @@
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Required Attachments' : 'المرفقات المطلوبة' }} </h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- National ID -->
-        <app-file-dropzone [control]="$any(form.get('nationalIdFile'))" [label]="en == 'en' ? 'National ID' : 'الهوية'"
+        <app-file-dropzone [control]="$any(form.get('nationalIdFile'))" 
+          [label]="en == 'en' ? 'National ID' : 'الهوية'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']"
           [isRequired]="requesterType === 'person'">
         </app-file-dropzone>
 
         <!-- Commercial Register -->
         <app-file-dropzone [control]="$any(form.get('commercialRegisterFile'))"
-          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="requesterType === 'establishment'">
+          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" 
+          [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="requesterType === 'establishment'">
+        </app-file-dropzone>
+
+        <!-- Ownership Document -->
+        <app-file-dropzone [control]="$any(form.get('ownershipDocument'))"
+          [label]="en == 'en' ? 'Ownership Document / Rental Contract' : 'سند الحيازة (صك الملكية / عقد الإيجار)'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Municipal License -->
+        <app-file-dropzone [control]="$any(form.get('municipalLicense'))"
+          [label]="en == 'en' ? 'Municipal License' : 'رخصة البلدية'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Transit License -->
+        <app-file-dropzone [control]="$any(form.get('transitLicense'))"
+          [label]="en == 'en' ? 'Transit License' : 'رخصة المرور'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+        <!-- Water Source License -->
+        <app-file-dropzone [control]="$any(form.get('waterSourceLicense'))"
+          [label]="en == 'en' ? 'Water Source License (If any)' : 'رخصة المصدر المائي (إن وجدت)'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="false">
         </app-file-dropzone>
       </div>
 

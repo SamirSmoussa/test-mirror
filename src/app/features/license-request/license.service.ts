@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { CreateLicenseRequest } from './non-network-water/non-network-water-license-request.component';
+import { CreateNonNetworkWaterLicenseRequest } from './non-network-water/non-network-water-license-request.component';
 import { CreateNonPotableWaterLicenseRequest } from './non-potable-water/non-potable-water-license-request.component';
 
 @Injectable({
@@ -13,9 +13,9 @@ export class LicenseService {
   baseUrl = environment.apiUrl;
   constructor(private http: HttpClient) {}
 
-  createExternalLicenseRequest(requestModel: CreateLicenseRequest): Observable<CreateLicenseRequest> {
+  createExternalLicenseRequest(requestModel: CreateNonNetworkWaterLicenseRequest): Observable<CreateNonNetworkWaterLicenseRequest> {
     const formData = this.createFormData(requestModel);
-    return this.http.post<CreateLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
+    return this.http.post<CreateNonNetworkWaterLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
   }
 
   // todo
@@ -24,7 +24,7 @@ export class LicenseService {
     return this.http.post<CreateNonPotableWaterLicenseRequest>(this.baseUrl + '/api/ExternalLicenseRequest', formData);
   }
 
-  private createFormData(request: CreateLicenseRequest | CreateNonPotableWaterLicenseRequest): FormData {
+  private createFormData(request: CreateNonNetworkWaterLicenseRequest | CreateNonPotableWaterLicenseRequest): FormData {
     const formData = new FormData();
 
     try {
