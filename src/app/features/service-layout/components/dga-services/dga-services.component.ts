@@ -91,7 +91,7 @@ export class DgaServicesComponent implements OnInit {
       label: this.en === 'en' ? 'All' : 'الكل',
     },
     {
-      value: 'Business',
+      value: 'Public sector and private sector',
       label: this.en === 'en' ? 'Business' : 'الأعمال',
     },
     {
@@ -209,8 +209,8 @@ export class DgaServicesComponent implements OnInit {
               'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
             serviceDescriptionAr:
               'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-            beneficiariesAr: ['الأفراد', 'الأعمال'],
-            beneficiaries: ['Individual', 'Business'],
+            beneficiariesAr: ['الأفراد', 'القطاع الخاص، والقطاع​ العام'],
+            beneficiaries: ['Individual', 'Public sector and private sector'],
             icon: '../../assets/images/dga-icons/droplet.svg',
             slug: 'request-transaction-inquiry',
           },
