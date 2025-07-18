@@ -117,7 +117,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'تحلية المياه',
             titleEn: 'Water Desalination',
-            url: '/swcc',
+            url: '/related-sectors/swcc',
           },
           {
             title: 'الجهات المرخصة',
@@ -326,7 +326,7 @@ export const menuItems: MenuItem[] = [
           {
             title: 'طلب تصعيد الشكاوى',
             titleEn: 'Request to escalate complaints',
-            url: 'services/escalate-complaints-request',
+            url: '/services/escalate-complaints-request',
           },
           // {
           //   title: 'استعلام عن المعاملات',

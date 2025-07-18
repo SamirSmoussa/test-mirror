@@ -340,7 +340,7 @@ export class DgaNavbarComponent implements OnInit {
   @HostListener('window:DOMContentLoaded', ['$event'])
   onLoad(event: any) {
     // Call checkScreenSize once on DOMContentLoaded
-    setTimeout(() => {}, 2000);
+    setTimeout(() => { }, 2000);
 
     this.isLoaded = true;
 
@@ -444,7 +444,7 @@ export class DgaNavbarComponent implements OnInit {
       return true;
     }
 
-    if (menuItem.url === 'services/escalate-complaints-request') {
+    if (menuItem.url === 'services/escalate-complaints-request' || 'related-sectors/swcc') {
       return false;
     }
 
