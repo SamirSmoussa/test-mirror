@@ -444,7 +444,10 @@ export class DgaNavbarComponent implements OnInit {
       return true;
     }
 
-    if (menuItem.url === 'services/escalate-complaints-request' || 'related-sectors/swcc') {
+    if (menuItem.url === 'services/escalate-complaints-request') {
+      return false;
+    }
+    if (menuItem.url === 'related-sectors/swcc') {
       return false;
     }
 
