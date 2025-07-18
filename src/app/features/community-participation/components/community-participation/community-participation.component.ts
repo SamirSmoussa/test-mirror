@@ -144,7 +144,7 @@ export class CommunityParticipationComponent {
         en: 'Contact us directly through the official channels to submit proposals or inquiries about Saudi Water Authority for Water services.',
         ar: 'تواصل معنا مباشرة عبر القنوات الرسمية لتقديم المقترحات أو الاستفسارات حول خدمات الهيئة السعودية للمياه.'
       },
-      link: 'https://istitlaa.ncc.gov.sa/ar/Civil/SWA/Pages/default.aspx',
+      link: '/communication-channels',
       icon: '../../../../../assets/images/dga-icons/customer-support.svg', // 💬 تواصل
       inside: true,
       btnName: {

@@ -85,7 +85,7 @@ export class DgaTransactionInqueryFormComponent {
       title: {
         en: 'Document Status Inquiry',
         ar: 'الاستعلام عن المعاملات',
-      }, link: { path: '/request-transaction-inquiry' }
+      }, link: { path: '/services/request-service/request-transaction-inquiry' }
     },
   ];
 
