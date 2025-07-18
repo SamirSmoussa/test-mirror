@@ -288,7 +288,16 @@ export class ServiceConfigurationService {
       hasRating: true,
       nameEn: 'Production of Desalinated Water from Small Stations',
       nameAr: 'إنتاج المياه المحلاة من المحطات المصغرة'
-    }
+    },
+    {
+      id: 29,
+      serviceUrl: '/request-service/request-non-potable-water-license',
+      detailsUrl: '/services/request-non-potable-water-license',
+      isInternal: false,
+      hasRating: true,
+      nameEn: 'Non-Potable Water Production License Request',
+      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب'
+    },
   ];
 
   constructor() { }
