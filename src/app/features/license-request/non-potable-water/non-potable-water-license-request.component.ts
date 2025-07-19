@@ -385,19 +385,25 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       error: (err) => {
         this.isSubmitting = false;
         this.showLoadingLogo = false;
-          if (err.status === 400) {
-              this.sweetAlertService.warning(
-                  this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
-                  this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
-                  this.en == 'en' ? 'Ok' : 'موافق'
-              );
-          } else {
-              this.sweetAlertService.error(
-                  this.en === 'en' ? 'Alert' : 'تنبيه',
-                  this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
-                  this.en === 'en' ? 'Ok' : 'موافق'
-              );
-          }
+        
+        // Since the interceptor converts HttpErrorResponse to Error, check the message
+        const isRequestExists = (err.message && err.message.includes('400')) ||
+        (err.message && err.message.toLowerCase().includes('exists'));
+
+        // if (err.status === 400) {
+        if (isRequestExists) {
+          this.sweetAlertService.warning(
+            this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
+            this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
+            this.en == 'en' ? 'Ok' : 'موافق'
+          );
+        } else {
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Alert' : 'تنبيه',
+            this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
+            this.en === 'en' ? 'Ok' : 'موافق'
+          );
+        }
       }
     });
   }
