@@ -31,7 +31,7 @@ export class DgaPilotPlantComponent {
 
   ];
   isBrowser: boolean;
-  pageName: ILocalizedItem = { en: 'Pilot Plant', ar: 'المحطة التجريبية' };
+  pageName: ILocalizedItem = { en: 'Pilot Plant', ar: 'المحطات التجريبية' };
 
   Tabs = [
     {
@@ -256,12 +256,12 @@ removal of even the tiniest impurities, delivering high-purity water.​
 
   description: ILocalizedItem = {
     en: 'Discover the advanced laboratories and experimental station at the Water Technology Innovation and Research Institute, focusing on water treatment, desalination, and cutting- edge technology development.',
-    ar: 'استكشف المختبرات والمحطة التجريبية في معهد ابتكار تقنيات المياه والأبحاث، حيث يتم التركيز على معالجة المياه وتحلية المياه وتطوير التقنيات المتقدمة.',
+    ar: 'استكشف المختبرات والمحطات التجريبية في معهد ابتكار تقنيات المياه والأبحاث، حيث يتم التركيز على معالجة المياه وتحلية المياه وتطوير التقنيات المتقدمة.',
   };
 
   keywords: ILocalizedItem = {
     en: 'Saudi Water Authority, SWA, Vision 2030, water technology, desalination, water research, experimental station, laboratories, zero liquid discharge',
-    ar: 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المحطة التجريبية, المختبرات, تصريف السوائل الصفرية',
+    ar: 'الهيئة السعودية للمياه, SWA, الرؤية 2030, تقنيات المياه, تحلية المياه, أبحاث المياه, المحطات التجريبية, المختبرات, تصريف السوائل الصفرية',
   };
 
   constructor(
