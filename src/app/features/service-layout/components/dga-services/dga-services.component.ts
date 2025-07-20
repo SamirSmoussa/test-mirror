@@ -98,6 +98,10 @@ export class DgaServicesComponent implements OnInit {
       value: 'Individual',
       label: this.en === 'en' ? 'Individual' : 'الأفراد',
     },
+    {
+      value: 'License',
+      label: this.en === 'en' ? 'Licenses' : 'التراخيص',
+    },
   ];
 
   form = this.fb.group({
@@ -289,6 +293,9 @@ export class DgaServicesComponent implements OnInit {
     this.selctedType = type;
     this.filterdService = this.serviceData.filter((service: any) => {
       if (type === 'All') return true;
+      if (type == 'License' && (service.id != '27' && service.id != '26' && service.id != '25')) {
+        return service.category == type;
+      }
       return (
         service.beneficiaries.includes(type) ||
         service.beneficiariesAr.includes(type)

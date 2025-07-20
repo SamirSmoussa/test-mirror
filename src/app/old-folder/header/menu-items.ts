@@ -38,6 +38,11 @@ export const menuItems: MenuItem[] = [
             url: '/about-us',
           },
           {
+            title: 'إستراتيجية الهيئة السعودية للمياه',
+            titleEn: 'Saudi Water Authority Strategy',
+            url: '/swa-strategy',
+          },
+          {
             title: 'مجلس الإدارة',
             titleEn: 'Board of Directors',
             url: '/board-of-directors',
@@ -73,11 +78,6 @@ export const menuItems: MenuItem[] = [
         hasTitle: true,
         url: '',
         children: [
-          {
-            title: 'إستراتيجية الهيئة السعودية للمياه',
-            titleEn: 'Saudi Water Authority Strategy',
-            url: '/swa-strategy',
-          },
           {
             title: 'الهيئة ورؤية السعودية 2030',
             titleEn: 'Saudi Water Authority & Saudi Vision 2030',

@@ -472,6 +472,21 @@ export class WaterAcademyComponent {
   ]
 
 
+  Roles = [
+    {
+      ar: 'بناء القدرات وتطوير الكفاءات في قطــاع الميــاه.',
+      en: '- Building capabilities and develop competencies across the water sector.'
+    },
+    {
+      ar: 'تمكين الشركات بقوى عاملة مهنية متخصصة وفعالة.',
+      en: '-Empowering companies with a specialized, professional workforce.'
+    },
+    {
+      ar: 'دعم الابتكار وتواكب أحدث التقنيــات والمعايير الدولية. ',
+      en: '-Supporting innovation and aligns with the latest technologies and international standards.'
+    }
+  ]
+
 
   communicationChannels: ILocalizedItem = {
     en: 'Communication channels',
