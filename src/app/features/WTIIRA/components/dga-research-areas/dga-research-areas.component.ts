@@ -183,8 +183,8 @@ A research group focused on the use of advanced materials in the water industry,
 
   Tabs = [
     {
-      en: 'Innovation in Processes​',
-      ar: 'الابتكار في العمليات',
+      en: 'Processes Innovation',
+      ar: 'ابتكار العمليات',
       isActive: true
     },
     {
