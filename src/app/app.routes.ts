@@ -733,6 +733,13 @@ export const routes: Routes = [
         './features/community-participation/components/community-participation/community-participation.component'
       ).then((m) => m.CommunityParticipationComponent),
   },
+  {
+    path: "public-visuals",
+    loadComponent: () =>
+      import(
+        './features/public-visual/components/public-visuals/public-visuals.component'
+      ).then((m) => m.PublicVisualsComponent),
+  },
 
   {
     path: 'water-academy',
