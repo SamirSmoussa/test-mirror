@@ -91,7 +91,7 @@ export class DgaServicesComponent implements OnInit {
       label: this.en === 'en' ? 'All' : 'الكل',
     },
     {
-      value: 'Public sector and private sector',
+      value: 'Business',
       label: this.en === 'en' ? 'Business' : 'الأعمال',
     },
     {

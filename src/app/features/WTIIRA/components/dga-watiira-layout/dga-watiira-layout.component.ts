@@ -52,13 +52,13 @@ export class DgaWatiiraLayoutComponent {
     },
     {
       ar: 'المختبرات المركزية​',
-      en: 'Laboratories of the Water Technology Innovation and Research Institute',
+      en: 'Centeral Laboratories',
       route: '../laborateis-watiira',
       img: '../../assets/images/dga-icons/test-tube-01.svg'
     },
     {
-      ar: 'المحطة التجريبية',
-      en: 'Pilot Plant',
+      ar: 'المحطات التجريبية',
+      en: 'Pilot Plants',
       route: '../pilot-plant',
       img: '../../assets/images/dga-icons/physics.svg'
     },

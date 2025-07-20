@@ -100,36 +100,53 @@ export class CommunityParticipationComponent {
     //   icon: 'fa-solid fa-scale-balanced', // ⚖️ لوائح وقرارات
     //   inside: true
     // },
-    {
-      title: {
-        en: '',
-        ar: 'منصة استطلاع'
-      },
-      desc: {
-        en: 'Share in Saudi Water Authority Water and Waste Water Projects and Suggestions from the Platform.',
-        ar: 'شارك في استطلاعات الهيئة السعودية للمياه وإبداء الرأي حول مشاريعها ومبادراتها من خلال المنصة.'
-      },
-      link: 'https://istitlaa.ncc.gov.sa/ar/Civil/SWA/Pages/default.aspx',
-      icon: '../../../../../assets/images/dga-icons/chart-histogram.svg', // 💬 تواصل
-      inside: false,
-      btnName: {
-        en: 'Share Your Feedback',
-        ar: 'شارك رأيك'
-      }
-    },
+    // {
+    //   title: {
+    //     en: '',
+    //     ar: 'منصة استطلاع'
+    //   },
+    //   desc: {
+    //     en: 'Share in Saudi Water Authority Water and Waste Water Projects and Suggestions from the Platform.',
+    //     ar: 'شارك في استطلاعات الهيئة السعودية للمياه وإبداء الرأي حول مشاريعها ومبادراتها من خلال المنصة.'
+    //   },
+    //   link: 'https://istitlaa.ncc.gov.sa/ar/Civil/SWA/Pages/default.aspx',
+    //   icon: '../../../../../assets/images/dga-icons/chart-histogram.svg', // 💬 تواصل
+    //   inside: false,
+    //   btnName: {
+    //     en: 'Share Your Feedback',
+    //     ar: 'شارك رأيك'
+    //   }
+    // },
 
+    // {
+    //   title: {
+    //     en: 'E-Participation',
+    //     ar: 'منصة تفاعل'
+    //   },
+    //   desc: {
+    //     en: 'Submit your feedback and suggestions directly to Saudi Water Authority for Water services through the E-Participation platform.',
+    //     ar: 'قدّم ملاحظاتك واقتراحاتك على خدمات الهيئة السعودية للمياه مباشرة عبر منصة تفاعل.'
+    //   },
+    //   link: 'https://my.gov.sa/ar/agencies/17348',
+    //   icon: '../../../../../assets/images/dga-icons/license-third-party.svg',
+    //   inside: false,
+    //   btnName: {
+    //     en: 'Share Your Feedback',
+    //     ar: 'شارك رأيك'
+    //   }
+    // },
     {
       title: {
-        en: 'E-Participation',
-        ar: 'منصة تفاعل'
+        en: 'Public visuals',
+        ar: "مرئيات العموم"
       },
       desc: {
-        en: 'Submit your feedback and suggestions directly to Saudi Water Authority for Water services through the E-Participation platform.',
-        ar: 'قدّم ملاحظاتك واقتراحاتك على خدمات الهيئة السعودية للمياه مباشرة عبر منصة تفاعل.'
+        en: 'Share your feedback in the proposals and projects submitted to Saudi Water Authority for Water services. Your voice contributes to improving and developing the services provided to the community.',
+        ar: 'شاركنا رأيك في المبادرات والمشاريع المطروحة، صوتك يساهم في تحسين وتطوير الخدمات المقدمة للمجتمع.'
       },
-      link: 'https://my.gov.sa/ar/agencies/17348',
-      icon: '../../../../../assets/images/dga-icons/license-third-party.svg',
-      inside: false,
+      link: '/public-visuals',
+      icon: '../../../../../assets/images/dga-icons/license-third-party.svg', // 💬 تواصل
+      inside: true,
       btnName: {
         en: 'Share Your Feedback',
         ar: 'شارك رأيك'
