@@ -1,33 +1,44 @@
 <app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
-  <!-- Message Section-->
-  <section class="mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 py-5 lg:py-10  relative">
-    <div class="flex flex-col-reverse xl:flex-row items-center gap-y-7 gap-x-10">
-      <div class="grow">
-
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
-          {{ message[language] }}
-
-        </h2>
 
 
-        <app-content>
 
-          <p class=" w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7 " data-aos="fade-up"
-            data-aos-duration="400" data-aos-easing="ease-in-out">
-            {{ messageArticle[language] }}
-          </p>
+  <div id="about-us-decr" data-aos="fade-in" data-aos-duration="1000" data-aos-easing="ease-out" data-aos-once="true">
+    <div class="dga-container py-5 lg:py-10 relative">
+      <div class="relative flex flex-col-reverse xl:flex-row xl:justify-between gap-16">
 
-        </app-content>
+        <!-- Right Column (Image) -->
 
-      </div>
-      <div class="relative w-full  mx-auto h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[348px] overflow-hidden rounded-xl"
-        data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="100" data-aos-once="true">
-        <img src="/assets/images/sustainability/img1.webp" class="w-full h-full object-cover object-center"
-          alt="message" loading="lazy" />
+        <!-- Left Column -->
+        <div class="xl:w-[45%] content-center">
+          <div>
+            <h2 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1200" data-aos-easing="ease-out"
+              data-aos-once="true"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{message[language]}}
+            </h2>
+
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-in" data-aos-delay="400" data-aos-duration="1000"
+                data-aos-easing="ease-out" data-aos-once="true">
+                {{messageArticle[language]}}
+              </p>
+            </app-content>
+          </div>
+        </div>
+
+        <div class="w-full xl:w-[45%]">
+          <div class="w-full overflow-hidden" data-aos="fade-in" data-aos-delay="300" data-aos-duration="1200"
+            data-aos-easing="ease-out" data-aos-once="true">
+            <img loading="lazy" src="/assets/images/swa-img.jpg" [alt]="message[language]"
+              class="rounded-xl w-full h-auto max-h-[500px]  object-cover" />
+          </div>
+        </div>
+
+
       </div>
     </div>
-  </section>
+  </div>
+
 
 
   <!-- Strategic Objectives Section -->
