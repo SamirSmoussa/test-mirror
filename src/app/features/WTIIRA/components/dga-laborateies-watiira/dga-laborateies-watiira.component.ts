@@ -47,7 +47,7 @@ export class DgaLaborateiesWatiiraComponent {
 
   ];
   pageName: ILocalizedItem = {
-    en: 'Water Technologies Innovation Institute and Research Advancements (WTIIRA) Laboratories ​',
+    en: 'Centeral Laboratories ​',
     ar: 'المختبرات المركزية​',
   };
 
@@ -636,7 +636,7 @@ It is a laboratory specializing in the development and testing of water treatmen
 
   setMetaTags() {
     const title =
-      this.language === 'en' ? 'SWA | ' + '(WTIIRA) Laboratories' : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
+      this.language === 'en' ? 'SWA | ' + this.pageName.en : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
       this.language === 'en'
         ? 'Explore the advanced laboratories at the Water Technology Innovation and Research Institute, where cutting- edge technologies in water treatment and desalination are developed.'

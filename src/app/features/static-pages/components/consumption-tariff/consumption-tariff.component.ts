@@ -63,28 +63,28 @@ export class ConsumptionTariffComponent {
           id: 1,
           name: {
             ar: "الشقق والفلل السكنية وما شابهها",
-            en: "Apartments and residential villas and similar"
+            en: "Residential apartments, villas, and similar housing units"
           }
         },
         {
           id: 2,
           name: {
             ar: "المنشآت السكنية الخاصة بالمصانع والمستشفيات والشركات",
-            en: "Residential facilities for factories, hospitals and companies"
+            en: "Residential facilities affiliated with factories, hospitals, or companies."
           }
         },
         {
           id: 3,
           name: {
             ar: "المنشآت السكنية التابعة للجهات الحكومية",
-            en: "Residential facilities affiliated with government entities"
+            en: "Residential facilities affiliated with government entities."
           }
         },
         {
           id: 4,
           name: {
             ar: "المنشآت السكنية التابعة للجمعيات الخيرية أو المساجد",
-            en: "Residential facilities affiliated with charitable organizations or mosques"
+            en: "Residential facilities affiliated with charitable associations or mosques. "
           }
         }
       ],
@@ -104,7 +104,7 @@ export class ConsumptionTariffComponent {
           },
           {
             ar: "تعريفة خدمة الصرف الصحي (ريال/م³)",
-            en: "Sewage Service Tariff (SAR/m³)"
+            en: "Sanitation Service Tariff (SAR/m³)"
           }
         ],
         tiers: [
@@ -280,49 +280,49 @@ export class ConsumptionTariffComponent {
       id: 2,
       sectorName: {
         ar: "القطاع غير السكني (صناعي – تجاري)",
-        en: "Non-Residential Sector (Industrial – Commercial)"
+        en: "Commercial Sector"
       },
       categories: [
         {
           id: 1,
           name: {
-            ar: "المصالح الخاصة بالتجارة أو الزراعة أو الوحدات الإنشائية",
-            en: "Private interests related to commerce, agriculture, or construction units"
+            ar: "المصانع الخاصة بالجهات التجارية أو الأدوية أو الوحدات الإنشائية",
+            en: "Factories affiliated with commercial entities, pharmaceutical facilities, or construction units. "
           }
         },
         {
           id: 2,
           name: {
-            ar: "المصالح الخاصة أو المملوكة للقطاع الخاص",
-            en: "Private or privately-owned facilities"
+            ar: "المصانع المستأجرة أو المملوكة من القطاع الخاص.",
+            en: "Factories owned or leased by the private sector."
           }
         },
         {
           id: 3,
           name: {
-            ar: "جميع المرافق التي لا تندرج تحت الفئات السابقة",
-            en: "All facilities not falling under the previous categories"
+            ar: "جميع أنواع المصانع عدا المصانع الحكومية.",
+            en: "All types of factories except government-owned factories."
           }
         },
         {
           id: 4,
           name: {
-            ar: "الورش والمكاتب والمحال التجارية وما شابهها",
-            en: "Workshops, offices, shops, and similar"
+            ar: "الفنادق والمحلات والمكاتب التجارية وما شابهها",
+            en: "Hotels, shops, commercial offices, and similar establishments."
           }
         },
         {
           id: 5,
           name: {
-            ar: "المصالح الخاصة التي تستهلكها الجهات الحكومية",
-            en: "Private interests consumed by government entities"
+            ar: "المساجد الخيرية (التي لا يتم تسديد مقابل استهلاكها من قبل الجهات الحكومية).",
+            en: "Charitable mosques (whose electricity consumption is not paid by government entities)."
           }
         },
         {
           id: 6,
           name: {
             ar: "المنشآت الخاصة بالجمعيات والجهات الخيرية",
-            en: "Facilities belonging to charitable organizations"
+            en: "Facilities affiliated with charitable organizations and associations."
           }
         }
       ],
@@ -342,7 +342,7 @@ export class ConsumptionTariffComponent {
           },
           {
             ar: "تعريفة خدمة الصرف الصحي (ريال/م³)",
-            en: "Sewage Service Tariff (SAR/m³)"
+            en: "Sanitation Service Tariff (SAR/m³)"
           }
         ],
         tiers: [
@@ -524,43 +524,36 @@ export class ConsumptionTariffComponent {
         {
           id: 1,
           name: {
-            ar: "المستشفيات والمجمعات الطبية الحكومية",
-            en: "Government hospitals and medical complexes"
+            ar: "المستشفيات والمجمّعات الطبية الحكومية",
+            en: "Government hospitals and medical complexes "
           }
         },
         {
           id: 2,
           name: {
             ar: "المساجد التابعة لوزارة الشؤون الإسلامية والدعوة والإرشاد",
-            en: "Mosques affiliated with the Ministry of Islamic Affairs, Dawah, and Guidance"
+            en: "Mosques affiliated with the Ministry of Islamic Affairs, Dawah, and Guidance "
           }
         },
         {
           id: 3,
           name: {
             ar: "المؤسسات التعليمية الحكومية",
-            en: "Government educational institutions"
+            en: "Government educational institutions "
           }
         },
         {
           id: 4,
           name: {
-            ar: "المصالح الحكومية",
-            en: "Government entities"
+            ar: "المصانع الحكومية",
+            en: "Government-owned factories"
           }
         },
         {
           id: 5,
           name: {
-            ar: "المؤسسات العقابية الحكومية",
-            en: "Government correctional institutions"
-          }
-        },
-        {
-          id: 6,
-          name: {
             ar: "المنشآت الحكومية التي تسدد فواتير استهلاكها من قبل الحكومة",
-            en: "Government facilities whose bills are paid by the government"
+            en: "Government facilities whose consumption bills are paid by the government "
           }
         }
       ],
@@ -580,7 +573,7 @@ export class ConsumptionTariffComponent {
           },
           {
             ar: "تعريفة خدمة الصرف الصحي (ريال/م³)",
-            en: "Sewage Service Tariff (SAR/m³)"
+            en: "Sanitation Service Tariff (SAR/m³)"
           }
         ],
         tiers: [
