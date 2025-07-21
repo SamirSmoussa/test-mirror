@@ -102,8 +102,15 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
         </p>
-        <a href="mailto:{{ service.contactEmail }}" class="link-DGA font-normal mt-1 hover:underline block"
-          [textContent]="service.contactEmail">
+
+        <a *ngIf="service.category == 'License' && (service.id != '27' && service.id != '26' && service.id != '25')"
+          href="mailto:GDL&#64;SWA.GOV.SA" class="link-DGA font-normal mt-1 hover:underline block">
+          GDL&#64;SWA.GOV.SA
+        </a>
+
+
+        <a *ngIf="service.category != 'License'" href="mailto:{{ service.contactEmail }}"
+          class="link-DGA font-normal mt-1 hover:underline block" [textContent]="service.contactEmail">
         </a>
       </div>
     </div>
