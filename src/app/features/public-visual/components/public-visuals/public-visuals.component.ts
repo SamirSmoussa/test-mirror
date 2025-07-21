@@ -17,6 +17,7 @@ import { UrlService } from '../../../../core/services/url.service';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { PublicVisualsCardComponent } from '../public-visuals-card/public-visuals-card.component';
 import { Organizational, PublicVisualsService } from '../../services/public-visuals.service';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 
 @Component({
   selector: 'app-public-visuals',
@@ -33,7 +34,8 @@ import { Organizational, PublicVisualsService } from '../../services/public-visu
     DgaCardServiceComponent,
     DgaCardAiServiceComponent,
     DgaLoaderComponent,
-    PublicVisualsCardComponent
+    PublicVisualsCardComponent,
+    DropdownInputComponent
   ], templateUrl: './public-visuals.component.html',
   styleUrl: './public-visuals.component.scss'
 })
@@ -90,6 +92,22 @@ export class PublicVisualsComponent {
     search: [''],
   });
 
+  filter = this.fb.group({
+    type: [''],
+  });
+
+  // Sort options
+  type = [
+    {
+      value: 'Active',
+      label: this.en === 'en' ? 'Active' : 'ساري',
+    },
+    {
+      value: 'Completed',
+      label: this.en === 'en' ? 'Completed' : 'منتهية',
+    },
+  ];
+
   allData: Organizational[] = [];
 
   constructor(
@@ -132,7 +150,25 @@ export class PublicVisualsComponent {
     }
 
   }
+  selectedType: null | string | undefined = null;
+  filterByType() {
+    const type = this.filter.value.type;
 
+    // Reset to all data if no type selected
+    if (!type) {
+      this.allData = this.publicVisualsService.organizationalList;
+      return;
+    }
+
+    // Return if no change in selected type
+    if (this.selectedType === type) return;
+    this.selectedType = type;
+
+    // Filter data by the selected type
+    this.allData = this.publicVisualsService.organizationalList.filter(
+      item => item.status?.en === type
+    );
+  }
 
 
 

@@ -57,4 +57,61 @@ export class PublicVisualsCardComponent {
     }
 
   }
+
+
+  // Method to determine if number should be displayed outside circle
+  shouldShowExternalText(): boolean {
+    const days = this.getRemainingDays();
+    return days.toString().length > 3; // Show outside for numbers > 999
+  }
+
+  // Container class based on layout type
+  getContainerClass(): string {
+    if (this.shouldShowExternalText()) {
+      return 'w-12 h-12'; // Just circle without text overlay
+    }
+    return 'w-12 h-12'; // Normal size with overlay
+  }
+
+  // Text container positioning
+  getTextContainerClass(): string {
+    const days = this.getRemainingDays();
+    const dayLength = days.toString().length;
+
+
+
+    return 'absolute inset-0 flex flex-col items-center justify-center';
+  }
+
+  // Number styling based on length
+  getNumberClass(): string {
+    const days = this.getRemainingDays();
+    const dayLength = days.toString().length;
+
+    if (dayLength === 1) {
+      return 'text-sm font-semibold text-gray-700';
+    } else if (dayLength === 2) {
+      return 'text-xs font-semibold text-gray-700';
+    } else if (dayLength === 3) {
+      return 'text-[9px] font-semibold text-gray-700 leading-none';
+    }
+
+    return 'text-[8px] font-semibold text-gray-700 leading-none';
+  }
+
+  // Label styling based on context
+  getLabelClass(): string {
+    const days = this.getRemainingDays();
+    const dayLength = days.toString().length;
+
+    if (dayLength === 1) {
+      return 'text-[14px] text-gray-600';
+    } else if (dayLength === 2) {
+      return 'text-[12px] text-gray-600';
+    } else if (dayLength === 3) {
+      return 'text-[10px] text-gray-600 leading-none';
+    }
+
+    return 'text-[8px] text-gray-600 leading-none';
+  }
 }

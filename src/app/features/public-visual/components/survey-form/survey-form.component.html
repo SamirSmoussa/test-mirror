@@ -15,8 +15,8 @@
       </h3>
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <app-text-input-modern-2 [formControl]="$any(form.get('fullName'))"
-          [label]="en == 'en' ? 'Full Name' : 'الاسم كاملاً'"
-          [placeholder]="en == 'en' ? 'Enter full name' : 'اسم العائلة'" [isRequired]="true">
+          [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
+          [placeholder]="en == 'en' ? 'Enter full name' : 'ادخل اسمك الكامل'" [isRequired]="true">
         </app-text-input-modern-2>
 
         <!-- National ID/Iqama -->
@@ -56,20 +56,8 @@
 
     <!-- Submit Section -->
     <div class=" mt-4">
-      <!-- Agreement and Certification -->
-      <div class="flex flex-col gap-5 lg:col-span-2">
-        <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
-          [ngModelOptions]="{ standalone: true }" [label]="en == 'en'
-            ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
-            : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'"
-          [isRequiredTrue]="false" [customErrorMessage]="en == 'en'
-            ? 'You must confirm that all data is accurate'
-            : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'">
-        </app-checkbox-input>
-      </div>
-
       <!-- Submit Button -->
-      <button type="submit" [disabled]="form.invalid || !dataAccuracyChecked "
+      <button type="submit" [disabled]="form.invalid || isSending "
         class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
         {{ en == "en" ? "Submit" : "إرسال" }}
       </button>

@@ -9,22 +9,30 @@
 
     <div *ngIf="data.status.en !== 'Completed'">
       <div class="flex items-center gap-2">
-        <div class="relative w-12 h-12">
+        <!-- Container that adapts based on number of days -->
+        <div class="relative" [ngClass]="getContainerClass()">
           <svg class="w-12 h-12 transform -rotate-90" viewBox="0 0 36 36">
-            <!-- الخلفية -->
-            <path class="text-gray-200" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831
-                 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            <!-- التقدم -->
+            <!-- Background circle -->
+            <path class="text-gray-200" stroke="currentColor" stroke-width="3" fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <!-- Progress circle -->
             <path class="text-[#1B8354]" stroke="currentColor" stroke-width="3" fill="none"
-              [attr.stroke-dasharray]="getProgressPercentage() + ', 100'" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831
-                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              [attr.stroke-dasharray]="getProgressPercentage() + ', 100'"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
           </svg>
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span class="text-[10px] font-semibold text-gray-700">
-              {{ getRemainingDays() }} {{ en === 'ar' ? 'يوم' : 'days' }}
+
+          <!-- Text content positioned based on number length -->
+          <div [ngClass]="getTextContainerClass()">
+            <span [ngClass]="getNumberClass()">
+              {{ getRemainingDays() }}
+            </span>
+            <span [ngClass]="getLabelClass()">
+              {{ en === 'ar' ? 'يوم' : 'days' }}
             </span>
           </div>
         </div>
+
+
       </div>
     </div>
 
@@ -73,7 +81,7 @@
     </div>
 
     <div class="flex items-center justify-center px-2 py-1 border rounded"
-      [ngClass]="data.status.en == 'Completed'? 'bg-[#FEF3F2] text-[##912018] border-[#FECDCA] ' : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
+      [ngClass]="data.status.en == 'Completed'? 'bg-[#FEF3F2] text-[#912018] border-[#FECDCA] ' : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
       <span class="text-xs font-medium ">{{data.status[en]}}</span>
     </div>
 

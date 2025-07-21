@@ -270,6 +270,6 @@ export class PublicVisualsService {
 
 
   sendSurvey(data: any) {
-    return this.http.post<any>(`${this.baseUrl}/CommunityParticipationSurvey`, data);
+    return this.http.post<any>(`${this.baseUrl}CommunityParticipationSurvey/add`, data);
   }
 }

@@ -51,26 +51,24 @@
   <div *ngIf="!showLogo" class="xl:col-span-8">
 
     <div class="my-4">
-      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+      <h3
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Question" : "سؤال الاستشارة" }}
       </h3>
       <app-content>
-        <p class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
-          data-aos-delay="300">
+        <p>
           {{en == "en" ? service?.form?.Question?.en : service?.form?.Question?.ar}}
         </p>
       </app-content>
     </div>
 
     <div class="my-4">
-      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+      <h3
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Answers" : "الإجابات" }}
       </h3>
       <app-content>
-        <ul class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
-          data-aos-delay="300">
+        <ul class="dga-text-title-desc">
           <li class="list-disc list-inside" *ngFor="let answer of service?.form?.Answer">
             {{en == "en" ? answer.en : answer.ar}}
           </li>
@@ -79,13 +77,12 @@
     </div>
 
     <div class="my-4">
-      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+      <h3
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Expected Impact" : "الأثر المتوقع" }}
       </h3>
       <app-content>
-        <p class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
-          data-aos-delay="300">
+        <p class="dga-text-title-desc">
           {{en == "en" ? service?.form?.effect?.en: service?.form?.effect?.ar}}
         </p>
       </app-content>

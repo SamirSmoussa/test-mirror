@@ -19,6 +19,7 @@ import { Organizational, PublicVisualsService } from '../../services/public-visu
 import { NafathService } from '../../../../_shared/_services/nafath.service';
 import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
 import { RadioInputComponent } from '../../../../_shared/_forms/radio-input/radio-input.component';
+import { response } from 'express';
 
 @Component({
   selector: 'app-survey-form',
@@ -45,7 +46,6 @@ export class SurveyFormComponent {
   isSending: boolean = false;
   isBrowser?: boolean;
   showLogo = false;
-  dataAccuracyChecked: boolean = false;
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -226,26 +226,38 @@ export class SurveyFormComponent {
         this.showLogo = false;
         this.isSending = false;
         this.sweetAlertService.successWithRating(
-          this.en === 'en' ? 'Success' : 'نجاح',
-          this.en === 'en'
+          this.en == 'en'
             ? 'Your survey has been submitted successfully'
-            : 'تم إرسال الاستبيان بنجاح'
-        );
+            : 'تم تقديم الاستبيان بنجاح',
+          this.en == 'en'
+            ? 'Thank you for your valuable participation in the survey.'
+            : 'شكرًا لمشاركتك القيمة في هذا الاستبيان.'
+        ).then(() => {
+          this.resetForm();
+        })
+
       },
       error: (err: any) => {
         console.error('Error:', err);
         this.showLogo = false;
         this.isSending = false;
         this.sweetAlertService.error(
-          this.en === 'en' ? 'Error' : 'خطأ',
-          this.en === 'en'
-            ? 'Something went wrong. Please try again later.'
-            : 'حدث خطأ ما. حاول مرة أخرى لاحقاً.',
+          err.error.title,
+          err.error.detail,
           this.en === 'en' ? 'OK' : 'موافق'
 
-        );
+        ).then(() => {
+          this.resetForm();
+        })
       }
     });
+  }
+
+  resetForm() {
+    this.form.reset();
+    this.isSending = false;
+    this.showLogo = false;
+
   }
 
 }
