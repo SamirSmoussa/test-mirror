@@ -124,7 +124,7 @@ export class DgaSustainabilityComponent implements OnInit {
         { en: 'Sustainable Sourcing.', ar: ' التوريد المستدام.' },
 
       ],
-      img: '/assets/images/sustainability/card3.jpg',
+      img: '/assets/images/sustainability/card33.jpg',
     },
   ];
 
