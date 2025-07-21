@@ -742,6 +742,20 @@ export const routes: Routes = [
   },
 
   {
+    path: "public-visuals/:surveySlug",
+    loadComponent: () =>
+      import(
+        './features/public-visual/components/public-visuals-details/public-visuals-details.component'
+      ).then((m) => m.PublicVisualsDetailsComponent),
+  },
+  {
+    path: 'public-visuals/:surveySlug/complete-survey',
+    loadComponent: () =>
+      import('./features/public-visual/components/survey-form/survey-form.component')
+        .then((m) => m.SurveyFormComponent),
+  },
+
+  {
     path: 'water-academy',
     loadComponent: () =>
       import(

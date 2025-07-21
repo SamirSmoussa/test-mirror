@@ -1,0 +1,108 @@
+<!-- <div *ngIf="showLogo" class="fixed inset-0 bg-black bg-opacity-20 z-50 xl:z-[100] flex items-center justify-center">
+  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
+</div> -->
+
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<div class="bg-[#F7FDF9]">
+  <div class="dga-container pt-8 pb-8 md:pb-10">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+      <div *ngIf="showLogo" class="w-full xl:col-span-8">
+        <app-skeleton [row]="[1]"></app-skeleton>
+      </div>
+
+      <div *ngIf="!showLogo" class="w-full xl:col-span-8">
+        <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+          [noLink]="'text-[#9DA4AE]'" [language]="language" [pageName]="pageName">
+        </app-dga-breadcrumb>
+        <div class="flex justify-between flex-wrap items-center">
+          <h2 class="dga-text-30  my-6 ">
+            {{language === 'en' ? pageName.en : pageName.ar}}
+
+          </h2>
+
+          <a [routerLink]="[service?.form?.surveyLink]">
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الاستبيان' : 'Start Survey'" [color]="
+                'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+              "></app-dga-button>
+          </a>
+
+
+        </div>
+        <p class="text-[var(--dga-black-text-color)] dga-text-title-desc">
+          {{ language == 'ar' ? this.headerContent.ar : this.headerContent.en }}
+        </p>
+      </div>
+    </div>
+
+
+  </div>
+
+
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-12 dga-container gap-8 relative ">
+  <div *ngIf="showLogo" class="xl:col-span-8">
+    <app-skeleton></app-skeleton>
+  </div>
+  <!-- right Column: -->
+  <div *ngIf="!showLogo" class="xl:col-span-8">
+
+    <div class="my-4">
+      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == "en" ? "Question" : "سؤال الاستشارة" }}
+      </h3>
+      <app-content>
+        <p class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+          data-aos-delay="300">
+          {{en == "en" ? service?.form?.Question?.en : service?.form?.Question?.ar}}
+        </p>
+      </app-content>
+    </div>
+
+    <div class="my-4">
+      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == "en" ? "Answers" : "الإجابات" }}
+      </h3>
+      <app-content>
+        <ul class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+          data-aos-delay="300">
+          <li class="list-disc list-inside" *ngFor="let answer of service?.form?.Answer">
+            {{en == "en" ? answer.en : answer.ar}}
+          </li>
+        </ul>
+      </app-content>
+    </div>
+
+    <div class="my-4">
+      <h3 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == "en" ? "Expected Impact" : "الأثر المتوقع" }}
+      </h3>
+      <app-content>
+        <p class="dga-text-title-desc" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+          data-aos-delay="300">
+          {{en == "en" ? service?.form?.effect?.en: service?.form?.effect?.ar}}
+        </p>
+      </app-content>
+    </div>
+
+
+  </div>
+
+  <!-- left Column: Information Section -->
+  <div class="xl:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg relative xl:-top-[190px]">
+
+    <app-public-visuals-details-box [service]="service"></app-public-visuals-details-box>
+
+  </div>
+</div>
+
+
+<div class="dga-container py-4">
+  <app-dga-suggestions></app-dga-suggestions>
+</div>
