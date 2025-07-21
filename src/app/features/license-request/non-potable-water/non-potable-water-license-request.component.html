@@ -252,16 +252,16 @@
 
         <!-- Municipal License -->
         <app-file-dropzone [control]="$any(form.get('municipalLicense'))"
-          [label]="en == 'en' ? 'Municipal License' : 'رخصة البلدية'"
+          [label]="en == 'en' ? 'Municipal License (If any)' : 'رخصة البلدية (إن وُجد)'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [isRequired]="false">
         </app-file-dropzone>
 
         <!-- Transit License -->
         <app-file-dropzone [control]="$any(form.get('transitLicense'))"
-          [label]="en == 'en' ? 'Transit License' : 'رخصة المرور'"
+          [label]="en == 'en' ? 'Transit License (If any)' : 'رخصة المرور (إن وُجد)'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [isRequired]="false">
         </app-file-dropzone>
 
         <!-- Water Source License -->
