@@ -56,6 +56,25 @@ export class DgaRegulationsRulesComponent {
 
   ruleList = [
     {
+      id: 'Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services',
+      TitleAr: 'قواعد التزام المرخص له بأنشطة تقديم خدمات المياه',
+      TitleEn: 'Regulations Governing the Licensee’s Compliance in Providing Water Services',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+    {
+      id: 'Regulations_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Developments_and_Development_Projects',
+      TitleAr: 'قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة والمشاريع التنموية',
+      TitleEn: 'Regulations for the Provision of Water and Wastewater Services to Approved Developments and Development Projects',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+
+
+
+
+    {
       TitleAr: 'الدليل الإرشادي لخدمة تصعيد الشكاوى',
       TitleEn: 'Complaints Escalation Service Guide',
       categoryAr: 'الأدلة',

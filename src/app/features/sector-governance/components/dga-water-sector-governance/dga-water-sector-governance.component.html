@@ -48,7 +48,7 @@
   </section>
 
   <!-- Operations section -->
-  <section class="w-full">
+  <section class="w-full ">
     <div class="dga-container py-14 xl:py-20 relative" data-aos="fade-up" data-aos-duration="600"
       data-aos-easing="ease-out" data-aos-once="true">
 
@@ -58,23 +58,38 @@
         {{ language === 'ar' ? 'العمليات' : 'Operations' }}
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div *ngFor="let item of operations; let i = index" class="flex flex-col h-full" data-aos="fade-up"
-          [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'" [attr.data-aos-delay]="(i * 150) + 300"
-          [attr.data-aos-once]="'true'">
-          <h2 class="text-xl font-bold mb-4 text-center h-14 flex items-center justify-center">
-            {{ item.title[language] }}
-          </h2>
-          <div class="flex-1 flex items-center justify-center">
-            <div class="grid gap-4 w-full"
-              [ngClass]="{'grid-cols-2': item.logos.length > 1, 'grid-cols-1': item.logos.length === 1}">
-              <img *ngFor="let logo of item.logos" [src]="logo" [alt]="'Logo'"
-                class="w-full h-40 object-contain object-center mx-auto" />
+      <div class="self-stretch" style="position: relative" #swiperSection>
+        <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="10" pagination="true"
+          id="swiper-section" pagination-clickable="true" [autoplay]="{
+          delay: 4000,
+          pauseOnMouseEnter: true,
+          disableOnInteraction: false
+        }" navigation="false" [breakpoints]="{
+          '600': { slidesPerView: 1, spaceBetween: 0},
+          '768': { slidesPerView: 2, spaceBetween: 5, speed: 500},
+          '1025': { slidesPerView: 3, spaceBetween: 5, speed: 2000}
+        }" [allowTouchMove]="true">
+          <swiper-slide *ngFor="let item of operations" class="aos-init aos-animate mb-10 px-1 py-4 h-auto">
+            <div class="h-full">
+              <div class="w-full p-4 flex flex-col gap-4 rounded-2xl">
+
+                <h2 class="text-xl font-bold mb-4 text-center h-14 flex items-center justify-center">
+                  {{ item.title[language] }}
+                </h2>
+                <div class="grid gap-4 w-full grid-cols-1">
+                  <div *ngFor="let logo of item.logos"
+                    class="w-full max-w-xs h-40 flex items-center justify-center bg-white p-2 rounded-2xl mx-auto">
+                    <img [src]="logo" [alt]="'Logo'" class="max-w-full max-h-full object-contain" />
+                  </div>
+                </div>
+
+              </div>
             </div>
-          </div>
-        </div>
+          </swiper-slide>
+        </swiper-container>
       </div>
     </div>
   </section>
+
 
 </app-dga-page-container>

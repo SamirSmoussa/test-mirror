@@ -1,5 +1,5 @@
 import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { Component, OnInit, Inject, PLATFORM_ID, ElementRef, ViewChild, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
@@ -7,13 +7,19 @@ import { IPreviousRoutes } from "../../../../_shared/components/page-container/I
 import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-card-info/dga-card-info.component";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { IOperations } from "./IOperations.interface";
+import { register } from 'swiper/element/bundle';
 
+if (typeof window !== 'undefined') {
+  register();
+}
 @Component({
   selector: 'app-dga-water-sector-governance',
   templateUrl: './dga-water-sector-governance.component.html',
   styleUrls: ['./dga-water-sector-governance.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaCardInfoComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaCardInfoComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+
 })
 export class DgaWaterSectorGovernanceComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -84,6 +90,13 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
     }
   ];
 
+
+  swiperId: number = 1;
+  totalSlides: number = 0;
+  isMoreNext: boolean = true;
+  isMorePrevious: boolean = false;
+  clickCount: number = 0;
+  run_slide = false;
 
   // Regulatory and Planning Oversight
   regulatoryAndPlanningOversightTitle: ILocalizedItem = {
@@ -211,8 +224,8 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
       logos: [
         // 'assets/images/water-sector-governance/logos/3.svg',
         // 'assets/images/water-sector-governance/logos/8.svg',
-        // 'assets/images/water-sector-governance/logos/1.svg',
         'assets/images/water-sector-governance/logos/swcc.svg',
+        // 'assets/images/water-academy/1-4.png',
 
 
 
@@ -233,7 +246,20 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
       title: { en: 'Water Reuse', ar: 'إعادة استخدام المياه' },
       logos: ['assets/images/water-sector-governance/logos/sio.png'],
     },
+    {
+      title: { en: 'Threshing', ar: 'الترشيد' },
+      logos: ['assets/images/water-sector-governance/logos/water.svg'],
+    },
   ];
+
+  @ViewChild('swiperRef') swiper!: ElementRef;
+  // SSR-safe properties
+  private observer?: IntersectionObserver;
+  private swiperInitialized = false;
+  private isVisible = false;
+  private retryAttempts = 0;
+  private readonly maxRetryAttempts = 5;
+  private retryTimeout?: any;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -249,5 +275,156 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
       this.keywords,
       this.language
     );
+  }
+
+  ngAfterViewInit(): void {
+    // Only run browser-specific code in browser environment
+    if (this.isBrowser) {
+      // Use setTimeout to ensure DOM is fully rendered
+      setTimeout(() => {
+        this.initializeSwipers();
+      }, 100);
+    }
+  }
+
+  ngOnDestroy(): void {
+    // Clean up browser-specific resources
+    if (this.isBrowser) {
+      if (this.observer) {
+        this.observer.disconnect();
+      }
+      if (this.retryTimeout) {
+        clearTimeout(this.retryTimeout);
+      }
+    }
+  }
+
+  // SSR-safe swiper initialization
+  private initializeSwipers(): void {
+    if (!this.isBrowser) return;
+
+    try {
+      this.initializeMainSwiper();
+    } catch (error) {
+      console.warn('Swiper initialization failed, retrying...', error);
+      this.retryInitialization();
+    }
+  }
+
+  private initializeMainSwiper(): void {
+    if (this.swiper?.nativeElement) {
+      // Check if swiper is already initialized
+      if (!this.swiper.nativeElement.swiper) {
+        this.swiper.nativeElement.initialize();
+      }
+
+      // Wait for swiper to be ready
+      this.waitForSwiperReady(() => {
+        if (this.swiper.nativeElement.swiper) {
+          // Stop autoplay initially
+          this.swiper.nativeElement.swiper.autoplay?.stop();
+          this.swiperInitialized = true;
+
+          // Setup intersection observer after swiper is ready
+          this.setupIntersectionObserver();
+        }
+      });
+    }
+  }
+
+
+
+  private waitForSwiperReady(callback: () => void): void {
+    if (this.swiper?.nativeElement?.swiper) {
+      callback();
+    } else {
+      setTimeout(() => {
+        if (this.retryAttempts < this.maxRetryAttempts) {
+          this.retryAttempts++;
+          this.waitForSwiperReady(callback);
+        } else {
+          console.warn('Swiper failed to initialize after maximum retry attempts');
+        }
+      }, 100);
+    }
+  }
+
+  private retryInitialization(): void {
+    if (this.retryAttempts < this.maxRetryAttempts) {
+      this.retryTimeout = setTimeout(() => {
+        this.retryAttempts++;
+        this.initializeSwipers();
+      }, 500);
+    }
+  }
+
+  // SSR-safe intersection observer setup
+  private setupIntersectionObserver(): void {
+    if (!this.isBrowser || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    try {
+      const options: IntersectionObserverInit = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.3 // Trigger when 30% is visible for better UX
+      };
+
+      this.observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          this.isVisible = entry.isIntersecting;
+
+          if (this.isVisible && this.swiperInitialized) {
+            this.startAutoplay();
+          } else if (!this.isVisible && this.swiperInitialized) {
+            this.stopAutoplay();
+          }
+        });
+      }, options);
+
+      // Observe the swiper container
+      if (this.swiper?.nativeElement) {
+        this.observer.observe(this.swiper.nativeElement);
+      }
+    } catch (error) {
+      console.warn('IntersectionObserver setup failed:', error);
+      // Fallback: start autoplay immediately
+      this.startAutoplay();
+    }
+  }
+
+  // Safe autoplay control methods
+  private startAutoplay(): void {
+    if (!this.isBrowser || !this.swiperInitialized) return;
+
+    try {
+      if (this.swiper?.nativeElement?.swiper?.autoplay) {
+        this.swiper.nativeElement.swiper.autoplay.start();
+      }
+    } catch (error) {
+      console.warn('Failed to start autoplay:', error);
+    }
+  }
+
+  private stopAutoplay(): void {
+    if (!this.isBrowser || !this.swiperInitialized) return;
+
+    try {
+      if (this.swiper?.nativeElement?.swiper?.autoplay) {
+        this.swiper.nativeElement.swiper.autoplay.stop();
+      }
+    } catch (error) {
+      console.warn('Failed to stop autoplay:', error);
+    }
+  }
+
+  // Public method for manual control (if needed)
+  public toggleAutoplay(): void {
+    if (this.isVisible) {
+      this.stopAutoplay();
+    } else {
+      this.startAutoplay();
+    }
   }
 }

@@ -40,8 +40,8 @@ export class WaterAcademyComponent {
   pageName: ILocalizedItem = { en: 'Water Academy', ar: 'أكاديمية المياه' };
 
   description: ILocalizedItem = {
-    ar: 'في أكاديميــة الميــاه -الذراع التدريبي للهيئة السعودية للمياه-، نحن نلتزم بصناعة مستقبل قطاع المياه مــن خلال التــميز في التدريــب والابتــكار. وتتمثل مهمتنــا في بناء القدرات وتطوير الكفاءات في قطــاع الميــاه عبر تزويــد الأفــراد بالمعرفــة، وتمكين الشركات بقوى عاملة مهنية متخصصة وفعالة، تدعم الابتكار وتواكب أحدث التقنيــات والمعايير الدولية. سواء كنت قائداً، مهندساً، فنياً، أو طالباً في جهة محلية أو دولية، فإننــا نوفر فرصــاً تدريبية شــاملة تمكٌن الأفراد والجهات من إحداث تأثير إيجابي في المجتمــع، والبيئــة والاقتصــاد. انضم إلينا  في رحلتنــا نحو مســتقبل مســتدام يُلهم الأجيـال القادمة.',
-    en: 'At the Water Academy — the training arm of the Saudi Water Authority — we are committed to shaping the future of the water industry through excellence in training and innovation. Our mission is to build capabilities and develop competencies across the water sector by equipping individuals with knowledge and empowering companies with a specialized, professional workforce that drives innovation and aligns with the latest technologies and international standards. Whether you are a leader, engineer or technician from a local or international entity, we offer comprehensive training opportunities that enable individuals to make a positive impact on society, the environment, and the economy. Join us on our journey toward a sustainable future that inspires generations to come.'
+    ar: 'الذراع التدريبي للهيئة السعودية للمياه-، تلتزم بصناعة مستقبل قطاع المياه مــن خلال التــميز في التدريــب والابتــكار.',
+    en: 'At the Water Academy — the training arm of the Saudi Water Authority — is dedicated shaping the future of the water industry through excellence in training and innovation.',
   };
   keywords: ILocalizedItem = {
     en: 'Water Academy, Saudi Water Authority, training, capacity building, innovation, water sector, sustainable development, international standards, professional workforce, knowledge empowerment, technical training, future of water',
@@ -61,21 +61,21 @@ export class WaterAcademyComponent {
     {
       id: 1,
       title: { en: 'Our Vision', ar: 'رؤيتنا' },
-      desc: { en: 'To become the world’s leading source for professionals in the water industry.', ar: 'أن نصبــــــــح المصـــــــدر العالمــــــــي الرئيـــســـــــــي لمحترفــــــــي صناعــــــة الميـــــــاه. ' },
+      desc: { en: 'To become the world’s leading source for professionals in the water industry.', ar: ' المصـــــــدر العالمــــــــي الرئيـــســـــــــي لمحترفــــــــي صناعــــــة الميـــــــاه.' },
       img: '../../../../../assets/images/water-academy/vision.jpg'
     },
     {
       id: 2,
       title: { en: 'Our Mission', ar: 'رسالتنا' },
-      desc: { en: 'To bring water security to the world by developing and empowering professional water specialists to design, implement, and operate innovative water supply solutions characterized by sustainability and operational efficiency.', ar: 'أن نجلــــــــــب الأمـــــــــــن المـــــــائي إلى العــــــــالم عــــــــبر تطويـــــــــــر أخصــــــــــائي المـيــــــــــــاه المحترفـــــــــين وتـمـكـيـنـهـــــــــــــــم مــن تصميـــــــــــــم وتـنفـيـــــــــذ وتشغيـــــــل حلـــول نوعيـــــة لإمـدادات الميـــــاه تمتــــــاز بالاستدامــــــــة والكفـــاءة التـــشــغيــليــة.' },
+      desc: { en: 'To bring water security to the world by developing and empowering professional water specialists to design, implement, and operate innovative water supply solutions characterized by sustainability and operational efficiency.', ar: 'جلــــــــــب الأمـــــــــــن المـــــــائي إلى العــــــــالم عــــــــبر تطويـــــــــــر أخصــــــــــائي المـيــــــــــــاه المحترفـــــــــين وتـمـكـيـنـهـــــــــــــــم مــن تصميـــــــــــــم وتـنفـيـــــــــذ وتشغيـــــــل حلـــول نوعيـــــة لإمـدادات الميـــــاه تمتــــــاز بالاستدامــــــــة والكفاءة التشغيلية.' },
       img: '../../../../../assets/images/water-academy/mission.jpg'
     },
-    {
-      id: 3,
-      title: { en: 'Our Direction', ar: 'توجهنا ' },
-      desc: { en: 'At the Water Academy, we believe it is our mission to lead the way toward achieving global water security by developing and qualifying professional water specialists, and empowering them to design, implement, and operate innovative water supply solutions that are both sustainable and cost-efficient. Through this, we aim to contribute to the Kingdom’s economic and environmental growth and support the realization of Saudi Vision 2030 goals. ', ar: 'في أكاديميــة الميــاه، نؤمن بأن مهمتنــا هي قيادة الطريــق نحــو تحقيــق الأمــن المائي على مستوى العــالم، وذلك من خلال تطويــر وتأهيل أخصائيّ الميــاه المـحترفين، وتمكينهـم مـن تصميـم وتنفيـذ وتشـغيل حلـول نوعيـة لإمـدادات الميـاه تتسم بالاسـتدامة والكفاءة من حيث التكلفة. نهدف من خلال ذلك إلى الإسهام في النمـو الاقتصـادي والبـيئي للمملكـة، ودعم تحقيـق مستهدفات رؤية السعودية 2030.' },
-      img: '../../../../../assets/images/water-academy/direction.jpg'
-    }
+    // {
+    //   id: 3,
+    //   title: { en: 'Our Direction', ar: 'توجهنا ' },
+    //   desc: { en: 'At the Water Academy, we believe it is our mission to lead the way toward achieving global water security by developing and qualifying professional water specialists, and empowering them to design, implement, and operate innovative water supply solutions that are both sustainable and cost-efficient. Through this, we aim to contribute to the Kingdom’s economic and environmental growth and support the realization of Saudi Vision 2030 goals. ', ar: 'في أكاديميــة الميــاه، نؤمن بأن مهمتنــا هي قيادة الطريــق نحــو تحقيــق الأمــن المائي على مستوى العــالم، وذلك من خلال تطويــر وتأهيل أخصائيّ الميــاه المـحترفين، وتمكينهـم مـن تصميـم وتنفيـذ وتشـغيل حلـول نوعيـة لإمـدادات الميـاه تتسم بالاسـتدامة والكفاءة من حيث التكلفة. نهدف من خلال ذلك إلى الإسهام في النمـو الاقتصـادي والبـيئي للمملكـة، ودعم تحقيـق مستهدفات رؤية السعودية 2030.' },
+    //   img: '../../../../../assets/images/water-academy/direction.jpg'
+    // }
   ]
 
   Objectives = [
@@ -471,6 +471,21 @@ export class WaterAcademyComponent {
     }
   ]
 
+
+  Roles = [
+    {
+      ar: 'بناء القدرات وتطوير الكفاءات في قطــاع الميــاه.',
+      en: '- Building capabilities and develop competencies across the water sector.'
+    },
+    {
+      ar: 'تمكين الشركات بقوى عاملة مهنية متخصصة وفعالة.',
+      en: '-Empowering companies with a specialized, professional workforce.'
+    },
+    {
+      ar: 'دعم الابتكار وتواكب أحدث التقنيــات والمعايير الدولية. ',
+      en: '-Supporting innovation and aligns with the latest technologies and international standards.'
+    }
+  ]
 
 
   communicationChannels: ILocalizedItem = {

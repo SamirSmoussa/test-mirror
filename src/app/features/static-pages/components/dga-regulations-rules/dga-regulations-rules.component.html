@@ -106,14 +106,14 @@
                     </td>
                     <td class="px-4 py-2">
                       <div class="w-fit h-fit flex items-center justify-center">
-                        <a *ngIf="rule.categoryEn != 'Guides' "
+                        <a *ngIf="rule.categoryEn !== 'Guides' "
                           [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank"
                           [download]="rule.id + '.pdf'">
                           <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
                             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
                           </app-dga-button>
                         </a>
-                        <a *ngIf="rule.categoryEn == 'Guides' " [href]="rule.id" target="_blank">
+                        <a *ngIf="rule.categoryEn === 'Guides' " [href]="rule.id" target="_blank">
                           <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
                             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
                           </app-dga-button>
