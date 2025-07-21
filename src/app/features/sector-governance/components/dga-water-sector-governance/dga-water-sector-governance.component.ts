@@ -31,6 +31,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
       title: { en: 'Water sector system', ar: 'قطاع المياه' },
     },
   ];
+  // Water system
 
   pageName: ILocalizedItem = {
     en: ' Water system',
