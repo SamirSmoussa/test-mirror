@@ -34,23 +34,23 @@ export class DgaRelatedSectorsComponent implements OnInit {
 
   language: string = $localize`:@@en:en`;
   pageName: ILocalizedItem = {
-    en: 'Water sector system',
-    ar: 'منظومـة قطـاع الميـاه',
+    en: 'Water system',
+    ar: 'منظومـة الميـاه',
   };
 
   tabs = [
-    { en: 'Production', ar: 'الإنتاج', slug: 'swcc', isActive: true },
-    { en: 'Water Transmission', ar: 'النقل', slug: 'wttco', isActive: false },
+    { en: 'Water Desalination​', ar: 'تحليــة الميــاه​', slug: 'swcc', isActive: true },
+    { en: 'Water Transmission Company​', ar: 'شركة نقل المياه', slug: 'wttco', isActive: false },
     {
-      en: 'Distribution and Treatment',
-      ar: 'التوزيع والمعالجة',
+      en: 'National Water Company',
+      ar: 'شركة المياه الوطنية',
       slug: 'nwc',
       isActive: false,
     },
-    { en: 'Reuse Water', ar: 'إعادة الاستخدام', slug: 'sio', isActive: false },
+    { en: 'Saudi Irrigation Organization​', ar: 'المؤسسة العامة للري', slug: 'sio', isActive: false },
     {
-      en: 'Water Sector Privatization',
-      ar: 'تخصيص قطاع المياه',
+      en: 'Saudi Water Partnership Company (SWPC)​​',
+      ar: 'الشركة السعودية لشراكات المياه',
       slug: 'swpc',
       isActive: false,
     },
@@ -59,12 +59,11 @@ export class DgaRelatedSectorsComponent implements OnInit {
   currentTab = 0;
 
   sectorTypes: SectorType[] = [
-    new SectorType(1, 'Water Sector Privatization', 'تخصيص قطاع المياه'),
-    new SectorType(2, 'Reuse Water', 'إعادة الاستخدام'),
-    new SectorType(3, 'Distribution and Treatment', 'التوزيع والمعالجة'),
-    // new SectorType(4, "Water Transmission and storage", "النقل والخزن"),
-    new SectorType(4, 'Water Transmission', 'النقل'),
-    new SectorType(5, 'Production', 'الإنتاج'),
+    new SectorType(1, 'Saudi Water Partnership Company (SWPC)​​', 'الشركة السعودية لشراكات المياه'),
+    new SectorType(2, 'Saudi Irrigation Organization​', 'المؤسسة العامة للري'),
+    new SectorType(3, 'National Water Company', 'شركة المياه الوطنية'),
+    new SectorType(4, 'Water Transmission Company​', 'شركة نقل المياه'),
+    new SectorType(5, 'Water Desalination​', 'تحليــة الميــاه​'),
   ];
 
   sectors: Sector_2[] = [
@@ -586,6 +585,16 @@ export class DgaRelatedSectorsComponent implements OnInit {
         en: 'The Kingdom of Saudi Arabia views the sea as a strategic source of potable water. Since the inception of utilizing seawater to meet its growing water needs, the Kingdom has maintained a leading position in desalinated water production. Today, it stands as the world’s largest producer of desalinated water, with a daily output exceeding 11.1 million cubic meters ,an achievement built on decades of innovation, development, and unwavering commitment.​ Water Desalination, the transitional operational arm of the Saudi Water Authority, plays a vital role in securing the Kingdom’s water supply. It operates and maintains modern desalination systems along both the eastern and western coastlines and develops systems for desalinating groundwater and surface water. Backed by over half a century of technical expertise and a national vision rooted in sustainability and innovation, Water Desalination continues to drive progress in the sector.​ Saudi Arabia has made significant strides in the desalination industry, not only expanding production , but also enhancing efficiency and pioneering cutting-edge technologies. Water Desalination has achieved a remarkable milestone by producing more water with less energy and at lower operational costs.​ As part of the broader water ecosystem in the Kingdom, Water Desalination serves as a strategic pillar of Saudi Vision 2030. It reflects the Kingdom’s ability to overcome environmental and engineering challenges in service of people and sustainable development, setting a global benchmark in natural resource management.​​',
         ar: 'تنظُر المملكة العربية السعودية إلى البحر بوصفه موردًا إستراتيجيًّا للمياه المحلاة، فمنذ أن بدأت فكرة استثماره لتأمين حاجتها من الإمداد المائي، ما تزال المملكة تتبوأ مركز الريادة في إنتاج المياه المحلاة، حتى أصبحت اليوم أكبر منتج للمياه المحلاة في العالم، بطاقةٍ يومية تتجاوز 11.1 مليون متر مكعب، نتيجة لعقود من العمل، والتطوير، والرهان على الابتكار.​ وتعمل "تحلية المياه" الذراع التشغيلي المرحلي للهيئة السعودية للمياه على تأمين الإمداد المائي للمملكة، من خلال تشغيل وصيانة منظومات التحلية الحديثة على السواحل الشرقية والغربية لتحلية مياه البحر، إلى جانب تطوير منظومات تحلية المياه الجوفية والسطحية، مستندة إلى خبرة تقنية رائدة تجاوزت نصف قرن، وإرادة وطنية من أولوياتها الاستدامة والابتكار.​ وسجّلت المملكة قفزات نوعية في صناعة التحلية، تعدت حجم الإنتاج إلى تعزيز الكفاءة، والتقنيات المبتكرة، فيما استطاعت "تحلية المياه" أن تحقّق إنجازًا فريدًا من خلال إنتاج كميات مياه أكثر باستهلاك طاقةٍ أقل، وتكلفة تشغيلية منخفضة.​ وتبرز "تحلية المياه" ضمن منظومة المياه في المملكة التي تعدُّ ركيزة إستراتيجية لرؤية السعودية 2030، وشاهدًا على قدرة السعودية في تطويع التحديات البيئية والهندسية لخدمة الإنسان والتنمية، وابتكار نموذج يحتذى به في إدارة الموارد الطبيعية على المستوى العالمي.​'
       },
+      Roles: [
+        {
+          ar: 'تحلية مياه البحر.',
+          en: 'Desalination of seawater.'
+        },
+        {
+          ar: 'إيصال المياه المحلاة المنتجة لمختلف مناطق المملكة العربية السعودية.',
+          en: 'Producing and supplying desalinated water to various regions of the Kingdom of Saudi Arabia.'
+        },
+      ],
       Vision: {
         en: 'To lead and excel globally in the water desalination industry.​',
         ar: 'الريادة والتميز عالمياً في صناعة تحلية المياه.​',
