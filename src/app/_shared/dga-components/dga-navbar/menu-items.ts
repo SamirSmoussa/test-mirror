@@ -215,23 +215,25 @@ export const menuItems: MenuItem[] = [
     url: '',
     children: [
       {
-        title: 'قطاع المياه',
-        titleEn: 'Water Sector System',
+        title: 'منظومة المياه',
+        titleEn: 'Water system',
         hasTitle: true,
         children: [
           {
-            title: 'حوكمة قطاع المياه',
-            titleEn: 'Water Sector Governance',
+            title: 'منظومة المياه',
+            titleEn: 'Water system',
             url: '/water-sector-governance',
           },
           {
-            title: 'الإنتاج',
-            titleEn: 'Production',
+
+            title: 'تحليــة الميــاه​',
+            titleEn: 'Water Desalination​',
             url: '/related-sectors/swcc',
           },
           {
-            title: 'النقل',
-            titleEn: 'Transmission',
+
+            title: 'شركة نقل المياه',
+            titleEn: 'Water Transmission Company​',
             url: '/related-sectors/wttco',
           },
         ],
@@ -242,19 +244,19 @@ export const menuItems: MenuItem[] = [
         hasTitle: false,
         children: [
           {
-            title: 'التوزيع والمعالجة',
-            titleEn: 'Distribution and Treatment',
+            titleEn: 'National Water Company',
+            title: 'شركة المياه الوطنية',
             url: '/related-sectors/nwc',
           },
 
           {
-            title: 'إعادة الاستخدام',
-            titleEn: 'Reuse',
+            titleEn: 'Saudi Irrigation Organization',
+            title: 'المؤسسة العامة للري',
             url: '/related-sectors/sio',
           },
           {
-            title: 'تخصيص قطاع المياه',
-            titleEn: 'Water Sector Privatization',
+            titleEn: 'Saudi Water Partnership Company (SWPC)',
+            title: 'الشركة السعودية لشراكات المياه',
             url: '/related-sectors/swpc',
           },
         ],
