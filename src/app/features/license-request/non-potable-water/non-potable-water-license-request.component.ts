@@ -182,8 +182,10 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       nationalIdFile: [null],
       commercialRegisterFile: [null],
       ownershipDocument: [null, Validators.required],
-      municipalLicense: [null, Validators.required],
-      transitLicense: [null, Validators.required],
+      // municipalLicense: [null, Validators.required],
+      // transitLicense: [null, Validators.required],
+      municipalLicense: [null],
+      transitLicense: [null],
       waterSourceLicense: [null]
     });
   }
