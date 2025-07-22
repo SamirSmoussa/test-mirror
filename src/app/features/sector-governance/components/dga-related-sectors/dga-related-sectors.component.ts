@@ -54,6 +54,12 @@ export class DgaRelatedSectorsComponent implements OnInit {
       slug: 'swpc',
       isActive: false,
     },
+    {
+      en: 'Maee Center​',
+      ar: 'مركز مائي',
+      slug: 'maee',
+      isActive: false,
+    },
   ];
 
   currentTab = 0;
@@ -64,6 +70,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
     new SectorType(3, 'National Water Company', 'شركة المياه الوطنية'),
     new SectorType(4, 'Water Transmission Company​', 'شركة نقل المياه'),
     new SectorType(5, 'Water Desalination​', 'تحليــة الميــاه​'),
+    new SectorType(6, 'Maee Center​', 'مركز مائي'),
   ];
 
   sectors: Sector_2[] = [
@@ -157,6 +164,26 @@ export class DgaRelatedSectorsComponent implements OnInit {
       'swpc',
       ['Saudi Water Partnership Company'],
       ['الشركة السعودية لشراكات المياه'],
+      [
+        'The supply chain in the Kingdom of Saudi Arabia relies on a network of stakeholders that play a vital role in ensuring the sustainability of water supplies across the country. This encompasses production, transmission, storage, and distribution systems, as well as wastewater treatment and reuse systems. In this context, the Saudi Water Partnerships Company plays a pivotal role in enhancing private sector participation within the water sector and its ecosystem.<br> <br> Aligned with Saudi Vision 2030, the Saudi Water Partnerships Company actively contributes to achieving the targets of the National Water Strategy. Its mission is to ensure the sustainability and security of water resources, protect the environment, provide reliable supply, deliver services that meet beneficiary satisfaction, and strengthen governance to support economic and social development.<br> <br> Saudi Water Partnerships Company is a leading entity in the Kingdom’s water sector, wholly owned by the Ministry of Finance. It was established in 2003 as a Limited Liability Company pursuant to the Supreme Economic Council Resolution No. (23/5) dated 23/3/1423 AH, with the objective of activating public-private partnership (PPP) within the framework of the sector’s partnership system. <br> <br> The Company acts as the primary purchaser of all types of water, including desalinated, purified, and treated water. It is also responsible for issuing and managing contracts for water and wastewater projects, transmission lines, strategic storage facilities, and dams. Additionally, it contributes specialized consultancy services in privatization, project development, and contract management, supporting the development, efficiency, and sustainability of the water sector’s infrastructure. ',
+      ],
+      [
+        'تعتمد سلسلة التوريد في المملكة العربية السعودية على مجموعة من الجهات المعنية، التي تلعب دورًا كبيرًا في ضمان استدامة إمدادات المياه في المملكة، بدءًا من أنظمة الإنتاج، النقل، التخزين، والتوزيع​، وصولاً إلى أنظمة معالجة مياه الصرف الصحي، واستخدام​ المياه المتجددة، وهنا يأتي دور الشركة السعودية لشراكات المياه في تعزيز مشاركة القطاع الخاص في قطاع المياه، ونظامه​ البيئي.<br> <br>  بالمواكبة مع رؤية المملكة   2030 ينطلق  دور الشركة السعودية لشراكات المياه بالمساهمة الفعالة في تحقيق مستهدفات الإستراتيجية الوطنية للمياه من أجل ضمان استدامة وتأمين موارد المياه، والمحافظة على البيئة، وتوفير​ إمداد آمن، وتقديم خدمات ترتقي برضا المستفيدين، وتعزيز الحوكمة؛ للمساهمة​ في تحقيق التنمية الاقتصادية والاجتماعية.<br> <br> وتُعد الشركة كيانًا رائدًا في قطاع المياه بالمملكة العربية السعودية، وتعود ملكيتها بالكامل إلى وزارة المالية، تأسست في عام2003م بوصفها شركة ذات مسؤولية محدودة، بموجب قرار المجلس الاقتصادي الأعلى رقم (23/5) بتاريخ 23/ 3/ 1423هـ​ بهدف تفعيل الشراكة بين القطاعين العام والخاص ضمن إطار نظام الشراكة بين القطاعين (PPP). <br> <br> تضطلع الشركة بدور المشتري الرئيس لجميع أنواع المياه من بينها (المياه المحلاة، والمنقاة، والمعالجة) وغيرها، كما تتولى مهام طرح وإدارة عقود مشروعات المياه والصرف الصحي، ومشروعات خطوط النقل، والخزن الإستراتيجي​ والسدود، إلى جانب مساهمتها في تقديم الخدمات الاستشارية المتخصصة في مجالات الخصخصة، وتطوير المشروعات وإدارة العقود، بما يدعم تطوير البنية التحتية لقطاع المياه، ويعزز كفاءته، واستدامته.​',
+      ]
+    ),
+    new Sector_2(
+      5,
+      this.sectorTypes[5],
+      'Maee Center',
+      "مركز مائي",
+      'Established in 2003, the Saudi Water Partnership Company plays the role of the water sector privatization arm in offering projects for desalinated, purified, treated, and untreated water plants, all other types of water, strategic water storage projects, water transmission line projects, dam projects, signing and managing related agreements, and purchasing and selling all types of water wholesale (not including selling to the consumer) in partnership with the private sector.',
+      'تأسست الشركة السعودية لشراكات المياه عام 2003م؛ حيث تلعب دور ذراع تخصيص قطاع المياه في طرح مشاريع محطات المياه المحلاة والمنقاة والمعالجة وغير المعالجة وجميع أنواع المياه الأخرى ومشاريع الخزن الاستراتيجي للمياه ومشاريع خطوط نقل المياه ومشاريع السدود وتوقيع وإدارة الاتفاقيات المرتبطة بذلك وشراء جميع أنواع المياه وبيعها بالجملة (ولا يشمل بيعها للمستهلك) بالشراكة مع القطاع الخاص',
+      'https://maee.gov.sa/sites/ar/Pages/Home.aspx',
+      null,
+      null,
+      'maee',
+      ['Maee Center'],
+      ['مركز مائي'],
       [
         'The supply chain in the Kingdom of Saudi Arabia relies on a network of stakeholders that play a vital role in ensuring the sustainability of water supplies across the country. This encompasses production, transmission, storage, and distribution systems, as well as wastewater treatment and reuse systems. In this context, the Saudi Water Partnerships Company plays a pivotal role in enhancing private sector participation within the water sector and its ecosystem.<br> <br> Aligned with Saudi Vision 2030, the Saudi Water Partnerships Company actively contributes to achieving the targets of the National Water Strategy. Its mission is to ensure the sustainability and security of water resources, protect the environment, provide reliable supply, deliver services that meet beneficiary satisfaction, and strengthen governance to support economic and social development.<br> <br> Saudi Water Partnerships Company is a leading entity in the Kingdom’s water sector, wholly owned by the Ministry of Finance. It was established in 2003 as a Limited Liability Company pursuant to the Supreme Economic Council Resolution No. (23/5) dated 23/3/1423 AH, with the objective of activating public-private partnership (PPP) within the framework of the sector’s partnership system. <br> <br> The Company acts as the primary purchaser of all types of water, including desalinated, purified, and treated water. It is also responsible for issuing and managing contracts for water and wastewater projects, transmission lines, strategic storage facilities, and dams. Additionally, it contributes specialized consultancy services in privatization, project development, and contract management, supporting the development, efficiency, and sustainability of the water sector’s infrastructure. ',
       ],
@@ -658,6 +685,111 @@ export class DgaRelatedSectorsComponent implements OnInit {
 
 
     },
+    maee: {
+      id: 5,
+      name: {
+        en: 'MAEE Center',
+        ar: 'مركز مائي',
+      },
+      desc: {
+        en: ' Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.​​',
+        ar: 'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.​'
+      },
+      Roles: [
+        {
+          ar: 'إعداد برامجٍ وطنية تعزّز من كفاءة وترشيد المياه.',
+          en: 'Developing national programs that enhance water efficiency and conservation.'
+        },
+        {
+          ar: 'تحديد المؤشرات والأهداف، ورسم الخطط والسياسات.',
+          en: 'Defining performance indicators and objectives, and formulating plans and policies.'
+        },
+
+        {
+          ar: 'وضع الخطوات اللازمة لتحقيق الأهداف ومتابعة نتائجها ومدى فاعليتها.',
+          en: 'Establishing the necessary steps to achieve the objectives, and monitoring outcomes and effectiveness.'
+        },
+        {
+          ar: 'تشجيع الاستثمار والتمويل في المجالات التي تحقق كفاءة وترشيد المياه.',
+          en: 'Encouraging investment and financing in areas that promote water efficiency and conservation.'
+        },
+
+        {
+          ar: ' وضع القواعد اللازمة لتأهيل وترخيص مقدمي خدمات كفاءة وترشيد المياه.',
+          en: 'Establishing regulations for accrediting and licensing water efficiency and conservation service providers.'
+        },
+        {
+          ar: ' تقديم الخدمات الفنية والاستشارية في مجال كفاءة وترشيد المياه​.',
+          en: 'Providing technical and advisory services in the field of water efficiency and conservation.'
+        },
+      ],
+      Vision: {
+        en: 'To be a leading model in water efficiency and conservation , contributing toward achieving water sustainability. ​',
+        ar: 'نموذجًـا رائدًا في مجال كفاءة وترشيد المياه، ومساهمًا فاعلًا في تحقيق الاستدامة المائية.​',
+      },
+      Mission: {
+        en: ' Empowering water-wise strategies in the Kingdom through raising awareness, seamless collaboration with partners, and the facilitation of optimal sustainable practices aligned with economic efficiency. ',
+        ar: ' رفع كفاءة وترشيد استهلاك المياه في المملكة؛ من خلال تعزيز الوعي والتكامل مع الشركاء، وتمكينهم لتطبيق أفضل الممارسات المستدامة وفق حلولٍ اقتصادية مثلى. ​',
+      },
+
+      Values: [
+        {
+          en: 'Passion',
+          ar: 'الشغف',
+        },
+        {
+          en: 'Collaboration',
+          ar: 'التعاون',
+        },
+        {
+          en: 'Excellence',
+          ar: 'التميز',
+        },
+        {
+          en: 'Innovation',
+          ar: 'الابتكار',
+        },
+        {
+          en: 'Transparency',
+          ar: 'الشفافية',
+        },
+      ],
+      Objectives: [
+        {
+          en: 'Contributing in water efficiency across the supply chain​',
+          ar: 'المساهمة في رفع كفاءة المياه عبر سلسلــة الإمداد',
+        },
+        {
+          en: 'Water usage conservation​',
+          ar: 'ترشيد استخدام المياه',
+        },
+        {
+          en: 'Water awareness​',
+          ar: 'تعزيز الوعي المائي',
+        },
+        {
+          en: 'Developing water efficiency and conservation capabilities and techniques​',
+          ar: 'تنمية قدرات وتقنيات كفاءة وترشيد المياه',
+        },
+        {
+          en: 'Achieving cooperation and partnerships​',
+          ar: 'تحقيق التعاون والشراكات',
+        },
+        {
+          en: 'Achieving institutional excellence​',
+          ar: 'تحقيق التميّـز المؤسسي',
+        },
+        {
+          en: 'Healthy working environment​',
+          ar: 'ضمان بيئة عمل ممكّنة',
+        },
+
+      ]
+
+
+
+
+    },
 
   };
 
@@ -794,8 +926,8 @@ export class Sector_2 {
     public description: string,
     public descriptionAr: string,
     public link: string,
-    public image?: string,
-    public imageDefalut?: string,
+    public image?: string | null,
+    public imageDefalut?: string | null,
     public slug?: string,
     public sub_titles?: string[],
     public sub_titlesAr?: string[],

@@ -314,7 +314,7 @@ export class DgaLaborateiesWatiiraComponent {
         },
       ],
 
-      img: '../../assets/images/dga-image/Chemistryv2.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira1.jpg',
     },
     {
       descAr: `
@@ -352,7 +352,7 @@ export class DgaLaborateiesWatiiraComponent {
       ],
 
 
-      img: '../../assets/images/dga-image/Environmentalv2.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira2.jpg',
     },
     {
       descAr: `
@@ -394,7 +394,7 @@ The Advanced Materials and Corrosion Laboratory studies the corrosion behaviour 
       ],
 
 
-      img: '../../assets/images/dga-image/Materialsv2.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira3.jpg',
     },
 
     {
@@ -422,7 +422,7 @@ It is a laboratory specializing in the development and testing of water treatmen
       ],
 
 
-      img: '../../assets/images/dga-image/ReverseOsmosisLaboratory​.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira4.jpg',
     },
 
     {
@@ -458,7 +458,7 @@ It is a laboratory specializing in the development and testing of water treatmen
       ],
 
 
-      img: '../../assets/images/dga-image/ThermalAnalysisLaboratory​.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira5.jpg',
     },
 
 
@@ -524,7 +524,7 @@ It is a laboratory specializing in the development and testing of water treatmen
 
 
 
-      img: '../../assets/images/dga-image/swa_lab.webp',
+      img: '../../assets/images/wtiira/laborateis-watiira6.jpeg',
     },
   ];
   content = this.tabData[0];

@@ -48,7 +48,7 @@ export class DgaResearchAreasComponent {
         },
       ],
 
-      img: '../../assets/images/dga-image/Innovation.webp',
+      img: '../../assets/images/wtiira/research-areas1.jpg',
     },
 
     {
@@ -85,7 +85,7 @@ export class DgaResearchAreasComponent {
           ar: 'تخزين الطاقة​',
         },
       ],
-      img: '../../assets/images/dga-image/Renewable.webp',
+      img: '../../assets/images/wtiira/research-areas4.jpg',
     },
     {
       descAr: `
@@ -118,7 +118,7 @@ A research group specialized in technologies for extracting valuable materials, 
         },
 
       ],
-      img: '../../assets/images/dga-image/Economic.webp',
+      img: '../../assets/images/wtiira/research-areas3.jpg',
     },
     {
       descAr: `
@@ -157,7 +157,7 @@ A research group focused on the use of advanced materials in the water industry,
           ar: 'منع التآكل والسيطرة عليه​',
         },
       ],
-      img: '../../assets/images/dga-image/Sustainable.webp',
+      img: '../../assets/images/wtiira/research-areas2.png',
     },
   ];
   isBrowser: boolean;

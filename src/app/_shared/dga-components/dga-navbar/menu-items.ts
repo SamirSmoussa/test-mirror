@@ -255,9 +255,14 @@ export const menuItems: MenuItem[] = [
             url: '/related-sectors/sio',
           },
           {
-            titleEn: 'Maee Center',
-            title: 'مركز مائي',
+            titleEn: 'Saudi Water Partnership Company (SWPC)',
+            title: 'الشركة السعودية لشراكات المياه',
             url: '/related-sectors/swpc',
+          },
+          {
+            titleEn: 'Maee Center',
+            title: 'المركز الوطني لكفاءة وترشيد المياه مائي',
+            url: '/related-sectors/maee',
           },
         ],
       },
