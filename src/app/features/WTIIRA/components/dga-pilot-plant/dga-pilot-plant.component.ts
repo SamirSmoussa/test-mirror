@@ -46,7 +46,7 @@ export class DgaPilotPlantComponent {
     },
     {
       en: 'Renewable and Clean Energy Units',
-      ar: 'وحدات الطاقة المتجددة والطاقة النظيفة',
+      ar: 'وحدات الطاقة المتجددة والنظيفة',
       isActive: false
     },
     {
@@ -80,7 +80,7 @@ export class DgaPilotPlantComponent {
 
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/dmf.jpg',
         },
         {
           titleAr: 'وحدات التناضح العكسي',
@@ -101,7 +101,7 @@ export class DgaPilotPlantComponent {
      RO stands for Reverse Osmosis, which means reverse filtration against osmotic pressure. RO membrane acts as a molecular sieve to remove up to 99.5% of the solids, microbes, small molecules and organic compounds of molecular weights greater than 300 microns or particles of >0.001 microns in size. It uses semi-permeable membrane to separate water molecules from other suspended and dissolved substances by applying pressure to overcome osmotic pressure.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/ReverseOsmosisUnit.jpg',
         },
       ],
     },
@@ -126,7 +126,7 @@ export class DgaPilotPlantComponent {
      A nanofiltration (NF) membrane is classified as a pressure-driven membrane process, falling between a reverse osmosis (RO) and ultrafiltration (UF) membrane in pore size. It has pore size in the range of 0.1–1 nm with molecular weight cut-off (MWCO) from 200 to 1000 Da. Nanofiltration has been adopted and frequently used in desalination due to its excellent performance in removing organics and bacteria from water. Moreover, its property to separate divalent ions from seawater has been recognized as the vital process feature in seawater brine mining.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/Nano.jpeg',
         },
         {
           titleAr: 'وحدة تركيز الرجيع  الملحي بالأغشية',
@@ -146,7 +146,7 @@ export class DgaPilotPlantComponent {
       Membrane Brine Concentrator (MBC) system is an innovative technology which is recently employed by WTIIRA to concentrate the SWRO brine from 78 g/L up to 250 g/L and promote the brine mining for production of metals and minerals. The MBC process involves the use of Osmotically Assisted RO (OARO) membrane in multistage system with internal recirculation of permeate to enhance monovalent concentration in the final concentrated brine. The process has been proved to be more reliable and economical compared to the thermal concentration process. Additional advantages of the MBC process include increase in product recovery, membrane life and reduction in chemical consumption for the parent desalination plant
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/MBC.jpg',
         },
         {
           titleAr: 'وحدة البلورة',
@@ -165,7 +165,7 @@ export class DgaPilotPlantComponent {
       This pilot unit is a small batch type thermal crystallizer which is suitable to concentrate brine and crystallize sodium chloride (NaCl) salt at high purity (99.8%). It purges a stream called bittern at high mineral concentration. The bittern can be used to extract a number of metals and chemicals such as bromine, calcium, magnesium, potassium, Lithium, Rubidium etc. The crystallization process includes mechanical vapour re-compression (MVR) and forced circulation.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/Crystallizer.jpg',
         },
         {
           titleAr: 'وحدة التحليل الكهربائي العكسي',
@@ -184,7 +184,7 @@ export class DgaPilotPlantComponent {
       Reverse electrodialysis (RED) is a membrane technology for the production of electricity via the “controlled mixing” of solutions at different salt concentrations, i.e., a diluted solution and a concentrated solution. The presence of ion-exchange membranes (IEMs) allows the production of renewable energy by converting the salinity gradient, which would be dissipated during a spontaneous (i.e., uncontrolled) mixing process, into an ionic current and, in a second step, into electricity at the electrodes. In RED, Anion (AEM) and cation (CEM) exchange membranes are arranged alternatingly within a RED cell and the resulting chambers filled alternatingly with high-concentration (brine) and low-concentration solution (water/seawater).
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/RED.jpeg',
         },
         {
           titleAr: 'وحدة التبخير المعزز بالحمل الحراري',
@@ -206,29 +206,9 @@ It can also be used for ZLD applications in wastewater treatment. As it uses a f
 
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/DSC.jpg',
         },
 
-        {
-          titleAr: 'وحدة استخلاص البرومين',
-          titleEn: 'Bromine Extraction Unit',
-          infoAr: 'سنة التشغيل 2025 - الطاقة الإنتاجية 6 كجم/يوم',
-          infoEn: 'Commissioning year: 2025 - Capacity 6 kg/day',
-          descAr: `
-      <p>
-      تُعد هذه الوحدة التجريبية منشأة صغيرة مخصصة لاستخلاص البرومين السائل النقي بنسبة نقاء تبلغ 99.8% من مياه البترن الناتجة من تيار طرد وحدة البلورة.
-تعتمد عملية الاستخلاص على تقنية نفخ الهواء البارد، ما يُسهم في تقليل الحاجة إلى البخار وبالتالي تخفيض الانبعاثات غير المباشرة للغازات الدفيئة.
-تتضمن الوحدة كافة المكونات الأساسية لمنشآت إنتاج البرومين، مثل:
-إزالة البرومين، الامتصاص، الإطلاق، التكثيف، والتنقية.
-      </p>
-      `,
-          descEn: `
-      <p>
-     This pilot unit is a small capacity bromine extraction plant which is suitable to extract pure liquid bromine (99.8%) from seawater bittern obtained from crystallizer purge stream.  The extraction process is based on cold air-blowing which greatly reduces the steam requirement and indirect greenhouse gas emission. The unit includes all essential features of bromine production plant such as bromine stripping, absorption, liberation, condensation and purification.
-      </p>
-      `,
-          img: '../../assets/images/related-sectors/5.png',
-        },
 
         {
           titleAr: 'وحدة استخلاص المغنيسوم',
@@ -246,7 +226,7 @@ It can also be used for ZLD applications in wastewater treatment. As it uses a f
     This pilot unit is a very small capacity magnesium extraction plant which is suitable to extract pure magnesium (99.8%) from the magnesium enriched brine.  The unit is based on a new carbothermic (CT) process using  magnesium oxide (MgO) from seawater brine. Carbon is used to reduce MgO into Mg metal at elevated temperature (1800oC). The CT process is highly efficient compared to the currently dominant Pidgeon process in terms of energy consumption, greenhouse gas emission, waste generation and overall operating cost.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/Magnesium.jpeg',
         },
 
         {
@@ -268,7 +248,29 @@ In this system, SWRO brine plays an important role as solvent. Using the cement 
 This is considered the World’s first demonstration pilot plant for the production of Vaterite CaCO3  using brine with a capacity of 50 ton/year.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/Calcium.jpeg',
+        },
+
+
+        {
+          titleAr: 'وحدة استخلاص البرومين',
+          titleEn: 'Bromine Extraction Unit',
+          infoAr: 'سنة التشغيل 2025 - الطاقة الإنتاجية 6 كجم/يوم',
+          infoEn: 'Commissioning year: 2025 - Capacity 6 kg/day',
+          descAr: `
+      <p>
+      تُعد هذه الوحدة التجريبية منشأة صغيرة مخصصة لاستخلاص البرومين السائل النقي بنسبة نقاء تبلغ 99.8% من مياه البترن الناتجة من تيار طرد وحدة البلورة.
+تعتمد عملية الاستخلاص على تقنية نفخ الهواء البارد، ما يُسهم في تقليل الحاجة إلى البخار وبالتالي تخفيض الانبعاثات غير المباشرة للغازات الدفيئة.
+تتضمن الوحدة كافة المكونات الأساسية لمنشآت إنتاج البرومين، مثل:
+إزالة البرومين، الامتصاص، الإطلاق، التكثيف، والتنقية.
+      </p>
+      `,
+          descEn: `
+      <p>
+     This pilot unit is a small capacity bromine extraction plant which is suitable to extract pure liquid bromine (99.8%) from seawater bittern obtained from crystallizer purge stream.  The extraction process is based on cold air-blowing which greatly reduces the steam requirement and indirect greenhouse gas emission. The unit includes all essential features of bromine production plant such as bromine stripping, absorption, liberation, condensation and purification.
+      </p>
+      `,
+          img: null,
         },
       ],
     },
@@ -292,7 +294,7 @@ This is considered the World’s first demonstration pilot plant for the product
 200 oC due to high-pressure restrictions. This pilot is unique since it is a hybrid system between two different low and high temperature collectors to reduce CAPEX.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/DSC01042.jpg',
         },
 
         {
@@ -313,7 +315,7 @@ This is considered the World’s first demonstration pilot plant for the product
 
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/DSC01048.jpg',
         },
 
         {
@@ -334,7 +336,28 @@ This is considered the World’s first demonstration pilot plant for the product
 
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: '../../../../../assets/images/wtiira/Fresnel.jpg',
+        },
+
+
+
+        {
+          titleAr: 'نظام كهروضوئي مقترن بثلاثة أنواع من البطاريات',
+          titleEn: 'Photovoltaic system coupled with three types of batteries',
+          infoAr: 'سنة التشغيل 2025',
+          infoEn: 'Commissioning year: 2025 ',
+          descAr: `
+      <p>
+     في هذا المشروع، يتم تركيب نظام طاقة شمسية كهروضوئية (PV) بسعة 53 كيلوواط جنبًا إلى جنب مع ثلاثة أنواع مختلفة من بطاريات التخزين: فاناديوم، ليثيوم، ورصاص. هذا النظام مصمم لتشغيل محطة تجريبية للتناضح العكسي (RO) من خلال تشغيل مضختين تعملان بجهد 480 فولت، كل منهما تسحب تيارًا بقوة 60 أمبير.
+يهدف التنفيذ إلى تحسين كفاءة تخزين وتوريد الطاقة، وضمان تشغيل مستمر وموثوق لعملية تنقية المياه. وتتمحور الفكرة الأساسية لتشغيل محطة التناضح العكسي التجريبية باستخدام الألواح الكهروضوئية المقترنة بأنواع مختلفة من البطاريات حول إدارة الطاقة بكفاءة. يتم استخدام أنواع مختلفة من البطاريات (الرصاص الحمضي، الليثيوم أيون، والفاناديوم) لتخزين الطاقة الفائضة التي يتم إنتاجها بواسطة الألواح الكهروضوئية.
+      </p>
+      `,
+          descEn: `
+      <p>
+     In this project, a photovoltaic (PV) solar energy system with a capacity of 53 kilowatts is being installed alongside three different types of storage batteries: Vanadium, Lithium, and Lead. This system is designed to power an experimental reverse osmosis (RO) station by operating two pumps that run on 480 volts, each drawing 60 amperes of current. The implementation aims to optimize energy storage and supply efficiency, ensuring continuous and reliable operation for the water purification process. The key principle of powering a reverse osmosis (RO) pilot plant using photovoltaic (PV) panels combined with different battery types revolves around efficient energy management. Different battery types ( lead-acid, lithium-ion, and vanadium) are used to store the excess energy produced by the PV panels.
+      </p>
+      `,
+          img: '../../../../../assets/images/wtiira/Photovoltaic.jpeg',
         },
 
         {
@@ -353,32 +376,31 @@ This is considered the World’s first demonstration pilot plant for the product
       The pilot plant is designed to produce green hydrogen, utilizing a Proton Exchange Membrane (PEM) electrolyzer with a projected capacity of around 30 Nm3/hr. This groundbreaking initiative is expected to revolutionize the corporation's energy landscape, fostering a transition towards cleaner and more environmentally responsible production methods. The project is on track for completion by December 2024, promising to usher in a new era of green hydrogen production within the SWCC framework.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
-        },
-
-        {
-          titleAr: 'نظام كهروضوئي مقترن بثلاثة أنواع من البطاريات',
-          titleEn: 'Photovoltaic system coupled with three types of batteries',
-          infoAr: 'سنة التشغيل 2025',
-          infoEn: 'Commissioning year: 2025 ',
-          descAr: `
-      <p>
-     في هذا المشروع، يتم تركيب نظام طاقة شمسية كهروضوئية (PV) بسعة 53 كيلوواط جنبًا إلى جنب مع ثلاثة أنواع مختلفة من بطاريات التخزين: فاناديوم، ليثيوم، ورصاص. هذا النظام مصمم لتشغيل محطة تجريبية للتناضح العكسي (RO) من خلال تشغيل مضختين تعملان بجهد 480 فولت، كل منهما تسحب تيارًا بقوة 60 أمبير.
-يهدف التنفيذ إلى تحسين كفاءة تخزين وتوريد الطاقة، وضمان تشغيل مستمر وموثوق لعملية تنقية المياه. وتتمحور الفكرة الأساسية لتشغيل محطة التناضح العكسي التجريبية باستخدام الألواح الكهروضوئية المقترنة بأنواع مختلفة من البطاريات حول إدارة الطاقة بكفاءة. يتم استخدام أنواع مختلفة من البطاريات (الرصاص الحمضي، الليثيوم أيون، والفاناديوم) لتخزين الطاقة الفائضة التي يتم إنتاجها بواسطة الألواح الكهروضوئية.
-      </p>
-      `,
-          descEn: `
-      <p>
-     In this project, a photovoltaic (PV) solar energy system with a capacity of 53 kilowatts is being installed alongside three different types of storage batteries: Vanadium, Lithium, and Lead. This system is designed to power an experimental reverse osmosis (RO) station by operating two pumps that run on 480 volts, each drawing 60 amperes of current. The implementation aims to optimize energy storage and supply efficiency, ensuring continuous and reliable operation for the water purification process. The key principle of powering a reverse osmosis (RO) pilot plant using photovoltaic (PV) panels combined with different battery types revolves around efficient energy management. Different battery types ( lead-acid, lithium-ion, and vanadium) are used to store the excess energy produced by the PV panels.
-      </p>
-      `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: null,
         },
       ],
     },
 
     {
       data: [
+        {
+          titleAr: 'المفاعل الضوئي الحيوي',
+          titleEn: 'Photobioreactor',
+          infoAr: 'سنة التشغيل 2023',
+          infoEn: 'Commissioning year 2023',
+          descAr: `
+      <p>
+      المفاعل الضوئي الحيوي هو نظام يُوفّر بيئة نمو ثابتة للطحالب الدقيقة البحرية، بهدف تعظيم إنتاج الكتلة الحيوية. يُستخدم في زراعة الطحالب الدقيقة المتحملة للملوحة باستخدام المحلول الملحي الناتج من وحدات SWRO، مع الاستفادة من ثاني أكسيد الكربون (CO2) كمصدر للكربون، لتحويل مخلفات التحلية (CO2 والمحلول الملحي) إلى كتلة حيوية ذات قيمة.
+تحتوي الكتلة الحيوية المنتجة على البروتينات، والسكريات المتعددة، والدهون، والصبغات، ما يجعلها مادة أولية قيّمة لتغذية الأحياء المائية (كالربيان والأسماك)، بالإضافة إلى استخدامها كمواد طبيعية خام في صناعات المكملات الغذائية، والصناعات الصيدلانية، والتجميلية.
+      </p>
+      `,
+          descEn: `
+      <p>
+      Photobioreactor is a system that can provide constant growth environments for marine microalgae, to maximize the production of biomass. It is used to grow halotolerant microalgae in SWRO brine utilizing CO2 as carbon source, to convert the desalination waste streams (CO2 and brine) into valuable biomass. The produced biomass contains protein, polysaccharides, lipids and pigments, which can be used as feed stock for aquaculture industry (shrimp and fish), as natural raw materials for food supplemental, pharmaceutical and cometic industries.
+      </p>
+      `,
+          img: null,
+        },
         {
           titleAr: 'جهاز التخمير (Fermenter)',
           titleEn: 'Fermentation Unit',
@@ -397,7 +419,7 @@ This is considered the World’s first demonstration pilot plant for the product
 
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: null,
         },
         {
           titleAr: 'وحدة التناضح المسترد',
@@ -418,26 +440,9 @@ A bench-scale unit  is used in pilot plant as a proof of concept  to study the f
 It is contains membrane and two separated pumps. The maximum pressure different solution can reach up to 30 bar.
       </p>
       `,
-          img: '../../assets/images/related-sectors/5.png',
+          img: null,
         },
-        {
-          titleAr: 'المفاعل الضوئي الحيوي',
-          titleEn: 'Photobioreactor',
-          infoAr: 'سنة التشغيل 2023',
-          infoEn: 'Commissioning year 2023',
-          descAr: `
-      <p>
-      المفاعل الضوئي الحيوي هو نظام يُوفّر بيئة نمو ثابتة للطحالب الدقيقة البحرية، بهدف تعظيم إنتاج الكتلة الحيوية. يُستخدم في زراعة الطحالب الدقيقة المتحملة للملوحة باستخدام المحلول الملحي الناتج من وحدات SWRO، مع الاستفادة من ثاني أكسيد الكربون (CO2) كمصدر للكربون، لتحويل مخلفات التحلية (CO2 والمحلول الملحي) إلى كتلة حيوية ذات قيمة.
-تحتوي الكتلة الحيوية المنتجة على البروتينات، والسكريات المتعددة، والدهون، والصبغات، ما يجعلها مادة أولية قيّمة لتغذية الأحياء المائية (كالربيان والأسماك)، بالإضافة إلى استخدامها كمواد طبيعية خام في صناعات المكملات الغذائية، والصناعات الصيدلانية، والتجميلية.
-      </p>
-      `,
-          descEn: `
-      <p>
-      Photobioreactor is a system that can provide constant growth environments for marine microalgae, to maximize the production of biomass. It is used to grow halotolerant microalgae in SWRO brine utilizing CO2 as carbon source, to convert the desalination waste streams (CO2 and brine) into valuable biomass. The produced biomass contains protein, polysaccharides, lipids and pigments, which can be used as feed stock for aquaculture industry (shrimp and fish), as natural raw materials for food supplemental, pharmaceutical and cometic industries.
-      </p>
-      `,
-          img: '../../assets/images/related-sectors/5.png',
-        },
+
       ],
     },
   ];
