@@ -261,7 +261,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
     },
     {
       title: { en: 'Threshing', ar: 'الترشيد' },
-      logos: ['assets/images/water-sector-governance/logos/water.svg'],
+      logos: ['assets/images/water-sector-governance/logos/maee.png'],
     },
   ];
 

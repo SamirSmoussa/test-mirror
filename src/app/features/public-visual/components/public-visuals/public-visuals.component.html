@@ -58,8 +58,16 @@
         </app-public-visuals-card>
 
 
+
+
       </ng-container>
+
+
     </div>
+
+    <p *ngIf="allData.length == 0" class="dga-text-20 text-[var(--dga-black-text-color)] font-bold text-center">
+      {{ language == 'en' ? 'No results found' : 'لا يوجد نتائج' }}
+    </p>
 
 
 
