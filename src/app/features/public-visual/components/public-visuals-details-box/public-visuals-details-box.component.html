@@ -1,0 +1,93 @@
+<div class="p-6">
+  <div class="mb-6">
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/user.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language == "ar" ? "الجمهور المستهدف" : "Concerned Party" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{
+          language === "en" ? 'Individual' : 'الأفراد'
+          }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/elements.svg" alt="element icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Project status" : "حالة المشروع" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? service?.status?.en : service?.status?.ar }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img class="w-6 h-6" src="../../assets/images/dga-icons/Calender-Icon.svg" alt="Services protal icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{
+          language === "en" ? "Project duration" : "فترة المشروع"
+          }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{service?.startDate | date: 'yyyy-MM-dd'}} - {{service?.endDate | date: 'yyyy-MM-dd'}}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="mt-6">
+    <div class="flex gap-2 items-start mb-6">
+      <div>
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{
+          language === "en"
+          ? "Frequently Asked Questions"
+          : "الأسئلة الشائعة"
+          }}
+        </p>
+        <a [routerLink]="['/faq']" class="link-DGA font-normal mt-1 hover:underline">{{
+          language === "en"
+          ? "Click to go to Frequently Asked Questions"
+          : "اضغط للانتقال إلى الأسئلة الشائعة"
+          }}</a>
+
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/phone.svg" alt="phone icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Phone" : "الهاتف" }}
+        </p>
+        <a href="tel:0181188111" class="link-DGA font-normal mt-1 hover:underline block">
+          0181188111
+        </a>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/mail.svg" alt="email icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
+        </p>
+        <a href="mailto:CMP@SWA.GOV.SA" class="link-DGA font-normal mt-1 hover:underline block">
+          CMP&#64;SWA.GOV.SA </a>
+      </div>
+    </div>
+  </div>
+</div>

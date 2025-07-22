@@ -23,6 +23,7 @@ export class RadioInputComponent implements ControlValueAccessor {
   @Input() name: string = '';
   @Input() isRequired: boolean = false;
   @Input() language: string = 'en';
+  @Input() grid: string = 'grid-cols-2';
 
   value: any;
   disabled: boolean = false;
