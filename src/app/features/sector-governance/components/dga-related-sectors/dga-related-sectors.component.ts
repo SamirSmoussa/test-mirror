@@ -176,8 +176,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
       this.sectorTypes[5],
       'Maee Center',
       "مركز مائي",
-      'Established in 2003, the Saudi Water Partnership Company plays the role of the water sector privatization arm in offering projects for desalinated, purified, treated, and untreated water plants, all other types of water, strategic water storage projects, water transmission line projects, dam projects, signing and managing related agreements, and purchasing and selling all types of water wholesale (not including selling to the consumer) in partnership with the private sector.',
-      'تأسست الشركة السعودية لشراكات المياه عام 2003م؛ حيث تلعب دور ذراع تخصيص قطاع المياه في طرح مشاريع محطات المياه المحلاة والمنقاة والمعالجة وغير المعالجة وجميع أنواع المياه الأخرى ومشاريع الخزن الاستراتيجي للمياه ومشاريع خطوط نقل المياه ومشاريع السدود وتوقيع وإدارة الاتفاقيات المرتبطة بذلك وشراء جميع أنواع المياه وبيعها بالجملة (ولا يشمل بيعها للمستهلك) بالشراكة مع القطاع الخاص',
+      'Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.',
+      'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.',
       'https://maee.gov.sa/sites/ar/Pages/Home.aspx',
       null,
       null,
@@ -185,10 +185,10 @@ export class DgaRelatedSectorsComponent implements OnInit {
       ['Maee Center'],
       ['مركز مائي'],
       [
-        'The supply chain in the Kingdom of Saudi Arabia relies on a network of stakeholders that play a vital role in ensuring the sustainability of water supplies across the country. This encompasses production, transmission, storage, and distribution systems, as well as wastewater treatment and reuse systems. In this context, the Saudi Water Partnerships Company plays a pivotal role in enhancing private sector participation within the water sector and its ecosystem.<br> <br> Aligned with Saudi Vision 2030, the Saudi Water Partnerships Company actively contributes to achieving the targets of the National Water Strategy. Its mission is to ensure the sustainability and security of water resources, protect the environment, provide reliable supply, deliver services that meet beneficiary satisfaction, and strengthen governance to support economic and social development.<br> <br> Saudi Water Partnerships Company is a leading entity in the Kingdom’s water sector, wholly owned by the Ministry of Finance. It was established in 2003 as a Limited Liability Company pursuant to the Supreme Economic Council Resolution No. (23/5) dated 23/3/1423 AH, with the objective of activating public-private partnership (PPP) within the framework of the sector’s partnership system. <br> <br> The Company acts as the primary purchaser of all types of water, including desalinated, purified, and treated water. It is also responsible for issuing and managing contracts for water and wastewater projects, transmission lines, strategic storage facilities, and dams. Additionally, it contributes specialized consultancy services in privatization, project development, and contract management, supporting the development, efficiency, and sustainability of the water sector’s infrastructure. ',
+        "Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.",
       ],
       [
-        'تعتمد سلسلة التوريد في المملكة العربية السعودية على مجموعة من الجهات المعنية، التي تلعب دورًا كبيرًا في ضمان استدامة إمدادات المياه في المملكة، بدءًا من أنظمة الإنتاج، النقل، التخزين، والتوزيع​، وصولاً إلى أنظمة معالجة مياه الصرف الصحي، واستخدام​ المياه المتجددة، وهنا يأتي دور الشركة السعودية لشراكات المياه في تعزيز مشاركة القطاع الخاص في قطاع المياه، ونظامه​ البيئي.<br> <br>  بالمواكبة مع رؤية المملكة   2030 ينطلق  دور الشركة السعودية لشراكات المياه بالمساهمة الفعالة في تحقيق مستهدفات الإستراتيجية الوطنية للمياه من أجل ضمان استدامة وتأمين موارد المياه، والمحافظة على البيئة، وتوفير​ إمداد آمن، وتقديم خدمات ترتقي برضا المستفيدين، وتعزيز الحوكمة؛ للمساهمة​ في تحقيق التنمية الاقتصادية والاجتماعية.<br> <br> وتُعد الشركة كيانًا رائدًا في قطاع المياه بالمملكة العربية السعودية، وتعود ملكيتها بالكامل إلى وزارة المالية، تأسست في عام2003م بوصفها شركة ذات مسؤولية محدودة، بموجب قرار المجلس الاقتصادي الأعلى رقم (23/5) بتاريخ 23/ 3/ 1423هـ​ بهدف تفعيل الشراكة بين القطاعين العام والخاص ضمن إطار نظام الشراكة بين القطاعين (PPP). <br> <br> تضطلع الشركة بدور المشتري الرئيس لجميع أنواع المياه من بينها (المياه المحلاة، والمنقاة، والمعالجة) وغيرها، كما تتولى مهام طرح وإدارة عقود مشروعات المياه والصرف الصحي، ومشروعات خطوط النقل، والخزن الإستراتيجي​ والسدود، إلى جانب مساهمتها في تقديم الخدمات الاستشارية المتخصصة في مجالات الخصخصة، وتطوير المشروعات وإدارة العقود، بما يدعم تطوير البنية التحتية لقطاع المياه، ويعزز كفاءته، واستدامته.​',
+        'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.​',
       ]
     ),
   ];
@@ -539,6 +539,29 @@ export class DgaRelatedSectorsComponent implements OnInit {
         en: 'The Saudi Irrigation Organization is a public governmental institution established by the Council of Ministers’ Resolution No. (542) dated 26/08/1438 AH, succeeding the Irrigation and Drainage Authority in Al-Ahsa, which was founded in 1392 AH to manage irrigation and drainage operations in the region. The organization enjoys legal personality and administrative and financial independence. It operates under the close affiliation of the Ministry of Environment, Water and Agriculture and is responsible for managing, operating, and developing irrigation activities across the Kingdom. All responsibilities and tasks related to irrigation have been transferred to the organization, which is diligently working to achieve its strategic objectives and advance the irrigation sector, reclaimed water use, and dam management in Saudi Arabia. The organization adopts an ambitious vision aimed at ensuring the sustainability of water resources, improving usage efficiency, and preserving natural resources. This aligns with efforts to promote the use of non-conventional water sources, maximize the benefits of dam water, and expand their use to meet the needs of agricultural, industrial, and urban sectors. The organization is also working to develop water infrastructure and enhance its quality, with a strong focus on innovation, the adoption of modern irrigation systems, continuous improvement, and boosting overall effectiveness and efficiency.',
         ar: 'المؤسسة العــامة للــري مؤسسة حكــومية عـــامة استحـدثت بموجب قــرار مجلس الـوزراء رقم (542) 26 / 08 / 1438هـ لتحل محل هيئة الري والصرف بالأحساء التي أنشئت عام 1392هـ لإدارة أعمال تشغيل وصيانة الري والصرف بالأحساء، حيث تتسم المؤسسة بشخصيتها االاعتبارية، والاستقلال​ الإداري والمالي، وترتبط ارتباطًا وثيقًا بوزارة البيئة والمياه والزراعة، وتتولى إدارة نشاط الري في عموم المملكة، وتقوم بتشغيله، وتطويره، وتنقل إليها جميع المسؤوليات، والمهام​ المتعلقة بالري، وتسعى بجدية لتحقيق أهدافها الإستراتيجية، وتطوير​ قطاع الري والمياه المجددة والسدود في المملكة.  وتتبنى المؤسسة رؤية طموحة تهدف إلى استدامة الموارد المائية، وتحسين كفاءة الاستخدام، والحفاظ على الموارد الطبيعية. يأتي ذلك في إطار تعزيز استخدام المياه غير التقليدية والاستفادة من مياه السدود وتوسيع نطاقها لتلبية احتياجات القطاعات الزراعية والصناعية والحضرية. كما تعمل المؤسسة على تطوير البنية التحتية لشبكة المياه وتحسين جودتها، مع التركيز على الابتكار وتبني أنظمة الري الحديثة، والتحسين المستمر، وتعزيز فعاليتها، وكفاءتها.'
       },
+      Roles: [
+        {
+          ar: '​ تعزيز استدامة الموارد المائية بتشغيل وإدارة السدود وشبكات المياه، وتزويد القطاعات الزراعية والصناعية والحضرية بالمياه.',
+          en: 'Enhancing the sustainability of water resources by operating and managing dams and water networks, while securing reliable water supply for the agricultural, industrial, and urban sectors.'
+        },
+        {
+          ar: 'التحسين المستمر لمستوى جودة المياه وتغطية شبكة المياه عبر جميع أرجاء المملكة، والتأكد من مطابقتها للمعايير المحلية والدولية.​',
+          en: 'Continuously improving water quality and network coverage across all regions of the Kingdom, and ensuring compliance with both local and international standards.'
+        }, {
+          ar: '​تقديم مبادرات تدريبية لتعزيز استدامة إنتاج المزارع الصغيرة.',
+          en: 'Providing training initiatives to support the sustainable production in small-scale farms.'
+        },
+        {
+          ar: 'الإسهام الاقتصادي بتحسين البنية التحتية لشبكة نقل وتوزيع المياه والسدود.​​',
+          en: 'Contributing to economic development through infrastructure enhancement of water transmission and distribution networks and dams.    '
+        }, {
+          ar: '​توعية العملاء بالاستخدامات المفيدة للمياه السطحية والمجددة وغيرها من الموارد المائية.​',
+          en: 'Raising awareness among consumers about the beneficial uses of surface water, renewable water, and other water resources.'
+        }, {
+          ar: 'وضع معايير سلامة صارمة لإدارة السدود وشبكات نقل وتوزيع المياه، وتطوير استراتيجيات إدارة السدود.​',
+          en: 'Establishing strict safety standards for the management of dams and water transmission and distribution networks, and developing dam management strategies.'
+        },
+      ],
       Vision: {
         en: '  Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
         ar: 'التميز في إدارة وتطوير قطاعات الري، وإعادة​ استخدام المياه المجددة والسدود؛ لتحقيق​ الاستدامة.',
