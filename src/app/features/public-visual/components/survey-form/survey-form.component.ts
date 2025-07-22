@@ -130,6 +130,7 @@ export class SurveyFormComponent {
       this.answers.push({ value: item.value, labelEn: item.en, labelAr: item.ar })
     })
 
+
     if (foundItem) {
       console.log("Found:", foundItem);
       this.title = foundItem.title;
@@ -139,8 +140,10 @@ export class SurveyFormComponent {
       let desc = { ar: 'نموذج استبيان ', en: 'Survey Form' };
 
       this.metaService.setMetaTags(
-        { en: this.pageName.en + ' Survey', ar: ' استبيان ' + this.pageName.ar },
-        { en: desc.en + ' | ' + this.pageName.en, ar: desc.ar + ' | ' + this.pageName.ar },
+        {
+          en: this.truncateText('Survey ' + this.pageName.en, 35),
+          ar: this.truncateText('استبيان ' + this.pageName.ar, 35),
+        }, { en: desc.en + ' | ' + this.pageName.en, ar: desc.ar + ' | ' + this.pageName.ar },
         { en: 'Saudi Water Authority, SWA, Escalate ,complaints', ar: 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم' },
         this.en
       );
@@ -148,6 +151,9 @@ export class SurveyFormComponent {
       console.warn("Item not found. Redirecting to 404.");
       this.router.navigate(['/404']);
     }
+  }
+  truncateText(text: string, maxLength: number): string {
+    return text.length <= maxLength ? text : text.slice(0, maxLength).trimEnd() + '...';
   }
 
   onNumberInput(event: any) {
