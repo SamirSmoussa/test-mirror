@@ -30,7 +30,7 @@ import {
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   styleUrls: ['./dropdown-input.component.scss'],
   template: `
-    <div class="relative">
+    <div class="relative pb-[6px]">
       <label
         [for]="label"
         class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"

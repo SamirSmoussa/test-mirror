@@ -346,10 +346,6 @@ export class DgaLaborateiesWatiiraComponent {
           ar: 'مفاعل حيوي ضوئي.',
         },
         {
-          en: 'Particle Analyzer.',
-          ar: 'محلل الجسيمات.',
-        },
-        {
           en: 'Microscope.',
           ar: 'مجهر.',
         },

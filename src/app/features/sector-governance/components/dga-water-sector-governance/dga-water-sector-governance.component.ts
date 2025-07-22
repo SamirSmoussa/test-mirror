@@ -28,14 +28,14 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Water sector system', ar: 'قطاع المياه' },
+      title: { en: 'Water system', ar: 'منظومة المياه' },
     },
   ];
-  // Water system
+
 
   pageName: ILocalizedItem = {
-    en: ' Water system',
-    ar: 'منظومة المياه ',
+    en: 'Water System Governance',
+    ar: 'حوكمة منظومة المياه',
   };
 
   description: ILocalizedItem = {
