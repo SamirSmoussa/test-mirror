@@ -95,7 +95,7 @@ export class ConsumptionTariffComponent {
         },
         headers: [
           {
-            ar: "تعريفة الاستهلاك (م³/شهر)",
+            ar: "شريحة الاستهلاك (م³/شهر)",
             en: "Consumption Tariff (m³/month)"
           },
           {
@@ -174,6 +174,30 @@ export class ConsumptionTariffComponent {
             },
             sewageTariff: {
               value: 1.5,
+              unit: {
+                ar: "ريال/م³",
+                en: "SAR/m³"
+              }
+            }
+          },
+          {
+            consumptionRange: {
+              ar: "60 - 40",
+              en: "60 - 40"
+            },
+            unit: {
+              ar: "م³/شهر",
+              en: "m³/month"
+            },
+            waterTariff: {
+              value: 4,
+              unit: {
+                ar: "ريال/م³",
+                en: "SAR/m³"
+              }
+            },
+            sewageTariff: {
+              value: 2,
               unit: {
                 ar: "ريال/م³",
                 en: "SAR/m³"
@@ -333,7 +357,7 @@ export class ConsumptionTariffComponent {
         },
         headers: [
           {
-            ar: "تعريفة الاستهلاك (م³/شهر)",
+            ar: "شريحة الاستهلاك (م³/شهر)",
             en: "Consumption Tariff (m³/month)"
           },
           {
@@ -412,6 +436,30 @@ export class ConsumptionTariffComponent {
             },
             sewageTariff: {
               value: 1.5,
+              unit: {
+                ar: "ريال/م³",
+                en: "SAR/m³"
+              }
+            }
+          },
+          {
+            consumptionRange: {
+              ar: "60 - 40",
+              en: "60 - 40"
+            },
+            unit: {
+              ar: "م³/شهر",
+              en: "m³/month"
+            },
+            waterTariff: {
+              value: 4,
+              unit: {
+                ar: "ريال/م³",
+                en: "SAR/m³"
+              }
+            },
+            sewageTariff: {
+              value: 2,
               unit: {
                 ar: "ريال/م³",
                 en: "SAR/m³"
@@ -564,7 +612,7 @@ export class ConsumptionTariffComponent {
         },
         headers: [
           {
-            ar: "تعريفة الاستهلاك (م³/شهر)",
+            ar: "شريحة الاستهلاك (م³/شهر)",
             en: "Consumption Tariff (m³/month)"
           },
           {
@@ -1134,7 +1182,7 @@ export class ConsumptionTariffComponent {
             <div class="bg-white border border-[#D2D6DB] rounded-xl p-4 shadow-sm">
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm font-semibold text-gray-700">تعريفة الاستهلاك (م³/شهر)</span>
+                  <span class="text-sm font-semibold text-gray-700">شريحة الاستهلاك (م³/شهر)</span>
                   <span class="font-bold text-[var(--dga-green-text-color)]">0 - 15</span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -1151,7 +1199,7 @@ export class ConsumptionTariffComponent {
             <div class="bg-white border border-[#D2D6DB] rounded-xl p-4 shadow-sm">
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm font-semibold text-gray-700">تعريفة الاستهلاك (م³/شهر)</span>
+                  <span class="text-sm font-semibold text-gray-700">شريحة الاستهلاك (م³/شهر)</span>
                   <span class="font-bold text-[var(--dga-green-text-color)]">16 - 30</span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -1168,7 +1216,7 @@ export class ConsumptionTariffComponent {
             <div class="bg-white border border-[#D2D6DB] rounded-xl p-4 shadow-sm">
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm font-semibold text-gray-700">تعريفة الاستهلاك (م³/شهر)</span>
+                  <span class="text-sm font-semibold text-gray-700">شريحة الاستهلاك (م³/شهر)</span>
                   <span class="font-bold text-[var(--dga-green-text-color)]">31 - 45</span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -1185,7 +1233,7 @@ export class ConsumptionTariffComponent {
             <div class="bg-white border border-[#D2D6DB] rounded-xl p-4 shadow-sm">
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm font-semibold text-gray-700">تعريفة الاستهلاك (م³/شهر)</span>
+                  <span class="text-sm font-semibold text-gray-700">شريحة الاستهلاك (م³/شهر)</span>
                   <span class="font-bold text-[var(--dga-green-text-color)]">فوق 61</span>
                 </div>
                 <div class="flex justify-between items-center">

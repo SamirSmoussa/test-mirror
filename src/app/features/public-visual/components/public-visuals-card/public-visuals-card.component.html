@@ -1,0 +1,121 @@
+<div
+  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl border-2  bg-white border-gray-100 dga-shadow-sm transition-all ease-linear duration-300">
+
+  <div class="flex justify-between items-center  gap-2">
+    <div class="w-12 h-12  p-2 flex justify-center items-center">
+      <img loading="lazy" class="w-8 h-8" src="../../../../../assets/images/dga-icons/swa_logo_without.png" alt="icon">
+    </div>
+
+
+    <div *ngIf="data.status.en !== 'Completed'">
+      <div class="flex items-center gap-2">
+        <!-- Container that adapts based on number of days -->
+        <div class="relative" [ngClass]="getContainerClass()">
+          <svg class="w-12 h-12 transform -rotate-90" viewBox="0 0 36 36">
+            <!-- Background circle -->
+            <path class="text-gray-200" stroke="currentColor" stroke-width="3" fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <!-- Progress circle -->
+            <path class="text-[#1B8354]" stroke="currentColor" stroke-width="3" fill="none"
+              [attr.stroke-dasharray]="getProgressPercentage() + ', 100'"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          </svg>
+
+          <!-- Text content positioned based on number length -->
+          <div [ngClass]="getTextContainerClass()">
+            <span [ngClass]="getNumberClass()">
+              {{ getRemainingDays() }}
+            </span>
+            <span [ngClass]="getLabelClass()">
+              {{ en === 'ar' ? 'يوم' : 'days' }}
+            </span>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+
+
+  </div>
+
+
+  <!-- content -->
+  <div class="text-[#161b26]  my-2">
+    <h2 class="text-[18px] font-bold">
+      {{ en == "en" ? data?.title.en : data?.title.ar }}
+    </h2>
+  </div>
+
+  <!-- details -->
+  <div class="text-[#1F2A37] font-normal text-md flex flex-col gap-2">
+
+    <div class="flex items-center gap-2">
+      <img loading="lazy" class="w-4 h-4" src="../../../../../assets/images/dga-icons/google-doc.svg" alt="google-doc">
+      <span>{{ en == "en" ? 'Consultation Type: ' : 'نوع الاستشارة: ' }}</span>
+      <span>{{ en == "en" ? data?.type.en : data?.type.ar }}</span>
+
+    </div>
+
+    <div class="flex items-center gap-2">
+      <img loading="lazy" class="w-4 h-4" src="../../../../../assets/images/dga-icons/Calender-Icon.svg" alt="Calender">
+      <span>{{ data.startDate | date: 'yyyy-MM-dd'}} - {{data.endDate | date: 'yyyy-MM-dd'}}</span>
+
+    </div>
+
+  </div>
+
+  <!-- tags -->
+
+  <div class="flex flex-wrap gap-2 my-2">
+
+    <div *ngIf="data.category.en == 'Consultations' "
+      class="flex items-center justify-center px-2 py-1 border rounded bg-[#f3edf5] text-[#80519F] border-[#c7b4d4]">
+      <span class="text-xs font-medium ">{{en == 'en' ? 'Consultations' : 'الاستشارات'}}</span>
+    </div>
+
+    <div *ngIf="data.category.en == 'Organizational Documents' "
+      class="flex items-center justify-center px-2 py-1 border rounded bg-[#FFFAEB] text-[#93370D] border-[#FEDF89]">
+      <span class="text-xs font-medium ">{{en == 'en' ? 'Organizational Documents' : 'الوثائق التنظيمية'}}</span>
+    </div>
+
+    <div class="flex items-center justify-center px-2 py-1 border rounded"
+      [ngClass]="data.status.en == 'Completed'? 'bg-[#FEF3F2] text-[#912018] border-[#FECDCA] ' : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
+      <span class="text-xs font-medium ">{{data.status[en]}}</span>
+    </div>
+
+
+  </div>
+
+
+
+
+
+
+
+
+  <!-- Button section -->
+  <div class="mt-auto  w-fit" *ngIf="data?.category.en === 'Organizational Documents'">
+    <a (click)="openLink(data.link)">
+      <app-dga-button
+        [title]="data.category.en == 'Organizational Documents' ? en == 'en' ? 'Submit Feedback' : 'إبداء الرأي' : en == 'en' ? 'View Details' : 'عرض التفاصيل'"
+        [icon]="data.category.en == 'Organizational Documents' ? 'fa-solid fa-arrow-up-right-from-square' : ''"
+        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+      </app-dga-button>
+    </a>
+
+
+
+  </div>
+  <div class="mt-auto  w-fit" *ngIf="data.category.en === 'Consultations'">
+    <a [routerLink]="data.link">
+      <app-dga-button
+        [title]="data.category.en == 'Organizational Documents' ? en == 'en' ? 'Submit Feedback' : 'إبداء الرأي' : en == 'en' ? 'View Details' : 'عرض التفاصيل'"
+        [icon]="data.category.en == 'Organizational Documents' ? 'fa-solid fa-arrow-up-right-from-square' : ''"
+        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+      </app-dga-button>
+    </a>
+  </div>
+
+</div>

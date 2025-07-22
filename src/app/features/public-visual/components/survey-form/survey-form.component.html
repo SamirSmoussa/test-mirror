@@ -1,0 +1,70 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="true">
+
+
+  <form [formGroup]="form" (ngSubmit)="sendSurvey()">
+
+    <div>
+      <h3
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == "en" ? "First : Personal Information" : "أولاً: المعلومات الشخصية" }}
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <app-text-input-modern-2 [formControl]="$any(form.get('fullName'))"
+          [label]="en == 'en' ? 'Full Name' : 'الاسم الكامل'"
+          [placeholder]="en == 'en' ? 'Enter full name' : 'ادخل اسمك الكامل'" [isRequired]="true">
+        </app-text-input-modern-2>
+
+        <!-- National ID/Iqama -->
+        <app-text-input-modern-2 [formControl]="$any(form.get('identity'))" [label]="
+      en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'
+    " [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+          [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="
+      en === 'en'
+        ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+        : 'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'
+    " [startsWith]="['1', '2']">
+        </app-text-input-modern-2>
+
+        <app-text-input-modern-2 [formControl]="$any(form.get('phoneNumber'))" [type]="'tel'"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'" [placeholder]="en == 'en' ? '05********' : '05********'"
+          [isRequired]="true" [startsWith]="'05'" [exactLength]="10" [isNumericOnly]="true"
+          (input)="onNumberInput($event)" [customErrorMsg]="
+      en === 'en'
+        ? 'Please enter a valid Saudi mobile number'
+        : 'يرجى إدخال رقم جوال سعودي صحيح'
+    ">
+        </app-text-input-modern-2>
+      </div>
+    </div>
+
+
+    <div class="mt-10">
+      <h3
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        {{ en == "en" ? "Second : Survey Question " : "ثانياً: سؤال الاستبيان" }}
+      </h3>
+      <app-radio-input [grid]="'grid-cols-1'" formControlName="challenge" [labelEn]="service?.form?.Question?.en ?? ''"
+        [labelAr]="service?.form?.Question?.ar ?? ''" [options]="answers" [name]="'challenge'" [isRequired]="true"
+        [language]="en">
+      </app-radio-input>
+    </div>
+
+    <!-- Submit Section -->
+    <div class=" mt-4">
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="form.invalid || isSending "
+        class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
+        {{ en == "en" ? "Submit" : "إرسال" }}
+      </button>
+    </div>
+
+
+
+  </form>
+
+</app-dga-page-container>

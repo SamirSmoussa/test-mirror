@@ -210,8 +210,8 @@ export const menuItems: MenuItem[] = [
   },
 
   {
-    title: 'قطاع المياه',
-    titleEn: 'Water Sector System',
+    title: 'منظومة المياه',
+    titleEn: 'Water System',
     url: '',
     children: [
       {
@@ -220,8 +220,8 @@ export const menuItems: MenuItem[] = [
         hasTitle: true,
         children: [
           {
-            title: 'منظومة المياه',
-            titleEn: 'Water system',
+            title: 'حوكمة منظومة المياه',
+            titleEn: 'Water System Governance',
             url: '/water-sector-governance',
           },
           {
@@ -258,6 +258,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Saudi Water Partnership Company (SWPC)',
             title: 'الشركة السعودية لشراكات المياه',
             url: '/related-sectors/swpc',
+          },
+          {
+            titleEn: 'Maee Center',
+            title: 'المركز الوطني لكفاءة وترشيد المياه مائي',
+            url: '/related-sectors/maee',
           },
         ],
       },

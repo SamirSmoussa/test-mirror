@@ -54,6 +54,12 @@ export class DgaRelatedSectorsComponent implements OnInit {
       slug: 'swpc',
       isActive: false,
     },
+    {
+      en: 'Maee Center​',
+      ar: 'مركز مائي',
+      slug: 'maee',
+      isActive: false,
+    },
   ];
 
   currentTab = 0;
@@ -64,6 +70,7 @@ export class DgaRelatedSectorsComponent implements OnInit {
     new SectorType(3, 'National Water Company', 'شركة المياه الوطنية'),
     new SectorType(4, 'Water Transmission Company​', 'شركة نقل المياه'),
     new SectorType(5, 'Water Desalination​', 'تحليــة الميــاه​'),
+    new SectorType(6, 'Maee Center​', 'مركز مائي'),
   ];
 
   sectors: Sector_2[] = [
@@ -162,6 +169,26 @@ export class DgaRelatedSectorsComponent implements OnInit {
       ],
       [
         'تعتمد سلسلة التوريد في المملكة العربية السعودية على مجموعة من الجهات المعنية، التي تلعب دورًا كبيرًا في ضمان استدامة إمدادات المياه في المملكة، بدءًا من أنظمة الإنتاج، النقل، التخزين، والتوزيع​، وصولاً إلى أنظمة معالجة مياه الصرف الصحي، واستخدام​ المياه المتجددة، وهنا يأتي دور الشركة السعودية لشراكات المياه في تعزيز مشاركة القطاع الخاص في قطاع المياه، ونظامه​ البيئي.<br> <br>  بالمواكبة مع رؤية المملكة   2030 ينطلق  دور الشركة السعودية لشراكات المياه بالمساهمة الفعالة في تحقيق مستهدفات الإستراتيجية الوطنية للمياه من أجل ضمان استدامة وتأمين موارد المياه، والمحافظة على البيئة، وتوفير​ إمداد آمن، وتقديم خدمات ترتقي برضا المستفيدين، وتعزيز الحوكمة؛ للمساهمة​ في تحقيق التنمية الاقتصادية والاجتماعية.<br> <br> وتُعد الشركة كيانًا رائدًا في قطاع المياه بالمملكة العربية السعودية، وتعود ملكيتها بالكامل إلى وزارة المالية، تأسست في عام2003م بوصفها شركة ذات مسؤولية محدودة، بموجب قرار المجلس الاقتصادي الأعلى رقم (23/5) بتاريخ 23/ 3/ 1423هـ​ بهدف تفعيل الشراكة بين القطاعين العام والخاص ضمن إطار نظام الشراكة بين القطاعين (PPP). <br> <br> تضطلع الشركة بدور المشتري الرئيس لجميع أنواع المياه من بينها (المياه المحلاة، والمنقاة، والمعالجة) وغيرها، كما تتولى مهام طرح وإدارة عقود مشروعات المياه والصرف الصحي، ومشروعات خطوط النقل، والخزن الإستراتيجي​ والسدود، إلى جانب مساهمتها في تقديم الخدمات الاستشارية المتخصصة في مجالات الخصخصة، وتطوير المشروعات وإدارة العقود، بما يدعم تطوير البنية التحتية لقطاع المياه، ويعزز كفاءته، واستدامته.​',
+      ]
+    ),
+    new Sector_2(
+      5,
+      this.sectorTypes[5],
+      'Maee Center',
+      "مركز مائي",
+      'Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.',
+      'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.',
+      'https://maee.gov.sa/sites/ar/Pages/Home.aspx',
+      '../../assets/images/related-sectors/maee.jpg',
+      'assets/images/related-sectors/maee.jpg',
+      'maee',
+      ['Maee Center'],
+      ['مركز مائي'],
+      [
+        "Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.",
+      ],
+      [
+        'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.​',
       ]
     ),
   ];
@@ -512,6 +539,29 @@ export class DgaRelatedSectorsComponent implements OnInit {
         en: 'The Saudi Irrigation Organization is a public governmental institution established by the Council of Ministers’ Resolution No. (542) dated 26/08/1438 AH, succeeding the Irrigation and Drainage Authority in Al-Ahsa, which was founded in 1392 AH to manage irrigation and drainage operations in the region. The organization enjoys legal personality and administrative and financial independence. It operates under the close affiliation of the Ministry of Environment, Water and Agriculture and is responsible for managing, operating, and developing irrigation activities across the Kingdom. All responsibilities and tasks related to irrigation have been transferred to the organization, which is diligently working to achieve its strategic objectives and advance the irrigation sector, reclaimed water use, and dam management in Saudi Arabia. The organization adopts an ambitious vision aimed at ensuring the sustainability of water resources, improving usage efficiency, and preserving natural resources. This aligns with efforts to promote the use of non-conventional water sources, maximize the benefits of dam water, and expand their use to meet the needs of agricultural, industrial, and urban sectors. The organization is also working to develop water infrastructure and enhance its quality, with a strong focus on innovation, the adoption of modern irrigation systems, continuous improvement, and boosting overall effectiveness and efficiency.',
         ar: 'المؤسسة العــامة للــري مؤسسة حكــومية عـــامة استحـدثت بموجب قــرار مجلس الـوزراء رقم (542) 26 / 08 / 1438هـ لتحل محل هيئة الري والصرف بالأحساء التي أنشئت عام 1392هـ لإدارة أعمال تشغيل وصيانة الري والصرف بالأحساء، حيث تتسم المؤسسة بشخصيتها االاعتبارية، والاستقلال​ الإداري والمالي، وترتبط ارتباطًا وثيقًا بوزارة البيئة والمياه والزراعة، وتتولى إدارة نشاط الري في عموم المملكة، وتقوم بتشغيله، وتطويره، وتنقل إليها جميع المسؤوليات، والمهام​ المتعلقة بالري، وتسعى بجدية لتحقيق أهدافها الإستراتيجية، وتطوير​ قطاع الري والمياه المجددة والسدود في المملكة.  وتتبنى المؤسسة رؤية طموحة تهدف إلى استدامة الموارد المائية، وتحسين كفاءة الاستخدام، والحفاظ على الموارد الطبيعية. يأتي ذلك في إطار تعزيز استخدام المياه غير التقليدية والاستفادة من مياه السدود وتوسيع نطاقها لتلبية احتياجات القطاعات الزراعية والصناعية والحضرية. كما تعمل المؤسسة على تطوير البنية التحتية لشبكة المياه وتحسين جودتها، مع التركيز على الابتكار وتبني أنظمة الري الحديثة، والتحسين المستمر، وتعزيز فعاليتها، وكفاءتها.'
       },
+      Roles: [
+        {
+          ar: '​ تعزيز استدامة الموارد المائية بتشغيل وإدارة السدود وشبكات المياه، وتزويد القطاعات الزراعية والصناعية والحضرية بالمياه.',
+          en: 'Enhancing the sustainability of water resources by operating and managing dams and water networks, while securing reliable water supply for the agricultural, industrial, and urban sectors.'
+        },
+        {
+          ar: 'التحسين المستمر لمستوى جودة المياه وتغطية شبكة المياه عبر جميع أرجاء المملكة، والتأكد من مطابقتها للمعايير المحلية والدولية.​',
+          en: 'Continuously improving water quality and network coverage across all regions of the Kingdom, and ensuring compliance with both local and international standards.'
+        }, {
+          ar: '​تقديم مبادرات تدريبية لتعزيز استدامة إنتاج المزارع الصغيرة.',
+          en: 'Providing training initiatives to support the sustainable production in small-scale farms.'
+        },
+        {
+          ar: 'الإسهام الاقتصادي بتحسين البنية التحتية لشبكة نقل وتوزيع المياه والسدود.​​',
+          en: 'Contributing to economic development through infrastructure enhancement of water transmission and distribution networks and dams.    '
+        }, {
+          ar: '​توعية العملاء بالاستخدامات المفيدة للمياه السطحية والمجددة وغيرها من الموارد المائية.​',
+          en: 'Raising awareness among consumers about the beneficial uses of surface water, renewable water, and other water resources.'
+        }, {
+          ar: 'وضع معايير سلامة صارمة لإدارة السدود وشبكات نقل وتوزيع المياه، وتطوير استراتيجيات إدارة السدود.​',
+          en: 'Establishing strict safety standards for the management of dams and water transmission and distribution networks, and developing dam management strategies.'
+        },
+      ],
       Vision: {
         en: '  Excellence in managing and developing the irrigation, water reuse, and dam sectors to achieve sustainability.',
         ar: 'التميز في إدارة وتطوير قطاعات الري، وإعادة​ استخدام المياه المجددة والسدود؛ لتحقيق​ الاستدامة.',
@@ -658,6 +708,111 @@ export class DgaRelatedSectorsComponent implements OnInit {
 
 
     },
+    maee: {
+      id: 5,
+      name: {
+        en: 'MAEE Center',
+        ar: 'مركز مائي',
+      },
+      desc: {
+        en: ' Under Royal Decree No. (336) dated 06/20/1442 AH, the National Water Efficiency and Conservation Center (MAEE), was established to enhance water efficiency and conservation. It aims to consolidate the efforts of both governmental and non-governmental entities in this domain.​​',
+        ar: 'تأسس المركز الوطني لكفاءة وترشيد المياه مائي بموجب قرار مجلس الوزراء رقم (336) بتاريخ 1442/06/20 هـ، القاضي بتأسيس كيانٍ يهدف إلى الإسهام في رفع كفاءة وترشيد المياه، وتوحيد جهود الجهات الحكومية وغير الحكومية في هذا المجال.​'
+      },
+      Roles: [
+        {
+          ar: 'إعداد برامجٍ وطنية تعزّز من كفاءة وترشيد المياه.',
+          en: 'Developing national programs that enhance water efficiency and conservation.'
+        },
+        {
+          ar: 'تحديد المؤشرات والأهداف، ورسم الخطط والسياسات.',
+          en: 'Defining performance indicators and objectives, and formulating plans and policies.'
+        },
+
+        {
+          ar: 'وضع الخطوات اللازمة لتحقيق الأهداف ومتابعة نتائجها ومدى فاعليتها.',
+          en: 'Establishing the necessary steps to achieve the objectives, and monitoring outcomes and effectiveness.'
+        },
+        {
+          ar: 'تشجيع الاستثمار والتمويل في المجالات التي تحقق كفاءة وترشيد المياه.',
+          en: 'Encouraging investment and financing in areas that promote water efficiency and conservation.'
+        },
+
+        {
+          ar: ' وضع القواعد اللازمة لتأهيل وترخيص مقدمي خدمات كفاءة وترشيد المياه.',
+          en: 'Establishing regulations for accrediting and licensing water efficiency and conservation service providers.'
+        },
+        {
+          ar: ' تقديم الخدمات الفنية والاستشارية في مجال كفاءة وترشيد المياه​.',
+          en: 'Providing technical and advisory services in the field of water efficiency and conservation.'
+        },
+      ],
+      Vision: {
+        en: 'To be a leading model in water efficiency and conservation , contributing toward achieving water sustainability. ​',
+        ar: 'نموذجًـا رائدًا في مجال كفاءة وترشيد المياه، ومساهمًا فاعلًا في تحقيق الاستدامة المائية.​',
+      },
+      Mission: {
+        en: ' Empowering water-wise strategies in the Kingdom through raising awareness, seamless collaboration with partners, and the facilitation of optimal sustainable practices aligned with economic efficiency. ',
+        ar: ' رفع كفاءة وترشيد استهلاك المياه في المملكة؛ من خلال تعزيز الوعي والتكامل مع الشركاء، وتمكينهم لتطبيق أفضل الممارسات المستدامة وفق حلولٍ اقتصادية مثلى. ​',
+      },
+
+      Values: [
+        {
+          en: 'Passion',
+          ar: 'الشغف',
+        },
+        {
+          en: 'Collaboration',
+          ar: 'التعاون',
+        },
+        {
+          en: 'Excellence',
+          ar: 'التميز',
+        },
+        {
+          en: 'Innovation',
+          ar: 'الابتكار',
+        },
+        {
+          en: 'Transparency',
+          ar: 'الشفافية',
+        },
+      ],
+      Objectives: [
+        {
+          en: 'Contributing in water efficiency across the supply chain​',
+          ar: 'المساهمة في رفع كفاءة المياه عبر سلسلــة الإمداد',
+        },
+        {
+          en: 'Water usage conservation​',
+          ar: 'ترشيد استخدام المياه',
+        },
+        {
+          en: 'Water awareness​',
+          ar: 'تعزيز الوعي المائي',
+        },
+        {
+          en: 'Developing water efficiency and conservation capabilities and techniques​',
+          ar: 'تنمية قدرات وتقنيات كفاءة وترشيد المياه',
+        },
+        {
+          en: 'Achieving cooperation and partnerships​',
+          ar: 'تحقيق التعاون والشراكات',
+        },
+        {
+          en: 'Achieving institutional excellence​',
+          ar: 'تحقيق التميّـز المؤسسي',
+        },
+        {
+          en: 'Healthy working environment​',
+          ar: 'ضمان بيئة عمل ممكّنة',
+        },
+
+      ]
+
+
+
+
+    },
 
   };
 
@@ -794,8 +949,8 @@ export class Sector_2 {
     public description: string,
     public descriptionAr: string,
     public link: string,
-    public image?: string,
-    public imageDefalut?: string,
+    public image?: string | null,
+    public imageDefalut?: string | null,
     public slug?: string,
     public sub_titles?: string[],
     public sub_titlesAr?: string[],
