@@ -100,11 +100,15 @@ export class PublicVisualsComponent {
   type = [
     {
       value: 'Active',
-      label: this.en === 'en' ? 'Active' : 'ساري',
+      label: this.en === 'en' ? 'Active' : 'سارية',
     },
     {
       value: 'Completed',
       label: this.en === 'en' ? 'Completed' : 'منتهية',
+    },
+    {
+      value: 'Upcoming',
+      label: this.en === 'en' ? 'Upcoming' : 'قادمة',
     },
   ];
 
@@ -168,6 +172,7 @@ export class PublicVisualsComponent {
     this.allData = this.publicVisualsService.organizationalList.filter(
       item => item.status?.en === type
     );
+    console.log(this.allData);
   }
 
 

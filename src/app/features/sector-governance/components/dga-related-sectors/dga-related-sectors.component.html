@@ -86,7 +86,7 @@
 
     <!-- Image Section -->
     <div class="order-1 xl:order-2">
-      <div class="relative group">
+      <div class="relative group" *ngIf="currentSector.image != null || currentSector.image != undefined">
         <img [src]="currentSector.image" [alt]="currentSector.title"
           class="w-full h-[400px] xl:h-[600px] object-cover overflow-hidden rounded-xl mx-auto mb-7" />
       </div>

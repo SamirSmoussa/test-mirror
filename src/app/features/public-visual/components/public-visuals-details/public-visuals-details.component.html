@@ -50,21 +50,21 @@
   <!-- right Column: -->
   <div *ngIf="!showLogo" class="xl:col-span-8">
 
-    <div class="my-4">
+    <div class="my-6">
       <h3
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Question" : "سؤال الاستشارة" }}
       </h3>
       <app-content>
-        <p>
+        <p class="dga-text-title-desc">
           {{en == "en" ? service?.form?.Question?.en : service?.form?.Question?.ar}}
         </p>
       </app-content>
     </div>
 
-    <div class="my-4">
+    <div class="my-6">
       <h3
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Answers" : "الإجابات" }}
       </h3>
       <app-content>
@@ -76,9 +76,9 @@
       </app-content>
     </div>
 
-    <div class="my-4">
+    <div class="my-6">
       <h3
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Expected Impact" : "الأثر المتوقع" }}
       </h3>
       <app-content>
