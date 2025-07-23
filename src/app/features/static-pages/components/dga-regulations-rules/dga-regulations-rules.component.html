@@ -48,21 +48,21 @@
 
 
                   <div class="flex w-fit items-center justify-center px-2 py-1 border rounded" [ngStyle]="{
-                      backgroundColor: getBackgroundColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9'),
-                      color: rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9' ,
-                      borderColor: getLighterColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9')
-                    }">
+                    backgroundColor: getBackgroundColor(rule.categoryEn == 'Codes and Standards' ? '#FEDF89' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9'),
+                    color: rule.categoryEn == 'Codes and Standards' ? '#93370D' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9' ,
+                    borderColor: getLighterColor(rule.categoryEn == 'Codes and Standards' ? '#FEDF89' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9')
+                  }">
                     <span class="text-xs font-medium">{{ language == "en" ? rule.categoryEn : rule.categoryAr
                       }}</span>
                   </div>
                 </div>
                 <div class="mb-4">
-                  <a *ngIf="rule.categoryEn != 'Guides' " [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'"
+                  <a *ngIf="rule.external == false " [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'"
                     target="_blank" [download]="rule.id + '.pdf'">
                     <app-dga-button [title]="language == 'en' ? 'Download' : 'تنزيل'"
                       [color]="'hover:bg-[#F3F4F6] active:bg-[#F3F4F6] border-2 border-[#EDEDED] w-full'"></app-dga-button>
                   </a>
-                  <a *ngIf="rule.categoryEn == 'Guides' " [href]="rule.id" target="_blank">
+                  <a *ngIf=" rule.external == true" [href]="rule.id" target="_blank">
                     <app-dga-button [title]="language == 'en' ? 'Download' : 'تنزيل'"
                       [color]="'hover:bg-[#F3F4F6] active:bg-[#F3F4F6] border-2 border-[#EDEDED] w-full'"></app-dga-button>
                   </a>
@@ -85,7 +85,6 @@
                     <th class="text-start px-4 py-2">{{ language == "en" ? "Procedure" : "الإجــراء" }}</th>
                   </tr>
                 </thead>
-
                 <!-- Table Body -->
                 <tbody data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out">
                   <tr *ngFor="let rule of paginatedRules; let i = index" class="dga-text-title-desc"
@@ -96,9 +95,9 @@
                     <td class="px-4 py-2">
 
                       <div class="flex w-fit items-center justify-center px-2 py-1 border rounded" [ngStyle]="{
-                        backgroundColor: getBackgroundColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9'),
-                        color: rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9' ,
-                        borderColor: getLighterColor(rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides' ? '#80519F' : '#1849A9')
+                        backgroundColor: getBackgroundColor(rule.categoryEn == 'Codes and Standards' ? '#FEDF89' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9'),
+                        color: rule.categoryEn == 'Codes and Standards' ? '#93370D' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9' ,
+                        borderColor: getLighterColor(rule.categoryEn == 'Codes and Standards' ? '#FEDF89' : rule.categoryEn == 'Regulations and rules' ? '#085D3A' : rule.categoryEn == 'Guides, Rules and Regulatory Frameworks' ? '#80519F' : '#1849A9')
                       }">
                         <span class="text-xs font-medium">{{ language == "en" ? rule.categoryEn : rule.categoryAr
                           }}</span>
@@ -106,14 +105,13 @@
                     </td>
                     <td class="px-4 py-2">
                       <div class="w-fit h-fit flex items-center justify-center">
-                        <a *ngIf="rule.categoryEn !== 'Guides' "
-                          [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'" target="_blank"
-                          [download]="rule.id + '.pdf'">
+                        <a *ngIf="rule.external == false " [href]="'../../assets/regulationsRules/' + rule.id + '.pdf'"
+                          target="_blank" [download]="rule.id + '.pdf'">
                           <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
                             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
                           </app-dga-button>
                         </a>
-                        <a *ngIf="rule.categoryEn === 'Guides' " [href]="rule.id" target="_blank">
+                        <a *ngIf="rule.external == true" [href]=" rule.id" target="_blank">
                           <app-dga-button [title]="en === 'ar' ? 'تنزيل' : 'Download'"
                             [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
                           </app-dga-button>
