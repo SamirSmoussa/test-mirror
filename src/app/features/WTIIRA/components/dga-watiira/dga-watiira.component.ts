@@ -181,8 +181,8 @@ export class DgaWatiiraComponent {
       img: '../../assets/images/dga-icons/agreement-01.svg'
     },
     {
-      ar: 'مشاريع اصلاح الخلل​',
-      en: 'Fault Resolution Projects',
+      ar: 'مشاريع استشارية',
+      en: 'Consulting projects',
       value: 419,
       img: '../../assets/images/dga-icons/chart-line-data-02.svg'
     },
@@ -198,34 +198,31 @@ export class DgaWatiiraComponent {
 
   values = [
     {
-      en: 'Accuracy',
-      ar: 'الدقة',
-      icon: '../../assets/images/dga-icons/list-setting.svg'
-    },
-    {
-      en: 'Trust',
-      ar: 'الثقة',
+      en: 'Passion',
+      ar: 'الشغف',
       icon: '../../assets/images/dga-icons/hand-prayer.svg'
 
     },
     {
-      en: 'Honesty',
-      ar: 'الصدق',
-      icon: '../../assets/images/dga-icons/user-shield-01.svg'
-
+      en: 'Accountability',
+      ar: 'المسؤولية',
+      icon: '../../assets/images/dga-icons/list-setting.svg'
     },
-    {
-      en: 'Commitment',
-      ar: 'الالتزام',
-      icon: '../../assets/images/dga-icons/security-validation.svg'
 
-    },
     {
-      en: 'Responsibility',
-      ar: 'المسؤولية',
+      en: 'Collaboration',
+      ar: 'التعاون',
       icon: '../../assets/images/dga-icons/user-group.svg'
 
     },
+
+    {
+      en: 'Entrepreneurial',
+      ar: 'روح المبادرة',
+      icon: '../../assets/images/dga-icons/user-shield-01.svg'
+
+    },
+
   ];
   clickCount: number = 0;
 

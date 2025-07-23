@@ -45,8 +45,12 @@ export class DgaRegulationsRulesComponent {
       label: this.en === 'en' ? 'Decisions' : 'القرارات',
     },
     {
-      value: 'Guides',
-      label: this.en === 'en' ? 'Guides' : 'الأدلة',
+      value: 'Guides, Rules and Regulatory Frameworks',
+      label: this.en === 'en' ? 'Guides, Rules and Regulatory Frameworks' : 'الأدلة والقواعد والأطر التنظيمية',
+    },
+    {
+      value: 'Codes and Standards',
+      label: this.en === 'en' ? 'Codes and Standards' : 'الأكواد والمعايير',
     },
 
 
@@ -56,73 +60,86 @@ export class DgaRegulationsRulesComponent {
 
   ruleList = [
     {
+      external: false,
       id: 'Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services',
       TitleAr: 'قواعد التزام المرخص له بأنشطة تقديم خدمات المياه',
       TitleEn: 'Regulations Governing the Licensee’s Compliance in Providing Water Services',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
     {
+      external: false,
+
       id: 'Regulations_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Developments_and_Development_Projects',
       TitleAr: 'قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة والمشاريع التنموية',
       TitleEn: 'Regulations for the Provision of Water and Wastewater Services to Approved Developments and Development Projects',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
 
 
 
     {
+      external: true,
       TitleAr: 'الدليل الإرشادي لخدمة تصعيد الشكاوى',
       TitleEn: 'Complaints Escalation Service Guide',
-      categoryAr: 'الأدلة',
-      categoryEn: 'Guides',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
       id: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
     },
     {
+      external: true,
       TitleAr: 'دليل مصطلحات قطاع المياه',
       TitleEn: 'Water Sector Terminology Guide',
-      categoryAr: 'الأدلة',
-      categoryEn: 'Guides',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
       id: this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
     },
     {
+      external: true,
       TitleAr: 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه',
       TitleEn: 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
-      categoryAr: 'الأدلة',
-      categoryEn: 'Guides',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
       id: this.cdn + 'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
 
 
     }, {
+      external: true,
       TitleAr: 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه',
       TitleEn: 'Guidelines for Environmental Compliance in the Water Sector',
-      categoryAr: 'الأدلة',
-      categoryEn: 'Guides',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
       id: this.cdn + 'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
     },
 
 
 
     {
+      external: false,
+
       id: 'Rules_and_Conditions_for_Off-Grid_Water_Distribution_Activities',
       TitleAr: 'قواعد وشروط مزاولة نشاط توزيع المياه اللاشبكية',
       TitleEn: 'Rules and Conditions for Off-Grid Water Distribution Activities',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
     {
+      external: false,
+
       id: 'Rules_and_Conditions_for_the_License_to_Collect_and_Transport_Wastewater',
       TitleAr: 'قواعد وشروط رخصة تجميع ونقل مياه الصرف الصحي',
       TitleEn: 'Rules and Conditions for the License to Collect and Transport Wastewater',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
     {
+      external: false,
+
       id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
       TitleAr: 'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
       TitleEn: 'Executive Regulations of the Water Law for Regulating Service Provision Activities',
@@ -131,11 +148,13 @@ export class DgaRegulationsRulesComponent {
     },
 
     {
+      external: false,
+
       id: 'Regulatory_Framework_for_Off-Grid_Water_Services',
       TitleAr: 'الإطار التنظيمي لخدمات المياه اللاشبكية',
       TitleEn: 'Regulatory Framework for Off-Grid Water Services',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
 
@@ -144,35 +163,43 @@ export class DgaRegulationsRulesComponent {
 
 
     {
+      external: false,
+
       id: 'water_distribution_activity_code',
       TitleAr: 'كود نشاط توزيع المياه',
       TitleEn: 'Water Distribution Activity Code',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأكواد والمعايير',
+      categoryEn: 'Codes and Standards',
     },
 
     {
+      external: false,
+
       id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
       TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
       TitleEn: 'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
     {
+      external: false,
+
       id: 'code_for_the_transmission_of_desalinated_and_treated-water',
       TitleAr: 'كود نقل المياه المحلاة والمنقاة',
       TitleEn: 'Code for the Transmission of Desalinated and Treated Water',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأكواد والمعايير',
+      categoryEn: 'Codes and Standards',
     },
 
     {
+      external: false,
+
       id: 'rules_document_for_the_provision_of_water_and_wastewater_services_to_approved-developments',
       TitleAr: 'وثيقة قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة',
       TitleEn: 'Rules Document for the Provision of Water and Wastewater Services to Approved Developments',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
 
@@ -184,6 +211,8 @@ export class DgaRegulationsRulesComponent {
 
 
     {
+      external: false,
+
       id: '1',
       TitleAr: 'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات​ التنظيمية للهيئة السعودية للمياه',
       TitleEn: 'Council of Ministers Resolution No. (918), dated 28/10/1445H (The Regulatory Arrangements of Saudi Water Authority)',
@@ -191,6 +220,8 @@ export class DgaRegulationsRulesComponent {
       categoryEn: 'Decisions',
     },
     {
+      external: false,
+
       id: '2',
       TitleAr: 'نظام المياه لعام 1441هـ',
       TitleEn: 'Water Law 1441H',
@@ -219,6 +250,8 @@ export class DgaRegulationsRulesComponent {
     //   categoryEn: 'Decisions',
     // },
     {
+      external: false,
+
       id: '6',
       TitleAr: 'الإستراتيجية الوطنية للمياه لعام 1439هـ',
       TitleEn: 'National Water Strategy 1439H',
@@ -269,6 +302,8 @@ export class DgaRegulationsRulesComponent {
     //   categoryEn: 'Decisions',
     // }
     {
+      external: false,
+
       id: '13',
       TitleAr: 'الأمر السامي رقم 32508، بتاريخ 4/ 7/ 1439هـ، بشأن توجيهات الإستراتيجية​ الوطنية للمياه',
       TitleEn: 'High Order No. (32508), dated 4/7/1439H',
@@ -276,32 +311,40 @@ export class DgaRegulationsRulesComponent {
       categoryEn: 'Decisions',
     },
     {
+      external: false,
+
       id: '14',
       TitleAr: 'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة، والتحقيق​ فيها',
       TitleEn: 'Rules for Recording and Verifying Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction and for Conducting Investigations',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
+      external: false,
+
       id: 'Licensing_Rules_and_Procedures',
       TitleAr: 'قواعد وإجراءات الرخص',
       TitleEn: 'Licensing Rules and Procedures',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
+      external: false,
+
       id: '16',
       TitleAr: 'قواعد عمل لجان النظر، والفصل​ في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
       TitleEn: 'Rules Governing the Operation of Committees for Reviewing and Adjudicating Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
+      external: false,
+
       id: '17',
       TitleAr: 'قواعد إدارة المخاطر والطوارئ، واستمرارية​ الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
       TitleEn: 'Rules for Risk Management, Emergency Response, and Business Continuity for Entities Licensed to Provide Water Services Activities',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
   ];
 
