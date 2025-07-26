@@ -166,12 +166,15 @@ export const errorInterceptor: HttpInterceptorFn = (
               );
               break;
             }
+
             try {
               // Handle rate limiting errors first
               if (error.error.remainingSeconds) {
                 localStorage.setItem('remainingSeconds', error.error.remainingSeconds);
                 return throwError(() => error);
               }
+
+
 
               // Handle validation errors (detail format)
               if (error.error.detail) {
@@ -258,6 +261,18 @@ export const errorInterceptor: HttpInterceptorFn = (
                 en === 'en' ? 'OK' : 'موافق'
               );
             }
+            // if (error.error) {
+            //   const errorResponse = error.error;
+
+            //   sweetAlertService.error(
+            //     errorResponse.title,
+            //     errorResponse.detail,
+            //     en === 'en' ? 'OK' : 'موافق'
+
+
+            //   )
+
+            // }
             break;
           case 401:
             // toastr.error('Unauthorized', error.status.toString());
