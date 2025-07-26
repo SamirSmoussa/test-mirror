@@ -7,7 +7,7 @@
       <div class="order-2 xl:order-1">
         <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
-          {{ en == "en" ? "About Institute" : "نبذة عن المعهد" }}
+          {{ en == "en" ? "About WTIIRA" : "نبذة عن وتيرا" }}
         </h2>
 
         <app-content>
@@ -159,6 +159,8 @@
             : 'قيادة الابتكار في تقنيات المياه والتقنيات الخضراء بطرق تضمن الاستدامة، والكفاءة العالية، والتكلفة المنخفضة، والاستمرارية في المملكة وحول العالم.<br/>قيادة الأبحاث المتقدمة، وتطوير التكنولوجيا، وأنشطة الابتكار على مستوى عالمي بهدف تقديم حلول متطورة للمياه والتقنيات الخضراء لتحقيق أهداف الأمن المائي والاستدامة على المدى الطويل.'">
           </p>
         </app-content>
+
+
       </div>
 
     </div>
@@ -171,7 +173,7 @@
         {{en == 'en' ? "Our Values" : "قيمنا"}}
       </h2>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-[24px] gap-y-[80px] w-[80%] md:w-full mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[80px] px-16 md:w-full mx-auto mb-10">
         <ng-container *ngFor="let value of values; let i = index">
           <div data-aos="fade-up" [attr.data-aos-duration]="150 * i + 300" data-aos-easing="ease-in-out"
             class="flex gap-6 flex-col items-center justify-center">
@@ -182,6 +184,7 @@
           </div>
         </ng-container>
       </div>
+
     </div>
   </section>
 
@@ -190,9 +193,7 @@
       data-aos-easing="ease-in-out">
       <h2
         class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
-        {{en == 'ar' ? ' معهد ابتكار تقنيات المياه والأبحاث المتقدمة في أرقام' : 'Water Technologies Innovation
-        Institute and Research
-        Advancements (WTIIRA)​​'}}
+        {{en == 'ar' ? 'وتيرا في أرقام' : 'WTIIRA In Numbers​​'}}
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[80px] px-16 md:w-full mx-auto">
