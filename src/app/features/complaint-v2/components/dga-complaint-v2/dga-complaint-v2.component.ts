@@ -604,23 +604,7 @@ export class DgaComplaintV2Component implements OnInit {
   }
 
   private handleValidationError(error: any) {
-    const errorResponse = error.error;
 
-    if (errorResponse && errorResponse.title) {
-      this.sweetAlertService.error(
-        errorResponse.title,
-        errorResponse.detail,
-        this.en === 'en' ? 'OK' : 'موافق'
-      );
-    } else {
-      this.sweetAlertService.error(
-        this.en === 'en' ? 'Error' : 'خطأ',
-        this.en === 'en'
-          ? 'An error occurred while validating the complaint'
-          : 'حدث خطأ أثناء التحقق من الشكوى',
-        this.en === 'en' ? 'OK' : 'موافق'
-      );
-    }
   }
   ratingShown = false;
   inquiryComplaint() {
