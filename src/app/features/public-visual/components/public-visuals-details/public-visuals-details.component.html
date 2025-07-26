@@ -23,12 +23,19 @@
 
           </h2>
 
-          <a [routerLink]="[service?.form?.surveyLink]">
-            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الاستبيان' : 'Start Survey'" [color]="
-                'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
-              "></app-dga-button>
+          <!-- Active state - with router link -->
+          <a [routerLink]="[service?.form?.surveyLink]" *ngIf="service?.status?.en == 'Active'">
+            <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الاستبيان' : 'Start Survey'"
+              [color]="'bg-[var(--dga-primary-btn-color)] text-nowrap hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+            </app-dga-button>
           </a>
 
+          <!-- Inactive state - without router link -->
+          <div *ngIf="service?.status?.en !== 'Active'">
+            <app-dga-button [type]="'button'" [disabled]="true" [title]="getInactiveButtonTitle(service)"
+              [color]="'bg-gray-400 text-nowrap text-white cursor-not-allowed opacity-60'">
+            </app-dga-button>
+          </div>
 
         </div>
         <p class="text-[var(--dga-black-text-color)] dga-text-title-desc">
@@ -50,27 +57,25 @@
   <!-- right Column: -->
   <div *ngIf="!showLogo" class="xl:col-span-8">
 
-    <div class="my-6">
+    <div class="my-6" *ngFor="let question of service?.form?.Question; let i = index">
       <h3
         class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
-        {{ en == "en" ? "Question" : "سؤال الاستشارة" }}
+        {{ en == "en" ? "Question" : "سؤال الاستشارة"}}
       </h3>
       <app-content>
         <p class="dga-text-title-desc">
-          {{en == "en" ? service?.form?.Question?.en : service?.form?.Question?.ar}}
+          {{en == "en" ? question?.Qen : question?.Qar}}
         </p>
       </app-content>
-    </div>
 
-    <div class="my-6">
       <h3
-        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+        class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7 mt-6">
         {{ en == "en" ? "Answers" : "الإجابات" }}
       </h3>
       <app-content>
         <ul class="dga-text-title-desc">
-          <li class="list-disc list-inside" *ngFor="let answer of service?.form?.Answer">
-            {{en == "en" ? answer.en : answer.ar}}
+          <li class="list-disc list-inside" *ngFor="let answer of question?.answer">
+            {{en == "en" ? answer.labelEn : answer.labelAr}}
           </li>
         </ul>
       </app-content>

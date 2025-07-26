@@ -48,10 +48,16 @@
         class="dga-text-24 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
         {{ en == "en" ? "Second : Survey Question " : "ثانياً: سؤال الاستبيان" }}
       </h3>
-      <app-radio-input [grid]="'grid-cols-1'" formControlName="challenge" [labelEn]="service?.form?.Question?.en ?? ''"
-        [labelAr]="service?.form?.Question?.ar ?? ''" [options]="answers" [name]="'challenge'" [isRequired]="true"
-        [language]="en">
-      </app-radio-input>
+      <div class="my-6" *ngFor="let question of service?.form?.Question; let i = index">
+        <hr class="my-6">
+
+        <app-radio-input [grid]="'grid-cols-1'" [formControlName]="i === 0 ? 'challenge' : 'challenge_' + i"
+          [labelEn]="question?.Qen ?? ''" [labelAr]="question?.Qar ?? ''" [options]="question?.answer ?? []"
+          [name]="i === 0 ? 'challenge' : 'challenge_' + i" [isRequired]="true" [language]="en">
+        </app-radio-input>
+
+      </div>
+
     </div>
 
     <!-- Submit Section -->

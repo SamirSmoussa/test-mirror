@@ -64,10 +64,7 @@ export class PublicVisualsDetailsComponent {
     },
   ];
 
-  headerContent = {
-    en: 'In line with the Saudi Water Authority’s commitment to governance and community engagement, this platform provides secure and interactive channels to exchange meaningful ideas and public input.',
-    ar: 'تسعى الهيئة السعودية للمياه بشكل مستمر إلى تعزيز المشاركة الإلكترونية، وذلك بهدف التعرف على أبرز التحديات التي تواجه المستفيدين في استخدام الخدمات الإلكترونية للهيئة، مما يسهم في تحقيق التطلعات وتقديم خدمات مبتكرة ذات أثر ايجابي مستدام في القطاع.',
-  };
+  headerContent: ILocalizedItem = { en: '', ar: '' };
 
   pageName: ILocalizedItem = { en: '', ar: '' };
   language: string = $localize`:@@en:en`;
@@ -123,11 +120,15 @@ export class PublicVisualsDetailsComponent {
       console.log("Found:", foundItem);
       this.title = foundItem.title;
       this.pageName = foundItem.title;
-      this.showLogo = false;
+      if (foundItem && foundItem.desc) {
+        this.headerContent = foundItem.desc;
+      } else {
+        this.headerContent = { en: '', ar: '' }; // or some other default value
+      } this.showLogo = false;
 
       this.metaService.setMetaTags(
         this.pageName,
-        { en: this.headerContent.en + ' | ' + this.pageName.en, ar: this.headerContent.ar + ' | ' + this.pageName.ar },
+        this.headerContent,
         { en: 'Saudi Water Authority, SWA, Escalate ,complaints', ar: 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم' },
         this.language
       );
@@ -138,7 +139,29 @@ export class PublicVisualsDetailsComponent {
   }
 
 
+  getInactiveButtonTitle(service: any): string {
+    const status = service.status.en;
 
+    if (this.language === 'ar') {
+      switch (status) {
+        case 'Upcoming':
+          return 'لم ينشر بعد';
+        case 'Completed':
+          return 'منتهي';
+        default:
+          return 'غير متاح';
+      }
+    } else {
+      switch (status) {
+        case 'Upcoming':
+          return 'Not published yet';
+        case 'Completed':
+          return 'Completed';
+        default:
+          return 'Not available';
+      }
+    }
+  }
 }
 
 
