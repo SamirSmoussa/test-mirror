@@ -69,6 +69,8 @@ export class SurveyFormComponent {
 
   answers: { value: string, labelEn: string, labelAr: string }[] = [
   ]
+  headerContent: ILocalizedItem = { en: '', ar: '' };
+
 
 
 
@@ -105,36 +107,76 @@ export class SurveyFormComponent {
     this.route.paramMap.subscribe((params) => {
       const slug = params.get('surveySlug');
       this.loadInitialData(slug);
-      // this.loadInitialDataLicense();
+      this.initializeForm()
 
 
 
 
     });
   }
+
+  private initializeForm() {
+    this.form = this.fb.group({
+      fullName: ['', Validators.required],
+      identity: ['', Validators.required],
+      phoneNumber: ['', Validators.required],
+      challenge: ['', Validators.required],
+    });
+
+    // If you need dynamic form controls for multiple questions:
+    if (this.service?.form?.Question) {
+      this.service.form.Question.forEach((question, index) => {
+        if (index > 0) { // Skip first one since we already have 'challenge'
+          this.form.addControl(`challenge_${index}`, this.fb.control('', Validators.required));
+        }
+      });
+    }
+  }
   loadInitialData(slug: string | null) {
     console.log("slug:", slug);
 
     if (!slug) {
       console.warn('No slug provided');
-      // this.router.navigate(['/404']); // اختياري
-
       return;
     }
 
     this.allData = this.publicVisualsService.organizationalList;
-
     const foundItem = this.allData.find((item: Organizational) => item.link === slug);
-    this.service = foundItem
-    this.service?.form?.Answer.map((item: any) => {
-      this.answers.push({ value: item.value, labelEn: item.en, labelAr: item.ar })
-    })
+    this.service = foundItem;
 
+    // Clear previous answers
+    this.answers = [];
+
+    // For multiple questions, you might want to store answers differently
+    if (this.service?.form?.Question) {
+      // If you need a combined answers array from all questions
+      this.service.form.Question.forEach((question: any) => {
+        if (question.answer) {
+          question.answer.forEach((item: any) => {
+            // Avoid duplicates if answers are shared across questions
+            if (!this.answers.find(a => a.value === item.value)) {
+              this.answers.push({
+                value: item.value,
+                labelEn: item.en,
+                labelAr: item.ar
+              });
+            }
+          });
+        }
+      });
+    }
 
     if (foundItem) {
       console.log("Found:", foundItem);
       this.title = foundItem.title;
       this.pageName = foundItem.title;
+
+      if (foundItem && foundItem.desc) {
+        this.headerContent = foundItem.desc;
+      } else {
+        this.headerContent = { en: '', ar: '' }; // or some other default value
+      }
+
       this.showLogo = false;
 
       let desc = { ar: 'نموذج استبيان ', en: 'Survey Form' };
@@ -143,8 +185,15 @@ export class SurveyFormComponent {
         {
           en: this.truncateText('Survey ' + this.pageName.en, 35),
           ar: this.truncateText('استبيان ' + this.pageName.ar, 35),
-        }, { en: desc.en + ' | ' + this.pageName.en, ar: desc.ar + ' | ' + this.pageName.ar },
-        { en: 'Saudi Water Authority, SWA, Escalate ,complaints', ar: 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم' },
+        },
+        {
+          en: desc.en + ' | ' + this.headerContent.en,
+          ar: desc.ar + ' | ' + this.headerContent.ar
+        },
+        {
+          en: 'Saudi Water Authority, SWA, Escalate ,complaints',
+          ar: 'الهيئة السعودية للمياه, SWA, شكوى ,تقديم'
+        },
         this.en
       );
     } else {
@@ -203,8 +252,7 @@ export class SurveyFormComponent {
           break;
       }
     });
-    this.showLogo = false;
-    this.isSending = false;
+
   }
 
   onAuthenticationCancelled() {
@@ -221,10 +269,19 @@ export class SurveyFormComponent {
     this.showLogo = true;
 
     const formData = new FormData();
-    formData.append('fullName', this.form.value.fullName);
-    formData.append('identity', this.form.value.identity);
-    formData.append('phoneNumber', this.form.value.phoneNumber);
-    formData.append('challenge', this.form.value.challenge);
+    formData.append('FullName', this.form.value.fullName);
+    formData.append('Identity', this.form.value.identity);
+    formData.append('PhoneNumber', this.form.value.phoneNumber);
+    formData.append('SurveyType', this.service?.SurveyType?.toString() || '0');
+
+    // Add multiple questions and answers
+    this.service?.form?.Question?.forEach((question, index) => {
+      const challengeKey = index === 0 ? 'challenge' : `challenge_${index}`;
+      if (this.form.value[challengeKey]) {
+        formData.append(`QuestionsAndAnswers[${index}].Question`, question.Qen);
+        formData.append(`QuestionsAndAnswers[${index}].Answer`, this.form.value[challengeKey]);
+      }
+    });
 
     this.publicVisualsService.sendSurvey(formData).subscribe({
       next: (res: any) => {

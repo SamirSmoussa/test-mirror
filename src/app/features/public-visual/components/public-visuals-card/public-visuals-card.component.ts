@@ -25,6 +25,39 @@ export class PublicVisualsCardComponent {
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
+
+
+  openLink(link: string) {
+    if (this.isBrowser) {
+      window.open(link, '_blank');
+    }
+
+  }
+
+  getCountdownPercentage(): number {
+    const remainingDays = this.getRemainingDays();
+    const totalDays = this.getTotalDays();
+
+    if (totalDays === 0) return 0;
+    if (remainingDays <= 0) return 0;
+
+    // Calculate percentage of remaining days
+    const percentage = (remainingDays / totalDays) * 100;
+    return Math.round(Math.min(100, Math.max(0, percentage)));
+  }
+
+  // NEW: Get total duration in days
+  getTotalDays(): number {
+    const start = new Date(this.data.startDate);
+    const end = new Date(this.data.endDate);
+
+    const timeDiff = end.getTime() - start.getTime();
+    const totalDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+    return Math.max(1, totalDays); // Minimum 1 day to avoid division by zero
+  }
+
+  // Your existing methods
   getProgressPercentage(): number {
     const now = new Date();
     const start = new Date(this.data.startDate);
@@ -51,14 +84,6 @@ export class PublicVisualsCardComponent {
     return Math.max(0, daysDiff);
   }
 
-  openLink(link: string) {
-    if (this.isBrowser) {
-      window.open(link, '_blank');
-    }
-
-  }
-
-
   // Method to determine if number should be displayed outside circle
   shouldShowExternalText(): boolean {
     const days = this.getRemainingDays();
@@ -67,51 +92,35 @@ export class PublicVisualsCardComponent {
 
   // Container class based on layout type
   getContainerClass(): string {
-    if (this.shouldShowExternalText()) {
-      return 'w-12 h-12'; // Just circle without text overlay
-    }
-    return 'w-12 h-12'; // Normal size with overlay
+    return 'w-12 h-12'; // Consistent size for both layouts
   }
 
   // Text container positioning
   getTextContainerClass(): string {
-    const days = this.getRemainingDays();
-    const dayLength = days.toString().length;
-
-
-
     return 'absolute inset-0 flex flex-col items-center justify-center';
   }
 
-  // Number styling based on length
+  // Simplified number styling - same for all lengths since you had identical classes
   getNumberClass(): string {
-    const days = this.getRemainingDays();
-    const dayLength = days.toString().length;
-
-    if (dayLength === 1) {
-      return 'text-sm font-semibold text-gray-700';
-    } else if (dayLength === 2) {
-      return 'text-xs font-semibold text-gray-700';
-    } else if (dayLength === 3) {
-      return 'text-[9px] font-semibold text-gray-700 leading-none';
-    }
-
-    return 'text-[8px] font-semibold text-gray-700 leading-none';
+    return 'text-[9px] font-semibold text-gray-700 leading-none';
   }
 
-  // Label styling based on context
+  // Simplified label styling - same for all lengths since you had identical classes
   getLabelClass(): string {
-    const days = this.getRemainingDays();
-    const dayLength = days.toString().length;
-
-    if (dayLength === 1) {
-      return 'text-[14px] text-gray-600';
-    } else if (dayLength === 2) {
-      return 'text-[12px] text-gray-600';
-    } else if (dayLength === 3) {
-      return 'text-[10px] text-gray-600 leading-none';
-    }
-
-    return 'text-[8px] text-gray-600 leading-none';
+    return 'text-[9px] font-semibold text-gray-700 leading-none';
   }
+
+  // NEW: Get color based on remaining time percentage
+  getProgressColor(): string {
+    const percentage = this.getCountdownPercentage();
+
+    if (percentage > 50) {
+      return '#1B8354'; // Green - plenty of time
+    } else if (percentage > 25) {
+      return '#F59E0B'; // Yellow/Orange - moderate time
+    } else {
+      return '#EF4444'; // Red - little time left
+    }
+  }
+
 }
