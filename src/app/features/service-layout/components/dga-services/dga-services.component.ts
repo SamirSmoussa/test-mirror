@@ -293,7 +293,7 @@ export class DgaServicesComponent implements OnInit {
     this.selctedType = type;
     this.filterdService = this.serviceData.filter((service: any) => {
       if (type === 'All') return true;
-      if (type == 'License' && (service.id != '27' && service.id != '26' && service.id != '25')) {
+      if (type == 'License' && service.id != '25') {
         return service.category == type;
       }
       return (
