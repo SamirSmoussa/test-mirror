@@ -105,7 +105,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'تساهم الهيئة من خلال إدارة الأمن المائي والتخطيط التكاملي للبنية التحتية لإمدادات المياه لضمان استدامة الموارد المائية وتحسين كفاءة إدارة الطلب على المياه. كما تدعم الهيئة التحول الرقمي عن طريق إدارة وأتمتة بيانات منظومة المياه.',
           en: 'The Authority contributes through water security management and integrated infrastructure planning for water supply, aiming to ensure the sustainability of water resources and improve the efficiency of water demand management. The Authority also supports digital transformation by managing and automating water system data.',
         },
-        img: 'assets/images/vision/التحول الوطني.svg',
+        img: this.en == 'en' ? 'assets/images/vision/v1_en.png' : 'assets/images/vision/v1.png',
       },
       {
         title: {
@@ -116,7 +116,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'تدعم الهيئة التنمية الاقتصادية عبر تمكين المحتوى المحلي بقطاع المياه بطرح فرص وتوطين صناعة المياه، ودعم تطوير تقنيات متقدمة لمعالجة مياه الصرف الصحي ورفع نسبة إعادة استخدام المياه المعالجة للأغراض الصناعية، وذلك لتلبية احتياجات المناطق الاقتصادية والمدن الصناعية.',
           en: 'The Authority supports economic development by enabling local content in the water sector through the introduction of investment opportunities and the localization of the water industry. It also supports the development of advanced technologies for wastewater treatment and works to increase the reuse rate of treated water for industrial purposes, in order to meet the needs of economic zones and industrial cities.',
         },
-        img: 'assets/images/vision/تطوير الصناعة.svg',
+        img: this.en == 'en' ? 'assets/images/vision/v2_en.png' : 'assets/images/vision/v2.png',
       },
       {
         title: {
@@ -127,7 +127,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'تساهم الهيئة من خلال تقديم برامج تدريبية متخصصة وشهادات مهنية احترافية لتطوير الكوادر الوطنية في قطاع المياه وتلبية احتياج سوق العمل الحالي والمستقبلي، وتعزيز الابتكار والبحث العلمي في مجال إدارة الموارد المائية.',
           en: 'The Authority contributes by offering specialized training programs and professional certifications to develop national talent in the water sector and meet current and future labor market needs. It also works to promote innovation and scientific research in the field of water resources management. ',
         },
-        img: 'assets/images/vision/تنمية القدرات.svg',
+        img: this.en == 'en' ? 'assets/images/vision/v3_en.png' : 'assets/images/vision/v3.png',
       },
       {
         title: {
@@ -138,7 +138,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'تعمل الهيئة على تحسين جودة الحياة من خلال ضبط جودة المياه بمراقبة الالتزام والامتثال ورفع كفاءة خدمات المياه والصرف الصحي، وضمان استدامة الإمدادات المائية، وتحسين البيئة المحلية والصحة العامة عن طريق مراقبة الالتزام والامتثال للمعايير التشغيلية البيئية.',
           en: 'The Authority works to enhance quality of life by regulating water quality through compliance monitoring, improving the efficiency of water and sanitation services, and ensuring the sustainability of water supply. It also contributes to improving the local environment and public health by monitoring adherence to environmental operational standards.',
         },
-        img: 'assets/images/vision/Group.svg',
+        img: this.en == 'en' ? 'assets/images/vision/v4_en.png' : 'assets/images/vision/v4.png',
       },
       {
         title: {
@@ -149,7 +149,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'تدعم الهيئة جهود القطاع الصحي من خلال توفير مياه نظيفة وصحية للمستشفيات والمرافق الصحية. كما تعمل على تطوير تقنيات لمعالجة مياه الصرف الصحي بشكل آمن وصديق للبيئة، مما يساهم في الحفاظ على الصحة العامة.',
           en: 'The Authority supports the healthcare sector by providing clean and safe water to hospitals and healthcare facilities. It also works on developing environmentally friendly and safe technologies for wastewater treatment, contributing to the protection of public health. ',
         },
-        img: 'assets/images/vision/medcal.png',
+        img: this.en == 'en' ? 'assets/images/vision/v5_en.png' : 'assets/images/vision/v5.png',
       },
       {
         title: {
@@ -160,7 +160,7 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           ar: 'بضمان جودة المياه وتلبية احتياج منطقتي مكة المكرمة والمدينة المنورة من المياه خلال موسم الحج، مما يساهم في إثراء تجربة ضيوف الرحمن وضمان راحتهم وسلامتهم.',
           en: 'By ensuring water quality and meeting the water needs of the Makkah and Madinah regions during the Hajj season, the Authority contributes to enriching the experience of pilgrims while safeguarding their comfort and safety.',
         },
-        img: 'assets/images/vision/haram.png',
+        img: this.en == 'en' ? 'assets/images/vision/v6_en.png' : 'assets/images/vision/v6.png',
       },
     ];
 

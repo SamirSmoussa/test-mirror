@@ -157,6 +157,7 @@ export const errorInterceptor: HttpInterceptorFn = (
       if (error) {
         switch (error.status) {
           case 400:
+            // coop error
             if (error.error?.RequesterIdentityId) {
               console.log(error.error?.RequesterIdentityId)
               sweetAlertService.error(
@@ -166,12 +167,15 @@ export const errorInterceptor: HttpInterceptorFn = (
               );
               break;
             }
+
             try {
               // Handle rate limiting errors first
               if (error.error.remainingSeconds) {
                 localStorage.setItem('remainingSeconds', error.error.remainingSeconds);
                 return throwError(() => error);
               }
+
+
 
               // Handle validation errors (detail format)
               if (error.error.detail) {
@@ -184,10 +188,11 @@ export const errorInterceptor: HttpInterceptorFn = (
                   } catch (jsonError) {
                     // If JSON parsing fails, treat as plain string
                     sweetAlertService.error(
-                      en === 'en' ? 'Error' : 'خطأ',
+                      en === 'en' ? (error.error.title || 'Error') : (error.error.title || 'خطأ'),
                       error.error.detail,
                       en === 'en' ? 'OK' : 'موافق'
                     );
+
                     break;
                   }
                 } else {
@@ -258,6 +263,18 @@ export const errorInterceptor: HttpInterceptorFn = (
                 en === 'en' ? 'OK' : 'موافق'
               );
             }
+            // if (error.error) {
+            //   const errorResponse = error.error;
+
+            //   sweetAlertService.error(
+            //     errorResponse.title,
+            //     errorResponse.detail,
+            //     en === 'en' ? 'OK' : 'موافق'
+
+
+            //   )
+
+            // }
             break;
           case 401:
             // toastr.error('Unauthorized', error.status.toString());
