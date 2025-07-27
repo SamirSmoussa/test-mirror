@@ -157,6 +157,7 @@ export const errorInterceptor: HttpInterceptorFn = (
       if (error) {
         switch (error.status) {
           case 400:
+            // coop error
             if (error.error?.RequesterIdentityId) {
               console.log(error.error?.RequesterIdentityId)
               sweetAlertService.error(
@@ -187,10 +188,11 @@ export const errorInterceptor: HttpInterceptorFn = (
                   } catch (jsonError) {
                     // If JSON parsing fails, treat as plain string
                     sweetAlertService.error(
-                      en === 'en' ? 'Error' : 'خطأ',
+                      en === 'en' ? (error.error.title || 'Error') : (error.error.title || 'خطأ'),
                       error.error.detail,
                       en === 'en' ? 'OK' : 'موافق'
                     );
+
                     break;
                   }
                 } else {
