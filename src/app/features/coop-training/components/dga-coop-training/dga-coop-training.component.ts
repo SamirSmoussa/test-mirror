@@ -102,6 +102,7 @@ export class DgaCoopTrainingComponent {
       this.serviceData.duration = '20 days'
       this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
       this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
+      this.serviceData.contactEmail = 'coop@swa.gov.sa'
       console.log(this.serviceData);
       this.showLogo = false
     });
