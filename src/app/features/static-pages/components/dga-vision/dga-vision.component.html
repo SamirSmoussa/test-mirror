@@ -62,7 +62,8 @@
         <div *ngFor="let data of cards; let i = index"
           class="w-full h-full p-4 flex flex-col gap-4 rounded-2xl border-2 border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
           <div class="mb-4">
-            <img class="w-40  object-cover" [src]="data.img" [alt]="en === 'en' ? data.title.en : data.title.ar" />
+            <img class="w-36  object-cover" loading="lazy" [src]="data.img"
+              [alt]="en === 'en' ? data.title.en : data.title.ar" />
           </div>
 
           <div class="text-[var(--dga-black-text-color)]">
