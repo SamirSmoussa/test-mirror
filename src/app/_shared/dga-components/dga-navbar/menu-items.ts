@@ -1,3 +1,4 @@
+import { env } from 'process';
 import { environment } from '../../../../../src/environments/environment';
 
 export interface MenuItem {
@@ -151,7 +152,13 @@ export const menuItems: MenuItem[] = [
         titleEn: 'Information Center',
         hasTitle: true,
         url: '',
-        children: [
+        children: environment.production ? [
+          {
+            title: 'الأوراق البحثية والتقارير',
+            titleEn: 'Research papers and reports',
+            url: '/reports',
+          },
+        ] : [
           {
             title: 'الأوراق البحثية والتقارير',
             titleEn: 'Research papers and reports',
@@ -162,7 +169,7 @@ export const menuItems: MenuItem[] = [
             title: 'تعريفة الاستهلاك',
             url: '/consumption-tariff',
           },
-        ],
+        ]
       },
       {
         title: 'البيانات المفتوحة',
