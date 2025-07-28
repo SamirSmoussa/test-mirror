@@ -371,7 +371,7 @@ export class DgaTransactionInqueryFormComponent {
     this.noResult = null
     this.result = null
     let DocumentRequestBody: TarasulDocumentRequest = {
-      cabId: "11603",
+      cabId: "11601",
       docNo: "", //534656
       docYear: "", //1444
       docOrgnSrc: "null", //Optional
@@ -395,7 +395,7 @@ export class DgaTransactionInqueryFormComponent {
       const docNo = this.form.get('transition_number')?.value
 
       DocumentRequestBody = {
-        cabId: "11603",
+        cabId: "11601",
         docNo: docNo, //534656
         docYear: date, //1444
         docOrgnSrc: "null", //Optional
