@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
 import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
+import { environment } from '../environments/environment';
 
 export const routes: Routes = [
   // Home - Keep eager loaded if critical
@@ -762,12 +763,16 @@ export const routes: Routes = [
         './features/static-pages/components/water-academy/water-academy.component'
       ).then((m) => m.WaterAcademyComponent),
   },
-  {
+  environment.staging ? {
     path: 'consumption-tariff',
     loadComponent: () =>
       import(
         './features/static-pages/components/consumption-tariff/consumption-tariff.component'
       ).then((m) => m.ConsumptionTariffComponent),
+  } : {
+    path: 'consumption-tariff',
+    redirectTo: '/404',
+    pathMatch: 'full',
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
