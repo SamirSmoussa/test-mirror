@@ -399,7 +399,7 @@ export class ReportsService {
       description:
         this.en === 'ar'
           ? 'عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج'
-          : 'Modeling and Simulation of Multi-Effect Thermal Vapor Distillation',
+          : 'Detailed Presentation on Water Desalination Technology with High Temperature Pressure in the Gulf Region',
       fileUrl: this.cdn +
         'Reports/عرض توضيحي لتقنية تحلية المياه متعددة التأثير مع ضغط البخار الحراري ذات درجة الحرارة العالية في منطقة الخليج.pdf',
       date: '2023',
