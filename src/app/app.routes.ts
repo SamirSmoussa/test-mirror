@@ -325,13 +325,13 @@ export const routes: Routes = [
       ).then((m) => m.ContactFormComponent),
   },
 
-  {
-    path: 'visitor-satisfaction-feedback',
-    loadComponent: () =>
-      import(
-        './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
-      ).then((m) => m.VisitorSatisfactionFeedbackComponent),
-  },
+  // {
+  //   path: 'visitor-satisfaction-feedback',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
+  //     ).then((m) => m.VisitorSatisfactionFeedbackComponent),
+  // },
   {
     path: 'jadarat',
     loadComponent: () =>
