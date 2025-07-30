@@ -102,6 +102,14 @@
               {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
             </a>
           </li>
+
+          
+          <li *ngIf="env.staging">
+            <a href="https://gpiw.net/"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "GPIW" : "GPIW" }}
+            </a>
+          </li>
         </ul>
       </div>
 
