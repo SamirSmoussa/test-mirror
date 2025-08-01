@@ -1,0 +1,346 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+  <!-- intro -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Introduction" : "المقدمة"}}
+        </h2>
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
+            data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
+            {{ description[language] }}
+          </p>
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+  <!-- Policy Objectives -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Policy Objective" : "أهداف السياسة"}}
+        </h2>
+        <app-content>
+          <ul class="leading-relaxed space-y-3">
+            <li *ngFor="let objective of policy_Objectives"
+              class="list-decimal list-inside w-full dga-text-title-desc text-[var(--dga-black-text-color)]"
+              data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300"
+              data-aos-once="true">
+              {{ objective[language] }}
+            </li>
+          </ul>
+
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Scope of the Policy -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Scope" : "نطاق تطبيق السياسة"}}
+        </h2>
+        <app-content>
+          <ul class="leading-relaxed space-y-3">
+            <li *ngFor="let policy of policy_Scope"
+              class="list-disc list-inside w-full dga-text-title-desc text-[var(--dga-black-text-color)]"
+              data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300"
+              data-aos-once="true">
+
+              {{ language == "en" ? policy.en : policy.ar }}
+
+              <!-- قائمة فرعية إن وجدت -->
+              <ul *ngIf="policy.sub_List" class="list-disc list-inside ps-5 mt-2 space-y-2">
+                <li *ngFor="let subItem of policy.sub_List"
+                  class="text-[var(--dga-black-text-color)] dga-text-title-desc">
+                  {{ language == "en" ? subItem.en : subItem.ar }}
+                </li>
+              </ul>
+
+            </li>
+          </ul>
+
+
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Terms and Definitions  -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Definitions" : "المصطلحات والتعاريف"}}
+        </h2>
+        <div class="hidden md:block" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out"
+          data-aos-delay="200" data-aos-once="true">
+          <div class="mx-auto w-full overflow-x-auto px-4">
+            <div>
+              <div class="block h-auto overflow-auto no-scrollbar border border-[#D2D6DB] rounded-xl">
+                <table class="w-full text-nowrap overflow-hidden table-fixed">
+                  <!-- Table Header -->
+                  <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
+                    <tr class="text-md font-bold">
+                      <th class="text-start w-20  px-4 py-2 text-wrap">#</th>
+                      <th class="text-start w-auto  px-4 py-2 text-wrap">{{language == "en" ? "Term" : "المصطلح"}}</th>
+                      <th class="text-start w-2/3 px-4 py-2 text-wrap">{{language == "en" ? "Definition" : "التعريف"}}
+                      </th>
+                    </tr>
+                  </thead>
+                  <!-- Table Body -->
+                  <tbody>
+                    <tr *ngFor="let term of definitions ; let i = index"
+                      class="dga-text-title-desc border-b-2 border-[#EDEDED]">
+                      <td class="w-20 text-wrap px-4 py-2 ">{{ i + 1 }}</td>
+                      <td class="w-auto text-wrap px-4 py-2 ">{{language == "en" ?
+                        term.Terms.en : term.Terms.ar }}</td>
+                      <td class="w-2/3 text-wrap px-4 py-2 ">{{ language == "en" ?
+                        term.Definition.en : term.Definition.ar }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Mobile Cards Design -->
+        <div class="block md:hidden" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out"
+          data-aos-delay="200" data-aos-once="true">
+          <div class="mx-auto w-full px-4">
+            <div class="space-y-4">
+              <div *ngFor="let term of definitions; let i = index"
+                class="bg-white border border-[#D2D6DB] rounded-xl p-4 shadow-sm">
+
+                <!-- Card Header -->
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center space-x-3 space-x-reverse">
+                    <h3 class="text-lg font-bold">
+                      {{ language == "en" ? term.Terms.en : term.Terms.ar }}
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- Card Content -->
+                <div class="">
+                  <p class="text-sm text-gray-700 leading-relaxed">
+                    {{ language == "en" ? term.Definition.en : term.Definition.ar }}
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!--  -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "The access policy includes the following:" : "تتضمن سياسة الوصول الآتي:"}}
+        </h2>
+        <app-content>
+
+          <!-- 1 -->
+          <div class="mb-6" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
+            data-aos-once="true">
+            <ul class="leading-relaxed space-y-3">
+              <li
+                class="list-disc list-inside w-full text-[18px] font-semibold text-[var(--dga-green-text-color)] ps-4">
+                {{ language == "en" ? "Section One: Principles" : "المادة الأولى: المبادئ" }}
+              </li>
+            </ul>
+            <div class="ps-10 mt-2">
+              <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                {{ language == "en" ? 'The Accessibility Policy for Digital Platforms and Services is based on the
+                following principles: ' :
+                'تستند
+                سياسة سهولة الوصول للمنصات والخدمات الرقمية إلى المبادئ التالية:' }}
+              </p>
+
+              <ul class="leading-relaxed space-y-3">
+                <li *ngFor="let item of principles; let i = index"
+                  class="list-decimal text-sm text-gray-700 list-inside w-full">
+
+                  <span class="font-bold">
+                    {{ language == 'en' ? item.title.en + ':' : item.title.ar + ':' }}
+                  </span>
+                  {{ language == 'en' ? item.description.en : item.description.ar }}
+
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="mb-6" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
+            data-aos-once="true">
+            <ul class="leading-relaxed space-y-3">
+              <li
+                class="list-disc list-inside w-full text-[18px] font-semibold text-[var(--dga-green-text-color)] ps-4">
+                {{ language == "en" ? "Section Two: Accessibility Standards" : "المادة الثانية: معايير سهولة الوصول" }}
+              </li>
+            </ul>
+            <div class="ps-10 mt-2">
+              <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                {{ language == "en" ? 'The Saudi Water Authority commits to the following standards:' :
+                'تلتزم الهيئة السعودية للمياه بالمعايير التالية لتسهيل الوصول:' }}
+              </p>
+
+              <ul class="leading-relaxed space-y-3">
+                <li *ngFor="let item of principles2; let i = index"
+                  class="list-decimal text-sm text-gray-700 list-inside w-full">
+
+                  <span class="font-bold">
+                    {{ language == 'en' ? item.title.en + ':' : item.title.ar + ':' }}
+                  </span>
+                  {{ language == 'en' ? item.description.en : item.description.ar }}
+
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+
+          <div class="mb-6" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
+            data-aos-once="true">
+            <ul class="leading-relaxed space-y-3">
+              <li
+                class="list-disc list-inside w-full text-[18px] font-semibold text-[var(--dga-green-text-color)] ps-4">
+                {{ language == "en" ? "Section Three: Used Technologies" : "المادة الثالثة: التقنيات المستخدمة" }}
+              </li>
+            </ul>
+            <div class="ps-10 mt-2">
+              <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                {{ language == "en" ? 'The following technologies must be implemented to support accessibility:' :
+                'التقنيات المستخدمة لدعم سهولة الوصول:' }}
+              </p>
+
+              <ul class="leading-relaxed space-y-3">
+                <li *ngFor="let item of principles3; let i = index"
+                  class="list-decimal text-sm text-gray-700 list-inside w-full">
+
+                  <span class="font-bold">
+                    {{ language == 'en' ? item.title.en + ':' : item.title.ar + ':' }}
+                  </span>
+                  {{ language == 'en' ? item.description.en : item.description.ar }}
+
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="mb-6" data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-out" data-aos-delay="300"
+            data-aos-once="true">
+            <ul class="leading-relaxed space-y-3">
+              <li
+                class="list-disc list-inside w-full text-[18px] font-semibold text-[var(--dga-green-text-color)] ps-4">
+                {{ language == "en" ? "Section Four: Browsing" : "المادة الرابعة: التصفح" }}
+              </li>
+            </ul>
+            <div class="ps-10 mt-2">
+              <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                {{ language == "en" ? 'Multi-Device Navigation :' :
+                'التصفح من خلال الأجهزة المختلفة:' }}
+              </p>
+
+              <ul class="leading-relaxed space-y-3">
+                <li class="list-decimal text-sm text-gray-700 list-inside w-full">
+                  {{ language == 'en' ? "Digital platforms must be compatible with various devices, including desktop
+                  computers, tablets, and mobile phones, ensuring consistent accessibility across all devices. " : "يجب
+                  أن تكون المنصات الرقمية متوافقة مع مختلف الأجهزة، بما في ذلك أجهزة
+                  الحاسوب المكتبية والأجهزة اللوحية والهواتف المحمولة." }}
+
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+
+
+
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Responsibility -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Implementation Responsibility " : "مسؤولية التطبيق"}}
+        </h2>
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
+            data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
+            {{ Responsibility[language] }}
+          </p>
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- Review and Updates -->
+  <section class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-once="true">
+    <div class=" py-4">
+      <div class="w-full">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+          data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{language == "en" ? "Review and Update" : "المراجعة والتحديث"}}
+        </h2>
+        <app-content>
+          <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
+            data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="300" data-aos-once="true">
+            {{ Review[language] }}
+          </p>
+        </app-content>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+</app-dga-page-container>
