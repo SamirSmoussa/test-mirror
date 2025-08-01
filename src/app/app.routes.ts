@@ -774,6 +774,14 @@ export const routes: Routes = [
     redirectTo: '/404',
     pathMatch: 'full',
   },
+
+  {
+    path: 'digital-accessibility-policy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/accessibility-policy/accessibility-policy.component'
+      ).then((m) => m.AccessibilityPolicyComponent),
+  },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
 
