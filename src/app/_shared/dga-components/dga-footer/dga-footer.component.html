@@ -95,6 +95,16 @@
               }}
             </a>
           </li>
+          <li>
+            <a [routerLink]="['/', 'digital-accessibility-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? 'سياسة سهولة الوصول للمنصات والخدمات الرقمية'
+              : "Accessibility Policy for Digital Platforms and Services"
+              }}
+            </a>
+          </li>
 
           <li>
             <a [routerLink]="['/', 'site-map']"
