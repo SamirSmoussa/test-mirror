@@ -3,7 +3,7 @@ name: Deploy to IIS Staging
 on:
   push:
     branches:
-      - staging-dga
+      - devsandbox01
 
 jobs:
   build:

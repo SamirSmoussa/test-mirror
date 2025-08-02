@@ -325,13 +325,13 @@ export const routes: Routes = [
       ).then((m) => m.ContactFormComponent),
   },
 
-  {
-    path: 'visitor-satisfaction-feedback',
-    loadComponent: () =>
-      import(
-        './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
-      ).then((m) => m.VisitorSatisfactionFeedbackComponent),
-  },
+  // {
+  //   path: 'visitor-satisfaction-feedback',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/visitor-satisfaction-feedback/components/visitor-satisfaction-feedback/visitor-satisfaction-feedback.component'
+  //     ).then((m) => m.VisitorSatisfactionFeedbackComponent),
+  // },
   {
     path: 'jadarat',
     loadComponent: () =>
@@ -773,6 +773,14 @@ export const routes: Routes = [
     path: 'consumption-tariff',
     redirectTo: '/404',
     pathMatch: 'full',
+  },
+
+  {
+    path: 'digital-accessibility-policy',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/accessibility-policy/accessibility-policy.component'
+      ).then((m) => m.AccessibilityPolicyComponent),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
