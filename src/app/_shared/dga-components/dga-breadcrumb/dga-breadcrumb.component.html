@@ -38,7 +38,7 @@
       <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + getEncodedUrl()" target="_blank"
         [title]="language == 'ar' ? 'شارك عبر فيسبوك' : 'Share on Facebook'" rel="noopener noreferrer"
         aria-label="Share on Facebook"
-        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D]' : 'border-[#0000004D] hover:border-[#0000008D]'"
+        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D] hover:bg-white/30 active:bg-white/50' : 'border-[#0000004D] hover:border-[#0000008D] hover:bg-black/10 active:bg-black/20'"
         class="flex items-center justify-center w-6 h-6 transition-all duration-200 border rounded">
         <img
           [src]="'../../../../assets/images/dga-icons/' + (textColor == 'text-white' ? 'face-w-share.svg' : 'face-b-share.svg')"
@@ -48,7 +48,7 @@
       <!-- LinkedIn -->
       <button (click)="shareOnLinkedIn()" aria-label="Share on LinkedIn"
         [title]="language == 'ar' ? 'شارك عبر لينكدان' : 'Share on LinkedIn'"
-        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D]' : 'border-[#0000004D] hover:border-[#0000008D]'"
+        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D] hover:bg-white/30 active:bg-white/50' : 'border-[#0000004D] hover:border-[#0000008D] hover:bg-black/10 active:bg-black/20'"
         class="flex items-center justify-center w-6 h-6 transition-all duration-200 border rounded cursor-pointer bg-transparent">
         <img
           [src]="'../../../../assets/images/dga-icons/' + (textColor == 'text-white' ? 'linkedin-w-share.svg' : 'linkedin-b-share.svg')"
@@ -58,7 +58,7 @@
       <!-- WhatsApp -->
       <a [href]="'https://api.whatsapp.com/send?text=' + getEncodedUrl()" target="_blank" rel="noopener noreferrer"
         [title]="language == 'ar' ? 'شارك عبر واتساب' : 'Share on WhatsApp'" aria-label="Share on WhatsApp"
-        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D]' : 'border-[#0000004D] hover:border-[#0000008D]'"
+        [ngClass]="textColor == 'text-white' ? 'border-[#FFFFFF4D] hover:border-[#FFFFFF8D] hover:bg-white/30 active:bg-white/50' : 'border-[#0000004D] hover:border-[#0000008D] hover:bg-black/10 active:bg-black/20'"
         class="flex items-center justify-center w-6 h-6 transition-all duration-200 border rounded">
         <img
           [src]="'../../../../assets/images/dga-icons/' + (textColor == 'text-white' ? 'whats-w-share.svg' : 'whats-b-share.svg')"
