@@ -791,8 +791,8 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap">Consumption Tariff (m³/month)</th>
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap">Water Service Tariff (SAR/m³)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap">Consumption Tariff (m³/month)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap">Water Service Tariff (SAR/m³)</th>
                         <th class="text-start w-1/3 px-4 py-2">Sewerage Service Tariff (SAR/m³)</th>
                       </tr>
                     </thead>
@@ -895,7 +895,7 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/2 border-l border-[#D2D6DB] px-4 py-2">Water Meter Diameter (mm)</th>
+                        <th class="text-start w-1/2  px-4 py-2">Water Meter Diameter (mm)</th>
                         <th class="text-start w-1/2 px-4 py-2">Water Meter Service Tariff (SAR/month/meter)</th>
                       </tr>
                     </thead>
@@ -1031,8 +1031,8 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap">Consumption Tariff (m³/month)</th>
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap">Water Service Tariff (SAR/m³)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap">Consumption Tariff (m³/month)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap">Water Service Tariff (SAR/m³)</th>
                         <th class="text-start w-1/3 px-4 py-2">Sewerage Service Tariff (SAR/m³)</th>
                       </tr>
                     </thead>
@@ -1135,7 +1135,7 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/2 border-l border-[#D2D6DB] px-4 py-2">Water Meter Diameter (mm)</th>
+                        <th class="text-start w-1/2  px-4 py-2">Water Meter Diameter (mm)</th>
                         <th class="text-start w-1/2 px-4 py-2">Water Meter Service Tariff (SAR/month/meter)</th>
                       </tr>
                     </thead>
@@ -1257,8 +1257,8 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap ">تعريفة الاستهلاك (م3/ شهر)</th>
-                        <th class="text-start w-1/3 border-l border-[#D2D6DB] px-4 py-2 text-wrap ">تعريفة خدمة المياه (ريال/م3)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap ">تعريفة الاستهلاك (م3/ شهر)</th>
+                        <th class="text-start w-1/3  px-4 py-2 text-wrap ">تعريفة خدمة المياه (ريال/م3)</th>
                         <th class="text-start w-1/3 px-4 py-2 text-wrap">تعريفة خدمة الصرف الصحي (ريال/م3)</th>
                       </tr>
                     </thead>
@@ -1361,7 +1361,7 @@ export class ConsumptionTariffComponent {
                     <!-- Table Header -->
                     <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                       <tr class="text-md font-bold">
-                        <th class="text-start w-1/2 border-l border-[#D2D6DB] px-4 py-2">قطر عداد المياه (ملم)</th>
+                        <th class="text-start w-1/2  px-4 py-2">قطر عداد المياه (ملم)</th>
                         <th class="text-start w-1/2 px-4 py-2">تعريفة خدمة عداد المياه (ريال / شهر / عداد)</th>
                       </tr>
                     </thead>

@@ -46,15 +46,15 @@
               <!-- Table Header -->
               <thead class="sticky text-start top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]">
                 <tr class="text-md font-bold">
-                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 w-16">{{ language == 'en' ? '#' : 'الرقم'
+                  <th class="text-center  px-4 py-3 w-16">{{ language == 'en' ? '#' : 'الرقم'
                     }}</th>
-                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[200px]">{{ language == 'en' ?
+                  <th class="text-center  px-4 py-3 min-w-[200px]">{{ language == 'en' ?
                     'Entity Name' : 'اسم الجهة' }}</th>
-                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 w-32">{{ language == 'en' ? 'Number of
+                  <th class="text-center  px-4 py-3 w-32">{{ language == 'en' ? 'Number of
                     Licenses' : 'عدد التراخيص' }}</th>
-                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[300px]">{{ language == 'en' ?
+                  <th class="text-center  px-4 py-3 min-w-[300px]">{{ language == 'en' ?
                     'Licensed Services' : 'الخدمات المرخصة' }}</th>
-                  <th class="text-center border-l border-[#D2D6DB] px-4 py-3 min-w-[150px]">{{ language == 'en' ? 'Main
+                  <th class="text-center  px-4 py-3 min-w-[150px]">{{ language == 'en' ? 'Main
                     Office' : 'المكتب الرئيسي' }}</th>
                   <th class="text-center px-4 py-3 w-24">{{ language == 'en' ? 'Status' : 'الحالة' }}</th>
                 </tr>
@@ -62,8 +62,8 @@
               <!-- Table Body -->
               <tbody>
                 <tr *ngFor="let entity of entities; let i = index"
-                  [ngClass]="entities.length - 1 == i ? 'hover:bg-[var(--dga-green-light-bg-color)]' : 'border-b border-[#EDEDED] hover:bg-gray-50'"
-                  class="text-center transition-colors duration-200">
+                  [ngClass]="entities.length - 1 == i ? '' : 'border-b border-[#EDEDED] '"
+                  class="text-center transition-colors duration-200 hover:bg-gray-50">
 
                   <!-- Row Number -->
                   <td class="px-4 py-4 text-sm font-medium text-gray-900">{{ i + 1 }}</td>
