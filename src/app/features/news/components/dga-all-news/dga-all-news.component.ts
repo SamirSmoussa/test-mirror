@@ -13,6 +13,7 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
+import { UnifiedPaginationComponent, PaginationConfig, PaginationEvent } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
 
 interface NewsApiResponse {
   hasNext: boolean;
@@ -39,7 +40,8 @@ interface NewsApiResponse {
     ReactiveFormsModule,
     SearchInputComponent,
     DropdownInputComponent,
-    RouterModule
+    RouterModule,
+    UnifiedPaginationComponent
   ]
 })
 export class DgaAllNewsComponent implements OnInit {
@@ -55,19 +57,20 @@ export class DgaAllNewsComponent implements OnInit {
   // Sorting and filtering
   selectedOrder: null | string | undefined = null;
   searchTerm: string = '';
-
-  // Pagination state
-  currentPage: number = 1;
   itemsPerPage: number = 9; // Match the API's default pageSize
-  totalPages: number = 1;
-  totalCount: number = 0;
-  hasNext: boolean = false;
-  hasPrevious: boolean = false;
 
-  // UI Pagination helpers
-  pages: number[] = [];
-  showDotsBefore: boolean = false;
-  showDotsAfter: boolean = false;
+  // Pagination configuration for UnifiedPaginationComponent
+  paginationConfig: PaginationConfig = {
+    currentPage: 1,
+    totalPages: 1,
+    totalCount: 0,
+    itemsPerPage: 9,
+    hasNext: false,
+    hasPrevious: false,
+    language: 'en', // Will be set based on current language
+    showPageInfo: true,
+    maxVisiblePages: 5
+  };
 
   // Loading state
   isLoading: boolean = false;
@@ -112,6 +115,8 @@ export class DgaAllNewsComponent implements OnInit {
     private urlService: UrlService,
     private fb: FormBuilder,
   ) {
+    // Set pagination language based on current language
+    this.paginationConfig.language = this.en === 'en' ? 'en' : 'ar';
   }
 
   ngOnInit(): void {
@@ -145,12 +150,16 @@ export class DgaAllNewsComponent implements OnInit {
 
         // Use the pagination data from the API response
         this.paginatedCards = response.items;
-        this.currentPage = response.currentPage;
-        this.totalPages = response.totalPages;
-        this.totalCount = response.totalCount;
-        this.hasNext = response.hasNext;
-        this.hasPrevious = response.hasPrevious;
-        this.itemsPerPage = response.pageSize;
+
+        // Update pagination configuration
+        this.updatePaginationConfig({
+          currentPage: response.currentPage,
+          totalPages: response.totalPages,
+          totalCount: response.totalCount,
+          itemsPerPage: response.pageSize,
+          hasNext: response.hasNext,
+          hasPrevious: response.hasPrevious
+        });
 
         // Store all news for client-side filtering
         if (page === 1) {
@@ -158,7 +167,6 @@ export class DgaAllNewsComponent implements OnInit {
           this.filteredNews = [...this.allNews];
         }
 
-        this.updatePaginationDisplay();
         this.isLoading = false;
       },
       error: (error) => {
@@ -169,32 +177,86 @@ export class DgaAllNewsComponent implements OnInit {
   }
 
   /**
-   * Update the displayed page numbers
+   * Update pagination configuration
    */
-  updatePaginationDisplay(): void {
-    this.pages = [];
-    const displayedPages = 5; // Number of pages to display
-    const half = Math.floor(displayedPages / 2);
+  private updatePaginationConfig(updates: Partial<PaginationConfig>): void {
+    this.paginationConfig = {
+      ...this.paginationConfig,
+      ...updates
+    };
+  }
 
-    let startPage = Math.max(2, this.currentPage - half);
-    let endPage = Math.min(this.totalPages - 1, this.currentPage + half);
+  /**
+   * Handle pagination events from UnifiedPaginationComponent
+   */
+  onPageChange(event: PaginationEvent): void {
+    console.log('Page change event:', event);
 
-    // Adjust for edge cases
-    if (this.currentPage <= half + 1) {
-      endPage = Math.min(this.totalPages - 1, displayedPages);
+    switch (event.action) {
+      case 'next':
+        this.handleNextPage();
+        break;
+      case 'previous':
+        this.handlePreviousPage();
+        break;
+      case 'goto':
+        this.handleGoToPage(event.page);
+        break;
     }
+  }
 
-    if (this.currentPage > this.totalPages - half) {
-      startPage = Math.max(2, this.totalPages - displayedPages + 1);
+  /**
+   * Handle next page navigation
+   */
+  private handleNextPage(): void {
+    if (this.paginationConfig.hasNext) {
+      if (this.searchTerm) {
+        // For client-side filtering
+        this.updatePaginationConfig({
+          currentPage: this.paginationConfig.currentPage + 1
+        });
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination
+        this.loadNewsPage(this.paginationConfig.currentPage + 1);
+      }
     }
+  }
 
-    // Generate page array
-    for (let i = startPage; i <= endPage; i++) {
-      this.pages.push(i);
+  /**
+   * Handle previous page navigation
+   */
+  private handlePreviousPage(): void {
+    if (this.paginationConfig.hasPrevious) {
+      if (this.searchTerm) {
+        // For client-side filtering
+        this.updatePaginationConfig({
+          currentPage: this.paginationConfig.currentPage - 1
+        });
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination
+        this.loadNewsPage(this.paginationConfig.currentPage - 1);
+      }
     }
+  }
 
-    this.showDotsBefore = startPage > 2;
-    this.showDotsAfter = endPage < this.totalPages - 1;
+  /**
+   * Handle go to specific page
+   */
+  private handleGoToPage(page: number): void {
+    if (page !== this.paginationConfig.currentPage && page >= 1 && page <= this.paginationConfig.totalPages) {
+      if (this.searchTerm) {
+        // For client-side filtering
+        this.updatePaginationConfig({
+          currentPage: page
+        });
+        this.updateCurrentPageData();
+      } else {
+        // For server-side pagination
+        this.loadNewsPage(page);
+      }
+    }
   }
 
   /**
@@ -258,97 +320,20 @@ export class DgaAllNewsComponent implements OnInit {
   }
 
   /**
-   * Navigate to a specific page
-   */
-  goToPage(page: number): void {
-    if (page !== this.currentPage && page >= 1 && page <= this.totalPages) {
-      if (this.searchTerm) {
-        // For client-side filtering, update the display without API call
-        this.currentPage = page;
-        this.updatePaginationDisplay();
-        this.updateCurrentPageData();
-      } else {
-        // For server-side pagination, fetch from API
-        this.loadNewsPage(page);
-      }
-    }
-  }
-
-  /**
-   * Go to previous page
-   */
-  prevPage(): void {
-    if (this.hasPrevious) {
-      if (this.searchTerm) {
-        // For client-side filtering
-        this.currentPage--;
-        this.updatePaginationDisplay();
-        this.updateCurrentPageData();
-      } else {
-        // For server-side pagination
-        this.loadNewsPage(this.currentPage - 1);
-      }
-    }
-  }
-
-  /**
-   * Go to next page
-   */
-  nextPage(): void {
-    if (this.hasNext) {
-      if (this.searchTerm) {
-        // For client-side filtering
-        this.currentPage++;
-        this.updatePaginationDisplay();
-        this.updateCurrentPageData();
-      } else {
-        // For server-side pagination
-        this.loadNewsPage(this.currentPage + 1);
-      }
-    }
-  }
-
-  /**
-   * Calculate starting item number for pagination display
-   */
-  get startItem(): number {
-    return this.totalCount === 0 ? 0 : (this.currentPage - 1) * this.itemsPerPage + 1;
-  }
-
-  /**
-   * Calculate ending item number for pagination display
-   */
-  get endItem(): number {
-    return Math.min(this.startItem + this.itemsPerPage - 1, this.totalCount);
-  }
-
-  /**
-   * Check if there is a previous page
-   */
-  get hasPreviousPage(): boolean {
-    return this.hasPrevious;
-  }
-
-  /**
-   * Check if there is a next page
-   */
-  get hasNextPage(): boolean {
-    return this.hasNext;
-  }
-
-  /**
    * Update the data for the current page when using client-side filtering
    */
   updateCurrentPageData(): void {
-    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const startIndex = (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
     const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredNews.length);
     this.paginatedCards = this.filteredNews.slice(startIndex, endIndex);
 
-    // Update pagination state based on filtered data
-    this.totalCount = this.filteredNews.length;
-    this.totalPages = Math.ceil(this.totalCount / this.itemsPerPage);
-    this.hasPrevious = this.currentPage > 1;
-    this.hasNext = this.currentPage < this.totalPages;
+    // Update pagination configuration based on filtered data
+    this.updatePaginationConfig({
+      totalCount: this.filteredNews.length,
+      totalPages: Math.ceil(this.filteredNews.length / this.itemsPerPage),
+      hasPrevious: this.paginationConfig.currentPage > 1,
+      hasNext: this.paginationConfig.currentPage < Math.ceil(this.filteredNews.length / this.itemsPerPage)
+    });
   }
 
   /**
@@ -369,9 +354,8 @@ export class DgaAllNewsComponent implements OnInit {
     if (!this.searchTerm.trim()) {
       this.searchTerm = '';
       this.filteredNews = [...this.allNews];
-      this.currentPage = 1;
+      this.updatePaginationConfig({ currentPage: 1 });
       this.updateCurrentPageData();
-      this.updatePaginationDisplay();
       return;
     }
 
@@ -383,21 +367,19 @@ export class DgaAllNewsComponent implements OnInit {
     );
 
     // Reset to first page of filtered results
-    this.currentPage = 1;
+    this.updatePaginationConfig({ currentPage: 1 });
     this.updateCurrentPageData();
-    this.updatePaginationDisplay();
   }
 
   /**
    * Sort news data client-side
    */
   sortData(): void {
-
     const sortOrder = this.filter.value.sort;
 
     if (!sortOrder && this.selectedOrder !== null) {
       this.loadNewsPage(1);
-    };
+    }
 
     // Return if no change in sort order
     if (this.selectedOrder === sortOrder) return;
@@ -433,5 +415,55 @@ export class DgaAllNewsComponent implements OnInit {
     } else {
       this.paginatedCards = sorted;
     }
+  }
+
+  // Legacy methods - can be removed after template is updated
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  goToPage(page: number): void {
+    this.handleGoToPage(page);
+  }
+
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  prevPage(): void {
+    this.handlePreviousPage();
+  }
+
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  nextPage(): void {
+    this.handleNextPage();
+  }
+
+  /**
+   * @deprecated Use paginationConfig instead
+   */
+  get startItem(): number {
+    return this.paginationConfig.totalCount === 0 ? 0 : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
+  }
+
+  /**
+   * @deprecated Use paginationConfig instead
+   */
+  get endItem(): number {
+    return Math.min(this.startItem + this.itemsPerPage - 1, this.paginationConfig.totalCount);
+  }
+
+  /**
+   * @deprecated Use paginationConfig.hasPrevious instead
+   */
+  get hasPreviousPage(): boolean {
+    return this.paginationConfig.hasPrevious;
+  }
+
+  /**
+   * @deprecated Use paginationConfig.hasNext instead
+   */
+  get hasNextPage(): boolean {
+    return this.paginationConfig.hasNext;
   }
 }

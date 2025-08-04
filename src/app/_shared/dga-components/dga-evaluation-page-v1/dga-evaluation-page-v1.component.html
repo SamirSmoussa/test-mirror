@@ -38,7 +38,7 @@
         </div>
 
         <!-- Social Sharing Links -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <!-- <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
           <p class="text-base font-normal text-gray-700">
             {{ en === "ar" ? "شارك الصفحة:" : "Share this page:" }}
           </p>
@@ -59,7 +59,7 @@
               <img src="../../../../assets/images/dga-icons/linkenin-black.svg" alt="LinkedIn" width="30" height="30" />
             </a>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
@@ -183,17 +183,13 @@
                 {{ en === "ar" ? " (اختياري)" : " (Optional)" }}
               </span> -->
             </p>
-            
+
             <div class="relative">
-              <textarea 
-                id="commentTextarea"
-                rows="4"
-                maxlength="500"
+              <textarea id="commentTextarea" rows="4" maxlength="500"
                 class="w-full p-3 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-[var(--dga-green-text-color)] focus:border-transparent"
-                [placeholder]="en === 'ar' ? 'النص المدخل' : 'Enter your text'"
-                [(ngModel)]="comment">
+                [placeholder]="en === 'ar' ? 'النص المدخل' : 'Enter your text'" [(ngModel)]="comment">
               </textarea>
-              
+
               <!-- Character Counter -->
               <div class="flex justify-end mt-2">
                 <span class="text-sm text-gray-500">
@@ -211,32 +207,22 @@
           </p>
 
           <div class="flex items-center gap-2">
-            <input 
-              id="male" 
-              name="gender" 
-              type="radio" 
-              value="male"
-              [(ngModel)]="selectedGender"
+            <input id="male" name="gender" type="radio" value="male" [(ngModel)]="selectedGender"
               class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
             <label for="male" class="text-base cursor-pointer select-none">
               {{ en === "ar" ? "ذكر" : "Male" }}
             </label>
           </div>
-          
+
           <div class="flex items-center gap-6">
             <div class="flex items-center gap-2">
-              <input 
-                id="female" 
-                name="gender" 
-                type="radio" 
-                value="female"
-                [(ngModel)]="selectedGender"
+              <input id="female" name="gender" type="radio" value="female" [(ngModel)]="selectedGender"
                 class="h-4 w-4 text-[var(--dga-green-text-color)] focus:ring-[var(--dga-green-text-color)] cursor-pointer" />
               <label for="female" class="text-base cursor-pointer select-none">
                 {{ en === "ar" ? "أنثى" : "Female" }}
               </label>
             </div>
-            
+
           </div>
         </div>
 
@@ -245,14 +231,16 @@
           <!-- Links Section -->
           <div class="flex flex-wrap gap-4 text-sm">
             {{ en === "ar" ? "لمزيد من المعلومات يمكنك مراجعة" : "For more information you can review" }}
-            
-            <a [href]="'https://my.gov.sa/'+en+'/content/e-participation#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+
+            <a [href]="'https://my.gov.sa/'+en+'/content/e-participation#section-1'" target="_blank"
+              class="text-[var(--dga-green-text-color)] hover:underline">
               {{ en === "ar" ? "بيان المشاركة الإلكترونية" : "E-Participation Statement" }}
             </a>
 
             {{ en === "ar" ? "و" : "and" }}
-            
-            <a [href]="'https://my.gov.sa/'+en+'/content/subscribe#section-1'" target="_blank" class="text-[var(--dga-green-text-color)] hover:underline">
+
+            <a [href]="'https://my.gov.sa/'+en+'/content/subscribe#section-1'" target="_blank"
+              class="text-[var(--dga-green-text-color)] hover:underline">
               {{ en === "ar" ? "قواعد الاشتراك" : "Subscription rules" }}
             </a>
           </div>
