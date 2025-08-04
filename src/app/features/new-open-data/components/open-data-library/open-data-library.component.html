@@ -33,12 +33,34 @@
 
     <!-- cards -->
     <div *ngIf="!showLogo" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3  gap-8 my-4">
-      <app-dga-card-open-data *ngFor="let card of filteredList" [data]="card"> </app-dga-card-open-data>
+      <app-dga-card-open-data *ngFor="let card of paginatedDatasets; trackBy: trackByFn" [data]="card">
+      </app-dga-card-open-data>
     </div>
     <div *ngIf="!showLogo && isError" class="text-red-600 text-center my-4">
       <p>{{ en == 'en' ? 'Server Error' : 'مشكلة في السيرفر' }}</p>
     </div>
+
+
+
+    <!-- No Results State -->
+    <div *ngIf="!showLogo && !isError && paginatedDatasets.length === 0 && filteredList.length === 0"
+      class="text-gray-600 text-center my-8">
+      <p>{{ en == 'en' ? 'No datasets found' : 'لا توجد بيانات' }}</p>
+    </div>
+
+    <!-- No Search Results State -->
+    <div
+      *ngIf="!showLogo && !isError && paginatedDatasets.length === 0 && filteredList.length === 0 && form.value.search"
+      class="text-gray-600 text-center my-8">
+      <p>{{ en == 'en' ? 'No results found for your search' : 'لا توجد نتائج للبحث' }}</p>
+    </div>
   </div>
+
+  <!-- Unified Pagination Component -->
+  <app-unified-pagination *ngIf="!showLogo && !isError && paginationConfig.totalPages > 1" [config]="paginationConfig"
+    (pageChange)="onPageChange($event)">
+  </app-unified-pagination>
+
 
 
 </app-dga-page-container>

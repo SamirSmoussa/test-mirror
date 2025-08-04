@@ -40,71 +40,11 @@
     </div>
 
     <!-- Pagination -->
-    <div class="bg-white z-50 mt-10">
-      <div class="flex md:flex-row flex-col md:justify-between md:items-center items-start md:gap-0 gap-4">
-        <!-- Page Information -->
-        <div class="text-[#B2B2B2] text-[16px] font-medium">
-          {{ en === "ar" ? "إظهار" : "Showing" }} {{ startItem }}
-          {{ en === "ar" ? "إلى" : "to" }} {{ endItem }}
-          {{ en === "ar" ? "من" : "of" }} {{ totalCount }}
-          {{ en === "ar" ? "ملف" : "files" }}
-        </div>
+    <app-unified-pagination *ngIf="paginationConfig.totalPages > 1" [config]="paginationConfig"
+      (pageChange)="onPageChange($event)">
+    </app-unified-pagination>
 
-        <!-- Pagination Controls -->
-        <div class="flex justify-center items-center" *ngIf="totalPages > 0">
-          <!-- Previous Button -->
-          <button (click)="prevPage()"
-            class="px-4 py-2 hover:bg-gray-200 text-black disabled:text-gray-400 disabled:cursor-not-allowed rounded focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
-            [disabled]="!hasPrevious">
-            &lt;
-          </button>
 
-          <!-- First Page -->
-          <button (click)="goToPage(1)"
-            class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
-            [ngClass]="{ 'font-semibold': currentPage === 1 }">
-            1
-            <span *ngIf="currentPage === 1"
-              class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
-          </button>
-
-          <!-- Dots (before current) -->
-          <button *ngIf="showDotsBefore"
-            class="px-3 py-2 text-black text-center rounded focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black">...</button>
-
-          <!-- Page Numbers -->
-          <div class="flex">
-            <button *ngFor="let page of pages" (click)="goToPage(page)"
-              class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
-              [ngClass]="{ 'font-semibold': currentPage === page }">
-              {{ page }}
-              <span *ngIf="currentPage === page"
-                class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
-            </button>
-          </div>
-
-          <!-- Dots (after current) -->
-          <span *ngIf="showDotsAfter"
-            class="px-3 py-2 text-black text-center focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black">...</span>
-
-          <!-- Last Page (only show if more than 1 page) -->
-          <button *ngIf="totalPages > 1" (click)="goToPage(totalPages)"
-            class="px-4 py-2 hover:bg-gray-200 text-black transition-all duration-300 rounded relative focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
-            [ngClass]="{ 'font-semibold': currentPage === totalPages }">
-            {{ totalPages }}
-            <span *ngIf="currentPage === totalPages"
-              class="absolute bottom-0 left-0 right-0 h-[4px] rounded-full w-[80%] mx-auto bg-[var(--dga-primary-btn-color)]"></span>
-          </button>
-
-          <!-- Next Button -->
-          <button (click)="nextPage()"
-            class="px-4 py-2 hover:bg-gray-200 text-black disabled:text-gray-400 disabled:cursor-not-allowed rounded focus:ring-1 focus:ring-black focus:outline-1 focus:outline-black"
-            [disabled]="!hasNext">
-            &gt;
-          </button>
-        </div>
-      </div>
-    </div>
   </section>
 
 </app-dga-page-container>

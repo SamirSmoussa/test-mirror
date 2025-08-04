@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
@@ -10,6 +10,7 @@ import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dg
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
 import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
+import { UnifiedPaginationComponent, PaginationConfig, PaginationEvent } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
 import { environment } from '../../../../../environments/environment';
 
 @Component({
@@ -17,13 +18,45 @@ import { environment } from '../../../../../environments/environment';
   templateUrl: './dga-regulations-rules.component.html',
   styleUrls: ['./dga-regulations-rules.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, SearchInputComponent, DgaButtonComponent, FormsModule, ReactiveFormsModule]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaPageContainerComponent,
+    DgaToggleButtonGroupComponent,
+    SearchInputComponent,
+    DgaButtonComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    UnifiedPaginationComponent
+  ]
 })
-export class DgaRegulationsRulesComponent {
+export class DgaRegulationsRulesComponent implements OnInit {
   en = $localize`:@@en:en`;
-  cdn = environment.cdnUrl
-
+  cdn = environment.cdnUrl;
   language: string = $localize`:@@en:en`;
+
+  // Data arrays
+  allRules: any[] = []; // All rules from the original list
+  filteredRules: any[] = []; // Rules after filtering by category and search
+  paginatedRules: any[] = []; // Rules displayed on current page
+
+  // Filters and categories
+  selectedTab: string = 'All';
+  itemsPerPage = 10;
+
+  // Pagination configuration for UnifiedPaginationComponent
+  paginationConfig: PaginationConfig = {
+    currentPage: 1,
+    totalPages: 1,
+    totalCount: 0,
+    itemsPerPage: 10,
+    hasNext: false,
+    hasPrevious: false,
+    language: 'en', // Will be set based on current language
+    showPageInfo: true,
+    maxVisiblePages: 5
+  };
+
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
@@ -52,11 +85,16 @@ export class DgaRegulationsRulesComponent {
       value: 'Codes and Standards',
       label: this.en === 'en' ? 'Codes and Standards' : 'الأكواد والمعايير',
     },
-
-
   ];
 
-  pageName: ILocalizedItem = { en: 'Rules, regulations and decisions', ar: 'الأنظمة واللوائح والقرارات' };
+  pageName: ILocalizedItem = {
+    en: 'Rules, regulations and decisions',
+    ar: 'الأنظمة واللوائح والقرارات'
+  };
+
+  form = this.fb.group({
+    search: [''],
+  });
 
   ruleList = [
     {
@@ -353,110 +391,217 @@ export class DgaRegulationsRulesComponent {
     private titleService: Title,
     private urlService: UrlService,
     private fb: FormBuilder
-  ) { }
-
-  currentPage = 1;
-  itemsPerPage = 10;
-  totalPages: any;
-  pages: number[] = [];
-  showDotsBefore = false;
-  showDotsAfter = false;
-  paginatedRules: any;
-  selectedTab: string = 'All';
-  bkRuleList: any[] = [];
-  form = this.fb.group({
-    search: [''],
-  });
+  ) {
+    // Set pagination language based on current language
+    this.paginationConfig.language = this.en === 'en' ? 'en' : 'ar';
+  }
 
   ngOnInit() {
-    this.setupPagination();
+    this.initializeData();
     this.setMetaTags();
-    this.bkRuleList = this.ruleList.concat();
   }
 
-  get currentPageItemsStart(): number {
-    return (this.currentPage - 1) * this.itemsPerPage + 1;
+  /**
+   * Initialize data and pagination
+   */
+  private initializeData(): void {
+    this.allRules = [...this.ruleList];
+    this.filteredRules = [...this.allRules];
+
+    // Reset to first page
+    this.paginationConfig = {
+      ...this.paginationConfig,
+      currentPage: 1
+    };
+
+    this.updatePaginationConfig();
+    this.updatePaginatedRules();
   }
 
-  get currentPageItemsEnd(): number {
-    return Math.min(this.currentPage * this.itemsPerPage, this.ruleList.length);
+  /**
+   * Update pagination configuration
+   */
+  private updatePaginationConfig(): void {
+    const totalPages = Math.ceil(this.filteredRules.length / this.itemsPerPage);
+
+    this.paginationConfig = {
+      ...this.paginationConfig,
+      totalPages: totalPages > 0 ? totalPages : 1,
+      totalCount: this.filteredRules.length,
+      hasNext: this.paginationConfig.currentPage < totalPages,
+      hasPrevious: this.paginationConfig.currentPage > 1
+    };
   }
 
-  setupPagination() {
-    this.totalPages = Math.ceil(this.ruleList.length / this.itemsPerPage);
-    this.totalCount = this.ruleList.length;
-    this.paginatedRules = this.ruleList.slice(0, this.itemsPerPage);
-    this.updatePageList();
+  /**
+   * Update the displayed rules for current page
+   */
+  private updatePaginatedRules(): void {
+    const startIndex = (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
+    const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredRules.length);
+    this.paginatedRules = this.filteredRules.slice(startIndex, endIndex);
   }
 
-  updatePageList() {
-    // If there are more than 5 pages, show only a few pages and dots
-    const pageListSize = 3; // Adjust this number for how many pages to display
-    if (this.totalPages <= pageListSize + 2) {
-      this.pages = Array.from({ length: this.totalPages - 2 }, (_, i) => i + 2);
-      this.showDotsBefore = this.showDotsAfter = false;
-    } else {
-      if (this.currentPage <= pageListSize) {
-        this.pages = Array.from({ length: pageListSize }, (_, i) => i + 2);
-        this.showDotsBefore = false;
-        this.showDotsAfter = true;
-      } else if (this.currentPage >= this.totalPages - pageListSize + 1) {
-        this.pages = Array.from(
-          { length: pageListSize },
-          (_, i) => this.totalPages - pageListSize + i
-        );
-        this.showDotsBefore = true;
-        this.showDotsAfter = false;
-      } else {
-        this.pages = Array.from(
-          { length: pageListSize },
-          (_, i) => this.currentPage - Math.floor(pageListSize / 2) + i
-        );
-        this.showDotsBefore = this.showDotsAfter = true;
-      }
+  /**
+   * Handle pagination events from UnifiedPaginationComponent
+   */
+  onPageChange(event: PaginationEvent): void {
+    console.log('Page change event:', event);
+
+    switch (event.action) {
+      case 'next':
+        this.handleNextPage();
+        break;
+      case 'previous':
+        this.handlePreviousPage();
+        break;
+      case 'goto':
+        this.handleGoToPage(event.page);
+        break;
     }
   }
 
-  goToPage(page: number) {
-    this.currentPage = page;
-    const startIndex = (page - 1) * this.itemsPerPage;
-    const endIndex = startIndex + this.itemsPerPage;
-    this.paginatedRules = this.ruleList.slice(startIndex, endIndex);
-    this.updatePageList();
-  }
-
-  prevPage() {
-    if (this.currentPage > 1) {
-      this.goToPage(this.currentPage - 1);
+  /**
+   * Handle next page navigation
+   */
+  private handleNextPage(): void {
+    if (this.paginationConfig.hasNext) {
+      this.paginationConfig = {
+        ...this.paginationConfig,
+        currentPage: this.paginationConfig.currentPage + 1
+      };
+      this.updatePaginationConfig();
+      this.updatePaginatedRules();
     }
   }
 
-  nextPage() {
-    if (this.currentPage < this.totalPages) {
-      this.goToPage(this.currentPage + 1);
+  /**
+   * Handle previous page navigation
+   */
+  private handlePreviousPage(): void {
+    if (this.paginationConfig.hasPrevious) {
+      this.paginationConfig = {
+        ...this.paginationConfig,
+        currentPage: this.paginationConfig.currentPage - 1
+      };
+      this.updatePaginationConfig();
+      this.updatePaginatedRules();
     }
   }
 
-  selectTab(tab: string) {
+  /**
+   * Handle go to specific page
+   */
+  private handleGoToPage(page: number): void {
+    if (page !== this.paginationConfig.currentPage && page >= 1 && page <= this.paginationConfig.totalPages) {
+      this.paginationConfig = {
+        ...this.paginationConfig,
+        currentPage: page
+      };
+      this.updatePaginationConfig();
+      this.updatePaginatedRules();
+    }
+  }
+
+  /**
+   * Select category/tab and filter rules
+   */
+  selectTab(tab: string): void {
     this.selectedTab = tab;
+
     if (this.selectedTab !== 'All') {
-      this.ruleList = this.bkRuleList.filter(rule => {
-        return (rule as any).categoryEn === tab;
-      }).concat();
-      this.currentPage = 1;
-      this.totalPages = Math.ceil(this.ruleList.length / this.itemsPerPage);
-      this.totalCount = this.ruleList.length;
-      if (this.ruleList.length < this.itemsPerPage) {
-        this.paginatedRules = this.ruleList.concat();
-      } else {
-        this.paginatedRules = this.ruleList.slice(0, this.itemsPerPage);
-      }
+      this.filteredRules = this.allRules.filter(rule =>
+        rule.categoryEn === tab
+      );
     } else {
-      this.ruleList = this.bkRuleList.concat();
-      this.setupPagination();
+      this.filteredRules = [...this.allRules];
     }
 
-    this.updatePageList();
+    // Apply current search filter if exists
+    const searchValue = this.form.value.search?.trim().toLowerCase();
+    if (searchValue) {
+      this.applySearchFilter(searchValue);
+    }
+
+    // Reset to first page and update pagination
+    this.paginationConfig = {
+      ...this.paginationConfig,
+      currentPage: 1
+    };
+
+    this.updatePaginationConfig();
+    this.updatePaginatedRules();
+  }
+
+  /**
+   * Handle search functionality
+   */
+  search(event: any): void {
+    const searchValue = event.target.value?.trim().toLowerCase() || '';
+    this.form.get('search')?.setValue(searchValue);
+
+    if (searchValue) {
+      this.applySearchFilter(searchValue);
+    } else {
+      // Reset to category filter only
+      this.selectTab(this.selectedTab);
+      return;
+    }
+
+    // Reset to first page and update pagination
+    this.paginationConfig = {
+      ...this.paginationConfig,
+      currentPage: 1
+    };
+
+    this.updatePaginationConfig();
+    this.updatePaginatedRules();
+  }
+
+  /**
+   * Apply search filter to current filtered rules
+   */
+  private applySearchFilter(searchValue: string): void {
+    let baseRules = this.selectedTab !== 'All'
+      ? this.allRules.filter(rule => rule.categoryEn === this.selectedTab)
+      : this.allRules;
+
+    this.filteredRules = baseRules.filter((rule: any) =>
+      this.en === 'en'
+        ? rule.TitleEn.toLowerCase().includes(searchValue)
+        : rule.TitleAr.toLowerCase().includes(searchValue)
+    );
+  }
+
+  /**
+   * TrackBy function for better performance in *ngFor
+   */
+  trackByFn(index: number, item: any): any {
+    return item.id || index;
+  }
+
+  /**
+   * Get background color for category badges
+   */
+  getBackgroundColor(color: string): string {
+    return this.hexToRgba(color, 0.1);
+  }
+
+  /**
+   * Get lighter color for category badge borders
+   */
+  getLighterColor(color: string): string {
+    return this.hexToRgba(color, 0.4);
+  }
+
+  /**
+   * Convert hex to rgba
+   */
+  hexToRgba(hex: string, alpha: number): string {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
   setMetaTags() {
@@ -464,10 +609,8 @@ export class DgaRegulationsRulesComponent {
     const description = this.en === 'en' ? 'Regulations Rules and Decisions' : 'الأنظمة واللوائح والقرارات';
     const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    // Set the page title
     this.titleService.setTitle(title);
 
-    // Set basic meta tags
     this.metaService.updateTag({
       name: 'keywords',
       content: this.en === 'en' ? 'Saudi Water Authority, SWA, Regulations' : 'الهيئة السعودية للمياه, SWA, أنظمة ,لوائح ,قرارات',
@@ -492,47 +635,68 @@ export class DgaRegulationsRulesComponent {
     this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
   }
 
-  totalCount: number = 0;
-  search(event: any): void {
-
-    let kw = event.target.value;
-
-    if (!!kw) {
-      const filteredList = this.ruleList.filter((w: any) => this.en == 'en' ? (w.TitleEn.toLowerCase().includes(kw)) : (w.TitleAr.toLowerCase().includes(kw)));
-
-
-      this.paginatedRules = filteredList;
-
-      this.totalCount = filteredList.length;
-    }
-    else {
-      this.setupPagination();
-    }
-
-    this.updatePageList();
+  // Legacy properties for backward compatibility - can be removed after template update
+  /**
+   * @deprecated Use paginationConfig.currentPage instead
+   */
+  get currentPage(): number {
+    return this.paginationConfig.currentPage;
   }
 
-
-
-  getBackgroundColor(color: string): string {
-    // Creates a very light version of the color for the background
-    return this.hexToRgba(color, 0.1);
+  /**
+   * @deprecated Use paginationConfig.totalPages instead
+   */
+  get totalPages(): number {
+    return this.paginationConfig.totalPages;
   }
 
-  getLighterColor(color: string): string {
-    // Creates a slightly stronger version for the border
-    return this.hexToRgba(color, 0.4);
+  /**
+   * @deprecated Use paginationConfig.totalCount instead
+   */
+  get totalCount(): number {
+    return this.paginationConfig.totalCount;
   }
 
-  hexToRgba(hex: string, alpha: number): string {
-    // Convert hex to rgb
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-
-    // Return as rgba
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  /**
+   * @deprecated Use filteredRules.length instead
+   */
+  get ruleListLength(): number {
+    return this.filteredRules.length;
   }
 
+  /**
+   * @deprecated Use paginationConfig for page info
+   */
+  get currentPageItemsStart(): number {
+    return this.paginationConfig.totalCount === 0 ? 0 : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
+  }
 
+  /**
+   * @deprecated Use paginationConfig for page info
+   */
+  get currentPageItemsEnd(): number {
+    return Math.min(this.currentPageItemsStart + this.itemsPerPage - 1, this.paginationConfig.totalCount);
+  }
+
+  // Legacy methods - can be removed after template update
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  goToPage(page: number): void {
+    this.handleGoToPage(page);
+  }
+
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  prevPage(): void {
+    this.handlePreviousPage();
+  }
+
+  /**
+   * @deprecated Use onPageChange instead
+   */
+  nextPage(): void {
+    this.handleNextPage();
+  }
 }
