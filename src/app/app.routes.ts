@@ -625,32 +625,32 @@ export const routes: Routes = [
   // { path: 'event/:community/registration', component: DgaEventFormComponent },
 
   // co-op transaction
-  {
-    path: 'request-coop-training-program',
-    redirectTo: '/services/request-service/request-coop-training-program',
-    pathMatch: 'full',
+  // {
+  //   path: 'request-coop-training-program',
+  //   redirectTo: '/services/request-service/request-coop-training-program',
+  //   pathMatch: 'full',
 
-  },
-  {
-    path: 'services/request-service/request-coop-training-program',
-    loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training/dga-coop-training.component'
-      ).then((m) => m.DgaCoopTrainingComponent),
-  },
-  {
-    path: 'services/request-service/request-coop-training-program/coop-training',
-    loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
-      ).then((m) => m.DgaCoopTrainingFormComponent
-      )
-  },
-  {
-    path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program', pathMatch: 'full',
-  },
-  { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
-  { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
+  // },
+  // {
+  //   path: 'services/request-service/request-coop-training-program',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/coop-training/components/dga-coop-training/dga-coop-training.component'
+  //     ).then((m) => m.DgaCoopTrainingComponent),
+  // },
+  // {
+  //   path: 'services/request-service/request-coop-training-program/coop-training',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
+  //     ).then((m) => m.DgaCoopTrainingFormComponent
+  //     )
+  // },
+  // {
+  //   path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program', pathMatch: 'full',
+  // },
+  // { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
+  // { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
 
   // License Service
   {
