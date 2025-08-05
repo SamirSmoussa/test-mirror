@@ -215,8 +215,12 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
   prevStep(): void {
     if (this.stepSignal() === 1) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/services']);
       return;
+    }
+    if (this.stepSignal() === 2 && this.showChangeReportTypeModal === false) {
+      this.openChangeReportTypeModal()
+      return
     }
     this.stepSignal.update((step) => step - 1);
     this.resetForm();
@@ -645,6 +649,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   isDuplicate: boolean = false
   isIncidentOwner: boolean = false
   IncidentReferenceNumber = ''
+  supportedUsersCount = 0
   supportModal = false
   closeSupportModal() {
     this.supportModal = false
@@ -668,6 +673,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
         if (this.isDuplicate === true && res.isAlreadySupportedUser == false) {
           this.supportModal = true
           this.IncidentReferenceNumber = res.incidentReferenceNumber
+          this.supportedUsersCount = res.supportedUsersCount
 
           this.showLogo = false;
           this.isSending = false;
@@ -875,8 +881,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     this.showChangeReportTypeModal = true
   }
   changeReportType() {
-    this.closeShowChangeReportTypeModal()
     this.prevStep()
+    this.closeShowChangeReportTypeModal()
   }
 
 
@@ -996,5 +1002,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       content: defaultImage,
     });
   }
+
+
+
 }
 
