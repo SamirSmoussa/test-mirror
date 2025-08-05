@@ -209,7 +209,25 @@
             </div>
           </div>
         </div>
+        
+        
+        <!-- Chat in X Platform -->
+        <div class="flex gap-2 items-start mb-6">
+          <img src="../../assets/images/dga-icons/liveChat.svg" alt="live chat icon" class="w-6 h-6" />
+          <div>
+            <p class="text-[var(--dga-black-text-color)] font-bold">
+              {{ language === "en" ? "Live Chat" : "المحادثة الفورية" }}
+            </p>
+            <a href="https://x.com/swa_care?s=11" target="_blank" rel="noopener noreferrer" class="flex items-center mt-1 gap-2 link-DGA font-normal hover:underline" aria-label="Chat in X Platform"
+            title="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}">
+            {{ language === 'en' ? 'Open Chat' : 'افتح الدردشة' }}
+            <img src="../../assets/images/dga-icons/linkURL.svg" alt="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}" class="w-4 h-4"
+            title="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}" />
+          </a>
+        </div>
+      </div>
 
+      <!-- Location -->
         <div class="flex gap-2 items-start mb-6">
           <img src="../../assets/images/dga-icons/Location-Icon.svg" alt="email icon" class="w-6 h-6" />
 
