@@ -100,15 +100,9 @@
                         {{ en === 'en' ? 'Incident Type' : 'نوع البلاغ' }}
                       </label>
                       <div class="relative">
-                        <input (click)="openChangeReportTypeModal()"
-                          class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
+                        <input class="custom-input text-white bg-opacity-30 pr-12 h-12" type="text" [readonly]="true"
                           [value]="form.get('incidentTypeCode')?.value.label"
                           [placeholder]="en === 'en' ? 'Select type' : 'اختر النوع'" />
-                        <div
-                          class="absolute end-3 top-1/2 transform -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform duration-200">
-                          <img (click)="openChangeReportTypeModal()" src="../../../../../assets/images/edit-02.svg"
-                            alt="Edit" class="w-5 h-5" loading="lazy">
-                        </div>
                       </div>
                     </div>
 
@@ -325,16 +319,20 @@
   class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
   (click)="closeModal()">
   <div
-    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
-    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
-    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+    class="modal-container blue-border backdrop-blur-xl shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'">
 
-    <button (click)="closeModal()"
-      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
-      <img src="../../../../../assets/images/ai-cam.svg" alt="Close" loading="lazy" class="" />
-    </button>
+    <div class="w-full flex items-center relative z-10">
+      <div class="w-8 h-8 flex items-center justify-center rounded-full shadow-2xl "
+        style="box-shadow: 0 8px 20px rgba(0, 81, 255, 0.4); background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
+        <img src="../../../../../assets/images/ai-cam.svg" alt="Close" loading="lazy" class="" />
+      </div>
+    </div>
 
-    <div class="pt-8 sm:pt-10">
+
+
+
+    <div class="pt-4">
 
       <ng-container *ngIf="en === 'en'; else arText">
         <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
@@ -368,9 +366,9 @@
         <li class="leading-relaxed">{{ en === 'en' ? 'Select the incident type from the available list.' : 'اختيار نوع
           البلاغ من قائمة البلاغات
           المتاحة.' }}</li>
-        <li class="leading-relaxed">{{ en === 'en' ? 'Capture an image of the site using the app camera.' : 'التقاط صورة
-          للموقع باستخدام كاميرا
-          التطبيق.' }}</li>
+        <li class="leading-relaxed">{{ en === 'en' ? 'Capture an image of the site using the camera.' : 'التقاط صورة
+          للموقع باستخدام الكاميرا
+          .' }}</li>
         <li class="leading-relaxed">
           <ng-container *ngIf="en === 'en'; else arStep3">
             Automatically analyze the image using the AI assistant <span class="text-blue-500">Nahla</span>.
@@ -404,36 +402,33 @@
   class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
   (click)="closeShowChangeReportTypeModal()">
   <div
-    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
-    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
-    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(124.66deg, rgba(25, 113, 229, 0.3) 17.17%, rgba(23, 101, 203, 0) 44.99%, rgba(220, 104, 3, 0) 70.03%, #DC6803 103.42%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+    class="modal-container orange-border backdrop-blur-xl shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'">
 
-    <button (click)="closeShowChangeReportTypeModal()"
-      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
-      <img src="../../../../../assets/images/alert.svg" alt="Close" loading="lazy" class="" />
-    </button>
+    <div class="w-full flex items-center relative z-10">
+      <div class="w-8 h-8 flex items-center justify-center rounded-full shadow-2xl bg-[#DC6803]"
+        style="box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4);">
+        <img src="../../../../../assets/images/ai-alert.svg" alt="Close" loading="lazy" class="w-4" />
+      </div>
+    </div>
 
-    <div class="pt-8 sm:pt-10">
-
+    <div class="pt-4">
       <ng-container *ngIf="en === 'en'; else arTitle">
         <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
-          Do you want to change the report type?
+          Are you sure you want to go back?
         </h2>
       </ng-container>
       <ng-template #arTitle>
         <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
-          هل تود تغيير نوع البلاغ؟
-        </h2>
+          هل أنت متأكد من العودة؟ </h2>
       </ng-template>
 
       <p class="text-xs sm:text-sm text-gray-200 leading-relaxed mb-5 sm:mb-6 text-start">
         <ng-container *ngIf="en === 'en'; else arDesc">
-          If you confirm changing the report type, all previously entered data (images, location, report details) will
-          be lost and you will need to fill out the report from scratch.
+          All the entered data (images, location, report details) will be lost if you confirm the cancellation
         </ng-container>
         <ng-template #arDesc>
-          في حال تأكيدك على تغيير نوع البلاغ، سيتم فقدان جميع البيانات المدخلة مسبقاً (الصور، الموقع، تفاصيل البلاغ)
-          وستحتاج لتعبئة البلاغ من جديد.
+          سيتم فقدان جميع البيانات المدخلة مسبقاً (الصور، الموقع، تفاصيل البلاغ) في حال تم تأكيد التراجع
         </ng-template>
       </p>
 
@@ -445,9 +440,9 @@
         </button>
 
         <button
-          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 flex-1 sm:flex-1"
-          (click)="changeReportType()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
-          {{ en === 'en' ? 'Change Report Type' : 'تغيير نوع البلاغ' }}
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white bg-[#DC6803] transition-all duration-200 hover:opacity-90 active:scale-95 flex-1 sm:flex-1"
+          (click)="changeReportType()">
+          {{ en === 'en' ? 'Go Back' : 'العودة' }}
         </button>
       </div>
     </div>
@@ -459,41 +454,46 @@
   class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
   (click)="closeSupportModal()">
   <div
-    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
-    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
-    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+    class="modal-container cyan-border backdrop-blur-xl shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'">
 
-    <button (click)="closeSupportModal()"
-      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
-      <img src="../../../../../assets/images/support.svg" alt="Close" loading="lazy" class="" />
-    </button>
+    <div class="w-full flex items-center justify-between">
+      <button (click)="closeSupportModal()"
+        class="bg-[#1AD9C733] w-10 h-10 flex items-center justify-center rounded-full">
+        <img src="../../../../../assets/images/support-icon-2.svg" alt="Close" loading="lazy" class="" />
+      </button>
 
-    <div class="pt-8 sm:pt-10">
+      <div class="flex items-center gap-2">
+        <p class="text-[12px] font-normal">{{supportedUsersCount}}</p>
+        <img src="../../../../../assets/images/support-icon.svg" alt="Close" loading="lazy" class="w-6" />
+      </div>
+    </div>
+
+    <div class="pt-4">
       <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
         {{en === 'en' ? ' It appears there is already a similar report' : ' يبدو أن هناك بلاغاً مشابها بالفعل
         '}}
       </h2>
 
-
       <p>
-        {{en === 'en' ?
-        'There is an ongoing report for this type of incident at the same location. You can submit a supporting report
-        to link it with the existing report to enhance processing speed.' :
-        'يوجد بلاغ جاري لهذا النوع من الحوادث بنفس الموقع، يمكنك رفع بلاغ داعم ليتم ربطه بالبلاغ القائم لتعزيز سرعة
-        المعالجة.'
-        }}
+        {{ en === 'en'
+        ? 'There is an ongoing report (#' + IncidentReferenceNumber + ') for this type of incident at the same location.
+        You can submit a supporting report to link it with the existing report to enhance processing speed.'
+        : 'لتعزيز سرعة المعالجة، يمكنك المشاركة بتقديم بلاغ داعم للبلاغ الجاري رقم #' + IncidentReferenceNumber + ' في
+        الموقع الحالي.' }}
       </p>
 
       <div class="mt-4 sm:mt-6 flex gap-2">
         <button
-          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
-          (click)="supportReport()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
-          {{ en === 'en' ? 'Submit Supporting Report' : 'تقديم بلاغ داعم' }}
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-black bg-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
+          (click)="closeSupportModal()">
+          {{ en === 'en' ? 'Cancel' : 'إلغاء' }}
         </button>
+
         <button
           class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
-          (click)="closeSupportModal()" style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
-          {{ en === 'en' ? 'Cancel' : 'الغاء' }}
+          (click)="supportReport()" style="background: linear-gradient(145deg, #1A66C9 16.72%, #21B371 83.39%);">
+          {{ en === 'en' ? 'Submit Supporting Report' : 'تقديم بلاغ داعم' }}
         </button>
       </div>
 
@@ -506,30 +506,32 @@
   class="fixed inset-0 z-[9999999] bg-black/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 transition-opacity duration-200"
   (click)="closeIncidentOwnerModal()">
   <div
-    class="backdrop-blur-xl rounded-lg shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
-    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
-    style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%), linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%); border: 1px solid; border-image-slice: 1; border-image-source: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);">
+    class="modal-container orange-border backdrop-blur-xl shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-5 md:p-6 text-white relative transition-all duration-200 scale-100"
+    (click)="$event.stopPropagation()" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'">
 
-    <button (click)="closeIncidentOwnerModal()"
-      class="absolute top-1 start-2 sm:start-3 w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110">
-      <img src="../../../../../assets/images/support.svg" alt="Close" loading="lazy" class="" />
-    </button>
+    <div class="w-full flex items-center relative z-10">
+      <div class="w-8 h-8 flex items-center justify-center rounded-full shadow-2xl bg-[#DC6803]"
+        style="box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4);">
+        <img src="../../../../../assets/images/ai-alert.svg" alt="Close" loading="lazy" class="w-4" />
+      </div>
+    </div>
 
-    <div class="pt-8 sm:pt-10">
+    <div class="pt-4">
       <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-start leading-tight">
-        {{ en === 'en' ? 'You have already submitted a report for this type of violation at this location' : 'سبق وقدمت
-        بلاغ في هذا المكان لنفس نوع المخالفة' }}
+        {{ en === 'en' ? 'Sorry, you cannot complete the report' : 'عذراً لا يمكنك إتمام البلاغ' }}
       </h2>
 
-
-
+      <p>
+        {{ en === 'en'
+        ? 'It seems you have already submitted a report for the same location or nearby.'
+        : 'يبدو أنك قمت بتقديم البلاغ مسبقاً لنفس الموقع أو بالقرب منه.' }}
+      </p>
 
       <div class="mt-4 sm:mt-6 flex gap-2">
         <button
-          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white transition-all duration-200 hover:opacity-90 active:scale-95 w-full"
-          (click)="closeIncidentOwnerModal()"
-          style="background: linear-gradient(63.44deg, #1A66C9 16.72%, #1971E5 83.39%);">
-          {{ en === 'en' ? 'Cancel' : 'الغاء' }}
+          class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm rounded text-white bg-[#DC6803] transition-all duration-200 hover:opacity-90 active:scale-95 flex-1 sm:flex-1"
+          (click)="closeIncidentOwnerModal()">
+          {{ en === 'en' ? 'Close' : 'اغلاق' }}
         </button>
       </div>
 
@@ -537,3 +539,42 @@
 
   </div>
 </div>
+
+<style>
+  .modal-container {
+    position: relative;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%),
+      linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 1px;
+    z-index: -1;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+  }
+
+  .modal-container.orange-border::before {
+    background: linear-gradient(124.66deg, rgba(25, 113, 229, 0.3) 17.17%, rgba(23, 101, 203, 0) 44.99%, rgba(220, 104, 3, 0) 70.03%, #DC6803 103.42%);
+  }
+
+  .modal-container.cyan-border::before {
+    background: linear-gradient(125.21deg, #1AD9C7 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(26, 217, 199, 0) 59.54%, #1AD9C7 100%);
+  }
+
+  .cyan-border {
+    background: linear-gradient(135deg, #4fe0d132 0%, rgba(255, 255, 255, 0.05) 50%, #4fe0d132 100%),
+      linear-gradient(125.56deg, rgba(90, 89, 89, 0.3) 0%, rgba(51, 57, 70, 0.3) 48.5%, rgba(56, 55, 55, 0.3) 100%) !important;
+  }
+
+  .modal-container.blue-border::before {
+    background: linear-gradient(125.21deg, #1971E5 2.15%, rgba(23, 101, 203, 0) 38.37%, rgba(25, 113, 229, 0) 59.54%, #1A66C9 100%);
+  }
+</style>
