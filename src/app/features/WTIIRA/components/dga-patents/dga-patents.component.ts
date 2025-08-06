@@ -146,8 +146,8 @@ isBrowser:Boolean;
     });
     this.sortPatents();
     this.setupPagination();
-    this.setMetaTags();
   }
+  this.setMetaTags();
   }
   ngAfterViewInit(): void {
     if(this.isBrowser){
