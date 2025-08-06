@@ -168,12 +168,12 @@ export class DgaTransactionInqueryFormComponent {
 
   ngOnInit(): void {
     this.requestType = 'created';
-    console.log({
-      title: this.pageName,
-      description: this.description,
-      keywords: this.keywords,
-      language: this.language
-    })
+    // console.log({
+    //   title: this.pageName,
+    //   description: this.description,
+    //   keywords: this.keywords,
+    //   language: this.language
+    // })
     this.metaService.setMetaTags(
       this.pageName,
       this.description,
@@ -187,7 +187,7 @@ export class DgaTransactionInqueryFormComponent {
     // Subscribe to the API call and transform the response
     this.tarasulDocumentStatus.tarasulGetExternalDepartmentList().subscribe({
       next: (response) => {
-        console.log("response", response);
+        // console.log("response", response);
 
         // Check if response has DEPTLIST
         if (response && response.DEPTLIST && Array.isArray(response.DEPTLIST)) {
@@ -203,7 +203,7 @@ export class DgaTransactionInqueryFormComponent {
           // Append the transformed departments to your existing depList
           this.depList = [...transformedDepts];
 
-          console.log("Transformed department list:", this.depList);
+          // console.log("Transformed department list:", this.depList);
         } else {
           console.warn("Response doesn't contain DEPTLIST or it's not an array", response);
         }
@@ -223,7 +223,7 @@ export class DgaTransactionInqueryFormComponent {
     }
     this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
       next: (response) => {
-        console.log(response);
+        // console.log(response);
       },
       error: (err) => { }
     });

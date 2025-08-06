@@ -244,7 +244,7 @@ export class DgaServiceDetailComponent implements OnInit {
   checker: any = null
 
   checkRoute() {
-    console.log("checker", this.checker);
+    // console.log("checker", this.checker);
     if (this.checker === undefined) {
       this.router.navigateByUrl('/404', { skipLocationChange: false });
       return

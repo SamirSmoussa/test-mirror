@@ -101,7 +101,7 @@ export class DgaAllNewsWithoutPaginationComponent {
         }
       });
 
-      console.log(this.news);
+      // console.log(this.news);
       this.filteredCards = [...this.news];
     });
     this.setMetaTags();
