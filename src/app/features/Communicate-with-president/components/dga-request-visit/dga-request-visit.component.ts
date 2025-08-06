@@ -125,6 +125,7 @@ export class DgaRequestVisitComponent {
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
+      console.log(this.serviceData);
       this.showLogo = false
     });
   }
