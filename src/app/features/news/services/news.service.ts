@@ -42,9 +42,9 @@ export class NewsService {
     return newsItem;
   }
   gitNewsBySlugFromApi(slug: string) {
-    console.log(this.apiUrl)
+    // console.log(this.apiUrl)
     const a = this.http.get<any>(`${this.apiUrl}/slug/${slug}`);
-    console.log(a);
+    // console.log(a);
     return a;
 
   }

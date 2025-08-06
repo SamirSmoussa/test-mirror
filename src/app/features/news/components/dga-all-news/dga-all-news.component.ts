@@ -131,7 +131,7 @@ export class DgaAllNewsComponent implements OnInit {
     this.isLoading = true;
     this.newsService.getAllNewsFromApi(page, this.itemsPerPage).subscribe({
       next: (response: NewsApiResponse) => {
-        console.log(response);
+        // console.log(response);
         // Filter items based on language and draft status
         if (response && response.items && response.items.length > 0) {
           // Filter out draft items based on current language
@@ -145,7 +145,7 @@ export class DgaAllNewsComponent implements OnInit {
 
           // Update with filtered items
           response.items = filteredItems;
-          console.log(filteredItems);
+          // console.log(filteredItems);
         }
 
         // Use the pagination data from the API response
@@ -190,7 +190,7 @@ export class DgaAllNewsComponent implements OnInit {
    * Handle pagination events from UnifiedPaginationComponent
    */
   onPageChange(event: PaginationEvent): void {
-    console.log('Page change event:', event);
+    // console.log('Page change event:', event);
 
     switch (event.action) {
       case 'next':

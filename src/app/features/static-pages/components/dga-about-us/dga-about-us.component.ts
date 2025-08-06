@@ -161,11 +161,13 @@ export class DgaAboutUsComponent {
 
     this.fullUrlWithoutPath = this.urlService.urlWithoutPath;
 
+    if(this.isBrowser){
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
         'lang'
       ) || 'ar';
   }
+}
 
   ngOnInit() {
     this.setMetaTags();
@@ -182,6 +184,7 @@ export class DgaAboutUsComponent {
   run_slide = false;
 
   ngAfterViewInit(): void {
+    if(this.isBrowser){
     // Initialize Swiper instances
     this.initializeSwipers();
 
@@ -210,6 +213,7 @@ export class DgaAboutUsComponent {
     if (section) {
       observer.observe(section);
     }
+  }
   }
 
   // Function to initialize Swiper instances

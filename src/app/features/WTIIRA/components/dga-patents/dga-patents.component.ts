@@ -1,5 +1,5 @@
-import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, Inject, PLATFORM_ID } from "@angular/core";
 import { ReactiveFormsModule, FormBuilder } from "@angular/forms";
 import { Meta, Title } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
@@ -112,17 +112,20 @@ export class DgaPatentsComponent {
   selectedYear: null | string | undefined = null;
 
 
-
+isBrowser:Boolean;
   constructor(
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
     private fb: FormBuilder,
-    private patentsService: PatentsService
-  ) { }
+    private patentsService: PatentsService,
+    @Inject(PLATFORM_ID) private platformId: Object,
+  ) { 
+    this.isBrowser=isPlatformBrowser(platformId);
+  }
 
   ngOnInit() {
-
+    if(this.isBrowser){
     this.patentsService.patents$.subscribe(data => {
       this.patentsList = data
       this.patentsList.map((d: any) => {
@@ -145,13 +148,16 @@ export class DgaPatentsComponent {
     this.setupPagination();
     this.setMetaTags();
   }
+  }
   ngAfterViewInit(): void {
+    if(this.isBrowser){
     // Initialize AOS after the view is fully loaded
     AOS.init({
       duration: 400, // Duration of the animation
       easing: 'ease-in-out', // Easing for the animation
       once: true, // Animation happens only once on first load
     });
+  }
   }
 
 

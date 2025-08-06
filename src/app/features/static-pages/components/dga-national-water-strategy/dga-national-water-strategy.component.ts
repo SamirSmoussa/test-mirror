@@ -113,9 +113,10 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   run_slide = false;
 
   ngAfterViewInit(): void {
+    if(this.isBrowser){
     // Initialize Swiper instances
     this.initializeSwipers();
-
+    }
   }
   // Function to initialize Swiper instances
   initializeSwipers(): void {
