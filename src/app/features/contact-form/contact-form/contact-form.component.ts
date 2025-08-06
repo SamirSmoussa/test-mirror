@@ -19,6 +19,7 @@ import { DgaToasterService } from '../../../_shared/_dga-toaster/services/dga-to
 import { finalize, take } from 'rxjs';
 import { MetaTagsService } from '../../../_shared/_services/meta-tags.service';
 import { NafathService } from '../../../_shared/_services/nafath.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-contact-form',
@@ -43,6 +44,7 @@ export class ContactFormComponent {
 
   showLogo: boolean = false;
   isSending = false;
+  env = environment;
 
   language: string = $localize`:@@en:en`;
 
