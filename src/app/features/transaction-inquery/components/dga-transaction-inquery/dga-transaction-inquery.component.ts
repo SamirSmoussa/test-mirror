@@ -83,12 +83,12 @@ export class DgaTransactionInqueryComponent {
   }
   ngOnInit(): void {
     this.loadInitialData()
-    console.log({
-      title: this.pageName,
-      description: this.description,
-      keywords: this.keywords,
-      language: this.language
-    })
+    // console.log({
+    //   title: this.pageName,
+    //   description: this.description,
+    //   keywords: this.keywords,
+    //   language: this.language
+    // })
     this.metaService.setMetaTags(
       this.pageName,
       this.description,
@@ -106,7 +106,7 @@ export class DgaTransactionInqueryComponent {
         this.serviceData.duration = 'Immediate Inquiry'
       this.serviceData.serviceDescriptionAr = 'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه للأفراد والمؤسسات متابعة حالة معاملاتهم بكل سهولة وشفافية، بما في ذلك تفاصيل المراحل التي مرت بها ومعلومات إضافية تسهم في تسريع عملية الاستجابة وتحقيق الكفاءة.'
       this.serviceData.serviceDescription = 'The Document Status Inquiry Service in the Water Sector empowers individuals and organizations to seamlessly track the status of their transactions with transparency and ease. The service provides comprehensive insights into the various stages of the process, along with detailed information designed to enhance response efficiency and drive greater operational effectiveness.'
-      console.log(this.serviceData);
+      // console.log(this.serviceData);
 
       this.showLogo = false
     });
