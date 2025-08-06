@@ -1,5 +1,5 @@
-import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { CommonModule, isPlatformBrowser, isPlatformServer, Location } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { ReactiveFormsModule, FormsModule, FormGroup, FormBuilder, Validators, ValidatorFn, AbstractControl, ValidationErrors } from '@angular/forms';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
@@ -36,6 +36,8 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
   surveyCompleted = false;
   referenceId = '';
   surveyToken: string | null = null;
+  isBrowser:boolean;
+  isServer:boolean;
 
   serviceTypeOptions = [
     { value: 1, label: this.en == 'en' ? 'Escalation (Complaint)' : 'شكوى', labelEn: 'Escalation (Complaint)', labelAr: 'شكوى' },
@@ -60,8 +62,11 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private surveyService: SatisfactionSurveyService,
-    private location: Location
+    private location: Location,
+    @Inject(PLATFORM_ID) private platform_id: object
   ) {
+    this.isBrowser=isPlatformBrowser(platform_id);
+    this.isServer=isPlatformServer(platform_id);
     this.surveyForm = this.fb.group({
       serviceType: [null, [Validators.required, Validators.pattern(/^[1-2]$/)]],
       speedRating: [0, [Validators.required, Validators.min(1), Validators.max(5), Validators.pattern(/^[1-5]$/)]],
@@ -74,6 +79,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if(this.isBrowser){
     // Get the token from the URL
     this.route.queryParams.subscribe(params => {
       this.surveyToken = params['token'];
@@ -97,6 +103,7 @@ export class DgaSatisfactionSurveyComponent implements OnInit {
       qualityFeedbackControl?.updateValueAndValidity();
     });
   }
+}
 
   verifySurveyToken(): void {
     if (!this.surveyToken) return;

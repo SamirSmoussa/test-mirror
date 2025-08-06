@@ -165,7 +165,7 @@ export class OpenDataLibraryComponent implements OnInit {
       hasPrevious: this.paginationConfig.currentPage > 1
     };
 
-    console.log('Updated pagination config:', this.paginationConfig);
+    // console.log('Updated pagination config:', this.paginationConfig);
   }
 
   /**
@@ -176,20 +176,20 @@ export class OpenDataLibraryComponent implements OnInit {
     const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredList.length);
     this.paginatedDatasets = this.filteredList.slice(startIndex, endIndex);
 
-    console.log('Updated paginated datasets:', {
-      startIndex,
-      endIndex,
-      currentPage: this.paginationConfig.currentPage,
-      totalFiltered: this.filteredList.length,
-      displayedCount: this.paginatedDatasets.length
-    });
+    // console.log('Updated paginated datasets:', {
+    //   startIndex,
+    //   endIndex,
+    //   currentPage: this.paginationConfig.currentPage,
+    //   totalFiltered: this.filteredList.length,
+    //   displayedCount: this.paginatedDatasets.length
+    // });
   }
 
   /**
    * Handle pagination events from UnifiedPaginationComponent
    */
   onPageChange(event: PaginationEvent): void {
-    console.log('Page change event:', event);
+    // console.log('Page change event:', event);
 
     switch (event.action) {
       case 'next':
@@ -252,11 +252,11 @@ export class OpenDataLibraryComponent implements OnInit {
 
     this.opendataservice.getOrganization().subscribe({
       next: (response) => {
-        console.log('Organization response:', response);
+        // console.log('Organization response:', response);
         this.organization = response;
 
         if (!this.organization?.datasets || this.organization.datasets.length === 0) {
-          console.log('No datasets found');
+          // console.log('No datasets found');
           this.showLogo = false;
           this.filteredList = [];
           this.allDatasets = [];
@@ -289,7 +289,7 @@ export class OpenDataLibraryComponent implements OnInit {
 
         forkJoin(datasetRequests).subscribe({
           next: (results) => {
-            console.log('All datasets fetched:', results);
+            // console.log('All datasets fetched:', results);
             this.organization.datasets = results;
             this.finalizeData();
           },
@@ -309,7 +309,7 @@ export class OpenDataLibraryComponent implements OnInit {
   }
 
   private finalizeData() {
-    console.log('Finalizing data...');
+    // console.log('Finalizing data...');
 
     // Sort the datasets by last updated date
     this.allDatasets = this.organization.datasets.sort((a: any, b: any) => {
@@ -321,8 +321,8 @@ export class OpenDataLibraryComponent implements OnInit {
     // Initialize filtered list with all datasets
     this.filteredList = [...this.allDatasets];
 
-    console.log('All datasets:', this.allDatasets.length);
-    console.log('Filtered list:', this.filteredList.length);
+    // console.log('All datasets:', this.allDatasets.length);
+    // console.log('Filtered list:', this.filteredList.length);
 
     // Reset to first page
     this.paginationConfig = {
@@ -337,12 +337,12 @@ export class OpenDataLibraryComponent implements OnInit {
     // Hide logo only after all data is processed
     this.showLogo = false;
 
-    console.log('Data finalized. Showing:', this.paginatedDatasets.length, 'items');
+    // console.log('Data finalized. Showing:', this.paginatedDatasets.length, 'items');
   }
 
   onSearch() {
     const searchValue = (this.form.value.search || '').trim().toLowerCase();
-    console.log('Search value:', searchValue);
+    // console.log('Search value:', searchValue);
 
     if (!searchValue) {
       this.filteredList = [...this.allDatasets];
@@ -353,7 +353,7 @@ export class OpenDataLibraryComponent implements OnInit {
       );
     }
 
-    console.log('Filtered results:', this.filteredList.length);
+    // console.log('Filtered results:', this.filteredList.length);
 
     // Reset to first page after search
     this.paginationConfig = {

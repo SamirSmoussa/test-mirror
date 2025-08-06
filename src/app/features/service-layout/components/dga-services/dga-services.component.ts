@@ -142,7 +142,7 @@ export class DgaServicesComponent implements OnInit {
 
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
-      console.log('data', data);
+      // console.log('data', data);
       this.serviceData = data.filter(
         (item: { category: string; id: string }) =>
           item.category == 'License' ||

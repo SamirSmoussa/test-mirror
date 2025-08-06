@@ -375,7 +375,7 @@ Description of the requested public information.            </li>
   }
 
   ngOnInit(): void {
-    console.log(this.selectedCategory);
+    // console.log(this.selectedCategory);
     const category = this.route.snapshot.paramMap.get('category');
     if (category) {
       this.setActiveTab(category);
@@ -417,7 +417,7 @@ Description of the requested public information.            </li>
   // }
 
   private setActiveTab(category: string): void {
-    console.log('Setting active tab for category:', category);
+    // console.log('Setting active tab for category:', category);
 
     // Simple mapping for common variations
     let targetCategory = category.toLowerCase();
@@ -494,7 +494,7 @@ Description of the requested public information.            </li>
       this.currentTab = tabIndex;
       this.selectedCategory = this.tabsLicense[tabIndex].value;
       this.selectedId = null;
-      console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
+      // console.log('Active tab set to:', this.tabsLicense[tabIndex].titleEn);
     }
     this.metaService.setMetaTags(
       this.dynamicTitle,
@@ -502,8 +502,8 @@ Description of the requested public information.            </li>
       this.keywords,
       this.language
     );
-    console.log("title" + this.dynamicTitle[this.language])
-    console.log("description" + this.dynamicdescription[this.language])
+    // console.log("title" + this.dynamicTitle[this.language])
+    // console.log("description" + this.dynamicdescription[this.language])
   }
 
   toggleAccordion(itemId: number) {
