@@ -54,7 +54,7 @@
             </ng-container>
 
             <ng-container *ngIf="introMovedUp">
-              <p class="text-sm sm:text-base md:text-lg text-[#949599] my-4 transition-opacity duration-300">
+              <p class="text-sm sm:text-base md:text-lg text-white my-4 transition-opacity duration-300">
                 {{ en === 'en' ? 'Please select the type of report you want to submit' : 'قم بتحديد نوع البلاغ الذي
                 ستقدمه' }}
               </p>
@@ -87,15 +87,15 @@
         <div *ngIf="stepSignal() === 2" class="w-full h-full relative flex flex-col">
           <div class="flex-1 px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 lg:py-12">
             <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full max-w-7xl mx-auto">
-              <div class="space-y-10 lg:space-y-12 xl:space-y-16">
+              <div class="space-y-10 ">
 
                 <!-- Form Fields -->
                 <div class="w-full">
-                  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 xl:gap-10">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 xl:gap-10">
 
                     <!-- Incident Type Display -->
                     <div class="flex flex-col gap-2">
-                      <label class="text-sm text-[#949599] font-medium">
+                      <label class="text-sm text-white font-medium">
                         <span class="text-[#b52218]">*</span>
                         {{ en === 'en' ? 'Incident Type' : 'نوع البلاغ' }}
                       </label>
@@ -106,9 +106,39 @@
                       </div>
                     </div>
 
+                    <div class="flex flex-col gap-2">
+
+                      <div>
+                        <div class="flex flex-col gap-2">
+                          <label class="text-sm text-white font-medium">
+                            {{ en === 'en' ? 'Incident Type' : 'موقع البلاغ' }}
+                          </label>
+
+                          <div class="relative flex items-center">
+                            <input style="padding-inline-start: 40px !important; text-indent: 0 !important;"
+                              class="custom-input bg-opacity-30 h-12 overflow-hidden disabled:cursor-default disabled:opacity-50"
+                              type="text" [readonly]="true" [value]="localizedAddress?.fullAddressText!"
+                              [title]="localizedAddress?.fullAddressText"
+                              [placeholder]="en === 'en' ? 'Incident Location' : 'موقع البلاغ'" />
+
+                            <div class="absolute start-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                              <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <app-address-details class="hidden" [localizedAddress]="localizedAddress"
+                        [locationDescription]="form.get('locationDescription')?.value"
+                        (locationDescriptionChange)="getLocationDescription($event)"></app-address-details>
+
+                    </div>
+
+
                     <!-- National ID -->
                     <div class="flex flex-col gap-2">
-                      <label class="text-sm text-[#949599] font-medium">
+                      <label class="text-sm text-white font-medium">
                         <span class="text-[#b52218]">*</span>
                         {{ en === 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'}}
                       </label>
@@ -127,31 +157,31 @@
                     </div>
 
                     <!-- Mobile Number -->
-                    <div class="flex flex-col gap-2 md:col-span-2 xl:col-span-1">
-                      <label class="text-sm text-[#949599] font-medium">
+                    <div class="flex flex-col gap-2">
+                      <label class="text-sm text-white font-medium">
                         <span class="text-[#b52218]">*</span>
                         {{ en === 'en' ? 'Phone Number' : 'رقم الجوال'}}
                       </label>
                       <input inputmode="numeric" class="custom-input h-12" type="text"
-                        [placeholder]="en == 'en' ? '05********' : '05********'" formControlName="mobileNumber"
-                        (input)="onMobileNumberInput($event)" (keypress)="onKeyPress($event)" (paste)="onPaste($event)"
-                        maxlength="10" autocomplete="off" />
+                        [placeholder]="en == 'en' ? 'Enter mobile number (05XXXXXXXX)' : 'أدخل رقم الجوال (05XXXXXXXX)'"
+                        formControlName="mobileNumber" (input)="onMobileNumberInput($event)"
+                        (keypress)="onKeyPress($event)" (paste)="onPaste($event)" maxlength="10" autocomplete="off" />
                       <div *ngIf="form.get('mobileNumber')?.errors && form.get('mobileNumber')?.touched"
                         class="text-[#b52218] text-xs">
                         {{ en === 'en' ? 'Please enter a valid Saudi mobile number' :
                         'يرجى إدخال رقم جوال سعودي صحيح' }}
                       </div>
                     </div>
-
                   </div>
                 </div>
+
 
                 <!-- Additional Notes and Location -->
                 <div class="w-full">
                   <div class="grid grid-cols-1 gap-4">
 
                     <div class="flex flex-col gap-2">
-                      <label class="text-sm text-[#949599] font-medium">
+                      <label class="text-sm text-white font-medium">
                         {{ en == 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
                       </label>
                       <textarea class="custom-input flex-1 min-h-[160px] lg:min-h-[180px] xl:min-h-[200px] resize-none"
@@ -165,6 +195,7 @@
                         (locationDataChange)="onAutoLocationChange($event)">
                       </app-auto-location>
                     </div>
+
 
                   </div>
                 </div>
@@ -282,7 +313,7 @@
 
             <!-- Additional Notes -->
             <div class="flex flex-col gap-2 sm:gap-3">
-              <label class="text-xs sm:text-sm md:text-base text-[#949599] font-medium">
+              <label class="text-xs sm:text-sm md:text-base text-white font-medium">
                 {{ en === 'en' ? 'Additional Notes' : 'ملاحظات إضافية' }}
               </label>
               <textarea formControlName="feedback"
