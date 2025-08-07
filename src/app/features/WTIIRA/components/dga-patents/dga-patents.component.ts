@@ -125,7 +125,7 @@ isBrowser:Boolean;
   }
 
   ngOnInit() {
-    if(this.isBrowser){
+    // if(this.isBrowser){
     this.patentsService.patents$.subscribe(data => {
       this.patentsList = data
       this.patentsList.map((d: any) => {
@@ -146,7 +146,7 @@ isBrowser:Boolean;
     });
     this.sortPatents();
     this.setupPagination();
-  }
+  // }
   this.setMetaTags();
   }
   ngAfterViewInit(): void {
