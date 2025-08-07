@@ -1,7 +1,22 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, Inject, OnInit, PLATFORM_ID, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  Component,
+  Inject,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+  AfterViewInit,
+  OnDestroy,
+  HostListener,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
@@ -18,12 +33,17 @@ import { AutoLocationComponent } from '../auto-location/auto-location.component'
 // import { AICameraCaptureComponent } from '../ai-camera-capture/ai-camera-capture.component';
 import { RatingComponent } from '../rating/rating.component';
 
-import { IAddressNew, ILocationAddress } from '../../../../_shared/_models/IAddress.interface';
+import {
+  IAddressNew,
+  ILocationAddress,
+} from '../../../../_shared/_models/IAddress.interface';
 import { SubmitWaterIncidentReportDTO } from '../../../../_shared/_models/IWaterIncidentReport.interface';
 import { environment } from '../../../../../environments/environment';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { AICameraCaptureComponent } from '../ai-camera-capture/ai-camera-capture.component';
+import { AddressDetailsComponent } from '../../../../_shared/components/address-details/address-details.component';
+import { ReplaceCommasWithHyphensPipe } from '../../../../_shared/pipes/replace-commas-with-hyphens.pipe';
 
 @Component({
   selector: 'app-water-incident-report-ai',
@@ -34,13 +54,16 @@ import { AICameraCaptureComponent } from '../ai-camera-capture/ai-camera-capture
     ReactiveFormsModule,
     AICameraCaptureComponent,
     FormsModule,
-    RatingComponent
+    RatingComponent,
+    AddressDetailsComponent,
+    ReplaceCommasWithHyphensPipe,
   ],
   templateUrl: './water-incident-report-ai.component.html',
-  styleUrls: ['./water-incident-report-ai.component.scss']
+  styleUrls: ['./water-incident-report-ai.component.scss'],
 })
-export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, OnDestroy {
-
+export class WaterIncidentReportAiComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   // ===== VIEW CHILD =====
   @ViewChild(AICameraCaptureComponent)
   aiCameraComponent!: AICameraCaptureComponent;
@@ -66,6 +89,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   form!: FormGroup;
   feedbackForm!: FormGroup;
 
+  localizedAddress: IAddressNew | null = null;
+
   // ===== INCIDENT TYPES =====
   incidentTypes: { value: string; label: string }[] = [];
 
@@ -75,7 +100,6 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   // ===== LOCATION PROPERTIES =====
   locationCollected = false;
   selectedLocation: { lat: number; lng: number } | null = null;
-  localizedAddress: IAddressNew | null = null;
   locationTouched = false;
   locationData: ILocationAddress | null = null;
 
@@ -90,22 +114,21 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
   // ===== MODAL DATA =====
   referenceNumber: string = '';
 
-
   pageName: ILocalizedItem = {
     en: 'AI-Powered Water Incident Reporting (Nahla)',
-    ar: 'تقديم بلاغات المياه باستخدام الذكاء الاصطناعي (نهلة)'
+    ar: 'تقديم بلاغات المياه باستخدام الذكاء الاصطناعي (نهلة)',
   };
 
   keywords: ILocalizedItem = {
     en: 'AI, water incidents, leaks, overflows, quality issues, Nahla, smart reporting, Saudi Water Authority',
-    ar: 'الذكاء الاصطناعي، بلاغات المياه، تسربات، فيضانات، جودة المياه، نهلة، الإبلاغ الذكي، الهيئة السعودية للمياه'
+    ar: 'الذكاء الاصطناعي، بلاغات المياه، تسربات، فيضانات، جودة المياه، نهلة، الإبلاغ الذكي، الهيئة السعودية للمياه',
   };
 
   description: ILocalizedItem = {
     en: 'Submit and track water incident reports using AI with Nahla from the Saudi Water Authority. Detect leaks, overflows, and quality issues faster to help protect water resources efficiently.',
-    ar: 'قدّم وتتبع بلاغات حوادث المياه باستخدام الذكاء الاصطناعي مع "نهلة" من الهيئة السعودية للمياه. ساهم في اكتشاف التسربات والفيضانات ومشكلات الجودة بسرعة وفعالية لحماية موارد المياه.'
+    ar: 'قدّم وتتبع بلاغات حوادث المياه باستخدام الذكاء الاصطناعي مع "نهلة" من الهيئة السعودية للمياه. ساهم في اكتشاف التسربات والفيضانات ومشكلات الجودة بسرعة وفعالية لحماية موارد المياه.',
   };
-
+  isBrowser?: boolean;
 
   // ===== CONSTRUCTOR =====
   constructor(
@@ -121,11 +144,10 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     private http: HttpClient,
     private metaService: Meta,
     private titleService: Title,
-    private urlService: UrlService,
-
-
-
-  ) { }
+    private urlService: UrlService
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   // ===== LIFECYCLE HOOKS =====
   ngOnInit(): void {
@@ -134,21 +156,18 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       setTimeout(() => {
         this.introMovedUp = true;
       }, 3500);
-
     }
 
     this.initForms();
     this.loadIncidentTypes();
-    this.setMetaTags()
-
+    this.setMetaTags();
   }
 
   ngAfterViewInit(): void {
     this.subscribeToAICameraProcessingState();
   }
 
-  ngOnDestroy(): void {
-  }
+  ngOnDestroy(): void {}
 
   // ===== FORM INITIALIZATION =====
   private initForms(): void {
@@ -174,13 +193,14 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       incidentTypeCode: [{ value: '', label: '' }],
       UserComment: [''],
       images: [null, Validators.required],
-      dataAccuracyChecked: [false, [Validators.requiredTrue]] // Requires checkbox to be checked
+      dataAccuracyChecked: [false, [Validators.requiredTrue]], // Requires checkbox to be checked
     });
 
     this.feedbackForm = this.fb.group({
       experienceRating: [''],
       applicationRating: [''],
-      feedback: ['']
+      feedback: [''],
+      locationDescription: [''],
     });
   }
 
@@ -196,8 +216,13 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       error: (err) => {
         console.error('Error loading incident types', err);
         this.showErrorAlert('Failed to load incident types');
-
       },
+    });
+  }
+
+  getLocationDescription(value: string) {
+    this.form.patchValue({
+      locationDescription: value,
     });
   }
 
@@ -219,8 +244,8 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       return;
     }
     if (this.stepSignal() === 2 && this.showChangeReportTypeModal === false) {
-      this.openChangeReportTypeModal()
-      return
+      this.openChangeReportTypeModal();
+      return;
     }
     this.stepSignal.update((step) => step - 1);
     this.resetForm();
@@ -486,7 +511,6 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     this.form.get('identityNumber')?.setValue(value, { emitEvent: false });
   }
 
-
   onMobileNumberInput(event: any): void {
     const input = event.target as HTMLInputElement;
     let value = input.value;
@@ -506,6 +530,141 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     this.form.get('mobileNumber')?.setValue(value);
   }
   // ===== FORM SUBMISSION =====
+
+  isDuplicate: boolean = false;
+  isIncidentOwner: boolean = false;
+  IncidentReferenceNumber = '';
+  supportedUsersCount = 0;
+  supportModal = false;
+  closeSupportModal() {
+    this.supportModal = false;
+  }
+  closeIncidentOwnerModal() {
+    this.isIncidentOwner = false;
+  }
+  checkIsDuplicate(report: SubmitWaterIncidentReportDTO) {
+    const formData = new FormData();
+    formData.append('latitude', this.form.value.latitude);
+    formData.append('longitude', this.form.value.longitude);
+    formData.append('incidentTypeCode', this.form.value.incidentTypeCode.value);
+    formData.append('userNationalId', this.form.value.identityNumber);
+
+    this.waterIncidentReportService.checkDuplicate(formData).subscribe({
+      next: (res) => {
+        console.log('Report isDuplicate', res);
+        this.isDuplicate =
+          res.isDuplicateOpenIncident === true && res.isIncidentOwner === false;
+        this.isIncidentOwner =
+          res.isIncidentOwner || res.isAlreadySupportedUser;
+
+        if (this.isDuplicate === true && res.isAlreadySupportedUser == false) {
+          this.supportModal = true;
+          this.IncidentReferenceNumber = res.incidentReferenceNumber;
+          this.supportedUsersCount = res.supportedUsersCount;
+
+          this.showLogo = false;
+          this.isSending = false;
+        }
+        if (
+          res.isDuplicateOpenIncident == false &&
+          (res.isIncidentOwner == false || res.isAlreadySupportedUser == false)
+        ) {
+          this.submitReport(report);
+          return; // Don't reset loading here, let submitReport handle it
+        }
+
+        // Only reset loading if not proceeding to submit
+        this.showLogo = false;
+        this.isSending = false;
+      },
+
+      error: (err: HttpErrorResponse) => {
+        this.showLogo = false;
+        this.isSending = false;
+        console.log(err);
+      },
+    });
+  }
+
+  supportReport() {
+    // Get the latest data from AI camera component
+    let finalTransactionIds: string[] = [];
+    let finalImageHashes: string[] = [];
+
+    if (this.aiCameraComponent) {
+      finalTransactionIds = this.aiCameraComponent.getTransactionIds();
+      finalImageHashes = this.aiCameraComponent.images.map((image) => {
+        return image.imageHash;
+      });
+
+      console.log('Final transaction IDs from component:', finalTransactionIds);
+      console.log('Final image hashes from component:', finalImageHashes);
+      console.log('AI Camera component images:', this.aiCameraComponent.images);
+    }
+
+    // Set loading state for support
+    this.showLogo = true;
+    this.isSending = true;
+
+    const report: SubmitWaterIncidentReportDTO = {
+      reportedByUser: {
+        identityNumber: this.form.value.identityNumber,
+        mobileNumber: this.form.value.mobileNumber,
+      },
+      latitude: this.form.value.latitude,
+      longitude: this.form.value.longitude,
+      buildingNumber: this.form.value.buildingNumber,
+      additionalNumber: this.form.value.additionalNumber,
+      shortAddress: this.form.value.shortAddress,
+      incidentTypeCode: this.form.value.incidentTypeCode.value,
+      UserComment: this.form.value.UserComment,
+      images: this.form.value.images,
+      imageTransactionIds:
+        finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
+      imageHashes: finalImageHashes.length > 0 ? finalImageHashes : undefined,
+      IncidentReferenceNumber: this.IncidentReferenceNumber,
+    };
+
+    if (report.images && Array.isArray(report.images)) {
+      console.log(`Submitting ${report.images.length} images to API:`);
+      report.images.forEach((file, i) => {
+        console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
+      });
+    }
+
+    // Log transaction IDs if available
+    if (report.imageTransactionIds && report.imageTransactionIds.length > 0) {
+      console.log(
+        `Submitting ${report.imageTransactionIds.length} transaction IDs:`,
+        report.imageTransactionIds
+      );
+    }
+
+    // Log image hashes if available
+    if (report.imageHashes && report.imageHashes.length > 0) {
+      console.log(
+        `Submitting ${report.imageHashes.length} image hashes:`,
+        report.imageHashes
+      );
+    }
+
+    this.waterIncidentReportService.addSupportReport(report).subscribe({
+      next: (res) => {
+        console.log('Report submitted successfully:', res);
+        this.referenceNumber = res.incidentReferenceNumber;
+        this.showLogo = false;
+        this.isSending = false;
+        this.nextStep();
+        this.resetForm();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.showLogo = false;
+        this.isSending = false;
+        this.handleSubmissionError(err);
+      },
+    });
+  }
+
   onSubmit(): void {
     console.log('=== Form Submission ===');
     console.log('Form valid:', this.form.valid);
@@ -546,17 +705,14 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       },
       latitude: this.form.value.latitude,
       longitude: this.form.value.longitude,
-      // latitude: 26.36564,
-      // longitude: 35.866,
       buildingNumber: this.form.value.buildingNumber,
       additionalNumber: this.form.value.additionalNumber,
       shortAddress: this.form.value.shortAddress,
       incidentTypeCode: this.form.value.incidentTypeCode.value,
       UserComment: this.form.value.UserComment,
       images: this.form.value.images,
-      // Use the latest transaction IDs
-      imageTransactionIds: finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
-      // Use the latest image hashes
+      imageTransactionIds:
+        finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
       imageHashes: finalImageHashes.length > 0 ? finalImageHashes : undefined,
     };
 
@@ -565,42 +721,48 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     console.log('Transaction IDs:', report.imageTransactionIds);
     console.log('Image Hashes:', report.imageHashes);
 
-    this.checkIsDuplicate(report);
-    // this.nafathService
-    //   .startNafathAuthentication(report.reportedByUser.identityNumber)
-    //   .pipe(take(1))
-    //   .subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         this.submitReport(report);
-    //         break;
-    //       case 'CANCELLED':
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         this.nafathService.showAuthenticationError(status);
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         this.nafathService.showAuthenticationError(status);
-    //         break;
-    //       default:
-    //         this.showLogo = false;
-    //         this.isSending = false;
-    //         break;
-    //     }
-    //   });
-
-    // Submit report
-
+    this.nafathService
+      .startNafathAuthentication(report.reportedByUser.identityNumber)
+      .pipe(
+        take(1),
+        finalize(() => {
+          // Only reset loading if authentication failed
+          // Successful authentication will continue to checkIsDuplicate
+        })
+      )
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            this.checkIsDuplicate(report);
+            break;
+          case 'CANCELLED':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          default:
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+        }
+      });
   }
 
   /**
    * Submit report to the API
    */
   private submitReport(report: SubmitWaterIncidentReportDTO): void {
+    // Ensure loading state continues from previous step
+    this.showLogo = true;
+    this.isSending = true;
+
     // Log image information for debugging
     if (report.images && Array.isArray(report.images)) {
       console.log(`Submitting ${report.images.length} images to API:`);
@@ -636,132 +798,14 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       .subscribe({
         next: (res) => {
           console.log('Report submitted successfully:', res);
-          this.referenceNumber = res.incidentReferenceNumber
-          this.nextStep()
+          this.referenceNumber = res.incidentReferenceNumber;
+          this.nextStep();
           this.resetForm();
         },
         error: (err: HttpErrorResponse) => {
           this.handleSubmissionError(err);
         },
       });
-  }
-
-  isDuplicate: boolean = false
-  isIncidentOwner: boolean = false
-  IncidentReferenceNumber = ''
-  supportedUsersCount = 0
-  supportModal = false
-  closeSupportModal() {
-    this.supportModal = false
-  }
-  closeIncidentOwnerModal() {
-    this.isIncidentOwner = false
-  }
-  checkIsDuplicate(report: SubmitWaterIncidentReportDTO) {
-    const formData = new FormData();
-    formData.append('latitude', this.form.value.latitude);
-    formData.append('longitude', this.form.value.longitude);
-    formData.append('incidentTypeCode', this.form.value.incidentTypeCode.value);
-    formData.append('userNationalId', this.form.value.identityNumber);
-
-    this.waterIncidentReportService.checkDuplicate(formData).subscribe({
-      next: (res) => {
-        console.log('Report isDuplicate', res);
-        this.isDuplicate = res.isDuplicateOpenIncident === true && res.isIncidentOwner === false;
-        this.isIncidentOwner = res.isIncidentOwner || res.isAlreadySupportedUser;
-
-        if (this.isDuplicate === true && res.isAlreadySupportedUser == false) {
-          this.supportModal = true
-          this.IncidentReferenceNumber = res.incidentReferenceNumber
-          this.supportedUsersCount = res.supportedUsersCount
-
-          this.showLogo = false;
-          this.isSending = false;
-
-        }
-        if (res.isDuplicateOpenIncident == false && (res.isIncidentOwner == false || res.isAlreadySupportedUser == false)) {
-          this.submitReport(report);
-
-        }
-        this.showLogo = false;
-        this.isSending = false;
-      },
-
-      error: (err: HttpErrorResponse) => {
-        this.showLogo = false;
-        this.isSending = false;
-        console.log(err);
-      },
-    });
-  }
-  supportReport() {
-    // Get the latest data from AI camera component
-    let finalTransactionIds: string[] = [];
-    let finalImageHashes: string[] = [];
-
-    if (this.aiCameraComponent) {
-      finalTransactionIds = this.aiCameraComponent.getTransactionIds();
-      finalImageHashes = this.aiCameraComponent.images.map((image) => {
-        return image.imageHash;
-      });
-
-      console.log('Final transaction IDs from component:', finalTransactionIds);
-      console.log('Final image hashes from component:', finalImageHashes);
-      console.log('AI Camera component images:', this.aiCameraComponent.images);
-    }
-    const report: SubmitWaterIncidentReportDTO = {
-      reportedByUser: {
-        identityNumber: this.form.value.identityNumber,
-        mobileNumber: this.form.value.mobileNumber,
-      },
-      latitude: this.form.value.latitude,
-      longitude: this.form.value.longitude,
-      buildingNumber: this.form.value.buildingNumber,
-      additionalNumber: this.form.value.additionalNumber,
-      shortAddress: this.form.value.shortAddress,
-      incidentTypeCode: this.form.value.incidentTypeCode.value,
-      UserComment: this.form.value.UserComment,
-      images: this.form.value.images,
-      imageTransactionIds: finalTransactionIds.length > 0 ? finalTransactionIds : undefined,
-      imageHashes: finalImageHashes.length > 0 ? finalImageHashes : undefined,
-      IncidentReferenceNumber: this.IncidentReferenceNumber
-    };
-    if (report.images && Array.isArray(report.images)) {
-      console.log(`Submitting ${report.images.length} images to API:`);
-      report.images.forEach((file, i) => {
-        console.log(`Image ${i + 1}:`, file.name, file.type, file.size);
-      });
-    }
-
-    // Log transaction IDs if available
-    if (report.imageTransactionIds && report.imageTransactionIds.length > 0) {
-      console.log(
-        `Submitting ${report.imageTransactionIds.length} transaction IDs:`,
-        report.imageTransactionIds
-      );
-    }
-
-    // Log image hashes if available
-    if (report.imageHashes && report.imageHashes.length > 0) {
-      console.log(
-        `Submitting ${report.imageHashes.length} image hashes:`,
-        report.imageHashes
-      );
-    }
-
-    this.waterIncidentReportService.addSupportReport(report).subscribe({
-      next: (res) => {
-        console.log('Report submitted successfully:', res);
-        this.referenceNumber = res.incidentReferenceNumber
-        this.nextStep()
-        this.resetForm();
-      },
-      error: (err: HttpErrorResponse) => {
-        this.handleSubmissionError(err);
-      },
-    })
-
-
   }
 
   // ===== ERROR HANDLING =====
@@ -778,11 +822,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     let detail = err.error.detail;
 
     // Show error alert
-    this.toast.error(
-      title,
-      detail,
-      10000
-    );
+    this.toast.error(title, detail, 5000);
   }
 
   /**
@@ -835,10 +875,10 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     this.isIncidentTypeLocked = false;
     this.isProcessingImage = false;
     this.imageTransactionIds = []; // Reset transaction IDs
-    this.isDuplicate = false
-    this.IncidentReferenceNumber = ''
-    this.supportModal = false
-    this.isIncidentOwner = false
+    this.isDuplicate = false;
+    this.IncidentReferenceNumber = '';
+    this.supportModal = false;
+    this.isIncidentOwner = false;
 
     // Clear camera captured images
     if (this.aiCameraComponent) {
@@ -866,42 +906,41 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
 
   newSubmitReport() {
     if (isPlatformBrowser(this.platformId)) {
-
-      window.location.href = 'services/request-service/submit-citizens-violation-report-ai';
+      window.location.href =
+        'services/request-service/submit-citizens-violation-report-ai';
       this.resetForm();
     }
   }
 
-
-  showChangeReportTypeModal = false
+  showChangeReportTypeModal = false;
   closeShowChangeReportTypeModal() {
-    this.showChangeReportTypeModal = false
+    this.showChangeReportTypeModal = false;
   }
   openChangeReportTypeModal() {
-    this.showChangeReportTypeModal = true
+    this.showChangeReportTypeModal = true;
   }
   changeReportType() {
-    this.prevStep()
-    this.closeShowChangeReportTypeModal()
+    this.prevStep();
+    this.closeShowChangeReportTypeModal();
   }
-
-
 
   userIp: string = '';
 
   getUserIp(): Promise<void> {
     return new Promise((resolve, reject) => {
-      this.http.get<{ ip: string }>('https://api.ipify.org?format=json').subscribe(
-        (response: any) => {
-          this.userIp = response.ip;
-          resolve();
-        },
-        (error) => {
-          console.error('Error fetching IP:', error);
-          this.userIp = 'Unable to fetch IP';
-          reject(error);
-        }
-      );
+      this.http
+        .get<{ ip: string }>('https://api.ipify.org?format=json')
+        .subscribe(
+          (response: any) => {
+            this.userIp = response.ip;
+            resolve();
+          },
+          (error) => {
+            console.error('Error fetching IP:', error);
+            this.userIp = 'Unable to fetch IP';
+            reject(error);
+          }
+        );
     });
   }
 
@@ -965,7 +1004,7 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
     // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content: this.keywords[this.en]
+      content: this.keywords[this.en],
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
@@ -1002,8 +1041,4 @@ export class WaterIncidentReportAiComponent implements OnInit, AfterViewInit, On
       content: defaultImage,
     });
   }
-
-
-
 }
-
