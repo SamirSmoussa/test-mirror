@@ -1,5 +1,16 @@
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, Inject, PLATFORM_ID, ElementRef, ViewChild } from '@angular/core';
+import {
+  CommonModule,
+  isPlatformBrowser,
+  isPlatformServer,
+} from '@angular/common';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  Inject,
+  PLATFORM_ID,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
@@ -8,7 +19,10 @@ import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.inter
 import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
-import { Localizationitem, LocalizationItemService } from '../../../../core/services/localizationItem.service';
+import {
+  Localizationitem,
+  LocalizationItemService,
+} from '../../../../core/services/localizationItem.service';
 import { UrlService } from '../../../../core/services/url.service';
 import { ContentComponent } from '../../../../_shared/dga-components/components-list/content/content.component';
 
@@ -20,17 +34,20 @@ register();
   templateUrl: './dga-localization-field.component.html',
   styleUrls: ['./dga-localization-field.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ContentComponent, DgaPageContainerComponent, DgaButtonComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  imports: [
+    CommonModule,
+    RouterModule,
+    ContentComponent,
+    DgaPageContainerComponent,
+    DgaButtonComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-
-
 export class DgaLocalizationFieldComponent {
   currentLang: string = 'ar';
   isBrowser: boolean;
   isServer: boolean;
   en = $localize`:@@en:en`;
-
 
   fullUrlWithoutPath = '';
   lang: any;
@@ -39,10 +56,10 @@ export class DgaLocalizationFieldComponent {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' }, link: { path: '/investment-chances' }
+      title: { en: 'Investment opportunities', ar: 'الفرص الإستثمارية' },
+      link: { path: '/investment-chances' },
     },
   ];
-
 
   pageName: ILocalizedItem = { en: 'Localization', ar: 'مجال التوطين' };
 
@@ -69,7 +86,6 @@ export class DgaLocalizationFieldComponent {
   }
 
   ngOnInit() {
-
     this.localizationItemsService.getAllLocalizationitems().subscribe({
       next: (item) => {
         this.cards = item;
@@ -81,7 +97,6 @@ export class DgaLocalizationFieldComponent {
     });
   }
 
-
   @ViewChild('swiperRef') swiper!: any;
   @ViewChild('swiperRef2') swiper2!: any;
   swiperId: number = 1;
@@ -92,6 +107,7 @@ export class DgaLocalizationFieldComponent {
   run_slide = false;
 
   ngAfterViewInit(): void {
+    // if (this.isBrowser){}
     // Initialize Swiper instances
     this.initializeSwipers();
 
@@ -112,7 +128,7 @@ export class DgaLocalizationFieldComponent {
         });
       },
       {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+        threshold: 0.5, // Start autoplay when 50% of the section is visible
       }
     );
 
@@ -160,7 +176,7 @@ export class DgaLocalizationFieldComponent {
         });
       },
       {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+        threshold: 0.5, // Start autoplay when 50% of the section is visible
       }
     );
     if (section) {
@@ -169,29 +185,65 @@ export class DgaLocalizationFieldComponent {
   }
 
   setMetaTags() {
-    const title = (this.en === 'en' ? 'Saudi Water Authority | Localization' : 'الهيئة السعودية للمياه |  مجال التوطين');
-    const description = (this.en === 'en' ? 'Investment Chances Page | Saudi Water Authority' : 'الصفحة الفرص الإستثمارية | الهيئة السعودية للمياه');
-    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const title =
+      this.en === 'en'
+        ? 'Saudi Water Authority | Localization'
+        : 'الهيئة السعودية للمياه |  مجال التوطين';
+    const description =
+      this.en === 'en'
+        ? 'Investment Chances Page | Saudi Water Authority'
+        : 'الصفحة الفرص الإستثمارية | الهيئة السعودية للمياه';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     this.titleService.setTitle(title);
-    this.metaService.updateTag({ rel: 'canonical', href: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      rel: 'canonical',
+      href: this.urlService.fullUrl,
+    });
 
-    this.metaService.updateTag({ name: 'keywords', content: (this.en === 'en' ? 'Saudi Water Authority, SWA, Investment Chances' : 'الهيئة السعودية للمياه, SWA, الفرص الإستثمارية ') });
+    this.metaService.updateTag({
+      name: 'keywords',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Investment Chances'
+          : 'الهيئة السعودية للمياه, SWA, الفرص الإستثمارية ',
+    });
     this.metaService.updateTag({ name: 'description', content: description });
 
-    this.metaService.updateTag({ property: 'twitter:card', content: description });
+    this.metaService.updateTag({
+      property: 'twitter:card',
+      content: description,
+    });
 
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
-    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ property: 'og:title', content: title });
-    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
     this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
-    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ name: 'twitter:title', content: title });
-    this.metaService.updateTag({ name: 'twitter:description', content: description });
-    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
-
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 }
