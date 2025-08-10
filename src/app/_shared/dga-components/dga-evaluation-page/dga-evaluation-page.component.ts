@@ -28,8 +28,8 @@ import { ServiceConfigurationService } from '../../_services/service-configurati
 
 @Component({
   selector: 'app-dga-evaluation-page',
-  templateUrl: './dga-evaluation-page.component.html',
   styleUrls: ['./dga-evaluation-page.component.scss'],
+  templateUrl: './dga-evaluation-page.component.html',
   standalone: true,
   imports: [
     CommonModule,
@@ -39,7 +39,7 @@ import { ServiceConfigurationService } from '../../_services/service-configurati
     DgaButtonComponent,
     StarRatingComponent,
     PageVisitCounterComponent,
-    DgaServiceRatingComponent
+    DgaServiceRatingComponent,
   ],
 })
 export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
@@ -98,11 +98,10 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.initializeRouteWatcher();
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
-  ngAfterViewInit(){
-      if (this.isBrowser) {
+  ngAfterViewInit() {
+    if (this.isBrowser) {
       this.updateUrlState();
 
       if (environment.production || environment.staging) {
@@ -120,7 +119,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   private initializeRouteWatcher(): void {
     this.router.events
       .pipe(
-        filter(event => event instanceof NavigationEnd),
+        filter((event) => event instanceof NavigationEnd),
         takeUntil(this.destroy$)
       )
       .subscribe(() => {
@@ -136,7 +135,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
   private updateUrlState(): void {
     this.url = this.router.url;
 
-    // this.isService = this.url.startsWith('/services/') || this.url.includes('/services/') 
+    // this.isService = this.url.startsWith('/services/') || this.url.includes('/services/')
     // || this.url.includes('/request-visit') || this.url.includes('/communication-channels')
     // || this.url.includes('/request-service/request-non-networked-water-license');
 
@@ -144,7 +143,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
     this.isService = this.serviceConfig.isServicePageWithRating(this.url);
 
     // Get the service configuration to check if it's internal and get the slug
-    if (this.isService){
+    if (this.isService) {
       const service = this.serviceConfig.getServiceByUrl(this.url);
       this.slug = service?.isInternal ? service.slug : undefined;
     }
@@ -156,18 +155,20 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
       const fullPath = this.isBrowser ? window.location.pathname : this.url;
       const languagePrefix = this.extractLanguagePrefix(fullPath);
       const fullRatingPath = languagePrefix + ratingPath;
-  
-      this.serviceFullUrl = this.isBrowser ? 
-        window.location.origin + fullRatingPath : 
-        (this.originUrl ? new URL(this.originUrl).origin + fullRatingPath : fullRatingPath);
-    } 
-  
+
+      this.serviceFullUrl = this.isBrowser
+        ? window.location.origin + fullRatingPath
+        : this.originUrl
+        ? new URL(this.originUrl).origin + fullRatingPath
+        : fullRatingPath;
+    }
+
     if (this.isBrowser) {
       this.fullUrl = window.location.href;
     } else if (this.isServer && this.originUrl) {
       this.fullUrl = this.originUrl;
     }
-  
+
     // console.log("yyyyyy serviceFullUrl: " + this.serviceFullUrl);
     // console.log("yyyyyy fullUrl: " + this.fullUrl);
   }
@@ -219,7 +220,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
         next: (response) => {
           this.reasons = response;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
     }
   }
@@ -241,7 +242,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
         comment: this.comment,
         gender: this.selectedGender,
       };
-  
+
       this.evaluationPageService.add(this.evaluationPage).subscribe({
         next: () => {
           this.showSubQuestions = false;
@@ -252,7 +253,7 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
           this.showSubQuestions = false;
           this.showHavePreviouslyProvidedFeedbackMsg = true;
         },
-        complete: () => { },
+        complete: () => {},
       });
     });
   }
@@ -277,8 +278,8 @@ export class DgaEvaluationPageComponent implements OnInit, OnDestroy {
           this.lastUpdate = res.latestPageUpdate;
           // this.rate = this.getScaledYesCount(this.totalEvaluations, this.yesCount);
         },
-        error: () => { },
-        complete: () => { },
+        error: () => {},
+        complete: () => {},
       });
     }
   }

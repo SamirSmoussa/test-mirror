@@ -40,18 +40,18 @@ import {
         {{ label }}
       </label>
       <div
-        [attr.tabindex]="disabled || !options?.length ? -1 : 0"
+        [attr.tabindex]="disabled || !options.length ? -1 : 0"
         #dropdownTrigger
-        (click)="!disabled && options?.length && toggleDropdown()"
+        (click)="!disabled && options.length && toggleDropdown()"
         (keydown)="onKeyDown($event)"
         [ngClass]="{
           'border-error-main focus:border-error-main':
             control.touched && control.invalid,
           'text-gray-400': !selectedOption,
           'text-[#161616]': selectedOption,
-          'bg-gray-50': disabled || !options?.length,
-          'cursor-not-allowed': disabled || !options?.length,
-          'cursor-pointer': !disabled && options?.length
+          'bg-gray-50': disabled || !options.length,
+          'cursor-not-allowed': disabled || !options.length,
+          'cursor-pointer': !disabled && options.length
         }"
         class="w-full dga-dropdown relative flex justify-between items-center px-3 py-2 text-base font-normal disabled:bg-gray-500 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
       >
@@ -88,10 +88,14 @@ import {
           [placeholder]="en == 'en' ? 'Search...' : 'بحث...'"
         />
         <ul class="max-h-60 overflow-auto text-[#161616]">
-          <ng-container *ngIf="filteredOptions.length > 0 ; else noData">
+          <ng-container *ngIf="filteredOptions.length > 0; else noData">
             <li
-            *ngFor="let option of filteredOptions; let i = index; trackBy: trackByOption"
-                          (click)="!option.disabled && handleOptionClick(option)"
+              *ngFor="
+                let option of filteredOptions;
+                let i = index;
+                trackBy: trackByOption
+              "
+              (click)="!option.disabled && handleOptionClick(option)"
               (mouseover)="!option.disabled && (highlightedIndex = i)"
               (mouseout)="!option.disabled && (highlightedIndex = -1)"
               class="p-2"
@@ -176,7 +180,8 @@ import {
   `,
 })
 export class DropdownInputComponent
-  implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit {
+  implements ControlValueAccessor, OnInit, OnChanges, AfterViewInit
+{
   @Input() label = '';
   @Input() placeholder = '';
   @Input() description: string | TemplateRef<any> | null = null;
@@ -285,8 +290,8 @@ export class DropdownInputComponent
     this.onTouched = fn;
   }
 
-  onChange: any = () => { };
-  onTouched: any = () => { };
+  onChange: any = () => {};
+  onTouched: any = () => {};
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;
