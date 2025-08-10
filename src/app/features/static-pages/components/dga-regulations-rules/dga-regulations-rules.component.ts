@@ -6,11 +6,15 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
-import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
-import { UnifiedPaginationComponent, PaginationConfig, PaginationEvent } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import {
+  UnifiedPaginationComponent,
+  PaginationConfig,
+  PaginationEvent,
+} from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
 import { environment } from '../../../../../environments/environment';
 
 @Component({
@@ -27,8 +31,8 @@ import { environment } from '../../../../../environments/environment';
     DgaButtonComponent,
     FormsModule,
     ReactiveFormsModule,
-    UnifiedPaginationComponent
-  ]
+    UnifiedPaginationComponent,
+  ],
 })
 export class DgaRegulationsRulesComponent implements OnInit {
   en = $localize`:@@en:en`;
@@ -54,7 +58,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     hasPrevious: false,
     language: 'en', // Will be set based on current language
     showPageInfo: true,
-    maxVisiblePages: 5
+    maxVisiblePages: 5,
   };
 
   previousRoutes: IPreviousRoutes[] = [
@@ -79,7 +83,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
     },
     {
       value: 'Guides, Rules and Regulatory Frameworks',
-      label: this.en === 'en' ? 'Guides, Rules and Regulatory Frameworks' : 'الأدلة والقواعد والأطر التنظيمية',
+      label:
+        this.en === 'en'
+          ? 'Guides, Rules and Regulatory Frameworks'
+          : 'الأدلة والقواعد والأطر التنظيمية',
     },
     {
       value: 'Codes and Standards',
@@ -89,7 +96,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Rules, regulations and decisions',
-    ar: 'الأنظمة واللوائح والقرارات'
+    ar: 'الأنظمة واللوائح والقرارات',
   };
 
   form = this.fb.group({
@@ -101,7 +108,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
       id: 'Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services',
       TitleAr: 'قواعد التزام المرخص له بأنشطة تقديم خدمات المياه',
-      TitleEn: 'Regulations Governing the Licensee’s Compliance in Providing Water Services',
+      TitleEn:
+        'Regulations Governing the Licensee’s Compliance in Providing Water Services',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -110,14 +118,13 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: 'Regulations_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Developments_and_Development_Projects',
-      TitleAr: 'قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة والمشاريع التنموية',
-      TitleEn: 'Regulations for the Provision of Water and Wastewater Services to Approved Developments and Development Projects',
+      TitleAr:
+        'قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة والمشاريع التنموية',
+      TitleEn:
+        'Regulations for the Provision of Water and Wastewater Services to Approved Developments and Development Projects',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
-
-
-
 
     {
       external: true,
@@ -125,7 +132,12 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Complaints Escalation Service Guide',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.en === 'ar' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf' : this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
+      id:
+        this.en === 'ar'
+          ? this.cdn +
+            'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf'
+          : this.cdn +
+            'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
     },
     {
       external: true,
@@ -133,34 +145,40 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Water Sector Terminology Guide',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
+      id:
+        this.cdn +
+        'Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf',
     },
     {
       external: true,
-      TitleAr: 'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه',
-      TitleEn: 'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
+      TitleAr:
+        'الدليل الإرشادي للإفصاح عن ممارسات الاستدامة (ESG) في قطاع المياه',
+      TitleEn:
+        'Guidelines for ESG Sustainability Practices Disclosure in the Water Sector',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
-
-
-    }, {
+      id:
+        this.cdn +
+        'Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf',
+    },
+    {
       external: true,
       TitleAr: 'الدليل الاسترشادي للالتزام البيئي في قطاع المياه',
       TitleEn: 'Guidelines for Environmental Compliance in the Water Sector',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
+      id:
+        this.cdn +
+        'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf',
     },
-
-
 
     {
       external: false,
 
       id: 'Rules_and_Conditions_for_Off-Grid_Water_Distribution_Activities',
       TitleAr: 'قواعد وشروط مزاولة نشاط توزيع المياه اللاشبكية',
-      TitleEn: 'Rules and Conditions for Off-Grid Water Distribution Activities',
+      TitleEn:
+        'Rules and Conditions for Off-Grid Water Distribution Activities',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -170,7 +188,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
       id: 'Rules_and_Conditions_for_the_License_to_Collect_and_Transport_Wastewater',
       TitleAr: 'قواعد وشروط رخصة تجميع ونقل مياه الصرف الصحي',
-      TitleEn: 'Rules and Conditions for the License to Collect and Transport Wastewater',
+      TitleEn:
+        'Rules and Conditions for the License to Collect and Transport Wastewater',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -179,8 +198,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
-      TitleAr: 'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
-      TitleEn: 'Executive Regulations of the Water Law for Regulating Service Provision Activities',
+      TitleAr:
+        'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
+      TitleEn:
+        'Executive Regulations of the Water Law for Regulating Service Provision Activities',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },
@@ -194,11 +215,6 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
-
-
-
-
-
 
     {
       external: false,
@@ -215,7 +231,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
       id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
       TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
-      TitleEn: 'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
+      TitleEn:
+        'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -230,30 +247,24 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Codes and Standards',
     },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'rules_document_for_the_provision_of_water_and_wastewater_services_to_approved-developments',
-      TitleAr: 'وثيقة قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة',
-      TitleEn: 'Rules Document for the Provision of Water and Wastewater Services to Approved Developments',
-      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
-      categoryEn: 'Guides, Rules and Regulatory Frameworks',
-    },
-
-
-
-
-
-
-
-
+    //   id: 'rules_document_for_the_provision_of_water_and_wastewater_services_to_approved-developments',
+    //   TitleAr: 'وثيقة قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة',
+    //   TitleEn: 'Rules Document for the Provision of Water and Wastewater Services to Approved Developments',
+    //   categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+    //   categoryEn: 'Guides, Rules and Regulatory Frameworks',
+    // },
 
     {
       external: false,
 
       id: '1',
-      TitleAr: 'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات​ التنظيمية للهيئة السعودية للمياه',
-      TitleEn: 'Council of Ministers Resolution No. (918), dated 28/10/1445H (The Regulatory Arrangements of Saudi Water Authority)',
+      TitleAr:
+        'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات​ التنظيمية للهيئة السعودية للمياه',
+      TitleEn:
+        'Council of Ministers Resolution No. (918), dated 28/10/1445H (The Regulatory Arrangements of Saudi Water Authority)',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
     },
@@ -343,7 +354,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: '13',
-      TitleAr: 'الأمر السامي رقم 32508، بتاريخ 4/ 7/ 1439هـ، بشأن توجيهات الإستراتيجية​ الوطنية للمياه',
+      TitleAr:
+        'الأمر السامي رقم 32508، بتاريخ 4/ 7/ 1439هـ، بشأن توجيهات الإستراتيجية​ الوطنية للمياه',
       TitleEn: 'High Order No. (32508), dated 4/7/1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',
@@ -352,8 +364,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: '14',
-      TitleAr: 'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة، والتحقيق​ فيها',
-      TitleEn: 'Rules for Recording and Verifying Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction and for Conducting Investigations',
+      TitleAr:
+        'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة، والتحقيق​ فيها',
+      TitleEn:
+        'Rules for Recording and Verifying Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction and for Conducting Investigations',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -370,8 +384,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: '16',
-      TitleAr: 'قواعد عمل لجان النظر، والفصل​ في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
-      TitleEn: 'Rules Governing the Operation of Committees for Reviewing and Adjudicating Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction',
+      TitleAr:
+        'قواعد عمل لجان النظر، والفصل​ في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
+      TitleEn:
+        'Rules Governing the Operation of Committees for Reviewing and Adjudicating Violations of the Provisions of the Water Law Related to the Authority’s Jurisdiction',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -379,8 +395,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: '17',
-      TitleAr: 'قواعد إدارة المخاطر والطوارئ، واستمرارية​ الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
-      TitleEn: 'Rules for Risk Management, Emergency Response, and Business Continuity for Entities Licensed to Provide Water Services Activities',
+      TitleAr:
+        'قواعد إدارة المخاطر والطوارئ، واستمرارية​ الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
+      TitleEn:
+        'Rules for Risk Management, Emergency Response, and Business Continuity for Entities Licensed to Provide Water Services Activities',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
@@ -411,7 +429,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     // Reset to first page
     this.paginationConfig = {
       ...this.paginationConfig,
-      currentPage: 1
+      currentPage: 1,
     };
 
     this.updatePaginationConfig();
@@ -429,7 +447,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       totalPages: totalPages > 0 ? totalPages : 1,
       totalCount: this.filteredRules.length,
       hasNext: this.paginationConfig.currentPage < totalPages,
-      hasPrevious: this.paginationConfig.currentPage > 1
+      hasPrevious: this.paginationConfig.currentPage > 1,
     };
   }
 
@@ -437,8 +455,12 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * Update the displayed rules for current page
    */
   private updatePaginatedRules(): void {
-    const startIndex = (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
-    const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredRules.length);
+    const startIndex =
+      (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
+    const endIndex = Math.min(
+      startIndex + this.itemsPerPage,
+      this.filteredRules.length
+    );
     this.paginatedRules = this.filteredRules.slice(startIndex, endIndex);
   }
 
@@ -468,7 +490,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     if (this.paginationConfig.hasNext) {
       this.paginationConfig = {
         ...this.paginationConfig,
-        currentPage: this.paginationConfig.currentPage + 1
+        currentPage: this.paginationConfig.currentPage + 1,
       };
       this.updatePaginationConfig();
       this.updatePaginatedRules();
@@ -482,7 +504,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     if (this.paginationConfig.hasPrevious) {
       this.paginationConfig = {
         ...this.paginationConfig,
-        currentPage: this.paginationConfig.currentPage - 1
+        currentPage: this.paginationConfig.currentPage - 1,
       };
       this.updatePaginationConfig();
       this.updatePaginatedRules();
@@ -493,10 +515,14 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * Handle go to specific page
    */
   private handleGoToPage(page: number): void {
-    if (page !== this.paginationConfig.currentPage && page >= 1 && page <= this.paginationConfig.totalPages) {
+    if (
+      page !== this.paginationConfig.currentPage &&
+      page >= 1 &&
+      page <= this.paginationConfig.totalPages
+    ) {
       this.paginationConfig = {
         ...this.paginationConfig,
-        currentPage: page
+        currentPage: page,
       };
       this.updatePaginationConfig();
       this.updatePaginatedRules();
@@ -510,8 +536,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
     this.selectedTab = tab;
 
     if (this.selectedTab !== 'All') {
-      this.filteredRules = this.allRules.filter(rule =>
-        rule.categoryEn === tab
+      this.filteredRules = this.allRules.filter(
+        (rule) => rule.categoryEn === tab
       );
     } else {
       this.filteredRules = [...this.allRules];
@@ -526,7 +552,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     // Reset to first page and update pagination
     this.paginationConfig = {
       ...this.paginationConfig,
-      currentPage: 1
+      currentPage: 1,
     };
 
     this.updatePaginationConfig();
@@ -551,7 +577,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
     // Reset to first page and update pagination
     this.paginationConfig = {
       ...this.paginationConfig,
-      currentPage: 1
+      currentPage: 1,
     };
 
     this.updatePaginationConfig();
@@ -562,9 +588,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * Apply search filter to current filtered rules
    */
   private applySearchFilter(searchValue: string): void {
-    let baseRules = this.selectedTab !== 'All'
-      ? this.allRules.filter(rule => rule.categoryEn === this.selectedTab)
-      : this.allRules;
+    let baseRules =
+      this.selectedTab !== 'All'
+        ? this.allRules.filter((rule) => rule.categoryEn === this.selectedTab)
+        : this.allRules;
 
     this.filteredRules = baseRules.filter((rule: any) =>
       this.en === 'en'
@@ -605,34 +632,62 @@ export class DgaRegulationsRulesComponent implements OnInit {
   }
 
   setMetaTags() {
-    const title = this.en === 'en' ? 'SWA | Regulations Rules and Decisions' : 'الهيئة السعودية للمياه | الأنظمة واللوائح والقرارات';
-    const description = this.en === 'en' ? 'Regulations Rules and Decisions' : 'الأنظمة واللوائح والقرارات';
-    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const title =
+      this.en === 'en'
+        ? 'SWA | Regulations Rules and Decisions'
+        : 'الهيئة السعودية للمياه | الأنظمة واللوائح والقرارات';
+    const description =
+      this.en === 'en'
+        ? 'Regulations Rules and Decisions'
+        : 'الأنظمة واللوائح والقرارات';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     this.titleService.setTitle(title);
 
     this.metaService.updateTag({
       name: 'keywords',
-      content: this.en === 'en' ? 'Saudi Water Authority, SWA, Regulations' : 'الهيئة السعودية للمياه, SWA, أنظمة ,لوائح ,قرارات',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, Regulations'
+          : 'الهيئة السعودية للمياه, SWA, أنظمة ,لوائح ,قرارات',
     });
     this.metaService.updateTag({
       name: 'description',
-      content: description
+      content: description,
     });
 
     // Set Open Graph meta tags
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
-    this.metaService.updateTag({ property: 'og:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      property: 'og:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ property: 'og:title', content: title });
-    this.metaService.updateTag({ property: 'og:description', content: description });
+    this.metaService.updateTag({
+      property: 'og:description',
+      content: description,
+    });
     this.metaService.updateTag({ property: 'og:image', content: defaultImage });
 
     // Set Twitter card meta tags
-    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.metaService.updateTag({ name: 'twitter:url', content: this.urlService.fullUrl });
+    this.metaService.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+    this.metaService.updateTag({
+      name: 'twitter:url',
+      content: this.urlService.fullUrl,
+    });
     this.metaService.updateTag({ name: 'twitter:title', content: title });
-    this.metaService.updateTag({ name: 'twitter:description', content: description });
-    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
+    this.metaService.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 
   // Legacy properties for backward compatibility - can be removed after template update
@@ -668,14 +723,19 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * @deprecated Use paginationConfig for page info
    */
   get currentPageItemsStart(): number {
-    return this.paginationConfig.totalCount === 0 ? 0 : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
+    return this.paginationConfig.totalCount === 0
+      ? 0
+      : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
   }
 
   /**
    * @deprecated Use paginationConfig for page info
    */
   get currentPageItemsEnd(): number {
-    return Math.min(this.currentPageItemsStart + this.itemsPerPage - 1, this.paginationConfig.totalCount);
+    return Math.min(
+      this.currentPageItemsStart + this.itemsPerPage - 1,
+      this.paginationConfig.totalCount
+    );
   }
 
   // Legacy methods - can be removed after template update
