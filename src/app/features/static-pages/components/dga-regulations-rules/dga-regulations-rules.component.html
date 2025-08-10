@@ -78,18 +78,18 @@
               <!-- No Results State for Mobile -->
               <div *ngIf="paginatedRules.length === 0" class="text-center py-8">
                 <div class="flex flex-col items-center gap-4">
-                  <div class="text-4xl">📄</div>
+                  <!-- <div class="text-4xl">📄</div> -->
                   <p class="text-lg font-medium text-gray-600">
                     {{ language === "en" ? "No regulations found" : "لا توجد أنظمة" }}
                   </p>
                   <p class="text-sm text-gray-500">
                     {{ language === "en" ? "Try adjusting your search or filter" : "جرب تعديل البحث أو الفلتر" }}
                   </p>
-                  <button *ngIf="form.value.search || selectedTab !== 'All'" type="button"
-                    class="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-                    (click)="form.get('search')?.setValue(''); selectedTab = 'All'; selectTab('All')">
-                    {{ language === "en" ? "Show All" : "عرض الكل" }}
-                  </button>
+                  <app-dga-button type="button"
+                    (click)="form.get('search')?.setValue(''); selectedTab = 'All'; selectTab('All')"
+                    [title]="en === 'en' ? 'Show All' : 'عرض الكل'"
+                    [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] mt-2 active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+                  </app-dga-button>
                 </div>
               </div>
             </div>
@@ -158,18 +158,18 @@
               <!-- No Results State for Desktop -->
               <div *ngIf="paginatedRules.length === 0" class="text-center py-12">
                 <div class="flex flex-col items-center gap-4">
-                  <div class="text-6xl">📄</div>
+                  <!-- <div class="text-6xl">📄</div> -->
                   <p class="text-xl font-medium text-gray-600">
                     {{ language === "en" ? "No regulations found" : "لا توجد أنظمة" }}
                   </p>
                   <p class="text-sm text-gray-500">
                     {{ language === "en" ? "Try adjusting your search or filter" : "جرب تعديل البحث أو الفلتر" }}
                   </p>
-                  <button *ngIf="form.value.search || selectedTab !== 'All'" type="button"
-                    class="mt-2 px-6 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-                    (click)="form.get('search')?.setValue(''); selectedTab = 'All'; selectTab('All')">
-                    {{ language === "en" ? "Show All" : "عرض الكل" }}
-                  </button>
+                  <app-dga-button type="button"
+                    (click)="form.get('search')?.setValue(''); selectedTab = 'All'; selectTab('All')"
+                    [title]="en === 'en' ? 'Show All' : 'عرض الكل'"
+                    [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] mt-2 active:bg-[var(--dga-primary-btn-color-active)] text-white'">
+                  </app-dga-button>
                 </div>
               </div>
             </div>
