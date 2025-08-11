@@ -167,7 +167,7 @@ const run = async () => {
 
  server.use(express.json());
  server.use(cors({
-  origin: ['https://swaprd.atit.sa'],
+  origin: ['http://localhost:4200', 'http://localhost:5000', 'https://swaprd.atit.sa'],
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-platform-source'],
   credentials: true,
