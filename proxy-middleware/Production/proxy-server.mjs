@@ -169,7 +169,7 @@ const run = async () => {
  server.use(cors({
   origin: ['https://swaprd.atit.sa'],
   methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-platform-source'],
   credentials: true,
  }));
   server.use(compression());

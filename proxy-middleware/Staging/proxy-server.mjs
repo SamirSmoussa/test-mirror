@@ -163,7 +163,7 @@ const run = async () => {
  server.use(cors({
   origin: ['http://localhost:4200', 'https://swa.atit.sa', 'https://swa-dga.atit.sa/'],
   methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-platform-source'],
   credentials: true,
  }));
   server.use(compression());
