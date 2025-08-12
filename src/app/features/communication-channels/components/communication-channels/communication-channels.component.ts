@@ -1,18 +1,18 @@
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
-import { RouterModule } from "@angular/router";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { ICommunicationChannel } from "./ICommunicationChannel.interface";
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { ICommunicationChannel } from './ICommunicationChannel.interface';
 
 @Component({
   selector: 'app-communication-channels',
   templateUrl: './communication-channels.component.html',
   styleUrls: ['./communication-channels.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
 })
 export class CommunicationChannelsComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -29,11 +29,9 @@ export class CommunicationChannelsComponent implements OnInit {
   };
   //end Meta Data
 
-
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     { title: { en: 'Contact Us', ar: ' تواصل معنا' } },
-
   ];
   pageName: ILocalizedItem = {
     en: 'Communication channels',
@@ -63,7 +61,7 @@ export class CommunicationChannelsComponent implements OnInit {
     //   title: { en: 'Complaint Escalation Service', ar: 'خدمة تصعيد شكوى' },
     //   icon: 'assets/images/contacts/docs.svg',
     //   link: {
-    //     title: { en: 'Go to service', ar: 'انتقل للخدمة ' },
+    //     title: { en: 'Service details', ar: 'انتقل للخدمة ' },
     //     url: '/services/escalating-complaints-eservice',
     //   },
     // },
