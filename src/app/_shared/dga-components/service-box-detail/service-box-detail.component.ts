@@ -7,19 +7,17 @@ import { Router, RouterModule } from '@angular/router';
   templateUrl: './service-box-detail.component.html',
   styleUrls: ['./service-box-detail.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule]
+  imports: [CommonModule, RouterModule],
 })
 export class ServiceBoxDetailComponent {
-
-  @Input() service: any
-  language: string = $localize`:@@en:en`
+  @Input() service: any;
+  language: string = $localize`:@@en:en`;
 
   param: string = '';
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.param = this.getLastPathSegment(this.router.url);
-    console.log('Original param:', this.param);
 
     // Check if param matches any known categories
     if (!this.isValidCategory(this.param)) {
@@ -27,10 +25,8 @@ export class ServiceBoxDetailComponent {
 
       if (lowerParam.includes('complaint')) {
         this.param = 'complaint';
-        console.log('Param set to complaint:', this.param);
       } else {
         this.param = 'service';
-        console.log('Param set to default:', this.param);
       }
     }
   }
@@ -54,7 +50,9 @@ export class ServiceBoxDetailComponent {
     const cleanUrl = url.split('?')[0].split('#')[0];
 
     // Split by '/' and filter out empty strings
-    const segments = cleanUrl.split('/').filter(segment => segment.length > 0);
+    const segments = cleanUrl
+      .split('/')
+      .filter((segment) => segment.length > 0);
 
     // Return the last segment, or empty string if no segments
     return segments.length > 0 ? segments[segments.length - 1] : '';

@@ -71,8 +71,6 @@ export class PageVisitsService {
           const fullUrl = this.getFullUrl();
           const pageTitle = this.titleService.getTitle();
 
-          console.log('Tracking page visit:', fullUrl, pageTitle);
-
           // Record the page visit
           return this.http
             .post(
@@ -85,7 +83,6 @@ export class PageVisitsService {
               // Get updated stats after recording the visit
               tap(() => this.getPageVisitsCount()),
               catchError((error) => {
-                console.error('Error recording page visit:', error);
                 return of(null);
               })
             );
@@ -101,13 +98,10 @@ export class PageVisitsService {
     // Get full URL including domain
     const fullUrl = this.getFullUrl();
 
-    console.log('Getting page visit stats for:', fullUrl);
-
     this.http
       .get<PageVisitStats>(`${this.apiUrl}?url=${encodeURIComponent(fullUrl)}`)
       .pipe(
         catchError((error) => {
-          console.error('Error fetching page visit stats:', error);
           return of({
             id: 0,
             url: fullUrl,
@@ -129,7 +123,6 @@ export class PageVisitsService {
   getAllPageVisits(): Observable<PageVisitStats[]> {
     return this.http.get<PageVisitStats[]>(`${this.apiUrl}/all`).pipe(
       catchError((error) => {
-        console.error('Error fetching all page visit stats:', error);
         return of([]);
       })
     );

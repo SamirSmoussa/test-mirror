@@ -1,21 +1,27 @@
-import { trigger, transition, style, animate } from "@angular/animations";
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, Inject, PLATFORM_ID } from "@angular/core";
-import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { RouterModule } from "@angular/router";
-import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
-import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dga-slide-services/dga-slide-services.component";
-import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
-import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { EServicesService } from "../../../../core/services/EServices.service";
-import { SweetAlertService } from "../../../../_shared/_services/sweet-alert.service";
+import { trigger, transition, style, animate } from '@angular/animations';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormGroup,
+  FormBuilder,
+  Validators,
+} from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaSlideServicesComponent } from '../../../../_shared/dga-components/dga-slide-services/dga-slide-services.component';
+import { DgaSuggestionsComponent } from '../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
+import { DgaToggleButtonGroupComponent } from '../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { ServiceBoxDetailComponent } from '../../../../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { EServicesService } from '../../../../core/services/EServices.service';
+import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
 
 interface IBill {
   nameEn: any;
@@ -30,7 +36,20 @@ interface IBill {
   templateUrl: './dga-bill-calculator.component.html',
   styleUrls: ['./dga-bill-calculator.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, DgaPageContainerComponent, DgaToggleButtonGroupComponent, TextInputModernComponent2, DgaButtonComponent, ServiceBoxDetailComponent, DgaSlideServicesComponent, DgaSuggestionsComponent, DgaLoaderComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule,
+    DgaPageContainerComponent,
+    DgaToggleButtonGroupComponent,
+    TextInputModernComponent2,
+    DgaButtonComponent,
+    ServiceBoxDetailComponent,
+    DgaSlideServicesComponent,
+    DgaSuggestionsComponent,
+    DgaLoaderComponent,
+  ],
   animations: [
     trigger('inOutAnimation', [
       transition(':enter', [
@@ -56,7 +75,10 @@ export class DgaBillCalculatorComponent {
   ];
   serviceData: any;
 
-  pageName: ILocalizedItem = { en: 'Water Bill Calculator', ar: 'حاسبة فاتورة المياه' };
+  pageName: ILocalizedItem = {
+    en: 'Water Bill Calculator',
+    ar: 'حاسبة فاتورة المياه',
+  };
 
   headerContent: ILocalizedItem = {
     en: '',
@@ -76,7 +98,7 @@ export class DgaBillCalculatorComponent {
     {
       ar: 'غير سكني',
       en: 'Non-Residential',
-      value: 'Non-Residential'
+      value: 'Non-Residential',
     },
     {
       ar: 'حكومي',
@@ -121,7 +143,6 @@ export class DgaBillCalculatorComponent {
     },
   ];
 
-
   wastewaterConnectionOptions = [
     {
       ar: 'نعم',
@@ -149,7 +170,6 @@ export class DgaBillCalculatorComponent {
   bills: IBill[] = [];
   WaterConsumption = 0;
 
-
   // SEO
   title: ILocalizedItem = {
     en: 'Water Bill Calculator',
@@ -165,11 +185,13 @@ export class DgaBillCalculatorComponent {
   };
   isBrowser: boolean;
 
-
-  constructor(private fb: FormBuilder, private metaService: MetaTagsService, @Inject(PLATFORM_ID) private platformId: Object, private eService: EServicesService,
+  constructor(
+    private fb: FormBuilder,
+    private metaService: MetaTagsService,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private eService: EServicesService,
     private sweetAlertService: SweetAlertService,
-
-
+    private router: Router
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
 
@@ -197,10 +219,7 @@ export class DgaBillCalculatorComponent {
         en: this.serviceData?.serviceDescription,
         ar: this.serviceData?.serviceDescriptionAr,
       };
-
-    })
-
-
+    });
   }
 
   selectCategory(category: string): void {
@@ -209,17 +228,17 @@ export class DgaBillCalculatorComponent {
         {
           ar: 'وحدة واحدة',
           en: 'One unit',
-          value: 1
+          value: 1,
         },
         {
           ar: 'وحدتين',
           en: 'Two units',
-          value: 2
+          value: 2,
         },
         {
           ar: '3 وحدات',
           en: '3 units',
-          value: 3
+          value: 3,
         },
       ];
     } else {
@@ -227,13 +246,11 @@ export class DgaBillCalculatorComponent {
         {
           ar: 'وحدة واحدة',
           en: 'One unit',
-          value: 1
+          value: 1,
         },
       ];
     }
   }
-
-
 
   ratingShown = false;
 
@@ -252,29 +269,37 @@ export class DgaBillCalculatorComponent {
         this.showLogo = false;
         this.calcForm.reset();
       }, 500);
-      // بعد 3 ثواني من الإرسال الأول، أظهر التقييم إذا لم يظهر من قبل
+
+      // بعد الإرسال الأول، أظهر التقييم فقط إذا كنت لا تزال في نفس الصفحة
       if (!this.ratingShown) {
-        this.ratingShown = true;
-        setTimeout(() => {
-          this.sweetAlertService.successWithRating(
-            this.en == 'en'
-              ? 'Rate the Service'
-              : 'قيّم الخدمة',
-            this.en == 'en'
-              ? 'We appreciate your feedback on this service.'
-              : 'نقدّر تقييمك لهذه الخدمة.'
-          );
-        }, 30000);
+        const targetRoute =
+          '/services/service-calculator/water-bill-calculator';
+        const initialUrl = this.router.url;
+        const onTargetRouteNow = initialUrl === targetRoute;
+
+        if (onTargetRouteNow) {
+          setTimeout(() => {
+            // تحقق مرة ثانية قبل العرض: لازم نكون ما زلنا في نفس الصفحة ولم يُعرض سابقًا
+            if (this.router.url === targetRoute && !this.ratingShown) {
+              this.ratingShown = true; // نحددها هنا فقط عند العرض الفعلي
+              this.sweetAlertService.successWithRating(
+                this.en == 'en' ? 'Rate the Service' : 'قيّم الخدمة',
+                this.en == 'en'
+                  ? 'We appreciate your feedback on this service.'
+                  : 'نقدّر تقييمك لهذه الخدمة.'
+              );
+            }
+          }, 30000);
+        }
       }
     }
   }
 
   clear() {
-    this.result = false
-    this.showLogo = false
-    this.submitForm = false
-    this.calcForm.reset()
-
+    this.result = false;
+    this.showLogo = false;
+    this.submitForm = false;
+    this.calcForm.reset();
   }
 
   calculateFixedCharges(
@@ -356,8 +381,10 @@ export class DgaBillCalculatorComponent {
     return { totalVariableWaterCharge, adjustedSlabSize };
   }
 
-  calculateWastewaterCharges(variableWaterCharges: number, wastewaterConnection: any) {
-
+  calculateWastewaterCharges(
+    variableWaterCharges: number,
+    wastewaterConnection: any
+  ) {
     return wastewaterConnection ? variableWaterCharges * 0.5 : 0;
   }
 
@@ -408,8 +435,17 @@ export class DgaBillCalculatorComponent {
       segment = `${(4 * segmentSize).toFixed(2)}+  - <b>Fifth Segment</b>`;
     }
 
-    return { fixedCharges, variableWaterCharges, wastewaterCharges, totalBill, totalBillWithVAT, segment, consumption, days, adjustedSlabSize };
-
+    return {
+      fixedCharges,
+      variableWaterCharges,
+      wastewaterCharges,
+      totalBill,
+      totalBillWithVAT,
+      segment,
+      consumption,
+      days,
+      adjustedSlabSize,
+    };
   }
 
   calculateBill() {
@@ -472,53 +508,45 @@ export class DgaBillCalculatorComponent {
       {
         nameEn: 'Total',
         nameAr: 'الإجمالي',
-        beforeVAT: totalBill.toFixed(2),  // Total before VAT
-        vat: this.vat,  // Leave VAT percentage empty as it's already calculated
-        vatValue: (totalBill * this.beforeVAT).toFixed(2),  // VAT value (SAR)
-        afterVAT: (totalBill * this.afterVAT).toFixed(2),  // Total after VAT (SAR)
-      }
-
-
-    ]
-
-
-
-
-
+        beforeVAT: totalBill.toFixed(2), // Total before VAT
+        vat: this.vat, // Leave VAT percentage empty as it's already calculated
+        vatValue: (totalBill * this.beforeVAT).toFixed(2), // VAT value (SAR)
+        afterVAT: (totalBill * this.afterVAT).toFixed(2), // Total after VAT (SAR)
+      },
+    ];
   }
 
   menuTab = [
     {
       value: 'calculator',
-      label:
-        this.en === 'en'
-          ? 'Bill Calculator'
-          : 'حاسبة فاتورة المياه',
+      label: this.en === 'en' ? 'Bill Calculator' : 'حاسبة فاتورة المياه',
     },
     {
       value: 'details',
-      label:
-        this.en === 'en'
-          ? 'Service details'
-          : 'تفاصيل الخدمة',
+      label: this.en === 'en' ? 'Service details' : 'تفاصيل الخدمة',
     },
   ];
-  selctedType = 'calculator'
+  selctedType = 'calculator';
 
   selected(data: any) {
-    this.selctedType = data
-
-
+    this.selctedType = data;
   }
 
-
   tabs = [
-    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: true, value: "required-information" },
+    {
+      titleAr: 'المعلومات المطلوبة',
+      titleEn: 'Required Information',
+      isActive: true,
+      value: 'required-information',
+    },
 
-    { titleAr: 'مصطلحات ومفاهيم', titleEn: 'Terms and concepts', isActive: false, value: "terms" },
+    {
+      titleAr: 'مصطلحات ومفاهيم',
+      titleEn: 'Terms and concepts',
+      isActive: false,
+      value: 'terms',
+    },
   ];
-
-
 
   currentTab = 0;
   // Method to handle tab change
@@ -531,51 +559,50 @@ export class DgaBillCalculatorComponent {
 
   termsList = [
     {
-      "ar": "نوع فئة العميل: هذا الحقل يسمح للمستخدم بتحديد نوع الفئة التي ينتمي إليها:",
-      "en": "Customer Category Type: This field allows the user to specify the type of category they belong to:",
-      "sub": [
+      ar: 'نوع فئة العميل: هذا الحقل يسمح للمستخدم بتحديد نوع الفئة التي ينتمي إليها:',
+      en: 'Customer Category Type: This field allows the user to specify the type of category they belong to:',
+      sub: [
         {
-          "ar": "سكني للمنازل والمقيمين.",
-          "en": "Residential for homes and residents."
+          ar: 'سكني للمنازل والمقيمين.',
+          en: 'Residential for homes and residents.',
         },
         {
-          "ar": "غير سكني للمحلات التجارية أو الأنشطة غير السكنية.",
-          "en": "Non-Residential for commercial shops or non-residential activities."
+          ar: 'غير سكني للمحلات التجارية أو الأنشطة غير السكنية.',
+          en: 'Non-Residential for commercial shops or non-residential activities.',
         },
         {
-          "ar": "حكومي للجهات الحكومية.",
-          "en": "For government entities."
-        }
-      ]
+          ar: 'حكومي للجهات الحكومية.',
+          en: 'For government entities.',
+        },
+      ],
     },
     {
-      "ar": "حجم عداد المياه: هو حجم عداد المياه المتوفر لديك، والذي يؤثر على تكلفة استهلاك المياه.",
-      "en": "Water Water Meter Diameter: This refers to the size of the water meter available to you, which affects the cost of Consumption Period."
+      ar: 'حجم عداد المياه: هو حجم عداد المياه المتوفر لديك، والذي يؤثر على تكلفة استهلاك المياه.',
+      en: 'Water Water Meter Diameter: This refers to the size of the water meter available to you, which affects the cost of Consumption Period.',
     },
     {
-      "ar": "عدد الوحدات المستخدمة: هذا الحقل يتيح للمستخدم تحديد عدد الوحدات السكنية أو الوحدات في المبنى التي تستخدم المياه.",
-      "en": "Number of Units Used: This field allows the user to specify the number of residential units or units in the building that use water."
+      ar: 'عدد الوحدات المستخدمة: هذا الحقل يتيح للمستخدم تحديد عدد الوحدات السكنية أو الوحدات في المبنى التي تستخدم المياه.',
+      en: 'Number of Units Used: This field allows the user to specify the number of residential units or units in the building that use water.',
     },
     {
-      "ar": "وصلة صرف صحي: تشير إلى النظام الذي يتم من خلاله تصريف المياه المستعملة أو الفضلات من المنازل أو المباني إلى شبكات الصرف الصحي العامة. وجود وصلة للصرف الصحي يعني أن المبنى أو الوحدة السكنية متصلة بنظام الصرف الصحي العام الذي تتولى إدارته الجهات المختصة.",
-      "en": "Sewage Connection: Refers to the system through which used water or waste is disposed of from homes or buildings to public sewage networks. Having a sewage connection means that the building or residential unit is connected to the public sewage system managed by the relevant authorities."
+      ar: 'وصلة صرف صحي: تشير إلى النظام الذي يتم من خلاله تصريف المياه المستعملة أو الفضلات من المنازل أو المباني إلى شبكات الصرف الصحي العامة. وجود وصلة للصرف الصحي يعني أن المبنى أو الوحدة السكنية متصلة بنظام الصرف الصحي العام الذي تتولى إدارته الجهات المختصة.',
+      en: 'Sewage Connection: Refers to the system through which used water or waste is disposed of from homes or buildings to public sewage networks. Having a sewage connection means that the building or residential unit is connected to the public sewage system managed by the relevant authorities.',
     },
     {
-      "ar": "عدد أيام فترة الاستهلاك: أي الفترة الزمنية التي يتم فيها حساب الاستهلاك لتلك الفاتورة.",
-      "en": "Number of Billing Cycle Days: This refers to the time period during which consumption is calculated for that bill."
+      ar: 'عدد أيام فترة الاستهلاك: أي الفترة الزمنية التي يتم فيها حساب الاستهلاك لتلك الفاتورة.',
+      en: 'Number of Billing Cycle Days: This refers to the time period during which consumption is calculated for that bill.',
     },
     {
-      "ar": "كمية استهلاكك للمياه: وهي كمية استهلاك المستخدم للمياه بالمتر المكعب (م3) لتحديد قيمة الفاتورة.",
-      "en": "Your Consumption Period Amount: This is the user's amount of Consumption Period in cubic meters (m³) to determine the bill value."
-    }
+      ar: 'كمية استهلاكك للمياه: وهي كمية استهلاك المستخدم للمياه بالمتر المكعب (م3) لتحديد قيمة الفاتورة.',
+      en: "Your Consumption Period Amount: This is the user's amount of Consumption Period in cubic meters (m³) to determine the bill value.",
+    },
   ];
-
-
 
   onNumberInput(event: any) {
     const input = event.target as HTMLInputElement;
     // Allow only numbers and a single decimal point
-    input.value = input.value.replace(/[^0-9.]/g, '')
+    input.value = input.value
+      .replace(/[^0-9.]/g, '')
       // Remove extra decimal points after the first one
       .replace(/(\..*)\./g, '$1')
       // Limit to 2 decimal places
@@ -583,6 +610,4 @@ export class DgaBillCalculatorComponent {
 
     this.calcForm.get('waterConsumption')?.setValue(input.value);
   }
-
-
 }

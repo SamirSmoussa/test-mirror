@@ -1,10 +1,21 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, Inject, Input, PLATFORM_ID, ViewChild } from '@angular/core';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  Inject,
+  Input,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
 import { EServicesService } from '../../../core/services/EServices.service';
 
 import { register } from 'swiper/element/bundle';
-import { CommonModule, isPlatformBrowser, isPlatformServer } from '@angular/common';
+import {
+  CommonModule,
+  isPlatformBrowser,
+  isPlatformServer,
+} from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { DgaButtonComponent } from "../dga-button/dga-button.component";
+import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { FormsModule } from '@angular/forms';
 import { SkeletonCardComponent } from '../skeleton-card/skeleton-card.component';
 import { DgaCardServiceComponent } from '../dga-card-service/dga-card-service.component';
@@ -17,8 +28,15 @@ register();
   templateUrl: './dga-slide-services.component.html',
   styleUrls: ['./dga-slide-services.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaButtonComponent, FormsModule, SkeletonCardComponent, DgaCardServiceComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  imports: [
+    CommonModule,
+    RouterModule,
+    DgaButtonComponent,
+    FormsModule,
+    SkeletonCardComponent,
+    DgaCardServiceComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DgaSlideServicesComponent {
   @Input() color = 'bg-[var(--dga-green-light-bg-color)]';
@@ -34,26 +52,25 @@ export class DgaSlideServicesComponent {
   isMorePrevious: boolean = false;
   clickCount: number = 0;
 
-
   serviceData: any[] = [];
   filterdService: any[] = [];
   selctedType = 'All';
 
-  ngOnInit(): void {
-  }
-
+  ngOnInit(): void {}
 
   ngAfterViewInit(): void {
-
     if (this.isBrowser) {
       this.eService.loadAllServices().subscribe((data: any) => {
-        console.log(data);
-        this.serviceData = data.filter((service: any) => service.beneficiaries.includes('Individual'));
+        this.serviceData = data.filter((service: any) =>
+          service.beneficiaries.includes('Individual')
+        );
 
         this.serviceData.sort((a, b) => {
           // Check if service has beneficiaries array
-          const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
-          const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+          const hasIndividualA =
+            a.beneficiaries && a.beneficiaries.includes('Individual');
+          const hasIndividualB =
+            b.beneficiaries && b.beneficiaries.includes('Individual');
 
           // Check if service is AI
           const isAiA = a.isAi === true;
@@ -63,20 +80,19 @@ export class DgaSlideServicesComponent {
           if (isAiA && !isAiB) {
             return -1; // a comes before b
           } else if (!isAiA && isAiB) {
-            return 1;  // b comes before a
+            return 1; // b comes before a
           }
 
           // Secondary sort: Individual services first (within same AI category)
           if (hasIndividualA && !hasIndividualB) {
             return -1; // a comes before b
           } else if (!hasIndividualA && hasIndividualB) {
-            return 1;  // b comes before a
+            return 1; // b comes before a
           }
 
           // If both conditions are equal, maintain original order
           return 0;
         });
-
       });
       // Initialize Swiper instances
 
@@ -99,7 +115,7 @@ export class DgaSlideServicesComponent {
           });
         },
         {
-          threshold: 0.5 // Start autoplay when 50% of the section is visible
+          threshold: 0.5, // Start autoplay when 50% of the section is visible
         }
       );
 
@@ -132,16 +148,14 @@ export class DgaSlideServicesComponent {
     }
   }
 
-  constructor(private eService: EServicesService, @Inject(PLATFORM_ID) private platformID: Object
+  constructor(
+    private eService: EServicesService,
+    @Inject(PLATFORM_ID) private platformID: Object
   ) {
     this.isBrowser = isPlatformBrowser(platformID);
   }
 
-
-
-  loadInitialData() {
-
-  }
+  loadInitialData() {}
   OnDestroy(): void {
     // Stop Swiper autoplay
     this.stopSwiperAutoplay();
@@ -159,7 +173,7 @@ export class DgaSlideServicesComponent {
         });
       },
       {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+        threshold: 0.5, // Start autoplay when 50% of the section is visible
       }
     );
     if (section) {
@@ -168,17 +182,12 @@ export class DgaSlideServicesComponent {
   }
 
   goNext() {
-
     this.swiper.nativeElement.swiper.slideNext();
     // Navigate to next slide
-
   }
 
   goPrev() {
-
     this.swiper.nativeElement.swiper.slidePrev();
     // Navigate to previous slide
-
   }
-
 }
