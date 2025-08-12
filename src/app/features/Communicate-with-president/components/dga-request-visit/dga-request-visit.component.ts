@@ -8,11 +8,11 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { ICommunicationChannel } from '../../../communication-channels/components/communication-channels/ICommunicationChannel.interface';
 import { EServicesService } from '../../../../core/services/EServices.service';
 import { RouterModule } from '@angular/router';
-import { SkeletonComponent } from "../../../../_shared/dga-components/skeleton/skeleton.component";
-import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { DgaButtonComponent } from "../../../../_shared/dga-components/dga-button/dga-button.component";
-import { ServiceBoxDetailComponent } from "../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { DgaSuggestionsComponent } from "../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
+import { SkeletonComponent } from '../../../../_shared/dga-components/skeleton/skeleton.component';
+import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { ServiceBoxDetailComponent } from '../../../../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { DgaSuggestionsComponent } from '../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
@@ -20,10 +20,18 @@ import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loade
   templateUrl: './dga-request-visit.component.html',
   styleUrls: ['./dga-request-visit.component.scss'],
   standalone: true,
-  imports: [CommonModule, DgaLoaderComponent, RouterModule, SkeletonComponent, DgaBreadcrumbComponent, DgaButtonComponent, ServiceBoxDetailComponent, DgaSuggestionsComponent]
+  imports: [
+    CommonModule,
+    DgaLoaderComponent,
+    RouterModule,
+    SkeletonComponent,
+    DgaBreadcrumbComponent,
+    DgaButtonComponent,
+    ServiceBoxDetailComponent,
+    DgaSuggestionsComponent,
+  ],
 })
 export class DgaRequestVisitComponent {
-
   language: string = $localize`:@@en:en`;
   isBrowser: boolean;
   showLogo: boolean = true;
@@ -40,9 +48,7 @@ export class DgaRequestVisitComponent {
   };
   // End Meta Data
 
-
   //end Meta Data
-
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -92,28 +98,33 @@ export class DgaRequestVisitComponent {
     },
   ];
 
-  serviceData: any
+  serviceData: any;
   steeps = [
-
-    { en: 'Fill out the required form with your personal information and request message', ar: 'تعبئة النموذج المطلوب بالمعلومات الشخصية ورسالة الطلب' },
-    { en: 'Attach any relevant documents (if applicable)', ar: 'إرفاق المستندات (إن وجدت)' },
+    {
+      en: 'Fill out the required form with your personal information and request message',
+      ar: 'تعبئة النموذج المطلوب بالمعلومات الشخصية ورسالة الطلب',
+    },
+    {
+      en: 'Attach any relevant documents (if applicable)',
+      ar: 'إرفاق المستندات (إن وجدت)',
+    },
     { en: 'Submit the request electronically', ar: 'إرسال الطلب إلكترونيًا' },
-    { en: 'Follow up on the request through the provided channels', ar: 'متابعة الطلب عبر القنوات المخصصة' }
+    {
+      en: 'Follow up on the request through the provided channels',
+      ar: 'متابعة الطلب عبر القنوات المخصصة',
+    },
   ];
-
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private metaService: MetaTagsService,
-    private eService: EServicesService,
-
-
+    private eService: EServicesService
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngOnInit(): void {
-    this.loadInitialData()
+    this.loadInitialData();
     this.metaService.setMetaTags(
       this.pageName,
       this.description,
@@ -125,8 +136,7 @@ export class DgaRequestVisitComponent {
   loadInitialData() {
     this.eService.getEservice().subscribe((data: any) => {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
-      console.log(this.serviceData);
-      this.showLogo = false
+      this.showLogo = false;
     });
   }
 
@@ -155,10 +165,14 @@ export class DgaRequestVisitComponent {
 
   tabs = [
     // { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: "steps" },
-    { titleAr: 'المعلومات المطلوبة', titleEn: 'Required Information', isActive: false, value: "required-information" },
+    { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },
+    {
+      titleAr: 'المعلومات المطلوبة',
+      titleEn: 'Required Information',
+      isActive: false,
+      value: 'required-information',
+    },
   ];
-
 
   // Method to handle tab change
   currentTab = 0;
