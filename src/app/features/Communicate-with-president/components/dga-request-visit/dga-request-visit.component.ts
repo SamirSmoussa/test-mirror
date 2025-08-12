@@ -83,7 +83,7 @@ export class DgaRequestVisitComponent {
       title: { en: 'Complaint Escalation Service', ar: 'خدمة تصعيد شكوى' },
       icon: 'assets/images/contacts/docs.svg',
       link: {
-        title: { en: 'Go to service', ar: 'انتقل للخدمة ' },
+        title: { en: 'Service details', ar: 'انتقل للخدمة ' },
         url: '/services/escalating-complaints-eservice',
       },
     },
