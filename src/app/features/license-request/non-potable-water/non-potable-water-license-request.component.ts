@@ -1,6 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { CheckboxInputComponent } from '../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DropdownInputComponent } from '../../../_shared/_forms/dropdown-input/dropdown-input.component';
@@ -14,12 +21,21 @@ import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-contai
 import { SaudiCitiesService } from '../../../_shared/_services/saudi-cities.service';
 import { SaudiCityApiService } from '../../../_shared/_services/saudi-city-api.service';
 import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
-import { trigger, state, style, transition, animate } from '@angular/animations';
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
 import { LicenseService } from '../license.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { UrlService } from '../../../core/services/url.service';
 import { TextInputModernTempComponent } from '../../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
-import { Pattern, PATTERN_KEYS } from '../../../_shared/_helpers/pattern-validator';
+import {
+  Pattern,
+  PATTERN_KEYS,
+} from '../../../_shared/_helpers/pattern-validator';
 import { NafathService } from '../../../_shared/_services/nafath.service';
 import { take } from 'rxjs';
 import { LeafletMapChooseComponent } from '../../../_shared/components/leaflet-map-choose/leaflet-map-choose.component';
@@ -44,34 +60,43 @@ import { LeafletMapComponent } from '../../../_shared/components/leaflet-map/lea
     TextInputModernTempComponent,
     LeafletMapComponent,
     LeafletMapChooseComponent,
-    CheckboxInputComponent
+    CheckboxInputComponent,
   ],
   animations: [
     trigger('fadeInOut', [
-      state('void', style({ 
-        opacity: 0,
-        transform: 'translateY(20px)'
-      })),
+      state(
+        'void',
+        style({
+          opacity: 0,
+          transform: 'translateY(20px)',
+        })
+      ),
       transition(':enter', [
-        animate('300ms ease-out', style({ 
-          opacity: 1,
-          transform: 'translateY(0)'
-        }))
+        animate(
+          '300ms ease-out',
+          style({
+            opacity: 1,
+            transform: 'translateY(0)',
+          })
+        ),
       ]),
       transition(':leave', [
-        animate('200ms ease-in', style({ 
-          opacity: 0,
-          transform: 'translateY(10px)'
-        }))
-      ])
-    ])
-  ]
+        animate(
+          '200ms ease-in',
+          style({
+            opacity: 0,
+            transform: 'translateY(10px)',
+          })
+        ),
+      ]),
+    ]),
+  ],
 })
 export class NonPotableWaterLicenseRequestComponent implements OnInit {
   en = $localize`:@@en:en`;
   patternKeys = PATTERN_KEYS;
   form: FormGroup;
-  
+
   showLoadingLogo = false;
   useTestData = false; // test
   isSubmitting = false;
@@ -80,7 +105,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
   cities: { value: string; label: string }[] = [];
   regions: { value: string; label: string }[] = [];
   dataAccuracyChecked: boolean = false;
-  
+
   dataAccuracyLabel: ILocalizedItem = {
     en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority for non-potable water production. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to producing non-potable water that meets the specified quality standards and to responding to all requests submitted via the "Miyah" application. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
     ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه لإنتاج المياه غير الصالحة للشرب، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بإنتاج مياه غير صالحة للشرب تلبي معايير الجودة المحددة والاستجابة للطلبات الواردة عن طريق تطبيق مياه، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
@@ -88,19 +113,19 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 
   activityTypes: { value: string; label: string }[] = [
     { value: 'commercial', label: 'تجاري' },
-    { value: 'private', label: 'خاص' }
+    { value: 'private', label: 'خاص' },
   ];
-  
+
   activityTypesEn: { value: string; label: string }[] = [
     { value: 'commercial', label: 'Commercial' },
-    { value: 'private', label: 'Private' }
+    { value: 'private', label: 'Private' },
   ];
 
   pageName: ILocalizedItem = {
     en: 'Non-Potable Water Production License Request',
     ar: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
   };
-  
+
   headerContent: ILocalizedItem = {
     en: 'This service allows applicants to request a license for producing non-potable water.',
     ar: 'تتيح هذه الخدمة لمقدمي الطلب طلب ترخيص لإنتاج المياه غير الصالحة للشرب.',
@@ -147,7 +172,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       this.addPlant();
     } else {
       // Pre-populate with test data for convenience
-      this.initTestData();    
+      this.initTestData();
     }
   }
 
@@ -160,24 +185,33 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     this.updateFileValidation(type);
     this.updateNationalIdOrUnifiedNumberPattern(type);
   }
-  
+
   initForm() {
     return this.fb.group({
       id: [0],
       requesterType: [null, Validators.required],
       activityType: [null, Validators.required],
 
-      requesterName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
+      requesterName: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+      ],
       nationalIdOrUnifiedNumber: [null, Validators.required],
       region: [null, Validators.required],
       city: [null, Validators.required],
 
-      contactName: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
-      contactNationalId: [null, Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)],
+      contactName: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+      ],
+      contactNationalId: [
+        null,
+        Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
+      ],
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
-      
-      plants: this.fb.array([]), 
+
+      plants: this.fb.array([]),
 
       nationalIdFile: [null],
       commercialRegisterFile: [null],
@@ -186,7 +220,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       // transitLicense: [null, Validators.required],
       municipalLicense: [null],
       transitLicense: [null],
-      waterSourceLicense: [null]
+      waterSourceLicense: [null],
     });
   }
 
@@ -206,29 +240,40 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       contactNationalId: '1097405276',
       contactPhoneNumber: '0565423373',
       contactEmail: 'ahmed.mohammed@example.com',
-
     });
-  
+
     // Add test production plant
     this.addTestPlant({
       name: 'Main Production Plant',
       latitude: '24.7136',
       longitude: '46.6753',
       landArea: 5000,
-      plantArea: 2000
+      plantArea: 2000,
     });
-  
+
     console.log('Test data initialized for non-potable water license');
   }
 
   // Helper method to add a test production plant
   addTestPlant(plantData: Plant) {
     const plant = this.fb.group({
-      name: [plantData.name, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
-      latitude: [plantData.latitude, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
-      longitude: [plantData.longitude, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
+      name: [
+        plantData.name,
+        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+      ],
+      latitude: [
+        plantData.latitude,
+        [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
+      ],
+      longitude: [
+        plantData.longitude,
+        [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
+      ],
       landArea: [plantData.landArea, [Validators.required, Validators.min(1)]],
-      plantArea: [plantData.plantArea, [Validators.required, Validators.min(1)]]
+      plantArea: [
+        plantData.plantArea,
+        [Validators.required, Validators.min(1)],
+      ],
     });
 
     this.plants.push(plant);
@@ -244,14 +289,14 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 
   loadCities(selectedRegion: any) {
     const regionCode = selectedRegion.value;
-    
+
     // Get cities for the selected region
     const allCities = this.saudiCitiesService.getCitiesByProvince(regionCode);
     this.cities = allCities.map((city) => ({
       value: city.code,
       label: this.en === 'en' ? city.nameEn : city.nameAr,
     }));
-    
+
     // Enable the city dropdown and reset its value
     const cityControl = this.form.get('city');
     if (cityControl) {
@@ -266,11 +311,20 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 
   addPlant() {
     const plant = this.fb.group({
-      name: [null, [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)]],
-      latitude: [null, [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)]],
-      longitude: [null, [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)]],
+      name: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+      ],
+      latitude: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
+      ],
+      longitude: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
+      ],
       landArea: [null, [Validators.required, Validators.min(1)]],
-      plantArea: [null, [Validators.required, Validators.min(1)]]
+      plantArea: [null, [Validators.required, Validators.min(1)]],
     });
 
     this.plants.push(plant);
@@ -292,13 +346,11 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       this.markFormGroupTouched(this.form);
 
       console.log('Form validation failed:', this.form);
-      
+
       this.sweetAlertService.warning(
-        this.en === 'en' 
-          ? 'Warning' 
-          : 'تنبيه',
-        this.en === 'en' 
-          ? 'Please fill in all required fields correctly' 
+        this.en === 'en' ? 'Warning' : 'تنبيه',
+        this.en === 'en'
+          ? 'Please fill in all required fields correctly'
           : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
         this.en === 'en' ? 'OK' : 'موافق'
       );
@@ -310,33 +362,33 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     const contactNationalId = formValue.contactNationalId;
 
     this.nafathService
-    .startNafathAuthentication(contactNationalId)
-    .pipe(take(1))
-    .subscribe((status) => {
-      switch (status) {
-        case 'COMPLETED':
-          console.log('Nafath verification completed');
-          this.showLoadingLogo = false;
-          this.onAuthenticationSuccess();
-          break;
-        case 'CANCELLED':
-          this.showLoadingLogo = false;
-          this.isSubmitting = false;
-          this.nafathService.showAuthenticationError(status);
-          break;
-        case 'EXPIRED':
-        case 'NOTFOUND':
-        case 'ERROR':
-          this.showLoadingLogo = false;
-          this.isSubmitting = false;
-          this.nafathService.showAuthenticationError(status);
-          break;
-        default:
-          this.showLoadingLogo = false;
-          this.isSubmitting = false;
-          break;
-      }
-    });
+      .startNafathAuthentication(contactNationalId)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            console.log('Nafath verification completed');
+            this.showLoadingLogo = false;
+            this.onAuthenticationSuccess();
+            break;
+          case 'CANCELLED':
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          default:
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            break;
+        }
+      });
   }
 
   onAuthenticationSuccess() {
@@ -351,70 +403,77 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     console.log('Form submitted:', this.form.value);
 
     // Handle production plants data
-    const plants = formValue.plants?.map((plant: Plant) => {
-      return {
-        ...plant,
-      };
-    }) || [];
+    const plants =
+      formValue.plants?.map((plant: Plant) => {
+        return {
+          ...plant,
+        };
+      }) || [];
 
     // Prepare the request model
     const requestModel: CreateNonPotableWaterLicenseRequest = {
       ...formValue,
-      plantsJson: JSON.stringify(plants)
+      plantsJson: JSON.stringify(plants),
     };
 
     console.log('Request model data', requestModel);
 
-    this.licenseService.createNonPotableWaterLicenseRequest(requestModel).subscribe({
-      next: (response: any) => {
-        this.isSubmitting = false;
-        this.showLoadingLogo = false;
+    this.licenseService
+      .createNonPotableWaterLicenseRequest(requestModel)
+      .subscribe({
+        next: (response: any) => {
+          this.isSubmitting = false;
+          this.showLoadingLogo = false;
 
-        console.log('Response', response);
+          console.log('Response', response);
 
-        this.sweetAlertService.successWithRating(
-          this.en === 'en'
-         ? 'Request Submitted Successfully'
-         : 'تم تقديم الطلب بنجاح',
-         this.en === 'en'
-         ? 'Your non-potable water production license request has been received, request number is: '+ response
-         : 'تم استلام طلب ترخيص إنتاج المياه غير الصالحة للشرب، رقم الطلب هو: ' + response
+          this.sweetAlertService.successWithRating(
+            this.en === 'en'
+              ? 'Request Submitted Successfully'
+              : 'تم تقديم الطلب بنجاح',
+            this.en === 'en'
+              ? 'Your non-potable water production license request has been received, request number is: ' +
+                  response
+              : 'تم استلام طلب ترخيص إنتاج المياه غير الصالحة للشرب، رقم الطلب هو: ' +
+                  response
           );
 
-        this.router.navigate(['/services/request-non-potable-water-license']);
-          
-      },
-      error: (err) => {
-        this.isSubmitting = false;
-        this.showLoadingLogo = false;
-        
-        // Since the interceptor converts HttpErrorResponse to Error, check the message
-        const isRequestExists = (err.message && err.message.includes('400')) ||
-        (err.message && err.message.toLowerCase().includes('exists'));
+          this.router.navigate(['/services/request-non-potable-water-license']);
+        },
+        error: (err) => {
+          this.isSubmitting = false;
+          this.showLoadingLogo = false;
 
-        // if (err.status === 400) {
-        if (isRequestExists) {
-          this.sweetAlertService.warning(
-            this.en == 'en' ? 'Cannot request this service' : 'لا يمكن طلب الخدمة',
-            this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
-            this.en == 'en' ? 'Ok' : 'موافق'
-          );
-        } else {
-          this.sweetAlertService.error(
-            this.en === 'en' ? 'Alert' : 'تنبيه',
-            this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
-            this.en === 'en' ? 'Ok' : 'موافق'
-          );
-        }
-      }
-    });
+          // Since the interceptor converts HttpErrorResponse to Error, check the message
+          const isRequestExists =
+            (err.message && err.message.includes('400')) ||
+            (err.message && err.message.toLowerCase().includes('exists'));
+
+          // if (err.status === 400) {
+          if (isRequestExists) {
+            this.sweetAlertService.warning(
+              this.en == 'en'
+                ? 'Cannot request this service'
+                : 'لا يمكن بدء الخدمة',
+              this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
+              this.en == 'en' ? 'Ok' : 'موافق'
+            );
+          } else {
+            this.sweetAlertService.error(
+              this.en === 'en' ? 'Alert' : 'تنبيه',
+              this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
+              this.en === 'en' ? 'Ok' : 'موافق'
+            );
+          }
+        },
+      });
   }
 
   // Map functionality
   openMapModal(index: number) {
     this.currentPlantIndex = index;
     const plantFormGroup = this.plants.at(index) as FormGroup;
-    
+
     const lat = Number(plantFormGroup.get('latitude')?.value);
     const lng = Number(plantFormGroup.get('longitude')?.value);
 
@@ -440,13 +499,15 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 
   onLocationChoose() {
     if (this.currentPlantIndex !== null && this.currentMarkerPosition) {
-      const plantFormGroup = this.plants.at(this.currentPlantIndex) as FormGroup;
-      
+      const plantFormGroup = this.plants.at(
+        this.currentPlantIndex
+      ) as FormGroup;
+
       plantFormGroup.patchValue({
         latitude: this.formatCoordinate(this.currentMarkerPosition.lat),
-        longitude: this.formatCoordinate(this.currentMarkerPosition.lng)
+        longitude: this.formatCoordinate(this.currentMarkerPosition.lng),
       });
-      
+
       this.form.markAsDirty();
     }
     this.onMapClose();
@@ -464,11 +525,13 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
 
   updateFileValidation(requesterType: string) {
     const nationalIdFileControl = this.form.get('nationalIdFile');
-    const commercialRegisterFileControl = this.form.get('commercialRegisterFile');
-    
+    const commercialRegisterFileControl = this.form.get(
+      'commercialRegisterFile'
+    );
+
     nationalIdFileControl?.clearValidators();
     commercialRegisterFileControl?.clearValidators();
-    
+
     if (requesterType === 'person') {
       nationalIdFileControl?.setValidators(Validators.required);
       commercialRegisterFileControl?.setValidators(null);
@@ -476,7 +539,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       nationalIdFileControl?.setValidators(null);
       commercialRegisterFileControl?.setValidators(Validators.required);
     }
-    
+
     nationalIdFileControl?.updateValueAndValidity();
     commercialRegisterFileControl?.updateValueAndValidity();
   }
@@ -487,22 +550,22 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       if (requesterType === 'person') {
         nationalIdControl.setValidators([
           Validators.required,
-          Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)
+          Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
         ]);
       } else if (requesterType === 'establishment') {
         nationalIdControl.setValidators([
           Validators.required,
-          Validators.pattern(Pattern.UNIFIED_NUMBER_START_PATTERN)
+          Validators.pattern(Pattern.UNIFIED_NUMBER_START_PATTERN),
         ]);
       }
       nationalIdControl.updateValueAndValidity();
     }
   }
-  
+
   private markFormGroupTouched(formGroup: FormGroup) {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
-      
+
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);
       } else if (control instanceof FormArray) {

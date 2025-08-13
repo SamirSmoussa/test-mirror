@@ -14,7 +14,7 @@ export const environment = {
 
   indexUrl: 'http://localhost:4200',
   // searchUrl: 'http://localhost:4200',
-  searchUrl: 'https://tst.swa.gov.sa',
+  searchUrl: 'https://www.swa.gov.sa',
 
   //Botpress chatbot (Staging - tst.swa.gov.sa)
   clientId: '7d0670e0-7e5a-4188-9108-149675297565',

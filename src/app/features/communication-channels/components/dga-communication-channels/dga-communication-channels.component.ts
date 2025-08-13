@@ -1,21 +1,28 @@
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
-import { ReactiveFormsModule, Validators, FormBuilder } from "@angular/forms";
-import { RouterModule } from "@angular/router";
-import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
-import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaBreadcrumbComponent } from "../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { ICommunicationChannel } from "./ICommunicationChannel.interface";
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { ReactiveFormsModule, Validators, FormBuilder } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { ICommunicationChannel } from './ICommunicationChannel.interface';
 
 @Component({
   selector: 'app-dga-communication-channels',
   templateUrl: './dga-communication-channels.component.html',
   styleUrls: ['./dga-communication-channels.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, DgaBreadcrumbComponent, TextInputModernComponent2, DropdownInputComponent]
+  imports: [
+    CommonModule,
+    RouterModule,
+    ReactiveFormsModule,
+    DgaBreadcrumbComponent,
+    TextInputModernComponent2,
+    DropdownInputComponent,
+  ],
 })
 export class DgaCommunicationChannelsComponent implements OnInit {
   language: string = $localize`:@@en:en`;
@@ -31,7 +38,6 @@ export class DgaCommunicationChannelsComponent implements OnInit {
     ar: 'قنوات الاتصال، الشفافية، سهولة الوصول، الأطراف المعنية، هيئة المياه',
   };
   //end Meta Data
-
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -66,7 +72,7 @@ export class DgaCommunicationChannelsComponent implements OnInit {
       title: { en: 'Complaint Escalation Service', ar: 'خدمة تصعيد شكوى' },
       icon: 'assets/images/contacts/docs.svg',
       link: {
-        title: { en: 'Go to service', ar: 'انتقل للخدمة ' },
+        title: { en: 'Service details', ar: 'انتقل للخدمة ' },
         url: '/services/escalating-complaints-eservice',
       },
     },
@@ -90,19 +96,16 @@ export class DgaCommunicationChannelsComponent implements OnInit {
     subject: ['', [Validators.required]],
     category: ['', [Validators.required]],
     requestFile: ['', [Validators.required]],
-
   });
   type: { value: string; label: string }[] = [
     { value: 'Suggestion', label: 'اقتراح' },
     { value: 'Complaint', label: 'شكوى' },
   ];
 
-
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private metaService: MetaTagsService,
-    private fb: FormBuilder,
-
+    private fb: FormBuilder
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -141,18 +144,24 @@ export class DgaCommunicationChannelsComponent implements OnInit {
 
   submit() {
     if (this.form.valid) {
-      const subject = `${this.form.get('subject')?.value} (${this.form.get('category')?.value})`;
+      const subject = `${this.form.get('subject')?.value} (${
+        this.form.get('category')?.value
+      })`;
 
       const message = [
         this.form.get('firstName')?.value,
         this.form.get('lastName')?.value,
         this.form.get('email')?.value,
         this.form.get('phoneNumber')?.value,
-        this.form.get('message')?.value
-      ].filter(Boolean).join('\r\n'); // Use \r\n for line breaks
+        this.form.get('message')?.value,
+      ]
+        .filter(Boolean)
+        .join('\r\n'); // Use \r\n for line breaks
 
       // Encode the body content properly
-      let mailText = `mailto:CMP@SWA.GOV.SA?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      let mailText = `mailto:CMP@SWA.GOV.SA?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(message)}`;
 
       // Optional: Attach a file if present
       const requestFile = this.form.get('requestFile')?.value;
@@ -165,6 +174,4 @@ export class DgaCommunicationChannelsComponent implements OnInit {
       this.form.reset();
     }
   }
-
-
 }
