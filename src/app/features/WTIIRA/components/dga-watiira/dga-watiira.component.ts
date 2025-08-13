@@ -43,7 +43,7 @@ export class DgaWatiiraComponent {
     },
 
   ];
-  pageName: ILocalizedItem = { en: 'About Institute ', ar: 'نبذة عن المعهد ' };
+  pageName: ILocalizedItem = { en: 'About Institute ', ar: 'نبذة عن معهد وتيرا' };
 
   Establishment = [
     {
@@ -71,7 +71,7 @@ export class DgaWatiiraComponent {
   OurMessage = [
     {
       en: "Leading innovation in water technologies and green technologies in a way that ensures sustainability, high efficiency, cost-effectiveness, and continuity in the Kingdom and around the world.",
-      ar: 'قيادة الابتكار في تقنيات المياه والتقنيات الخضراء بطريقة تضمن الاستدامة، والكفاءة العالية، وانخفاض التكلفة، والاستمرارية في المملكة وحول العالم.'
+      ar: 'قيادة الابحاث في تقنيات المياه والتقنيات الخضراء بطريقة تضمن الاستدامة، والكفاءة العالية، وانخفاض التكلفة، والاستمرارية في المملكة وحول العالم.'
     }
     , {
       en: 'Driving advanced research, technological development, and innovative activities at a global level with the aim of providing cutting-edge solutions for water and green technologies to achieve water security goals and long-term sustainability.',
@@ -129,17 +129,17 @@ export class DgaWatiiraComponent {
   Strategic_Objectives: any[] = [
     {
       img: '../../assets/images/dga-icons/file-search.svg',
-      title: { en: 'Develop a comprehensive strategy for sustainable water management​', ar: 'إنشاء استراتيجية شاملة لإدارة المياه المستدامة​' },
+      title: { en: 'Develop a comprehensive strategy for sustainable water management​', ar: 'بناء نظام بيئي مفتوح للبحث والابتكار؛ لتحقيق إدارة مستدامة للمياه' },
     },
 
     {
       img: '../../assets/images/dga-icons/agreement-01.svg',
-      title: { en: 'Strengthen the open innovation ecosystem to enhance research collaboration​​', ar: 'تعزيز منظومة الابتكار المفتوح لتعزيز التعاون البحثي​' },
+      title: { en: 'Strengthen the open innovation ecosystem to enhance research collaboration​​', ar: 'تعزيز التعاون البحثي والصناعي، وإشراك أصحاب المصلحة' },
     },
 
     {
       img: '../../assets/images/dga-icons/nano-technology.svg',
-      title: { en: '​Develop and implement a self-sustaining business model for research initiatives​', ar: 'تطوير وتنفيذ نموذج أعمال ذاتي الاستدامة للمبادرات البحثية​' },
+      title: { en: '​Develop and implement a self-sustaining business model for research initiatives​', ar: 'تطوير تقنيات وحلول ابتكارية للمياه؛ للوصول لمستهدفات تنافسية فنية واقتصادية وبيئية' },
     },
 
   ];
