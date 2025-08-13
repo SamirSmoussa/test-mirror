@@ -43,7 +43,7 @@ export class DgaWatiiraComponent {
     },
 
   ];
-  pageName: ILocalizedItem = { en: 'About Institute ', ar: 'نبذة عن معهد وتيرا' };
+  pageName: ILocalizedItem = { en: 'WTIIRA institute ', ar: 'نبذة عن معهد وتيرا' };
 
   Establishment = [
     {
@@ -129,17 +129,17 @@ export class DgaWatiiraComponent {
   Strategic_Objectives: any[] = [
     {
       img: '../../assets/images/dga-icons/file-search.svg',
-      title: { en: 'Develop a comprehensive strategy for sustainable water management​', ar: 'بناء نظام بيئي مفتوح للبحث والابتكار؛ لتحقيق إدارة مستدامة للمياه' },
+      title: { en: 'Building an open ecosystem for research and innovation to achieve sustainable water resource management.​', ar: 'بناء نظام بيئي مفتوح للبحث والابتكار؛ لتحقيق إدارة مستدامة للمياه' },
     },
 
     {
       img: '../../assets/images/dga-icons/agreement-01.svg',
-      title: { en: 'Strengthen the open innovation ecosystem to enhance research collaboration​​', ar: 'تعزيز التعاون البحثي والصناعي، وإشراك أصحاب المصلحة' },
+      title: { en: 'Enhancing research and industrial collaboration and engaging stakeholders.​', ar: 'تعزيز التعاون البحثي والصناعي، وإشراك أصحاب المصلحة' },
     },
 
     {
       img: '../../assets/images/dga-icons/nano-technology.svg',
-      title: { en: '​Develop and implement a self-sustaining business model for research initiatives​', ar: 'تطوير تقنيات وحلول ابتكارية للمياه؛ للوصول لمستهدفات تنافسية فنية واقتصادية وبيئية' },
+      title: { en: 'Developing innovative water technologies and solutions to achieve competitive technical, economic, and environmental goals.​', ar: 'تطوير تقنيات وحلول ابتكارية للمياه؛ للوصول لمستهدفات تنافسية فنية واقتصادية وبيئية' },
     },
 
   ];
