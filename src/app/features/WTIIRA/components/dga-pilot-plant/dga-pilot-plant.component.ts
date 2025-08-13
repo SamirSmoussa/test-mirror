@@ -40,8 +40,8 @@ export class DgaPilotPlantComponent {
       isActive: true
     },
     {
-      en: 'Zero liquid Discharge (ZLD)',
-      ar: 'وحدات صفر رجيع ملحي',
+      en: 'brine valorization units',
+      ar: 'وحدات تعظيم الفائدة من الرجيع الملحي',
       isActive: false
     },
     {
@@ -103,10 +103,7 @@ export class DgaPilotPlantComponent {
       `,
           img: '../../../../../assets/images/wtiira/ReverseOsmosisUnit.jpg',
         },
-      ],
-    },
-    {
-      data: [
+
         {
           titleAr: 'وحدة الترشيح النانوية 1',
           titleEn: 'Nano filtration unit 1',
@@ -128,6 +125,10 @@ export class DgaPilotPlantComponent {
       `,
           img: '../../../../../assets/images/wtiira/Nano.jpeg',
         },
+      ],
+    },
+    {
+      data: [
         {
           titleAr: 'وحدة تركيز الرجيع  الملحي بالأغشية',
           titleEn: 'Membrane Brine Concentrator (MBC) Unit',
@@ -497,15 +498,15 @@ It is contains membrane and two separated pumps. The maximum pressure different 
       Inspired by a spirit of innovation and driven by environmental and water-related challenges, the Water Technologies Innovation and Advanced Research Institute (WETERA) was established as a world-class national platform for research and development in water technologies and sustainable environmental solutions.<br>
       To realize this ambitious vision, the Institute established a specialized experimental infrastructure in Jubail Industrial City, Eastern Province, in 1407H (1987G), serving as a hub for applied research in water desalination.<br>
       WETERA has developed extensive expertise and advanced research capabilities that enable the study and evaluation of various water treatment and desalination technologies. Through pilot-scale operational models and precise system simulations, the Institute tests a broad range of treatment methods and evaluates technical solutions for practical application. It also develops innovative operational models, including technologies for mineral extraction from brine and beyond.<br>
-      These pilot plants serve as WETERA's practical field arm, supporting the testing, evaluation, and qualification of industrial products—such as chemicals, membranes, equipment, and emerging technologies—for deployment across more than 32 desalination plants operated by the Saudi Water Authority's operational arm.<br>
-      The facilities also include seawater pre-treatment units, thermal desalination systems, reverse osmosis units, and renewable energy modules. A specialized team in operations and maintenance ensures the adaptability to reconfigure and redesign systems to suit various research and testing scenarios.
+      The pilot stations serve as the institute’s applied field arm, allowing it to test, evaluate, and certify industrial products such as chemicals, membranes, equipment, and new technologies for commercial use in the water sector.<br>
+      The pilot stations include units for seawater pre-treatment, thermal desalination, and reverse osmosis desalination units, in addition to renewable energy systems. A specialized operation and maintenance team is capable of modifying and redesigning units to suit various research testing methodologies.
     </p>`,
     ar: `<p>
       بروح الابتكار، وانطلاقًا من التحديات البيئية والمائية، تأسس معهد ابتكار تقنيات المياه والأبحاث المتقدمة (وتيرا) ليكون منصة وطنية رائدة على مستوى العالم في أبحاث وتطوير تقنيات المياه والحلول البيئية المستدامة.<br>
       وفي سبيل تحقيق هذه الرؤية الطموحة، أنشأ المعهد بنية تحتية تجريبية متخصصة، تضم مجموعة من المحطات في مدينة الجبيل بالمنطقة الشرقية عام 1407هـ (1987م)، لتكون مركزًا للأبحاث التطبيقية في مجال تحلية المياه.<br>
       يمتلك "وتيرا" خبرات تراكمية وبنية بحثية متقدمة تتيح له دراسة وتقييم مختلف تقنيات المعالجة والتحلية، من خلال نماذج تشغيل تجريبي ومحاكاة دقيقة لأداء الأنظمة والحلول. وتغطي هذه الأعمال مختلف طرق المعالجة وتحلية المياه، إلى جانب اختبار الحلول التقنية لأغراض التقييم العملي، وتطوير نماذج تشغيل مبتكرة، تشمل تقنيات استخلاص المعادن من الرجيع الملحي وغيرها.<br>
-      وتُعد المحطات التجريبية الذراع التطبيقي الميداني للمعهد، حيث تمكّنه من اختبار وتقييم واعتماد المنتجات الصناعية، مثل المواد الكيميائية، والأغشية، والمعدات، والتقنيات الجديدة، لاستخدامها في أكثر من 32 محطة تحلية تابعة للذراع التشغيلي للهيئة السعودية للمياه.<br>
-      كما تضم المحطات التجريبية وحدات لمعالجة مياه البحر قبل التحلية، ووحدات "تحلية حرارية" و "تحلية بالتناضح العكسي"، إضافة إلى منظومات الطاقة المتجددة، وفريقًا متخصصًا في التشغيل والصيانة يمتلك القدرة على تعديل وإعادة تصميم الوحدات لتناسب سيناريوهات الاختبار البحثي المختلفة.
+      وتُعد المحطات التجريبية الذراع التطبيقي الميداني لمعهد وتيرا، حيث تمكّنه من اختبار وتقييم واعتماد المنتجات الصناعية، مثل المواد الكيميائية، والأغشية، والمعدات، والتقنيات الجديدة، لاستخدامها في قطاع المياه بشكل تجاري<br>
+      كما تضم المحطات التجريبية وحدات للمعالجة الأولية لمياه البحر، ووحدات "تحلية حرارية" و "تحلية بالتناضح العكسي"، إضافة إلى وحدات الطاقة المتجددة، وفريقًا متخصصًا في التشغيل والصيانة يمتلك القدرة على تعديل وإعادة تصميم الوحدات لتناسب الاختبار البحثي المختلفة.
     </p>`,
   };
 

@@ -400,12 +400,12 @@ The Advanced Materials and Corrosion Laboratory studies the corrosion behaviour 
     {
       descAr: `
       <p>
-      مختبر متخصص في تطوير واختبار أغشية معالجة وتحلية المياه، حيث تُدرس كفاءة الأغشية في عمليات الفصل والتنقية، ويُحلل مقاومتها للتلوث البيولوجي والكيميائي، ويُختبر محاليلها لتحسين أدائها في ظل ظروف تشغيلية مختلفة.​​
+      يقدم المختبر خدمات متخصصة في تطوير واختبار أنواع مختلفة من أغشية معالجة وتحلية المياه، حيث تُدرس كفاءة الأغشية في عمليات الفصل والتنقية، ويُحلل مقاومتها للتلوث البيولوجي والكيميائي، ويُختبر محاليلها لتحسين أدائها في ظل ظروف تشغيلية مختلفة. كما يقدم المختبر الخدمات التحليلية الخاصة باختبار وتقييم المعالجة الأولية في المنظومات التي تعمل بتقنية التناضح العكسي. المختبر مجهز بأحدث الأجهزة والتقنيات التي تمكن الباحثين من تطوير وتقييم الأغشية وتقنيات المعالجة الأولية.​​
       </p>
       `,
       descEn: `
       <p>
-It is a laboratory specializing in the development and testing of water treatment and desalination membranes. The laboratory studies the efficiency of membranes in separation and purification processes, analysing their resistance to biological and chemical contamination, and tests their solutions to improve their performance under various operating conditions.​
+This laboratory specializes in developing and testing various types of water treatment and desalination membranes. It studies membrane efficiency in separation and purification, analyzes resistance to biological and chemical fouling, and tests solutions to improve performance under different operational conditions. It also provides analytical services related to testing and evaluating pre-treatment in reverse osmosis systems. The lab is equipped with the latest devices and technologies that enable researchers to develop and evaluate membranes and pre-treatment techniques.
 </p>
       `,
 
@@ -418,6 +418,18 @@ It is a laboratory specializing in the development and testing of water treatmen
           en: 'Jar test.​',
           ar: 'Jar test.​',
         },
+        {
+          en: 'Fourier Transform Infrared Spectroscopy (FTIR)​',
+          ar: 'مطياف الأشعة تحت الحمراء بتقنية تحويل فورية.​',
+        },
+        {
+          en: 'Gas adsorption porosimetery​',
+          ar: 'مقياس مسامية الامتزاز الغازي.​',
+        },
+        {
+          en: 'Mercury porosimetery​',
+          ar: 'جهاز قياس مسامية الزئبق.​',
+        },
 
       ],
 
@@ -428,11 +440,11 @@ It is a laboratory specializing in the development and testing of water treatmen
     {
       descAr: `
       <p>
-      يركز على دراسة تأثير الحرارة على أداء المواد والأغشية، وتحليل التحولات الحرارية، وتطوير مواد تتحمل الظروف الحرارية القاسية لتحسين كفاءة الأنظمة.​
+      يقدم المختبر الخدمات التحليلية لدعم دراسة تأثير الحرارة على أداء المواد والأغشية، وتحليل التحولات الحرارية، وتطوير مواد تتحمل الظروف الحرارية القاسية لتحسين كفاءة الأنظمة. كما يقوم المختبر بدراسة وتقييم موانع الترسب التجارية ودعم الباحثين والمطورين في هذا المجال من خلال توفير أحدث الأجهزة والتقنيات التحليلية الخاصة بتحليل التركيب الكيميائي لهذه المواد وتوفير الأدوات والمواد الكيميائية التي يحتاجها الباحثين لتطوير وصناعة المواد العضوية المستخدمة في تحسين عمليات المعالجة في منظومات الإنتاج.​
       </p>
       `,
       descEn: `
-      <p>It focuses on studying the effect of heat on the performance of materials and membranes, analysing thermal transformations, and developing materials that withstand harsh thermal conditions to improve system efficiency.​
+      <p>This lab offers analytical services supporting the study of heat effects on materials and membranes, analyzes thermal transitions, and develops materials that withstand harsh thermal conditions to improve system efficiency. It also studies and evaluates commercial scale inhibitors, supporting researchers and developers by providing advanced analytical devices to analyze chemical composition and supplying the tools and chemicals needed for developing and manufacturing organic materials used to improve treatment processes in production systems.​
 
 ​
 </p>
@@ -454,6 +466,14 @@ It is a laboratory specializing in the development and testing of water treatmen
         {
           en: 'Melting Point Meter.',
           ar: 'جهاز قياس درجة الانصهار.',
+        },
+        {
+          en: 'Dynamic Mechanical Analysis (P-MAC)',
+          ar: 'جهاز حلقة المقياس الديناميكي P-MAC.',
+        },
+        {
+          en: 'Pressurized glass thermal reactor',
+          ar: 'مفاعل حراري زجاجي تحت الضغط.',
         },
       ],
 
