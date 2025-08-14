@@ -62,7 +62,7 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
 
         H.E. ‏Al-Abdulkarim played a pivotal role in the strategic transformation inspired by Saudi Vision 2030, transitioning the corporation into an authority that supervises the implementation of sectoral strategies, manages water security, and regulates the water sector by overseeing service providers and production across the water supply chain. This model significantly contributes to improving the quality of life and the environment in a sustainable manner, with broader global implications.
 
-        In addition, he serves as Chairman of the Board of the Water Transmission and Technologies Company (WTTCO) and Vice Chairman of the Water Solutions Company (WSM), both key leadership roles influencing the growth and development of the water sector in various directions.
+        In addition, he serves as Chairman of the Board of the Water Transmission Company (WTCO) and Vice Chairman of the Water Solutions Company (WSM), both key leadership roles influencing the growth and development of the water sector in various directions.
 
         H.E. ‏Al-Abdulkarim's achievements and career reflect his exceptional ability in managing organizations, leading strategic transformations, fostering innovation, supporting talent, and pursuing systematic approaches to achieve sustainability.`,
 
@@ -71,7 +71,7 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
 
         وكان له دور قيادي في تحولٍ استراتيجي مستلهم من رؤية السعودية 2030 بتحويل المؤسسة إلى هيئة تتولى الإشراف على تنفيذ التوجهات الإستراتيجية للقطاع وتخطيط وإدارة الأمن المائي وتنظيم قطاع المياه بإدارة مقدمي الخدمات وإنتاجهم في سلاسل إمداد خدمات المياه. في نموذج يسهم بشكل فعال ومستدام في تحسين جودة الحياة والبيئة، والانطلاق منها نحو أبعاد أوسع على مستوى العالم.
 
-        بالإضافة لذلك يشغل منصب رئيس مجلس إدارة شركة نقل وتقنيات المياه (WTTCO) ونائب رئيس مجلس إدارة شركة حلول المياه (WSM) وهي أدوار قيادية مؤثرة على مستوى قطاع المياه في النمو والتطور في مختلف الاتجاهات.
+        بالإضافة لذلك يشغل منصب رئيس مجلس إدارة شركة نقل المياه (WTCO) ونائب رئيس مجلس إدارة شركة حلول المياه (WSM) وهي أدوار قيادية مؤثرة على مستوى قطاع المياه في النمو والتطور في مختلف الاتجاهات.
 
         تعكس إنجازات العبدالكريم وسيرته الذاتية قدراتٍ عالية في إدارة المنظمات وقيادة التحولات الإستراتيجية والاهتمام بالابتكار ودعم الكفاءات والعمل المنهجي لتحقيق الاستدامة.`
       },
