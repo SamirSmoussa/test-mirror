@@ -55,27 +55,27 @@ export class DgaResearchAreasComponent {
       Areas: [
         {
           en: 'Process optimization and efficiency improvement​',
-          ar: 'تحسين العمليات وكفاءتها ',
+          ar: 'تحسين العمليات وكفاءتها.',
         },
         {
           en: 'Advanced membrane technologies​',
-          ar: 'تقنيات الأغشية المتقدمة',
+          ar: 'تقنيات الأغشية المتقدمة.',
         },
         {
           en: 'Integration of two-dimensional (2D) materials​',
-          ar: 'دمج المواد ثنائية الأبعاد (2D)',
+          ar: 'دمج المواد ثنائية الأبعاد (2D).',
         },
         {
           en: 'Water reuse and agricultural applications​',
-          ar: 'إعادة استخدام المياه والتطبيقات الزراعية',
+          ar: 'إعادة استخدام المياه والتطبيقات الزراعية.',
         },
         {
           en: 'Emerging contaminants and wastewater treatment​',
-          ar: 'الملوثات الناشئة ومعالجة مياه الصرف الصحي',
+          ar: 'الملوثات الناشئة ومعالجة مياه الصرف الصحي.',
         },
         {
           en: 'AI-supported monitoring and prediction of processes and operations​',
-          ar: 'المراقبة والتنبؤ بالعمليات التشغيلية المدعومة بالذكاء الاصطناعي. ',
+          ar: 'المراقبة والتنبؤ بالعمليات التشغيلية المدعومة بالذكاء الاصطناعي.',
         },
       ],
 
@@ -234,7 +234,7 @@ A research group focused on the development and applications of advanced materia
       Areas: [
         {
           en: 'Water Quality​',
-          ar: 'جودة المياه​',
+          ar: 'جودة المياه​.',
         },
         {
           en: 'Marine Biology and Environment​',
@@ -293,7 +293,7 @@ A research group focused on the development and applications of advanced materia
       isActive: false
     },
     {
-      en: 'Economic',
+      en: 'Circular Economy',
       ar: 'الاقتصاد الدائري',
       isActive: false
     },

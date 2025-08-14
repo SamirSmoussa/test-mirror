@@ -395,6 +395,16 @@ export const routes: Routes = [
         './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component'
       ).then((m) => m.DgaPilotPlantComponent),
   },
+  {
+    path:'wtiira-services',redirectTo:'wtiira/wtiira-services'
+  },
+  {
+    path: 'wtiira/wtiira-services',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/watira-services/watira-services.component'
+      ).then((m) => m.WatiraServicesComponent),
+  },
 
   { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
 

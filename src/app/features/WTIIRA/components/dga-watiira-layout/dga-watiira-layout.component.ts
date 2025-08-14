@@ -31,7 +31,7 @@ export class DgaWatiiraLayoutComponent {
 
   pages = [
     {
-      ar: 'نبذة عن المعهد',
+      ar: 'نبذة عن معهد وتيرا',
       en: 'About the Institute',
       route: '../about-institute',
       img: '../../assets/images/dga-icons/building-05.svg'
@@ -61,6 +61,12 @@ export class DgaWatiiraLayoutComponent {
       en: 'Pilot Plants',
       route: '../pilot-plant',
       img: '../../assets/images/dga-icons/physics.svg'
+    },
+    {
+      ar: 'خدمات معهد وتيرا',
+      en: 'WTIIRA’s Services',
+      route: '../wtiira-services',
+      img: '../../assets/images/dga-icons/service.svg'
     },
     // {
     //   ar: 'الشراكات​',
