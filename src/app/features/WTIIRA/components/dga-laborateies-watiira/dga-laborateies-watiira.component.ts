@@ -464,7 +464,7 @@ This laboratory specializes in developing and testing various types of water tre
           ar: 'مجهر.',
         },
         {
-          en: 'Melting Point Meter',
+          en: 'Melting Point apparatus',
           ar: 'جهاز قياس درجة الانصهار.',
         },
         {
