@@ -56,6 +56,15 @@
       </h2>
 
       <app-content>
+        <div class="space-y-4 text-justify leading-relaxed text-[var(--dga-black-text-color)]">
+          <p class="dga-text-title-desc mb-8" data-aos="fade-up" data-aos-delay="0" data-aos-duration="400">
+              {{ en == 'en' ?
+              'WTIIRA has a distinguished team of scientists, experts, and researchers specialized in various water and related environmental technologies. This well professional team is capable of providing a wide range of research services, including engineering, scientific, and environmental. Following services are provided by the institute:':
+              'يمتلك معهد وتيرا نخبة من العلماء والخبراء والباحثين المتخصصين في تقنيات المياه والبيئة. يتمتع هذا الفريق بكفاءة عالية وقدرة على تقديم مجموعة متنوعة من الخدمات البحثية، سواء كانت هندسية أو علمية أو بيئية، في المجالات التالية:'
+              }}
+            </p>
+
+          </div>
         <div class="flex flex-wrap justify-center md:justify-start gap-8 xl:gap-32">
           <div class="flex flex-col  items-center" *ngFor="let type of serviceType">
             <div
