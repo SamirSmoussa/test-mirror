@@ -1,78 +1,91 @@
 <app-dga-page-container [language]="en" [previousRoutes]="previousRoutes" [pageName]="pageName">
 
   <div class="dga-container xl:py-20 relative">
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 justify-center items-center">
 
-      
 
-      <!-- Image -->
-      <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
-        class=" overflow-hidden w-full  xl:w-[500px] h-[374px]  border flex justify-center items-center border-[#E5E7EB] rounded-2xl">
-        <img src="../../../../../assets/images/dga-image/Water-tech-innovationv2.svg" alt="wittra" class="w-[80%] object-cover">
-      </div>
-      <!-- Content -->
-      <div class="">
-        <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
-          {{ en == "en" ? "WTIIRA’s Services " : "خدمات معهد وتيرا" }}
-        </h2>
 
-        <app-content>
-          <div class="space-y-4 text-justify leading-relaxed text-[var(--dga-black-text-color)]">
 
-            <p class="dga-text-title-desc" data-aos="fade-up" data-aos-delay="0" data-aos-duration="400">
-              {{ en == 'en' ?
-              'WTIIRA is one of the well established institute in the region that is specialized in water industry research, possessing infrastructure for research, development, and innovation, including centralized laboratories equipped with the latest technologies for analysis and testing following global standards and methodologies. The infrastructure also includes pilot stations covering many water technologies for various research and industrial material evaluation purposes.':
-              'يُعتبر معهد وتيرا الجهة البحثية الوحيدة في المنطقة المتخصصة في أبحاث صناعة المياه. يمتلك المعهد بنية تحتية متكاملة لدعم البحث والتطوير والابتكار، تشمل مختبرات مركزية مزودة بأحدث التقنيات لإجراء التحاليل والاختبارات وفق أسس ومعايير عالمية. كما تحتوي البنية التحتية على محطات تجريبية تغطي مجموعة متنوعة من تقنيات المياه، مما يسمح بإجراء أبحاث وتقييمات شاملة للمواد الصناعية المختلفة.'
-              }}
-            </p>
+    <div id="about-us-decr" class="overflow-hidden" data-aos="fade-up" data-aos-duration="800"
+      data-aos-easing="ease-out">
 
+      <div class=" relative flex flex-col xl:flex-row gap-16 items-center">
+        <div class="w-full xl:w-[40%]">
+          <div data-aos="zoom-in" data-aos-duration="500" data-aos-easing="ease-in-out"
+            class=" overflow-hidden w-full  xl:w-[500px] h-[250px] xl:h-[374px]  border flex justify-center items-center border-[#E5E7EB] rounded-2xl">
+            <img src="../../../../../assets/images/dga-image/Water-tech-innovationv2.svg" alt="wittra"
+              class="w-[80%] object-cover">
           </div>
+        </div>
 
-        </app-content>
-      </div>
+        <div class="xl:w-[60%]">
+          <h2
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
+            {{ en == "en" ? "WTIIRA’s Services " : "خدمات معهد وتيرا" }}
+          </h2>
 
-    </div>
+          <app-content>
+            <div class="space-y-4 text-justify leading-relaxed text-[var(--dga-black-text-color)]">
 
-
-
-<div class="mt-20">
-    <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-20 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
-          {{ en == "en" ? "Types of Service" : "أنواع الخدمات" }}
-        </h2>
-    
-    <app-content>
-    <div class="flex flex-wrap justify-center md:justify-start gap-32">
-     <div class="flex flex-col  items-center" *ngFor="let type of serviceType">
-        <div
-            class="w-12 h-12 p-3 flex justify-center items-center rounded-full mx-auto bg-[var(--dga-green-light-bg-color)] mb-6">
-            <img class="w-full h-full" [src]="type.icon" [alt]="en === 'en' ? type.title.en : type.title.ar">
-          </div>
-
-          <div class="flex gap-1 text-[24px] text-[var(--dga-green-text-color)] font-bold">
-                    <p>{{en == 'ar' ? type.title.ar : type.title.en}}</p>
-                    <a  class="link-DGA hover:underline" 
-                    *ngIf="type.link" [href]="type.link.url" target="_blank">
-                        {{type.link.text}}
-                        </a>
+              <p class="dga-text-title-desc">
+                {{ en == 'en' ?
+                'WTIIRA is one of the well established institute in the region that is specialized in water industry
+                research, possessing infrastructure for research, development, and innovation, including centralized
+                laboratories equipped with the latest technologies for analysis and testing following global standards
+                and methodologies. The infrastructure also includes pilot stations covering many water technologies
+                for various research and industrial material evaluation purposes.':
+                'يُعتبر معهد وتيرا الجهة البحثية الوحيدة في المنطقة المتخصصة في أبحاث صناعة المياه. يمتلك المعهد بنية
+                تحتية متكاملة لدعم البحث والتطوير والابتكار، تشمل مختبرات مركزية مزودة بأحدث التقنيات لإجراء التحاليل
+                والاختبارات وفق أسس ومعايير عالمية. كما تحتوي البنية التحتية على محطات تجريبية تغطي مجموعة متنوعة من
+                تقنيات المياه، مما يسمح بإجراء أبحاث وتقييمات شاملة للمواد الصناعية المختلفة.'
+                }}
+              </p>
 
             </div>
 
+          </app-content>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="mt-20">
+      <h2 data-aos="fade-up" data-aos-duration="300" data-aos-easing="ease-in-out"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-20 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
+        {{ en == "en" ? "Types of Service" : "أنواع الخدمات" }}
+      </h2>
+
+      <app-content>
+        <div class="flex flex-wrap justify-center md:justify-start gap-8 xl:gap-32">
+          <div class="flex flex-col  items-center" *ngFor="let type of serviceType">
+            <div
+              class="w-12 h-12 p-3 flex justify-center items-center rounded-full mx-auto bg-[var(--dga-green-light-bg-color)] mb-6">
+              <img class="w-full h-full" [src]="type.icon" [alt]="en === 'en' ? type.title.en : type.title.ar">
+            </div>
+
+            <p class="text-lg sm:text-xl md:text-2xl text-[var(--dga-green-text-color)] font-bold mb-4">
+              {{en == 'ar' ? type.title.ar : type.title.en}}
+              <a class="link-DGA hover:underline inline-block" *ngIf="type.link" [href]="type.link.url" target="_blank">
+                {{type.link.text}}
+              </a>
+            </p>
+
+
+
             <ul>
-                <li class="list-disc list-inside dga-text-title-desc !font-medium"  *ngFor="let item of type.list ">
-                    {{en == 'en'? item.en : item.ar}}
-                    </li>
+              <li class="list-disc list-inside dga-text-title-desc !font-medium" *ngFor="let item of type.list ">
+                {{en == 'en'? item.en : item.ar}}
+              </li>
             </ul>
 
+          </div>
         </div>
+      </app-content>
     </div>
-    </app-content>
-</div>
 
-   
+
   </div>
 
- 
+
 
 </app-dga-page-container>
