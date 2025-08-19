@@ -20,6 +20,9 @@ import { UrlService } from '../../../../core/services/url.service';
 import { CitizensViolationReportsService } from '../../../citizens-violation/services/citizens-violation-reports.service';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../environments/environment';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-license-inquiry',
@@ -41,7 +44,7 @@ export class LicenseInquiryComponent implements OnInit {
   language = $localize`:@@en:en`;
   isSending: boolean = false;
   isBrowser?: boolean;
-
+  private readonly baseUrl = `${environment.apiUrl}/api/`;
   showLogo = false;
 
   headerContent: ILocalizedItem = {
@@ -78,6 +81,7 @@ export class LicenseInquiryComponent implements OnInit {
     private sweetAlertService: SweetAlertService,
     private metaService: MetaTagsService,
     private urlService: UrlService,
+    private http: HttpClient,
     private router: Router
   ) {
     this.form = this.fb.group({
@@ -91,25 +95,35 @@ export class LicenseInquiryComponent implements OnInit {
     );
   }
   ngOnInit(): void {}
-  
+
   inquiryLicense() {
-    // navigate to the license inquiry page with the provided organization700Number
-    if (this.form.invalid) {
+    const organization700Number = this.form.value.organization700Number;
+    if (this.form.invalid || !organization700Number) {
       this.sweetAlertService.error(
-        // title
         this.language === 'en' ? 'Invalid Input' : 'مدخلات غير صالحة',
         this.language === 'en'
-          ? 'Please fill in the required fields.'
-          : 'يرجى ملء الحقول المطلوبة.',
-        // button text
+          ? 'Please enter a valid organization number.'
+          : 'يرجى إدخال رقم منظمة صالح.',
         this.language === 'en' ? 'OK' : 'حسناً'
       );
       return;
     }
-
-    const organization700Number = this.form.value.organization700Number;
-    // /licensed-entities/700122222
-    // Navigate to the license inquiry page with the provided organization700Number
-    this.router.navigate(['/licensed-entities', organization700Number]);
+    this.isSending = true;
+    this.http
+      .get<any>(`${this.baseUrl}companies/public/${organization700Number}`)
+      .pipe(finalize(() => (this.isSending = false)))
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/licensed-entities/', organization700Number]);
+        },
+        error: (error) => {
+          console.error('Error fetching license data:', error);
+          this.sweetAlertService.error(
+            error.error.title,
+            error.error.detail,
+            this.language === 'en' ? 'OK' : 'حسناً'
+          );
+        },
+      });
   }
 }

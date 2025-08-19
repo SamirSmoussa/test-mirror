@@ -11,20 +11,28 @@ export class MetaTagsService {
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService
-  ) { }
+  ) {}
 
   setMetaTags(
-    pageName: ILocalizedItem,
-    description: ILocalizedItem,
-    keywords: ILocalizedItem,
-    language: string
+    pageName: ILocalizedItem = {
+      en: '',
+      ar: '',
+    },
+    description: ILocalizedItem = {
+      en: 'Explore the Saudi Water Authority’s services, regulations, and licensed entities. Access comprehensive information on water management, licensing, and permits.',
+      ar: 'استكشف خدمات الهيئة السعودية للمياه، واللوائح، والجهات المرخصة. احصل على معلومات شاملة حول إدارة المياه، والتراخيص، والتصاريح.',
+    },
+    keywords: ILocalizedItem = {
+      en: 'Saudi Water Authority, SWA, Water Management, Water Licensing, Water Regulations, Water Security',
+      ar: 'الهيئة السعودية للمياه, إدارة المياه, تراخيص المياه, تنظيم المياه, الأمن المائي',
+    },
+    language: string = 'ar'
   ) {
     // tags data
     const title =
       language === 'en'
         ? 'SWA | ' + pageName[language]
         : 'الهيئة السعودية للمياه | ' + pageName[language];
-
 
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
