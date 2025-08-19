@@ -213,8 +213,8 @@ export const errorInterceptor: HttpInterceptorFn = (
                   if (errorMessages.length > 0) {
                     const finalMessage = errorMessages.join('\n');
                     dga_toastr.error(
-                      finalMessage,
-                      en === 'en' ? 'Error' : 'خطأ'
+                      en === 'en' ? 'Error' : 'خطأ',
+                      finalMessage
                     );
 
                     break;
@@ -229,8 +229,7 @@ export const errorInterceptor: HttpInterceptorFn = (
                 ).flat() as string[];
                 if (modelStateErrors.length > 0) {
                   const errorMessage = modelStateErrors.join('\n');
-                  dga_toastr.error(errorMessage, en === 'en' ? 'Error' : 'خطأ');
-
+                  dga_toastr.error(en === 'en' ? 'Error' : 'خطأ', errorMessage);
                   break;
                 }
               }
