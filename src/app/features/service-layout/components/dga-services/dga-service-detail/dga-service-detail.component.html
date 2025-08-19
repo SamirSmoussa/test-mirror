@@ -23,7 +23,7 @@
 
           </h2>
 
-          <a *ngIf="service.category === 'License' && service.id != 26 && service.id != 27" [href]="service.serviceLink"
+          <a *ngIf="service.category === 'License' && service.id != 26 && service.id != 27 && service.id != 28" [href]="service.serviceLink"
             target="_blank">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الخدمة' : 'Start Service'" [color]="
@@ -31,7 +31,7 @@
               "></app-dga-button>
           </a>
 
-          <a *ngIf="service.category === 'License' && (service.id == 26 || service.id == 27)"
+          <a *ngIf="service.category === 'License' && (service.id == 26 || service.id == 27 || service.id == 28 )"
             [routerLink]="service.serviceLink">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الخدمة' : 'Start Service'" [color]="
