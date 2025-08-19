@@ -7,17 +7,24 @@
           {{ language == "ar" ? "الجمهور المستهدف" : "Concerned Party" }}
         </p>
 
-        <p *ngFor="let item of language == 'en' ? service.beneficiaries : service.beneficiariesAr"
-          class="text-[--dga-black-text-color] font-bold">
-          {{
-          item
-          }}
+        <p
+          *ngFor="
+            let item of language == 'en'
+              ? service.beneficiaries
+              : service.beneficiariesAr
+          "
+          class="text-[--dga-black-text-color] font-bold"
+        >
+          {{ item }}
         </p>
       </div>
     </div>
 
     <div class="flex gap-2 items-start mb-6">
-      <img src="../../assets/images/dga-icons/elements.svg" alt="element icon" />
+      <img
+        src="../../assets/images/dga-icons/elements.svg"
+        alt="element icon"
+      />
       <div>
         <p class="font-normal mb-1">
           {{ language === "en" ? "Service Duration" : "مدة الخدمة" }}
@@ -30,12 +37,13 @@
     </div>
 
     <div class="flex gap-2 items-start mb-6">
-      <img src="../../assets/images/dga-icons/Services-protal.svg" alt="Services protal icon" />
+      <img
+        src="../../assets/images/dga-icons/Services-protal.svg"
+        alt="Services protal icon"
+      />
       <div>
         <p class="font-normal mb-1">
-          {{
-          language === "en" ? "Service delivery channels" : "قنوات الخدمة"
-          }}
+          {{ language === "en" ? "Service delivery channels" : "قنوات الخدمة" }}
         </p>
 
         <p class="text-[--dga-black-text-color] font-bold">
@@ -50,11 +58,24 @@
         <p class="font-normal mb-1">
           {{ language === "en" ? "Service cost" : "تكلفة الخدمة" }}
         </p>
-        <p *ngIf="service.category == 'License'" class="text-[--dga-black-text-color] font-bold">
-          {{ language == "en" ? "Based on the size of the activity" : "بناءً على حجم النشاط" }}
+        <p
+          *ngIf="service.category == 'License' && service.id != 28"
+          class="text-[--dga-black-text-color] font-bold"
+        >
+          {{
+            language == "en"
+              ? "Based on the size of the activity"
+              : "بناءً على حجم النشاط"
+          }}
         </p>
-        <p *ngIf="service?.category == undefined || service?.category == null "
-          class="text-[--dga-black-text-color] font-bold">
+        <p
+          *ngIf="
+            service?.category == undefined ||
+            service?.category == null ||
+            service.id == 28
+          "
+          class="text-[--dga-black-text-color] font-bold"
+        >
           {{ language === "en" ? "Free" : "مجانًا" }}
         </p>
       </div>
@@ -68,17 +89,18 @@
       <div>
         <p class="text-[--dga-black-text-color] font-bold">
           {{
-          language === "en"
-          ? "Frequently Asked Questions"
-          : "الأسئلة الشائعة"
+            language === "en" ? "Frequently Asked Questions" : "الأسئلة الشائعة"
           }}
         </p>
-        <a [routerLink]="['/faq', param]" class="link-DGA font-normal mt-1 hover:underline">{{
-          language === "en"
-          ? "Click to go to Frequently Asked Questions"
-          : "اضغط للانتقال إلى الأسئلة الشائعة"
-          }}</a>
-
+        <a
+          [routerLink]="['/faq', param]"
+          class="link-DGA font-normal mt-1 hover:underline"
+          >{{
+            language === "en"
+              ? "Click to go to Frequently Asked Questions"
+              : "اضغط للانتقال إلى الأسئلة الشائعة"
+          }}</a
+        >
       </div>
     </div>
 
@@ -89,7 +111,10 @@
         <p class="text-[var(--dga-black-text-color)] font-bold">
           {{ language === "en" ? "Phone" : "الهاتف" }}
         </p>
-        <a href="tel:{{ service.contactNumber }}" class="link-DGA font-normal mt-1 hover:underline block">
+        <a
+          href="tel:{{ service.contactNumber }}"
+          class="link-DGA font-normal mt-1 hover:underline block"
+        >
           {{ service.contactNumber }}
         </a>
       </div>
@@ -103,9 +128,11 @@
           {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
         </p>
 
-
-        <a href="mailto:{{ service.contactEmail }}" class="link-DGA font-normal mt-1 hover:underline block"
-          [textContent]="service.contactEmail">
+        <a
+          href="mailto:{{ service.contactEmail }}"
+          class="link-DGA font-normal mt-1 hover:underline block"
+          [textContent]="service.contactEmail"
+        >
         </a>
       </div>
     </div>
