@@ -69,7 +69,7 @@ export class PageVisitsService {
         switchMap(() => {
           // Get full URL including domain
           const fullUrl = this.getFullUrl();
-          const pageTitle = this.titleService.getTitle();
+          const pageTitle = this.titleService.getTitle() || 'Unknown Page';
 
           // Record the page visit
           return this.http
