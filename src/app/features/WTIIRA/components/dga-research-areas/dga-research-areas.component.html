@@ -43,11 +43,24 @@
 
         <div>
           <h4 class="text-[var(--dga-green-text-color)] dga-text-24 mb-4 mt-7">
-            {{ en === "ar" ? "مجالات البحث" : "Research Fields" }}
+            {{ en === "ar" ? "الأهداف البحثية" : "Research Objectives" }}
+          </h4>
+          <ul class="ps-8 text-start">
+            <ng-container *ngFor="let field of content.Objectives; let i = index">
+              <li class="list-disc dga-text-title-desc">
+                {{ en === "ar" ? field.ar : field.en }}
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[var(--dga-green-text-color)] dga-text-24 mb-4 mt-7">
+            {{ en === "ar" ? "مجالات البحث" : "Research Areas" }}
           </h4>
           <ul class="ps-8 text-start">
             <ng-container *ngFor="let field of content.Areas; let i = index">
-              <li class="list-disc dga-text-title-desc">
+              <li class="list-decimal dga-text-title-desc">
                 {{ en === "ar" ? field.ar : field.en }}
               </li>
             </ng-container>

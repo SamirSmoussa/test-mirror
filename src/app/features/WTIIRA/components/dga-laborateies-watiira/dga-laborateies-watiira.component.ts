@@ -261,55 +261,55 @@ export class DgaLaborateiesWatiiraComponent {
 
       Areas: [
         {
-          en: 'Chromatography (IC).',
+          en: 'Chromatography (IC)',
           ar: 'كروماتوغرافيا الأيونات (IC).',
         },
         {
-          en: 'Gas Chromatography with Centrifugation and Recovery.',
+          en: 'Gas Chromatography with Centrifugation and Recovery',
           ar: 'مطياف الكتلة الغازية المقترن بجهاز الطرد والاسترجاع.',
         },
         {
-          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES).',
+          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES)',
           ar: 'مطياف الانبعاث الذري بالبلازما المقترنة (ICP-OES).',
         },
         {
-          en: 'Inductively Coupled Plasma Mass Spectrometry (ICP-MS).',
+          en: 'Inductively Coupled Plasma Mass Spectrometry (ICP-MS)',
           ar: 'مطياف الكتلة بالبلازما المقترنة (ICP-MS).',
         },
         {
-          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES) – High Dissolved Solids (TDS).',
+          en: 'Inductively Coupled Plasma Atomic Emission Spectrometry (ICP-OES) – High Dissolved Solids (TDS)',
           ar: 'مطياف الانبعاث الذري بالبلازما المقترنة (ICP-OES) – بتركيز عالٍ للمواد الصلبة الذائبة (TDS).',
         },
         {
-          en: 'Nuclear Magnetic Resonance (NMR).',
+          en: 'Nuclear Magnetic Resonance (NMR)',
           ar: 'مطياف الرنين المغناطيسي النووي (NMR).',
         },
         {
-          en: 'Polymer Chromatography (GPC).',
+          en: 'Polymer Chromatography (GPC)',
           ar: 'كروماتوغرافيا البلمرة (GPC).',
         },
         {
-          en: 'Multiparameter Instrument.',
+          en: 'Multiparameter Instrument',
           ar: 'جهاز متعدد المعايير.',
         },
         {
-          en: 'Capillary Electrophoresis (CE).',
+          en: 'Capillary Electrophoresis (CE)',
           ar: 'الرحلان الكهربائي الشعري (CE).',
         },
         {
-          en: 'Extraction System.',
+          en: 'Extraction System',
           ar: 'نظام الاستخلاص.',
         },
         {
-          en: 'Physiometry and Conductivity Meter.',
+          en: 'Physiometry and Conductivity Meter',
           ar: 'مقياس الحموضة والتوصيل.',
         },
         {
-          en: 'Turbidity Meter.',
+          en: 'Turbidity Meter',
           ar: 'مقياس التعكر.',
         },
         {
-          en: 'UV Spectrometer.',
+          en: 'UV Spectrometer',
           ar: 'مطياف الأشعة فوق البنفسجية (UV).',
         },
       ],
@@ -330,23 +330,23 @@ export class DgaLaborateiesWatiiraComponent {
 
       Areas: [
         {
-          en: 'LC-OCD-OND System.',
+          en: 'LC-OCD-OND System',
           ar: 'نظام LC-OCD-OND.',
         },
         {
-          en: 'Steam Sterilizer.',
+          en: 'Steam Sterilizer',
           ar: 'جهاز التعقيم بالبخار.',
         },
         {
-          en: 'Heated Incubator.',
+          en: 'Heated Incubator',
           ar: 'حاضنة مُسخّنة.',
         },
         {
-          en: 'Photobioreactor.',
+          en: 'Photobioreactor',
           ar: 'مفاعل حيوي ضوئي.',
         },
         {
-          en: 'Microscope.',
+          en: 'Microscope',
           ar: 'مجهر.',
         },
       ],
@@ -368,27 +368,27 @@ The Advanced Materials and Corrosion Laboratory studies the corrosion behaviour 
 
       Areas: [
         {
-          en: 'Scanning Electron Microscope (SEM/EDX).',
+          en: 'Scanning Electron Microscope (SEM/EDX)',
           ar: 'جهاز المجهر الإلكتروني الماسح SEM/EDX.',
         },
         {
-          en: 'Voltage MeterX-ray Diffraction (XRD)​.',
+          en: 'Voltage MeterX-ray Diffraction (XRD)​',
           ar: 'جهاز حيود الأشعة السينية XRD.',
         },
         {
-          en: 'X-ray Fluorescence (XRF)​.',
+          en: 'X-ray Fluorescence (XRF)​',
           ar: 'جهاز فلوريسنت الأشعة السينية XRF.',
         },
         {
-          en: 'Ion Spray MeterHardness Tester​.',
+          en: 'Ion Spray MeterHardness Tester​',
           ar: 'جهاز رش الأيونات.',
         },
         {
-          en: 'Hardness Tester.',
+          en: 'Hardness Tester',
           ar: 'جهاز اختبار الصلابة.',
         },
         {
-          en: 'Electrochemical/ Galvanostat Autolab.',
+          en: 'Electrochemical/ Galvanostat Autolab',
           ar: 'جهاز قياس الجهد.',
         },
       ],
@@ -400,23 +400,35 @@ The Advanced Materials and Corrosion Laboratory studies the corrosion behaviour 
     {
       descAr: `
       <p>
-      مختبر متخصص في تطوير واختبار أغشية معالجة وتحلية المياه، حيث تُدرس كفاءة الأغشية في عمليات الفصل والتنقية، ويُحلل مقاومتها للتلوث البيولوجي والكيميائي، ويُختبر محاليلها لتحسين أدائها في ظل ظروف تشغيلية مختلفة.​​
+      يقدم المختبر خدمات متخصصة في تطوير واختبار أنواع مختلفة من أغشية معالجة وتحلية المياه، حيث تُدرس كفاءة الأغشية في عمليات الفصل والتنقية، ويُحلل مقاومتها للتلوث البيولوجي والكيميائي، ويُختبر محاليلها لتحسين أدائها في ظل ظروف تشغيلية مختلفة. كما يقدم المختبر الخدمات التحليلية الخاصة باختبار وتقييم المعالجة الأولية في المنظومات التي تعمل بتقنية التناضح العكسي. المختبر مجهز بأحدث الأجهزة والتقنيات التي تمكن الباحثين من تطوير وتقييم الأغشية وتقنيات المعالجة الأولية.​​
       </p>
       `,
       descEn: `
       <p>
-It is a laboratory specializing in the development and testing of water treatment and desalination membranes. The laboratory studies the efficiency of membranes in separation and purification processes, analysing their resistance to biological and chemical contamination, and tests their solutions to improve their performance under various operating conditions.​
+This laboratory specializes in developing and testing various types of water treatment and desalination membranes. It studies membrane efficiency in separation and purification, analyzes resistance to biological and chemical fouling, and tests solutions to improve performance under different operational conditions. It also provides analytical services related to testing and evaluating pre-treatment in reverse osmosis systems. The lab is equipped with the latest devices and technologies that enable researchers to develop and evaluate membranes and pre-treatment techniques.
 </p>
       `,
 
       Areas: [
         {
-          en: 'Contact angle.​',
-          ar: 'Contact angle.​',
+          en: 'Contact angle measurement​',
+          ar: 'Contact angle measurement.​',
         },
         {
-          en: 'Jar test.​',
-          ar: 'Jar test.​',
+          en: 'Jar test​',
+          ar: 'Jar test​.',
+        },
+        {
+          en: 'Fourier Transform Infrared Spectroscopy (FTIR)​',
+          ar: 'مطياف الأشعة تحت الحمراء بتقنية تحويل فورية.​',
+        },
+        {
+          en: 'Gas adsorption porosimetery​',
+          ar: 'مقياس مسامية الامتزاز الغازي.​',
+        },
+        {
+          en: 'Mercury porosimetery​',
+          ar: 'جهاز قياس مسامية الزئبق.​',
         },
 
       ],
@@ -428,11 +440,11 @@ It is a laboratory specializing in the development and testing of water treatmen
     {
       descAr: `
       <p>
-      يركز على دراسة تأثير الحرارة على أداء المواد والأغشية، وتحليل التحولات الحرارية، وتطوير مواد تتحمل الظروف الحرارية القاسية لتحسين كفاءة الأنظمة.​
+      يقدم المختبر الخدمات التحليلية لدعم دراسة تأثير الحرارة على أداء المواد والأغشية، وتحليل التحولات الحرارية، وتطوير مواد تتحمل الظروف الحرارية القاسية لتحسين كفاءة الأنظمة. كما يقوم المختبر بدراسة وتقييم موانع الترسب التجارية ودعم الباحثين والمطورين في هذا المجال من خلال توفير أحدث الأجهزة والتقنيات التحليلية الخاصة بتحليل التركيب الكيميائي لهذه المواد وتوفير الأدوات والمواد الكيميائية التي يحتاجها الباحثين لتطوير وصناعة المواد العضوية المستخدمة في تحسين عمليات المعالجة في منظومات الإنتاج.​
       </p>
       `,
       descEn: `
-      <p>It focuses on studying the effect of heat on the performance of materials and membranes, analysing thermal transformations, and developing materials that withstand harsh thermal conditions to improve system efficiency.​
+      <p>This lab offers analytical services supporting the study of heat effects on materials and membranes, analyzes thermal transitions, and develops materials that withstand harsh thermal conditions to improve system efficiency. It also studies and evaluates commercial scale inhibitors, supporting researchers and developers by providing advanced analytical devices to analyze chemical composition and supplying the tools and chemicals needed for developing and manufacturing organic materials used to improve treatment processes in production systems.​
 
 ​
 </p>
@@ -440,20 +452,28 @@ It is a laboratory specializing in the development and testing of water treatmen
 
       Areas: [
         {
-          en: 'Differential Scanning Calorimeter (DSC).',
+          en: 'Differential Scanning Calorimeter (DSC)',
           ar: 'محلل حراري (DSC).',
         },
         {
-          en: 'Temperature Gravity Analyzer (TGA).',
+          en: 'Temperature Gravity Analyzer (TGA)',
           ar: 'جهاز تحليل الوزن الجزيئي (TGA).',
         },
         {
-          en: 'Microscope.',
+          en: 'Microscope',
           ar: 'مجهر.',
         },
         {
-          en: 'Melting Point Meter.',
+          en: 'Melting Point apparatus',
           ar: 'جهاز قياس درجة الانصهار.',
+        },
+        {
+          en: 'Dynamic Mechanical Analysis (P-MAC)',
+          ar: 'جهاز حلقة المقياس الديناميكي P-MAC.',
+        },
+        {
+          en: 'Pressurized glass thermal reactor',
+          ar: 'مفاعل حراري زجاجي تحت الضغط.',
         },
       ],
 
@@ -473,51 +493,51 @@ It is a laboratory specializing in the development and testing of water treatmen
 
       Areas: [
         {
-          en: 'Total Organic Carbon Meter.',
+          en: 'Total Organic Carbon Meter',
           ar: 'جهاز قياس مجموع الكربون العضوي.',
         },
         {
-          en: 'Ion Chromatography.',
+          en: 'Ion Chromatography',
           ar: 'جهاز كروماتوغرافيا الأيونات.',
         },
         {
-          en: 'Automatic Titration Meter.',
+          en: 'Automatic Titration Meter',
           ar: 'جهاز المعايرة التلقائية.',
         },
         {
-          en: 'UV-Vis Spectrometer.',
+          en: 'UV-Vis Spectrometer',
           ar: 'جهاز مطياف الأشعة فوق البنفسجية والمرئية.',
         },
         {
-          en: 'pH Meter.',
+          en: 'pH Meter',
           ar: 'جهاز قياس الرقم الهيدروجيني.',
         },
         {
-          en: 'Conductivity Meter.',
+          en: 'Conductivity Meter',
           ar: 'جهاز قياس الموصلية.',
         },
         {
-          en: 'Turbidity Meter.',
+          en: 'Turbidity Meter',
           ar: 'جهاز قياس العكارة.',
         },
         {
-          en: 'Bacteria Counter.',
+          en: 'Bacteria Counter',
           ar: 'جهاز عداد البكتيريا.',
         },
         {
-          en: 'Microscope.',
+          en: 'Microscope',
           ar: 'جهاز المجهر.',
         },
         {
-          en: 'Multi-parameter Meter.',
+          en: 'Multi-parameter Meter',
           ar: 'جهاز قياس متعدد المعاملات.',
         },
         {
-          en: 'Particle Size Counter.',
+          en: 'Particle Size Counter',
           ar: 'جهاز عداد حجم الجسيمات.',
         },
         {
-          en: 'Cellular Float.',
+          en: 'Cellular Float',
           ar: 'جهاز العوامة الخلوية.',
         },
       ],

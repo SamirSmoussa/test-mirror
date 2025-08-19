@@ -185,7 +185,7 @@ export class VerifyLicenseComponent implements OnInit {
         (error) => {
           this.toastr.error(error.error.title, error.error.detail);
 
-          this.router.navigateByUrl('/');
+          this.router.navigateByUrl('/licensed-entities');
         }
       );
   }

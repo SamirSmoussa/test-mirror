@@ -395,6 +395,16 @@ export const routes: Routes = [
         './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component'
       ).then((m) => m.DgaPilotPlantComponent),
   },
+  {
+    path:'wtiira-services',redirectTo:'wtiira/wtiira-services'
+  },
+  {
+    path: 'wtiira/wtiira-services',
+    loadComponent: () =>
+      import(
+        './features/WTIIRA/components/watira-services/watira-services.component'
+      ).then((m) => m.WatiraServicesComponent),
+  },
 
   { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
 
@@ -481,6 +491,18 @@ export const routes: Routes = [
       import(
         './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
       ).then((m) => m.CitizensViolationReportsComponent),
+  },
+  {
+    path: 'license-inquiry',
+    redirectTo: '/services/request-service/license-inquiry',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/license-inquiry',
+    loadComponent: () =>
+      import(
+        './features/licensed/components/license-inquiry/license-inquiry.component'
+      ).then((m) => m.LicenseInquiryComponent),
   },
   {
     path: 'submit-citizens-violation-report2',
