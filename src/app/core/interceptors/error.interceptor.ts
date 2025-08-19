@@ -15,7 +15,6 @@ import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
 
 // This interceptor is used to catch errors from the API and display them to the user.
 export const errorInterceptor: HttpInterceptorFn = (
-
   req: HttpRequest<unknown>,
   next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> => {
@@ -35,8 +34,6 @@ export const errorInterceptor: HttpInterceptorFn = (
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-
-
       console.log('Full error response:', error);
       let title = 'Error';
       let detail = 'Something unexpected went wrong';
@@ -159,7 +156,7 @@ export const errorInterceptor: HttpInterceptorFn = (
           case 400:
             // coop error
             if (error.error?.RequesterIdentityId) {
-              console.log(error.error?.RequesterIdentityId)
+              console.log(error.error?.RequesterIdentityId);
               sweetAlertService.error(
                 en === 'en' ? 'Error' : 'خطأ',
                 error.error?.RequesterIdentityId[0],
@@ -171,11 +168,12 @@ export const errorInterceptor: HttpInterceptorFn = (
             try {
               // Handle rate limiting errors first
               if (error.error.remainingSeconds) {
-                localStorage.setItem('remainingSeconds', error.error.remainingSeconds);
+                localStorage.setItem(
+                  'remainingSeconds',
+                  error.error.remainingSeconds
+                );
                 return throwError(() => error);
               }
-
-
 
               // Handle validation errors (detail format)
               if (error.error.detail) {
@@ -188,7 +186,9 @@ export const errorInterceptor: HttpInterceptorFn = (
                   } catch (jsonError) {
                     // If JSON parsing fails, treat as plain string
                     sweetAlertService.error(
-                      en === 'en' ? (error.error.title || 'Error') : (error.error.title || 'خطأ'),
+                      en === 'en'
+                        ? error.error.title || 'Error'
+                        : error.error.title || 'خطأ',
                       error.error.detail,
                       en === 'en' ? 'OK' : 'موافق'
                     );
@@ -212,11 +212,11 @@ export const errorInterceptor: HttpInterceptorFn = (
 
                   if (errorMessages.length > 0) {
                     const finalMessage = errorMessages.join('\n');
-                    sweetAlertService.error(
-                      en === 'en' ? 'Validation Error' : 'خطأ في التحقق',
+                    dga_toastr.error(
                       finalMessage,
-                      en === 'en' ? 'OK' : 'موافق'
+                      en === 'en' ? 'Error' : 'خطأ'
                     );
+
                     break;
                   }
                 }
@@ -224,42 +224,51 @@ export const errorInterceptor: HttpInterceptorFn = (
 
               // Handle model state errors (errors format)
               if (error.error.errors) {
-                const modelStateErrors = Object.values(error.error.errors).flat() as string[];
+                const modelStateErrors = Object.values(
+                  error.error.errors
+                ).flat() as string[];
                 if (modelStateErrors.length > 0) {
                   const errorMessage = modelStateErrors.join('\n');
-                  sweetAlertService.error(
-                    en === 'en' ? 'Validation Error' : 'خطأ في التحقق',
-                    errorMessage,
-                    en === 'en' ? 'OK' : 'موافق'
-                  );
+                  dga_toastr.error(errorMessage, en === 'en' ? 'Error' : 'خطأ');
+
                   break;
                 }
               }
 
               // Handle specific title and detail errors that should be passed through
-              if (error.error.title && error.error.detail &&
+              if (
+                error.error.title &&
+                error.error.detail &&
                 typeof error.error.detail === 'string' &&
-                !isJsonString(error.error.detail)) {
+                !isJsonString(error.error.detail)
+              ) {
                 return throwError(() => error);
               }
 
               // Default fallback for other 400 errors
-              const title = error.error.title || (en === 'en' ? 'Bad Request' : 'خطأ في الطلب');
-              const detail = error.error.detail || (en === 'en' ? 'A bad request occurred' : 'يبدو أنك قمت بطلب غير صالح');
+              const title =
+                error.error.title ||
+                (en === 'en' ? 'Bad Request' : 'خطأ في الطلب');
+              const detail =
+                error.error.detail ||
+                (en === 'en'
+                  ? 'A bad request occurred'
+                  : 'يبدو أنك قمت بطلب غير صالح');
 
               sweetAlertService.error(
                 en === 'en' ? 'Error' : 'خطأ',
                 typeof detail === 'string' ? detail : JSON.stringify(detail),
                 en === 'en' ? 'OK' : 'موافق'
               );
-
             } catch (parseError) {
               console.error('Error parsing 400 response:', parseError);
 
               // Fallback error handling
               sweetAlertService.error(
                 en === 'en' ? 'Error' : 'خطأ',
-                error.error?.title || error.message || (en === 'en' ? 'An error occurred' : 'حدث خطأ'),
+                error.error?.title ||
+                  error.message ||
+                  (en === 'en' ? 'An error occurred' : 'حدث خطأ'),
                 en === 'en' ? 'OK' : 'موافق'
               );
             }
@@ -270,7 +279,6 @@ export const errorInterceptor: HttpInterceptorFn = (
             //     errorResponse.title,
             //     errorResponse.detail,
             //     en === 'en' ? 'OK' : 'موافق'
-
 
             //   )
 
