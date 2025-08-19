@@ -1,0 +1,53 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [language]="language"
+  [isBodyOverlapped]="true"
+  [headerContent]="headerContent"
+>
+  <!-- overlapped page -->
+  <section>
+    <form
+      [formGroup]="form"
+      (ngSubmit)="inquiryLicense()"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+      [ngClass]="form.invalid && form.touched ? 'items-center' : 'items-end'"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(form.get('organization700Number'))"
+          [label]="
+            language === 'en' ? 'Unified Number 700' : 'الرقم الموحد 700 '
+          "
+          [placeholder]="language == 'language' ? 'Enter Number' : 'ادخل رقم '"
+          [isRequired]="true"
+          [exactLength]="10"
+          [isNumericOnly]="true"
+          [customErrorMsg]="
+            language === 'language'
+              ? 'Please enter a valid 10-digit number starting with 7'
+              : 'يرجى إدخال رقم صحيح مكوّن من 10 أرقام، ويبدأ بـ 7.'
+          "
+          [startsWith]="['7']"
+        >
+        </app-text-input-modern-2>
+      </div>
+      <!-- <button> -->
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
+          [disabled]="form.invalid || isSending"
+          [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "
+        ></app-dga-button>
+      </div>
+      <!-- </button> -->
+    </form>
+  </section>
+</app-dga-page-container>

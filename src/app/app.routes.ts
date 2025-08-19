@@ -493,6 +493,18 @@ export const routes: Routes = [
       ).then((m) => m.CitizensViolationReportsComponent),
   },
   {
+    path: 'license-inquiry',
+    redirectTo: '/services/request-service/license-inquiry',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/license-inquiry',
+    loadComponent: () =>
+      import(
+        './features/licensed/components/license-inquiry/license-inquiry.component'
+      ).then((m) => m.LicenseInquiryComponent),
+  },
+  {
     path: 'submit-citizens-violation-report2',
     redirectTo: '/services/request-service/submit-citizens-violation-report2',
     pathMatch: 'full',
