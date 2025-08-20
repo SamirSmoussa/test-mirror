@@ -1,5 +1,3 @@
-// proxy-server.mjs
-
 import fs from 'fs';
 import path from 'path';
 import cookieParser from "cookie-parser";
@@ -17,12 +15,15 @@ import multer from 'multer';
 import FormData from 'form-data';
 import { Readable } from 'stream';
 
+import { sendSitemapNotification } from './Email/email-service.mjs';
+
 let SitemapCrawler;
 let environment;
 let sitemapBuffer = null;
 let isSitemapGenerating = false;
 let lastGeneratedTime = null;
 let sitemapError = null;
+let isPreviousSitemapPresent= false;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,10 +83,24 @@ async function generateSitemap(hostname) {
     const languages = ['en', 'ar'];
     const crawler = new SitemapCrawler(baseUrl, languages, environment.siteAuth);
 
+        try {
+          await fs.promises.access('sitemap_xml/sitemap.xml.gz')
+          isPreviousSitemapPresent=true;
+        sitemapBuffer = await fs.promises.readFile('sitemap_xml/sitemap.xml.gz');
+        console.log('Loaded existing sitemap from file');
+      } catch (error) {
+        isPreviousSitemapPresent=false;
+        console.log('No existing sitemap found');
+      }
     await crawler.crawl();
     sitemapBuffer = await crawler.generateSitemap();
+        if(sitemapBuffer){
+          await fs.promises.writeFile('sitemap_xml/sitemap.xml.gz', sitemapBuffer);
+        }
     lastGeneratedTime = new Date();
     console.log('Sitemap generated successfully');
+        if (config.nodeEmail) sendSitemapNotification(lastGeneratedTime);
+        else console.log("Email Notification has been disabled");
     if(config.searchIndexing){
       if(searchIndexFlag){
         console.log("Search Indexing already in progress...");
@@ -184,9 +199,12 @@ const run = async () => {
 
   // Sitemap route
   server.get('/sitemap.xml', (req, res) => {
+    if(!isPreviousSitemapPresent){
     if (isSitemapGenerating) {
-      res.status(202).type('text/plain').send('Sitemap is currently being generated. Please check back in a few minutes.');
-    } else if (sitemapError) {
+      res.status(202).type('text/plain').send(`Sitemap is currently being generated. Please check back in a few minutes. ${req.hostname}`);
+    } 
+    }
+    else if (sitemapError) {
       res.status(500).type('text/plain').send(`An error occurred while generating the sitemap: ${sitemapError}. Please try again later.`);
     } else if (!sitemapBuffer) {
       res.status(404).type('text/plain').send('Sitemap not found. It might still be in progress, or there was an issue during generation.');
