@@ -96,6 +96,7 @@ async function generateSitemap(hostname) {
     sitemapBuffer = await crawler.generateSitemap();
         if(sitemapBuffer){
           await fs.promises.writeFile('sitemap_xml/sitemap.xml.gz', sitemapBuffer);
+          isPreviousSitemapPresent=true;
         }
     lastGeneratedTime = new Date();
     console.log('Sitemap generated successfully');
