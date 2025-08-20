@@ -38,27 +38,27 @@
           <div
             class="intro-wrapper flex flex-col items-center text-center justify-center animate-intro-opacity-scale transition-all duration-300">
 
-            <ng-container *ngIf="!introMovedUp">
-              <p class="text-lg sm:text-xl md:text-2xl font-medium text-white animate-fade-in"
-                style="animation-delay: 0.2s;">
-                {{ en === 'en' ? 'Welcome, I am ' : 'مرحباً بك، أنا ' }}
-                <span class="text-blue-500 font-bold">
-                  {{ en === 'en' ? 'Nahla' : 'نهلة' }}
-                </span>
-              </p>
-              <p class="text-base sm:text-lg md:text-xl text-[#CCCCCC] mt-2 animate-fade-in"
-                style="animation-delay: 0.4s;">
-                {{ en === 'en' ? 'Your smart assistant for reporting water incidents' : 'مساعدتك الذكية في الإبلاغ عن
-                حوادث المياه' }}
-              </p>
-            </ng-container>
+            <div class="intro-wrapper">
+              <div class="intro-container" [ngClass]="{'fade-out': introMovedUp, 'fade-in': !introMovedUp}">
+                <p class="text-lg sm:text-xl md:text-2xl font-medium text-white">
+                  {{ en === 'en' ? 'Welcome, I am ' : 'مرحباً بك، أنا ' }}
+                  <span class="text-blue-500 font-bold">
+                    {{ en === 'en' ? 'Nahla' : 'نهلة' }}
+                  </span>
+                </p>
+                <p class="text-base sm:text-lg md:text-xl text-[#CCCCCC] mt-2">
+                  {{ en === 'en' ? 'Your smart assistant for reporting water incidents' : 'مساعدتك الذكية في الإبلاغ عن
+                  حوادث المياه' }}
+                </p>
+              </div>
 
-            <ng-container *ngIf="introMovedUp">
-              <p class="text-sm sm:text-base md:text-lg text-white my-4 transition-opacity duration-300">
-                {{ en === 'en' ? 'Please select the type of report you want to submit' : 'قم بتحديد نوع البلاغ الذي
-                ستقدمه' }}
-              </p>
-            </ng-container>
+              <div class="selection-container" [ngClass]="{'opacity-100': introMovedUp, 'opacity-0': !introMovedUp}">
+                <p class="text-sm sm:text-base md:text-lg text-white my-4 transition-all duration-300">
+                  {{ en === 'en' ? 'Please select the type of report you want to submit' : 'قم بتحديد نوع البلاغ الذي
+                  ستقدمه' }}
+                </p>
+              </div>
+            </div>
 
             <!-- Optimized blur effect -->
 
