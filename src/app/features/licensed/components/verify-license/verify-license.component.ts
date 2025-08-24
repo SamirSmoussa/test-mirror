@@ -1,17 +1,17 @@
-import { CommonModule } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
-import { Component, OnInit } from "@angular/core";
-import { RouterModule, ActivatedRoute } from "@angular/router";
-import { Router } from "@angular/router";
-import { environment } from "../../../../../environments/environment";
-import { DgaToasterService } from "../../../../_shared/_dga-toaster/services/dga-toaster.service";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { CityByCodePipe } from "../../../../_shared/pipes/CityByCode";
-import { RegionByCodePipe } from "../../../../_shared/pipes/region-by-code.pipe";
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
+import { environment } from '../../../../../environments/environment';
+import { DgaToasterService } from '../../../../_shared/_dga-toaster/services/dga-toaster.service';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { CityByCodePipe } from '../../../../_shared/pipes/CityByCode';
+import { RegionByCodePipe } from '../../../../_shared/pipes/region-by-code.pipe';
 
 enum DocumentCategory {
   License,
@@ -31,8 +31,7 @@ enum DocumentCategory {
     DgaPageContainerComponent,
     CityByCodePipe,
     RegionByCodePipe,
-    DgaLoaderComponent
-
+    DgaLoaderComponent,
   ],
 })
 export class VerifyLicenseComponent implements OnInit {
@@ -68,33 +67,33 @@ export class VerifyLicenseComponent implements OnInit {
     private router: Router,
     private toastr: DgaToasterService,
     private metaService: MetaTagsService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.commercialRegisterNumber = this.route.snapshot.paramMap.get('id')!;
     this.fetchCompanyDetailsByLicense();
-
   }
 
   showLogo = false;
 
   viewPdf(category: DocumentCategory, id: string): void {
     let url = '';
+    let queryParams = 'isView=true&isLicensed=true&forPublicView=true';
     switch (category) {
       case DocumentCategory.License:
         url = `${this.baseUrl}license/generate-public/${id}/true`;
         break;
       case DocumentCategory.ProductionPlant:
-        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}/true/true`;
+        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.Network:
-        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}/true/true`;
+        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.TreatmentPlant:
-        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}/true/true`;
+        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.Storage:
-        url = `${this.baseUrl}StorageUnit/generate-assets/${id}/true/true`;
+        url = `${this.baseUrl}StorageUnit/generate-assets/${id}?${queryParams}`;
         break;
     }
     this.showLogo = true;
@@ -121,21 +120,22 @@ export class VerifyLicenseComponent implements OnInit {
   downloadPdf(category: DocumentCategory, id: string): void {
     this.showLogo = true;
     let url = '';
+    let queryParams = 'isView=false&isLicensed=true&forPublicView=true';
     switch (category) {
       case DocumentCategory.License:
-        url = `${this.baseUrl}license/generate-public/${id}/false`;
+        url = `${this.baseUrl}license/generate-public/${id}/true`;
         break;
       case DocumentCategory.ProductionPlant:
-        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}/false/true`;
+        url = `${this.baseUrl}ProductionPlant/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.Network:
-        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}/false/true`;
+        url = `${this.baseUrl}DistributionNetwork/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.TreatmentPlant:
-        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}/false/true`;
+        url = `${this.baseUrl}TreatmentPlant/generate-assets/${id}?${queryParams}`;
         break;
       case DocumentCategory.Storage:
-        url = `${this.baseUrl}StorageUnit/generate-assets/${id}/false/true`;
+        url = `${this.baseUrl}StorageUnit/generate-assets/${id}?${queryParams}`;
         break;
     }
     this.http
@@ -172,7 +172,7 @@ export class VerifyLicenseComponent implements OnInit {
           this.pageName = {
             ar: data.companyName,
             en: data.companyNameEnglish,
-          }
+          };
           this.metaService.setMetaTags(
             this.pageName,
             this.description,

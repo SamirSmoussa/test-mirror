@@ -128,6 +128,30 @@ export function app(lang: string): express.Express {
   //   })
   // );
 
+ 
+const searchIndexDir = join(process.cwd(), 'search_index');
+const searchIndexFilePath = join(searchIndexDir, `search_index_${lang}.json`);
+
+if (fs.existsSync(searchIndexFilePath)) {
+  try {
+    const searchIndexData = fs.readFileSync(searchIndexFilePath, 'utf8');
+    const loadedSearchIndex = JSON.parse(searchIndexData) as SearchIndex;
+    
+    // Merge loaded data into searchIndex
+    Object.assign(searchIndex, loadedSearchIndex);
+    
+    console.log(`Search index loaded from: ${searchIndexFilePath}`);
+    console.log(`Loaded ${Object.keys(loadedSearchIndex).length} entries from file`);
+  } catch (error) {
+    console.error(`Error loading search index from file:`, error);
+    // Continue with empty searchIndex if loading fails
+  }
+} else {
+  console.log(`No existing search index found at: ${searchIndexFilePath}`);
+}
+
+
+
   async function generateSearchIndex() {
     searchFlag = true;
     // const contentDir = path.join(process.cwd(), 'extracted_content');
@@ -294,6 +318,19 @@ export function app(lang: string): express.Express {
       searchFlag = false;
     }
     console.log(`Search index generated for ${lang} version`);
+
+      const searchIndexDir = join(process.cwd(), 'search_index');
+      if (!fs.existsSync(searchIndexDir)) {
+        fs.mkdirSync(searchIndexDir, { recursive: true });
+      } 
+      
+      const searchIndexFilePath = join(searchIndexDir, `search_index_${lang}.json`);
+      try {
+        fs.writeFileSync(searchIndexFilePath, JSON.stringify(searchIndex, null, 2));
+        console.log(`Search index saved to: ${searchIndexFilePath}`);
+      } catch (error) {
+        console.error(`Error saving search index to file:`, error);
+      }
     searchFlag = false;
   }
 
