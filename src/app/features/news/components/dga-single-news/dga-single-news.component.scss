@@ -1,0 +1,13 @@
+.dga-text-title-desc ::ng-deep a {
+  color: #1b8354 !important; /* لون الخط الأخضر في الحالة العادية */
+  text-decoration: none; /* إزالة التسطير الافتراضي للروابط */
+}
+
+.dga-text-title-desc ::ng-deep a:hover {
+  color: #54c08a !important; /* لون أخضر فاتح عند تمرير المؤشر */
+  text-decoration: underline; /* إضافة التسطير عند التمرير */
+}
+
+.dga-text-title-desc ::ng-deep a:active {
+  color: #88d8ad !important; /* لون أخضر فاتح عند الضغط على الرابط */
+}
