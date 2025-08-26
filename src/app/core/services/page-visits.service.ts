@@ -34,10 +34,19 @@ export class PageVisitsService {
   currentPageStats$ = this.currentPageStats.asObservable();
 
   constructor() {
+    const excludedRoutes = ['/404'];
+
     // Subscribe to router events to track page changes
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.trackPageVisit();
+        // Check if current route should be excluded
+        const shouldExclude = excludedRoutes.some(route => 
+          event.url.startsWith(route)
+        );
+        
+        if (!shouldExclude) {
+          this.trackPageVisit();
+        }
       }
     });
   }
