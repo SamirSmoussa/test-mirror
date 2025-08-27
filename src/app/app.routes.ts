@@ -4,6 +4,7 @@ import { SkipPrerenderGuard } from './core/guards/skip-prerender.guard';
 import { DgaCoopTrainingComponent } from './features/coop-training/components/dga-coop-training/dga-coop-training.component';
 import { DgaCoopTrainingFormComponent } from './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component';
 import { environment } from '../environments/environment';
+import { EventsCalendarComponent } from './features/events-calendar/components/events-calendar/events-calendar.component';
 
 export const routes: Routes = [
   // Home - Keep eager loaded if critical
@@ -396,7 +397,8 @@ export const routes: Routes = [
       ).then((m) => m.DgaPilotPlantComponent),
   },
   {
-    path:'wtiira-services',redirectTo:'wtiira/wtiira-services'
+    path: 'wtiira-services',
+    redirectTo: 'wtiira/wtiira-services',
   },
   {
     path: 'wtiira/wtiira-services',
@@ -548,7 +550,6 @@ export const routes: Routes = [
     path: 'escalate-complaints-request',
     redirectTo: '/services/escalate-complaints-request',
     pathMatch: 'full',
-
   },
   {
     path: 'request-visit',
@@ -561,7 +562,6 @@ export const routes: Routes = [
     path: 'request-open-data',
     redirectTo: 'open-data-request',
     pathMatch: 'full',
-
   },
 
   // الاستعلام عن معاملة
@@ -591,7 +591,6 @@ export const routes: Routes = [
     path: 'request-saudi-water-quality-index',
     redirectTo: '/services/request-service/request-saudi-water-quality-index',
     pathMatch: 'full',
-
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index',
@@ -643,8 +642,15 @@ export const routes: Routes = [
   // --------------------------------------------------------------------------------------------------------------
 
   // events routes
-  // { path: 'event/:id', component: DgaEventPageComponent },
-  // { path: 'event/:community/registration', component: DgaEventFormComponent },
+  {
+    path: 'events',
+    loadComponent: () =>
+      import(
+        './features/events-calendar/components/events-calendar/events-calendar.component'
+      ).then((m) => m.EventsCalendarComponent),
+  },
+  //  { path: 'event/:id', component: DgaEventPageComponent },
+  //  { path: 'event/:community/registration', component: DgaEventFormComponent },
 
   // co-op transaction
   // {
@@ -679,7 +685,6 @@ export const routes: Routes = [
     path: 'request-non-networked-water-license',
     redirectTo: 'services/request-non-networked-water-license',
     pathMatch: 'full',
-
   },
   {
     path: 'request-service/request-non-networked-water-license',
@@ -692,7 +697,6 @@ export const routes: Routes = [
     path: 'request-non-potable-water-license',
     redirectTo: 'services/request-non-potable-water-license',
     pathMatch: 'full',
-
   },
   {
     path: 'request-service/request-non-potable-water-license',
@@ -757,7 +761,7 @@ export const routes: Routes = [
       ).then((m) => m.CommunityParticipationComponent),
   },
   {
-    path: "public-visuals",
+    path: 'public-visuals',
     loadComponent: () =>
       import(
         './features/public-visual/components/public-visuals/public-visuals.component'
@@ -765,7 +769,7 @@ export const routes: Routes = [
   },
 
   {
-    path: "public-visuals/:surveySlug",
+    path: 'public-visuals/:surveySlug',
     loadComponent: () =>
       import(
         './features/public-visual/components/public-visuals-details/public-visuals-details.component'
@@ -774,8 +778,9 @@ export const routes: Routes = [
   {
     path: 'public-visuals/:surveySlug/complete-survey',
     loadComponent: () =>
-      import('./features/public-visual/components/survey-form/survey-form.component')
-        .then((m) => m.SurveyFormComponent),
+      import(
+        './features/public-visual/components/survey-form/survey-form.component'
+      ).then((m) => m.SurveyFormComponent),
   },
 
   {
@@ -785,17 +790,19 @@ export const routes: Routes = [
         './features/static-pages/components/water-academy/water-academy.component'
       ).then((m) => m.WaterAcademyComponent),
   },
-  environment.staging ? {
-    path: 'consumption-tariff',
-    loadComponent: () =>
-      import(
-        './features/static-pages/components/consumption-tariff/consumption-tariff.component'
-      ).then((m) => m.ConsumptionTariffComponent),
-  } : {
-    path: 'consumption-tariff',
-    redirectTo: '/404',
-    pathMatch: 'full',
-  },
+  environment.staging
+    ? {
+        path: 'consumption-tariff',
+        loadComponent: () =>
+          import(
+            './features/static-pages/components/consumption-tariff/consumption-tariff.component'
+          ).then((m) => m.ConsumptionTariffComponent),
+      }
+    : {
+        path: 'consumption-tariff',
+        redirectTo: '/404',
+        pathMatch: 'full',
+      },
 
   {
     path: 'digital-accessibility-policy',
