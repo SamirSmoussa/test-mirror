@@ -649,6 +649,14 @@ export const routes: Routes = [
         './features/events-calendar/components/events-calendar/events-calendar.component'
       ).then((m) => m.EventsCalendarComponent),
   },
+
+  {
+    path: 'events/:id',
+    loadComponent: () =>
+      import(
+        './features/events-calendar/components/events-calendar-details/events-calendar-details.component'
+      ).then((m) => m.EventsCalendarDetailsComponent),
+  },
   //  { path: 'event/:id', component: DgaEventPageComponent },
   //  { path: 'event/:community/registration', component: DgaEventFormComponent },
 

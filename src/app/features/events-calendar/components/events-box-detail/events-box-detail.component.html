@@ -1,0 +1,103 @@
+<div class="p-6">
+  <div class="mb-6">
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/hourglass.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language == "ar" ? "حالة الحدث" : "Event Status" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ eventData.eventStatus}}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/account-setting-02.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Event Type" : "نوع الحدث" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? eventData.eventType.en : eventData.eventType.ar }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/location-01.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Event Location" : "موقع الحدث" }}
+        </p>
+
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{ language === "en" ? eventData.address.en : eventData.address.ar }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/date.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Event Date" : "تاريخ الحدث" }}
+        </p>
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{eventData.dateGregorian.startDate }} - {{ eventData.dateGregorian.endDate }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/clock-01.svg" alt="user icon" />
+      <div>
+        <p class="font-normal mb-1">
+          {{ language === "en" ? "Event Time" : "الوقت" }}
+        </p>
+        <p class="text-[--dga-black-text-color] font-bold">
+          {{eventData.startTime }} - {{ eventData.endTime }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="mt-6">
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../../../../assets/images/events-calendar/elements (5).svg" alt="user icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Official website" : "رابط الراعي الرسمي" }}
+        </p>
+
+        <a href="mailto:CMP@SWA.GOV.SA" class="link-DGA font-normal mt-1 hover:underline block">
+          CMPSWA.GOV.SA
+        </a>
+      </div>
+    </div>
+
+
+    <div class="flex gap-2 items-start mb-6">
+      <img src="../../assets/images/dga-icons/mail.svg" alt="email icon" />
+
+      <div>
+        <p class="text-[var(--dga-black-text-color)] font-bold">
+          {{ language === "en" ? "Technical Support" : "الدعم الفني" }}
+        </p>
+
+        <a href="mailto:CMP@SWA.GOV.SA" class="link-DGA font-normal mt-1 hover:underline block">
+          CMPSWA.GOV.SA
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>

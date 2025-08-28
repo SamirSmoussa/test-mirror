@@ -1,9 +1,13 @@
 import { Injectable, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EventsCalendarService {
+  en = $localize`:@@en:en`;
+
   mockEvents = [
     {
       id: 1,
@@ -11,7 +15,7 @@ export class EventsCalendarService {
         ar: 'مؤتمر التقنية الحديثة',
         en: 'Modern Technology Conference',
       },
-      img: 'https://example.com/images/tech-conference.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'مركز الرياض للمؤتمرات، الرياض',
         en: 'Riyadh Convention Center, Riyadh',
@@ -48,7 +52,7 @@ export class EventsCalendarService {
         ar: 'مهرجان الطعام العالمي',
         en: 'World Food Festival',
       },
-      img: 'https://example.com/images/food-festival.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'الواجهة البحرية، جدة',
         en: 'Waterfront, Jeddah',
@@ -85,7 +89,7 @@ export class EventsCalendarService {
         ar: 'ورشة عمل في التصميم',
         en: 'Design Workshop',
       },
-      img: 'https://example.com/images/design-workshop.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'جامعة الملك سعود، الرياض',
         en: 'King Saud University, Riyadh',
@@ -122,7 +126,7 @@ export class EventsCalendarService {
         ar: 'معرض الفن التشكيلي',
         en: 'Fine Arts Exhibition',
       },
-      img: 'https://example.com/images/art-exhibition.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'مركز الملك فهد الثقافي، الرياض',
         en: 'King Fahd Cultural Center, Riyadh',
@@ -159,7 +163,7 @@ export class EventsCalendarService {
         ar: 'سباق الجري الخيري',
         en: 'Charity Run',
       },
-      img: 'https://example.com/images/charity-run.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'طريق الكورنيش، الخبر',
         en: 'Corniche Road, Khobar',
@@ -196,7 +200,7 @@ export class EventsCalendarService {
         ar: 'مؤتمر الأمن السيبراني',
         en: 'Cybersecurity Conference',
       },
-      img: 'https://example.com/images/cyber-conference.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'فندق الفيصلية، الرياض',
         en: 'Al Faisaliah Hotel, Riyadh',
@@ -233,7 +237,7 @@ export class EventsCalendarService {
         ar: 'مهرجان التراث السعودي',
         en: 'Saudi Heritage Festival',
       },
-      img: 'https://example.com/images/heritage-festival.jpg',
+      img: 'https://www.swa.gov.sa/en/assets/images/reports/sustainability-report-2024_3.webp',
       address: {
         ar: 'قرية الجنادرية، الرياض',
         en: 'Janadriyah Village, Riyadh',
@@ -270,7 +274,7 @@ export class EventsCalendarService {
         ar: 'ورشة عمل في الذكاء الاصطناعي',
         en: 'AI Workshop',
       },
-      img: 'https://example.com/images/ai-workshop.jpg',
+      img: null,
       address: {
         ar: 'مدينة الملك عبدالله للعلوم والتقنية، الرياض',
         en: 'King Abdullah City for Science and Technology, Riyadh',
@@ -307,7 +311,7 @@ export class EventsCalendarService {
         ar: 'حفل موسيقي',
         en: 'Music Concert',
       },
-      img: 'https://example.com/images/concert.jpg',
+      img: null,
       address: {
         ar: 'مسرح أبو بكر سالم، الرياض',
         en: 'Abu Bakr Salem Theatre, Riyadh',
@@ -344,7 +348,7 @@ export class EventsCalendarService {
         ar: 'مؤتمر الاقتصاد الرقمي',
         en: 'Digital Economy Conference',
       },
-      img: 'https://example.com/images/digital-economy.jpg',
+      img: null,
       address: {
         ar: 'مركز الرياض للمؤتمرات والمعارض',
         en: 'Riyadh International Convention & Exhibition Center',
@@ -379,5 +383,131 @@ export class EventsCalendarService {
 
   events = signal<any>(this.mockEvents);
 
+  allEvents$ = toObservable(this.events);
+
   constructor() {}
+
+  getAllEvents() {
+    return this.allEvents$;
+  }
+
+  getEventById(id: string): Observable<any> {
+    return this.allEvents$.pipe(
+      map((events) => events.find((event: any) => event.id === Number(id)))
+    );
+  }
+
+  /** Google Calendar URL */
+  toGoogleCalendarUrl(ev: any): string {
+    const lang = this.en === 'ar' ? 'ar' : 'en';
+    const title = encodeURIComponent(ev?.title?.[lang] || ev?.title?.en || '');
+    const details = encodeURIComponent(
+      ev?.description?.[lang] || ev?.description?.en || ''
+    );
+    const location = encodeURIComponent(
+      ev?.address?.[lang] || ev?.address?.en || ''
+    );
+    const tz = 'Asia/Riyadh';
+
+    // نبني التاريخ "فلوّتنج" بدون Z ونخلي Google يفسّره حسب ctz
+    const start = this.toFloatingDate(ev.dateGregorian.startDate, ev.startTime); // YYYYMMDDTHHmmss
+    const end = this.toFloatingDate(ev.dateGregorian.endDate, ev.endTime);
+
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${location}&ctz=${tz}`;
+  }
+
+  /** إنشاء وتحميل ملف ICS (Outlook/Apple/…)
+   *  Outlook يدعم .ics بشكل ممتاز
+   */
+  downloadIcs(ev: any) {
+    const ics = this.buildIcs(ev);
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `event-${ev?.id || 'calendar'}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /** يبني محتوى ملف ICS */
+  private buildIcs(ev: any): string {
+    const lang = this.en === 'ar' ? 'ar' : 'en';
+
+    const title = this.escapeICS(ev?.title?.[lang] || ev?.title?.en || '');
+    const description = this.escapeICS(
+      ev?.description?.[lang] || ev?.description?.en || ''
+    );
+    const location = this.escapeICS(
+      ev?.address?.[lang] || ev?.address?.en || ''
+    );
+
+    // نحول أوقات الرياض (+03:00) إلى UTC بصيغة ICS
+    const dtStartUTC = this.toICSUTC(ev.dateGregorian.startDate, ev.startTime);
+    const dtEndUTC = this.toICSUTC(ev.dateGregorian.endDate, ev.endTime);
+
+    const dtStampUTC = this.formatICSUTC(new Date());
+    const uid = `ev-${
+      ev?.id || Math.random().toString(36).slice(2)
+    }@your-domain`;
+
+    return [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//YourOrg//Events Calendar//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${dtStampUTC}`,
+      `DTSTART:${dtStartUTC}`,
+      `DTEND:${dtEndUTC}`,
+      `SUMMARY:${title}`,
+      `DESCRIPTION:${description}`,
+      `LOCATION:${location}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+  }
+
+  /** YYYYMMDDTHHmmss (بدون Z) لاستخدامها مع Google + ctz */
+  private toFloatingDate(dateISO: string, timeHHmm?: string): string {
+    const d = (dateISO || '').replace(/-/g, '');
+    const t = (timeHHmm || '00:00').replace(':', '') + '00';
+    return `${d}T${t}`;
+  }
+
+  /** حوّل توقيت الرياض إلى UTC بصيغة ICS: YYYYMMDDTHHmmssZ */
+  private toICSUTC(dateISO: string, timeHHmm?: string): string {
+    // الرياض UTC+03:00 بدون DST
+    const iso = `${dateISO}T${timeHHmm || '00:00'}:00+03:00`;
+    const d = new Date(iso);
+    return this.formatICSUTC(d);
+  }
+
+  /** صيغة ICS UTC */
+  private formatICSUTC(d: Date): string {
+    const yyyy = d.getUTCFullYear();
+    const mm = this.pad(d.getUTCMonth() + 1);
+    const dd = this.pad(d.getUTCDate());
+    const hh = this.pad(d.getUTCHours());
+    const mi = this.pad(d.getUTCMinutes());
+    const ss = this.pad(d.getUTCSeconds());
+    return `${yyyy}${mm}${dd}T${hh}${mi}${ss}Z`;
+  }
+
+  private pad(n: number): string {
+    return n < 10 ? `0${n}` : `${n}`;
+  }
+
+  /** هروب محارف ICS الخاصة */
+  private escapeICS(text: string): string {
+    return (text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
 }

@@ -1,0 +1,71 @@
+<div *ngIf="showLogo">
+  <app-dga-loader> </app-dga-loader>
+</div>
+
+<main>
+  <div class="bg-[var(--dga-green-light-bg-color)] h-[500px] md:h-[300px] absolute top-0 w-full">
+  </div>
+  <div class="dga-container relative pt-8 pb-8 md:pb-10">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+      <div *ngIf="showLogo" class="w-full xl:col-span-8">
+        <app-skeleton [row]="[1]"></app-skeleton>
+      </div>
+
+      <div *ngIf="!showLogo" class="w-full xl:col-span-8">
+        <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
+          [noLink]="'text-[#9DA4AE]'" [language]="en" [pageName]="pageName">
+        </app-dga-breadcrumb>
+        <div class="flex justify-between flex-wrap items-center">
+          <h1 class="dga-text-30  my-6 ">
+            {{en === 'en' ? pageName.en : pageName.ar}}
+
+          </h1>
+
+          <a [href]="toGoogleCalendarUrl(eventData)" target="_blank" rel="noopener" aria-label="Add to Google Calendar">
+            <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
+              [color]="
+                  'bg-[var(--dga-primary-btn-color)] text-nowrap   hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+              [img]="'../../../../assets/images/events-calendar/export-white.svg'">
+            </app-dga-button>
+          </a>
+
+        </div>
+
+        <div class="w-full my-4">
+          <img class="rounded-2xl w-full h-[250px] sm:h-[250px] lg:h-[400px] object-cover"
+            [src]="eventData.img != null ? eventData.img : '../../../../assets/images/events-calendar/default-img.png' "
+            [alt]="eventData.title.en">
+        </div>
+
+        <section class="my-4">
+          <div class="">
+            <!-- Header Row -->
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{ en == "en" ? "About the Event" : "عن الحدث" }}
+            </h2>
+
+            <!-- Description -->
+            <p class="w-full mt-6 md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+              {{
+              en == "en"
+              ? eventData.description.en
+              : eventData.description.ar
+              }}
+            </p>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- left Column: Information Section -->
+      <div class="xl:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg">
+
+        <app-events-box-detail [eventData]="eventData"></app-events-box-detail>
+
+      </div>
+
+
+    </div>
+  </div>
+</main>

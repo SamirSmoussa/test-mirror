@@ -294,7 +294,7 @@ export const menuItems: MenuItem[] = [
             external: true,
           },
           {
-            title: 'رزنامة الفعاليات',
+            title: 'روزنامة الفعاليات',
             titleEn: 'Events Calendar',
             url: '/events',
           },

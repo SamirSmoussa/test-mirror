@@ -16,10 +16,10 @@ import {
 import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
-import { DgaEventsCalendarCardComponent } from '../../../../_shared/dga-components/dga-events-calendar-card/dga-events-calendar-card.component';
 import { EventsCalendarService } from '../../services/events-calendar.service';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { DgaEventsCalendarCardComponent } from '../dga-events-calendar-card/dga-events-calendar-card.component';
 
 @Component({
   selector: 'app-events-calendar',
@@ -147,25 +147,20 @@ export class EventsCalendarComponent {
 
   private loadEvents(): void {
     this.isLoading = true;
-
-    // إذا كنت تريد محاكاة شبكة بطيئة اترك setTimeout
-    setTimeout(() => {
-      const data = this.eventService.events() || [];
-
-      // حدّث المصدر والنتائج
-      this.allEvents = data;
-      this.events = [...this.allEvents];
-
-      // ابنِ خيارات الفلاتر على كامل البيانات الأصلية
-      this.initFilter(this.allEvents);
-
-      // ابدأ الصفحة من 1 وأعد الحساب
-      this.paginationConfig.currentPage = 1;
-      this.updatePaginationConfig();
-      this.updateDisplayedCards();
-
-      this.isLoading = false;
-    }, 5000); // 500ms كافية لعرض الـ spinner بدون انتظار طويل؛ غيّرها كما تريد
+    this.eventService.allEvents$.subscribe({
+      next: (events) => {
+        this.allEvents = events;
+        this.events = [...this.allEvents];
+        this.initFilter(this.allEvents);
+        this.paginationConfig.currentPage = 1;
+        this.updatePaginationConfig();
+        this.updateDisplayedCards();
+        this.isLoading = false;
+      },
+      error: () => {
+        this.isLoading = false;
+      },
+    });
   }
 
   /** دالة موحدة تطبق البحث + الفلاتر ثم تعيد ضبط الترقيم */
@@ -211,7 +206,6 @@ export class EventsCalendarComponent {
     this.updateDisplayedCards();
   }
 
-  /** بناء خيارات الفلاتر (status/type/location) مع دعم اللغة وإزالة التكرار */
   initFilter(source: any[] = this.allEvents) {
     const lang = this.language === 'ar' ? 'ar' : 'en';
     const uniq = <T>(arr: (T | null | undefined)[]) =>
@@ -260,12 +254,10 @@ export class EventsCalendarComponent {
     }));
   }
 
-  /** trackBy للأداء */
   trackByFn(index: number, item: any) {
     return item?.id ?? index;
   }
 
-  /** إعادة حساب إعدادات الترقيم */
   private updatePaginationConfig(): void {
     const totalPages = Math.ceil(this.events.length / this.itemsPerPage) || 0;
 
@@ -288,14 +280,12 @@ export class EventsCalendarComponent {
     };
   }
 
-  /** قصّ النتائج لبطاقات الصفحة الحالية */
   updateDisplayedCards(): void {
     const start = (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
     const end = start + this.itemsPerPage;
     this.paginatedCards = this.events.slice(start, end);
   }
 
-  /** استقبال أحداث الترقيم من UnifiedPaginationComponent */
   onPageChange(event: PaginationEvent): void {
     switch (event.action) {
       case 'next':
@@ -310,7 +300,6 @@ export class EventsCalendarComponent {
     }
   }
 
-  /** التالي */
   private handleNextPage(): void {
     if (this.paginationConfig.hasNext) {
       this.paginationConfig.currentPage++;
@@ -319,7 +308,6 @@ export class EventsCalendarComponent {
     }
   }
 
-  /** السابق */
   private handlePreviousPage(): void {
     if (this.paginationConfig.hasPrevious) {
       this.paginationConfig.currentPage--;
@@ -328,7 +316,6 @@ export class EventsCalendarComponent {
     }
   }
 
-  /** الذهاب لصفحة محددة */
   private handleGoToPage(page: number): void {
     if (
       page !== this.paginationConfig.currentPage &&
