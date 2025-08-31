@@ -21,7 +21,8 @@
 
           </h1>
 
-          <a [href]="toGoogleCalendarUrl(eventData)" target="_blank" rel="noopener" aria-label="Add to Google Calendar">
+          <a *ngIf="eventData" [href]="toGoogleCalendarUrl(eventData)" target="_blank" rel="noopener"
+            aria-label="Add to Google Calendar">
             <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
               [color]="
                   'bg-[var(--dga-primary-btn-color)] text-nowrap   hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
@@ -31,10 +32,10 @@
 
         </div>
 
-        <div class="w-full my-4">
+        <div *ngIf="eventData" class="w-full my-4">
           <img class="rounded-2xl w-full h-[250px] sm:h-[250px] lg:h-[400px] object-cover"
-            [src]="eventData.img != null ? eventData.img : '../../../../assets/images/events-calendar/default-img.png' "
-            [alt]="eventData.title.en">
+            [src]="getImageUrl(eventData)" [alt]="en === 'ar' ? eventData.titleAr : eventData.titleEn" loading="lazy"
+            [alt]="en == 'ar' ? eventData.titleAr : eventData.titleEn" loading="lazy" (error)="onImageError($event)">
         </div>
 
         <section class="my-4">
@@ -46,20 +47,17 @@
             </h2>
 
             <!-- Description -->
-            <p class="w-full mt-6 md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
-              {{
-              en == "en"
-              ? eventData.description.en
-              : eventData.description.ar
-              }}
-            </p>
+
+            <div class="w-full mt-6  dga-text-title-desc text-[var(--dga-black-text-color)]"
+              [innerHTML]="en == 'en' ? eventData?.descriptionEn : eventData?.descriptionAr">
+            </div>
           </div>
         </section>
       </div>
 
 
       <!-- left Column: Information Section -->
-      <div class="xl:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg">
+      <div *ngIf="eventData" class="xl:col-span-4 h-fit bg-white p-4 border-2 border-gray-200 rounded-lg">
 
         <app-events-box-detail [eventData]="eventData"></app-events-box-detail>
 

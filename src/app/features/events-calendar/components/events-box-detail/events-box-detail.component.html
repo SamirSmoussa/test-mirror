@@ -8,9 +8,10 @@
         </p>
 
         <p class="text-[--dga-black-text-color] font-bold">
-          {{ eventData.eventStatus}}
+          {{ mapStatus(eventData?.eventLiveStatus) }}
         </p>
       </div>
+
     </div>
 
     <div class="flex gap-2 items-start mb-6">
@@ -21,7 +22,7 @@
         </p>
 
         <p class="text-[--dga-black-text-color] font-bold">
-          {{ language === "en" ? eventData.eventType.en : eventData.eventType.ar }}
+          {{ language === "en" ? eventData?.typeEn : eventData?.typeAr }}
         </p>
       </div>
     </div>
@@ -34,7 +35,7 @@
         </p>
 
         <p class="text-[--dga-black-text-color] font-bold">
-          {{ language === "en" ? eventData.address.en : eventData.address.ar }}
+          {{ language === "en" ? eventData?.locationEn || 'No data' : eventData?.locationAr || 'لا توجد بيانات' }}
         </p>
       </div>
     </div>
@@ -46,9 +47,11 @@
           {{ language === "en" ? "Event Date" : "تاريخ الحدث" }}
         </p>
         <p class="text-[--dga-black-text-color] font-bold">
-          {{eventData.dateGregorian.startDate }} - {{ eventData.dateGregorian.endDate }}
+          {{ eventData?.startDate | date:'yyyy-MM-dd' }} -
+          {{ eventData?.endDate | date:'yyyy-MM-dd' }}
         </p>
       </div>
+
     </div>
 
     <div class="flex gap-2 items-start mb-6">
@@ -58,8 +61,10 @@
           {{ language === "en" ? "Event Time" : "الوقت" }}
         </p>
         <p class="text-[--dga-black-text-color] font-bold">
-          {{eventData.startTime }} - {{ eventData.endTime }}
+          {{ eventData?.startDate | date:'HH:mm' }} -
+          {{ eventData?.endDate | date:'HH:mm' }}
         </p>
+
       </div>
     </div>
   </div>
@@ -68,7 +73,7 @@
 
   <div class="mt-6">
 
-    <div class="flex gap-2 items-start mb-6">
+    <div *ngIf="eventData?.externalLink" class="flex gap-2 items-start mb-6">
       <img src="../../../../../assets/images/events-calendar/elements (5).svg" alt="user icon" />
 
       <div>
@@ -76,8 +81,8 @@
           {{ language === "en" ? "Official website" : "رابط الراعي الرسمي" }}
         </p>
 
-        <a href="mailto:CMP@SWA.GOV.SA" class="link-DGA font-normal mt-1 hover:underline block">
-          CMPSWA.GOV.SA
+        <a [href]="eventData?.externalLink" target="_blank" class="link-DGA font-normal mt-1 hover:underline block">
+          {{language == "en" ? 'Click to go to the official website' : 'اضغط للانتقال للرابط الخارجي'}}
         </a>
       </div>
     </div>

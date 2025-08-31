@@ -1,35 +1,51 @@
-import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { EventsCalendarService } from '../../services/events-calendar.service';
+import { EventDto } from '../../model/event-calendar.model';
 
 @Component({
   selector: 'app-dga-events-calendar-card',
   standalone: true,
-  imports: [DgaButtonComponent, CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, DgaButtonComponent],
   templateUrl: './dga-events-calendar-card.component.html',
-  styleUrl: './dga-events-calendar-card.component.scss',
+  styleUrls: ['./dga-events-calendar-card.component.scss'],
 })
 export class DgaEventsCalendarCardComponent {
-  @Input() title: string = 'lorem ipsum';
-  @Input() date: string = new Date().toString();
-  @Input() link: string = 'www.swa.gov.sa';
-  @Input() img: string = '';
-  @Input() event: any;
-  @Input() btn = true;
+  @Input() event?: EventDto;
+  @Input() btn: boolean = true;
 
   en = $localize`:@@en:en`;
 
-  constructor(private eventService: EventsCalendarService) {}
+  defaultImg = '../../../../assets/images/events-calendar/default-img.png';
 
-  /** Google Calendar URL */
-  toGoogleCalendarUrl(ev: any): string {
-    return this.eventService.toGoogleCalendarUrl(ev);
+  constructor(private eventsService: EventsCalendarService) {}
+
+  statusLabel(s: string): string {
+    const map: Record<string, { en: string; ar: string }> = {
+      upcoming: { en: 'Upcoming', ar: 'قادم' },
+      ongoing: { en: 'Ongoing', ar: 'جاري' },
+      finished: { en: 'Finished', ar: 'منتهي' },
+    };
+    const t = map[s] || { en: s, ar: s };
+    return this.en === 'ar' ? t.ar : t.en;
   }
 
-  /** إنشاء وتحميل ملف ICS (Outlook/Apple/…) */
-  downloadIcs(ev: any): void {
-    this.eventService.downloadIcs(ev);
+  toGoogleCalendarUrl(ev: any): string {
+    return this.eventsService.toGoogleCalendarUrl(ev);
+  }
+
+  // استخدمها إن رغبت بإتاحة تحميل ICS من الكارت
+  downloadIcs(ev: any) {
+    this.eventsService.downloadIcs(ev);
+  }
+
+  getImageUrl(event: EventDto): string {
+    return this.eventsService.getImageUrl(event);
+  }
+
+  onImageError(event: any) {
+    return this.eventsService.onImageError(event);
   }
 }

@@ -24,6 +24,7 @@ import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-con
 import { UrlService } from '../../../../core/services/url.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { EventsBoxDetailComponent } from '../events-box-detail/events-box-detail.component';
+import { EventDto } from '../../model/event-calendar.model';
 
 @Component({
   selector: 'app-events-calendar-details',
@@ -47,7 +48,7 @@ export class EventsCalendarDetailsComponent {
   isBrowser?: boolean;
   showLogo = true;
 
-  eventData: any;
+  eventData: EventDto | null = null;
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -58,10 +59,7 @@ export class EventsCalendarDetailsComponent {
     },
   ];
 
-  pageName: ILocalizedItem = {
-    en: '',
-    ar: '',
-  };
+  pageName: ILocalizedItem = { en: '', ar: '' };
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -77,38 +75,8 @@ export class EventsCalendarDetailsComponent {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
-  // ngOnInit(): void {
-  //   this.route.paramMap
-  //     .pipe(
-  //       map((params) => params.get('id')),
-  //       filter((id) => !!id),
-  //       distinctUntilChanged(),
-  //       switchMap((id) =>
-  //         this.eventsCalendarService.getEventById(id!).pipe(
-  //           catchError(() => {
-  //             this.router.navigate(['/404']);
-  //             return EMPTY;
-  //           })
-  //         )
-  //       ),
-  //       takeUntil(this.destroy$)
-  //     )
-  //     .subscribe({
-  //       next: (item) => {
-  //         console.log(item);
-  //         this.eventData = item;
-  //         this.pageName.en = item.title.en;
-  //         this.pageName.ar = item.title.ar;
-  //         this.showLogo = false;
-  //       },
-  //     });
-  // }
-
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-
-    console.log(id);
-
     if (!id) {
       this.router.navigate(['/404']);
       return;
@@ -116,62 +84,45 @@ export class EventsCalendarDetailsComponent {
 
     this.eventsCalendarService.getEventById(id).subscribe({
       next: (item) => {
-        console.log(item);
+        if (!item) {
+          this.router.navigate(['/404']);
+          return;
+        }
         this.eventData = item;
-        this.pageName.en = item.title.en;
-        this.pageName.ar = item.title.ar;
+
+        // Page name from DTO (no .title.en/ar anymore)
+        this.pageName.en = item.titleEn || '';
+        this.pageName.ar = item.titleAr || '';
+
         this.setMetaTagsEvent();
         this.showLogo = false;
       },
-      error: () => {
-        this.router.navigate(['/404']);
-      },
+      error: () => this.router.navigate(['/404']),
     });
   }
 
-  setMetaTagsEvent(): void {
-    const truncateWithId = (
-      value: string,
-      id: number | string,
-      limit: number = 60
-    ): string => {
-      if (!value) return '';
-      const suffix = ``;
-      const adjustedLimit = limit - suffix.length;
-      const clean = value.trim();
-      if (clean.length <= adjustedLimit) return clean + suffix;
-      const words = clean.split(' ');
-      let result = '';
-      for (let word of words) {
-        if ((result + ' ' + word).trim().length > adjustedLimit) break;
-        result = (result + ' ' + word).trim();
-      }
-      return result + suffix;
-    };
+  private setMetaTagsEvent(): void {
+    if (!this.eventData) return;
 
-    const truncateString = (value: string, limit: number = 160): string => {
-      if (!value) return '';
-      return value.length > limit
-        ? value.substring(0, limit).trim() + '...'
+    const stripHtmlTags = (html: string): string =>
+      (html || '').replace(/<[^>]+>/g, '');
+
+    const truncate = (value: string, limit: number): string =>
+      !value
+        ? ''
+        : value.length > limit
+        ? value.substring(0, limit).trim() + '…'
         : value;
-    };
-
-    const stripHtmlTags = (html: string): string => {
-      if (!html) return '';
-      return html.replace(/<[^>]+>/g, '');
-    };
 
     const sanitizeImageUrl = (url: string): string => {
       if (!url) return '';
       try {
-        const cleanUrl = url
+        return url
           .replace(/\s+/g, '%20')
-          .replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]/g, (match) =>
-            encodeURIComponent(match)
+          .replace(/[^\w\-._~:/?#[\]@!$&'()*+,;=%]/g, (m) =>
+            encodeURIComponent(m)
           );
-        return cleanUrl;
-      } catch (error) {
-        console.error('Error sanitizing image URL:', error);
+      } catch {
         return (
           this.urlService.urlWithoutLang +
           'assets/images/default_meta_image.png'
@@ -179,46 +130,35 @@ export class EventsCalendarDetailsComponent {
       }
     };
 
-    const seoImg =
-      this.eventData.img != null
-        ? this.eventData.img
-        : '../../../../assets/images/events-calendar/default-img.png';
+    const langIsEn = this.en === 'en';
+    const titleRaw = langIsEn ? this.eventData.titleEn : this.eventData.titleAr;
+    const descRaw = langIsEn
+      ? this.eventData.descriptionEn
+      : this.eventData.descriptionAr;
 
+    const title = truncate(stripHtmlTags(titleRaw || ''), 60);
+    const description = truncate(stripHtmlTags(descRaw || ''), 160);
+
+    const seoImg =
+      this.eventData.mainImage ??
+      '../../../../assets/images/events-calendar/default-img.png';
     const imageUrl = seoImg
       ? sanitizeImageUrl(seoImg)
       : this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
-    const rawTitle =
-      this.en === 'en'
-        ? stripHtmlTags(
-            this.eventData?.title?.en ||
-              ' ( No English )' + this.eventData?.title?.ar
-          )
-        : stripHtmlTags(this.eventData?.title?.ar || '');
-
-    const id = this.eventData?.id || '0';
-
-    const title = truncateWithId(rawTitle, id, 60);
-
-    const descriptionRaw =
-      this.en === 'en'
-        ? stripHtmlTags(this.eventData?.description?.en || '')
-        : stripHtmlTags(this.eventData?.description?.ar || '');
-
-    const description = truncateWithId(descriptionRaw, id, 160);
-
-    const keywords =
-      this.en === 'en'
-        ? 'events, calendar, activities, workshops, conferences, occasions, schedule'
-        : 'فعاليات, روزنامة, أنشطة, ورش عمل, مؤتمرات, مناسبات, جدول';
+    const keywords = langIsEn
+      ? 'events, calendar, activities, workshops, conferences, occasions, schedule'
+      : 'فعاليات, روزنامة, أنشطة, ورش عمل, مؤتمرات, مناسبات, جدول';
 
     this.titleService.setTitle(title);
+
     this.metaService.updateTag({
       rel: 'canonical',
       href: this.urlService.fullUrl,
     });
     this.metaService.updateTag({ name: 'keywords', content: keywords });
     this.metaService.updateTag({ name: 'description', content: description });
+
     this.metaService.updateTag({ property: 'og:type', content: 'website' });
     this.metaService.updateTag({
       property: 'og:url',
@@ -230,6 +170,7 @@ export class EventsCalendarDetailsComponent {
       content: description,
     });
     this.metaService.updateTag({ property: 'og:image', content: imageUrl });
+
     this.metaService.updateTag({
       name: 'twitter:card',
       content: 'summary_large_image',
@@ -246,13 +187,21 @@ export class EventsCalendarDetailsComponent {
     this.metaService.updateTag({ name: 'twitter:image', content: imageUrl });
   }
 
-  /** Google Calendar URL */
-  toGoogleCalendarUrl(ev: any): string {
+  /** Google Calendar URL (DTO) */
+  toGoogleCalendarUrl(ev: EventDto): string {
     return this.eventsCalendarService.toGoogleCalendarUrl(ev);
   }
 
-  /** إنشاء وتحميل ملف ICS (Outlook/Apple/…) */
-  downloadIcs(ev: any): void {
+  /** إنشاء وتحميل ملف ICS (Outlook/Apple/…) (DTO) */
+  downloadIcs(ev: EventDto): void {
     this.eventsCalendarService.downloadIcs(ev);
+  }
+
+  getImageUrl(event: EventDto): string {
+    return this.eventsCalendarService.getImageUrl(event);
+  }
+
+  onImageError(event: any) {
+    return this.eventsCalendarService.onImageError(event);
   }
 }

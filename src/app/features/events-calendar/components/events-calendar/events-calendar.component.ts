@@ -1,25 +1,33 @@
-import { EventService } from './../../../../_shared/_services/event-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
-import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
-import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
-import { DgaNewsCardComponent } from '../../../../_shared/dga-components/dga-news-card/dga-news-card.component';
+import { debounceTime, distinctUntilChanged, Subscription } from 'rxjs';
+
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+
+import { DgaEventsCalendarCardComponent } from '../dga-events-calendar-card/dga-events-calendar-card.component';
+import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
 import {
   PaginationConfig,
   PaginationEvent,
   UnifiedPaginationComponent,
 } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
-import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
-import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
-import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
-import { EventsCalendarService } from '../../services/events-calendar.service';
+import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { DgaEventsCalendarCardComponent } from '../dga-events-calendar-card/dga-events-calendar-card.component';
+
+import { EventsCalendarService } from '../../services/events-calendar.service';
+import { EventDto } from '../../model/event-calendar.model';
 
 @Component({
   selector: 'app-events-calendar',
@@ -38,15 +46,15 @@ import { DgaEventsCalendarCardComponent } from '../dga-events-calendar-card/dga-
     DgaButtonComponent,
   ],
   templateUrl: './events-calendar.component.html',
-  styleUrl: './events-calendar.component.scss',
+  styleUrls: ['./events-calendar.component.scss'], // ← fix
 })
-export class EventsCalendarComponent {
+export class EventsCalendarComponent implements OnInit, OnDestroy {
   // Language settings
   en = $localize`:@@en:en`;
   language: string = $localize`:@@en:en`;
 
   // Loading state
-  isLoading: boolean = false;
+  isLoading = false;
 
   // ssr
   isBrowser: boolean;
@@ -57,7 +65,7 @@ export class EventsCalendarComponent {
     { title: { en: 'Media Center', ar: 'المركز الإعلامي' } },
   ];
 
-  // Page title
+  // Page title & meta
   pageName: ILocalizedItem = {
     en: 'Events Calendar',
     ar: 'روزنامة الفعاليات',
@@ -73,13 +81,13 @@ export class EventsCalendarComponent {
     ar: 'فعاليات, روزنامة, أنشطة, ورش عمل, مؤتمرات, مناسبات, جدول',
   };
 
-  // Events data
-  allEvents: any[] = []; // المصدر الأصلي
-  events: any[] = []; // النتائج بعد الفلترة (قبل القصّ للصفحة)
-  paginatedCards: any[] = []; // النتائج المعرُوضة في الصفحة الحالية
+  // Data
+  allEvents: EventDto[] = [];
+  events: EventDto[] = []; // filtered (before pagination)
+  paginatedCards: EventDto[] = []; // current page items
 
-  // Pagination configuration for UnifiedPaginationComponent
-  itemsPerPage: number = 9;
+  // Pagination
+  readonly itemsPerPage = 9;
   paginationConfig: PaginationConfig = {
     currentPage: 1,
     totalPages: 1,
@@ -87,7 +95,7 @@ export class EventsCalendarComponent {
     itemsPerPage: this.itemsPerPage,
     hasNext: false,
     hasPrevious: false,
-    language: 'en', // يتم ضبطها حسب اللغة الحالية
+    language: 'en',
     showPageInfo: true,
     maxVisiblePages: 5,
   };
@@ -98,17 +106,22 @@ export class EventsCalendarComponent {
   });
 
   filter = this.fb.group({
-    status: [''],
-    type: [''],
-    location: [''],
-    dateType: [''],
+    status: [''], // "0" | "1" | "2" | "3" (strings)
+    type: [''], // value = typeEn
+    location: [''], // value = locationEn
+    dateType: [''], // reserved
   });
 
   // Filter options
   status: Array<{ value: string; label: string }> = [];
   type: Array<{ value: string; label: string }> = [];
   location: Array<{ value: string; label: string }> = [];
-  dateType: Array<{ value: string; label: string }> = []; // احتياطي لو أضفت فلترة بالتاريخ لاحقًا
+  dateType: Array<{ value: string; label: string }> = [];
+
+  // المتغير يحدد العرض الحالي
+  viewMode: 'card' | 'calendar' = 'card';
+
+  private subs = new Subscription();
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -120,21 +133,24 @@ export class EventsCalendarComponent {
   }
 
   ngOnInit(): void {
+    this.isLoading = true;
     this.loadEvents();
+
     // لغة الترقيم
     this.paginationConfig.language = this.language === 'ar' ? 'ar' : 'en';
 
-    // البحث مع debounce (مهم لو شلت (input) من التمبلت)
-    this.form
-      .get('search')
-      ?.valueChanges.pipe(debounceTime(250), distinctUntilChanged())
-      .subscribe(() => this.applyFilters());
+    // البحث مع debounce
+    this.subs.add(
+      this.form
+        .get('search')!
+        .valueChanges.pipe(debounceTime(250), distinctUntilChanged())
+        .subscribe(() => this.applyFilters())
+    );
 
     // تغيرات الفلاتر
-    this.filter.valueChanges.subscribe(() => this.applyFilters());
-    // تهيئة الترقيم والعرض
-    this.updatePaginationConfig();
-    this.updateDisplayedCards();
+    this.subs.add(
+      this.filter.valueChanges.subscribe(() => this.applyFilters())
+    );
 
     // ميتا تاجز
     this.metaService.setMetaTags(
@@ -145,13 +161,20 @@ export class EventsCalendarComponent {
     );
   }
 
+  ngOnDestroy(): void {
+    this.subs.unsubscribe();
+  }
+
   private loadEvents(): void {
-    this.isLoading = true;
-    this.eventService.allEvents$.subscribe({
-      next: (events) => {
-        this.allEvents = events;
+    this.eventService.getAllEvents().subscribe({
+      next: (events: any) => {
+        // حاول تحويل النتيجة لمصفوفة EventDto بأكبر قدر ممكن من الأمان
+        const list = Array.isArray(events) ? (events as EventDto[]) : [];
+        this.allEvents = list.filter(Boolean);
         this.events = [...this.allEvents];
+
         this.initFilter(this.allEvents);
+
         this.paginationConfig.currentPage = 1;
         this.updatePaginationConfig();
         this.updateDisplayedCards();
@@ -163,38 +186,48 @@ export class EventsCalendarComponent {
     });
   }
 
-  /** دالة موحدة تطبق البحث + الفلاتر ثم تعيد ضبط الترقيم */
-  applyFilters() {
-    const term = (this.form.get('search')?.value || '').trim().toLowerCase();
+  /** تطبيق البحث + الفلاتر ثم إعادة ضبط الترقيم */
+  applyFilters(): void {
+    const term = (this.form.get('search')?.value || '')
+      .toString()
+      .trim()
+      .toLowerCase();
     const { status, type, location } = this.filter.value;
 
     let result = [...this.allEvents];
 
-    // فلترة بالحالة
+    // فلترة بالحالة (eventLiveStatus: number) — قيمة الفلتر نصّية "0..3"
     if (status) {
-      result = result.filter((e) => e?.eventStatus === status);
+      const code = Number(status);
+      result = result.filter((e) => Number(e?.eventLiveStatus) === code);
     }
 
-    // فلترة بالنوع (القيمة محفوظة بالإنجليزي)
+    // فلترة بالنوع (typeEn)
     if (type) {
-      result = result.filter((e) => e?.eventType?.en === type);
+      result = result.filter(
+        (e) => (e?.typeEn || '').toString().trim() === type
+      );
     }
 
-    // فلترة بالموقع (القيمة محفوظة بالإنجليزي)
+    // فلترة بالموقع (locationEn)
     if (location) {
-      result = result.filter((e) => e?.address?.en === location);
+      result = result.filter(
+        (e) => (e?.locationEn || '').toString().trim() === location
+      );
     }
 
-    // البحث (باللغتين في العنوان + الوصف)
+    // البحث في العنوان + الوصف (ar/en)
     if (term) {
       result = result.filter((e) => {
         const fields = [
-          e?.title?.en,
-          e?.title?.ar,
-          e?.description?.en,
-          e?.description?.ar,
+          e?.titleEn,
+          e?.titleAr,
+          e?.descriptionEn,
+          e?.descriptionAr,
         ];
-        return fields.some((v) => (v || '').toLowerCase().includes(term));
+        return fields.some((v) =>
+          (v || '').toString().toLowerCase().includes(term)
+        );
       });
     }
 
@@ -206,55 +239,72 @@ export class EventsCalendarComponent {
     this.updateDisplayedCards();
   }
 
-  initFilter(source: any[] = this.allEvents) {
+  /** بناء خيارات الفلاتر */
+  initFilter(source: EventDto[] = this.allEvents ?? []): void {
     const lang = this.language === 'ar' ? 'ar' : 'en';
-    const uniq = <T>(arr: (T | null | undefined)[]) =>
-      Array.from(new Set(arr.filter(Boolean) as T[]));
 
-    const statusI18n: Record<string, { ar: string; en: string }> = {
-      finished: { en: 'Finished', ar: 'منتهي' },
-      ongoing: { en: 'Ongoing', ar: 'جاري' },
+    // ===== STATUS (ثابت لا يعتمد على الداتا) =====
+    const liveKeyByCode: Record<
+      number,
+      'notLive' | 'upcoming' | 'ongoing' | 'completed'
+    > = {
+      0: 'notLive',
+      1: 'upcoming',
+      2: 'ongoing',
+      3: 'completed',
+    } as const;
+
+    const statusI18n: Record<
+      'notLive' | 'upcoming' | 'ongoing' | 'completed',
+      { ar: string; en: string }
+    > = {
+      notLive: { en: 'Not Live', ar: 'غير مباشر' },
       upcoming: { en: 'Upcoming', ar: 'قادم' },
+      ongoing: { en: 'Ongoing', ar: 'جاري' },
+      completed: { en: 'Completed', ar: 'منتهي' },
     };
 
-    // STATUS
-    const statuses = uniq(
-      source.map((e) => (e?.eventStatus || '').toString().trim())
-    );
-    this.status = statuses.map((status) => {
-      const fallback = status
-        ? status.charAt(0).toUpperCase() + status.slice(1)
-        : '';
-      const i18n = statusI18n[status] || { en: fallback, ar: fallback };
-      return { value: status, label: lang === 'ar' ? i18n.ar : i18n.en };
+    // استبعد NotLive (0)
+    const ALL_STATUS_CODES: number[] = [1, 2, 3]; // Upcoming, Ongoing, Completed فقط
+
+    this.status = ALL_STATUS_CODES.map((code) => {
+      const key = liveKeyByCode[code];
+      const i18n = statusI18n[key];
+      return {
+        value: String(code), // تبقى String لتتوافق مع نوع الـ dropdown
+        label: lang === 'ar' ? i18n.ar : i18n.en,
+      };
     });
 
-    // TYPE (EN -> AR)
+    // ===== TYPE (من typeEn -> typeAr) =====
     const typeMap = new Map<string, string | undefined>();
     for (const e of source) {
-      const en = e?.eventType?.en?.toString().trim();
-      const ar = e?.eventType?.ar?.toString().trim();
-      if (en) typeMap.set(en, ar);
+      const en = (e?.typeEn || '').toString().trim();
+      const ar = (e?.typeAr || '').toString().trim();
+      if (en) typeMap.set(en, ar || undefined);
     }
     this.type = Array.from(typeMap.entries()).map(([enVal, arVal]) => ({
       value: enVal,
       label: lang === 'ar' ? arVal || enVal : enVal,
     }));
 
-    // LOCATION (EN -> AR)
+    // ===== LOCATION (من locationEn -> locationAr) =====
     const locationMap = new Map<string, string | undefined>();
     for (const e of source) {
-      const en = e?.address?.en?.toString().trim();
-      const ar = e?.address?.ar?.toString().trim();
-      if (en) locationMap.set(en, ar);
+      const en = (e?.locationEn || '').toString().trim();
+      const ar = (e?.locationAr || '').toString().trim();
+      if (en) locationMap.set(en, ar || undefined);
     }
     this.location = Array.from(locationMap.entries()).map(([enVal, arVal]) => ({
       value: enVal,
       label: lang === 'ar' ? arVal || enVal : enVal,
     }));
+
+    // (اختياري) dateType جاهزة مستقبلًا
+    this.dateType = [];
   }
 
-  trackByFn(index: number, item: any) {
+  trackByFn(index: number, item: EventDto): number {
     return item?.id ?? index;
   }
 
@@ -326,5 +376,10 @@ export class EventsCalendarComponent {
       this.updatePaginationConfig();
       this.updateDisplayedCards();
     }
+  }
+
+  // الدالة لتغيير العرض
+  switchView(mode: 'card' | 'calendar') {
+    this.viewMode = mode;
   }
 }
