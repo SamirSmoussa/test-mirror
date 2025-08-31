@@ -241,8 +241,6 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
 
   /** بناء خيارات الفلاتر */
   initFilter(source: EventDto[] = this.allEvents ?? []): void {
-    const lang = this.language === 'ar' ? 'ar' : 'en';
-
     // ===== STATUS (ثابت لا يعتمد على الداتا) =====
     const liveKeyByCode: Record<
       number,
@@ -272,7 +270,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
       const i18n = statusI18n[key];
       return {
         value: String(code), // تبقى String لتتوافق مع نوع الـ dropdown
-        label: lang === 'ar' ? i18n.ar : i18n.en,
+        label: this.en === 'ar' ? i18n.ar : i18n.en,
       };
     });
 
@@ -285,7 +283,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     }
     this.type = Array.from(typeMap.entries()).map(([enVal, arVal]) => ({
       value: enVal,
-      label: lang === 'ar' ? arVal || enVal : enVal,
+      label: this.en === 'ar' ? arVal || enVal : enVal,
     }));
 
     // ===== LOCATION (من locationEn -> locationAr) =====
@@ -297,7 +295,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     }
     this.location = Array.from(locationMap.entries()).map(([enVal, arVal]) => ({
       value: enVal,
-      label: lang === 'ar' ? arVal || enVal : enVal,
+      label: this.en === 'ar' ? arVal || enVal : enVal,
     }));
 
     // (اختياري) dateType جاهزة مستقبلًا
