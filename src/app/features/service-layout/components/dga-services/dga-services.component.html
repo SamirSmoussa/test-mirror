@@ -10,7 +10,8 @@
 <!-- Header Section -->
 
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
-  [isBodyOverlapped]="true" [buttonContent]="buttonContent" [link]="'https://e-services.swa.gov.sa/ar/auth/login'">
+  [isBodyOverlapped]="true" [buttonContent]="buttonContent"
+  [link]=" environment.production ? 'https://e-services.swa.gov.sa/ar/auth/login' : 'https://e-services-tst.swa.gov.sa/ar/auth/login'">
 
   <!-- Search -->
   <div class="w-full mx-auto flex flex-col-reverse md:flex-row md:items-center justify-between gap-4">
