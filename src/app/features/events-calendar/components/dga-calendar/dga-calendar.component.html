@@ -1,0 +1,84 @@
+<!-- Header -->
+<div class="cal-header">
+  <button class="nav-btn" (click)="prev()" aria-label="Prev">&#x276E;</button>
+
+  <div class="title">
+    <ng-container *ngIf="viewMode() === 'month'; else yearTitle">
+      {{ monthLabel }} {{ yearVal }}
+    </ng-container>
+    <ng-template #yearTitle>{{ yearVal }}</ng-template>
+  </div>
+
+  <div class="view-toggle">
+    <button class="seg" [class.active]="viewMode() === 'month'" (click)="setView('month')">
+      {{ lang() === 'ar' ? 'شهري' : 'Month' }}
+    </button>
+    <button class="seg" [class.active]="viewMode() === 'year'" (click)="setView('year')">
+      {{ lang() === 'ar' ? 'سنوي' : 'Year' }}
+    </button>
+  </div>
+</div>
+
+<!-- ===== MONTH VIEW ===== -->
+<ng-container *ngIf="viewMode() === 'month'">
+  <!-- Weekday header -->
+  <div class="wk">
+    <div class="weekday" *ngFor="let d of weekDaysSig()">{{ d }}</div>
+  </div>
+
+  <!-- Month -->
+  <div class="month-wrap">
+    <div class="month-weeks">
+      <div class="week" *ngFor="let w of weeksSig(); index as wi" [style.--day-h.px]="weekDayHeightsSig()[wi]">
+        <!-- Days grid -->
+        <div class="days-grid">
+          <div class="day" *ngFor="let cell of w" [class.muted]="!cell.inMonth">
+            <div class="day-chip" [class.muted-chip]="!cell.inMonth">
+              {{ dayChipLabel(cell.date) }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Absolute bars overlay centered on day -->
+        <div class="bars-abs">
+          <div class="bar" *ngFor="let b of weekSpansSig()[wi]" [attr.dir]="lang() === 'ar' ? 'rtl' : 'ltr'"
+            [ngClass]="'status-' + b.status" [style.gridColumn]="b.colStart + ' / span ' + b.colSpan"
+            [style.transform]="'translateY(calc(var(--day-h)/2 - var(--bar-h)/2 + ' + b.y + 'px))'"
+            (click)="onEventClick(b.event)" [title]="lang() === 'ar' ? b.event.titleAr : b.event.titleEn">
+            <span class="bar-label">{{ lang() === 'ar' ? b.event.titleAr : b.event.titleEn }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- ===== YEAR VIEW ===== -->
+<ng-container *ngIf="viewMode() === 'year'">
+  <div class="year-grid">
+    <div class="y-card" *ngFor="let m of monthsArr; index as i" [style.height.px]="yearCardHeightsEqualizedSig()[i]">
+      <div class="y-title text-center">
+        {{
+        (lang() === 'ar'
+        ? (['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'])[m]
+        :
+        (['January','February','March','April','May','June','July','August','September','October','November','December'])[m])
+        }}
+      </div>
+
+      <div class="y-list">
+        <div class="y-pill" *ngFor="let e of eventsByMonthSig(m)()" [ngClass]="'status-' + e.status"
+          (click)="onEventClick(e)">
+          {{ lang() === 'ar' ? e.titleAr : e.titleEn }}
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Footer -->
+<div class="footer-nav" *ngIf="viewMode() === 'month'">
+  <button class="nav-btn" (click)="goToday()">{{ lang() === 'ar' ? 'اليوم' : 'Today' }}</button>
+  <div class="spacer"></div>
+  <button class="nav-btn" (click)="next()" aria-label="Next">&#x276F;</button>
+</div>

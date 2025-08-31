@@ -1,0 +1,236 @@
+:host {
+  display: block;
+}
+
+/* ===== Header ===== */
+.cal-header {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: #0f172a;
+}
+.view-toggle {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.seg {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.seg.active {
+  background: #0ea5e9;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+
+/* ===== Weekday header ===== */
+.wk {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.weekday {
+  background: #157f4b;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.6rem 0;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+/* ===== Month grid ===== */
+.month-wrap {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.month-weeks {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+}
+
+/* لكل أسبوع نضبط --day-h inline من الـ TS */
+.week {
+  position: relative;
+  --day-h: 88px; /* قيمة افتراضية، تُستبدل لكل أسبوع من القالب */
+  --bar-h: 28px;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #e5e7eb;
+  border-left: 1px solid #e5e7eb;
+}
+.day {
+  height: var(--day-h);
+  padding: 6px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  box-sizing: border-box;
+}
+.day-chip {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 10px;
+  background: #f4f6f8;
+  color: #334155;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.muted-chip {
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+/* ===== Absolute bars overlay ===== */
+.bars-abs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  pointer-events: none;
+}
+.bar {
+  pointer-events: auto;
+  position: relative;
+  height: var(--bar-h);
+  line-height: var(--bar-h);
+  margin-inline: 10px;
+  padding-inline: 12px 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #7a3f1a; /* افتراضي */
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: #5b2d12;
+  border-radius: 14px 0 0 14px;
+}
+.time-badge {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-start: 3px;
+  background: #157f4b;
+  color: #fff;
+  font-weight: 800;
+  padding: 0 10px;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ألوان حسب الحالة (اختياري) */
+.status-0 {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+.status-0::before {
+  background: #94a3b8;
+}
+.status-1 {
+  background: #7a3f1a;
+}
+.status-1::before {
+  background: #5b2d12;
+}
+.status-2 {
+  background: #0f766e;
+}
+.status-2::before {
+  background: #115e59;
+}
+.status-3 {
+  background: #1e5f2e;
+}
+.status-3::before {
+  background: #164a22;
+}
+
+/* ===== Year grid ===== */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.y-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.y-title {
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.y-pill {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.footer-nav .spacer {
+  flex: 1;
+}

@@ -7,7 +7,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { debounceTime, distinctUntilChanged, Subscription } from 'rxjs';
 
 import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
@@ -28,6 +28,7 @@ import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-butto
 
 import { EventsCalendarService } from '../../services/events-calendar.service';
 import { EventDto } from '../../model/event-calendar.model';
+import { CalendarViewComponent } from '../dga-calendar/dga-calendar.component';
 
 @Component({
   selector: 'app-events-calendar',
@@ -44,6 +45,7 @@ import { EventDto } from '../../model/event-calendar.model';
     RouterModule,
     UnifiedPaginationComponent,
     DgaButtonComponent,
+    CalendarViewComponent,
   ],
   templateUrl: './events-calendar.component.html',
   styleUrls: ['./events-calendar.component.scss'], // ← fix
@@ -127,7 +129,8 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object,
     private metaService: MetaTagsService,
     private eventService: EventsCalendarService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private router: Router
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -379,5 +382,9 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
   // الدالة لتغيير العرض
   switchView(mode: 'card' | 'calendar') {
     this.viewMode = mode;
+  }
+
+  openEvent(event: EventDto) {
+    this.router.navigate([`/events/${event.id}`]);
   }
 }

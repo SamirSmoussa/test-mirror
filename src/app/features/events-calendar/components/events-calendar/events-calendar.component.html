@@ -90,8 +90,9 @@
   </div>
 
   <div *ngIf="viewMode === 'calendar'">
-    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Minima quas debitis tempore deleniti odit, in eius
-    praesentium dolor? Exercitationem veniam ea nam quidem numquam aliquam quaerat amet, incidunt neque! Reiciendis.
+    <app-dga-calendar [events]="events" [language]="'ar'" [view]="'month'" (eventClick)="openEvent($event)">
+    </app-dga-calendar>
+
   </div>
 
 
