@@ -21,10 +21,10 @@ type DayCell = { date: Date; inMonth: boolean };
 type Span = {
   event: EventDto;
   eventLiveStatus: number;
-  colStart: number; // 1..7
-  colSpan: number; // 1..7
-  lane: number; // 0..N
-  y: number; // translateY(px)
+  colStart: number;
+  colSpan: number;
+  lane: number;
+  y: number;
 };
 
 @Component({
@@ -44,7 +44,6 @@ export class CalendarViewComponent {
     if (v) this.eventService.viewMode.set(v);
   }
   @Output() eventClick = new EventEmitter<EventDto>();
-
   viewMode = this.eventService.viewMode;
 
   /* ===== Internal state ===== */
@@ -57,17 +56,14 @@ export class CalendarViewComponent {
   /* ===== Sizing ===== */
   private readonly DAY_HEADER_H = 28;
   dayHeaderH = this.DAY_HEADER_H;
-
   private readonly BAR_H = 64;
   private readonly BAR_GAP = 4;
   private readonly BAR_TOP_PAD = 4;
   private readonly BAR_BOTTOM_PAD = 8;
-
   private readonly PILL_H = 26;
   private readonly PILL_GAP = 4;
   private readonly PILL_TOP_PAD = 2;
   private readonly PILL_BOTTOM_PAD = 4;
-
   private readonly BASE_DAY_H = 180;
 
   /* ===== Year sizing ===== */
@@ -76,10 +72,8 @@ export class CalendarViewComponent {
   private readonly YEAR_PER_ITEM = 28;
   private readonly YEAR_INSET = 16;
 
-  /* ===== Environment/SSR ===== */
+  /* ===== Env / SSR ===== */
   private readonly isBrowser: boolean;
-  private mobileHideTimer?: any;
-
   constructor(
     private eventService: EventsCalendarService,
     @Inject(PLATFORM_ID) platformId: Object
@@ -101,7 +95,6 @@ export class CalendarViewComponent {
         ]
       : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
   );
-
   private monthNames = {
     ar: [
       'يناير',
@@ -132,11 +125,11 @@ export class CalendarViewComponent {
       'December',
     ],
   } as const;
-
-  monthLabelSig = computed(() => {
-    const m = this.month();
-    return this.lang === 'ar' ? this.monthNames.ar[m] : this.monthNames.en[m];
-  });
+  monthLabelSig = computed(() =>
+    this.lang === 'ar'
+      ? this.monthNames.ar[this.month()]
+      : this.monthNames.en[this.month()]
+  );
   get yearVal() {
     return this.year();
   }
@@ -145,8 +138,8 @@ export class CalendarViewComponent {
   }
 
   dayChipLabel = (d: Date) => {
-    const m = d.getMonth();
-    const dd = d.getDate().toString().padStart(2, '0');
+    const m = d.getMonth(),
+      dd = d.getDate().toString().padStart(2, '0');
     return this.lang === 'ar'
       ? `${this.monthNames.ar[m]} ${dd}`
       : `${this.monthNames.en[m]} ${dd}`;
@@ -164,8 +157,8 @@ export class CalendarViewComponent {
     );
   }
   private isSingleDay(e: EventDto) {
-    const s = new Date(e.startDate);
-    const en = this.endOf(e);
+    const s = new Date(e.startDate),
+      en = this.endOf(e);
     return this.sameDay(s, en);
   }
   private inMonth(e: EventDto, mIdx: number, y: number) {
@@ -189,8 +182,8 @@ export class CalendarViewComponent {
 
   /* ===== Month view grid ===== */
   weeksSig = computed<DayCell[][]>(() => {
-    const y = this.year();
-    const m = this.month();
+    const y = this.year(),
+      m = this.month();
     const first = new Date(y, m, 1);
     const firstWeekDay = first.getDay();
     const cells: DayCell[] = [];
@@ -226,17 +219,16 @@ export class CalendarViewComponent {
     const weeks = this.weeksSig();
     const out: Span[][] = weeks.map(() => []);
     const sorted = [...this.monthEventsSig()].sort((a, b) => {
-      const as = new Date(a.startDate).getTime();
-      const bs = new Date(b.startDate).getTime();
+      const as = +new Date(a.startDate),
+        bs = +new Date(b.startDate);
       if (as !== bs) return as - bs;
-      const ae = new Date(a.endDate ?? a.startDate).getTime();
-      const be = new Date(b.endDate ?? b.startDate).getTime();
+      const ae = +new Date(a.endDate ?? a.startDate),
+        be = +new Date(b.endDate ?? b.startDate);
       return ae - be;
     });
-
     for (const ev of sorted) {
-      const s = new Date(ev.startDate);
-      const en = new Date(ev.endDate ?? ev.startDate);
+      const s = new Date(ev.startDate),
+        en = new Date(ev.endDate ?? ev.startDate);
       weeks.forEach((week, wi) => {
         const ws = new Date(
           week[0].date.getFullYear(),
@@ -271,7 +263,6 @@ export class CalendarViewComponent {
         }
         let lane = 0;
         while (used[lane]) lane++;
-
         const step = this.BAR_H + this.BAR_GAP;
         const y = this.BAR_TOP_PAD + lane * step;
 
@@ -317,12 +308,11 @@ export class CalendarViewComponent {
         this._events().filter((e) => this.inMonth(e, m, this.year())).length
     )
   );
-  monthCardHeightsSig = computed(() => {
-    const counts = this.monthCountsSig();
-    return counts.map(
+  monthCardHeightsSig = computed(() =>
+    this.monthCountsSig().map(
       (c) => this.YEAR_BASE_H + c * this.YEAR_PER_ITEM + this.YEAR_INSET
-    );
-  });
+    )
+  );
 
   /* ===== Actions ===== */
   setView(v: any) {
@@ -381,22 +371,18 @@ export class CalendarViewComponent {
   tt = () => this._tt();
 
   private clampTooltip(x: number, y: number) {
-    // SSR-safe: لا تعتمد على window عند السيرفر
     const vw = this.isBrowser ? window.innerWidth : 1200;
     const vh = this.isBrowser ? window.innerHeight : 800;
-    const w = 340;
-    const h = 160;
-    const pad = 12;
+    const w = 340,
+      h = 160,
+      pad = 12;
 
     let nx = Math.min(Math.max(x, pad + w / 2), vw - pad - w / 2);
     let ny = y;
 
-    const topSpace = y;
-    const bottomSpace = vh - y;
-    const side: 'top' | 'bottom' = topSpace >= h + 30 ? 'top' : 'bottom';
-
-    if (side === 'bottom') ny = Math.min(y + h + 30, vh - pad);
-    else ny = Math.max(y, pad + h);
+    const side: 'top' | 'bottom' = y >= h + 30 ? 'top' : 'bottom';
+    ny =
+      side === 'bottom' ? Math.min(y + h + 30, vh - pad) : Math.max(y, pad + h);
 
     return { x: nx, y: ny, side };
   }
@@ -412,32 +398,94 @@ export class CalendarViewComponent {
     this._tt.set({ ...this._tt(), x, y, side });
   }
   onBarLeave() {
-    if (this.mobileHideTimer) {
-      clearTimeout(this.mobileHideTimer);
-      this.mobileHideTimer = undefined;
-    }
+    this.clearLongPress();
     this._tt.set({ visible: false, x: 0, y: 0, side: 'top', event: null });
   }
-  onBarTouch(ev: TouchEvent, e: EventDto) {
-    if (!this.isBrowser) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    const t = ev.touches?.[0] ?? ev.changedTouches?.[0];
-    if (!t) return;
 
-    // Toggle على نفس العنصر
-    if (this._tt().visible && this._tt().event?.id === e.id) {
-      this.onBarLeave();
+  /* ===== Click wrapper (لمنع click بعد Long-press) ===== */
+  private suppressNextClick = false;
+  onBarClick(ev: MouseEvent, e: EventDto) {
+    if (this.suppressNextClick) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      this.suppressNextClick = false; // استهلكنا المنع
       return;
     }
+    // Tap عادي → نفّذ حدث الفعالية
+    this.onEventClick(e);
+  }
 
-    const { x, y, side } = this.clampTooltip(t.clientX, t.clientY);
-    this._tt.set({ visible: true, x, y, side, event: e });
+  /* ===== Touch: Tap vs Long-press ===== */
+  private longPressTimer?: any;
+  private longPressActive = false;
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private readonly LP_THRESHOLD = 400; // ms
+  private readonly MOVE_TOLERANCE = 12; // px
+  private mobileHideTimer?: any;
 
-    if (this.mobileHideTimer) clearTimeout(this.mobileHideTimer);
-    this.mobileHideTimer = setTimeout(() => {
-      if (this._tt().event?.id === e.id) this.onBarLeave();
-    }, 3000);
+  onBarTouchStart(ev: TouchEvent, e: EventDto) {
+    if (!this.isBrowser) return;
+    if (ev.touches.length > 1) return; // تجاهل اللمس المتعدد
+    const t = ev.touches[0];
+    this.touchStartX = t.clientX;
+    this.touchStartY = t.clientY;
+    this.longPressActive = false;
+    this.clearLongPress();
+
+    // نبدأ مؤقّت الضغط المطوّل (لا نمنع click هنا)
+    this.longPressTimer = setTimeout(() => {
+      // Long-press تحقق → افتح التولتيب وامنع click القادم
+      const { x, y, side } = this.clampTooltip(t.clientX, t.clientY);
+      this._tt.set({ visible: true, x, y, side, event: e });
+      this.longPressActive = true;
+      this.suppressNextClick = true;
+
+      // إغلاق تلقائي بعد 3 ثوانٍ (اختياري)
+      if (this.mobileHideTimer) clearTimeout(this.mobileHideTimer);
+      this.mobileHideTimer = setTimeout(() => {
+        if (this._tt().event?.id === e.id) this.onBarLeave();
+      }, 3000);
+    }, this.LP_THRESHOLD);
+  }
+
+  onBarTouchMove(ev: TouchEvent) {
+    if (!this.isBrowser) return;
+    const t = ev.touches?.[0];
+    if (!t) return;
+    const dx = Math.abs(t.clientX - this.touchStartX);
+    const dy = Math.abs(t.clientY - this.touchStartY);
+
+    // تحريك يتجاوز العتبة → ألغِ long-press (نسمح بالتمرير الطبيعي)
+    if (dx > this.MOVE_TOLERANCE || dy > this.MOVE_TOLERANCE) {
+      this.clearLongPress();
+    }
+
+    // لو كان التولتيب مفتوح نتيجة Long-press، حدّث موضعه أثناء التحريك الخفيف
+    if (this.longPressActive) {
+      const { x, y, side } = this.clampTooltip(t.clientX, t.clientY);
+      this._tt.set({ ...this._tt(), x, y, side });
+    }
+  }
+
+  onBarTouchEnd(ev: TouchEvent) {
+    if (!this.isBrowser) return;
+
+    // إن كان Long-press نشِطًا، امنع “click” الشبح وابقِ التولتيب
+    if (this.longPressActive) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+
+    this.clearLongPress();
+    // إن لم يكن Long-press، سيولد المتصفح click طبيعي ⇒ onBarClick سيستدعى ⇒ onEventClick يعمل
+  }
+
+  private clearLongPress() {
+    if (this.longPressTimer) {
+      clearTimeout(this.longPressTimer);
+      this.longPressTimer = undefined;
+    }
   }
 
   /** ترجمة حالة البث */
@@ -469,7 +517,7 @@ export class CalendarViewComponent {
     return clipped + ellipsis;
   }
 
-  /* ===== Global closers (touch/click/scroll/resize) ===== */
+  /* ===== Global closers ===== */
   @HostListener('document:touchstart', ['$event'])
   onDocTouchStart(ev: TouchEvent) {
     if (!this._tt().visible) return;
@@ -478,7 +526,6 @@ export class CalendarViewComponent {
     const isBar = !!target.closest('.y-bar, .bar');
     if (!isTooltip && !isBar) this.onBarLeave();
   }
-
   @HostListener('document:click', ['$event'])
   onDocClick(ev: MouseEvent) {
     if (!this._tt().visible) return;
@@ -487,14 +534,10 @@ export class CalendarViewComponent {
     const isBar = !!target.closest('.y-bar, .bar');
     if (!isTooltip && !isBar) this.onBarLeave();
   }
-
-  @HostListener('window:scroll')
-  onScrollClose() {
+  @HostListener('window:scroll') onScrollClose() {
     if (this._tt().visible) this.onBarLeave();
   }
-
-  @HostListener('window:resize')
-  onResizeClose() {
+  @HostListener('window:resize') onResizeClose() {
     if (this._tt().visible) this.onBarLeave();
   }
 }
