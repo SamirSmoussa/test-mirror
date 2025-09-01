@@ -406,7 +406,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
 
   switchDateType(): void {
     console.log(this.eventService.viewMode());
-    const current: ViewMode = this.filter.get('dateType')?.value || 'year';
-    this.eventService.viewMode.set(current);
+    const current = this.filter.get('dateType')?.value;
+    this.eventService.viewMode.set(current ?? this.eventService.viewMode());
   }
 }
