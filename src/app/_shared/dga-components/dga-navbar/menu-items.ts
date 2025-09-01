@@ -21,7 +21,7 @@ export interface MenuItem {
   }[];
 }
 
-const cdn = environment.cdnUrl
+const cdn = environment.cdnUrl;
 
 // Create the base menu items array
 export const menuItems: MenuItem[] = [
@@ -128,7 +128,8 @@ export const menuItems: MenuItem[] = [
           },
           {
             title: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة',
-            titleEn: 'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)',
+            titleEn:
+              'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)',
             url: '/wtiira',
           },
         ],
@@ -152,24 +153,26 @@ export const menuItems: MenuItem[] = [
         titleEn: 'Information Center',
         hasTitle: true,
         url: '',
-        children: environment.production ? [
-          {
-            title: 'الأوراق البحثية والتقارير',
-            titleEn: 'Research papers and reports',
-            url: '/reports',
-          },
-        ] : [
-          {
-            title: 'الأوراق البحثية والتقارير',
-            titleEn: 'Research papers and reports',
-            url: '/reports',
-          },
-          {
-            titleEn: 'Consumption Tariff',
-            title: 'تعريفة الاستهلاك',
-            url: '/consumption-tariff',
-          },
-        ]
+        children: environment.production
+          ? [
+              {
+                title: 'الأوراق البحثية والتقارير',
+                titleEn: 'Research papers and reports',
+                url: '/reports',
+              },
+            ]
+          : [
+              {
+                title: 'الأوراق البحثية والتقارير',
+                titleEn: 'Research papers and reports',
+                url: '/reports',
+              },
+              {
+                titleEn: 'Consumption Tariff',
+                title: 'تعريفة الاستهلاك',
+                url: '/consumption-tariff',
+              },
+            ],
       },
       {
         title: 'البيانات المفتوحة',
@@ -180,8 +183,9 @@ export const menuItems: MenuItem[] = [
           {
             title: 'لمحة عن البيانات المفتوحة',
             titleEn: 'Overview of Open Data',
-            url: '/open-data-overview'
-          }, {
+            url: '/open-data-overview',
+          },
+          {
             title: 'مكتبة البيانات المفتوحة',
             titleEn: 'Open Data Library',
             url: '/open-data-library',
@@ -202,17 +206,15 @@ export const menuItems: MenuItem[] = [
           {
             title: 'طلب مشاركة البيانات',
             titleEn: 'Request for Data Sharing',
-            url: '/open-data-request'
+            url: '/open-data-request',
           },
           {
             title: 'طلب بيانات عامة',
             titleEn: 'Public Data Request',
-            url: '/public-data-request'
-          }
-
+            url: '/public-data-request',
+          },
         ],
-      }
-
+      },
     ],
   },
 
@@ -232,13 +234,11 @@ export const menuItems: MenuItem[] = [
             url: '/water-sector-governance',
           },
           {
-
             title: 'تحليــة الميــاه​',
             titleEn: 'Water Desalination​',
             url: '/related-sectors/swcc',
           },
           {
-
             title: 'شركة نقل المياه',
             titleEn: 'Water Transmission Company​',
             url: '/related-sectors/wttco',
@@ -293,29 +293,46 @@ export const menuItems: MenuItem[] = [
             url: cdn + 'Reports/SWA_Brand_Guideline.pdf',
             external: true,
           },
+          {
+            title: 'روزنامة الفعاليات',
+            titleEn: 'Events Calendar',
+            url: '/events',
+          },
         ],
       },
     ],
   },
 
   // Conditionally add investment opportunities
-  ...(environment.staging ? [{
-    title: 'الفرص الإستثمارية',
-    titleEn: 'Investment opportunities',
-    url: '',
-    children: [
-      {
-        title: 'الفرص الإستثمارية',
-        titleEn: 'Investment opportunities',
-        hasTitle: true,
-        children: [
-          { title: 'نبذة عن الفرص الإستثمارية', titleEn: 'About Investment opportunities', url: '/investment-chances' },
-          { title: 'مجال التوطين', titleEn: 'Localization opportunities', url: '/localization-field' },
-          //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
-        ],
-      },
-    ],
-  }] : []),
+  ...(environment.staging
+    ? [
+        {
+          title: 'الفرص الإستثمارية',
+          titleEn: 'Investment opportunities',
+          url: '',
+          children: [
+            {
+              title: 'الفرص الإستثمارية',
+              titleEn: 'Investment opportunities',
+              hasTitle: true,
+              children: [
+                {
+                  title: 'نبذة عن الفرص الإستثمارية',
+                  titleEn: 'About Investment opportunities',
+                  url: '/investment-chances',
+                },
+                {
+                  title: 'مجال التوطين',
+                  titleEn: 'Localization opportunities',
+                  url: '/localization-field',
+                },
+                //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
+              ],
+            },
+          ],
+        },
+      ]
+    : []),
   {
     title: 'تواصل معنا',
     titleEn: 'Contact Us',
