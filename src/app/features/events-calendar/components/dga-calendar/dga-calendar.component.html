@@ -46,10 +46,11 @@
         <div class="bars-abs my-2">
           <div class="bar flex flex-col justify-center rounded-e" *ngFor="let b of weekSpansSig()[wi]"
             [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + b.eventLiveStatus"
-            [style.gridColumn]="b.colStart + ' / span ' + b.colSpan" (click)="onEventClick(b.event)"
+            [style.gridColumn]="b.colStart + ' / span ' + b.colSpan" (click)="onBarClick($event, b.event)"
             [title]="lang === 'ar' ? b.event.titleAr : b.event.titleEn" (mouseenter)="onBarEnter($event, b.event)"
             (mousemove)="onBarMove($event)" (mouseleave)="onBarLeave()" (blur)="onBarLeave()"
-            (touchstart)="onBarTouch($event, b.event)">
+            (touchstart)="onBarTouchStart($event, b.event)" (touchmove)="onBarTouchMove($event)"
+            (touchend)="onBarTouchEnd($event)">
             <span class="bar-label">
               {{ lang === 'ar' ? b.event.titleAr : b.event.titleEn }}
             </span>
@@ -59,6 +60,7 @@
             </p>
           </div>
         </div>
+
       </div>
     </div>
   </div>
@@ -68,6 +70,7 @@
 <ng-container *ngIf="viewMode() === 'year'">
   <div class="year-grid grid grid-cols-1 md:grid-cols-3 gap-3 overflow-hidden ">
     <div class="y-card" *ngFor="let m of monthsArr">
+
       <div class="y-title text-center cursor-pointer hover:text-[#1b8354]" (click)="goToMonth(m)" tabindex="0"
         (keydown.enter)="goToMonth(m)" (keydown.space)="goToMonth(m)">
         {{
@@ -82,9 +85,10 @@
       <div class="y-list my-2" (click)="$event.stopPropagation()">
         <div class="y-bar flex flex-col justify-center rounded-e" *ngFor="let e of eventsByMonthSig(m)()"
           [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + e.eventLiveStatus"
-          (click)="onEventClick(e); $event.stopPropagation()" [title]="lang === 'ar' ? e.titleAr : e.titleEn"
+          (click)="onBarClick($event, e)" [title]="lang === 'ar' ? e.titleAr : e.titleEn"
           (mouseenter)="onBarEnter($event, e)" (mousemove)="onBarMove($event)" (mouseleave)="onBarLeave()"
-          (blur)="onBarLeave()" (touchstart)="onBarTouch($event, e)">
+          (blur)="onBarLeave()" (touchstart)="onBarTouchStart($event, e)" (touchmove)="onBarTouchMove($event)"
+          (touchend)="onBarTouchEnd($event)">
           <span class="bar-label whitespace-normal break-words">
             {{ lang === 'ar' ? e.titleAr : e.titleEn }}
           </span>
@@ -93,6 +97,7 @@
           </p>
         </div>
       </div>
+
     </div>
   </div>
 </ng-container>
@@ -110,8 +115,7 @@
       <div class="dga-tt-val" [innerHTML]="truncatePlain(
              lang === 'ar' ? tt().event?.descriptionAr : tt().event?.descriptionEn,
              200,'.....'
-           )">
-      </div>
+           )"></div>
     </div>
 
     <div class="flex flex-col mb-2" *ngIf="tt().event?.startDate && tt().event?.endDate">
@@ -135,19 +139,13 @@
 
     <div class="flex flex-col mb-2" *ngIf="tt().event?.typeAr || tt().event?.typeEn">
       <span class="dga-tt-label">{{ lang === 'ar' ? 'النوع' : 'Type' }}</span>
-      <span class="dga-tt-val">
-        {{ lang === 'ar' ? tt().event?.typeAr : tt().event?.typeEn }}
-      </span>
+      <span class="dga-tt-val">{{ lang === 'ar' ? tt().event?.typeAr : tt().event?.typeEn }}</span>
     </div>
 
-    <div class="flex flex-col mb-2" *ngIf="tt().event?.eventLiveStatus">
+    <div class="flex flex-col mb-2" *ngIf="tt().event?.eventLiveStatus !== undefined">
       <span class="dga-tt-label">{{ lang === 'ar' ? 'الحالة' : 'Status' }}</span>
-      <span class="dga-tt-val">
-        {{ statusLabel(tt().event?.eventLiveStatus ?? 0) }}
-      </span>
+      <span class="dga-tt-val">{{ statusLabel(tt().event?.eventLiveStatus ?? 0) }}</span>
     </div>
-
-
   </div>
   <div class="dga-tt-arrow" [ngClass]="'side-' + tt().side"></div>
 </div>
