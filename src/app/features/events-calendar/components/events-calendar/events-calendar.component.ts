@@ -116,7 +116,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     status: [''], // "0" | "1" | "2" | "3" (strings)
     type: [''], // value = typeEn
     location: [''], // value = locationEn
-    dateType: [this.eventService.viewMode()],
+    dateType: [],
   });
 
   // Filter options
@@ -397,6 +397,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
   // الدالة لتغيير العرض
   switchView(mode: 'card' | 'calendar') {
     this.viewMode = mode;
+    this.filter.get('dateType')?.setValue(null);
   }
 
   openEvent(event: EventDto) {
@@ -405,7 +406,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
 
   switchDateType(): void {
     console.log(this.eventService.viewMode());
-    const current: ViewMode = this.filter.get('dateType')?.value ?? 'year';
+    const current: ViewMode = this.filter.get('dateType')?.value || 'year';
     this.eventService.viewMode.set(current);
   }
 }

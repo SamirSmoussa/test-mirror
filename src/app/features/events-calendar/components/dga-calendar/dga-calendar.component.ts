@@ -2,9 +2,14 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   EventEmitter,
+  HostListener,
+  Inject,
   Input,
   Output,
+  PLATFORM_ID,
+  ViewChild,
   computed,
   signal,
 } from '@angular/core';
@@ -132,7 +137,10 @@ export class CalendarViewComponent {
     return this.monthLabelSig();
   }
 
-  constructor(private eventService: EventsCalendarService) {}
+  constructor(
+    private eventService: EventsCalendarService,
+    @Inject(PLATFORM_ID) private platformId: Object // إضافة فقط
+  ) {}
 
   dayChipLabel = (d: Date) => {
     const m = d.getMonth();
