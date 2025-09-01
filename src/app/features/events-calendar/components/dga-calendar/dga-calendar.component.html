@@ -1,11 +1,9 @@
 <!-- Header -->
 <div class="flex items-center justify-between mb-6">
-
   <app-dga-button
     [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white border border-[var(--dga-primary-btn-color)]'"
     [title]="'<'" (click)="prev()" aria-label="Previous">
   </app-dga-button>
-
 
   <div class="title">
     {{ viewMode() === 'year' ? '' : monthLabel }} {{ yearVal }}
@@ -16,7 +14,6 @@
     [title]="'>'" (click)="next()" aria-label="Next">
   </app-dga-button>
 </div>
-
 
 <!-- ===== MONTH VIEW ===== -->
 <ng-container *ngIf="viewMode() === 'month'">
@@ -30,6 +27,7 @@
     <div class="month-weeks">
       <div class="week" *ngFor="let w of weeksSig(); index as wi" [style.--day-h.px]="weekDayHeightsSig()[wi]"
         [style.--bars-top.px]="dayHeaderH">
+
         <!-- Days grid (رقم اليوم فقط) -->
         <div class="days-grid">
           <div class="day" *ngFor="let cell of w" [class.muted]="!cell.inMonth">
@@ -49,25 +47,27 @@
           <div class="bar flex flex-col justify-center rounded-e" *ngFor="let b of weekSpansSig()[wi]"
             [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + b.eventLiveStatus"
             [style.gridColumn]="b.colStart + ' / span ' + b.colSpan" (click)="onEventClick(b.event)"
-            [title]="lang === 'ar' ? b.event.titleAr : b.event.titleEn">
-            <span class="bar-label">{{ lang === 'ar' ? b.event.titleAr : b.event.titleEn }}</span>
+            [title]="lang === 'ar' ? b.event.titleAr : b.event.titleEn" (mouseenter)="onBarEnter($event, b.event)"
+            (mousemove)="onBarMove($event)" (mouseleave)="onBarLeave()" (blur)="onBarLeave()"
+            (touchstart)="onBarTouch($event, b.event)">
+            <span class="bar-label">
+              {{ lang === 'ar' ? b.event.titleAr : b.event.titleEn }}
+            </span>
             <p class="text-[#6C737F] font-normal truncate">
               {{ lang === 'ar' ? b.event.locationAr : b.event.locationEn }} |
-              {{ b.event.startDate | date:'HH:mm' }} -
-              {{ b.event.endDate | date:'HH:mm' }}</p>
+              {{ b.event.startDate | date:'HH:mm' }} - {{ b.event.endDate | date:'HH:mm' }}
+            </p>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </ng-container>
 
-<!-- ===== YEAR VIEW (كما هو) ===== -->
+<!-- ===== YEAR VIEW ===== -->
 <ng-container *ngIf="viewMode() === 'year'">
   <div class="year-grid grid grid-cols-1 md:grid-cols-3 gap-3 overflow-hidden ">
-    <div class="y-card " *ngFor="let m of monthsArr">
-
+    <div class="y-card" *ngFor="let m of monthsArr">
       <div class="y-title text-center cursor-pointer hover:text-[#1b8354]" (click)="goToMonth(m)" tabindex="0"
         (keydown.enter)="goToMonth(m)" (keydown.space)="goToMonth(m)">
         {{
@@ -82,14 +82,72 @@
       <div class="y-list my-2" (click)="$event.stopPropagation()">
         <div class="y-bar flex flex-col justify-center rounded-e" *ngFor="let e of eventsByMonthSig(m)()"
           [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + e.eventLiveStatus"
-          (click)="onEventClick(e); $event.stopPropagation()" [title]="lang === 'ar' ? e.titleAr : e.titleEn">
-          <span class="bar-label">{{ lang === 'ar' ? e.titleAr : e.titleEn }}</span>
+          (click)="onEventClick(e); $event.stopPropagation()" [title]="lang === 'ar' ? e.titleAr : e.titleEn"
+          (mouseenter)="onBarEnter($event, e)" (mousemove)="onBarMove($event)" (mouseleave)="onBarLeave()"
+          (blur)="onBarLeave()" (touchstart)="onBarTouch($event, e)">
+          <span class="bar-label whitespace-normal break-words">
+            {{ lang === 'ar' ? e.titleAr : e.titleEn }}
+          </span>
           <p class="text-[#6C737F] font-normal">
             {{ lang === 'ar' ? e.locationAr : e.locationEn }}
           </p>
         </div>
       </div>
-
     </div>
   </div>
 </ng-container>
+
+<!-- ===== Tooltip Overlay ===== -->
+<div class="dga-tt" *ngIf="tt().visible" [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [style.left.px]="tt().x"
+  [style.top.px]="tt().y">
+  <div class="dga-tt-card" [ngClass]="'status-' + (tt().event?.eventLiveStatus ?? 0)">
+    <p class="dga-tt-title text-center text-[var(--color-primary)]">
+      {{ lang === 'ar' ? tt().event?.titleAr : tt().event?.titleEn }}
+    </p>
+
+    <div class="flex flex-col mb-2">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'الوصف' : 'Description' }}</span>
+      <div class="dga-tt-val" [innerHTML]="truncatePlain(
+             lang === 'ar' ? tt().event?.descriptionAr : tt().event?.descriptionEn,
+             200,'.....'
+           )">
+      </div>
+    </div>
+
+    <div class="flex flex-col mb-2" *ngIf="tt().event?.startDate && tt().event?.endDate">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'التاريخ' : 'Date' }}</span>
+      <span class="dga-tt-val">
+        {{ tt().event?.startDate | date:'yyyy-MM-dd' }} – {{ tt().event?.endDate | date:'yyyy-MM-dd' }}
+      </span>
+    </div>
+
+    <div class="flex flex-col mb-2" *ngIf="tt().event?.startDate && tt().event?.endDate">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'الوقت' : 'Time' }}</span>
+      <span class="dga-tt-val">
+        {{ tt().event?.startDate | date:'HH:mm' }} – {{ tt().event?.endDate | date:'HH:mm' }}
+      </span>
+    </div>
+
+    <div class="flex flex-col mb-2" *ngIf="(lang==='ar' ? tt().event?.locationAr : tt().event?.locationEn)">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'الموقع' : 'Location' }}</span>
+      <span class="dga-tt-val">{{ lang==='ar' ? tt().event?.locationAr : tt().event?.locationEn }}</span>
+    </div>
+
+    <div class="flex flex-col mb-2" *ngIf="tt().event?.typeAr || tt().event?.typeEn">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'النوع' : 'Type' }}</span>
+      <span class="dga-tt-val">
+        {{ lang === 'ar' ? tt().event?.typeAr : tt().event?.typeEn }}
+      </span>
+    </div>
+
+    <div class="flex flex-col mb-2" *ngIf="tt().event?.eventLiveStatus">
+      <span class="dga-tt-label">{{ lang === 'ar' ? 'الحالة' : 'Status' }}</span>
+      <span class="dga-tt-val">
+        {{ statusLabel(tt().event?.eventLiveStatus ?? 0) }}
+      </span>
+    </div>
+
+
+  </div>
+  <div class="dga-tt-arrow" [ngClass]="'side-' + tt().side"></div>
+</div>
