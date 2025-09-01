@@ -23,7 +23,7 @@
 
     <!-- Search Input -->
     <form class="w-full md:w-[35%] lg:w-[30%]" [formGroup]="form">
-      <app-search-input [placeholder]="en == 'en' ? 'Search for news' : 'بحث عن الأخبار'"
+      <app-search-input [placeholder]="en == 'en' ? 'Search for events' : 'بحث عن فعاليات'"
         [formControl]="$any(form.get('search'))" (input)="applyFilters()">
       </app-search-input>
     </form>
@@ -52,8 +52,8 @@
 
     <form *ngIf="viewMode === 'calendar'" [formGroup]="filter" class="w-full md:w-[35%] lg:w-[20%]">
       <!-- Sort Dropdown -->
-      <app-dropdown-input [formControl]="$any(filter.get('dateType'))" [options]="dateType" (click)="switchDateType()"
-        [placeholder]="en == 'en' ? 'Select type of calendar' : 'نوع التقويم'">
+      <app-dropdown-input [formControl]="$any(filter.get('dateType'))" [options]="dateType"
+        (onSelect)="switchDateType()" [placeholder]="en == 'en' ? 'Select type of calendar' : 'نوع التقويم'">
       </app-dropdown-input>
     </form>
   </div>

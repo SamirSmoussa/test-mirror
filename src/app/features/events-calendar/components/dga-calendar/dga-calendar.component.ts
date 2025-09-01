@@ -1,15 +1,13 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   EventEmitter,
   HostListener,
   Inject,
   Input,
   Output,
   PLATFORM_ID,
-  ViewChild,
   computed,
   signal,
 } from '@angular/core';
@@ -18,8 +16,7 @@ import { EventDto } from '../../model/event-calendar.model';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { EventsCalendarService } from '../../services/events-calendar.service';
 
-/** نموذج الحدث */
-
+/** نموذج الخلايا */
 type DayCell = { date: Date; inMonth: boolean };
 type Span = {
   event: EventDto;
@@ -27,7 +24,7 @@ type Span = {
   colStart: number; // 1..7
   colSpan: number; // 1..7
   lane: number; // 0..N
-  y: number; // translateY(px) داخل طبقة الأشرطة
+  y: number; // translateY(px)
 };
 
 @Component({
@@ -43,7 +40,6 @@ export class CalendarViewComponent {
   @Input({ required: true }) set events(v: EventDto[] | null) {
     this._events.set(v ?? []);
   }
-
   @Input() set view(v: any) {
     if (v) this.eventService.viewMode.set(v);
   }
@@ -58,27 +54,38 @@ export class CalendarViewComponent {
   private year = signal<number>(new Date().getFullYear());
   private month = signal<number>(new Date().getMonth());
 
-  /* ===== Month sizing (متوافقة مع الشكل المطلوب) ===== */
-  private readonly DAY_HEADER_H = 28; // منطقة رقم اليوم
+  /* ===== Sizing ===== */
+  private readonly DAY_HEADER_H = 28;
   dayHeaderH = this.DAY_HEADER_H;
 
-  private readonly BAR_H = 64; // ارتفاع شريط متعدد الأيام
-  private readonly BAR_GAP = 4; // تباعد بين الأشرطة في نفس اليوم (px)
+  private readonly BAR_H = 64;
+  private readonly BAR_GAP = 4;
   private readonly BAR_TOP_PAD = 4;
   private readonly BAR_BOTTOM_PAD = 8;
 
-  private readonly PILL_H = 26; // ارتفاع الـ pill لحدث يوم واحد
-  private readonly PILL_GAP = 4; // التباعد بين الـ pills داخل اليوم
+  private readonly PILL_H = 26;
+  private readonly PILL_GAP = 4;
   private readonly PILL_TOP_PAD = 2;
   private readonly PILL_BOTTOM_PAD = 4;
 
-  private readonly BASE_DAY_H = 180; // أقل ارتفاع لخلية اليوم
+  private readonly BASE_DAY_H = 180;
 
-  /* ===== Year sizing (كما كانت) ===== */
+  /* ===== Year sizing ===== */
   private readonly YEAR_COLS = 4;
   private readonly YEAR_BASE_H = 84;
   private readonly YEAR_PER_ITEM = 28;
   private readonly YEAR_INSET = 16;
+
+  /* ===== Environment/SSR ===== */
+  private readonly isBrowser: boolean;
+  private mobileHideTimer?: any;
+
+  constructor(
+    private eventService: EventsCalendarService,
+    @Inject(PLATFORM_ID) platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
 
   /* ===== Labels ===== */
   weekDaysSig = computed(() =>
@@ -137,11 +144,6 @@ export class CalendarViewComponent {
     return this.monthLabelSig();
   }
 
-  constructor(
-    private eventService: EventsCalendarService,
-    @Inject(PLATFORM_ID) private platformId: Object // إضافة فقط
-  ) {}
-
   dayChipLabel = (d: Date) => {
     const m = d.getMonth();
     const dd = d.getDate().toString().padStart(2, '0');
@@ -154,7 +156,7 @@ export class CalendarViewComponent {
   private endOf(e: EventDto) {
     return new Date(e.endDate ?? e.startDate);
   }
-  private sameDay(a: Date, b: Date) {
+  sameDay(a: Date, b: Date) {
     return (
       a.getFullYear() === b.getFullYear() &&
       a.getMonth() === b.getMonth() &&
@@ -185,7 +187,7 @@ export class CalendarViewComponent {
     return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
   }
 
-  /* ===== Month view: الشبكة 6 أسابيع ===== */
+  /* ===== Month view grid ===== */
   weeksSig = computed<DayCell[][]>(() => {
     const y = this.year();
     const m = this.month();
@@ -200,21 +202,17 @@ export class CalendarViewComponent {
     return Array.from({ length: 6 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
   });
 
-  /** جميع أحداث هذا الشهر */
   monthEventsSig = computed(() => {
     const y = this.year(),
       m = this.month();
     return this._events().filter((e) => this.inMonth(e, m, y));
   });
 
-  /** فهرس أحداث اليوم الواحد (pill) حسب التاريخ */
   pillsIndexSig = computed(() => {
     const map = new Map<string, EventDto[]>();
     for (const e of this.monthEventsSig()) {
       const s = new Date(e.startDate);
-      const en = this.endOf(e);
-      if (!this.isSingleDay(e)) continue; // فقط يوم واحد
-      // إذا امتدّ يوم واحد لكنه ظهر في شهر آخر، لن نكرره هنا
+      if (!this.isSingleDay(e)) continue;
       if (s.getMonth() !== this.month() || s.getFullYear() !== this.year())
         continue;
       const k = this.keyOf(s);
@@ -222,14 +220,11 @@ export class CalendarViewComponent {
     }
     return map;
   });
-
   pillsForDate = (d: Date) => this.pillsIndexSig().get(this.keyOf(d)) ?? [];
 
   weekSpansSig = computed<Span[][]>(() => {
     const weeks = this.weeksSig();
     const out: Span[][] = weeks.map(() => []);
-
-    // ترتيب يقلل التصادمات: أبكر بداية ثم أقصر مدة
     const sorted = [...this.monthEventsSig()].sort((a, b) => {
       const as = new Date(a.startDate).getTime();
       const bs = new Date(b.startDate).getTime();
@@ -242,7 +237,6 @@ export class CalendarViewComponent {
     for (const ev of sorted) {
       const s = new Date(ev.startDate);
       const en = new Date(ev.endDate ?? ev.startDate);
-
       weeks.forEach((week, wi) => {
         const ws = new Date(
           week[0].date.getFullYear(),
@@ -260,14 +254,13 @@ export class CalendarViewComponent {
           59,
           59
         );
-        if (en < ws || s > we) return; // لا يتقاطع مع هذا الأسبوع
+        if (en < ws || s > we) return;
 
         const startCol = Math.max(0, s > ws ? s.getDay() : 0);
         const endCol = Math.min(6, en < we ? en.getDay() : 6);
         const colStart = startCol + 1;
-        const colSpan = Math.max(1, endCol - startCol + 1); // single-day => 1
+        const colSpan = Math.max(1, endCol - startCol + 1);
 
-        // احجز lane بلا تداخل أفقي
         const used: boolean[] = [];
         for (const b of out[wi]) {
           const overlap = !(
@@ -279,7 +272,6 @@ export class CalendarViewComponent {
         let lane = 0;
         while (used[lane]) lane++;
 
-        // y = موضعه الرأسي داخل طبقة الأشرطة
         const step = this.BAR_H + this.BAR_GAP;
         const y = this.BAR_TOP_PAD + lane * step;
 
@@ -319,18 +311,17 @@ export class CalendarViewComponent {
     computed(() =>
       this._events().filter((e) => this.inMonth(e, mIdx, this.year()))
     );
-  monthCountsSig = computed(() => {
-    const y = this.year();
-    return this.monthsArr.map(
-      (m) => this._events().filter((e) => this.inMonth(e, m, y)).length
-    );
-  });
+  monthCountsSig = computed(() =>
+    this.monthsArr.map(
+      (m) =>
+        this._events().filter((e) => this.inMonth(e, m, this.year())).length
+    )
+  );
   monthCardHeightsSig = computed(() => {
     const counts = this.monthCountsSig();
     return counts.map(
       (c) => this.YEAR_BASE_H + c * this.YEAR_PER_ITEM + this.YEAR_INSET
     );
-    // سيُعادل لاحقًا في الـ CSS للشبكة
   });
 
   /* ===== Actions ===== */
@@ -369,7 +360,141 @@ export class CalendarViewComponent {
     this.eventClick.emit(e);
   }
   goToMonth(m: number) {
-    this.month.set(m); // jump to clicked month
-    this.eventService.viewMode.set('month'); // switch to month view
+    this.month.set(m);
+    this.eventService.viewMode.set('month');
+  }
+
+  /* ===== Tooltip state ===== */
+  private _tt = signal<{
+    visible: boolean;
+    x: number;
+    y: number;
+    side: 'top' | 'bottom';
+    event: EventDto | null;
+  }>({
+    visible: false,
+    x: 0,
+    y: 0,
+    side: 'top',
+    event: null,
+  });
+  tt = () => this._tt();
+
+  private clampTooltip(x: number, y: number) {
+    // SSR-safe: لا تعتمد على window عند السيرفر
+    const vw = this.isBrowser ? window.innerWidth : 1200;
+    const vh = this.isBrowser ? window.innerHeight : 800;
+    const w = 340;
+    const h = 160;
+    const pad = 12;
+
+    let nx = Math.min(Math.max(x, pad + w / 2), vw - pad - w / 2);
+    let ny = y;
+
+    const topSpace = y;
+    const bottomSpace = vh - y;
+    const side: 'top' | 'bottom' = topSpace >= h + 30 ? 'top' : 'bottom';
+
+    if (side === 'bottom') ny = Math.min(y + h + 30, vh - pad);
+    else ny = Math.max(y, pad + h);
+
+    return { x: nx, y: ny, side };
+  }
+
+  onBarEnter(ev: MouseEvent, e: EventDto) {
+    if (!this.isBrowser) return;
+    const { x, y, side } = this.clampTooltip(ev.clientX, ev.clientY - 12);
+    this._tt.set({ visible: true, x, y, side, event: e });
+  }
+  onBarMove(ev: MouseEvent) {
+    if (!this._tt().visible || !this.isBrowser) return;
+    const { x, y, side } = this.clampTooltip(ev.clientX, ev.clientY - 12);
+    this._tt.set({ ...this._tt(), x, y, side });
+  }
+  onBarLeave() {
+    if (this.mobileHideTimer) {
+      clearTimeout(this.mobileHideTimer);
+      this.mobileHideTimer = undefined;
+    }
+    this._tt.set({ visible: false, x: 0, y: 0, side: 'top', event: null });
+  }
+  onBarTouch(ev: TouchEvent, e: EventDto) {
+    if (!this.isBrowser) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const t = ev.touches?.[0] ?? ev.changedTouches?.[0];
+    if (!t) return;
+
+    // Toggle على نفس العنصر
+    if (this._tt().visible && this._tt().event?.id === e.id) {
+      this.onBarLeave();
+      return;
+    }
+
+    const { x, y, side } = this.clampTooltip(t.clientX, t.clientY);
+    this._tt.set({ visible: true, x, y, side, event: e });
+
+    if (this.mobileHideTimer) clearTimeout(this.mobileHideTimer);
+    this.mobileHideTimer = setTimeout(() => {
+      if (this._tt().event?.id === e.id) this.onBarLeave();
+    }, 3000);
+  }
+
+  /** ترجمة حالة البث */
+  statusLabel(code: number) {
+    const map = {
+      0: { ar: 'غير مباشر', en: 'Not Live' },
+      1: { ar: 'قادم', en: 'Upcoming' },
+      2: { ar: 'جاري', en: 'Ongoing' },
+      3: { ar: 'منتهي', en: 'Completed' },
+    } as const;
+    const item = (map as any)[code] ?? map[0];
+    return this.lang === 'ar' ? item.ar : item.en;
+  }
+
+  /** تقصير آمن للوصف */
+  truncatePlain(value: any, limit = 100, ellipsis = '.....'): string {
+    if (value == null) return '';
+    const text = value
+      .toString()
+      .replace(/<[^>]*>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text.length <= limit) return text;
+    let clipped = text.slice(0, limit);
+    const lastSpace = clipped.lastIndexOf(' ');
+    if (lastSpace > Math.floor(limit * 0.6))
+      clipped = clipped.slice(0, lastSpace);
+    clipped = clipped.replace(/[.,;:!?\u061F]+$/u, '');
+    return clipped + ellipsis;
+  }
+
+  /* ===== Global closers (touch/click/scroll/resize) ===== */
+  @HostListener('document:touchstart', ['$event'])
+  onDocTouchStart(ev: TouchEvent) {
+    if (!this._tt().visible) return;
+    const target = ev.target as HTMLElement;
+    const isTooltip = !!target.closest('.dga-tt-card');
+    const isBar = !!target.closest('.y-bar, .bar');
+    if (!isTooltip && !isBar) this.onBarLeave();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocClick(ev: MouseEvent) {
+    if (!this._tt().visible) return;
+    const target = ev.target as HTMLElement;
+    const isTooltip = !!target.closest('.dga-tt-card');
+    const isBar = !!target.closest('.y-bar, .bar');
+    if (!isTooltip && !isBar) this.onBarLeave();
+  }
+
+  @HostListener('window:scroll')
+  onScrollClose() {
+    if (this._tt().visible) this.onBarLeave();
+  }
+
+  @HostListener('window:resize')
+  onResizeClose() {
+    if (this._tt().visible) this.onBarLeave();
   }
 }
