@@ -4,11 +4,14 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { DgaToasterService } from '../../../_shared/_dga-toaster/services/dga-toaster.service';
+
 import {
   EventDto,
   EventsResponse,
   PaginatedEvents,
 } from '../model/event-calendar.model';
+export type ViewMode = 'year' | 'month';
 
 @Injectable({ providedIn: 'root' })
 export class EventsCalendarService {
@@ -18,6 +21,7 @@ export class EventsCalendarService {
 
   /** Signal holds API events directly */
   private eventsSig = signal<EventDto[]>([]);
+  viewMode = signal<ViewMode>('year');
 
   constructor(private http: HttpClient) {}
 
@@ -25,12 +29,12 @@ export class EventsCalendarService {
 
   // Change the return type of getAllEvents to Observable<PaginatedEvents>
   getAllEvents(): Observable<EventDto> {
-    const url = `${this.baseUrl}/api/event/all`;
+    const url = `${this.baseUrl}/api/event/published`;
     return this.http.get<EventDto>(url).pipe(map((res) => res));
   }
 
-  getEventById(id: string | number): Observable<EventDto> {
-    const url = `${this.baseUrl}/api/event/${id}`;
+  getEventBySlug(slug: string): Observable<EventDto> {
+    const url = `${this.baseUrl}/api/event/slug/${slug}`;
     return this.http.get<EventDto>(url).pipe(
       map((dto) => {
         // update or insert into signal

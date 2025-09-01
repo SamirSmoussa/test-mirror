@@ -5,6 +5,7 @@ import {
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  signal,
 } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -26,7 +27,10 @@ import { SearchInputComponent } from '../../../../_shared/_forms/search-input/se
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 
-import { EventsCalendarService } from '../../services/events-calendar.service';
+import {
+  EventsCalendarService,
+  ViewMode,
+} from '../../services/events-calendar.service';
 import { EventDto } from '../../model/event-calendar.model';
 import { CalendarViewComponent } from '../dga-calendar/dga-calendar.component';
 
@@ -60,6 +64,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
 
   // ssr
   isBrowser: boolean;
+  dateSwitcher = this.eventService.viewMode();
 
   // Navigation breadcrumbs
   previousRoutes: IPreviousRoutes[] = [
@@ -111,7 +116,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     status: [''], // "0" | "1" | "2" | "3" (strings)
     type: [''], // value = typeEn
     location: [''], // value = locationEn
-    dateType: [''], // reserved
+    dateType: [this.eventService.viewMode()],
   });
 
   // Filter options
@@ -208,14 +213,21 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
     // فلترة بالنوع (typeEn)
     if (type) {
       result = result.filter(
-        (e) => (e?.typeEn || '').toString().trim() === type
+        (e) =>
+          (this.en === 'en' ? e?.typeEn || '' : e?.typeAr || '')
+            .toString()
+            .trim() === type
       );
     }
 
     // فلترة بالموقع (locationEn)
     if (location) {
+      console.log('location', location);
       result = result.filter(
-        (e) => (e?.locationEn || '').toString().trim() === location
+        (e) =>
+          (this.en === 'en' ? e?.locationEn ?? '' : e?.locationAr ?? '')
+            .toString()
+            .trim() === location
       );
     }
 
@@ -285,7 +297,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
       if (en) typeMap.set(en, ar || undefined);
     }
     this.type = Array.from(typeMap.entries()).map(([enVal, arVal]) => ({
-      value: enVal,
+      value: this.en === 'ar' ? arVal || enVal : enVal,
       label: this.en === 'ar' ? arVal || enVal : enVal,
     }));
 
@@ -297,12 +309,15 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
       if (en) locationMap.set(en, ar || undefined);
     }
     this.location = Array.from(locationMap.entries()).map(([enVal, arVal]) => ({
-      value: enVal,
+      value: this.en === 'ar' ? arVal || enVal : enVal,
       label: this.en === 'ar' ? arVal || enVal : enVal,
     }));
 
     // (اختياري) dateType جاهزة مستقبلًا
-    this.dateType = [];
+    this.dateType = [
+      { value: 'year', label: this.en === 'ar' ? 'سنوي' : 'Year' },
+      { value: 'month', label: this.en === 'ar' ? 'شهري' : 'Monthly' },
+    ];
   }
 
   trackByFn(index: number, item: EventDto): number {
@@ -385,6 +400,12 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
   }
 
   openEvent(event: EventDto) {
-    this.router.navigate([`/events/${event.id}`]);
+    this.router.navigate([`/events/${event.slug}`]);
+  }
+
+  switchDateType(): void {
+    console.log(this.eventService.viewMode());
+    const current: ViewMode = this.filter.get('dateType')?.value ?? 'year';
+    this.eventService.viewMode.set(current);
   }
 }

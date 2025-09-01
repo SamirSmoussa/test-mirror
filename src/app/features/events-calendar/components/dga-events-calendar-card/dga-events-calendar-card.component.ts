@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { EventsCalendarService } from '../../services/events-calendar.service';
 import { EventDto } from '../../model/event-calendar.model';
+import { DgaToasterService } from '../../../../_shared/_dga-toaster/services/dga-toaster.service';
 
 @Component({
   selector: 'app-dga-events-calendar-card',
@@ -47,5 +48,19 @@ export class DgaEventsCalendarCardComponent {
 
   onImageError(event: any) {
     return this.eventsService.onImageError(event);
+  }
+
+  mapStatus(status: number | null | undefined): string {
+    if (status == null) return this.en === 'ar' ? 'غير معروف' : 'Unknown';
+
+    const statusMap: Record<number, { ar: string; en: string }> = {
+      0: { en: 'Not Live', ar: 'غير مباشر' },
+      1: { en: 'Upcoming', ar: 'قادم' },
+      2: { en: 'Ongoing', ar: 'جاري' },
+      3: { en: 'Completed', ar: 'منتهي' },
+    };
+
+    const i18n = statusMap[status] || { en: 'Unknown', ar: 'غير معروف' };
+    return this.en === 'ar' ? i18n.ar : i18n.en;
   }
 }

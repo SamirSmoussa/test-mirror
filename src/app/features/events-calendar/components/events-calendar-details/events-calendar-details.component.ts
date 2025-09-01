@@ -76,13 +76,13 @@ export class EventsCalendarDetailsComponent {
   }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (!id) {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    if (!slug) {
       this.router.navigate(['/404']);
       return;
     }
 
-    this.eventsCalendarService.getEventById(id).subscribe({
+    this.eventsCalendarService.getEventBySlug(slug).subscribe({
       next: (item) => {
         if (!item) {
           this.router.navigate(['/404']);

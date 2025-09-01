@@ -7,13 +7,13 @@
     <div class="flex gap-2">
       <!-- زر عرض البطاقات -->
       <app-dga-button [color]="viewMode === 'card'
-                    ? 'bg-[var(--dga-primary-btn-color)] text-white border border-[var(--dga-primary-btn-color)]'
+                    ? 'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white border border-[var(--dga-primary-btn-color)]'
                     : 'border border-[#D2D6DB] hover:bg-[#F3F4F6]'" [img]="viewMode === 'card' ? '../../../../../assets/images/events-calendar/card-ui-white.svg' : '      ../../../../../assets/images/events-calendar/card-ui.svg
 '" (click)="switchView('card')">
       </app-dga-button>
       <!-- زر عرض التقويم -->
       <app-dga-button [color]="viewMode === 'calendar'
-                    ? 'bg-[var(--dga-primary-btn-color)] text-white border border-[var(--dga-primary-btn-color)]'
+                    ? 'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white border border-[var(--dga-primary-btn-color)]'
                     : 'border border-[#D2D6DB] hover:bg-[#F3F4F6]'"
         [img]="viewMode === 'calendar' ? '../../../../../assets/images/events-calendar/calender-icon.svg' : '../../../../assets/images/events-calendar/calender-icon-black.svg'"
         (click)="switchView('calendar')">
@@ -47,6 +47,13 @@
       <!-- Sort Dropdown -->
       <app-dropdown-input [formControl]="$any(filter.get('location'))" [options]="location" (click)="applyFilters()"
         [placeholder]="en == 'en' ? 'Select location of event' : 'موقع الحدث'">
+      </app-dropdown-input>
+    </form>
+
+    <form *ngIf="viewMode === 'calendar'" [formGroup]="filter" class="w-full md:w-[35%] lg:w-[20%]">
+      <!-- Sort Dropdown -->
+      <app-dropdown-input [formControl]="$any(filter.get('dateType'))" [options]="dateType" (click)="switchDateType()"
+        [placeholder]="en == 'en' ? 'Select type of calendar' : 'نوع التقويم'">
       </app-dropdown-input>
     </form>
   </div>
@@ -90,7 +97,7 @@
   </div>
 
   <div *ngIf="viewMode === 'calendar'">
-    <app-dga-calendar [events]="events" [language]="'ar'" [view]="'month'" (eventClick)="openEvent($event)">
+    <app-dga-calendar [events]="events" [view]="dateSwitcher" (eventClick)="openEvent($event)">
     </app-dga-calendar>
 
   </div>

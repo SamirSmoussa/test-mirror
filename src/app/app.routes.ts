@@ -651,7 +651,7 @@ export const routes: Routes = [
   },
 
   {
-    path: 'events/:id',
+    path: 'events/:slug',
     loadComponent: () =>
       import(
         './features/events-calendar/components/events-calendar-details/events-calendar-details.component'

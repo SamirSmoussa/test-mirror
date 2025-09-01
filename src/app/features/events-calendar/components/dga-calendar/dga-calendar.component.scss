@@ -2,7 +2,7 @@
   display: block;
 }
 
-/* ===== Header ===== */
+/* Header */
 .cal-header {
   display: grid;
   grid-template-columns: 40px 1fr auto;
@@ -45,40 +45,52 @@
   border-color: #0ea5e9;
 }
 
-/* ===== Weekday header ===== */
+/* Weekday header */
 .wk {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
 .weekday {
-  background: #157f4b;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
+  color: #9da4ae;
+  font-weight: 600;
   text-align: center;
   padding: 0.6rem 0;
   border-radius: 10px;
   margin-bottom: 6px;
 }
 
-/* ===== Month grid ===== */
-.month-wrap {
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-.month-weeks {
-  display: grid;
-  grid-template-rows: repeat(6, auto);
+.wk .weekday:first-child,
+.wk .weekday:last-child {
+  color: #1b8354;
 }
 
-/* لكل أسبوع نضبط --day-h inline من الـ TS */
+/* 1) Clip everything to the rounded month card */
+.month-wrap {
+  position: relative;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden; /* <— important */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* 2) Make the outer grid follow the same radius so its borders don't poke out */
+.month-weeks .week:first-child .days-grid {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  overflow: hidden; /* clip the top-left/right grid borders */
+}
+.month-weeks .week:last-child .days-grid {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  overflow: hidden; /* clip the bottom-left/right grid borders */
+}
+
 .week {
   position: relative;
-  --day-h: 88px; /* قيمة افتراضية، تُستبدل لكل أسبوع من القالب */
-  --bar-h: 28px;
+  --day-h: 180px;
+  --bars-top: 28px;
+  --bar-h: 64px;
 }
 
 .days-grid {
@@ -89,112 +101,153 @@
 }
 .day {
   height: var(--day-h);
-  padding: 6px;
+  padding-top: var(--bars-top);
+  padding-inline: 6px;
   background: #fff;
   border-right: 1px solid #e5e7eb;
   border-bottom: 1px solid #e5e7eb;
   position: relative;
   box-sizing: border-box;
 }
-.day-chip {
-  position: absolute;
-  top: 6px;
-  inset-inline-start: 10px;
-  background: #f4f6f8;
-  color: #334155;
-  border: 1px solid #e5e7eb;
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.muted-chip {
-  background: #f8fafc;
-  color: #94a3b8;
+.day.muted {
+  background: #fafafa;
+  color: #9ca3af;
 }
 
-/* ===== Absolute bars overlay ===== */
-.bars-abs {
+/* رقم اليوم */
+.date-wrap {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  pointer-events: none;
+  inset-inline: 0;
+  top: 0;
+  height: var(--bars-top);
 }
-.bar {
-  pointer-events: auto;
+.day-number {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 6px;
+  font-weight: 600;
+  // color: #0f172a;
+}
+.today-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #157f4b;
+  color: #fff;
+  font-weight: 600;
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 6px;
+}
+
+/* Pills (single-day events) */
+.day-pills {
   position: relative;
-  height: var(--bar-h);
-  line-height: var(--bar-h);
-  margin-inline: 10px;
-  padding-inline: 12px 44px;
-  border-radius: 14px;
+  margin-top: 2px;
+}
+.pill {
+  height: 26px;
+  line-height: 26px;
+  border-radius: 10px;
+  padding-inline: 10px;
+  font-size: 13px;
+  font-weight: 700;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  border: 1px solid #e5e7eb;
+}
+.pill + .pill {
+  margin-top: 4px;
+} /* المسافة 4px */
+
+.pill-0 {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.pill-1 {
+  background: #fff7ed;
+  color: #92400e;
+}
+.pill-2 {
+  background: #e0f2fe;
+  color: #075985;
+}
+.pill-3 {
+  background: #f1fdf3;
+  color: #166534;
+}
+
+/* Bars (multi-day) */
+.bars-abs {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--bars-top);
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  pointer-events: none;
+  z-index: 1;
+}
+.bar {
+  pointer-events: auto;
+
+  position: relative;
+  height: var(--bar-h);
+  // line-height: var(--bar-h);
+  margin-inline: 8px;
+  padding-inline: 10px 40px;
+  // border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #fff;
-  background: #7a3f1a; /* افتراضي */
+  cursor: pointer;
 }
+
 .bar::before {
   content: "";
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  width: 6px;
-  background: #5b2d12;
-  border-radius: 14px 0 0 14px;
-}
-.time-badge {
-  position: absolute;
-  inset-inline-end: 8px;
-  inset-block-start: 3px;
-  background: #157f4b;
-  color: #fff;
-  font-weight: 800;
-  padding: 0 10px;
-  height: 22px;
-  line-height: 22px;
-  border-radius: 999px;
-  font-size: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-/* ألوان حسب الحالة (اختياري) */
-.status-0 {
-  background: #cbd5e1;
-  color: #0f172a;
-}
-.status-0::before {
-  background: #94a3b8;
-}
-.status-1 {
-  background: #7a3f1a;
-}
-.status-1::before {
+  width: 4px;
   background: #5b2d12;
 }
 .status-2 {
-  background: #0f766e;
+  background: #f3fcf6;
+  color: #074d31;
 }
 .status-2::before {
-  background: #115e59;
+  background: #074d31;
 }
 .status-3 {
-  background: #1e5f2e;
+  background: #fffde1;
+  color: #dba102;
 }
 .status-3::before {
-  background: #164a22;
+  background: #dba102;
+}
+.status-1 {
+  background: #edf4fd;
+  color: #1971e5;
+}
+.status-1::before {
+  background: #1971e5;
+}
+.status-0 {
+  background: #f9fafb;
+  color: #4d5761;
+}
+.status-0::before {
+  background: #4d5761;
 }
 
-/* ===== Year grid ===== */
+/* Year view */
 .year-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  align-items: start;
+  grid-auto-rows: minmax(300px, auto); /* كل صف على الأقل 300px */
 }
 .y-card {
   background: #fff;
@@ -202,10 +255,16 @@
   border-radius: 12px;
   padding: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
 }
+.year-grid .y-card:nth-child(even) {
+  background: #f9fafb;
+} /* لو أردتها odd بدّل even -> odd */
+
 .y-title {
   font-weight: 800;
-  color: #0f172a;
   margin-bottom: 8px;
   text-align: center;
 }
@@ -215,8 +274,6 @@
   gap: 6px;
 }
 .y-pill {
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
   padding: 6px 8px;
   font-size: 12px;
   overflow: hidden;
@@ -224,6 +281,28 @@
   white-space: nowrap;
 }
 
+.y-bar {
+  cursor: pointer;
+  position: relative;
+  pointer-events: auto;
+  min-height: 64px;
+  // line-height: 40px;
+  padding-inline: 10px 40px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-inline: 0;
+  /* افتراضي؛ سيتم استبداله عبر status-* */
+}
+.y-bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+}
 /* Footer */
 .footer-nav {
   display: flex;
