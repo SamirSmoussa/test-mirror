@@ -1,0 +1,315 @@
+:host {
+  display: block;
+}
+
+/* Header */
+.cal-header {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: #0f172a;
+}
+.view-toggle {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.seg {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.seg.active {
+  background: #0ea5e9;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+
+/* Weekday header */
+.wk {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.weekday {
+  color: #9da4ae;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.6rem 0;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.wk .weekday:first-child,
+.wk .weekday:last-child {
+  color: #1b8354;
+}
+
+/* 1) Clip everything to the rounded month card */
+.month-wrap {
+  position: relative;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden; /* <— important */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* 2) Make the outer grid follow the same radius so its borders don't poke out */
+.month-weeks .week:first-child .days-grid {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  overflow: hidden; /* clip the top-left/right grid borders */
+}
+.month-weeks .week:last-child .days-grid {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  overflow: hidden; /* clip the bottom-left/right grid borders */
+}
+
+.week {
+  position: relative;
+  --day-h: 180px;
+  --bars-top: 28px;
+  --bar-h: 64px;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #e5e7eb;
+  border-left: 1px solid #e5e7eb;
+}
+.day {
+  height: var(--day-h);
+  padding-top: var(--bars-top);
+  padding-inline: 6px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  box-sizing: border-box;
+}
+.day.muted {
+  background: #fafafa;
+  color: #9ca3af;
+}
+
+/* رقم اليوم */
+.date-wrap {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: var(--bars-top);
+}
+.day-number {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 6px;
+  font-weight: 600;
+  // color: #0f172a;
+}
+.today-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #157f4b;
+  color: #fff;
+  font-weight: 600;
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 6px;
+}
+
+/* Pills (single-day events) */
+.day-pills {
+  position: relative;
+  margin-top: 2px;
+}
+.pill {
+  height: 26px;
+  line-height: 26px;
+  border-radius: 10px;
+  padding-inline: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 1px solid #e5e7eb;
+}
+.pill + .pill {
+  margin-top: 4px;
+} /* المسافة 4px */
+
+.pill-0 {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.pill-1 {
+  background: #fff7ed;
+  color: #92400e;
+}
+.pill-2 {
+  background: #e0f2fe;
+  color: #075985;
+}
+.pill-3 {
+  background: #f1fdf3;
+  color: #166534;
+}
+
+/* Bars (multi-day) */
+.bars-abs {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--bars-top);
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  pointer-events: none;
+  z-index: 1;
+}
+.bar {
+  pointer-events: auto;
+
+  position: relative;
+  height: var(--bar-h);
+  // line-height: var(--bar-h);
+  margin-inline: 8px;
+  padding-inline: 10px 40px;
+  // border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: #5b2d12;
+}
+.status-2 {
+  background: #f3fcf6;
+  color: #074d31;
+}
+.status-2::before {
+  background: #074d31;
+}
+.status-3 {
+  background: #fffde1;
+  color: #dba102;
+}
+.status-3::before {
+  background: #dba102;
+}
+.status-1 {
+  background: #edf4fd;
+  color: #1971e5;
+}
+.status-1::before {
+  background: #1971e5;
+}
+.status-0 {
+  background: #f9fafb;
+  color: #4d5761;
+}
+.status-0::before {
+  background: #4d5761;
+}
+
+/* Year view */
+.year-grid {
+  grid-auto-rows: minmax(300px, auto); /* كل صف على الأقل 300px */
+}
+.y-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.year-grid .y-card:nth-child(even) {
+  background: #f9fafb;
+} /* لو أردتها odd بدّل even -> odd */
+
+.y-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.y-pill {
+  padding: 6px 8px;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.y-bar {
+  cursor: pointer;
+  position: relative;
+  pointer-events: auto;
+  min-height: 64px;
+  // line-height: 40px;
+  padding-inline: 10px 40px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-inline: 0;
+  /* افتراضي؛ سيتم استبداله عبر status-* */
+}
+.y-bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+}
+/* Footer */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.footer-nav .spacer {
+  flex: 1;
+}

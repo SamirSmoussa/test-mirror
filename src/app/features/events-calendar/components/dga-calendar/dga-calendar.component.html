@@ -1,0 +1,95 @@
+<!-- Header -->
+<div class="flex items-center justify-between mb-6">
+
+  <app-dga-button
+    [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white border border-[var(--dga-primary-btn-color)]'"
+    [title]="'<'" (click)="prev()" aria-label="Previous">
+  </app-dga-button>
+
+
+  <div class="title">
+    {{ viewMode() === 'year' ? '' : monthLabel }} {{ yearVal }}
+  </div>
+
+  <app-dga-button
+    [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white border border-[var(--dga-primary-btn-color)]'"
+    [title]="'>'" (click)="next()" aria-label="Next">
+  </app-dga-button>
+</div>
+
+
+<!-- ===== MONTH VIEW ===== -->
+<ng-container *ngIf="viewMode() === 'month'">
+  <!-- Weekday names -->
+  <div class="wk">
+    <div class="weekday text-[10px] md:text-[16px]" *ngFor="let d of weekDaysSig()">{{ d }}</div>
+  </div>
+
+  <!-- Month grid -->
+  <div class="month-wrap">
+    <div class="month-weeks">
+      <div class="week" *ngFor="let w of weeksSig(); index as wi" [style.--day-h.px]="weekDayHeightsSig()[wi]"
+        [style.--bars-top.px]="dayHeaderH">
+        <!-- Days grid (رقم اليوم فقط) -->
+        <div class="days-grid">
+          <div class="day" *ngFor="let cell of w" [class.muted]="!cell.inMonth">
+            <div class="date-wrap">
+              <ng-container *ngIf="!isToday(cell.date); else todayTpl">
+                <div class="day-number text-[10px] md:text-[16px]">{{ cell.date.getDate() }}</div>
+              </ng-container>
+              <ng-template #todayTpl>
+                <span class="today-badge w-7 h-7 text-[10px] md:text-[16px]">{{ cell.date.getDate() }}</span>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified bars: single-day (span=1) & multi-day (span>1) -->
+        <div class="bars-abs my-2">
+          <div class="bar flex flex-col justify-center rounded-e" *ngFor="let b of weekSpansSig()[wi]"
+            [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + b.eventLiveStatus"
+            [style.gridColumn]="b.colStart + ' / span ' + b.colSpan" (click)="onEventClick(b.event)"
+            [title]="lang === 'ar' ? b.event.titleAr : b.event.titleEn">
+            <span class="bar-label">{{ lang === 'ar' ? b.event.titleAr : b.event.titleEn }}</span>
+            <p class="text-[#6C737F] font-normal truncate">
+              {{ lang === 'ar' ? b.event.locationAr : b.event.locationEn }} |
+              {{ b.event.startDate | date:'HH:mm' }} -
+              {{ b.event.endDate | date:'HH:mm' }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ng-container>
+
+<!-- ===== YEAR VIEW (كما هو) ===== -->
+<ng-container *ngIf="viewMode() === 'year'">
+  <div class="year-grid grid grid-cols-1 md:grid-cols-3 gap-3 overflow-hidden ">
+    <div class="y-card " *ngFor="let m of monthsArr">
+
+      <div class="y-title text-center cursor-pointer hover:text-[#1b8354]" (click)="goToMonth(m)" tabindex="0"
+        (keydown.enter)="goToMonth(m)" (keydown.space)="goToMonth(m)">
+        {{
+        (lang === 'ar'
+        ? (['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'])[m]
+        :
+        (['January','February','March','April','May','June','July','August','September','October','November','December'])[m]
+        )
+        }}
+      </div>
+
+      <div class="y-list my-2" (click)="$event.stopPropagation()">
+        <div class="y-bar flex flex-col justify-center rounded-e" *ngFor="let e of eventsByMonthSig(m)()"
+          [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'" [ngClass]="'status-' + e.eventLiveStatus"
+          (click)="onEventClick(e); $event.stopPropagation()" [title]="lang === 'ar' ? e.titleAr : e.titleEn">
+          <span class="bar-label">{{ lang === 'ar' ? e.titleAr : e.titleEn }}</span>
+          <p class="text-[#6C737F] font-normal">
+            {{ lang === 'ar' ? e.locationAr : e.locationEn }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ng-container>
