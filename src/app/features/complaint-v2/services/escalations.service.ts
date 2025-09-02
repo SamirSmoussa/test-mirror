@@ -57,12 +57,15 @@ export class EscalationsService {
     },
     {
       id: 6, // InquiryForSupportingDocuments
-      title: { en: 'Awaiting Supporting Documents', ar: 'في انتظار المستندات الداعمة' },
+      title: {
+        en: 'Awaiting Supporting Documents',
+        ar: 'في انتظار المستندات الداعمة',
+      },
       class: 'inquiry-documents',
-    }
+    },
   ];
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   addComplaint(
     complaint: CreateComplaintDTO
@@ -82,13 +85,16 @@ export class EscalationsService {
   }
 
   // New method for responding with supporting documents
-  respondWithSupportingDocuments(complaintId: number, formData: FormData): Observable<any> {
-    return this.http.post<any>(
-      `${this.apiUrl}/respond-supporting-documents/${complaintId}`,
-      formData
-    ).pipe(
-      catchError(this.handleError)
-    );
+  respondWithSupportingDocuments(
+    complaintId: number,
+    formData: FormData
+  ): Observable<any> {
+    return this.http
+      .post<any>(
+        `${this.apiUrl}/respond-supporting-documents/${complaintId}`,
+        formData
+      )
+      .pipe(catchError(this.handleError));
   }
 
   private handleError(error: HttpErrorResponse) {
@@ -121,11 +127,7 @@ export class EscalationsService {
       nationalId: nationalId,
     };
 
-    return this.http.post(
-      `${this.apiUrl}`,
-      body,
-      { headers: headers }
-    );
+    return this.http.post(`${this.apiUrl}`, body, { headers: headers });
   }
 
   checkComplaintExists(complaintNumber: string): Observable<boolean> {
@@ -133,7 +135,14 @@ export class EscalationsService {
   }
 
   getUserComplaintsOptions(identityNumber: string): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/user-complaints/${identityNumber}`);
+    return this.http.get<any[]>(
+      `${this.apiUrl}/user-complaints/${identityNumber}`
+    );
+  }
+  getUserClosedComplaintsOptions(identityNumber: string): Observable<any[]> {
+    return this.http.get<any[]>(
+      `${this.apiUrl}/user-closed-complaints/${identityNumber}`
+    );
   }
 
   private createFormData(request: any): FormData {
@@ -151,14 +160,15 @@ export class EscalationsService {
     return formData;
   }
 
-  ComplaintEscalationUrl = environment.apiUrl + '/api/ComplaintEscalation/user-complaints'
-  
+  ComplaintEscalationUrl =
+    environment.apiUrl + '/api/ComplaintEscalation/user-complaints';
+
   getByIdAndPhone(phone: string, nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.ComplaintEscalationUrl}?mobile=${phone}&nid=${nid}`
     );
   }
-  
+
   getByNID(nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.ComplaintEscalationUrl}?nid=${nid}`
