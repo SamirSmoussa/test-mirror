@@ -107,7 +107,7 @@ async function generateSitemap(hostname) {
     await fs.promises.access('sitemap_xml/sitemap_secondary.xml.gz')
       isPreviousSecondarySitemapPresent=true;
       console.log("set to true");
-    sitemapBuffer = await fs.promises.readFile('sitemap_xml/sitemap_secondary.xml.gz');
+    sitemapBufferSecondary = await fs.promises.readFile('sitemap_xml/sitemap_secondary.xml.gz');
     console.log('Loaded existing secondary sitemap from file');
   } catch (error) {
     isPreviousSecondarySitemapPresent=false;
