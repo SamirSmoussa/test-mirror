@@ -98,7 +98,7 @@
   <!-- if no en  -->
   <ng-container *ngIf="en == 'en' && news?.newsEn == null && news?.newsAr.isDraft == false">
     <div *ngIf="en == 'en' && news?.newsEn == null && news?.newsAr.isDraft == false"
-      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      class="relative overflow-hidden dga-container my-10 lg:mb-10">
       <!-- Optional: Add breadcrumb here if needed -->
       <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
         [pageName]="pageName"></app-dga-breadcrumb>
@@ -192,7 +192,7 @@
   <!-- English News Container -->
   <ng-container *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false">
     <div *ngIf="en == 'en' && news?.newsEn != null && news?.newsEn.isDraft == false"
-      class="relative overflow-hidden mx-auto px-5 max-w-7xl sm:px-6 lg:px-24 my-10 lg:mb-10">
+      class="relative overflow-hidden dga-container my-10 lg:mb-10">
       <!-- Optional: Add breadcrumb here if needed -->
       <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
         [pageName]="pageName"></app-dga-breadcrumb>
