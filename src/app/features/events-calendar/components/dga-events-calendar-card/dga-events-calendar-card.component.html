@@ -56,8 +56,8 @@
 
 
   <div *ngIf="btn" class="flex flex-wrap items-stretch gap-3 sm:gap-4 w-full mt-4">
-    <!-- تفاصيل الحدث -->
-    <a class="flex-1 basis-full sm:basis-[calc(50%-0.5rem)] md:basis-auto min-w-0"
+    <!-- زر تفاصيل الحدث -->
+    <a class="flex-1 basis-full sm:basis-[calc(50%-0.5rem)] md:basis-auto min-w-0 block"
       [routerLink]="['/events', event?.slug]">
       <app-dga-button [title]="en == 'en' ? 'Show Details' : 'عرض التفاصيل'" [color]="
           'w-full bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white border border-[var(--dga-primary-btn-color)]'
@@ -65,14 +65,40 @@
       </app-dga-button>
     </a>
 
-    <!-- تصدير إلى تقويم Google -->
-    <a class="flex-1 basis-full sm:basis-[calc(50%-0.5rem)] md:basis-auto min-w-0" [href]="toGoogleCalendarUrl(event)"
-      target="_blank" rel="noopener" aria-label="Add to Google Calendar">
-      <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'" [color]="
-          'w-full border border-[#D2D6DB] hover:bg-[#F3F4F6]'
-        " [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'">
+    <!-- زر التصدير + المنيو -->
+    <div class="relative flex-1 basis-full sm:basis-[calc(50%-0.5rem)] md:basis-auto min-w-0 text-left" #menuRoot>
+      <app-dga-button (click)="toggleMenu($event)" [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
+        [color]="'w-full border border-[#D2D6DB] hover:bg-[#F3F4F6]'"
+        [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'" aria-haspopup="menu"
+        [attr.aria-expanded]="menuOpen()">
       </app-dga-button>
-    </a>
+      <!-- المنيو -->
+      <div *ngIf="menuOpen()"
+        class="absolute z-10 mt-2 rounded-md border border-[#D2D6DB] bg-white shadow-lg overflow-hidden"
+        [ngClass]="{ 'right-0': en === 'en', 'left-0': en !== 'en' }" [class.w-full]="true" [class.sm\:w-56]="true"
+        role="menu" tabindex="-1">
+
+
+        <a [href]="toGoogleCalendarUrl(event!)" target="_blank" rel="noopener" (click)="closeMenu()"
+          [attr.dir]="en === 'en' ? 'ltr' : 'rtl'" class="w-full px-3 py-2  hover:bg-gray-50 flex items-center gap-2"
+          [class.text-left]="en === 'en'" [class.text-right]="en !== 'en'" role="menuitem">
+
+          <span>{{ en == 'en' ? 'Google Calendar' : 'تقويم Google' }}</span>
+        </a>
+
+        <hr class="border-[#D2D6DB]">
+
+        <button type="button" (click)="downloadIcs(event!)" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+          class="w-full px-3 py-2  hover:bg-gray-50 flex items-center gap-2" [class.text-left]="en === 'en'"
+          [class.text-right]="en !== 'en'" role="menuitem">
+
+          <span>{{ en == 'en' ? 'Outlook' : 'اوتلوك' }}</span>
+        </button>
+
+
+      </div>
+    </div>
   </div>
+
 
 </div>

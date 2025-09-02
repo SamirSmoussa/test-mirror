@@ -1,5 +1,6 @@
 // events-calendar.service.ts
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, Inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -11,6 +12,8 @@ import {
   EventsResponse,
   PaginatedEvents,
 } from '../model/event-calendar.model';
+import { PLATFORM_ID } from '@angular/core';
+
 export type ViewMode = 'year' | 'month';
 
 @Injectable({ providedIn: 'root' })
@@ -23,7 +26,10 @@ export class EventsCalendarService {
   private eventsSig = signal<EventDto[]>([]);
   viewMode = signal<ViewMode>('year');
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   /** --- API calls --- */
 
@@ -56,17 +62,17 @@ export class EventsCalendarService {
 
   toGoogleCalendarUrl(ev: EventDto): string {
     const lang = this.en === 'ar' ? 'Ar' : 'En';
-    const title = encodeURIComponent(
-      ev[`title${lang}` as keyof EventDto] as string
-    );
-    const details = encodeURIComponent(
-      ev[`description${lang}` as keyof EventDto] as string
-    );
-    const location = encodeURIComponent(
-      (ev[`location${lang}` as keyof EventDto] as string) || 'no location'
-    );
-    const tz = 'Asia/Riyadh';
 
+    const rawTitle = ev[`title${lang}` as keyof EventDto] as string;
+    const rawDetails = ev[`description${lang}` as keyof EventDto] as string;
+    const rawLocation =
+      (ev[`location${lang}` as keyof EventDto] as string) || 'no location';
+
+    const title = encodeURIComponent(this.stripHtml(rawTitle));
+    const details = encodeURIComponent(this.stripHtml(rawDetails));
+    const location = encodeURIComponent(this.stripHtml(rawLocation));
+
+    const tz = 'Asia/Riyadh';
     const start = this.toFloatingDate(ev.startDate);
     const end = this.toFloatingDate(ev.endDate);
 
@@ -90,13 +96,13 @@ export class EventsCalendarService {
     const lang = this.en === 'ar' ? 'Ar' : 'En';
 
     const title = this.escapeICS(
-      ev[`title${lang}` as keyof EventDto] as string
+      this.stripHtml(ev[`title${lang}` as keyof EventDto] as string)
     );
     const description = this.escapeICS(
-      ev[`description${lang}` as keyof EventDto] as string
+      this.stripHtml(ev[`description${lang}` as keyof EventDto] as string)
     );
     const location = this.escapeICS(
-      ev[`location${lang}` as keyof EventDto] as string
+      this.stripHtml(ev[`location${lang}` as keyof EventDto] as string)
     );
 
     const dtStartUTC = this.toICSUTC(ev.startDate);
@@ -156,9 +162,39 @@ export class EventsCalendarService {
   private escapeICS(text: string | null): string {
     return (text || '')
       .replace(/\\/g, '\\\\')
-      .replace(/\n/g, '\\n')
+      .replace(/\r\n|\r|\n/g, '\\n')
       .replace(/,/g, '\\,')
       .replace(/;/g, '\\;');
+  }
+
+  /** --- HTML → plain text helper (keeps line breaks) --- */
+  private stripHtml(html?: string | null): string {
+    if (!html) return '';
+    // preserve paragraph/line breaks
+    let s = html.replace(/<\/p\s*>/gi, '\n').replace(/<br\s*\/?>/gi, '\n');
+
+    if (isPlatformBrowser(this.platformId)) {
+      const div = document.createElement('div');
+      div.innerHTML = s;
+      s = div.textContent || div.innerText || '';
+    } else {
+      // SSR fallback: remove remaining tags
+      s = s.replace(/<[^>]+>/g, '');
+    }
+    return this.normalizeText(s);
+  }
+
+  private normalizeText(text: string): string {
+    return text
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&#39;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
   }
 
   getImageUrl(event: any): string {
@@ -166,9 +202,9 @@ export class EventsCalendarService {
     if (
       event?.mainImage &&
       typeof event.mainImage === 'object' &&
-      event.mainImage.fileUrl
+      (event.mainImage as any).fileUrl
     ) {
-      return event.mainImage.fileUrl;
+      return (event.mainImage as any).fileUrl;
     }
     // لو mainImage مجرد string
     if (typeof event?.mainImage === 'string') {

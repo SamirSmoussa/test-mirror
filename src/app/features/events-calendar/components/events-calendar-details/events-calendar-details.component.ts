@@ -1,5 +1,13 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Inject,
+  PLATFORM_ID,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { DgaBreadcrumbComponent } from '../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
@@ -203,5 +211,37 @@ export class EventsCalendarDetailsComponent {
 
   onImageError(event: any) {
     return this.eventsCalendarService.onImageError(event);
+  }
+
+  /** ===== منيو التصدير ===== */
+  menuOpen = signal(false);
+
+  @ViewChild('menuRoot') menuRoot?: ElementRef<HTMLElement>;
+
+  toggleMenu(e: Event): void {
+    e.preventDefault();
+    e.stopPropagation();
+    this.menuOpen.update((v) => !v);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocClick(ev: Event): void {
+    if (!this.isBrowser) return;
+    if (
+      this.menuOpen() &&
+      this.menuRoot &&
+      !this.menuRoot.nativeElement.contains(ev.target as Node)
+    ) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEsc(): void {
+    this.closeMenu();
   }
 }

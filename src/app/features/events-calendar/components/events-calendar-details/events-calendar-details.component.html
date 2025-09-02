@@ -21,14 +21,42 @@
 
           </h1>
 
-          <a *ngIf="eventData" [href]="toGoogleCalendarUrl(eventData)" target="_blank" rel="noopener"
-            aria-label="Add to Google Calendar">
-            <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
-              [color]="
-                  'bg-[var(--dga-primary-btn-color)] text-nowrap   hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
-              [img]="'../../../../assets/images/events-calendar/export-white.svg'">
+          <div *ngIf="eventData" class="relative block w-auto text-left sm:inline-block sm:w-auto" #menuRoot>
+            <!-- الزر يفتح المنيو -->
+            <app-dga-button (click)="toggleMenu($event)" [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
+              [color]="'bg-[var(--dga-primary-btn-color)] text-nowrap hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+              [img]="'../../../../assets/images/events-calendar/export-white.svg'" aria-haspopup="menu"
+              [attr.aria-expanded]="menuOpen()">
             </app-dga-button>
-          </a>
+
+            <!-- المنيو -->
+            <div *ngIf="menuOpen()"
+              class="absolute z-10 mt-2 rounded-md border border-[#D2D6DB] bg-white shadow-lg overflow-hidden"
+              [ngClass]="{ 'right-0': en === 'en', 'left-0': en !== 'en' }" [class.w-full]="true"
+              [class.sm\:w-56]="true" role="menu" tabindex="-1">
+
+
+              <a [href]="toGoogleCalendarUrl(eventData!)" target="_blank" rel="noopener" (click)="closeMenu()"
+                [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+                class="w-full px-3 py-2  hover:bg-gray-50 flex items-center gap-2" [class.text-left]="en === 'en'"
+                [class.text-right]="en !== 'en'" role="menuitem">
+
+                <span>{{ en == 'en' ? 'Google Calendar' : 'تقويم Google' }}</span>
+              </a>
+
+              <hr class="border-[#D2D6DB]">
+
+              <button type="button" (click)="downloadIcs(eventData!)" [attr.dir]="en === 'en' ? 'ltr' : 'rtl'"
+                class="w-full px-3 py-2  hover:bg-gray-50 flex items-center gap-2" [class.text-left]="en === 'en'"
+                [class.text-right]="en !== 'en'" role="menuitem">
+
+                <span>{{ en == 'en' ? 'Outlook' : 'اوتلوك' }}</span>
+              </button>
+
+
+            </div>
+          </div>
+
 
         </div>
 

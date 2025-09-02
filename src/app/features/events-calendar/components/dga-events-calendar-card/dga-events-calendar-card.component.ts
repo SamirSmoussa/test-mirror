@@ -1,10 +1,19 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Inject,
+  Input,
+  PLATFORM_ID,
+  ViewChild,
+  ChangeDetectionStrategy,
+  signal,
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
 import { EventsCalendarService } from '../../services/events-calendar.service';
 import { EventDto } from '../../model/event-calendar.model';
-import { DgaToasterService } from '../../../../_shared/_dga-toaster/services/dga-toaster.service';
 
 @Component({
   selector: 'app-dga-events-calendar-card',
@@ -12,6 +21,7 @@ import { DgaToasterService } from '../../../../_shared/_dga-toaster/services/dga
   imports: [CommonModule, RouterModule, DgaButtonComponent],
   templateUrl: './dga-events-calendar-card.component.html',
   styleUrls: ['./dga-events-calendar-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DgaEventsCalendarCardComponent {
   @Input() event?: EventDto;
@@ -21,35 +31,51 @@ export class DgaEventsCalendarCardComponent {
 
   defaultImg = '../../../../assets/images/events-calendar/default-img.png';
 
-  constructor(private eventsService: EventsCalendarService) {}
+  constructor(
+    private eventsService: EventsCalendarService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
+  get isBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
+  }
+
+  /** ترميز حالة بالنص (لو احتجتها كسلاسل نصية) */
   statusLabel(s: string): string {
     const map: Record<string, { en: string; ar: string }> = {
       upcoming: { en: 'Upcoming', ar: 'قادم' },
       ongoing: { en: 'Ongoing', ar: 'جاري' },
-      finished: { en: 'Finished', ar: 'منتهي' },
+      finished: { en: 'Finished', ar: 'منتهي' }, // احتياطي لو مصدر الداتا يرجّع 'finished'
+      completed: { en: 'Completed', ar: 'منتهي' },
     };
     const t = map[s] || { en: s, ar: s };
     return this.en === 'ar' ? t.ar : t.en;
   }
 
-  toGoogleCalendarUrl(ev: any): string {
+  /** إنشاء رابط Google Calendar بأمان */
+  toGoogleCalendarUrl(ev?: EventDto): string {
+    if (!ev) return '#';
     return this.eventsService.toGoogleCalendarUrl(ev);
   }
 
-  // استخدمها إن رغبت بإتاحة تحميل ICS من الكارت
-  downloadIcs(ev: any) {
+  /** تنزيل ملف ICS (Outlook/Apple/…)، آمن لو الحدث undefined */
+  downloadIcs(ev?: EventDto): void {
+    if (!ev) return;
     this.eventsService.downloadIcs(ev);
   }
 
-  getImageUrl(event: EventDto): string {
-    return this.eventsService.getImageUrl(event);
+  /** صورة الحدث مع fallback افتراضي */
+  getImageUrl(ev?: EventDto): string {
+    if (!ev) return this.defaultImg;
+    return this.eventsService.getImageUrl(ev) || this.defaultImg;
   }
 
-  onImageError(event: any) {
-    return this.eventsService.onImageError(event);
+  /** عند فشل تحميل الصورة */
+  onImageError(e: Event): void {
+    this.eventsService.onImageError(e);
   }
 
+  /** خريطة حالة رقمية إلى نص مُترجم */
   mapStatus(status: number | null | undefined): string {
     if (status == null) return this.en === 'ar' ? 'غير معروف' : 'Unknown';
 
@@ -62,5 +88,37 @@ export class DgaEventsCalendarCardComponent {
 
     const i18n = statusMap[status] || { en: 'Unknown', ar: 'غير معروف' };
     return this.en === 'ar' ? i18n.ar : i18n.en;
+  }
+
+  /** ===== منيو التصدير ===== */
+  menuOpen = signal(false);
+
+  @ViewChild('menuRoot') menuRoot?: ElementRef<HTMLElement>;
+
+  toggleMenu(e: Event): void {
+    e.preventDefault();
+    e.stopPropagation();
+    this.menuOpen.update((v) => !v);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocClick(ev: Event): void {
+    if (!this.isBrowser) return;
+    if (
+      this.menuOpen() &&
+      this.menuRoot &&
+      !this.menuRoot.nativeElement.contains(ev.target as Node)
+    ) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEsc(): void {
+    this.closeMenu();
   }
 }
