@@ -139,11 +139,6 @@ export class EscalationsService {
       `${this.apiUrl}/user-complaints/${identityNumber}`
     );
   }
-  getUserClosedComplaintsOptions(identityNumber: string): Observable<any[]> {
-    return this.http.get<any[]>(
-      `${this.apiUrl}/user-closed-complaints/${identityNumber}`
-    );
-  }
 
   private createFormData(request: any): FormData {
     const formData = new FormData();
@@ -172,6 +167,11 @@ export class EscalationsService {
   getByNID(nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
       `${this.ComplaintEscalationUrl}?nid=${nid}`
+    );
+  }
+  getClosedComplaintsByNID(nid: string): Observable<IComplaint> {
+    return this.http.get<IComplaint>(
+      `${environment.apiUrl}/api/ComplaintEscalation/user-closed-complaints?nid=${nid}`
     );
   }
 }
