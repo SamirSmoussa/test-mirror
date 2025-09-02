@@ -797,7 +797,7 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   private fetchUserComplaints(id: any) {
-    this.escalationsService.getByNID(id).subscribe({
+    this.escalationsService.getClosedComplaintsByNID(id).subscribe({
       next: (res: any) => {
         // Store raw complaints
         let data = res;
