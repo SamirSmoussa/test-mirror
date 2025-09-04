@@ -105,6 +105,15 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
   ruleList = [
     {
+      external: true,
+      TitleAr: 'دليل فحص عدادات المياه',
+      TitleEn: 'Water Meter Inspection Guide',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id: this.cdn + 'Reports/Water_Meter_Inspection_Guide.pdf',
+    },
+
+    {
       external: false,
       id: 'Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services',
       TitleAr: 'قواعد التزام المرخص له بأنشطة تقديم خدمات المياه',
