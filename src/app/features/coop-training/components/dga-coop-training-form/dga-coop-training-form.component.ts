@@ -86,15 +86,19 @@ export class DgaCoopTrainingFormComponent {
     },
     {
       title: {
-        en: 'Cooperative Training Request',
-        ar: 'طلب تدريب تعاوني',
+        // en: 'Cooperative Training Request',
+        // ar: 'طلب تدريب تعاوني',
+        en: 'King Fahd University of Petroleum and Minerals Career Fair',
+        ar: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
       }, link: { path: '/services/request-service/request-coop-training-program' }
     },
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Apply for Cooperative Training',
-    ar: "التقديم على التدريب التعاوني"
+    // en: 'Apply for Cooperative Training',
+    // ar: "التقديم على التدريب التعاوني"
+    en: 'King Fahd University of Petroleum and Minerals Career Fair',
+    ar : 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
   };
 
 
