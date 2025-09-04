@@ -286,17 +286,27 @@ export const menuItems: MenuItem[] = [
         titleEn: 'Media Center',
         hasTitle: true,
         children: [
-          { title: 'أخبار الهيئة', titleEn: 'Authority News', url: '/news' },
+          {
+            title: 'أخبار الهيئة',
+            titleEn: 'Authority News',
+            url: '/news',
+          },
+
+          ...(environment.staging
+            ? [
+                {
+                  title: 'روزنامة الفعاليات',
+                  titleEn: 'Events Calendar',
+                  url: '/events',
+                },
+              ]
+            : []),
+
           {
             title: 'الهوية البصرية',
             titleEn: 'Visual Identity',
             url: cdn + 'Reports/SWA_Brand_Guideline.pdf',
             external: true,
-          },
-          {
-            title: 'روزنامة الفعاليات',
-            titleEn: 'Events Calendar',
-            url: '/events',
           },
         ],
       },
