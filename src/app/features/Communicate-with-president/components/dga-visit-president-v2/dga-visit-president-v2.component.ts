@@ -16,10 +16,26 @@ import {
   PLATFORM_ID,
   Renderer2,
 } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Meta, Title, Title as TitleService } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { debounceTime, distinctUntilChanged, filter, finalize, map, merge, Subject, take, takeUntil } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  filter,
+  finalize,
+  map,
+  merge,
+  Subject,
+  take,
+  takeUntil,
+} from 'rxjs';
 import { validators } from 'sitemap';
 import { VisitPresidentRequest } from '../../../../_shared/_models/visit-president-request';
 import { CompaniesService } from '../../../../_shared/_services/companies.service';
@@ -28,17 +44,21 @@ import { SaudiCitiesService } from '../../../../_shared/_services/saudi-cities.s
 import { SweetAlertService } from '../../../../_shared/_services/sweet-alert.service';
 import { VisitPresidentService } from '../../services/visit-president.service';
 import { UrlService } from '../../../../core/services/url.service';
-import { ILink, IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import {
+  ILink,
+  IPreviousRoutes,
+} from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
-import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input-modern2/text-input-modern.component2";
-import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
-import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
-import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DgaToggleButtonGroupComponent } from '../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component';
+import { TextInputModernComponent2 } from '../../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { FileDropzoneComponent } from '../../../../_shared/_forms/file-dropzone/file-dropzone.component';
+import { CheckboxInputComponent } from '../../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { ComplaintService } from '../../../complaint-v1/services/complaint.service';
 import { EscalationsService } from '../../../complaint-v2/services/escalations.service';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-visit-president-v2',
@@ -56,7 +76,7 @@ import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loade
     CheckboxInputComponent,
     FormsModule,
     ReactiveFormsModule,
-    DgaLoaderComponent
+    DgaLoaderComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -77,6 +97,7 @@ export class DgaVisitV2Component implements OnInit {
   dataAccuracyChecked: boolean = false;
   previousProvinceCode?: any;
   onOthers: boolean = false;
+  isProduction = environment.production;
   title: string =
     this.en === 'en'
       ? 'Request an Appointment with the President of the Saudi Water Authority '
@@ -362,7 +383,8 @@ export class DgaVisitV2Component implements OnInit {
           finalize(() => {
             this.showLogo = false;
           })
-        ).subscribe((status) => {
+        )
+        .subscribe((status) => {
           switch (status) {
             case 'COMPLETED':
               console.log('Nafath verification completed ---');
@@ -375,7 +397,7 @@ export class DgaVisitV2Component implements OnInit {
             case 'EXPIRED':
             case 'NOTFOUND':
             case 'ERROR':
-              console.log("kjhgfghjk")
+              console.log('kjhgfghjk');
               this.onAuthenticationFailure(status);
               break;
 
@@ -409,7 +431,6 @@ export class DgaVisitV2Component implements OnInit {
         console.error('Error creating request:', error);
         this.handleError(error);
         this.showLogo = false;
-
       }
     );
   }
@@ -425,15 +446,13 @@ export class DgaVisitV2Component implements OnInit {
           : `لا يمكنك تقديم طلب جديد، يمكنك تقديم طلب مرة أخرى بعد مضي 30 يوم من الطلب السابق.`,
         this.en == 'en' ? `OK` : `موافق`
       );
-    }
-    else if (errorResponse && errorResponse.title) {
+    } else if (errorResponse && errorResponse.title) {
       this.sweetAlertService.error(
         errorResponse.title,
         errorResponse.detail,
         this.en === 'en' ? 'OK' : 'موافق'
       );
-    }
-    else {
+    } else {
       // Handle other types of errors
       this.sweetAlertService.error(
         this.en == 'en' ? 'Error' : 'خطأ',
@@ -606,7 +625,6 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   // NAFATH
-
 
   onAuthenticationSuccess() {
     // Handle successful authentication
@@ -784,12 +802,24 @@ export class DgaVisitV2Component implements OnInit {
   //     this.fetchUserComplaints(value);
   //   });
   // }
-  complaintList: { value: string; label: string, creationDate: string, disabledMsg: string }[] = [];
+  complaintList: {
+    value: string;
+    label: string;
+    creationDate: string;
+    disabledMsg: string;
+  }[] = [];
 
   handleCheck() {
-    if (this.form.get('beneficiaryIdentityNumber')?.value.length === 10 && this.requestType == 'Complaint') {
-      this.idInputSubject.next(this.form.get('beneficiaryIdentityNumber')?.value);
-      this.fetchUserComplaints(this.form.get('beneficiaryIdentityNumber')?.value);
+    if (
+      this.form.get('beneficiaryIdentityNumber')?.value.length === 10 &&
+      this.requestType == 'Complaint'
+    ) {
+      this.idInputSubject.next(
+        this.form.get('beneficiaryIdentityNumber')?.value
+      );
+      this.fetchUserComplaints(
+        this.form.get('beneficiaryIdentityNumber')?.value
+      );
     } else {
       // Clear complaints list if ID is not complete
       this.complaintList = [];
@@ -797,7 +827,11 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   private fetchUserComplaints(id: any) {
-    this.escalationsService.getByNID(id).subscribe({
+    let api = this.isProduction
+      ? this.escalationsService.getByNID(id)
+      : this.escalationsService.getClosedComplaintsByNID(id);
+      
+    api.subscribe({
       next: (res: any) => {
         // Store raw complaints
         let data = res;
@@ -806,10 +840,14 @@ export class DgaVisitV2Component implements OnInit {
           // No time difference calculation or disabled state based on days
           return {
             value: item.id,
-            label: item.id + ' - ' + item.title.substring(0, 20) + (item.title.length > 20 ? '...' : ''),
+            label:
+              item.id +
+              ' - ' +
+              item.title.substring(0, 20) +
+              (item.title.length > 20 ? '...' : ''),
             creationDate: item.creationDate,
-            disabled: false,  // All complaints are now enabled
-            disabledMsg: ''   // No disabled message
+            disabled: false, // All complaints are now enabled
+            disabledMsg: '', // No disabled message
           };
         });
         console.log(this.complaintList);
@@ -822,11 +860,13 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   onComplaintSelection(selectedId: any) {
-    const selectedComplaint = this.complaintList.find(c => c.value === selectedId);
+    const selectedComplaint = this.complaintList.find(
+      (c) => c.value === selectedId
+    );
     if (selectedComplaint) {
       this.form.patchValue({
-        complainRelatedAuthorityName: "1",
-        complainRelatedAuthorityComplaintNumber: selectedComplaint.value
+        complainRelatedAuthorityName: '1',
+        complainRelatedAuthorityComplaintNumber: selectedComplaint.value,
       });
     }
   }

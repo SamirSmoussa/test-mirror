@@ -36,9 +36,9 @@ import { TextInputModernComponent2 } from "../../../../_shared/_forms/text-input
 import { DropdownInputComponent } from "../../../../_shared/_forms/dropdown-input/dropdown-input.component";
 import { FileDropzoneComponent } from "../../../../_shared/_forms/file-dropzone/file-dropzone.component";
 import { CheckboxInputComponent } from "../../../../_shared/_forms/checkbox-input/checkbox-input.component";
-import { ComplaintService } from '../../../complaint-v1/services/complaint.service';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { SaudiCityApiService } from '../../../../_shared/_services/saudi-city-api.service';
+import { EscalationsService } from '../../../complaint-v2/services/escalations.service';
 
 @Component({
   selector: 'app-dga-visit-president',
@@ -171,7 +171,7 @@ export class DgaVisitComponent implements OnInit {
     private sweetAlertService: SweetAlertService,
     private companyService: CompaniesService,
     private visitPresidentService: VisitPresidentService,
-    private complaintService: ComplaintService,
+    private complaintService: EscalationsService,
     private nafathService: NafathService,
     private metaService: Meta,
     private titleService: Title,
@@ -793,7 +793,7 @@ export class DgaVisitComponent implements OnInit {
   }
 
   private fetchUserComplaints(id: string) {
-    this.complaintService.getUserComplaintsOptions(id).subscribe({
+    this.complaintService.getUserClosedComplaintsOptions(id).subscribe({
       next: (complaints) => {
         // Store raw complaints first
         this.userComplaints = complaints;

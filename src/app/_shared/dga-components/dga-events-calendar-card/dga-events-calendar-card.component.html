@@ -1,0 +1,74 @@
+<div
+  class="w-full  p-3 flex flex-col rounded-2xl border-2  border-gray-100  bg-white hover:scale-[1.01] transition-all ease-in-out duration-300  h-full object-cover"
+  [ngClass]="{ 'dga-shadow-sm': btn  , '': btn != false }">
+
+
+
+  <!-- img -->
+  <div>
+    <img [src]="img ? img : '../../../../assets/images/events-calendar/default-img.png'" alt="card image" loading="lazy"
+      class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-cover rounded-md border border-[#f3f4f6]" />
+  </div>
+
+  <!-- title -->
+  <div class="flex flex-col gap-2 text-[#161b26] my-2">
+    <div class="text-md font-bold">
+      {{en == 'ar' ? event.title.ar : event.title.en}}
+    </div>
+  </div>
+
+  <!-- date -->
+  <div class="flex gap-2">
+    <p class="text-sm font-normal text-[#1F2A37]">{{event.dateGregorian.startDate}} - {{event.dateGregorian.endDate}}
+    </p>
+  </div>
+
+  <!-- tags -->
+  <div class="flex flex-wrap gap-2 my-2">
+
+
+
+    <div *ngIf="event.eventType"
+      class="flex items-center justify-center px-2 py-1 border rounded bg-[#FFFAEB] text-[#93370D] border-[#FEDF89]">
+      <span class="text-xs font-medium ">{{en == 'en' ? event.eventType.en || 'Saudi Arabia' : event.eventType.ar ||
+        'المملكة العربية السعودية'}}</span>
+    </div>
+
+    <div *ngIf="event.address"
+      class="flex items-center justify-center px-2 py-1 border rounded bg-[#f3edf5] text-[#80519F] border-[#c7b4d4]">
+      <span class="text-xs font-medium ">{{en == 'en' ? event.address.en || 'Saudi Arabia' : event.address.ar ||
+        'المملكة العربية السعودية'}}</span>
+    </div>
+
+
+    <div class="flex items-center justify-center px-2 py-1 border rounded"
+      [ngClass]="event.eventStatus == 'upcoming'? 'bg-[#EFF8FF] text-[#1849A9] border-[#B2DDFF] ' : event.eventStatus== 'finished'? 'bg-[#FEF3F2] text-[#912018] border-[#FECDCA] ' : 'bg-[#ECFDF3] text-[#085D3A] border-[#ABEFC6]'">
+      <span class="text-xs font-medium ">{{event.eventStatus}}</span>
+    </div>
+
+  </div>
+
+  <div *ngIf="btn" class="mt-4 flex gap-4 items-center">
+
+    <!-- <a [href]="'/event/'+event.slug"> -->
+    <a [routerLink]="['/event', event.slug]">
+      <app-dga-button [title]="en == 'en' ? 'Show Details' : 'عرض التفاصيل'"
+        [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>
+
+    </a>
+
+    <a [href]="toGoogleCalendarUrl(event)" target="_blank" rel="noopener" aria-label="Add to Google Calendar">
+      <app-dga-button [title]="en == 'en' ? 'Add to Google Calendar' : 'أضف إلى تقويم Google'"
+        [color]="'border-[1px] border-[#D2D6DB] hover:bg-[#F3F4F6]'"
+        [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'">
+      </app-dga-button>
+    </a>
+
+    <!-- Outlook/Apple (.ics) -->
+    <!-- <app-dga-button (click)="downloadIcs(event)"
+      [title]="en == 'en' ? 'Download .ics (Outlook/Apple)' : 'تحميل .ics (آوتلوك/أبل)'"
+      [color]="'border-[1px] border-[#D2D6DB] hover:bg-[#F3F4F6]'"
+      [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'">
+    </app-dga-button> -->
+  </div>
+</div>
