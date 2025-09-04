@@ -30,8 +30,10 @@ export class DgaCoopTrainingComponent {
 
   // Start Meta Data
   description: ILocalizedItem = {
-    en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-    ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
+  //   en: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+  //   ar: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
+  en: 'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
+  ar: 'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه'  
   };
 
   keywords: ILocalizedItem = {
@@ -51,8 +53,10 @@ export class DgaCoopTrainingComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Cooperative Training Request',
-    ar: 'طلب تدريب تعاوني',
+    // en: 'Cooperative Training Request',
+    // ar: 'طلب تدريب تعاوني'
+    en:'King Fahd University of Petroleum and Minerals Career Fair',
+    ar: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
   };
 
 
@@ -100,8 +104,10 @@ export class DgaCoopTrainingComponent {
       this.serviceData = data.filter((service: any) => service.id === '19')[0];
       this.serviceData.durationAr = '20 يوم'
       this.serviceData.duration = '20 days'
-      this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
-      this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
+      // this.serviceData.serviceDescriptionAr = 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.'
+      // this.serviceData.serviceDescription = 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.'
+      this.serviceData.serviceDescription= 'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.'
+      this.serviceData.serviceDescriptionAr= 'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه'            
       this.serviceData.contactEmail = 'coop@swa.gov.sa'
       console.log(this.serviceData);
       this.showLogo = false

@@ -138,8 +138,10 @@ export class ServiceLvlComponent {
     {
       "id": 7,
       "mainService": {
-        "ar": "برنامج تدريب التعاوني",
-        "en": "Co-op Training Program"
+        // "ar": "برنامج تدريب التعاوني",
+        // "en": "Co-op Training Program"
+        "en": 'King Fahd University of Petroleum and Minerals Career Fair',
+        "ar": 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
       },
       "expectedTime": {
         "ar": "20 يومًا",

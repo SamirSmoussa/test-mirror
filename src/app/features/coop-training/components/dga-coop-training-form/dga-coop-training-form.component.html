@@ -132,20 +132,20 @@
 
 
         <!-- مجال التدريب - Training Field -->
-        <app-dropdown-input formControlName="requiredTrainingAreaId"
+        <!-- <app-dropdown-input formControlName="requiredTrainingAreaId"
           [label]="en == 'en' ? 'Training Field' : 'مجال التدريب '" [options]="TrainingFieldList"
           [placeholder]="en == 'en' ? 'Select Training Field' : 'اختر مجال التدريب المطلوب'" [isRequired]="true">
-        </app-dropdown-input>
+        </app-dropdown-input> -->
 
-        <app-dropdown-input formControlName="LocationID" [label]="en == 'en' ? 'Training Location' : 'موقع التدريب'"
+        <!-- <app-dropdown-input formControlName="LocationID" [label]="en == 'en' ? 'Training Location' : 'موقع التدريب'"
           [options]="LocationList" [placeholder]="en == 'en' ? 'Select Training Location' : 'اختر موقع التدريب المطلوب'"
           [isRequired]="true">
-        </app-dropdown-input>
+        </app-dropdown-input> -->
 
 
 
         <!-- Training Dates -->
-        <div>
+        <!-- <div>
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 w-full">
             <app-date-picker [isCurrent]="true" formControlName="startTrainingDate" [isRequired]="true"
               [label]="en == 'en' ? 'Training Start Date' : 'تاريخ بداية التدريب'">
@@ -159,11 +159,11 @@
           <span *ngIf="checkDate()" class="text-[#b52218] text-xs mt-1">
             {{ en == 'en' ? 'End date must be after start date' : 'يجب أن يكون تاريخ النهاية بعد تاريخ البداية' }}
           </span>
-        </div>
+        </div> -->
 
-        <!-- تاريخ التخرج - Graduation Date -->
+        <!-- سنة التخرج - Graduation Year --><!--changed-->
         <app-date-picker formControlName="graduationDate" [isRequired]="true"
-          [label]="en == 'en' ? 'Graduation Date' : 'تاريخ التخرج'">
+          [label]="en == 'en' ? 'Graduation Year' : 'سنة التخرج'">
         </app-date-picker>
       </div>
     </div>
@@ -179,14 +179,14 @@
 
       <div class="my-6 grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-6">
         <!-- السجل الأكاديمي - Academic Record -->
-        <app-file-dropzone [control]="$any(form.get('academicRegistryAttachment'))"
+        <!-- <app-file-dropzone [control]="$any(form.get('academicRegistryAttachment'))"
           [label]="en == 'en' ? 'Academic Record' : 'السجل الأكاديمي'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
-        </app-file-dropzone>
+        </app-file-dropzone> -->
 
-        <!-- الخطاب الجامعي - Academic Speech -->
+        <!--السيرة الذاتية - Resume -->
         <app-file-dropzone [control]="$any(form.get('academicLetterAttachment'))"
-          [label]="en == 'en' ? 'Academic Speech' : 'الخطاب الجامعي'" [maxFileSize]="5 * 1024 * 1024"
+          [label]="en == 'en' ? 'Resume' : 'السيرة الذاتية'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
         </app-file-dropzone>
 
