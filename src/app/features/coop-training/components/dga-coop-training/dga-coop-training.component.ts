@@ -62,20 +62,28 @@ export class DgaCoopTrainingComponent {
 
   required = [
     {
-      en: 'Must be a Saudi national (male/female)',
-      ar: 'أن يكون المتقدم سعودي/ سعودية الجنسية'
+      // en: 'Must be a Saudi national (male/female)',
+      // ar: 'أن يكون المتقدم سعودي/ سعودية الجنسية'
+      en:'The applicant must be a Saudi National',
+      ar:'ان يكون المتقدم سعودي الجنسية'
     },
     {
-      en: 'Must have a minimum GPA of 3.75 out of 5 or 2.75 out of 4 in Bachelor\'s degree, with priority given to candidates with higher GPAs',
-      ar: 'أن لا يقل المعدل عن 3.75 من 5 أو 2.75 من 4 في درجة البكالوريوس وتمنح الأولوية للمرشحين ذوي المعدلات العالية'
+      // en: 'Must have a minimum GPA of 3.75 out of 5 or 2.75 out of 4 in Bachelor\'s degree, with priority given to candidates with higher GPAs',
+      // ar: 'أن لا يقل المعدل عن 3.75 من 5 أو 2.75 من 4 في درجة البكالوريوس وتمنح الأولوية للمرشحين ذوي المعدلات العالية'
+      en:'The applicant must be at least 18 years old',
+      ar:'ان لا يقل عمر المتقدم عن ١٨ سنة'
     },
     {
-      en: 'Must complete the entire training period',
-      ar: 'يجب على المتقدم إتمام فترة التدريب كاملة'
+      // en: 'Must complete the entire training period',
+      // ar: 'يجب على المتقدم إتمام فترة التدريب كاملة'
+      en:'Attach your CV in PDF format',
+      ar:' ارفاق السيرة الذاتيه بصيغه PDF'
     },
     {
-      en: 'University must require practical training as a graduation requirement',
-      ar: 'اشتراط الجامعة التدريب العملي كمتطلب للتخرج'
+      // en: 'University must require practical training as a graduation requirement',
+      // ar: 'اشتراط الجامعة التدريب العملي كمتطلب للتخرج'
+      en:'Data accuracy is a condition for accepting the application',
+      ar:'صحة البيانات شرط لقبول الطلب'
     }
   ];
 
