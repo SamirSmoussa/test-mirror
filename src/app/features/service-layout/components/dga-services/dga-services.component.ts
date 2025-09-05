@@ -108,7 +108,6 @@ export class DgaServicesComponent implements OnInit {
     search: [''],
   });
 
-
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private eService: EServicesService,
@@ -189,24 +188,9 @@ export class DgaServicesComponent implements OnInit {
           beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/calc.svg',
           slug: 'request-saudi-water-quality-index',
-        },
-        // hide coop
-        {
-          id: '270',
-          // serviceTitle: 'Co-op Training Program',
-          // serviceTitleAr: 'برنامج التدريب التعاوني',
-          // serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          // serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-          serviceTitle: 'King Fahd University of Petroleum and Minerals Career Fair',
-          serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
-          serviceDescription: 'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
-          serviceDescriptionAr: 'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',  
-          beneficiariesAr: ['الأفراد'],
-          beneficiaries: ['Individual'],
-          icon: '../../assets/images/dga-icons/droplet.svg',
-          slug: 'request-coop-training-program',
         }
-      )
+        // hide coop
+      );
       if (environment.staging) {
         // Active only in staging
         this.filterdService.push(
@@ -235,11 +219,8 @@ export class DgaServicesComponent implements OnInit {
             beneficiaries: ['Individual'],
             icon: '../../assets/images/ai-card-icon.svg',
             slug: 'services/request-service/submit-citizens-violation-report-ai',
-            isAi: true
-          },
-
-
-
+            isAi: true,
+          }
 
           // show it
         );
@@ -262,11 +243,35 @@ export class DgaServicesComponent implements OnInit {
       //     slug: 'request-coop-training-program',
       //   }
       // )
+      this.filterdService.push(
+        // hide it
+
+        {
+          id: '270',
+          // serviceTitle: 'Co-op Training Program',
+          // serviceTitleAr: 'برنامج التدريب التعاوني',
+          // serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+          // serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+          serviceTitle:
+            'King Fahd University of Petroleum and Minerals Career Fair',
+          serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
+          serviceDescription:
+            'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
+          serviceDescriptionAr:
+            'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'request-coop-training-program',
+        }
+      );
 
       this.filterdService.sort((a, b) => {
         // Check if service has beneficiaries array
-        const hasIndividualA = a.beneficiaries && a.beneficiaries.includes('Individual');
-        const hasIndividualB = b.beneficiaries && b.beneficiaries.includes('Individual');
+        const hasIndividualA =
+          a.beneficiaries && a.beneficiaries.includes('Individual');
+        const hasIndividualB =
+          b.beneficiaries && b.beneficiaries.includes('Individual');
 
         // Check if service is AI
         const isAiA = a.isAi === true;
@@ -276,14 +281,14 @@ export class DgaServicesComponent implements OnInit {
         if (isAiA && !isAiB) {
           return -1; // a comes before b
         } else if (!isAiA && isAiB) {
-          return 1;  // b comes before a
+          return 1; // b comes before a
         }
 
         // Secondary sort: Individual services first (within same AI category)
         if (hasIndividualA && !hasIndividualB) {
           return -1; // a comes before b
         } else if (!hasIndividualA && hasIndividualB) {
-          return 1;  // b comes before a
+          return 1; // b comes before a
         }
 
         // If both conditions are equal, maintain original order
@@ -353,7 +358,7 @@ export class DgaServicesComponent implements OnInit {
     const checkBeneficiaries = (arr: any[], isArabic = false) => {
       if (!Array.isArray(arr)) return false;
 
-      return arr.some(item => {
+      return arr.some((item) => {
         if (!item) return false;
         return isArabic
           ? item.includes(this.selctedType)
@@ -361,8 +366,10 @@ export class DgaServicesComponent implements OnInit {
       });
     };
 
-    return checkBeneficiaries(service.beneficiaries) ||
-      checkBeneficiaries(service.beneficiariesAr, true);
+    return (
+      checkBeneficiaries(service.beneficiaries) ||
+      checkBeneficiaries(service.beneficiariesAr, true)
+    );
   }
 
   private isSearchMatch(service: any): boolean {
@@ -377,15 +384,17 @@ export class DgaServicesComponent implements OnInit {
     // Safe array check
     const checkArray = (arr: any[], isArabic = false) => {
       if (!Array.isArray(arr)) return false;
-      return arr.some(item => checkString(item, isArabic));
+      return arr.some((item) => checkString(item, isArabic));
     };
 
-    return checkString(service.serviceType) ||
+    return (
+      checkString(service.serviceType) ||
       checkString(service.serviceTitle) ||
       checkArray(service.beneficiaries) ||
       checkString(service.serviceTypeAr, true) ||
       checkString(service.serviceTitleAr, true) ||
-      checkArray(service.beneficiariesAr, true);
+      checkArray(service.beneficiariesAr, true)
+    );
   }
 
   onSearchOld(event: Event) {
