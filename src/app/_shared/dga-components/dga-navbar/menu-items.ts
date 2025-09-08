@@ -313,11 +313,21 @@ export const menuItems: MenuItem[] = [
     ],
   },
 
-  {
-    title: 'علاقات الموردين',
-    titleEn: 'Supplier Relations',
-    url: '/supplier-relations',
-  },
+  // {
+  //   title: 'علاقات الموردين',
+  //   titleEn: 'Supplier Relations',
+  //   url: '/supplier-relations',
+  // },
+
+  ...(environment.staging
+    ? [
+        {
+          title: 'علاقات الموردين',
+          titleEn: 'Supplier Relations',
+          url: '/supplier-relations',
+        },
+      ]
+    : []),
 
   // Conditionally add investment opportunities
   ...(environment.staging

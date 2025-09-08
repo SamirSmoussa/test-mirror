@@ -1,27 +1,21 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language">
 
-  <!-- ============ Overview ============ -->
-  <section class="w-full bg-[var(--gray-bg-color)]" data-aos="fade-up" data-aos-duration="1000"
-    data-aos-easing="ease-in-out" data-aos-once="true">
+  <section class="w-full bg-[var(--gray-bg-color)]">
     <div class="dga-container py-14 lg:py-20 relative">
       <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
-        <div class="w-full xl:w-[70%] ">
-          <h2 data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-sine" data-aos-delay="100"
-            data-aos-once="true"
-            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+        <div class="w-full xl:w-[70%]">
+          <h2 data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
             {{ en == 'en' ? "Overview" : "نظرة عامة" }}
           </h2>
-
           <app-content>
-            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade"
-              data-aos-duration="1100" data-aos-easing="ease-in-sine" data-aos-delay="150" data-aos-once="true">
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7">
               {{ description[language] }}
             </p>
           </app-content>
         </div>
 
-        <div class="relative w-full xl:w-[40%] xl:h-[400px] overflow-hidden rounded-xl" data-aos="fade"
-          data-aos-duration="1200" data-aos-easing="ease-in-sine" data-aos-delay="120" data-aos-once="true">
+        <div class="relative w-full xl:w-[40%] xl:h-[400px] overflow-hidden rounded-xl">
           <img src="assets/images/Foundation.webp" class="object-cover object-center w-full h-full"
             [attr.alt]="en == 'en' ? 'Overview' : 'نظرة عامة'" />
         </div>
@@ -29,20 +23,17 @@
     </div>
   </section>
 
-  <!-- ============ Supplier Approval Steps ============ -->
   <section class="w-full" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out"
     data-aos-once="true">
     <div class="dga-container py-14 lg:py-20 relative">
-
       <div class="w-full">
         <h2 data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-sine" data-aos-delay="100"
           data-aos-once="true"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ en == 'en'
           ? "Supplier Approval Steps at the Saudi Water Authority"
           : "خطوات اعتماد الموُرّدين في الهيئة السعودية للمياه" }}
         </h2>
-
         <app-content>
           <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade"
             data-aos-duration="1100" data-aos-easing="ease-in-sine" data-aos-delay="150" data-aos-once="true">
@@ -58,7 +49,6 @@
         <div *ngFor="let step of steps" class="flex gap-4" data-aos="fade-up" data-aos-duration="900"
           data-aos-easing="ease-in-out" data-aos-once="true">
           <img class="w-16" [src]="'../../../../../assets/svg/number-' + step.id + '.svg'" alt="">
-
           <div
             class="border w-full border-[#D2D6DB] p-4 flex flex-col md:flex-row gap-6 rounded-2xl bg-white h-full object-cover">
             <div
@@ -68,7 +58,7 @@
 
             <div class="flex flex-col gap-y-4 items-start w-full">
               <div class="flex flex-col gap-2">
-                <h2 class="dga-text-20 font-semibold ">{{ step.title[language] }}</h2>
+                <h2 class="dga-text-20 font-semibold">{{ step.title[language] }}</h2>
                 <p class="dga-text-title-desc text-[var(--dga-black-text-color)]">
                   {{ step.description[language] }}
                 </p>
@@ -92,7 +82,8 @@
                         ? 'border border-[#D2D6DB] hover:bg-[#D2D6DB]'
                         : 'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
                       ) + ' w-full sm:w-auto justify-center'
-                  "></app-dga-button>
+                    ">
+                  </app-dga-button>
                 </a>
               </div>
             </div>
@@ -104,10 +95,9 @@
     </div>
   </section>
 
-  <!-- ============ Etimad ============ -->
   <section class="w-full bg-[var(--gray-bg-color)]" data-aos="fade-up" data-aos-duration="1000"
     data-aos-easing="ease-in-out" data-aos-once="true">
-    <div class="dga-container py-14 lg:py-20 relative">
+    <div class="dga-container py-14 lg:py-40 relative">
       <div class="relative flex flex-col md:flex-row items-center gap-10 xl:gap-16">
 
         <!-- Image Section -->
@@ -126,7 +116,6 @@
             class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-6 sm:mb-8 lg:mb-10 ps-4 sm:ps-5 lg:ps-6 border-[var(--dga-green-text-color)]">
             {{ en == "en" ? "SWA Tenders on the Etimad Platform" : "منافسات الهيئة في منصة اعتماد" }}
           </h2>
-
           <app-content>
             <div class="space-y-6 text-justify leading-relaxed text-[var(--dga-black-text-color)]">
               <p class="dga-text-title-desc">
@@ -145,17 +134,15 @@
     </div>
   </section>
 
-  <!-- ============ Contact Us ============ -->
   <section class="w-full" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out"
     data-aos-once="true">
     <div class="dga-container py-5 lg:py-10">
       <div class="w-full">
         <h2 data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-sine" data-aos-delay="100"
           data-aos-once="true"
-          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)] ">
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ en == "en" ? "Contact Us" : "تواصل معنا" }}
         </h2>
-
         <app-content>
           <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade"
             data-aos-duration="1100" data-aos-easing="ease-in-sine" data-aos-delay="150" data-aos-once="true">
@@ -167,12 +154,12 @@
       </div>
 
       <div class="dga-shadow-sm rounded-lg w-full grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div *ngFor="let contact of ContactUs ; let i = index" class="flex flex-col items-center gap-5 p-5 relative"
+        <div *ngFor="let contact of ContactUs; let i = index" class="flex flex-col items-center gap-5 p-5 relative"
           data-aos="fade-up" data-aos-duration="900" data-aos-easing="ease-in-out" data-aos-once="true">
 
-          <div *ngIf="![0, 3].includes(i)" class="hidden md:block absolute top-[30%] {{
-                language == 'en' ? '-left-[2%]' : '-right-[2%]'
-              }} w-[4px] h-[62px] bg-[var(--dga-green-text-color)] rounded"></div>
+          <div *ngIf="![0, 3].includes(i)"
+            class="hidden md:block absolute top-[30%] {{ language == 'en' ? '-left-[2%]' : '-right-[2%]' }} w-[4px] h-[62px] bg-[var(--dga-green-text-color)] rounded">
+          </div>
 
           <div class="w-12 h-12 p-2 flex justify-center items-center rounded-full bg-[var(--dga-green-light-bg-color)]">
             <img [src]="contact.icon" [attr.alt]="contact.title[language]" class="w-6 h-6">
