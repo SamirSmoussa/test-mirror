@@ -951,7 +951,7 @@ input[type="radio"]:active {
 
 .link-DGA {
   color: #1b8354 !important; /* لون الخط الأخضر في الحالة العادية */
-  text-decoration: none; /* إزالة التسطير الافتراضي للروابط */
+  text-decoration: underline; /* إزالة التسطير الافتراضي للروابط */
 }
 
 .link-DGA:hover {
