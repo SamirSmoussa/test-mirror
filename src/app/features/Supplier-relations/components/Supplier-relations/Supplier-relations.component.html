@@ -169,9 +169,11 @@
             {{ contact.title[language] }}
           </h2>
 
-          <a [href]="'mailto:' + contact.link" class="link-DGA">
-            {{ contact.link }}
-          </a>
+          <div>
+            <a [href]="'mailto:' + contact.link" class="link-DGA" [textContent]="contact.link">
+            </a>
+          </div>
+
         </div>
       </div>
     </div>
