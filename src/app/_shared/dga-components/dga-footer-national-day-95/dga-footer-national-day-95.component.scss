@@ -1,0 +1,29 @@
+a:hover {
+  text-decoration: underline;
+}
+a:active {
+  color: #d0d5dd;
+}
+
+.footer-borders-img {
+  background-image: 
+    url('/assets/national-day-95-design/footer-border-top.png'),     /* top image */
+    url('/assets/national-day-95-design/footer-border-bottom.png'); /* bottom image */
+
+  background-repeat: no-repeat, no-repeat;
+  background-position: top center, bottom center; /* positions for each image */
+  background-size: 100% 86.41px, 100% 86.41px; /* top image full width 86.41px height, bottom image full width 86.41 height */
+
+  @media (max-width: 1200px) {
+    background-size: auto 86.41px, auto 86.41px;
+  }
+}
+ 
+.footer-padding-y {
+  padding-top: 8rem !important;
+  padding-bottom: 4rem !important;
+
+  @media (max-width: 640px) {
+    padding-bottom: 7rem !important;
+  }
+}

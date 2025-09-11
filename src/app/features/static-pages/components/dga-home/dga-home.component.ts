@@ -20,13 +20,17 @@ import { DgaCardInfoComponent } from "../../../../_shared/dga-components/dga-car
 import { DgaLatestNewsComponent } from "../../../news/components/dga-latest-news/dga-latest-news.component";
 import { EventSectionComponent } from "../../../../_shared/dga-components/event-section/event-section.component";
 import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dga-slide-services/dga-slide-services.component";
+import { DgaSlideServicesNationalDay95Component } from "../../../../_shared/dga-components/dga-slide-services-national-day-95/dga-slide-services-national-day-95.component";
 
 @Component({
   selector: 'app-dga-home',
-  templateUrl: './dga-home.component.html',
+  // National Day 95 changes - start
+  templateUrl: './dga-home-national-day-95.component.html',
+  // templateUrl: './dga-home.component.html',
+  // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent]
+  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent, DgaSlideServicesNationalDay95Component]
 })
 export class DgaHomeComponent implements OnInit {
   currentLang: string;

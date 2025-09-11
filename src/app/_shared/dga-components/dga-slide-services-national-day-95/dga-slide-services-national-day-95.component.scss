@@ -1,0 +1,14 @@
+
+.services-bottom-border-img {
+  background: url('/assets/national-day-95-design/services-border-bottom.png') no-repeat bottom center;
+  background-size: 100% 24px;
+
+  @media (max-width: 1200px) {
+    background-size: auto 20px;
+  }
+}
+ 
+.services-padding-y {
+  padding-top: 4.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
