@@ -25,6 +25,9 @@ export interface Service {
       id: number;
       requirement: string;
       requirementAr: string;
+      hasAttachment: string | undefined;
+      attachmentLink: string | undefined;
+      attachmentLinkAr: string | undefined;
     }
   ];
   policies: [

@@ -79,6 +79,7 @@ export class SaudiCitiesService {
     { code: 'MZH', nameEn: 'Muzahmiyya', nameAr: 'المزاحمية', provinceCode: 'RD' },
     { code: 'HWS', nameEn: 'Hautat Sudair', nameAr: 'حوطة سدير', provinceCode: 'RD' },
     { code: 'DRM', nameEn: 'Dhurma', nameAr: 'ضرما', provinceCode: 'RD' },
+    { code: 'KHA', nameEn: 'Al Kharj', nameAr: 'الخرج', provinceCode: 'RD' },
 
     // Makkah Province (MK)
     { code: 'MKH', nameEn: 'Mecca', nameAr: 'مكة المكرمة', provinceCode: 'MK' },

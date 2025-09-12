@@ -99,10 +99,11 @@
         </app-dropdown-input>
 
         <app-text-input-modern-temp [formControl]="$any(form.get('transportAuthorityPermitNumber'))" [type]="'text'"
-          [maxLength]="25" [label]="en == 'en' ? 'Transport Authority Permit Number' : 'رقم تصريح الهيئة العامة للنقل'"
+          [maxLength]="25"
+          [label]="en == 'en' ? 'Operation Card Number – Transport General Authority' : 'رقم بطاقة التشغيل – هيئة النقل'"
           [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
           [tooltip]="en == 'en' ? 'Permit number can contain letters, numbers, and hyphens. Example: ABC-123456' : 'يمكن أن يحتوي رقم التصريح على أحرف وأرقام وعلامات وصل. مثال: ABC-123456'"
-          [patternKey]="patternKeys.TRANSPORT_AUTHORITY_PERMIT" [isRequired]="true">
+          [patternKey]="patternKeys.TRANSPORT_AUTHORITY_PERMIT" [isRequired]="false">
         </app-text-input-modern-temp>
       </div>
 
@@ -133,18 +134,18 @@
       </div>
 
       <!-- Plant Information Section -->
-      <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
-      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6>
+      <!-- <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
+      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6> -->
 
       <!-- Supplier/Plant Section -->
-      <div formArrayName="plants">
+      <!-- <div formArrayName="plants">
         <div *ngFor="let plant of plants.controls; let i = index" [formGroupName]="i"
           class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
           [@fadeInOut]>
           <div class="flex justify-between items-center mb-3 h-8">
             <h4 class="font-bold text-md">{{ en == 'en' ? 'Supplier' : 'المورد' }} #{{i + 1}}</h4>
 
-            <!-- Button container with constant size -->
+            Button container with constant size
             <div class="w-5 h-5">
               <button *ngIf="plants.controls.length > 1" type="button"
                 class="text-black hover:text-gray-700 transition-colors duration-200 p-1 flex items-center justify-center"
@@ -159,15 +160,15 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Name on its own column -->
+            Name on its own column
             <app-text-input-modern-temp [formControl]="$any(plant.get('name'))" [label]="en == 'en' ? 'Name' : 'الاسم'"
               [minLength]="3" [maxLength]="150" [placeholder]="en == 'en' ? 'Enter name' : 'أدخل الاسم'"
               [patternKey]="patternKeys.TEXT" [isRequired]="true">
             </app-text-input-modern-temp>
 
-            <!-- Coordinates and Map Button -->
+            Coordinates and Map Button
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <!-- Latitude -->
+              Latitude
               <app-text-input-modern-temp [formControl]="$any(plant.get('latitude'))"
                 [label]="en == 'en' ? 'Latitude' : 'خط العرض'"
                 [placeholder]="en == 'en' ? 'Enter latitude' : 'أدخل خط العرض'"
@@ -175,7 +176,7 @@
                 [patternKey]="patternKeys.LATITUDE" [isRequired]="true">
               </app-text-input-modern-temp>
 
-              <!-- Longitude -->
+              Longitude
               <app-text-input-modern-temp [formControl]="$any(plant.get('longitude'))"
                 [label]="en == 'en' ? 'Longitude' : 'خط الطول'"
                 [placeholder]="en == 'en' ? 'Enter longitude' : 'أدخل خط الطول'"
@@ -183,12 +184,12 @@
                 [patternKey]="patternKeys.LONGITUDE" [isRequired]="true">
               </app-text-input-modern-temp>
 
-              <!-- Map Button -->
+              Map Button
               <div class="flex flex-col">
-                <!-- Empty label to maintain alignment on desktop -->
+                Empty label to maintain alignment on desktop
                 <label
                   class="hidden sm:block text-[13px] font-medium leading-[14px] text-transparent mb-2 flex items-center">&nbsp;</label>
-                <!-- Button aligned with inputs -->
+                Button aligned with inputs
                 <button type="button" (click)="openMapModal(i)" class="inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white
                   bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]
                   focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--dga-primary-btn-color)]
@@ -199,21 +200,21 @@
                       clip-rule="evenodd" />
                   </svg>
                   {{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}
-                  <!-- <span class="hidden sm:inline">{{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}</span>
-                  <span class="sm:hidden">{{ en == "en" ? "Map" : "الخريطة" }}</span> -->
+                  <span class="hidden sm:inline">{{ en == "en" ? "Set Location on Map" : "تحديد الموقع على الخريطة" }}</span>
+                  <span class="sm:hidden">{{ en == "en" ? "Map" : "الخريطة" }}</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <!-- Add Supplier Button -->
-      <div class="flex justify-end mb-6">
+      <!-- <div class="flex justify-end mb-6">
         <app-dga-button type="button" (click)="addPlant()" [title]="en == 'en' ? 'Add' : 'إضافة'"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
-      </div>
+      </div> -->
 
       <!-- Vehicle License Information Section -->
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Vehicle License Information' : 'بيانات رخصة السير' }}
@@ -245,11 +246,19 @@
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('plateNumber'))"
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
-              [tooltip]="en == 'en' ? 'Plate number must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens. Example: ب ت س 1234' : 'يجب أن يكون رقم اللوحة من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ب ت س 1234'"
-              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER" [isRequired]="true">
+              [tooltip]="en == 'en' ? 'Must be 7 characters using Arabic/English letters, numbers or hyphens. Example: ABC-1234 or ABC1234' : 'يجب أن يكون من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام أو علامة الواصلة (-). مثال: ABC-1234 أو ABC1234'"
+              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER_NEW" [isRequired]="true">
             </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
+            <!-- Manufacturing Date -->
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('manufacturingDate'))"
+              [label]="en == 'en' ? 'Manufacturing Date' : 'سنة الصنع'"
+              [placeholder]="en == 'en' ? 'Enter Manufacturing Date' : 'أدخل سنة الصنع'"
+              [tooltip]="en == 'en' ? 'Manufacturing Date must be a 4-digit calendar year. Example: 2001' : 'يجب أن يكون تاريخ التصنيع سنةً تقويميةً مكونةً من أربعة أرقام. مثال: ٢٠٠١'"
+              [patternKey]="patternKeys.MANUFACTURING_YEAR" [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <!-- <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
               [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012'"
@@ -261,7 +270,7 @@
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
               [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678'"
               [patternKey]="patternKeys.SERIAL_NUMBER" [isRequired]="true">
-            </app-text-input-modern-temp>
+            </app-text-input-modern-temp> -->
 
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('accessPointNumber'))"
               [label]="en == 'en' ? 'Tracking Device Serial Number' : 'الرقم التسلسلي لجهاز التتبع'"
@@ -288,12 +297,12 @@
               [patternKey]="patternKeys.TEXT" [maxLength]="250">
             </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp [formControl]="$any(vehicle.get('tankerCapacity'))" [type]="'numeric'"
-              [minValue]="1" [maxValue]="1000000000" [label]="en == 'en' ? 'Tanker Capacity' : 'حمولة الصهريج'"
-              [placeholder]="en == 'en' ? 'Enter tanker capacity' : 'أدخل حمولة الصهريج'"
-              [tooltip]="en == 'en' ? 'Must be a positive number between 1 and 1,000,000,000.' : 'يجب أن يكون رقمًا موجبًا بين 1 و 1,000,000,000.'"
+            <app-dropdown-input formControlName="tankerCapacity"
+              [label]="en == 'en' ? 'Tanker Capacity (volume in m³)' : 'سعة الصهريج (م³)'"
+              [options]="en == 'ar' ? tankerCapacityVolumes : tankerCapacityVolumes"
+              [placeholder]="en == 'en' ? 'Enter tanker capacity (volume in m³)' : 'أدخل سعة الصهريج (م³)'"
               [isRequired]="true">
-            </app-text-input-modern-temp>
+            </app-dropdown-input>
           </div>
         </div>
       </div>
@@ -323,7 +332,7 @@
         <!-- Transport Authority Permit -->
         <app-file-dropzone [control]="$any(form.get('transportAuthorityPermitFile'))"
           [label]="en == 'en' ? 'Transport Authority Operating Card' : 'بطاقة تشغيل هيئة النقل'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="false">
         </app-file-dropzone>
 
         <!-- Vehicle License -->
@@ -339,10 +348,10 @@
         </app-file-dropzone>
 
         <!-- Tanker Qualification Certificate -->
-        <app-file-dropzone [control]="$any(form.get('tankerQualificationCertificate'))"
+        <!-- <app-file-dropzone [control]="$any(form.get('tankerQualificationCertificate'))"
           [label]="en == 'en' ? 'Tanker Qualification Certificate' : 'شهادة تأهيل الصهريج'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
-        </app-file-dropzone>
+        </app-file-dropzone> -->
       </div>
 
       <div class="flex justify-start flex-col gap-5 lg:col-span-2 mt-8">
@@ -367,7 +376,7 @@
 
 
 <!-- Map Modal  -->
-<div *ngIf="showMap" class="fixed inset-0 z-50 overflow-y-auto">
+<!-- <div *ngIf="showMap" class="fixed inset-0 z-50 overflow-y-auto">
   <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
     <div class="fixed inset-0 transition-opacity" aria-hidden="true">
       <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
@@ -408,4 +417,4 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->

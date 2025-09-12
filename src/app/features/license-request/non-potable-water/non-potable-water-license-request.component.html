@@ -126,8 +126,8 @@
       </div>
 
       <!-- Plant Information Section -->
-      <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Supplier Information' : 'بيانات المورد' }} </h3>
-      <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6>
+      <h3 class="text-lg font-bold mt-8"> {{ en == 'en' ? 'Filling Station Information' : 'بيانات محطة التعبئة' }} </h3>
+      <!-- <h6 class="mb-4 text-sm"> {{ en == 'en' ? 'Plant' : 'المحطة أو الشيب' }} </h6> -->
 
       <!-- Supplier/Plant Section -->
       <div formArrayName="plants">
@@ -135,7 +135,7 @@
           class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
           [@fadeInOut]>
           <div class="flex justify-between items-center mb-3 h-8">
-            <h4 class="font-bold text-md">{{ en == 'en' ? 'Supplier' : 'المورد' }} #{{i + 1}}</h4>
+            <h4 class="font-bold text-md">{{ en == 'en' ? 'Filling Station' : 'محطة التعبئة' }} #{{i + 1}}</h4>
 
             <!-- Button container with constant size -->
             <div class="w-5 h-5">
@@ -173,6 +173,23 @@
               [tooltip]="en == 'en' ? 'Must be a positive number representing the plant area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل مساحة المحطة بالمتر المربع.'"
               [isRequired]="true">
             </app-text-input-modern-temp>
+
+            <!-- Filling Station Daily Capacity -->
+            <app-text-input-modern-temp [formControl]="$any(plant.get('dailyCapacity'))" 
+              [label]="en == 'en' ? 'Filling Station Daily Capacity (m³)' : 'السعة الإنتاجية اليومية للمحطة (م³)'"
+              [minValue]="1" [maxValue]="1000000000" 
+              [placeholder]="en == 'en' ? 'Enter filling station daily capacity' : 'أدخل السعة الإنتاجية اليومية للمحطة'"
+              [tooltip]="en == 'en' ? 'Must be a positive number representing the filling station daily capacity in cubic meters.' : 'يجب أن يكون رقمًا موجبًا يمثل السعة الإنتاجية اليومية للمحطة بالمتر المكعب.'"
+              [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <!-- Water Source -->
+            <app-dropdown-input formControlName="waterSource"
+              [label]="en == 'en' ? 'Water source' : 'مصدر المياه'"
+              [options]="en == 'ar' ? waterSources : waterSourcesEn"
+              [placeholder]="en == 'en' ? 'Enter Water Source' : 'أدخل مصدر المياه'"
+              [isRequired]="true">
+            </app-dropdown-input>
 
             <!-- Coordinates and Map Button -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -269,6 +286,13 @@
           [label]="en == 'en' ? 'Water Source License (If any)' : 'رخصة المصدر المائي (إن وُجد)'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
           [isRequired]="false">
+        </app-file-dropzone>
+
+         <!-- Filling Station Design License -->
+        <app-file-dropzone [control]="$any(form.get('fillingStationDesign'))"
+          [label]="en == 'en' ? 'Design of filling station from an approved design office by ministry of municipal and housing' : 'مخطط (تصميم) لمحطة التعبئة من مكتب هندسي معتمد من البلدية'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
         </app-file-dropzone>
       </div>
 
