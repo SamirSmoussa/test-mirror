@@ -4,6 +4,8 @@ export const PATTERN_KEYS = {
   LONGITUDE: 'LONGITUDE_PATTERN',
   TRANSPORT_AUTHORITY_PERMIT: 'TRANSPORT_AUTHORITY_PERMIT_PATTERN',
   SAUDI_PLATE_NUMBER: 'SAUDI_PLATE_NUMBER',
+  SAUDI_PLATE_NUMBER_NEW: 'SAUDI_PLATE_NUMBER_NEW',
+  MANUFACTURING_YEAR: 'MANUFACTURING_YEAR',
   CHASSIS_NUMBER: 'CHASSIS_NUMBER_PATTERN',
   CHASSIS_NUMBER_FLEXIBLE: 'CHASSIS_NUMBER_PATTERN_FLEXIBLE',
   SERIAL_NUMBER: 'SERIAL_NUMBER_PATTERN',
@@ -30,7 +32,8 @@ export const Pattern = {
   // يقبل شكل الأرقام والحروف العربية والإنجليزية
   // Must be 3-10 characters AND contain at least one non-space character
   [PATTERN_KEYS.SAUDI_PLATE_NUMBER]: /^(?=.*[^\s])[\u0621-\u064A\u0660-\u06690-9A-Za-z\s-]{3,10}$/,
-
+  [PATTERN_KEYS.SAUDI_PLATE_NUMBER_NEW]: /^([A-Z]{3}-?[0-9]{4}|[\u0621-\u064A]{3}-?[\u0660-\u0669]{4})$/,
+  [PATTERN_KEYS.MANUFACTURING_YEAR]: /^(?:(19\d{2}|20\d{2})|(?:\u0661\u0669[\u0660-\u0669]{2}|\u0662\u0660[\u0660-\u0669]{2}))$/,
   // نمط رقم الهيكل (الشاسيه) - يسمح بأرقام تتراوح بين 8 و17 حرف/رقم
   // عادة 17 حرف ورقم
   [PATTERN_KEYS.CHASSIS_NUMBER]: /^[A-HJ-NPR-Z0-9]{8,17}$/,
@@ -71,6 +74,8 @@ export const PatternDescriptions = {
     [PATTERN_KEYS.LONGITUDE]: 'Must be a valid longitude between -180 and 180 degrees. Example: 46.6753',
     [PATTERN_KEYS.TRANSPORT_AUTHORITY_PERMIT]: 'Must contain only letters, numbers, and hyphens. Example: ABC-123456',
     [PATTERN_KEYS.SAUDI_PLATE_NUMBER]: 'Must be 3-10 characters using Arabic/English letters, numbers, spaces or hyphens. Example: ب ت س 1234',
+    [PATTERN_KEYS.SAUDI_PLATE_NUMBER_NEW]: 'Must be 7 characters using Arabic/English letters, numbers or hyphens. Example: ABC-1234 or ABC1234',
+    [PATTERN_KEYS.MANUFACTURING_YEAR]: 'Manufacturing Date must be a 4-digit calendar year. Example: 2001',
     [PATTERN_KEYS.CHASSIS_NUMBER]: 'Must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012',
     [PATTERN_KEYS.CHASSIS_NUMBER_FLEXIBLE]: 'Must be 5-25 alphanumeric characters (excluding I, O, and Q). Example: XYZ9876543210',
     [PATTERN_KEYS.SERIAL_NUMBER]: 'Must be 1-30 alphanumeric characters or hyphens. Example: SN12345678',
@@ -86,7 +91,9 @@ export const PatternDescriptions = {
     [PATTERN_KEYS.LATITUDE]: 'يجب أن يكون خط عرض صالح بين -90 و 90 درجة. مثال: 24.7136',
     [PATTERN_KEYS.LONGITUDE]: 'يجب أن يكون خط طول صالح بين -180 و 180 درجة. مثال: 46.6753',
     [PATTERN_KEYS.TRANSPORT_AUTHORITY_PERMIT]: 'يجب أن يحتوي على أحرف وأرقام وشرطات فقط. مثال: ABC-123456',
-    [PATTERN_KEYS.SAUDI_PLATE_NUMBER]: 'يجب أن يكون من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ب ت س 1234',
+    [PATTERN_KEYS.SAUDI_PLATE_NUMBER]: 'يجب أن يكون من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام أو علامة الواصلة (-). مثال: ب ت س 1234',
+    [PATTERN_KEYS.SAUDI_PLATE_NUMBER_NEW]: 'يجب أن يكون من 7 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام، المسافات أو علامة الواصلة (-). مثال: ABC-1234 أو ABC1234',
+    [PATTERN_KEYS.MANUFACTURING_YEAR]: 'يجب أن يكون تاريخ التصنيع سنةً تقويميةً مكونةً من أربعة أرقام. مثال: ٢٠٠١',
     [PATTERN_KEYS.CHASSIS_NUMBER]: 'يجب أن يكون من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012',
     [PATTERN_KEYS.CHASSIS_NUMBER_FLEXIBLE]: 'يجب أن يكون من 5 إلى 25 حروف وأرقام (باستثناء I و O و Q). مثال: XYZ9876543210',
     [PATTERN_KEYS.SERIAL_NUMBER]: 'يجب أن يكون من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678',

@@ -121,6 +121,18 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     { value: 'private', label: 'Private' },
   ];
 
+  waterSources: { value: string; label: string }[] = [
+    { value: 'sea', label: 'البحر' },  
+    { value: 'wells', label: 'آبار' },
+    { value: 'dam', label: 'سدود' },
+  ];
+
+  waterSourcesEn: { value: string; label: string }[] = [
+    { value: 'sea', label: 'Sea' },
+    { value: 'wells', label: 'Wells' },
+    { value: 'dam', label: 'Dams' },
+  ];
+
   pageName: ILocalizedItem = {
     en: 'Non-Potable Water Production License Request',
     ar: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
@@ -216,6 +228,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       nationalIdFile: [null],
       commercialRegisterFile: [null],
       ownershipDocument: [null, Validators.required],
+      fillingStationDesign: [null, Validators.required],
       // municipalLicense: [null, Validators.required],
       // transitLicense: [null, Validators.required],
       municipalLicense: [null],
@@ -249,6 +262,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       longitude: '46.6753',
       landArea: 5000,
       plantArea: 2000,
+      dailyCapacity: '100',
+      waterSource: 'wells',
     });
 
     console.log('Test data initialized for non-potable water license');
@@ -273,6 +288,14 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       plantArea: [
         plantData.plantArea,
         [Validators.required, Validators.min(1)],
+      ],
+      dailyCapacity: [
+        plantData.dailyCapacity, 
+        [Validators.required]
+      ],
+      waterSource: [
+        plantData.waterSource,
+        [Validators.required]
       ],
     });
 
@@ -325,6 +348,13 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       ],
       landArea: [null, [Validators.required, Validators.min(1)]],
       plantArea: [null, [Validators.required, Validators.min(1)]],
+      dailyCapacity: [null,
+        [Validators.required]
+      ],
+      waterSource: [
+        null,
+        [Validators.required]
+      ],
     });
 
     this.plants.push(plant);
@@ -667,7 +697,8 @@ export interface CreateNonPotableWaterLicenseRequest {
   municipalLicense?: File; // رخصة البلدية
   transitLicense?: File; // رخصة المرور
   waterSourceLicense?: File; // رخصة المصدر المائي
-
+  fillingStationDesign?: File; // مخطط (تصميم) لمحطة التعبئة من مكتب هندسي معتمد من البلدية
+  
   // Json
   plantsJson?: string;
 }
@@ -678,4 +709,6 @@ interface Plant {
   longitude: string;
   landArea: number;
   plantArea: number;
+  dailyCapacity: string;
+  waterSource: string;
 }

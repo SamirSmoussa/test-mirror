@@ -1,0 +1,248 @@
+<!-- Home National Day animation Section -->
+<div id="home" class="relative h-[65vh]">
+  <div class="w-full h-full overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-ND95 -z-10 overflow-hidden
+    left-1/2 transform -translate-x-1/2 mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20
+    ">
+      <ng-container *ngIf="isBrowser">
+        <div class="absolute image-container">
+          
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-top-left.svg"
+            alt="Image 1" class="image">
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-top-center.svg"
+            alt="Image 2" class="image image-center">
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-top-right.svg"
+            alt="Image 3" class="image">
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-bottom-left.svg"
+            alt="Image 4" class="image">
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-bottom-center.svg"
+            alt="Image 5" class="image image-center">
+
+          <img
+            src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/hero-section-animation-images/header-animation-image-bottom-right.svg"
+            alt="Image 6" class="image">
+        </div>
+      </ng-container>
+    </div>
+
+    <div
+      class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10">
+      <div class="h-full w-full relative">
+        <div [ngClass]="{
+            'opacity-0': !showContent,
+            'animate-fade-fast': showContent
+          }" class="absolute bottom-40 end-0 text-white flex flex-col gap-5 justify-center items-center"></div>
+
+        <div [ngClass]="{
+            'opacity-0': !showContent,
+            'animate-fade-fast': showContent
+          }" class="absolute text-left bottom-32 start-0 flex flex-col gap-0 items-start">
+          <h1 class="ltr:mt-2 rtl:mt-4 dga-text-xl-mobile lg:dga-text-xl-title mb-2 text-white text-shadow text-black responsive-h1-font">
+            {{
+            en == "en" ? "Saudi National Day 95" : "اليوم الوطني السعودي 95"
+            }}
+          </h1>
+          <p class="font-normal ltr:mt-auto rtl:mt-2 text-3xl text-white text-black text-reg-20 text-shadow responsive-description-font">
+            {{
+            en == "en" ? "Celebrating 95 years of pride and glory for our country" : "نحتفي بمرور 95 عامًا من العز
+            والفخر لوطننا"
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- no event now -->
+<!-- <app-event-popup></app-event-popup> -->
+
+<!-- founding art day  -->
+<!-- <section class="relative h-[500px] sm:h-[550px] lg:h-[500px] w-full bg-[#F4EADA] overflow-hidden">
+  <div
+    class="flex flex-col gap-4 sm:gap-6 lg:gap-8 mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-20 py-5 lg:py-10 relative z-30"
+    [ngClass]="en == 'en' ? 'items-end' : 'items-start'">
+    <h2 data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+      class="font-extrabold text-xl sm:text-2xl lg:text-[30px] leading-tight sm:max-w-[600px] lg:max-w-[700px]"
+      [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
+      {{ en == 'en'
+      ? "From the Desert to Global Leadership: How Did the Kingdom Transform the Future of Water?"
+      : "من الصحراء إلى الريادة العالمية.. كيف غيرت المملكة مستقبل المياه؟"
+      }}
+    </h2>
+
+    <p data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out"
+      class="text-sm sm:text-base lg:text-lg max-w-full sm:max-w-[600px] lg:max-w-[700px] leading-relaxed"
+      [class.text-right]="en != 'en'" [class.text-left]="en == 'en'">
+      {{ en == 'en'
+      ? "In an arid land, water has always been a great challenge for Saudi Arabia. However, with a bold vision and wise
+      leadership, the Kingdom has become the world's largest producer of desalinated water. In celebration of Founding
+      Day, we tell the story of desalination—from its beginnings to global leadership."
+      : "في أرضٍ قاحلة، لطالما شكلت المياه تحدياً كبيراً للمملكة العربية السعودية، لكن برؤيةٍ طموحة وقيادةٍ حكيمة، أصبحت
+      المملكة أكبر منتج للمياه المحلاة عالمياً. احتفاءً بيوم التأسيس، نروي لكم رحلة التحلية منذ البداية إلى الريادة."
+      }}
+    </p>
+
+    <a routerLink="/journey-swa">
+      <button class="inline-flex px-6 py-3 bg-[#6B4E45] text-white rounded-lg
+                     hover:bg-[#8B6B62] transition-colors duration-300
+                     text-sm sm:text-base w-fit">
+        {{ en == 'en' ? "Discover the Story" : "اكتشف القصة" }}
+      </button>
+    </a>
+  </div>
+
+  <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute z-20
+left-[-50px] sm:left-[-100px]
+bottom-[-100px]  lg:bottom-[-300px]
+w-[150%] sm:w-[120%] lg:w-auto
+transition-transform duration-500 ease-out">
+    <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/old-house.png"
+      alt="Traditional House">
+  </div>
+
+  <div class="absolute inset-0 w-full h-full z-10" [ngStyle]="{
+        'background': 'linear-gradient(180deg, rgba(244,234,218,0) 24%, rgba(87,62,24,0.6993391106442577) 100%)',
+      }">
+  </div>
+
+  <div data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-out" class="absolute z-0 left-0
+bottom-0 hidden md:block
+w-[150%] sm:w-[120%] lg:w-auto
+transition-transform duration-500 ease-out">
+    <img class="w-full h-auto object-contain" src="../../assets/images/founding-day/pattern hourse1.svg"
+      alt="Traditional House">
+  </div>
+
+
+
+</section> -->
+
+
+<!-- About SWA Section -->
+<section id="about-us" class="relative bg-white overflow-hidden about-bottom-border-img">
+  <div class="dga-container py-5 lg:py-10 about-padding-y">
+    <div class="relative z-10 flex flex-col">
+      <div class="absolute top-0 end-[-70px]"></div>
+
+      <div id="aboutSWASection" class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <div class="flex justify-between items-center w-full">
+            <h2
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+              {{ aboutAuthority[language] }}
+            </h2>
+            <a [routerLink]="['/', 'about-us']">
+              <app-dga-button [color]="
+                  'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
+                " [icon]="
+                  en == 'en'
+                    ? 'fa-solid fa-arrow-right'
+                    : 'fa-solid fa-arrow-left'
+                " [title]="en == 'en' ? 'Explore' : 'المزيد'" data-aos="fade-up" data-aos-duration="400"
+                data-aos-easing="ease-in-out"></app-dga-button>
+            </a>
+          </div>
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ aboutAuthorityArticle[language] }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWA Roles Section -->
+<section class="bg-white swa-roles-bottom-border-img">
+  <div class="dga-container py-5 lg:py-10 swa-roles-padding-y" data-aos="fade-up" data-aos-duration="600"
+    data-aos-easing="ease-in-out">
+    <div class="flex flex-col gap-y-7">
+
+      <!-- Section Title -->
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+        data-aos="fade-up" data-aos-duration="800" data-aos-easing="ease-in-out">
+        {{ authorityRoles[language] }}
+      </h2>
+
+      <!-- Section Description -->
+      <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]" data-aos="fade-up"
+        data-aos-duration="800" data-aos-delay="100" data-aos-easing="ease-in-out">
+        {{ authorityRolesArticle[language] }}
+      </p>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <ng-container *ngFor="let card of cardsData; let i = index">
+          <app-dga-card-info [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
+            data-aos-easing="ease-in-out"></app-dga-card-info>
+        </ng-container>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SWA Services Section -->
+<app-dga-slide-services-national-day-95 [color]="'bg-white'"></app-dga-slide-services-national-day-95>
+
+<!-- SWA News Section -->
+<section class="bg-[var(--gray-bg-color)] press-releases-bottom-border-img">
+  <div class="dga-container py-5 lg:py-10 relative press-padding-y" data-aos="fade-up" data-aos-duration="600"
+    data-aos-easing="ease-in-out">
+    <!-- Header Row -->
+    <section class="flex justify-between mb-7">
+      <h2
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+        data-aos="fade-up" data-aos-duration="800" data-aos-delay="0" data-aos-easing="ease-in-out">
+        {{ en == "en" ? "Press Releases​" : "الأخبار الصحفية" }}
+      </h2>
+
+      <a [routerLink]="['/', 'news']">
+        <app-dga-button [color]="'border-[1px] border-[#D2D6DB] hover:bg-[#F3F4F6]'"
+          [icon]="language == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+          [title]="en == 'en' ? 'Show All' : 'عرض الكل'" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100"
+          data-aos-easing="ease-in-out"></app-dga-button>
+      </a>
+    </section>
+
+    <!-- Description -->
+    <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade-up"
+      data-aos-duration="800" data-aos-delay="200" data-aos-easing="ease-in-out">
+      {{
+      en == "en"
+      ? "News and Press Statements of the Saudi Water Authority."
+      : "الأخبار والبيانات الصحفية للهيئة السعودية للمياه.​"
+      }}
+    </p>
+
+    <!-- News Component -->
+    <div id="home_news" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300" data-aos-easing="ease-in-out">
+      <app-dga-latest-news></app-dga-latest-news>
+    </div>
+  </div>
+</section>
+
+<!-- <app-event-section></app-event-section> -->
+<!-- SWA Last Changes Section -->
+<section id="last-changes" class="relative bg-white">
+  <div class="dga-container py-5 lg:py-10 last-changes-padding-y">
+    <div class="relative z-10 flex flex-col">
+      <div id="lastChangesSection" class="relative flex flex-row justify-between">
+        <div class="w-full flex gap-y-7 flex-col items-start">
+          <p class="w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+            <!-- {{
+            en == "en" ? "Last Modified Date: 04/12/2025 KSA Time" : "تاريخ آخر تعديل: 04/12/2025 م بتوقيت السعودية"
+            }} -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
