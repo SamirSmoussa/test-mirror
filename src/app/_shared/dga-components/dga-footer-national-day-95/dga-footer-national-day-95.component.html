@@ -1,0 +1,309 @@
+<footer id="footer" class="bg-[#104631] overflow-hidden relative footer-borders-img" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">Footer</h2>
+  <div class="text-[14px] dga-container pt-[40px] pb-[5px] footer-padding-y">
+    <!-- Footer Nav -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 lg:gap-8">
+      <!-- First list goes here -->
+      <div class="md:col-span-1">
+        <h3 class="leading-6 text-white text-base font-medium">
+          {{ en === "ar" ? "تصفح" : "Browse" }}
+        </h3>
+
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
+        <ul role="list" class="mt-[16px] space-y-4">
+          <li>
+            <a [routerLink]="['/', 'terms-and-policies']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "الأحكام والسياسات" : "Terms and policies" }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'use-and-disclaimer']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "الاستخدام وإخلاء المسؤولية"
+              : "Use and Disclaimer"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'privacy-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "سياسة الخصوصية" : "Privacy policy" }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'intellectual-property-rights']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "حقوق الملكية الفكرية"
+              : "Intellectual Property Rights"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'customer-charter']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "ميثاق العملاء"
+              : "Customer Charter"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'freedom-of-information-overview']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "حق الوصول إلى المعلومات"
+              : "Right to Access Information"
+              }}
+            </a>
+          </li>
+
+          <li>
+            <a [routerLink]="['/', 'safe-usage-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? 'سياسة الاستخدام الآمن'
+              : "Safe Usage Policy"
+              }}
+            </a>
+          </li>
+
+          <li>
+            <a [routerLink]="['/', 'service-level-agreement']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "اتفاقية مستوى الخدمات"
+              : "Service Level Agreement"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'community-participation']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? "المشاركة المجتمعية"
+              : "Community Participation"
+              }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/', 'digital-accessibility-policy']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{
+              en === "ar"
+              ? 'سياسة سهولة الوصول'
+              : "Accessibility Policy"
+              }}
+            </a>
+          </li>
+
+          <li>
+            <a [routerLink]="['/', 'site-map']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
+            </a>
+          </li>
+
+          
+          <li *ngIf="env.staging">
+            <a href="https://gpiw.net/"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "GPIW" : "GPIW" }}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- Second list goes here -->
+      <div class="md:col-span-1">
+        <h3 class="leading-6 text-white text-base font-medium">
+          {{ en === "ar" ? "تواصل" : "Contact" }}
+        </h3>
+
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
+        <ul role="list" class="mt-[16px] space-y-4">
+          <li>
+            <a href="mailto:info@swa.gov.sa" class="font-normal text-white text-sm hover:underline">
+              info&#64;swa.gov.sa
+            </a>
+          </li>
+
+          <li>
+            <a href="tel:00966114631111" class="font-normal text-white text-sm hover:underline">
+              00966114631111
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9+%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87%E2%80%AD/@24.6963745,46.6813238,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2f033a89f198c7:0xe6876a156e62b030!8m2!3d24.6963745!4d46.6813238!16s%2Fg%2F1tgdm0qp?entry=ttu&g_ep=EgoyMDI1MDEwNi4xIKXMDSoASAFQAw%3D%3D"
+              target="_blank" class="font-normal text-white text-sm hover:underline">
+              {{
+              en === "ar"
+              ? "ص.ب: 5968 الرياض 11432 العليا - طريق الأمير محمد بن عبدالعزيز - المملكة العربية السعودية"
+              : "P.O. Box: 5968 Riyadh 11432 Olaya - Prince Mohammed Bin Abdulaziz Road - Kingdom of Saudi Arabia"
+              }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Third list goes here -->
+      <div class="md:col-span-1">
+        <h3 class="leading-6 text-white text-base font-medium">
+          {{ en === "ar" ? "روابط ذات صلة" : "Related links" }}
+        </h3>
+
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
+        <ul role="list" class="mt-[16px] space-y-4">
+          <li (click)="dgaLink()"
+            class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+            {{ en === "ar" ? 'المنصة الوطنية' : "National platform" }}
+
+          </li>
+          <li>
+            <a [routerLink]="['/', 'jadarat']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "المنصة الوطنية الموحدة للتوظيف" : "Unified National Employment Platform" }}
+            </a>
+          </li>
+          <!-- <li>
+            <a href="https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "بوابة التوظيف " : "Employment portal" }}
+            </a>
+          </li> -->
+          <!-- <li>
+            <a href="/tamkeen"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "برنامج تمكين" : "Tamkeen Program" }}
+            </a>
+          </li> -->
+          <li>
+            <a target="_blank"
+              href="https://sts.swcc.gov.sa/adfs/ls/?SAMLRequest=hZLRbtsgFEB%2FxaLPBozd1EFOpGxR1UjtFjXZHvaGgSRI9iXl4nj9%2B9G0U%2FrS9hF0ru45gmYxxAM82qfBYswWiDZE5%2BG7Bxx6GzY2nJy2vx7vZ%2BQQ4xElY0ofjDl1%2BEyV1n6AiNSDsb0CQ7XvGaq%2BE8yZYyLxK5pk6%2BCj17775sA42M%2FIEEB6hQ4lqN6ijFpuFg%2F3UlAu21cI5d12u87XPzdbki2TuQP1on2RxLQHR63p3p8oKqbMDlmHjGSr5Yxs6roV%2FEbzvCjLSV7V0zJXrW7zNp2FmE7Ktr5OKOJgV4BRQZwRwUWV82nOq21RyLKW1TWd8Js%2FJPttA563J0WS%2Fe07wM8zjm%2FNb7AEFJ8PqP8Pc5moXmNT6ziOdCypD3smOC8Yr1iCLOirC11%2BQHPGpy%2B0Qbe%2FIvMmmchzdph%2F8XINe8c2P5Lyarn2ndPP2a0PvYofFxW0ON84k%2B%2FOqBwAj1a7nbOGsHnD3v%2FK%2BT8%3D&RelayState=__HOST-arcacfe1c&SigAlg=http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256&Signature=RsWQh2bt%2By7ih8WWkUApZM7sLRUFZh4pXZX7nbGtY2FsG2Zjs6HWHualMwcJJ%2FeEHkzjgQ%2BjIF%2FTgZxh8aYg%2BO%2BgWrWOPEY2h6RQXcRSeXomYTetL8nOVOimTT8aWHTixFxcnk%2BOX8acJBRhH535pGn9sXf1wdK96VnFmUDKGjO6CsM7tv85cSyDZCoaqCxo%2F96vXd3QpJOXddr3h%2BoHqLBRQqL62SHbWOzTzU18kzMyegNuvpuUaAZe9rqj2TrbSQ2PpQ2iIpdITe8w8USUH3MCY9PjPGUWUKXeFK8DrRHHDWZ0Uxk7TTPb8OufqPSjvQz57hoWo6slB6VaVgCLxw%3D%3D"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "بوابة الموظفين" : "Employee portal" }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social Icons list goes here -->
+      <div class="md:col-span-1">
+        <h3 class="leading-6 text-white text-base font-medium">
+          {{ en === "ar" ? "تابعنا" : "Follow us" }}
+        </h3>
+
+        <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
+
+        <div class="mt-[16px] md:flex md:items-center md:justify-between">
+          <div class="flex flex-wrap gap-4 justify-start lg:order-2 z-20">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/people/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87/61557153702553/"
+              target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">Facebook</span>
+              <img src="../../../../assets/images/dga-icons/facebook-transperent.svg" alt="Facebook icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+
+            <!-- Twitter -->
+            <a href="https://twitter.com/swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">X</span>
+              <img src="../../../../assets/images/dga-icons/x-transperent.svg" alt="X icon" width="30" height="30"
+                loading="lazy" />
+            </a>
+
+            <!-- Snapchat -->
+            <a href="https://www.snapchat.com/add/swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">Snapchat</span>
+              <img src="../../../../assets/images/dga-icons/snap-transperent.svg" alt="Snapchat icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/swa_gov/" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">Instagram</span>
+              <img src="../../../../assets/images/dga-icons/insta-transperent.svg" alt="Instagram icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">YouTube</span>
+              <img src="../../../../assets/images/dga-icons/tiktok-transperent.svg" alt="YouTube icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@swa_gov" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">TikTok</span>
+              <img src="../../../../assets/images/dga-icons/linkedin-transperent.svg" alt="TikTok icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/company/saudi-water-authority/?_l=en_US" target="_blank"
+              class="text-white rounded-md transition-all ease-in-out duration-300 hover:bg-white/30 active:bg-white/50">
+              <span class="sr-only">LinkedIn</span>
+              <img src="../../../../assets/images/dga-icons/linkenin-transperent2.svg" alt="LinkedIn icon" width="30"
+                height="30" loading="lazy" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Right Reserved -->
+    <div class="≈ flex flex-col md:flex-row md:justify-between md:items-center justify-start items-start">
+      <div>
+        <p class="mt-8 text-center lg:text-start leading-5 text-white md:order-1 md:mt-0 text-base font-normal">
+          {{
+          en === "ar" ? "جميع الحقوق محفوظة" : "All rights reserved to the"
+          }}
+
+          <span class="font-bold">
+            {{
+            en === "ar" ? "للهيئة السعودية للمياه" : "Saudi Water Authority"
+            }}
+          </span>
+          © {{year}}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-4 sm:gap-8 items-center justify-center h-auto sm:h-[200px]">
+        <!-- SWCC Logo -->
+        <a href="/">
+          <img loading="lazy" src="../../assets/images/dga-image/swav3.png" alt="SWCC logo"
+            class="object-contain object-center w-[100px] h-[100px]" />
+        </a>
+
+        <!-- 2030 Vision Logo -->
+        <a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener noreferrer">
+          <img loading="lazy" src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/footer-2030-vision-logo.svg" alt="2030 logo"
+            class="object-contain object-center w-[100px] h-[100px]" />
+        </a>
+
+        <!-- National Day 95 Logo -->
+        <a href="#" target="_blank" rel="noopener noreferrer">
+          <img loading="lazy" src="https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/footer-ND95_Logo.svg" alt="ND95 logo"
+            class="object-contain object-center w-[100px] h-[100px]" />
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>

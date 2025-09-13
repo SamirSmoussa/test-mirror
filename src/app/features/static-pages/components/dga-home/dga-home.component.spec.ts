@@ -3,21 +3,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
-import { HomeNewComponent } from './dga-home.component';
+import { DgaHomeComponent } from './dga-home.component';
 
-describe('HomeNewComponent', () => {
-  let component: HomeNewComponent;
-  let fixture: ComponentFixture<HomeNewComponent>;
+describe('DgaHomeComponent', () => {
+  let component: DgaHomeComponent;
+  let fixture: ComponentFixture<DgaHomeComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [HomeNewComponent]
+      declarations: [DgaHomeComponent]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(HomeNewComponent);
+    fixture = TestBed.createComponent(DgaHomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
