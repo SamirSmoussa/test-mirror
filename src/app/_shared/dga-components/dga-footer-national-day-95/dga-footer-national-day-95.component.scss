@@ -7,12 +7,12 @@ a:active {
 
 .footer-borders-img {
   background-image: 
-    url('/assets/national-day-95-design/footer-border-top.png'),     /* top image */
-    url('/assets/national-day-95-design/footer-border-bottom.png'); /* bottom image */
+    url('https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/footer-border-top.svg'),     /* top image */
+    url('https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/footer-border-bottom.svg'); /* bottom image */
 
   background-repeat: no-repeat, no-repeat;
   background-position: top center, bottom center; /* positions for each image */
-  background-size: 100% 86.41px, 100% 86.41px; /* top image full width 86.41px height, bottom image full width 86.41 height */
+  background-size: 100% auto, 100% auto; /* top image full width 86.41px height, bottom image full width 86.41 height */
 
   @media (max-width: 1200px) {
     background-size: auto 86.41px, auto 86.41px;

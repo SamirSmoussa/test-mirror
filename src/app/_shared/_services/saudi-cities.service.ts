@@ -79,8 +79,18 @@ export class SaudiCitiesService {
     { code: 'MZH', nameEn: 'Muzahmiyya', nameAr: 'المزاحمية', provinceCode: 'RD' },
     { code: 'HWS', nameEn: 'Hautat Sudair', nameAr: 'حوطة سدير', provinceCode: 'RD' },
     { code: 'DRM', nameEn: 'Dhurma', nameAr: 'ضرما', provinceCode: 'RD' },
+    //newly added cities
     { code: 'KHA', nameEn: 'Al Kharj', nameAr: 'الخرج', provinceCode: 'RD' },
-
+    { code: 'WAD', nameEn: 'Wadil-Dawaser', nameAr: 'وادي الدواسر', provinceCode: 'RD' },
+    { code: 'QUE', nameEn: 'Al-Queyah', nameAr: 'القويعية', provinceCode: 'RD' },
+    { code: 'AFJ', nameEn: 'Al-Aflaj', nameAr: 'الافلاج', provinceCode: 'RD' },
+    { code: 'AFF', nameEn: 'Afeef', nameAr: 'عفيف', provinceCode: 'RD' },
+    { code: 'SEL', nameEn: 'Al-Selail', nameAr: 'السليل', provinceCode: 'RD' },
+    { code: 'RUM', nameEn: 'Rumah', nameAr: 'رماح', provinceCode: 'RD' },
+    { code: 'THA', nameEn: 'Thadeg', nameAr: 'ثادق', provinceCode: 'RD' },
+    { code: 'HMA', nameEn: 'Huraimelaa', nameAr: 'حريملاء', provinceCode: 'RD' },
+    { code: 'GAT', nameEn: 'Al-Gatt', nameAr: 'الغاط', provinceCode: 'RD' },
+ 
     // Makkah Province (MK)
     { code: 'MKH', nameEn: 'Mecca', nameAr: 'مكة المكرمة', provinceCode: 'MK' },
     { code: 'JED', nameEn: 'Jeddah', nameAr: 'جدة', provinceCode: 'MK' },
@@ -89,6 +99,18 @@ export class SaudiCitiesService {
     { code: 'QNF', nameEn: 'Al Qunfudhah', nameAr: 'القنفذة', provinceCode: 'MK' },
     { code: 'RBG', nameEn: 'Rabigh', nameAr: 'رابغ', provinceCode: 'MK' },
     { code: 'KEC', nameEn: 'King Abdullah Economic City', nameAr: 'مدينة الملك عبد الله الاقتصادية', provinceCode: 'MK' },
+    //newly added cities
+    { code: 'JAM', nameEn: 'Al-Jammom', nameAr: 'الجموم', provinceCode: 'MK' },
+    { code: 'KLS', nameEn: 'Khulais', nameAr: 'الخليص', provinceCode: 'MK' },
+    { code: 'KAM', nameEn: 'Al-Kamel', nameAr: 'الكامل', provinceCode: 'MK' },
+    { code: 'KRM', nameEn: 'Al-Khurma', nameAr: 'الخرمة', provinceCode: 'MK' },
+    { code: 'RAN', nameEn: 'Ranya', nameAr: 'رنية', provinceCode: 'MK' },
+    { code: 'TUR', nameEn: 'Turba', nameAr: 'تربة', provinceCode: 'MK' },
+    { code: 'MUW', nameEn: 'Al-Muwayh', nameAr: 'المويه', provinceCode: 'MK' },
+    { code: 'MAY', nameEn: 'Al-Maysan', nameAr: 'ميسان', provinceCode: 'MK' },
+    { code: 'UDM', nameEn: 'Al-\'Udhaym', nameAr: 'أضم', provinceCode: 'MK' },
+    { code: 'ARD', nameEn: 'Al-\'Ardhiyat', nameAr: 'العرضيات', provinceCode: 'MK' },
+    { code: 'BHR', nameEn: 'Bahr', nameAr: 'بحرة', provinceCode: 'MK' },
 
     // Madinah Province (MD)
     { code: 'MED', nameEn: 'Medina', nameAr: 'المدينة المنورة', provinceCode: 'MD' },
@@ -96,6 +118,11 @@ export class SaudiCitiesService {
     { code: 'BDR', nameEn: 'Badr', nameAr: 'بدر', provinceCode: 'MD' },
     { code: 'ULA', nameEn: 'Al-Ula', nameAr: 'العلا', provinceCode: 'MD' },
     { code: 'MDB', nameEn: 'Mahd adh Dhahab', nameAr: 'مهد الذهب', provinceCode: 'MD' },
+    //newly added cities
+    { code: 'KBR', nameEn: 'Khaibar', nameAr: 'خيبر', provinceCode: 'MD' },
+    { code: 'HAN', nameEn: 'Al-Hannakiyah', nameAr: 'الحناكية', provinceCode: 'MD' },
+    { code: 'AYS', nameEn: 'Al-Ais', nameAr: 'العيص', provinceCode: 'MD' },
+    { code: 'FRA', nameEn: 'Wadi Al-Fara', nameAr: 'وادي الفرع', provinceCode: 'MD' },
 
     // Eastern Province (EP)
     { code: 'DMM', nameEn: 'Dammam', nameAr: 'الدمام', provinceCode: 'EP' },
@@ -126,6 +153,8 @@ export class SaudiCitiesService {
     { code: 'RKH', nameEn: 'Riyadh Al Khabra', nameAr: 'رياض الخبراء', provinceCode: 'QS' },
     { code: 'UGF', nameEn: 'Uglat Asugoor', nameAr: 'عقلة الصقور', provinceCode: 'QS' },
     { code: 'DHR', nameEn: 'Dariyah', nameAr: 'ضريه', provinceCode: 'QS' },
+    //newly added cities
+    { code: 'ABN', nameEn: 'Abanat', nameAr: 'أبانات', provinceCode: 'QS' },   
 
     // Asir Province (AS)
     { code: 'ABH', nameEn: 'Abha', nameAr: 'أبها', provinceCode: 'AS' },
@@ -146,6 +175,8 @@ export class SaudiCitiesService {
     { code: 'HRJ', nameEn: 'Al-Harajah', nameAr: 'الحرجة', provinceCode: 'AS' },
     { code: 'TRY', nameEn: 'Tareeb', nameAr: 'طريب', provinceCode: 'AS' },
     { code: 'AMW', nameEn: 'Al-Awa', nameAr: 'الامواه', provinceCode: 'AS' },
+    //newly added cities
+    { code: 'FSH', nameEn: 'Al-Farshah', nameAr: 'الفرشة', provinceCode: 'AS' },
 
     // Tabuk Province (TB)
     { code: 'TBK', nameEn: 'Tabuk', nameAr: 'تبوك', provinceCode: 'TB' },
@@ -189,6 +220,9 @@ export class SaudiCitiesService {
     { code: 'RTH', nameEn: 'Al Reeth', nameAr: 'الريث', provinceCode: 'JZ' },
     { code: 'DUM', nameEn: 'Damad', nameAr: 'ضمد', provinceCode: 'JZ' },
     { code: 'FRS', nameEn: 'Farasan Islands', nameAr: 'جزر فرسان', provinceCode: 'JZ' },
+    //newly added cities
+    { code: 'HRT', nameEn: 'Al-Harth', nameAr: 'الحرث', provinceCode: 'JZ' },
+    { code: 'DRB', nameEn: 'Al-Darb', nameAr: 'الدرب', provinceCode: 'JZ' },
 
     // Najran Province (NJ)
     { code: 'NJN', nameEn: 'Najran', nameAr: 'نجران', provinceCode: 'NJ' },
@@ -198,6 +232,8 @@ export class SaudiCitiesService {
     { code: 'YDM', nameEn: 'Yadmah', nameAr: 'يدمة', provinceCode: 'NJ' },
     { code: 'THR', nameEn: 'Thar', nameAr: 'ثار', provinceCode: 'NJ' },
     { code: 'KHS', nameEn: 'Khubash', nameAr: 'خباش', provinceCode: 'NJ' },
+    //newly added cities
+    { code: 'KHK', nameEn: 'Al-Khirkheer', nameAr: 'الخرخير', provinceCode: 'NJ' },
 
     // Al Bahah Province (BH)
     { code: 'BAH', nameEn: 'Al Bahah', nameAr: 'الباحة', provinceCode: 'BH' },
@@ -215,8 +251,9 @@ export class SaudiCitiesService {
     { code: 'SKK', nameEn: 'Sakaka', nameAr: 'سكاكا', provinceCode: 'JF' },
     { code: 'QRY', nameEn: 'Qurayyat', nameAr: 'القريات', provinceCode: 'JF' },
     { code: 'DMJ', nameEn: 'Dumat Al-Jandal', nameAr: 'دومة الجندل', provinceCode: 'JF' },
-    { code: 'TBJ', nameEn: 'Tabarjal', nameAr: 'طبرجل', provinceCode: 'JF' }
-
+    { code: 'TBJ', nameEn: 'Tabarjal', nameAr: 'طبرجل', provinceCode: 'JF' },
+    //newly added cities
+    { code: 'SWR', nameEn: 'Al-Suwair', nameAr: 'صوير', provinceCode: 'JF' }
   ];
 
   getRegions(): SaudiRegion[] {

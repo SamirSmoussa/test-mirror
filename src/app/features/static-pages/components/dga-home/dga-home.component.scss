@@ -481,21 +481,21 @@
 // National day 95 styling - start
 
 .about-bottom-border-img {
-  background: url('/assets/national-day-95-design/about-swa-border-bottom.png') no-repeat bottom center;
+  background: url('https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/about-swa-border-bottom.svg') no-repeat bottom center;
 }
 
 .swa-roles-bottom-border-img {
-  background: url('/assets/national-day-95-design/swa-roles-border-bottom.png') no-repeat bottom center;
+  background: url('https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/swa-roles-border-bottom.svg') no-repeat bottom center;
 }
 
 .press-releases-bottom-border-img {
-  background: url('/assets/national-day-95-design/press-release-border-bottom.png') no-repeat bottom center;
+  background: url('https://swa-cdn.swa.gov.sa/images/national-day-95-design/national-day-95-design/press-release-border-bottom.svg') no-repeat bottom center;
 }
 
 .about-bottom-border-img,
 .swa-roles-bottom-border-img,
 .press-releases-bottom-border-img {
-  background-size: 100% 24px;
+  background-size: 100% auto;
 
   @media (max-width: 1200px) {
     background-size: auto 20px;
