@@ -665,7 +665,6 @@ export const routes: Routes = [
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
     pathMatch: 'full',
-
   },
   {
     path: 'services/request-service/request-coop-training-program',
@@ -679,14 +678,27 @@ export const routes: Routes = [
     loadComponent: () =>
       import(
         './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
-      ).then((m) => m.DgaCoopTrainingFormComponent
-      )
+      ).then((m) => m.DgaCoopTrainingFormComponent),
   },
   {
-    path: 'request-coop-training-program', redirectTo: '/services/request-service/request-coop-training-program', pathMatch: 'full',
+    path: 'request-coop-training-program',
+    redirectTo: '/services/request-service/request-coop-training-program',
+    pathMatch: 'full',
   },
-  { path: 'services/request-service/request-coop-training-program', loadComponent: () => import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then((m) => m.DgaCoopTrainingComponent), },
-  { path: 'services/request-service/request-coop-training-program/coop-training', loadComponent: () => import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then((m) => m.DgaCoopTrainingFormComponent), },
+  {
+    path: 'services/request-service/request-coop-training-program',
+    loadComponent: () =>
+      import(
+        './features/coop-training/components/dga-coop-training/dga-coop-training.component'
+      ).then((m) => m.DgaCoopTrainingComponent),
+  },
+  {
+    path: 'services/request-service/request-coop-training-program/coop-training',
+    loadComponent: () =>
+      import(
+        './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
+      ).then((m) => m.DgaCoopTrainingFormComponent),
+  },
 
   // License Service
   {
@@ -818,6 +830,15 @@ export const routes: Routes = [
       import(
         './features/static-pages/components/accessibility-policy/accessibility-policy.component'
       ).then((m) => m.AccessibilityPolicyComponent),
+  },
+
+  // Supplier relations
+  {
+    path: 'supplier-relations',
+    loadComponent: () =>
+      import(
+        './features/Supplier-relations/components/Supplier-relations/Supplier-relations.component'
+      ).then((m) => m.SupplierRelationsComponent),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },

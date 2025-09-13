@@ -31,6 +31,7 @@ import { environment } from '../../src/environments/environment';
 import { DgaEvaluationPageComponent } from './_shared/dga-components/dga-evaluation-page/dga-evaluation-page.component';
 import { DgaNavbarComponent } from './_shared/dga-components/dga-navbar/dga-navbar.component';
 import { DgaFooterComponent } from './_shared/dga-components/dga-footer/dga-footer.component';
+import { DgaFooterNationalDay95Component } from './_shared/dga-components/dga-footer-national-day-95/dga-footer-national-day-95.component';
 import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/accept-policy.component';
 import { PageVisitCounterComponent } from './_shared/components/page-visit-counter/page-visit-counter.component';
 import { DgaLoaderComponent } from './_shared/dga-components/dga-loader/dga-loader.component';
@@ -50,6 +51,7 @@ interface botpressEvent {
     SearchOverlayComponent,
     DgaEvaluationPageComponent,
     DgaFooterComponent,
+    DgaFooterNationalDay95Component,
     AcceptPolicyComponent,
     PageVisitCounterComponent,
     DgaLoaderComponent

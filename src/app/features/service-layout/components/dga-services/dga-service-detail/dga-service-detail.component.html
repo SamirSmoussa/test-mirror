@@ -24,7 +24,7 @@
           </h2>
 
           <a *ngIf="service.category === 'License' && service.id != 26 && service.id != 27 && service.id != 28" [href]="service.serviceLink"
-            target="_blank">
+          target="_blank">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الخدمة' : 'Start Service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
@@ -104,8 +104,19 @@
         <ol class="py-2 list-decimal text-base text-[--dga-green-text-color] mt-3 ps-6">
           <li *ngFor="let item of service.requirements; let i = index" class="mb-6">
             <span [innerHTML]="
-          language === 'ar' ? item.requirementAr : item.requirement
-        "></span>
+              language === 'ar' ? item.requirementAr : item.requirement
+            ">              
+            </span><span>
+              <!-- View requirement Guide -->
+              <a *ngIf="item.hasAttachment != undefined && item.hasAttachment == 'true' "
+                class="link-DGA font-normal hover:underline flex items-center gap-1"
+                [href]="this.en == 'en' ? this.cdn + item.attachmentLink: this.cdn + item.attachmentLinkAr"
+                target="_blank">
+                {{en == 'en' ? 'View the Guide' : 'الاطلاع على الدليل الإرشادي'}}
+
+                <i class="fa-solid fa-file-pdf"></i>
+              </a>
+            </span>
           </li>
         </ol>
         <!-- <div class="mt-4 list-decimal list-inside">

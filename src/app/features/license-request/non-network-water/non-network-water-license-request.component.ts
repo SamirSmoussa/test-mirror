@@ -106,8 +106,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   regions: { value: string; label: string }[] = [];
   dataAccuracyChecked: boolean = false;
   dataAccuracyLabel: ILocalizedItem = {
-    en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to responding to all requests submitted via the "Miyah" application in connection with the provision of non-networked services, whether rendered to individuals or corporate entities. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
-    ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بالاستجابة للطلبات الواردة عن طريق تطبيق مياه في حال ممارسة النشاط للخدمات اللاشبكية، سواءً كانت للأفراد أو الشركات، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
+    en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to responding to all requests submitted via digital platform identified by the Authority in connection with the provision of non-networked services, whether rendered to individuals or corporate entities. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
+    ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بالاستجابة للطلبات الواردة عن طريق المنصة الرقمية التي تحددها الهيئة في حال ممارسة النشاط للخدمات اللاشبكية، سواءً كانت للأفراد أو الشركات، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
   };
 
   licenseTypes: { value: string; label: string }[] = [
@@ -124,6 +124,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     { value: 'wastewater', label: 'Wastewater Collection' },
   ];
 
+  tankerCapacityVolumes: { value: number; label: string }[] = [];
+  
   pageName: ILocalizedItem = {
     en: 'Non-Networked Water Services License Request (Tanker)',
     ar: 'طلب ترخيص خدمات المياه اللاشبكية (صهريج)',
@@ -175,10 +177,10 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
   requesterType: string = '';
 
-  // Map related properties
-  showMap: boolean = false;
-  currentPlantIndex: number | null = null;
-  currentMarkerPosition: { lat: number; lng: number } | null = null;
+  // // Map related properties
+  // showMap: boolean = false;
+  // currentPlantIndex: number | null = null;
+  // currentMarkerPosition: { lat: number; lng: number } | null = null;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -200,10 +202,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.showLoadingLogo = false;
     this.setMetaTags();
     this.loadRegions();
+    this.loadTankerCapacity();
 
     // Add initial plant/supplier and vehicle
     if (!this.useTestData) {
-      this.addPlant();
+      // this.addPlant();
       this.addVehicle();
     } else {
       // Pre-populate with test data for convenience
@@ -235,7 +238,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       transportAuthorityPermitNumber: [
         null,
         [
-          Validators.required,
+          // Validators.required,
           Validators.pattern(Pattern.TRANSPORT_AUTHORITY_PERMIT_PATTERN),
         ],
       ],
@@ -253,15 +256,15 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       contactEmail: [null, Validators.required],
       contactPhoneNumber: [null, Validators.required],
 
-      plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
+      // plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
       vehicles: this.fb.array([]), // Vehicle details
 
       nationalIdFile: [null],
       commercialRegisterFile: [null],
-      transportAuthorityPermitFile: [null, Validators.required],
+      transportAuthorityPermitFile: [null],
       vehicleLicenseFile: [null, Validators.required],
       tankerImageWithPlateNumber: [null, Validators.required],
-      tankerQualificationCertificate: [null, Validators.required],
+      // tankerQualificationCertificate: [null, Validators.required],
     });
   }
 
@@ -284,87 +287,93 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       contactEmail: 'ro-saud@hotmail.com',
     });
 
-    // Add test plants
-    this.addTestPlant({
-      name: 'Main Supply Plant',
-      latitude: '24.7136', // يطابق نمط LATITUDE_PATTERN
-      longitude: '46.6753', // يطابق نمط LONGITUDE_PATTERN
-    });
+    // // Add test plants
+    // this.addTestPlant({
+    //   name: 'Main Supply Plant',
+    //   latitude: '24.7136', // يطابق نمط LATITUDE_PATTERN
+    //   longitude: '46.6753', // يطابق نمط LONGITUDE_PATTERN
+    // });
 
-    this.addTestPlant({
-      name: 'Secondary Plant',
-      latitude: '24.6917', // يطابق نمط LATITUDE_PATTERN
-      longitude: '46.7169', // يطابق نمط LONGITUDE_PATTERN
-    });
+    // this.addTestPlant({
+    //   name: 'Secondary Plant',
+    //   latitude: '24.6917', // يطابق نمط LATITUDE_PATTERN
+    //   longitude: '46.7169', // يطابق نمط LONGITUDE_PATTERN
+    // });
 
     // Add test vehicles
     this.addTestVehicle({
-      plateNumber: 'ب ت س 1234', // يطابق نمط SAUDI_PLATE_NUMBER
-      chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
-      serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
+      plateNumber: 'بتس-1234', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
+      // chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
+      // serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
+      manufacturingDate: '2003',
       accessPointNumber: 'ABC12345678',
       ownerName: 'Mohammed Ahmed',
       authorizedDriver: 'Ahmed Mohammed',
       authorizationReason: 'Primary Driver',
-      tankerCapacity: 4000,
+      tankerCapacity: 32,
     });
 
     this.addTestVehicle({
-      plateNumber: '9876 ص ع', // يطابق نمط SAUDI_PLATE_NUMBER
-      chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
-      serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
+      plateNumber: '9876بتس', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
+      // chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
+      // serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
+      manufacturingDate: '2004',
       accessPointNumber: 'ABC12344321',
       ownerName: 'Ali Salem',
       authorizedDriver: 'Salem Ali',
       authorizationReason: 'Backup Driver',
-      tankerCapacity: 5000,
+      tankerCapacity: 31,
     });
 
     // For file fields, we leave them as null
     console.log('Test data initialized');
   }
 
-  // Helper method to add a test plant
-  addTestPlant(plantData: Plant) {
-    const plant = this.fb.group({
-      name: [
-        plantData.name,
-        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
-      ],
-      latitude: [
-        plantData.latitude,
-        [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
-      ],
-      longitude: [
-        plantData.longitude,
-        [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
-      ],
-    });
+  // // Helper method to add a test plant
+  // addTestPlant(plantData: Plant) {
+  //   const plant = this.fb.group({
+  //     name: [
+  //       plantData.name,
+  //       [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+  //     ],
+  //     latitude: [
+  //       plantData.latitude,
+  //       [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
+  //     ],
+  //     longitude: [
+  //       plantData.longitude,
+  //       [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
+  //     ],
+  //   });
 
-    this.plants.push(plant);
-  }
+  //   this.plants.push(plant);
+  // }
 
   // Helper method to add a test vehicle
   addTestVehicle(vehicleData: Vehicle) {
     const vehicle = this.fb.group({
       plateNumber: [
         vehicleData.plateNumber,
-        [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)],
+        [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER_NEW)],
       ],
-      chassisNumber: [
-        vehicleData.chassisNumber,
-        [
-          Validators.required,
-          Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
-        ],
+      manufacturingDate: [
+        vehicleData.manufacturingDate,
+        [Validators.required, Validators.pattern(Pattern.MANUFACTURING_YEAR)],
       ],
-      serialNumber: [
-        vehicleData.serialNumber,
-        [
-          Validators.required,
-          Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
-        ],
-      ],
+      // chassisNumber: [
+      //   vehicleData.chassisNumber,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
+      //   ],
+      // ],
+      // serialNumber: [
+      //   vehicleData.serialNumber,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
+      //   ],
+      // ],
       accessPointNumber: [
         vehicleData.accessPointNumber,
         [
@@ -388,6 +397,13 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     });
 
     this.vehicles.push(vehicle);
+  }
+
+  loadTankerCapacity(){
+    this.tankerCapacityVolumes = Array.from({ length: 34 }, (_, i) => ({
+      value: i,
+      label: i.toString()
+    }));
   }
 
   loadLocations() {
@@ -453,34 +469,34 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     }
   }
 
-  get plants() {
-    return this.form.get('plants') as FormArray;
-  }
+  // get plants() {
+  //   return this.form.get('plants') as FormArray;
+  // }
 
-  addPlant() {
-    const plant = this.fb.group({
-      name: [
-        null,
-        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
-      ],
-      latitude: [
-        null,
-        [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
-      ],
-      longitude: [
-        null,
-        [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
-      ],
-    });
+  // addPlant() {
+  //   const plant = this.fb.group({
+  //     name: [
+  //       null,
+  //       [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+  //     ],
+  //     latitude: [
+  //       null,
+  //       [Validators.required, Validators.pattern(Pattern.LATITUDE_PATTERN)],
+  //     ],
+  //     longitude: [
+  //       null,
+  //       [Validators.required, Validators.pattern(Pattern.LONGITUDE_PATTERN)],
+  //     ],
+  //   });
 
-    this.plants.push(plant);
-  }
+  //   this.plants.push(plant);
+  // }
 
-  removePlant(index: number) {
-    if (this.plants.length > 1) {
-      this.plants.removeAt(index);
-    }
-  }
+  // removePlant(index: number) {
+  //   if (this.plants.length > 1) {
+  //     this.plants.removeAt(index);
+  //   }
+  // }
 
   get vehicles() {
     return this.form.get('vehicles') as FormArray;
@@ -490,22 +506,26 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     const vehicle = this.fb.group({
       plateNumber: [
         null,
-        [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER)],
+        [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER_NEW)],
       ],
-      chassisNumber: [
+      manufacturingDate: [
         null,
-        [
-          Validators.required,
-          Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
-        ],
+        [Validators.required, Validators.pattern(Pattern.MANUFACTURING_YEAR)],
       ],
-      serialNumber: [
-        null,
-        [
-          Validators.required,
-          Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
-        ],
-      ],
+      // chassisNumber: [
+      //   null,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
+      //   ],
+      // ],
+      // serialNumber: [
+      //   null,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
+      //   ],
+      // ],
       accessPointNumber: [
         null,
         [
@@ -608,12 +628,12 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     console.log('Form submitted:', this.form.value);
 
     // Handle plants and vehicles data
-    const plants =
-      formValue.plants?.map((plant: Plant) => {
-        return {
-          ...plant,
-        };
-      }) || [];
+    // const plants =
+    //   formValue.plants?.map((plant: Plant) => {
+    //     return {
+    //       ...plant,
+    //     };
+    //   }) || [];
 
     const vehicles =
       formValue.vehicles?.map((vehicle: Vehicle) => {
@@ -636,7 +656,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       ...formValue,
       licenseActivityNameAr: licenseTypeAr,
       licenseActivityNameEn: licenseTypeEn,
-      plantsJson: JSON.stringify(plants),
+      // plantsJson: JSON.stringify(plants),
       vehiclesJson: JSON.stringify(vehicles),
     };
 
@@ -728,64 +748,64 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
   // map starts
 
-  // Open map modal for a specific plant
-  openMapModal(index: number) {
-    this.currentPlantIndex = index;
-    const plantFormGroup = this.plants.at(index) as FormGroup;
+  // // Open map modal for a specific plant
+  // openMapModal(index: number) {
+  //   this.currentPlantIndex = index;
+  //   const plantFormGroup = this.plants.at(index) as FormGroup;
 
-    const lat = Number(plantFormGroup.get('latitude')?.value);
-    const lng = Number(plantFormGroup.get('longitude')?.value);
+  //   const lat = Number(plantFormGroup.get('latitude')?.value);
+  //   const lng = Number(plantFormGroup.get('longitude')?.value);
 
-    if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
-      this.currentMarkerPosition = { lat, lng };
-    } else {
-      // Default to Riyadh coordinates if no valid coordinates exist
-      this.currentMarkerPosition = { lat: 24.7136, lng: 46.6753 };
-    }
+  //   if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+  //     this.currentMarkerPosition = { lat, lng };
+  //   } else {
+  //     // Default to Riyadh coordinates if no valid coordinates exist
+  //     this.currentMarkerPosition = { lat: 24.7136, lng: 46.6753 };
+  //   }
 
-    this.showMap = true;
-  }
+  //   this.showMap = true;
+  // }
 
-  // Handle map modal close
-  onMapClose() {
-    this.showMap = false;
-    this.currentPlantIndex = null;
-    this.currentMarkerPosition = null;
-  }
+  // // Handle map modal close
+  // onMapClose() {
+  //   this.showMap = false;
+  //   this.currentPlantIndex = null;
+  //   this.currentMarkerPosition = null;
+  // }
 
-  // Handle marker position change from the map component
-  onMarkerPositionChange(position: { lat: number; lng: number }) {
-    this.currentMarkerPosition = position;
-  }
+  // // Handle marker position change from the map component
+  // onMarkerPositionChange(position: { lat: number; lng: number }) {
+  //   this.currentMarkerPosition = position;
+  // }
 
-  // Handle location selection confirmation
-  onLocationChoose() {
-    if (this.currentPlantIndex !== null && this.currentMarkerPosition) {
-      const plantFormGroup = this.plants.at(
-        this.currentPlantIndex
-      ) as FormGroup;
+  // // Handle location selection confirmation
+  // onLocationChoose() {
+  //   if (this.currentPlantIndex !== null && this.currentMarkerPosition) {
+  //     const plantFormGroup = this.plants.at(
+  //       this.currentPlantIndex
+  //     ) as FormGroup;
 
-      plantFormGroup.patchValue({
-        latitude: this.formatCoordinate(this.currentMarkerPosition.lat),
-        longitude: this.formatCoordinate(this.currentMarkerPosition.lng),
-      });
+  //     plantFormGroup.patchValue({
+  //       latitude: this.formatCoordinate(this.currentMarkerPosition.lat),
+  //       longitude: this.formatCoordinate(this.currentMarkerPosition.lng),
+  //     });
 
-      // Mark form as dirty to enable submit button
-      this.form.markAsDirty();
-    }
-    this.onMapClose();
-  }
+  //     // Mark form as dirty to enable submit button
+  //     this.form.markAsDirty();
+  //   }
+  //   this.onMapClose();
+  // }
 
-  // Helper method to format coordinate to 8 decimal places
-  private formatCoordinate(coord: number): string {
-    return coord.toFixed(8);
-  }
+  // // Helper method to format coordinate to 8 decimal places
+  // private formatCoordinate(coord: number): string {
+  //   return coord.toFixed(8);
+  // }
 
   // map ends
 
   resetForm() {
     this.form = this.initForm();
-    this.addPlant();
+    // this.addPlant();
     this.addVehicle();
     this.form.get('requesterType')?.setValue(null);
   }
@@ -951,23 +971,24 @@ export interface CreateNonNetworkWaterLicenseRequest {
   transportAuthorityPermitFile?: File;
   vehicleLicenseFile?: File;
   tankerImageWithPlateNumber?: File;
-  tankerQualificationCertificate?: File;
+  // tankerQualificationCertificate?: File;
 
   // Json
-  plantsJson?: string;
+  // plantsJson?: string;
   vehiclesJson?: string;
 }
 
-interface Plant {
-  name: string;
-  latitude: string;
-  longitude: string;
-}
+// interface Plant {
+//   name: string;
+//   latitude: string;
+//   longitude: string;
+// }
 
 interface Vehicle {
   plateNumber: string;
-  chassisNumber: string;
-  serialNumber: string;
+  manufacturingDate: string,
+  // chassisNumber: string;
+  // serialNumber: string;
   accessPointNumber: string;
   ownerName: string;
   authorizedDriver: string;
