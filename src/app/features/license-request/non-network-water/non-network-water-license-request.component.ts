@@ -125,7 +125,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   ];
 
   tankerCapacityVolumes: { value: number; label: string }[] = [];
-  
+
   pageName: ILocalizedItem = {
     en: 'Non-Networked Water Services License Request (Tanker)',
     ar: 'طلب ترخيص خدمات المياه اللاشبكية (صهريج)',
@@ -253,7 +253,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
         null,
         Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
       ],
-      contactEmail: [null, Validators.required],
+      contactEmail: [null, [Validators.required, Validators.pattern(Pattern.CONTACT_EMAIL)]],
       contactPhoneNumber: [null, Validators.required],
 
       // plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
@@ -302,11 +302,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
     // Add test vehicles
     this.addTestVehicle({
-      plateNumber: 'بتس-1234', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
+      plateNumber: 'ب ت س-1234', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
       // chassisNumber: 'ABC123456789012', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
-      // serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
+      serialNumber: 'SN12345678', // يطابق نمط SERIAL_NUMBER_PATTERN
       manufacturingDate: '2003',
-      accessPointNumber: 'ABC12345678',
+      // accessPointNumber: 'ABC12345678',
       ownerName: 'Mohammed Ahmed',
       authorizedDriver: 'Ahmed Mohammed',
       authorizationReason: 'Primary Driver',
@@ -314,11 +314,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     });
 
     this.addTestVehicle({
-      plateNumber: '9876بتس', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
+      plateNumber: '9876 ب ت س', // يطابق نمط SAUDI_PLATE_NUMBER_NEW
       // chassisNumber: 'XYZ9876543210', // يطابق نمط CHASSIS_NUMBER_PATTERN (8-17 حرف/رقم)
-      // serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
+      serialNumber: 'SN-98765432', // يطابق نمط SERIAL_NUMBER_PATTERN
       manufacturingDate: '2004',
-      accessPointNumber: 'ABC12344321',
+      // accessPointNumber: 'ABC12344321',
       ownerName: 'Ali Salem',
       authorizedDriver: 'Salem Ali',
       authorizationReason: 'Backup Driver',
@@ -367,20 +367,20 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       //     Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
       //   ],
       // ],
-      // serialNumber: [
-      //   vehicleData.serialNumber,
-      //   [
-      //     Validators.required,
-      //     Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
-      //   ],
-      // ],
-      accessPointNumber: [
-        vehicleData.accessPointNumber,
+      serialNumber: [
+        vehicleData.serialNumber,
         [
           Validators.required,
-          Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN),
+          Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
         ],
       ],
+      // accessPointNumber: [
+      //   vehicleData.accessPointNumber,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN),
+      //   ],
+      // ],
       ownerName: [
         vehicleData.ownerName,
         [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
@@ -399,7 +399,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.vehicles.push(vehicle);
   }
 
-  loadTankerCapacity(){
+  loadTankerCapacity() {
     this.tankerCapacityVolumes = Array.from({ length: 34 }, (_, i) => ({
       value: i,
       label: i.toString()
@@ -519,20 +519,20 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       //     Validators.pattern(Pattern.CHASSIS_NUMBER_PATTERN),
       //   ],
       // ],
-      // serialNumber: [
-      //   null,
-      //   [
-      //     Validators.required,
-      //     Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
-      //   ],
-      // ],
-      accessPointNumber: [
+      serialNumber: [
         null,
         [
           Validators.required,
-          Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN),
+          Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
         ],
       ],
+      // accessPointNumber: [
+      //   null,
+      //   [
+      //     Validators.required,
+      //     Validators.pattern(Pattern.ACCESS_POINT_NUMBER_PATTERN),
+      //   ],
+      // ],
       ownerName: [
         null,
         [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
@@ -677,13 +677,13 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
               : 'تم تقديم الطلب بنجاح',
             this.en === 'en'
               ? 'Your license request of non-networked water services for ' +
-                  licenseTypeEn +
-                  ' has been received, request number is: ' +
-                  response
+              licenseTypeEn +
+              ' has been received, request number is: ' +
+              response
               : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع ' +
-                  licenseTypeAr +
-                  '، رقم الطلب هو: ' +
-                  response
+              licenseTypeAr +
+              '، رقم الطلب هو: ' +
+              response
           );
 
           // this.resetForm();
@@ -736,13 +736,13 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
         : 'تم تقديم الطلب بنجاح',
       this.en === 'en'
         ? 'Your license request of non-networked water services for ' +
-            licenseTypeEn +
-            ' has been received, request number is: ' +
-            0
+        licenseTypeEn +
+        ' has been received, request number is: ' +
+        0
         : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع ' +
-            licenseTypeAr +
-            '، رقم الطلب هو: ' +
-            0
+        licenseTypeAr +
+        '، رقم الطلب هو: ' +
+        0
     );
   }
 
@@ -988,8 +988,8 @@ interface Vehicle {
   plateNumber: string;
   manufacturingDate: string,
   // chassisNumber: string;
-  // serialNumber: string;
-  accessPointNumber: string;
+  serialNumber: string;
+  // accessPointNumber: string;
   ownerName: string;
   authorizedDriver: string;
   authorizationReason: string;
