@@ -129,6 +129,7 @@
 
         <app-text-input-modern-temp [formControl]="$any(form.get('contactEmail'))" [type]="'email'" [maxLength]="50"
           [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [patternKey]="patternKeys.CONTACT_EMAIL"
           [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'" [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
@@ -253,31 +254,32 @@
             <!-- Manufacturing Date -->
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('manufacturingDate'))"
               [label]="en == 'en' ? 'Manufacturing Date' : 'سنة الصنع'"
+              [maxLength]="4" 
               [placeholder]="en == 'en' ? 'Enter Manufacturing Date' : 'أدخل سنة الصنع'"
               [tooltip]="en == 'en' ? 'Manufacturing Date must be a 4-digit calendar year. Example: 2001' : 'يجب أن يكون تاريخ التصنيع سنةً تقويميةً مكونةً من أربعة أرقام. مثال: ٢٠٠١'"
               [patternKey]="patternKeys.MANUFACTURING_YEAR" [isRequired]="true">
             </app-text-input-modern-temp>
-
-            <!-- <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
+<!-- 
+            <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
               [label]="en == 'en' ? 'Chassis Number' : 'رقم الهيكل'"
               [placeholder]="en == 'en' ? 'Enter chassis number' : 'أدخل رقم الهيكل'"
               [tooltip]="en == 'en' ? 'Chassis number must be 8-17 alphanumeric characters (excluding I, O, and Q). Example: ABC123456789012' : 'يجب أن يكون رقم الهيكل من 8 إلى 17 حروف وأرقام (باستثناء I و O و Q). مثال: ABC123456789012'"
               [patternKey]="patternKeys.CHASSIS_NUMBER" [isRequired]="true">
-            </app-text-input-modern-temp>
+            </app-text-input-modern-temp> -->
 
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('serialNumber'))"
-              [label]="en == 'en' ? 'Serial Number' : 'رقم التسلسل'"
+              [label]="en == 'en' ? 'Vehicle Registration Serial Number' : 'الرقم التسلسلي لرخصة السير'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
               [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678'"
               [patternKey]="patternKeys.SERIAL_NUMBER" [isRequired]="true">
-            </app-text-input-modern-temp> -->
+            </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp [formControl]="$any(vehicle.get('accessPointNumber'))"
+            <!-- <app-text-input-modern-temp [formControl]="$any(vehicle.get('accessPointNumber'))"
               [label]="en == 'en' ? 'Tracking Device Serial Number' : 'الرقم التسلسلي لجهاز التتبع'"
               [placeholder]="en == 'en' ? 'Enter Tracking Device Serial Number' : 'أدخل الرقم التسلسلي لجهاز التتبع'"
               [tooltip]="en == 'en' ? 'Access point number must be 1-50 alphanumeric characters or hyphens.' : 'يجب أن يكون رقم التتبع من 1 إلى 50 حروف وأرقام وعلامة الواصلة (-).'"
               [patternKey]="patternKeys.ACCESS_POINT_NUMBER" [isRequired]="true">
-            </app-text-input-modern-temp>
+            </app-text-input-modern-temp> -->
 
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('ownerName'))"
               [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'" [minLength]="3" [maxLength]="25"
@@ -366,7 +368,7 @@
       <!-- Submit Button -->
       <div class="flex justify-center mt-8">
         <app-dga-button type="button" [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
-          [disabled]="isSubmitting || !dataAccuracyChecked" (click)="onSubmit()"
+          [disabled]="isSubmitting || !dataAccuracyChecked || !requesterType" (click)="onSubmit()"
           [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'">
         </app-dga-button>
       </div>
