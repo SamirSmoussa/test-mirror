@@ -120,6 +120,7 @@
         </app-text-input-modern-temp>
 
         <app-text-input-modern-temp [formControl]="$any(form.get('contactEmail'))" [type]="'email'" [maxLength]="50"
+          [patternKey]="patternKeys.CONTACT_EMAIL"
           [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
           [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'" [isRequired]="true">
         </app-text-input-modern-temp>

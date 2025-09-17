@@ -107,8 +107,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
   dataAccuracyChecked: boolean = false;
 
   dataAccuracyLabel: ILocalizedItem = {
-    en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority for non-potable water production. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to producing non-potable water that meets the specified quality standards and to responding to all requests submitted via the "Miyah" application. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
-    ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه لإنتاج المياه غير الصالحة للشرب، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بإنتاج مياه غير صالحة للشرب تلبي معايير الجودة المحددة والاستجابة للطلبات الواردة عن طريق تطبيق مياه، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
+    en: `I hereby acknowledge that I have reviewed and fully understood all requirements and regulations issued by the Saudi Water Authority for non-potable water production. I undertake to comply with and implement them, and to abide by any future amendments or updates thereto. Furthermore, I commit to producing non-potable water that meets the specified quality standards and to responding to all requests submitted via digital platform identified by the Authority. I accept full legal responsibility for any breach or violation of the aforementioned obligations.`,
+    ar: 'أقر بأنني اطّلعت على كافة الاشتراطات والضوابط الصادرة عن الهيئة السعودية للمياه لإنتاج المياه غير الصالحة للشرب، وقد فهمت مضمونها والتزمت بتطبيقها والعمل بموجبها، كما ألتزم بأي تحديث يصدر بخصوصها، وأتعهد بإنتاج مياه غير صالحة للشرب تلبي معايير الجودة المحددة والاستجابة للطلبات الواردة عن طريق المنصة الرقمية التي تحددها الهيئة، وأتحمل المسؤولية النظامية في حال المخالفة والإخلال بأي من ذلك',
   };
 
   activityTypes: { value: string; label: string }[] = [
@@ -220,7 +220,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
         null,
         Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
       ],
-      contactEmail: [null, Validators.required],
+      contactEmail: [null, [Validators.required, Validators.pattern(Pattern.CONTACT_EMAIL)]],
       contactPhoneNumber: [null, Validators.required],
 
       plants: this.fb.array([]),
