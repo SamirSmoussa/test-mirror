@@ -23,8 +23,8 @@
 
           </h2>
 
-          <a *ngIf="service.category === 'License' && service.id != 26 && service.id != 27 && service.id != 28" [href]="service.serviceLink"
-          target="_blank">
+          <a *ngIf="service.category === 'License' && service.id != 26 && service.id != 27 && service.id != 28" [href]="service.serviceLink" 
+            target="_blank">
 
             <app-dga-button [type]="'submit'" [title]="language === 'ar' ? 'بدء الخدمة' : 'Start Service'" [color]="
                 'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
@@ -105,15 +105,22 @@
           <li *ngFor="let item of service.requirements; let i = index" class="mb-6">
             <span [innerHTML]="
               language === 'ar' ? item.requirementAr : item.requirement
-            ">              
-            </span><span>
-              <!-- View requirement Guide -->
-              <a *ngIf="item.hasAttachment != undefined && item.hasAttachment == 'true' "
+            ">
+            </span>
+            <span *ngIf="item.hasAttachment != undefined 
+              && item.hasAttachment == 'true' 
+              && item.attachmentLinks!=undefined
+              && item.attachmentLinksAr!=undefined
+            ">
+              <!-- View requirement Guide(s) -->
+              <a *ngFor="let attachment of item.attachmentLinks; let i = index"
                 class="link-DGA font-normal hover:underline flex items-center gap-1"
-                [href]="this.en == 'en' ? this.cdn + item.attachmentLink: this.cdn + item.attachmentLinkAr"
-                target="_blank">
-                {{en == 'en' ? 'View the Guide' : 'الاطلاع على الدليل الإرشادي'}}
-
+                [href]="this.en == 'en' ? this.cdn + attachment : this.cdn + item.attachmentLinksAr[i]" target="_blank">
+                {{
+                  en == 'en'
+                  ? (item.attachmentLinks.length > 1 && item.attachmentNames!=undefined ? item.attachmentNames[i] : 'View the Guide' )
+                  : (item.attachmentLinks.length > 1 && item.attachmentNamesAr!=undefined ? item.attachmentNamesAr[i] : 'الاطلاع على الدليل الإرشادي')
+                }}
                 <i class="fa-solid fa-file-pdf"></i>
               </a>
             </span>

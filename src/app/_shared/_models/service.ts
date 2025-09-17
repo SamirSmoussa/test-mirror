@@ -26,8 +26,10 @@ export interface Service {
       requirement: string;
       requirementAr: string;
       hasAttachment: string | undefined;
-      attachmentLink: string | undefined;
-      attachmentLinkAr: string | undefined;
+      attachmentNames: string[] | undefined;
+      attachmentNamesAr: string[] | undefined;
+      attachmentLinks: string[] | undefined;
+      attachmentLinksAr: string[] | undefined;
     }
   ];
   policies: [
