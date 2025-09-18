@@ -62,7 +62,7 @@ export class DgaEscalateComplaintsComponent {
     {
       title: { en: 'Unified Contact Number', ar: 'الرقم الموحد للتواصل' },
       icon: 'assets/images/contacts/phone.svg',
-      content: { en: '0181188111', ar: '0181188111' },
+      content: { en: '19913', ar: '19913' },
       action: 'call',
     },
     {
