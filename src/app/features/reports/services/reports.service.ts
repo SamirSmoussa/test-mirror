@@ -474,6 +474,20 @@ export class ReportsService {
       color: '#1B8354'
     },
 
+    
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'الدور التحولي لأكاديمية المياه في المملكة العربية السعودية'
+          : 'The Transformative Role of The Water Academy in Saudi Arabia Report',
+      fileUrl: this.cdn +
+        'Reports/transformative_role_of_water_academy_in_saudi_arabia_report.pdf',
+      date: '2025',
+      // img: this.cdn + 'images/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
+      img: '/assets/images/reports/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
+      color: '#1B8354'
+    },
 
 
   ];
