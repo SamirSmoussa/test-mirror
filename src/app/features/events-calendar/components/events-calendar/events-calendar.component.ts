@@ -172,7 +172,7 @@ export class EventsCalendarComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.subs.unsubscribe();
   }
-
+ //E-service Needs to avoid accepting duplicate title Event Values - Directly Affects the Semrush Score
   private loadEvents(): void {
     this.eventService.getAllEvents().subscribe({
       next: (events: any) => {
