@@ -1,0 +1,138 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+  <!-- tabs  -->
+  <div class="w-full overflow-x-auto mb-12">
+    <div class="overflow-x-auto whitespace-nowrap border-b border-gray-300 flex items-center outline-none no-scrollbar">
+      <div class="flex justify-start space-x-8 rtl:space-x-reverse mt-4 border-transparent border-b-[3px]">
+        <!-- Loop through tabs -->
+        <button *ngFor="let tab of tabs; let i = index" (click)="selectAndChangeTab(tab.slug, i)" [ngClass]="
+            tab.en !== currentSector?.type?.title
+              ? 'font-normal'
+              : 'font-semibold hover:bg-white'
+          "
+          class="text-sm group relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md">
+          {{ language === "ar" ? tab.ar : tab.en }}
+          <span [ngClass]="
+              tab.en === currentSector?.type?.title
+                ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]'
+                : 'hidden'
+            "
+            class="absolute bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="currentSector  " class="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-12">
+    <!-- Content Section -->
+    <div class="order-2 xl:order-1 space-y-6">
+      <!-- Header Card -->
+      <div class="bg-white">
+        <h1 class="text-[var(--dga-green-text-color)] dga-text-30 mb-4 leading-tight">
+          {{ pagesMap[slugId]?.name[en] }}
+        </h1>
+        <p class="dga-text-title-desc text-gray-600 leading-relaxed">
+          {{ pagesMap[slugId]?.desc[en] }}
+        </p>
+      </div>
+
+
+
+      <!-- Dynamic Content -->
+      <div class="bg-white rounded-2xl shadow-lg" *ngIf="pagesMap[slugId]?.content">
+        <div [innerHTML]="pagesMap[slugId]?.content" class="prose prose-sm max-w-none"></div>
+      </div>
+
+      <div class="bg-white" *ngIf="pagesMap[slugId]?.Roles !== undefined">
+        <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+          {{ this.en === 'en' ? 'Roles' : 'الأدوار' }}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+            *ngFor="let role of pagesMap[slugId]?.Roles">
+            <span class="text-gray-700">{{ this.en === 'en' ? role.en : role.ar }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- Information Grid -->
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Vision Card -->
+        <div class="bg-[var(--dga-green-light-bg-color)] rounded-xl p-4" *ngIf="pagesMap[slugId]?.Vision">
+          <div class="flex items-center mb-3">
+            <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg">
+              {{ this.en === 'en' ? 'Vision' : 'الرؤية' }}
+            </h3>
+          </div>
+          <p class="dga-text-title-desc text-gray-700 leading-relaxed">
+            {{ pagesMap[slugId]?.Vision?.[en] }}
+          </p>
+        </div>
+
+        <!-- Mission Card -->
+        <div class="bg-[var(--dga-green-light-bg-color)] rounded-xl p-4" *ngIf="pagesMap[slugId]?.Mission">
+          <div class="flex items-center mb-3">
+            <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg">
+              {{ this.en === 'en' ? 'Mission' : 'الرسالة' }}
+            </h3>
+          </div>
+          <p class="dga-text-title-desc text-gray-700 leading-relaxed">
+            {{ pagesMap[slugId]?.Mission?.[en] }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Image Section -->
+    <div class="order-1 xl:order-2">
+      <div class="relative group" *ngIf="currentSector.image != null || currentSector.image != undefined">
+        <img [src]="currentSector.image" [alt]="currentSector.title"
+          class="w-full  object-cover object-center overflow-hidden rounded-xl mx-auto mb-7" />
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="currentSector" class="space-y-4 my-6">
+
+    <div class="bg-white" *ngIf="pagesMap[slugId]?.Values">
+      <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+        {{ this.en === 'en' ? 'Values' : 'القيم' }}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+          *ngFor="let value of pagesMap[slugId]?.Values">
+          <span class="text-gray-700">{{ this.en === 'en' ? value.en : value.ar }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="bg-white" *ngIf="pagesMap[slugId]?.Objectives">
+      <h3 class="text-[var(--dga-green-text-color)] font-bold text-lg mb-4 flex items-center">
+        {{ this.en === 'en' ? 'Objectives' : 'الأهداف' }}
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg"
+          *ngFor="let objective of pagesMap[slugId]?.Objectives">
+          <span class="text-gray-700">{{ this.en === 'en' ? objective.en : objective.ar }}</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="bg-white mt-4" *ngIf="currentSector">
+      <a [href]="currentSector.link" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <app-dga-button
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white transform hover:scale-105 transition-all duration-200 shadow-lg'"
+          [icon]="language == 'en' ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left'"
+          [title]="en == 'en' ? 'Explore Our Website' : 'لزيارة الموقع'">
+        </app-dga-button>
+      </a>
+    </div>
+  </div>
+
+
+
+
+</app-dga-page-container>
