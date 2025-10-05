@@ -20,8 +20,8 @@
           <img src="../../../../assets/svg/ksa-flag.svg" alt="flag" loading="lazy" />
           {{
           en == "en"
-          ? "Official website of the Kingdom of Saudi Arabia"
-          : "موقع حكومي رسمي تابع لحكومة المملكة العربية السعودية"
+          ? "A government website registered with the Digital Government Authority"
+ : "موقع حكومي مسجل لدى هيئة الحكومة الرقمية"
           }}
         </p>
 
@@ -50,20 +50,19 @@
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
               <ng-container *ngIf="en == 'en'">
-                Government websites use
-                <span class="text-[#1B8354]">HTTPS</span> protocol for
-                encryption and security.
+                Official Secure websites use
+                <span class="text-[#1B8354]">HTTPS</span> .
               </ng-container>
               <ng-container *ngIf="en != 'en'">
-                المواقع الإلكترونية الحكومية تستخدم بروتوكول
-                <span class="text-[#1B8354]">HTTPS</span> للتشفير والأمان.
+                المواقع الرسمية الآمنة تستخدم
+                <span class="text-[#1B8354]">HTTPS</span> .
               </ng-container>
             </h2>
             <p class="text-[16px] font-normal text-[#6C737F]">
               {{
               en == "en"
-              ? "Secure websites in the Kingdom of Saudi Arabia use HTTPS protocol for encryption."
-              : "المواقع الإلكترونية الآمنة في المملكة العربية السعودية تستخدم بروتوكول HTTPS للتشفير."
+               ? "Secured governments websites in the Kingdom of Saudi Arabia use Https encryption."
+  : "المواقع الحكومية الآمنة في المملكة العربية السعودية تستخدم تشفير HTTPS."
               }}
             </p>
           </div>
@@ -75,17 +74,17 @@
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
               {{
-              en == "en"
-              ? "Official Saudi websites end with "
-              : "روابط المواقع الإلكترونية الرسمية السعودية تنتهي ب"
+  en == "en"
+  ? "Official Saudi Government website URL ends with "
+  : "رابط الموقع الرسمي للحكومة السعودية ينتهي بـ"
               }}
               <span class="text-[#1B8354]">.gov.sa</span>
             </h2>
             <p class="text-[16px] font-normal text-[#6C737F]">
               {{
-              en == "en"
-              ? "All official websites belonging to government entities in the Kingdom of Saudi Arabia end with gov.sa."
-              : "جميع روابط المواقع الرسمية التابعة للجهات الحكومية في المملكة العربية السعودية تنتهي بـ gov.sa."
+  en == "en"
+  ? "Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with .gov.sa."
+  : "الموقع الذي يتبع جهة حكومية رسمية في المملكة العربية السعودية ينتهي دائمًا بـ ‎.gov.sa"
               }}
             </p>
           </div>

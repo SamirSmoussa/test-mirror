@@ -271,6 +271,11 @@ export const menuItems: MenuItem[] = [
             title: 'المركز الوطني لكفاءة وترشيد المياه مائي',
             url: '/related-sectors/maee',
           },
+          {
+            title: 'المياه السكنية الرئيسية',
+            titleEn: 'Key Residential Water',
+            url: '/Key-Residential-Water',
+          },
         ],
       },
     ],
