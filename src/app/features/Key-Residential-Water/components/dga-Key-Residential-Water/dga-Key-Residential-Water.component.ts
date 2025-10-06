@@ -28,7 +28,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
-      title: { en: 'Water system', ar: 'منظومة المياه' },
+      title: { en: 'Information Center', ar: 'مركز المعلومات' },
     },
   ];
 
