@@ -1,0 +1,36 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+  <!-- Strategy and Policies section -->
+  <section class="relative w-full">
+    <div class="dga-container py-5 xl:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+         data-aos-once="true">
+
+      <div class="flex gap-y-10 flex-row items-center justify-between gap-x-10">
+        <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+            data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ strategyAndPoliciesTitle[language] }}
+        </h2>
+      </div>
+      <a href="Key-Residential-Water">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px] md:w-full mx-auto">
+          <ng-container *ngFor="let pillar of strategyAndPolicies; let i = index">
+            <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+                 [attr.data-aos-delay]="(i * 100) + 400" [attr.data-aos-once]="'true'">
+              <app-dga-card-info [desc]="false" [data]="pillar"></app-dga-card-info>
+
+
+            </div>
+          </ng-container>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Regulatory and Planning Oversight section -->
+ 
+
+  <!-- Operations section -->
+ 
+
+
+</app-dga-page-container>

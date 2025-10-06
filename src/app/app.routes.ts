@@ -380,6 +380,13 @@ export const routes: Routes = [
         './features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component'
       ).then((m) => m.DgaWaterKeyResidentialWaterComponent),
   },
+  {
+    path: 'Dashboards', 
+    loadComponent: () =>
+      import(
+        './features/Dashboards/components/dga-Dashboards/dga-Dashboards.component'
+      ).then((m) => m.DgaDashboardsComponent),
+  },
 
   // WTIIRA
   {
