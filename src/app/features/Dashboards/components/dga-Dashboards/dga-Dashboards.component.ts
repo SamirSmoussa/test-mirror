@@ -49,15 +49,15 @@ export class DgaDashboardsComponent implements OnInit {
 
   // Strategy and Policies
   strategyAndPoliciesTitle: ILocalizedItem = {
-    en: 'Water sector dashboard',
-    ar: 'مؤشرات منظومة المياه',
+    en: '',
+    ar: '',
 
   };
   strategyAndPolicies = [
     {
       title: {
         en: 'Water Consumption Indicator',
-        ar: 'إمؤشر استهلاك المياه',
+        ar: 'استهلاك و فوترة المياه',
       },
       img: '../../assets/images/dga-icons/give-blood.svg'
      
