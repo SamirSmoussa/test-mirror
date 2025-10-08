@@ -36,7 +36,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
   pageName: ILocalizedItem = {
     en: 'Water sector dashboard',
-    ar: 'مؤشرات منظومة المياه',
+    ar: 'مؤشرات منظومة المياه ',
   };
 
   description: ILocalizedItem = {
