@@ -30,7 +30,7 @@ import { OpenDataService } from "../../../open-data/services/opendata.service";
 export class DgaEventFormComponent {
   isBrowser?: boolean;
   showLogo = true;
-  eventForm: FormGroup;
+  //eventForm: FormGroup;
   en: string = $localize`:@@en:en`;
   dataAccuracyChecked: boolean = false;
   isSending: boolean = false;
@@ -59,160 +59,13 @@ export class DgaEventFormComponent {
     },
   ];
 
-  previousParticipated = [
-    {
-      id: 1,
-      title: { en: 'Yes', ar: 'نعم' },
-    },
-    {
-      id: 0,
-      title: { en: 'No', ar: 'لا' },
-    },
-  ];
 
-  // List with titles in English and Arabic
-  qualificationsList = [
-    {
-      value: AcademicQualification.PhD,
-      label: this.en == 'en' ? 'PhD' : 'دكتوراه',
-    },
-    {
-      value: AcademicQualification.MS,
-      label: this.en == 'en' ? "Master's Degree" : 'ماستر',
-    },
-    {
-      value: AcademicQualification.Bachelor,
-      label: this.en == 'en' ? "Bachelor's Degree" : 'بكالوريوس',
-    },
-    {
-      value: AcademicQualification.Engineer,
-      label: this.en == 'en' ? 'Engineer' : 'مهندس',
-    },
-  ];
-
-  // list of countries
   countriesList = countries;
 
   isBodyOverlapped: boolean = true;
 
-  previousRoutes: IPreviousRoutes[] = [
-    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
-    {
-      title: {
-        en: 'Water Research Community Event',
-        ar: 'فعالية مجتمع أبحاث المياه',
-      },
-      link: { path: '/event/water-research-community' },
-    },
-  ];
+   //iframeLang: string = this.en === 'en' ? 'https://lookerstudio.google.com/embed/reporting/6e42682a-61f2-4b87-9bc3-6ed01a83e228/page/p_3x4pwxdwwd' : 'https://yahoo.com'
 
-  pageName: ILocalizedItem = {
-    en: 'Register for a Water Research Community Event',
-    ar: 'التسجيل في فعالية مجتمع أبحاث المياه',
-  };
-  keywords: ILocalizedItem = {
-    en: 'Saudi Water Authority, SWA, Water Research, Water Conservation, Research Community',
-    ar: 'الهيئة السعودية للمياه, SWA, أبحاث المياه, الحفاظ على المياه, مجتمع البحث',
-  };
-  description: ILocalizedItem = {
-    en: 'Join the Water Research Community Event to explore the latest trends in water research and conservation.',
-    ar: 'انضم إلى فعالية مجتمع أبحاث المياه لاستكشاف أحدث الاتجاهات في أبحاث المياه والحفاظ عليها.',
-  };
-  selectedInterests: number[] = [];
 
-  //dropdown list
-  entities: { value: string; label: string }[] = [];
-  importance: { value: string; label: string }[] = [];
-
-  constructor(
-    @Inject(PLATFORM_ID) private platformId: Object,
-    private urlService: UrlService,
-    private titleService: Title,
-    private http: HttpClient,
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private metaService: MetaTagsService,
-    private opendDtaServices: OpenDataService,
-    private sweetAlertService: SweetAlertService,
-    private eventService: EventService
-  ) {
-    this.eventForm = this.fb.group({
-      fullName: ['', [Validators.required, Validators.maxLength(50)]],
-      phoneNumber: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(10),
-          Validators.maxLength(10),
-          Validators.pattern('^05[0-9]{8}$'),
-        ],
-      ],
-      email: ['', [Validators.required, Validators.email]],
-      gender: [1, [Validators.required]],
-      organization: ['', [Validators.required, Validators.maxLength(250)]],
-      jobTitle: ['', [Validators.required, Validators.maxLength(250)]],
-      qualification: ['', [Validators.required]],
-      nationality: ['', [Validators.required, Validators.maxLength(250)]],
-      interestFields: [null, [Validators.required]],
-      experience: ['', [Validators.required, Validators.maxLength(250)]],
-      attachmentFile: [''],
-      previousParticipated: ['', [Validators.required]],
-    });
-  }
-
-  toggleInterest(id: number): void {
-    if (this.selectedInterests.includes(id)) {
-      this.selectedInterests = this.selectedInterests.filter(
-        (item) => item !== id
-      );
-    } else {
-      this.selectedInterests.push(id);
-    }
-  }
-
-  ngOnInit(): void {
-    this.metaService.setMetaTags(
-      this.pageName,
-      this.description,
-      this.keywords,
-      this.en
-    );
-  }
-
-  submit() {
-    this.isSending = true;
-    this.eventForm.value.interestFields = this.selectedInterests;
-    let research: WaterResearchDTO = {
-      ...this.eventForm.value,
-    };
-
-    this.eventService.submit(research).subscribe({
-      next: () => {
-        this.successMsg();
-      },
-      error: (error) => {
-        this.isSending = false;
-        this.errorMsg();
-      },
-    });
-  }
-
-  successMsg() {
-    this.sweetAlertService
-      .successWithRating(
-        this.en == 'en' ? 'Registered Successfully' : 'تم التسجيل بنجاح',
-        this.en == 'en' ? `We will contact you soon.` : `سنتواصل معك قريبًا.`
-      )
-      .then(() => {
-        this.router.navigate(['/event/water-research-community']);
-      });
-  }
-  errorMsg() {
-    this.sweetAlertService.error(
-      this.en === 'en' ? 'Alert' : 'تنبيه',
-      this.en === 'en' ? 'Error occured!' : 'حدث خطأ!',
-      this.en === 'en' ? 'Ok' : 'موافق'
-    );
-  }
+  
 }

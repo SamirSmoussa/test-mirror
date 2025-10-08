@@ -29,12 +29,13 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
     {
       title: { en: 'Information Center', ar: 'مركز المعلومات' },
+
     },
   ];
 
 
   pageName: ILocalizedItem = {
-    en: 'Water System Governance',
+    en: 'Water sector dashboard',
     ar: 'مؤشرات منظومة المياه',
   };
 
