@@ -349,20 +349,20 @@ export const routes: Routes = [
         './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component'
       ).then((m) => m.DgaWaterSectorGovernanceComponent),
   },
-  {
-    path: 'Key-Residential-Water',
-    loadComponent: () =>
-      import(
-        './features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component'
-      ).then((m) => m.DgaWaterKeyResidentialWaterComponent),
-  },
-  {
-    path: 'Dashboards', 
-    loadComponent: () =>
-      import(
-        './features/Dashboards/components/dga-Dashboards/dga-Dashboards.component'
-      ).then((m) => m.DgaDashboardsComponent),
-  },
+  // {
+  //   path: 'Key-Residential-Water',
+  //   loadComponent: () =>
+  //     import(
+  //       './features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component'
+  //     ).then((m) => m.DgaWaterKeyResidentialWaterComponent),
+  // },
+  // {
+  //   path: 'Dashboards', 
+  //   loadComponent: () =>
+  //     import(
+  //       './features/Dashboards/components/dga-Dashboards/dga-Dashboards.component'
+  //     ).then((m) => m.DgaDashboardsComponent),
+  // },
 
   // WTIIRA
   {
