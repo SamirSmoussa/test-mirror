@@ -214,11 +214,11 @@ export const menuItems: MenuItem[] = [
             url: '/public-data-request',
           },
          
-          {
-            title: 'مؤشرات منظومة المياه',
-            titleEn: 'Water sector dashboard',
-            url: '/Dashboards',
-          },
+          // {
+          //   title: 'مؤشرات منظومة المياه',
+          //   titleEn: 'Water sector dashboard',
+          //   url: '/Dashboards',
+          // },
         ],
       },
     ],
