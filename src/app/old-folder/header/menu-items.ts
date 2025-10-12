@@ -287,11 +287,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Transmission',
             url: '/related-sectors/wttco',
           },
-          // {
-          //   title: 'Key Residential Water',
-          //   titleEn: 'Key Residential Water',
-          //   url: '/Key-Residential-Water',
-          // },
+          {
+            title: 'Key Residential Water',
+            titleEn: 'Key Residential Water',
+            url: '/Key-Residential-Water',
+          },
            ],
       },
       {
