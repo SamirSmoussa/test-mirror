@@ -3,7 +3,8 @@
 export const environment = {
   production: false,
   staging: true,
-  apiUrl: 'https://e-services-swa-api.atit.sa',
+  // apiUrl: 'https://e-services-swa-api.atit.sa',
+  apiUrl: 'https://e-services-tst.swa.gov.sa/api/',
   url: 'https://tst.swa.gov.sa',
   // url: 'https://swa-dga.atit.sa',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
