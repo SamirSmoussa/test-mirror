@@ -6,13 +6,15 @@ import { DgaCoopTrainingFormComponent } from './features/coop-training/component
 import { environment } from '../environments/environment';
 import { EventsCalendarComponent } from './features/events-calendar/components/events-calendar/events-calendar.component';
 import { SystemMaintenanceComponent } from './features/static-pages/components/system-maintenance/system-maintenance.component';
-import { SystemMaintenanceGuard } from './core/guards/system-maintenance.guard';
+// import { SystemMaintenanceGuard } from './core/guards/system-maintenance.guard';
+
+//TODO: removed the guard if not using feature flags, can be done in a better way in root/parent
 
 export const routes: Routes = [
   // Home - Keep eager loaded if critical
   {
     path: '',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-home/dga-home.component'
@@ -21,7 +23,7 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-home/dga-home.component'
@@ -32,7 +34,7 @@ export const routes: Routes = [
   // Static Pages - Lazy load
   {
     path: 'about-us',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-about-us/dga-about-us.component'
@@ -40,7 +42,7 @@ export const routes: Routes = [
   },
   {
     path: 'local-content',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-local-content/dga-local-content.component'
@@ -48,7 +50,7 @@ export const routes: Routes = [
   },
   {
     path: 'regulations-rules',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component'
@@ -58,7 +60,7 @@ export const routes: Routes = [
   // News - Direct lazy loading.
   {
     path: 'news',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/news/components/dga-all-news/dga-all-news.component'
@@ -66,7 +68,7 @@ export const routes: Routes = [
   },
   {
     path: 'news/:id',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/news/components/dga-single-news/dga-single-news.component'
@@ -74,7 +76,7 @@ export const routes: Routes = [
   },
   {
     path: 'all-news',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component'
@@ -84,7 +86,7 @@ export const routes: Routes = [
   // Services - Direct lazy loading
   {
     path: 'services',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/service-layout/components/dga-services/dga-services.component'
@@ -92,7 +94,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/:slug',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/service-layout/components/dga-services/dga-service-detail/dga-service-detail.component'
@@ -129,7 +131,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/escalate-complaints',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
@@ -142,7 +144,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/inquiry-complaints',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
@@ -152,7 +154,7 @@ export const routes: Routes = [
   // Visit President
   {
     path: 'request-visit/visit-president',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/Communicate-with-president/components/dga-visit-president-v2/dga-visit-president-v2.component'
@@ -160,7 +162,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-visit/elm-visit-president',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component'
@@ -170,7 +172,7 @@ export const routes: Routes = [
   // Other components
   {
     path: 'components',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './_shared/dga-components/components-list/components-list.component'
@@ -178,7 +180,7 @@ export const routes: Routes = [
   },
   {
     path: 'board-of-directors',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component'
@@ -186,7 +188,7 @@ export const routes: Routes = [
   },
   {
     path: 'site-map',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/site-map/components/dga-site-map/dga-site-map.component'
@@ -194,7 +196,7 @@ export const routes: Routes = [
   },
   {
     path: 'faq',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import('./features/faqs/components/dga-faq/dga-faq.component').then(
         (m) => m.DgaFAQComponent
@@ -202,7 +204,7 @@ export const routes: Routes = [
   },
   {
     path: 'faq/:category',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import('./features/faqs/components/dga-faq/dga-faq.component').then(
         (m) => m.DgaFAQComponent
@@ -210,7 +212,7 @@ export const routes: Routes = [
   },
   {
     path: 'organization-structure',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-organization-structure/dga-organization-structure.component'
@@ -218,7 +220,7 @@ export const routes: Routes = [
   },
   {
     path: 'sustainability',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-sustainability/dga-sustainability.component'
@@ -226,7 +228,7 @@ export const routes: Routes = [
   },
   {
     path: 'community-page',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-community-page/dga-community-page.component'
@@ -234,7 +236,7 @@ export const routes: Routes = [
   },
   {
     path: 'reports',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/reports/components/dga-reports/dga-reports.component'
@@ -242,7 +244,7 @@ export const routes: Routes = [
   },
   {
     path: 'vision',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-vision/dga-vision.component'
@@ -251,7 +253,7 @@ export const routes: Routes = [
 
   {
     path: 'related-sectors/:slug',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/sector-governance/components/dga-related-sectors/dga-related-sectors.component'
@@ -261,7 +263,7 @@ export const routes: Routes = [
   // Open Data
   {
     path: 'open-data',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/new-open-data/components/open-data-library/open-data-library.component'
@@ -271,7 +273,7 @@ export const routes: Routes = [
   // Strategies
   {
     path: 'water-strategy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-national-water-strategy/dga-national-water-strategy.component'
@@ -279,7 +281,7 @@ export const routes: Routes = [
   },
   {
     path: 'swa-strategy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/dga-water-authority-strategy/dga-water-authority-strategy.component'
@@ -289,7 +291,7 @@ export const routes: Routes = [
   // Search
   {
     path: 'search',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/search-results-list/components/search-results/search-results.component'
@@ -299,7 +301,7 @@ export const routes: Routes = [
   // Policies
   {
     path: 'terms-and-policies',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/policies-and-legal/components/dga-policies/dga-policies.component'
@@ -307,7 +309,7 @@ export const routes: Routes = [
   },
   {
     path: 'use-and-disclaimer',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/policies-and-legal/components/dga-policies/dga-policies.component'
@@ -315,7 +317,7 @@ export const routes: Routes = [
   },
   {
     path: 'privacy-policy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/policies-and-legal/components/dga-policies/dga-policies.component'
@@ -323,7 +325,7 @@ export const routes: Routes = [
   },
   {
     path: 'intellectual-property-rights',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/policies-and-legal/components/dga-policies/dga-policies.component'
@@ -331,7 +333,7 @@ export const routes: Routes = [
   },
   {
     path: 'customer-charter',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/customer-charter/customer-charter.component'
@@ -339,7 +341,7 @@ export const routes: Routes = [
   },
   {
     path: 'safe-usage-policy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/safe-usage-policy/safe-usage-policy.component'
@@ -356,7 +358,7 @@ export const routes: Routes = [
   // },
   {
     path: 'communication-channels',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/contact-form/contact-form/contact-form.component'
@@ -372,7 +374,7 @@ export const routes: Routes = [
   // },
   {
     path: 'jadarat',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import('./features/jadarat/jadarat.component').then(
         (m) => m.JadaratComponent
@@ -380,7 +382,7 @@ export const routes: Routes = [
   },
   {
     path: 'water-sector-governance',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component'
@@ -388,15 +390,15 @@ export const routes: Routes = [
   },
   {
     path: 'Key-Residential-Water',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component'
       ).then((m) => m.DgaWaterKeyResidentialWaterComponent),
   },
   {
-    path: 'Dashboards', 
-    canActivate: [SystemMaintenanceGuard],
+    path: 'Dashboards',
+
     loadComponent: () =>
       import(
         './features/Dashboards/components/dga-Dashboards/dga-Dashboards.component'
@@ -406,7 +408,7 @@ export const routes: Routes = [
   // WTIIRA
   {
     path: 'wtiira',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component'
@@ -414,11 +416,11 @@ export const routes: Routes = [
   },
   {
     path: 'about-institute',
-    redirectTo: 'wtiira/about-institute'
+    redirectTo: 'wtiira/about-institute',
   },
   {
     path: 'wtiira/about-institute',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-watiira/dga-watiira.component'
@@ -426,11 +428,11 @@ export const routes: Routes = [
   },
   {
     path: 'laborateis-watiira',
-    redirectTo: 'wtiira/laborateis-watiira'
+    redirectTo: 'wtiira/laborateis-watiira',
   },
   {
     path: 'wtiira/laborateis-watiira',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component'
@@ -438,11 +440,11 @@ export const routes: Routes = [
   },
   {
     path: 'patents',
-    redirectTo: 'wtiira/patents'
+    redirectTo: 'wtiira/patents',
   },
   {
     path: 'wtiira/patents',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-patents/dga-patents.component'
@@ -450,11 +452,11 @@ export const routes: Routes = [
   },
   {
     path: 'research-areas',
-    redirectTo: 'wtiira/research-areas'
+    redirectTo: 'wtiira/research-areas',
   },
   {
     path: 'wtiira/research-areas',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-research-areas/dga-research-areas.component'
@@ -463,7 +465,7 @@ export const routes: Routes = [
   { path: 'pilot-plant', redirectTo: 'wtiira/pilot-plant' },
   {
     path: 'wtiira/pilot-plant',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component'
@@ -475,7 +477,7 @@ export const routes: Routes = [
   },
   {
     path: 'wtiira/wtiira-services',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/WTIIRA/components/watira-services/watira-services.component'
@@ -495,7 +497,7 @@ export const routes: Routes = [
   // Licensed
   {
     path: 'licensed-entities',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/licensed/components/licensed-entities/licensed-entities.component'
@@ -503,7 +505,7 @@ export const routes: Routes = [
   },
   {
     path: 'licensed-entities/:id',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/licensed/components/verify-license/verify-license.component'
@@ -513,7 +515,7 @@ export const routes: Routes = [
   // Service Level
   {
     path: 'service-level-agreement',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/service-lvl/service-lvl.component'
@@ -528,7 +530,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/elm-complaint-escalation',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/elm-complaint-escalation/elm-complaint-escalation.component'
@@ -541,7 +543,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/elm-complaint-inquiry',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/elm-complaint-inquiry/elm-complaint-inquiry.component'
@@ -556,7 +558,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/submit-citizens-violation-report',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
@@ -569,7 +571,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/inquiry-citizens-violation-report',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
@@ -582,7 +584,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/license-inquiry',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/licensed/components/license-inquiry/license-inquiry.component'
@@ -595,7 +597,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/submit-citizens-violation-report2',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component'
@@ -608,7 +610,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/submit-citizens-violation-report-ai',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/water-incident-report-ai/components/water-incident-report-ai/water-incident-report-ai.component'
@@ -623,7 +625,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/service-calculator/water-bill-calculator',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component'
@@ -638,7 +640,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-visit',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/Communicate-with-president/components/dga-request-visit/dga-request-visit.component'
@@ -659,7 +661,7 @@ export const routes: Routes = [
   // Transaction Inquiry
   {
     path: 'services/request-service/request-transaction-inquiry',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component'
@@ -667,7 +669,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-transaction-inquiry/transaction-inquiry',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component'
@@ -682,7 +684,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/SAWQI/components/sawqi-service-request/sawqi-service-request.component'
@@ -690,7 +692,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index/sawqi',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import('./features/SAWQI/components/sawqi-ui/sawqi-ui.component').then(
         (m) => m.SawqiUiComponent
@@ -700,7 +702,7 @@ export const routes: Routes = [
   // Investment
   {
     path: 'investment-chances',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component'
@@ -708,7 +710,7 @@ export const routes: Routes = [
   },
   {
     path: 'localization-field',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/investment-and-localization/components/dga-localization-field/dga-localization-field.component'
@@ -716,7 +718,7 @@ export const routes: Routes = [
   },
   {
     path: 'localization-item/:id',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/investment-and-localization/components/dga-localization-items/dga-localization-items.component'
@@ -726,7 +728,7 @@ export const routes: Routes = [
   // Satisfaction Survey
   {
     path: 'satisfaction-survey',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/satisfaction-survey/components/dga-satisfaction-survey/dga-satisfaction-survey.component'
@@ -738,7 +740,7 @@ export const routes: Routes = [
   // events routes
   {
     path: 'events',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/events-calendar/components/events-calendar/events-calendar.component'
@@ -747,7 +749,7 @@ export const routes: Routes = [
 
   {
     path: 'events/:slug',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/events-calendar/components/events-calendar-details/events-calendar-details.component'
@@ -764,7 +766,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-coop-training-program',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/coop-training/components/dga-coop-training/dga-coop-training.component'
@@ -772,7 +774,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-coop-training-program/coop-training',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
@@ -785,7 +787,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-coop-training-program',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/coop-training/components/dga-coop-training/dga-coop-training.component'
@@ -793,7 +795,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/request-coop-training-program/coop-training',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
@@ -808,7 +810,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-service/request-non-networked-water-license',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/license-request/non-network-water/non-network-water-license-request.component'
@@ -821,7 +823,7 @@ export const routes: Routes = [
   },
   {
     path: 'request-service/request-non-potable-water-license',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/license-request/non-potable-water/non-potable-water-license-request.component'
@@ -831,7 +833,7 @@ export const routes: Routes = [
   // New Open Data
   {
     path: 'open-data-overview',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/new-open-data/components/open-data-overview/open-data-overview.component'
@@ -839,7 +841,7 @@ export const routes: Routes = [
   },
   {
     path: 'open-data-policy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/new-open-data/components/open-data-policy/open-data-policy.component'
@@ -847,7 +849,7 @@ export const routes: Routes = [
   },
   {
     path: 'open-data-request',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/new-open-data/components/open-data-request/open-data-request.component'
@@ -855,7 +857,7 @@ export const routes: Routes = [
   },
   {
     path: 'open-data-library',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/new-open-data/components/open-data-library/open-data-library.component'
@@ -865,7 +867,7 @@ export const routes: Routes = [
   // Public Data
   {
     path: 'freedom-of-information-overview',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component'
@@ -873,7 +875,7 @@ export const routes: Routes = [
   },
   {
     path: 'public-data-request',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/public-data/components/public-data-request/public-data-request.component'
@@ -883,7 +885,7 @@ export const routes: Routes = [
   // Community
   {
     path: 'community-participation',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/community-participation/components/community-participation/community-participation.component'
@@ -891,7 +893,7 @@ export const routes: Routes = [
   },
   {
     path: 'public-visuals',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/public-visual/components/public-visuals/public-visuals.component'
@@ -900,7 +902,7 @@ export const routes: Routes = [
 
   {
     path: 'public-visuals/:surveySlug',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/public-visual/components/public-visuals-details/public-visuals-details.component'
@@ -908,7 +910,7 @@ export const routes: Routes = [
   },
   {
     path: 'public-visuals/:surveySlug/complete-survey',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/public-visual/components/survey-form/survey-form.component'
@@ -917,7 +919,7 @@ export const routes: Routes = [
 
   {
     path: 'water-academy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/water-academy/water-academy.component'
@@ -925,21 +927,21 @@ export const routes: Routes = [
   },
   environment.staging
     ? {
-      path: 'consumption-tariff',
-      loadComponent: () =>
-        import(
-          './features/static-pages/components/consumption-tariff/consumption-tariff.component'
-        ).then((m) => m.ConsumptionTariffComponent),
-    }
+        path: 'consumption-tariff',
+        loadComponent: () =>
+          import(
+            './features/static-pages/components/consumption-tariff/consumption-tariff.component'
+          ).then((m) => m.ConsumptionTariffComponent),
+      }
     : {
-      path: 'consumption-tariff',
-      redirectTo: '/404',
-      pathMatch: 'full',
-    },
+        path: 'consumption-tariff',
+        redirectTo: '/404',
+        pathMatch: 'full',
+      },
 
   {
     path: 'digital-accessibility-policy',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/static-pages/components/accessibility-policy/accessibility-policy.component'
@@ -949,7 +951,7 @@ export const routes: Routes = [
   // Supplier relations
   {
     path: 'supplier-relations',
-    canActivate: [SystemMaintenanceGuard],
+
     loadComponent: () =>
       import(
         './features/Supplier-relations/components/Supplier-relations/Supplier-relations.component'
