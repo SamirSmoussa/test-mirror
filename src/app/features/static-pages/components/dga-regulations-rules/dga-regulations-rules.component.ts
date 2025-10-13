@@ -290,8 +290,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: 'Rules_for_determining_repair_costs_for_lost_utility_benefits',
-      TitleAr: 'إضافة دليل الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
-      TitleEn: 'Addition of a guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
+      TitleAr: 'الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
+      TitleEn: 'guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },
