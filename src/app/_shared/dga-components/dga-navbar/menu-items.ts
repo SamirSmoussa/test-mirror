@@ -155,24 +155,24 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: environment.production
           ? [
-              {
-                title: 'الأوراق البحثية والتقارير',
-                titleEn: 'Research papers and reports',
-                url: '/reports',
-              },
-            ]
+            {
+              title: 'الأوراق البحثية والتقارير',
+              titleEn: 'Research papers and reports',
+              url: '/reports',
+            },
+          ]
           : [
-              {
-                title: 'الأوراق البحثية والتقارير',
-                titleEn: 'Research papers and reports',
-                url: '/reports',
-              },
-              {
-                titleEn: 'Consumption Tariff',
-                title: 'تعريفة الاستهلاك',
-                url: '/consumption-tariff',
-              },
-            ],
+            {
+              title: 'الأوراق البحثية والتقارير',
+              titleEn: 'Research papers and reports',
+              url: '/reports',
+            },
+            {
+              titleEn: 'Consumption Tariff',
+              title: 'تعريفة الاستهلاك',
+              url: '/consumption-tariff',
+            },
+          ],
       },
       {
         title: 'البيانات المفتوحة',
@@ -213,7 +213,7 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Public Data Request',
             url: '/public-data-request',
           },
-         
+
           {
             title: 'مؤشرات منظومة المياه',
             titleEn: 'Water sector dashboard',
@@ -277,7 +277,7 @@ export const menuItems: MenuItem[] = [
             title: 'المركز الوطني لكفاءة وترشيد المياه مائي',
             url: '/related-sectors/maee',
           },
-          
+
         ],
       },
     ],
@@ -298,17 +298,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Authority News',
             url: '/news',
           },
-
-          ...(environment.staging
-            ? [
-                {
-                  title: 'روزنامة الفعاليات',
-                  titleEn: 'Events Calendar',
-                  url: '/events',
-                },
-              ]
-            : []),
-
+          {
+            title: 'روزنامة الفعاليات',
+            titleEn: 'Events Calendar',
+            url: '/events',
+          },
           {
             title: 'الهوية البصرية',
             titleEn: 'Visual Identity',
@@ -328,43 +322,43 @@ export const menuItems: MenuItem[] = [
 
   ...(environment.staging
     ? [
-        {
-          title: 'علاقات الموردين',
-          titleEn: 'Supplier Relations',
-          url: '/supplier-relations',
-        },
-      ]
+      {
+        title: 'علاقات الموردين',
+        titleEn: 'Supplier Relations',
+        url: '/supplier-relations',
+      },
+    ]
     : []),
 
   // Conditionally add investment opportunities
   ...(environment.staging
     ? [
-        {
-          title: 'الفرص الإستثمارية',
-          titleEn: 'Investment opportunities',
-          url: '',
-          children: [
-            {
-              title: 'الفرص الإستثمارية',
-              titleEn: 'Investment opportunities',
-              hasTitle: true,
-              children: [
-                {
-                  title: 'نبذة عن الفرص الإستثمارية',
-                  titleEn: 'About Investment opportunities',
-                  url: '/investment-chances',
-                },
-                {
-                  title: 'مجال التوطين',
-                  titleEn: 'Localization opportunities',
-                  url: '/localization-field',
-                },
-                //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
-              ],
-            },
-          ],
-        },
-      ]
+      {
+        title: 'الفرص الإستثمارية',
+        titleEn: 'Investment opportunities',
+        url: '',
+        children: [
+          {
+            title: 'الفرص الإستثمارية',
+            titleEn: 'Investment opportunities',
+            hasTitle: true,
+            children: [
+              {
+                title: 'نبذة عن الفرص الإستثمارية',
+                titleEn: 'About Investment opportunities',
+                url: '/investment-chances',
+              },
+              {
+                title: 'مجال التوطين',
+                titleEn: 'Localization opportunities',
+                url: '/localization-field',
+              },
+              //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
+            ],
+          },
+        ],
+      },
+    ]
     : []),
   {
     title: 'تواصل معنا',
