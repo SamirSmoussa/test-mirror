@@ -286,6 +286,15 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },
+    {
+      external: false,
+
+      id: 'Rules_for_determining_repair_costs_for_lost_utility_benefits',
+      TitleAr: 'إضافة دليل الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
+      TitleEn: 'Addition of a guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
     // {
     //   id: '3',
     //   TitleAr: 'المرسوم الملكي رقم (68) وتاريخ 28/5/1444هـ القاضي بتمديد المدة المحددة في المادة (73) من نظام المياه لعام 1441هـ سنة إضافية',
