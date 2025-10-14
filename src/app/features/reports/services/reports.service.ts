@@ -454,7 +454,7 @@ export class ReportsService {
           ? 'جولة الهيئة السعودية للمياه في الولايات المتحدة الأمريكية'
           : 'Saudi Water Authority tour of the United States of America',
       fileUrl: this.cdn +
-        'Reports/Saudi-USA-Report-SWA.pdf',
+        'Reports/Saudi-USA-Report-SWA-Updated.pdf',
       date: '2025',
       img: '/assets/images/reports/201014-swa-thread-USvisit-006.png',
       color: '#1B8354'
