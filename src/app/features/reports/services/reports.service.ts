@@ -446,6 +446,20 @@ export class ReportsService {
       color: '#80519F'
 
     },
+
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? 'جولة الهيئة السعودية للمياه في الولايات المتحدة الأمريكية'
+          : 'Saudi Water Authority tour of the United States of America',
+      fileUrl: this.cdn +
+        'Reports/Saudi-USA-Report-SWA.pdf',
+      date: '2025',
+      img: '/assets/images/reports/201014-swa-thread-USvisit-006.png',
+      color: '#1B8354'
+    },
+
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
@@ -458,8 +472,6 @@ export class ReportsService {
       img: '/assets/images/reports/تقرير التميز التشغيلي.jpg',
       color: '#1B8354'
     },
-
-
 
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
