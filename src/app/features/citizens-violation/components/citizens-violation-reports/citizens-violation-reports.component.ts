@@ -325,7 +325,7 @@ export class CitizensViolationReportsComponent implements OnInit {
           }
         });
       this.showLogo = false;
-      this.isSending = false;
+      // this.isSending = false;
     }
   }
 
