@@ -135,23 +135,23 @@ export class ServiceLvlComponent {
         "en": "24/7"
       }
     },
-    // {
-    //   "id": 7,
-    //   // "mainService": {
-    //   //   // "ar": "برنامج تدريب التعاوني",
-    //   //   // "en": "Co-op Training Program"
-    //   //   "en": 'King Fahd University of Petroleum and Minerals Career Fair',
-    //   //   "ar": 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
-    //   // },
-    //   "expectedTime": {
-    //     "ar": "20 يومًا",
-    //     "en": "20 days"
-    //   },
-    //   "serviceAvailability": {
-    //     "ar": "24/7",
-    //     "en": "24/7"
-    //   }
-    // },
+    {
+      "id": 7,
+      "mainService": {
+        "ar": "برنامج تدريب التعاوني",
+        "en": "Co-op Training Program"
+        // "en": 'King Fahd University of Petroleum and Minerals Career Fair',
+        // "ar": 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
+      },
+      "expectedTime": {
+        "ar": "20 يومًا",
+        "en": "20 days"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
     {
       "id": 8,
       "mainService": {
