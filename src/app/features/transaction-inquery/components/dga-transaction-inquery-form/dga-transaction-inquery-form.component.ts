@@ -211,22 +211,28 @@ export class DgaTransactionInqueryFormComponent {
       error: (error) => console.error('Error fetching Sectors:', error)
     });
 
-    const reqBody: TarasulDocumentIncomingRequest = {
-      cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
-      docNo: "5000", //534656
-      docYear: "1446", //1444
-      docOrgnSrc: "null", //Optional
-      bSysDocNo: false, // False to pass InDocNo
-      fcntctId: "777001367",//From External Department List
-      lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
-      userId: "name"
-    }
-    this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
-      next: (response) => {
-        // console.log(response);
-      },
-      error: (err) => { }
-    });
+    /* **NOTE** 
+     * //// Commented out the following because 
+     * //// it was giving 400 Bad Request "Error: Document Not Found" for these parameters 
+     * ****/
+
+    // const reqBody: TarasulDocumentIncomingRequest = {
+    //   cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+    //   docNo: "5000", //534656
+    //   docYear: "1446", //1444
+    //   docOrgnSrc: "null", //Optional
+    //   bSysDocNo: true, // False to pass InDocNo
+    //   bExtDocNo: true,
+    //   fcntctId: "777001367",//From External Department List
+    //   lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+    //   userId: "name"
+    // }
+    // this.tarasulDocumentStatus.tarasulGetDocumentStatus(reqBody).subscribe({
+    //   next: (response) => {
+    //     // console.log(response);
+    //   },
+    //   error: (err) => { }
+    // });
   }
 
   navigateTo(link: ILink) {
@@ -384,7 +390,8 @@ export class DgaTransactionInqueryFormComponent {
       docNo: "", //534656
       docYear: "", //1444
       docOrgnSrc: "null", //Optional
-      bSysDocNo: false, // False to pass InDocNo
+      bSysDocNo: true, // False to pass InDocNo
+      bExtDocNo:true,
       fcntctId: "777001367",//From External Department List
       lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
       userId: "name"
@@ -395,13 +402,13 @@ export class DgaTransactionInqueryFormComponent {
       const docNo = this.form.get('transition_number')?.value
 
       DocumentRequestBody = {
-        cabId: "11601",
-        docNo: docNo, //534656
-        docYear: date, //1444
-        docOrgnSrc: "null", //Optional
-        bSysDocNo: false,
-        lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
-        userId: "name"
+        cabId:"11601",
+        docNo:docNo, //534656
+        docYear:date, //1444
+        docOrgnSrc:"null", //Optional
+        bSysDocNo:false,
+        lang:this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+        userId:"name"
       }
     }
     else {
@@ -409,14 +416,15 @@ export class DgaTransactionInqueryFormComponent {
       const docNo = this.form.get('received_ID')?.value
       const dep = this.form.get('received_company')?.value
       DocumentIncomingRequestBody = {
-        cabId: "11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
-        docNo: docNo, //534656
-        docYear: date, //1444
-        docOrgnSrc: "null", //Optional
-        bSysDocNo: false, // False to pass InDocNo
-        fcntctId: dep,//From External Department List
-        lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
-        userId: "name"
+        cabId:"11601", //11601 - Incoming to SWA, 11602 - Within SWA, 11603 - Outgoing from SWA
+        docNo:docNo, //534656
+        docYear:date, //1444
+        docOrgnSrc:"null", //Optional
+        bSysDocNo:true, // False to pass InDocNo
+        fcntctId:dep, //From External Department List
+        lang:this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
+        userId:"name",
+        bExtDocNo:true
       }
     }
 
