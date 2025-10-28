@@ -48,13 +48,13 @@
             [customErrorMsg]="en === 'en' ? 'Please enter a valid email address (example: name@gmail.com)' : 'يرجى إدخال عنوان بريد إلكتروني صالح مثل: name@gmail.com'"
             [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'" placeholder="example@gmail.com" [isRequired]="true">
           </app-text-input-modern-2>
-          <!-- <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
+          <div class="text-[13px] text-[#384250] mt-2 flex items-center gap-2">
             <i class="fa-regular fa-circle-question"></i>
             <span>
               {{ en == "en" ? "A final decision letter will be sent to your email" :
               "سيتم إرسال القرار النهائي الخاص بطلب التدريب التعاوني على بريدك الإلكتروني" }}
             </span>
-          </div> -->
+          </div>
         </div>
 
         <!-- المنطقة - Region -->
@@ -132,20 +132,20 @@
 
 
         <!-- مجال التدريب - Training Field -->
-        <!-- <app-dropdown-input formControlName="requiredTrainingAreaId"
+        <app-dropdown-input formControlName="requiredTrainingAreaId"
           [label]="en == 'en' ? 'Training Field' : 'مجال التدريب '" [options]="TrainingFieldList"
           [placeholder]="en == 'en' ? 'Select Training Field' : 'اختر مجال التدريب المطلوب'" [isRequired]="true">
-        </app-dropdown-input> -->
+        </app-dropdown-input>
 
-        <!-- <app-dropdown-input formControlName="LocationID" [label]="en == 'en' ? 'Training Location' : 'موقع التدريب'"
+        <app-dropdown-input formControlName="LocationID" [label]="en == 'en' ? 'Training Location' : 'موقع التدريب'"
           [options]="LocationList" [placeholder]="en == 'en' ? 'Select Training Location' : 'اختر موقع التدريب المطلوب'"
           [isRequired]="true">
-        </app-dropdown-input> -->
+        </app-dropdown-input>
 
 
 
         <!-- Training Dates -->
-        <!-- <div>
+        <div>
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 w-full">
             <app-date-picker [isCurrent]="true" formControlName="startTrainingDate" [isRequired]="true"
               [label]="en == 'en' ? 'Training Start Date' : 'تاريخ بداية التدريب'">
@@ -159,11 +159,11 @@
           <span *ngIf="checkDate()" class="text-[#b52218] text-xs mt-1">
             {{ en == 'en' ? 'End date must be after start date' : 'يجب أن يكون تاريخ النهاية بعد تاريخ البداية' }}
           </span>
-        </div> -->
+        </div>
 
-        <!-- سنة التخرج - Graduation Year --><!--changed-->
+         <!-- تاريخ التخرج - Graduation Date -->
         <app-date-picker formControlName="graduationDate" [isRequired]="true"
-          [label]="en == 'en' ? 'Graduation Year' : 'سنة التخرج'">
+          [label]="en == 'en' ? 'Graduation Date' : 'تاريخ التخرج'">
         </app-date-picker>
       </div>
     </div>
@@ -179,14 +179,14 @@
 
       <div class="my-6 grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-6">
         <!-- السجل الأكاديمي - Academic Record -->
-        <!-- <app-file-dropzone [control]="$any(form.get('academicRegistryAttachment'))"
+        <app-file-dropzone [control]="$any(form.get('academicRegistryAttachment'))"
           [label]="en == 'en' ? 'Academic Record' : 'السجل الأكاديمي'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
-        </app-file-dropzone> -->
+        </app-file-dropzone>
 
-        <!--السيرة الذاتية - Resume -->
+        <!-- الخطاب الجامعي - Academic Speech -->
         <app-file-dropzone [control]="$any(form.get('academicLetterAttachment'))"
-          [label]="en == 'en' ? 'Resume' : 'السيرة الذاتية'" [maxFileSize]="5 * 1024 * 1024"
+          [label]="en == 'en' ? 'Academic Speech' : 'الخطاب الجامعي'" [maxFileSize]="5 * 1024 * 1024"
           [allowedExtensions]="['pdf']">
         </app-file-dropzone>
 
@@ -212,8 +212,8 @@
         </app-checkbox-input>
       </div>
 
-      <!-- Submit Button - removed  checkDate() -->
-      <button type="submit" [disabled]="form.invalid || !dataAccuracyChecked || checkGpa()"
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="form.invalid || !dataAccuracyChecked || checkDate() || checkGpa()"
         class="text-white bg-black py-2 px-4 rounded-md w-full md:w-auto my-4 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
         {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
       </button>

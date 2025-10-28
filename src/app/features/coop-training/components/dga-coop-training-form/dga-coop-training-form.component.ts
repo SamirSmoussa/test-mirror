@@ -84,21 +84,21 @@ export class DgaCoopTrainingFormComponent {
       title: { en: 'Services', ar: 'الخدمات الإلكترونية' },
       link: { path: '/services' },
     },
-    // {
-    //   title: {
-    //     // en: 'Cooperative Training Request',
-    //     // ar: 'طلب تدريب تعاوني',
-    //     en: 'King Fahd University of Petroleum and Minerals Career Fair',
-    //     ar: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
-    //   }, link: { path: '/services/request-service/request-coop-training-program' }
-    // },
+    {
+      title: {
+        en: 'Cooperative Training Request',
+        ar: 'طلب تدريب تعاوني',
+        // en: 'King Fahd University of Petroleum and Minerals Career Fair',
+        // ar: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
+      }, link: { path: '/services/request-service/request-coop-training-program' }
+    },
   ];
 
   pageName: ILocalizedItem = {
-    // en: 'Apply for Cooperative Training',
-    // ar: "التقديم على التدريب التعاوني"
-    en: 'King Fahd University of Petroleum and Minerals Career Fair',
-    ar : 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
+    en: 'Apply for Cooperative Training',
+    ar: "التقديم على التدريب التعاوني"
+    // en: 'King Fahd University of Petroleum and Minerals Career Fair',
+    // ar : 'معرض التوظيف جامعة الملك فهد للبترول والمعادن'
   };
 
 
@@ -630,13 +630,13 @@ export class DgaCoopTrainingFormComponent {
       specializationId: ['', [Validators.required]],
 
       graduationDate: ['', [Validators.required]],
-      // requiredTrainingAreaId: ['', [Validators.required]],
-      // LocationID: ['', [Validators.required]],
-      // startTrainingDate: ['', [Validators.required]],
-      // endTrainingDate: ['', [Validators.required]],
+      requiredTrainingAreaId: ['', [Validators.required]],
+      LocationID: ['', [Validators.required]],
+      startTrainingDate: ['', [Validators.required]],
+      endTrainingDate: ['', [Validators.required]],
 
       // idAtatchment: ['', [Validators.required]],
-      // academicRegistryAttachment: ['', [Validators.required]],
+      academicRegistryAttachment: ['', [Validators.required]],
       academicLetterAttachment: ['', [Validators.required]],
     });
 
@@ -726,8 +726,8 @@ export class DgaCoopTrainingFormComponent {
     formData.append('RequesterEmail', formValues.requesterEmail || '');
     formData.append('UniversityQualificationId', formValues.universityQualificationId.toString());
     formData.append('SpecializationId', formValues.specializationId.toString());
-    // formData.append('requiredTrainingAreaId', formValues.requiredTrainingAreaId.toString());
-    // formData.append('LocationID', formValues.LocationID.toString());
+    formData.append('requiredTrainingAreaId', formValues.requiredTrainingAreaId.toString());
+    formData.append('LocationID', formValues.LocationID.toString());
     formData.append('UniversityId', formValues.universityId.toString());
 
     if (formValues.universityId == 187) {
@@ -737,10 +737,10 @@ export class DgaCoopTrainingFormComponent {
     formData.append('Gpa', formValues.gpa?.value || '');
     formData.append('AreaId', formValues.areaId.toString());
     formData.append('GenderId', formValues.genderId.toString());
-    // formData.append('StartTrainingDate', formatDate(formValues.startTrainingDate));
-    // formData.append('EndTrainingDate', formatDate(formValues.endTrainingDate));
+    formData.append('StartTrainingDate', formatDate(formValues.startTrainingDate));
+    formData.append('EndTrainingDate', formatDate(formValues.endTrainingDate));
     formData.append('GraduationDate', formatDate(formValues.graduationDate));
-    // formData.append('AcademicRegistryAttachment', formValues.academicRegistryAttachment);
+    formData.append('AcademicRegistryAttachment', formValues.academicRegistryAttachment);
     formData.append('AcademicLetterAttachment', formValues.academicLetterAttachment);
 
 
