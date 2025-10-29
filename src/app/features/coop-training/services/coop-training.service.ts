@@ -25,6 +25,7 @@ export interface CooperativeTrainingRequest {
   graduationDate: string;
   academicRegistryAttachment: File;
   academicLetterAttachment: File;
+  candidateCVAttachment: File;
 }
 
 @Injectable({

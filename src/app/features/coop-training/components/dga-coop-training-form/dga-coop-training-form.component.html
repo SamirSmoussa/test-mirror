@@ -190,6 +190,12 @@
           [allowedExtensions]="['pdf']">
         </app-file-dropzone>
 
+        <!-- السيرة الذاتية - Resume -->
+        <app-file-dropzone [control]="$any(form.get('candidateCVAttachment'))"
+          [label]="en == 'en' ? 'Resume' : 'السيرة الذاتية'" [maxFileSize]="5 * 1024 * 1024"
+          [allowedExtensions]="['pdf']">
+        </app-file-dropzone>
+
         <!-- الهوية الوطنية - National ID -->
         <!-- <app-file-dropzone [control]="$any(form.get('idAtatchment'))"
           [label]="en == 'en' ? 'National ID' : 'الهوية الوطنية'" [maxFileSize]="5 * 1024 * 1024"

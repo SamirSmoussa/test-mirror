@@ -204,9 +204,11 @@ export class DgaCoopTrainingFormComponent {
     const dummyFileContent = 'Test file content';
     const academicRegistryBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
     const academicLetterBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
+    const candidateCVBlob = new Blob([dummyFileContent], { type: 'application/pdf' });
     // Convert Blob to File object
     const academicRegistryFile = new File([academicRegistryBlob], 'academic-registry.pdf', { type: 'application/pdf' });
     const academicLetterFile = new File([academicLetterBlob], 'academic-letter.pdf', { type: 'application/pdf' });
+    const candidateCVFile = new File([candidateCVBlob], 'candidate-CV.pdf', { type: 'application/pdf' });
     // Create dummy training request data
     const trainingData: CooperativeTrainingRequest = {
       requesterNameAr: 'احمعد', //Mandatory
@@ -229,7 +231,8 @@ export class DgaCoopTrainingFormComponent {
       endTrainingDate: '06-22-2025', // MM-DD-YYYY - Mandatory
       graduationDate: '05-10-2025', // MM-DD-YYYY - Mandatory
       academicRegistryAttachment: academicRegistryFile, //Mandatory
-      academicLetterAttachment: academicLetterFile // Mandatory
+      academicLetterAttachment: academicLetterFile, // Mandatory
+      candidateCVAttachment: candidateCVFile // Mandatory
     };
 
     // This will submit the dummy form data
@@ -638,6 +641,7 @@ export class DgaCoopTrainingFormComponent {
       // idAtatchment: ['', [Validators.required]],
       academicRegistryAttachment: ['', [Validators.required]],
       academicLetterAttachment: ['', [Validators.required]],
+      candidateCVAttachment: ['', [Validators.required]],
     });
 
     // Fix for university validation - corrected field name
@@ -742,6 +746,7 @@ export class DgaCoopTrainingFormComponent {
     formData.append('GraduationDate', formatDate(formValues.graduationDate));
     formData.append('AcademicRegistryAttachment', formValues.academicRegistryAttachment);
     formData.append('AcademicLetterAttachment', formValues.academicLetterAttachment);
+    formData.append('CandidateCVAttachment', formValues.candidateCVAttachment);
 
 
     if (formValues.idAtatchment) {
