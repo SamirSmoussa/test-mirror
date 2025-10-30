@@ -143,6 +143,8 @@ export class DgaBillCalculatorComponent {
     },
   ];
 
+  
+
   wastewaterConnectionOptions = [
     {
       ar: 'نعم',

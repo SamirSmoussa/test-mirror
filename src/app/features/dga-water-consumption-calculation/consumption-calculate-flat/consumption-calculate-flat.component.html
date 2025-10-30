@@ -1,0 +1,40 @@
+<form [formGroup]="form" class="w-full">
+    <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <app-text-input-modern-2 [label]="language === 'ar' ? 'المنطقة' : 'Region'" [isRequired]="true"
+                [formControl]="$any(form.get('region'))" [placeholder]="language === 'ar' ? 'رقم' : 'Number'">
+            </app-text-input-modern-2>
+        </div>
+        <div>
+            <app-text-input-modern-2 [label]="language === 'ar' ? 'المدينة' : 'City'" [isRequired]="true"
+                [formControl]="$any(form.get('city'))" [placeholder]="language === 'ar' ? 'رقم' : 'Number'">
+            </app-text-input-modern-2>
+        </div>
+        <div>
+            <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد المقيمين في الشقة' : 'Residents in flat'"
+                [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('residents'))"
+                [placeholder]="language === 'ar' ? 'رقم' : 'Number'">
+            </app-text-input-modern-2>
+        </div>
+        <div>
+            <app-text-input-modern-2
+                [label]="language === 'ar' ? 'عدد مرات غسل السيارات شهرياً' : 'Car washes per month'"
+                [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('carWashPerMonth'))"
+                [placeholder]="language === 'ar' ? 'رقم' : 'Number'">
+            </app-text-input-modern-2>
+        </div>
+        <div>
+            <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد السيارات' : 'Number of cars'"
+                [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('carsCount'))"
+                [placeholder]="language === 'ar' ? 'رقم' : 'Number'">
+            </app-text-input-modern-2>
+        </div>
+    </div>
+
+    <div class="w-full flex flex-col md:flex-row gap-2 mt-6">
+        <app-dga-button [type]="'submit'" [title]=" language === 'ar' ? 'احسب الفاتورة' : 'Calculate bill' "
+            class="w-full md:w-auto"
+            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white w-full '"
+            [disabled]="form.invalid"></app-dga-button>
+    </div>
+</form>

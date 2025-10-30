@@ -10,15 +10,15 @@ interface ToggleOption {
   selector: 'app-toggle-button-group',
   template: `
     <div
-      class="inline-flex rounded-full md:ring-1 md:ring-gray-200 w-auto flex-grow-0 flex-shrink p-[1px] flex-wrap justify-center gap-2"
+      class="inline-flex items-stretch overflow-hidden rounded-lg ring-1 ring-gray-200 bg-[#F3F4F6]"
     >
       <button
         *ngFor="let option of options"
         type="button"
-        class="px-4 py-2 font-medium text-sm rounded-full transition-all duration-200 ease-in-out text-nowrap"
+        class="px-5 py-2 font-medium text-sm transition-all duration-200 ease-in-out text-nowrap"
         [ngClass]="{
-          'bg-[#0074FF] text-white shadow-lg': selectedValue === option.value,
-          'text-gray-700 hover:bg-gray-100': selectedValue !== option.value
+          'bg-[#0F172A] text-white': selectedValue === option.value,
+          'text-[#0F172A] hover:bg-gray-100': selectedValue !== option.value
         }"
         (click)="onOptionClick(option.value)"
       >
