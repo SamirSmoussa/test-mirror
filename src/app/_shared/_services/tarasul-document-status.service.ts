@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { TarasulDocumentRequest } from '../_models/tarasul-document-request.interface';
@@ -24,17 +24,41 @@ export class TarasulDocumentStatusService {
     'Authorization': this.authHeader
   });
 
-  tarasulGetDocumentStatus(requestBody: TarasulDocumentRequest): Observable<any> {
-
+  tarasulGetDocumentStatus(params: TarasulDocumentRequest): Observable<any> {
+    let httpParams = new HttpParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        httpParams = httpParams.set(key, String(value));
+      }
+    });
+    // Set response type to text to avoid automatic JSON parsing
+    const options = {
+      headers: this.headers,
+      params: httpParams,
+      responseType: 'text' as 'json'
+    };
     const endpoint = `${this.baseUrl}/proxy/api/GetDocumentStatus`;
     if (environment.url === 'https://tst.swa.gov.sa') {
-      const observable = this.http.post<TarasulDocumentResponse>(endpoint, requestBody, {
-        headers: this.headers,
-      });
-      return observable;
+      return this.http.get<TarasulDocumentResponse>(endpoint, options).pipe(
+        map((response:any) =>  {
+          try {
+            return JSON.parse(response);
+          } catch {
+            return response;
+          }
+        })
+      );
     }
 
-    return this.http.post<TarasulDocumentResponse>(endpoint, requestBody);
+    return this.http.get<TarasulDocumentResponse>(endpoint, options).pipe(
+      map((response:any) =>  {
+        try {
+          return JSON.parse(response);
+        } catch {
+          return response;
+        }
+      })
+    );
   }
 
   tarasulGetExternalDepartmentList(): Observable<any> {

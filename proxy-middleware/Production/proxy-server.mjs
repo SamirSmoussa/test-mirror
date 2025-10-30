@@ -413,21 +413,21 @@ const run = async () => {
 
   //Tarasul Begins here
 
-  server.post('/proxy/api/GetDocumentStatus', async (req, res) => {
+  server.get('/proxy/api/GetDocumentStatus', async (req, res) => {
     const thirdPartyUrl = environment.tarasulUrl;
     try {
       const response = await axios({
         method: 'get',
         url: thirdPartyUrl,
-        data: req.body,
+        params: req.query,
         headers: {
           Authorization: environment.tarasulKey,
           'Content-Type': 'application/json',
         },
-        transformRequest: [(data, headers) => {
-          headers['Content-Length'] = JSON.stringify(data).length;
-          return JSON.stringify(data);
-        }],
+        // transformRequest: [(data, headers) => {
+        //   headers['Content-Length'] = JSON.stringify(data).length;
+        //   return JSON.stringify(data);
+        // }],
       });
       res.status(200).send(response.data);
     } catch (error) {
