@@ -15,6 +15,18 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
+          ? 'آفاق المياه'
+          : 'Water Horizons',
+      fileUrl: this.cdn +
+        'Reports/water-horizons-report-october-2025.pdf',
+      date: '2025',
+      img: '/assets/images/reports/water-horizons-cover-october-2025.jpg',
+      color: '#1B8354'
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
           ? 'تقرير الأمن المائي'
           : 'Addressing water security in arid and water stressed regions position',
       fileUrl: this.cdn +
@@ -499,22 +511,7 @@ export class ReportsService {
       // img: this.cdn + 'images/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
       img: '/assets/images/reports/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
       color: '#1B8354'
-    },
-
-    {
-      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
-      description:
-        this.en === 'ar'
-          ? 'آفاق المياه'
-          : 'Water Horizons',
-      fileUrl: this.cdn +
-        'Reports/water-horizons-report-october-2025.pdf',
-      date: '2025',
-      img: '/assets/images/reports/water-horizons-cover-october-2025.jpg',
-      color: '#1B8354'
-    },
-
-
+    }
 
   ];
 }
