@@ -1,71 +1,50 @@
-<form [formGroup]="form" class="w-full">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full">
   <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div>
-      <app-dropdown-input [label]="language === 'ar' ? 'المنطقة' : 'Region'" [isRequired]="true"
-        [placeholder]="language === 'ar' ? 'اختر' : 'Select'" [options]="regionOptions"
-        [formControl]="$any(form.get('region'))"></app-dropdown-input>
-    </div>
-    <div>
-      <app-dropdown-input [label]="language === 'ar' ? 'المدينة' : 'City'" [isRequired]="true"
-        [placeholder]="language === 'ar' ? 'اختر' : 'Select'" [options]="cityOptions"
-        [formControl]="$any(form.get('city'))"></app-dropdown-input>
-    </div>
 
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد المقيمين في الفيلا' : 'Number of residents'"
-        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('residents'))"
+        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('NumPeople'))"
         [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
     </div>
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد الأشجار (Number of Trees)' : 'Number of Trees'"
-        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('numberOfTrees'))"
+        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('NumTrees'))"
         [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
     </div>
 
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة الخضراء (Green Landscape)' : 'Green Landscape Area'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('greenLandscapeArea'))"
+        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('LandscapeArea'))"
         [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
     </div>
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'مساحة حمام السباحة (Swimming Pool Area)' : 'Swimming Pool Area'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('poolArea'))"
-        [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
-    </div>
-
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد مرات تغيير مياه حمام السباحة شهرياً' : 'Times pool water changed monthly'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('poolWaterChangePerMonth'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
-    <div>
-      <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 block">{{ language === 'ar' ? 'يرجى اختيار مجال اهتمامك' : 'Please select your months of interest' }} <span class="text-[#b52218]">*</span></label>
-      <div class="grid grid-cols-3 gap-6" [formGroup]="$any(form.get('months'))">
-        <ng-container *ngFor="let col of monthsColumns">
-          <div class="flex flex-col gap-4">
-            <app-checkbox-input *ngFor="let m of col" [label]="language === 'ar' ? m.ar : m.en" [formControlName]="m.key"></app-checkbox-input>
-          </div>
-        </ng-container>
-      </div>
-      <p class="text-[#b52218] text-[12px] mt-2" *ngIf="$any(form.get('months'))?.invalid && ($any(form.get('months'))?.touched)">
-        {{ language === 'ar' ? 'يرجى اختيار شهر واحد على الأقل' : 'Please select at least one month' }}
-      </p>
-    </div>
+    
 
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة المفتوحة (Open Space Area)' : 'Open Space Area'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('openSpaceArea'))"
+        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceArea'))"
         [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
     </div>
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد مرات غسل السيارات شهرياً' : 'Car washes per month'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('carWashesPerMonth'))"
+        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('CarWashFreq'))"
         [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
     </div>
 
     <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد السيارات' : 'Number of cars'" [type]="'numeric'"
-        [isRequired]="true" [formControl]="$any(form.get('carsCount'))"
+        [isRequired]="true" [formControl]="$any(form.get('NumCars'))"
+        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
+    </div>
+
+    <div>
+      <app-text-input-modern-2 [label]="language === 'ar' ? 'وتيرة غسل المساحات المفتوحة شهرياً' : 'Open Space Wash Frequency'"
+        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceWashFreq'))"
+        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
+    </div>
+
+    <div>
+      <app-text-input-modern-2 [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
+        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('MeterSize'))"
         [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
     </div>
   </div>
