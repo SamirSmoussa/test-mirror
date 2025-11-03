@@ -23,7 +23,7 @@ import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dg
 import { DgaSlideServicesNationalDay95Component } from "../../../../_shared/dga-components/dga-slide-services-national-day-95/dga-slide-services-national-day-95.component";
 
 @Component({
-  selector: 'app-dga-home-water-banner',
+  selector: 'app-dga-home',
   // app-dga-home
   // National Day 95 changes - start
   // templateUrl: './dga-home-national-day-95.component.html',
