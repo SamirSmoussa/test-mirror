@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/dga-button.component';
 import { TextInputModernComponent2 } from '../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { ConsumptionCalculator } from '../services/consumption-calculate.service';
-import { CalculationResult, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
+import { CalculationResult, WaterInputModel, WaterPayloadFlat } from '../../../_shared/_models/consumption-calculate';
 
 @Component({
   selector: 'app-consumption-calculate-flat',
@@ -34,9 +34,14 @@ export class ConsumptionCalculateFlatComponent {
       return;
     }
 
-    const payload = this.form.value as WaterInputModel;
+    const payload = this.form.value as WaterPayloadFlat;
+    const obj:WaterPayloadFlat = {
+    NumPeople: Number(payload.NumPeople),
+    NumCars: Number(payload.NumCars),
+    CarWashFreq: Number(payload.CarWashFreq)
+  }
     this.submitting = true;
-    this.calcService.calculateConsumption(payload).subscribe({
+    this.calcService.calculateConsumption(obj).subscribe({
       next: (res) => {
         this.result = res;
         this.submitting = false;

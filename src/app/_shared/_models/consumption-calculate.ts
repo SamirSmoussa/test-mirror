@@ -32,11 +32,17 @@ export interface WaterInputModel {
   NumPeople: number;
   LandscapeArea: number;
   NumTrees: number;
-  PoolDimensionsM: number[];
-  PoolChangeMonths: string[];
+  PoolDimensionsM?: number[];
+  PoolChangeMonths?: string[];
   OpenSpaceArea: number;
   OpenSpaceWashFreq: number;
   NumCars: number;
   CarWashFreq: number;
   MeterSize: number;
+}
+
+export interface WaterPayloadFlat{
+    NumPeople: number,
+    NumCars: number,
+    CarWashFreq: number
 }

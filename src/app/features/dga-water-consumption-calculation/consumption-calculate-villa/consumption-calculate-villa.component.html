@@ -1,60 +1,245 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full">
   <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="w-full space-y-4">
+      <div>
+        <app-dropdown-input
+          [label]="language === 'ar' ? 'المنطقة (Area)' : 'Area'"
+          [isRequired]="false"
+          [(ngModel)]="selectedRegion"
+          [ngModelOptions]="{ standalone: true }"
+          [options]="saRegionsOptions"
+        >
+        </app-dropdown-input>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar' ? 'عدد المقيمين في الفيلا' : 'Number of residents'
+          "
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumPeople'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'عدد الأشجار (Number of Trees)'
+              : 'Number of Trees'
+          "
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumTrees'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <label
+          class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3 flex items-center"
+        >
+          {{
+            language === "ar"
+              ? "يرجى اختيار مجال اهتماماتك"
+              : "Please select your areas of interest"
+          }}
+          <span class="text-[#b52218] ms-1">*</span>
+        </label>
+        <div class="flex w-72 flex-wrap space-x-2 gap-3">
+          <ng-container *ngFor="let column of monthsColumns">
+            <div class="space-y-3">
+              <div *ngFor="let m of column" class="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  class="form-checkbox h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out"
+                  [checked]="interestSelection[m.key] || false"
+                  (change)="onToggleMonth(m.key, $any($event.target).checked)"
+                />
+                <span class="text-base text-[#161616]">{{
+                  language === "ar" ? m.ar : m.en
+                }}</span>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="language === 'ar' ? 'عدد السيارات' : 'Number of cars'"
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumCars'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+    </div>
+    <div class="w-full space-y-[1.26rem]">
+      <div>
+        <app-dropdown-input
+          [label]="language === 'ar' ? 'المدينة (City)' : 'City'"
+          [isRequired]="false"
+          [(ngModel)]="selectedCity"
+          [ngModelOptions]="{ standalone: true }"
+          [options]="saCityOptionsFiltered"
+        >
+        </app-dropdown-input>
+      </div>
 
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد المقيمين في الفيلا' : 'Number of residents'"
-        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('NumPeople'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد الأشجار (Number of Trees)' : 'Number of Trees'"
-        [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('NumTrees'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'المساحة الخضراء (Green Landscape)'
+              : 'Green Landscape Area'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('LandscapeArea'))"
+          [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"
+        ></app-text-input-modern-2>
+      </div>
 
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة الخضراء (Green Landscape)' : 'Green Landscape Area'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('LandscapeArea'))"
-        [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
-    </div>
-    
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'المساحة المفتوحة (Open Space Area)'
+              : 'Open Space Area'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('OpenSpaceArea'))"
+          [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"
+        ></app-text-input-modern-2>
+      </div>
 
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة المفتوحة (Open Space Area)' : 'Open Space Area'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceArea'))"
-        [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
-    </div>
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد مرات غسل السيارات شهرياً' : 'Car washes per month'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('CarWashFreq'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'عدد مرات غسل السيارات شهرياً'
+              : 'Car washes per month'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('CarWashFreq'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
 
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد السيارات' : 'Number of cars'" [type]="'numeric'"
-        [isRequired]="true" [formControl]="$any(form.get('NumCars'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'وتيرة غسل المساحات المفتوحة شهرياً'
+              : 'Open Space Wash Frequency'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('OpenSpaceWashFreq'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
 
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'وتيرة غسل المساحات المفتوحة شهرياً' : 'Open Space Wash Frequency'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceWashFreq'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
-    </div>
-
-    <div>
-      <app-text-input-modern-2 [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
-        [isRequired]="true" [type]="'numeric'" [formControl]="$any(form.get('MeterSize'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
+      <div>
+        <app-text-input-modern-2
+          [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('MeterSize'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
     </div>
   </div>
-
   <div class="w-full flex flex-col md:flex-row gap-2 mt-6">
-    <app-dga-button [title]=" language==='ar' ? 'إعادة تعيين' : 'Reset' " (click)="form.reset()"
-      [color]="'bg-[var(--dga-black-btn-color)] hover:bg-[var(--dga-black-btn-color-hover)] text-white  w-full md:w-[110px] '"></app-dga-button>
-    <app-dga-button [type]="'submit'" [title]=" language === 'ar' ? 'احسب الفاتورة' : 'Calculate bill' "
+    <app-dga-button
+      [title]="language === 'ar' ? 'إعادة تعيين' : 'Reset'"
+      (click)="form.reset()"
+      [color]="
+        'bg-[var(--dga-black-btn-color)] hover:bg-[var(--dga-black-btn-color-hover)] text-white  w-full md:w-[110px] '
+      "
+    ></app-dga-button>
+    <app-dga-button
+      [type]="'submit'"
+      [title]="language === 'ar' ? 'احسب الفاتورة' : 'Calculate bill'"
       class="w-full md:w-auto"
-      [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white w-full '"
-      [disabled]="form.invalid"></app-dga-button>
+      [color]="
+        'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white w-full '
+      "
+      [disabled]="form.invalid"
+    ></app-dga-button>
+  </div>
+
+  <!-- VAT Breakdown Table -->
+  <div class="mt-6">
+    <div class="mx-auto w-full overflow-x-auto px-0 md:px-2">
+      <div
+        class="block h-auto overflow-auto no-scrollbar border border-[#D2D6DB] rounded-xl"
+      >
+        <table class="w-full text-nowrap overflow-hidden table-fixed">
+          <thead
+            class="sticky top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]"
+          >
+            <tr class="text-sm md:text-md font-bold">
+              <th class="text-start w-2/5 px-4 py-2">
+                {{ language === "ar" ? "البند" : "Item" }}
+              </th>
+              <th class="text-start w-1/5 px-4 py-2">
+                {{
+                  language === "ar"
+                    ? "قبل ضريبة القيمة المضافة (ر.س)"
+                    : "Before VAT (SAR)"
+                }}
+              </th>
+              <th class="text-start w-1/6 px-4 py-2">
+                {{ language === "ar" ? "نسبة الضريبة" : "Tax Rate" }}
+              </th>
+              <th class="text-start w-1/6 px-4 py-2">
+                {{
+                  language === "ar" ? "قيمة الضريبة (ر.س)" : "Tax Value (SAR)"
+                }}
+              </th>
+              <th class="text-start w-1/5 px-4 py-2">
+                {{
+                  language === "ar"
+                    ? "بعد ضريبة القيمة المضافة (ر.س)"
+                    : "After VAT (SAR)"
+                }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of billingRows" class="border-b border-[#EDEDED]">
+              <td class="px-4 py-2">
+                {{ language === "ar" ? r.labelAr : r.labelEn }}
+              </td>
+              <td class="px-4 py-2">{{ r.beforeVat | number : "1.2-2" }}</td>
+              <td class="px-4 py-2">{{ vatRate * 100 | number : "1.0-0" }}%</td>
+              <td class="px-4 py-2">
+                {{ r.beforeVat * vatRate | number : "1.2-2" }}
+              </td>
+              <td class="px-4 py-2">
+                {{ r.beforeVat * (1 + vatRate) | number : "1.2-2" }}
+              </td>
+            </tr>
+            <tr class="font-semibold">
+              <td class="px-4 py-2">
+                {{
+                  language === "ar"
+                    ? "إجمالي تكلفة استهلاك المياه"
+                    : "Total Water Consumption Cost"
+                }}
+              </td>
+              <td class="px-4 py-2">{{ totalBeforeVat | number : "1.2-2" }}</td>
+              <td class="px-4 py-2">{{ vatRate * 100 | number : "1.0-0" }}%</td>
+              <td class="px-4 py-2">{{ totalTax | number : "1.2-2" }}</td>
+              <td class="px-4 py-2">{{ totalAfterVat | number : "1.2-2" }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </form>
