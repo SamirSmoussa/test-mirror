@@ -24,9 +24,11 @@ import { DgaSlideServicesNationalDay95Component } from "../../../../_shared/dga-
 
 @Component({
   selector: 'app-dga-home',
+  // app-dga-home
   // National Day 95 changes - start
   // templateUrl: './dga-home-national-day-95.component.html',
-  templateUrl: './dga-home.component.html',
+  templateUrl: './dga-home-water-banner.component.html',
+  // ./dga-home.component.html
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
