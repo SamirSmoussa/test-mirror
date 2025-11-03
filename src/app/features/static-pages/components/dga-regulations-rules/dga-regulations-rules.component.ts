@@ -203,17 +203,17 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
-      TitleAr:
-        'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
-      TitleEn:
-        'Executive Regulations of the Water Law for Regulating Service Provision Activities',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
-    },
+    //   id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
+    //   TitleAr:
+    //     'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
+    //   TitleEn:
+    //     'Executive Regulations of the Water Law for Regulating Service Provision Activities',
+    //   categoryAr: 'الأنظمة واللوائح',
+    //   categoryEn: 'Regulations and rules',
+    // },
 
     {
       external: false,
