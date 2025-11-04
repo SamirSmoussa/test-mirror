@@ -229,6 +229,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
       commercialRegisterFile: [null],
       ownershipDocument: [null, Validators.required],
       fillingStationDesign: [null, Validators.required],
+      feasibilityStudy: [null, Validators.required],
+      localContentCertificate: [null],
       // municipalLicense: [null, Validators.required],
       // transitLicense: [null, Validators.required],
       municipalLicense: [null],
@@ -698,6 +700,8 @@ export interface CreateNonPotableWaterLicenseRequest {
   transitLicense?: File; // رخصة المرور
   waterSourceLicense?: File; // رخصة المصدر المائي
   fillingStationDesign?: File; // مخطط (تصميم) لمحطة التعبئة من مكتب هندسي معتمد من البلدية
+  feasibilityStudy?: File; //  دراسة الجدوى
+  localContentCertificate?: File; // شهادة المحتوى المحلي
   
   // Json
   plantsJson?: string;
