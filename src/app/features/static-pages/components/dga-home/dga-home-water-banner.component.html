@@ -3,31 +3,6 @@
   <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
-    <div
-      class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10">
-      <div class="h-full w-full relative">
-        <div [ngClass]="{
-            'opacity-0': !showContent,
-            'animate-fade-fast': showContent
-          }" class="absolute bottom-40 end-0 text-white flex flex-col gap-5 justify-center items-center"></div>
-
-        <div [ngClass]="{
-            'opacity-0': !showContent,
-            'animate-fade-fast': showContent
-          }" class="absolute text-left bottom-32 start-0 flex flex-col gap-0 items-start">
-          <h1 class="text-shadow ltr:mt-2 rtl:mt-4 dga-text-xl-mobile lg:dga-text-xl-title mb-2 text-white">
-            {{
-            en == "en" ? "Saudi Water Authority" : "الهيئة السعودية للمياه"
-            }}
-          </h1>
-          <p class="text-shadow font-normal ltr:mt-auto rtl:mt-2 text-3xl text-white">
-            {{
-            en == "en" ? "Sustainability and Innovation" : "استدامة وابتكار"
-            }}
-          </p>
-        </div>
-      </div>
-    </div>
 
     <ng-container *ngIf="isBrowser">
       <div class="absolute top-0 left-0 w-full h-full">
