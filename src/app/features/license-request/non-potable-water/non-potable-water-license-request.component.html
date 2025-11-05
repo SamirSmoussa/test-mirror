@@ -295,6 +295,20 @@
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
           [isRequired]="true">
         </app-file-dropzone>
+
+         <!-- FeasibilityStudy -->
+        <app-file-dropzone [control]="$any(form.get('feasibilityStudy'))"
+          [label]="en == 'en' ? 'Feasibility study' : 'دراسة الجدوى'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="true">
+        </app-file-dropzone>
+
+         <!-- Local Content Certificate License -->
+        <app-file-dropzone [control]="$any(form.get('localContentCertificate'))"
+          [label]="en == 'en' ? 'Local Content Certificate (If any)' : 'شهادة المحتوى المحلي (إن وُجد)'"
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
+          [isRequired]="false">
+        </app-file-dropzone>
       </div>
 
       <div class="flex justify-start flex-col gap-5 lg:col-span-2 mt-8">
