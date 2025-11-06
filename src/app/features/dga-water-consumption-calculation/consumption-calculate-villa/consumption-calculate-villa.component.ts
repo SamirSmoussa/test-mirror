@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, ValidatorFn, AbstractControl } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, ValidatorFn, AbstractControl, FormArray } from '@angular/forms';
 import { DropdownInputComponent } from '../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { TextInputModernComponent2 } from '../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
 import { CheckboxInputComponent } from '../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/dga-button.component';
 import { ConsumptionCalculator } from '../services/consumption-calculate.service';
-import { CalculationResult, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
+import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
 
 @Component({
   selector: 'app-consumption-calculate-villa',
@@ -19,6 +19,27 @@ import { CalculationResult, WaterInputModel } from '../../../_shared/_models/con
 export class ConsumptionCalculateVillaComponent {
   en = $localize`:@@en:en`;
   language: string = $localize`:@@en:en`;
+  tableData: Array<{
+    Month: string;
+    Residence: number;
+    CarWashing: number;
+    Total: number;
+    Days: number;
+    FixedCharges: number;
+    VariableWaterCharges: number;
+    WastewaterCharges: number;
+    TotalAfterVat: number;
+  }> = [];
+  summary = {
+    avgBill: 0,
+    totalConsumption: 0,
+    avgConsumption: 0,
+    totalFixedCharges: 0,
+    totalVariableCharges: 0,
+    totalWastewaterCharges: 0,
+    summerIncreasePercent: 0,
+    winterDecreasePercent: 0,
+  };
 
   form: FormGroup;
   submitting = false;
@@ -126,10 +147,16 @@ export class ConsumptionCalculateVillaComponent {
   selectedInterestMonths: string[] = [];
 
   onToggleMonth(key: string, checked: boolean) {
+    const ctrl = this.form.get('PoolChangeMonths');
+    const current: string[] = Array.isArray(ctrl?.value) ? [...(ctrl!.value as string[])] : [];
+    if (checked && !current.includes(key)) current.push(key);
+    if (!checked && current.includes(key)) current.splice(current.indexOf(key), 1);
+    ctrl?.setValue(current);
+    ctrl?.markAsDirty();
+    ctrl?.markAsTouched();
+    // Keep local helpers in sync if referenced elsewhere
     this.interestSelection[key] = checked;
-    this.selectedInterestMonths = Object.entries(this.interestSelection)
-      .filter(([_, v]) => !!v)
-      .map(([k]) => k);
+    this.selectedInterestMonths = current;
   }
 
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
@@ -137,8 +164,12 @@ export class ConsumptionCalculateVillaComponent {
       NumPeople: [null, [Validators.required, Validators.min(1)]],
       LandscapeArea: [null, [Validators.required, Validators.min(0)]],
       NumTrees: [null, [Validators.required, Validators.min(0)]],
-      PoolDimensionsM: this.fb.array([]),
-      PoolChangeMonths: [[]],
+      PoolDimensionsM: this.fb.array([
+        this.fb.control(null, [Validators.required, Validators.min(0)]),
+        this.fb.control(null, [Validators.required, Validators.min(0)]),
+        this.fb.control(null, [Validators.required, Validators.min(0)]),
+      ]),
+      PoolChangeMonths: [],
       OpenSpaceArea: [null, [Validators.required, Validators.min(0)]],
       OpenSpaceWashFreq: [null, [Validators.required, Validators.min(0)]],
       NumCars: [null, [Validators.required, Validators.min(0)]],
@@ -158,6 +189,10 @@ export class ConsumptionCalculateVillaComponent {
     ];
   }
 
+  get poolDimensions(): FormArray {
+    return this.form.get('PoolDimensionsM') as FormArray;
+  }
+
   private atLeastOneSelectedValidator(): ValidatorFn {
     return (control: AbstractControl) => {
       const group = control as FormGroup;
@@ -172,28 +207,47 @@ export class ConsumptionCalculateVillaComponent {
       return;
     }
 
-    const monthsGroup = this.form.get('months') as FormGroup;
-    const selectedMonths: string[] = Object.entries(monthsGroup?.value || {})
-      .filter(([_, v]) => !!v)
-      .map(([k]) => k);
+    const selectedMonths: string[] = Array.isArray(this.form.get('PoolChangeMonths')?.value)
+      ? (this.form.get('PoolChangeMonths')!.value as string[])
+      : [];
 
-    const payload: WaterInputModel = {
-      NumPeople: this.form.get('NumPeople')!.value,
-      LandscapeArea: this.form.get('LandscapeArea')!.value,
-      NumTrees: this.form.get('NumTrees')!.value,
-      PoolDimensionsM: this.form.get('PoolDimensionsM')!.value || [],
-      PoolChangeMonths: selectedMonths,
-      OpenSpaceArea: this.form.get('OpenSpaceArea')!.value,
-      OpenSpaceWashFreq: this.form.get('OpenSpaceWashFreq')!.value,
-      NumCars: this.form.get('NumCars')!.value,
-      CarWashFreq: this.form.get('CarWashFreq')!.value,
-      MeterSize: this.form.get('MeterSize')!.value,
+    // Build payload dynamically; omit any empty or undefined values
+    const payload: Partial<WaterInputModel> = {};
+    const addNum = (key: keyof WaterInputModel, controlName: string) => {
+      const raw = this.form.get(controlName)?.value;
+      const isEmptyString = typeof raw === 'string' && raw.trim() === '';
+      if (raw === null || raw === undefined || isEmptyString) return;
+      const num = Number(raw);
+      if (!Number.isNaN(num)) (payload as Record<string, unknown>)[key as string] = num;
     };
 
+    addNum('NumPeople', 'NumPeople');
+    addNum('LandscapeArea', 'LandscapeArea');
+    addNum('NumTrees', 'NumTrees');
+    addNum('OpenSpaceArea', 'OpenSpaceArea');
+    addNum('OpenSpaceWashFreq', 'OpenSpaceWashFreq');
+    addNum('NumCars', 'NumCars');
+    addNum('CarWashFreq', 'CarWashFreq');
+    addNum('MeterSize', 'MeterSize');
+
+    const poolDimsRaw = this.form.get('PoolDimensionsM')?.value;
+    const poolDimsClean = Array.isArray(poolDimsRaw)
+      ? (poolDimsRaw as unknown[])
+          .map((v) => Number(v))
+          .filter((v) => !Number.isNaN(v))
+      : [];
+    if (poolDimsClean.length > 0) {
+      payload.PoolDimensionsM = poolDimsClean;
+    }
+    if (selectedMonths.length > 0) {
+      payload.PoolChangeMonths = selectedMonths;
+    }
+
     this.submitting = true;
-    this.calcService.calculateConsumption(payload).subscribe({
+    this.calcService.calculateConsumption(payload as WaterInputModel).subscribe({
       next: (res) => {
         this.result = res;
+        this.populateTableAndSummary();
         this.submitting = false;
       },
       error: () => {
@@ -201,4 +255,128 @@ export class ConsumptionCalculateVillaComponent {
       },
     });
   }
+
+  private populateTableAndSummary() {
+      if (!this.result) {
+        this.tableData = [];
+        return;
+      }
+  
+      const monthsEn = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ];
+      const monthsAr = [
+        'يناير',
+        'فبراير',
+        'مارس',
+        'أبريل',
+        'مايو',
+        'يونيو',
+        'يوليو',
+        'أغسطس',
+        'سبتمبر',
+        'أكتوبر',
+        'نوفمبر',
+        'ديسمبر',
+      ];
+  
+      const getMonthLabel = (i: number) =>
+        this.language === 'ar' ? monthsAr[i] : monthsEn[i];
+  
+      // Build strongly-typed rows from the API response, supporting arrays and name keys.
+      const rAny = this.result as unknown as Record<string, unknown>;
+      const monthlyRaw: unknown = (rAny['Monthly'] ?? rAny['monthly']) ?? {};
+      const billingRaw: unknown = (rAny['MonthlyBilling'] ?? rAny['monthlyBilling']) ?? {};
+  
+      type Entry = { idx: number; monthlyItem: MonthlyBreakdown; billingItem?: MonthlyBilling };
+      const entries: Entry[] = [];
+  
+      const isRecord = (val: unknown): val is Record<string, unknown> => !!val && typeof val === 'object' && !Array.isArray(val);
+  
+      if (Array.isArray(monthlyRaw)) {
+        const mArr = monthlyRaw as MonthlyBreakdown[];
+        for (let idx = 0; idx < mArr.length; idx++) {
+          const monthlyItem = mArr[idx];
+          if (!monthlyItem) continue;
+          let billingItem: MonthlyBilling | undefined;
+          if (Array.isArray(billingRaw)) {
+            billingItem = (billingRaw as MonthlyBilling[])[idx];
+          } else if (isRecord(billingRaw)) {
+            const bRec = billingRaw as Record<string, MonthlyBilling>;
+            billingItem = bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
+          }
+          entries.push({ idx, monthlyItem, billingItem });
+        }
+      } else if (isRecord(monthlyRaw)) {
+        const mRec = monthlyRaw as Record<string, MonthlyBreakdown>;
+        const monthIndexByName = new Map<string, number>();
+        monthsEn.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
+        monthsAr.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
+  
+        for (const key of Object.keys(mRec)) {
+          const monthlyItem = mRec[key];
+          if (!monthlyItem) continue;
+          let idx = Number.parseInt(key, 10);
+          if (Number.isNaN(idx)) {
+            const mapped = monthIndexByName.get(key.toLowerCase());
+            if (typeof mapped !== 'number') continue;
+            idx = mapped;
+          }
+          let billingItem: MonthlyBilling | undefined;
+          if (Array.isArray(billingRaw)) {
+            billingItem = (billingRaw as MonthlyBilling[])[idx];
+          } else if (isRecord(billingRaw)) {
+            const bRec = billingRaw as Record<string, MonthlyBilling>;
+            billingItem = bRec[key] ?? bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
+          }
+          entries.push({ idx, monthlyItem, billingItem });
+        }
+      }
+  
+      // Detect one-based indexing
+      const idxs = entries.map((e) => e.idx);
+      const isOneBased = idxs.includes(1) && !idxs.includes(0);
+  
+      const rows = entries.map((e) => {
+        const monthIndex = Math.max(0, Math.min(11, isOneBased ? e.idx - 1 : e.idx));
+        return {
+          Month: getMonthLabel(monthIndex),
+          Residence: e.monthlyItem.residence ?? 0,
+          CarWashing: e.monthlyItem.carWashing ?? 0,
+          Total: e.monthlyItem.total ?? 0,
+          Days: e.monthlyItem.days ?? 0,
+          FixedCharges: e.billingItem?.fixedCharges ?? 0,
+          VariableWaterCharges: e.billingItem?.variableWaterCharges ?? 0,
+          WastewaterCharges: e.billingItem?.wastewaterCharges ?? 0,
+          TotalAfterVat: e.billingItem?.totalAfterVat ?? 0,
+          TotalBeforeVat: e.billingItem?.totalBeforeVat ?? 0,
+        };
+      });
+  
+      this.tableData = rows;
+      
+      const sAny = this.result as unknown as Record<string, unknown>;
+      const toNum = (v: unknown) => (typeof v === 'number' ? v : Number(v) || 0);
+      this.summary = {
+        avgBill: toNum(sAny['AvgBill'] ?? sAny['avgBill']),
+        totalConsumption: toNum(sAny['TotalConsumption'] ?? sAny['totalConsumption']),
+        avgConsumption: toNum(sAny['AvgConsumption'] ?? sAny['avgConsumption']),
+        totalFixedCharges: toNum(sAny['TotalFixedCharges'] ?? sAny['totalFixedCharges']),
+        totalVariableCharges: toNum(sAny['TotalVariableCharges'] ?? sAny['totalVariableCharges']),
+        totalWastewaterCharges: toNum(sAny['TotalWastewaterCharges'] ?? sAny['totalWastewaterCharges']),
+        summerIncreasePercent: toNum(sAny['SummerIncreasePercent'] ?? sAny['summerIncreasePercent']),
+        winterDecreasePercent: toNum(sAny['WinterDecreasePercent'] ?? sAny['winterDecreasePercent']),
+      };
+    }
 }

@@ -10,22 +10,22 @@ export interface CalculationResult {
 }
 
 export interface MonthlyBreakdown {
-  Residence: number;
-  GreenLandscape: number;
-  SwimmingPool: number;
-  OpenSpace: number;
-  CarWashing: number;
-  Total: number;
-  Days: number;
+  residence: number;
+  greenLandscape: number;
+  swimmingPool: number;
+  openSpace: number;
+  carWashing: number;
+  total: number;
+  days: number;
 }
 
 export interface MonthlyBilling {
-  FixedCharges: number;
-  VariableWaterCharges: number;
-  WastewaterCharges: number;
-  TotalBeforeVat: number;
-  TotalAfterVat: number;
-  Consumption: number;
+  fixedCharges: number;
+  variableWaterCharges: number;
+  wastewaterCharges: number;
+  totalBeforeVat: number;
+  totalAfterVat: number;
+  consumption: number;
 }
 
 export interface WaterInputModel {

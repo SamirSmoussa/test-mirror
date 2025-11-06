@@ -56,3 +56,64 @@
             [disabled]="form.invalid"></app-dga-button>
     </div>
 </form>
+
+
+ <div *ngIf="result" class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg overflow-x-auto">
+    <table class="min-w-full text-sm text-left text-black">
+  <thead class="bg-gray-100 text-black text-xs">
+        <tr>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الشهر' : 'Month' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'السكن (م³)' : 'Residence (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'غسيل السيارات (م³)' : 'Car Wash (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي (م³)' : 'Total (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الأيام' : 'Days' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'ثابت (ر.س)' : 'Fixed (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'متغير (ر.س)' : 'Variable (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الصرف الصحي (ر.س)' : 'Wastewater (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي بعد الضريبة' : 'Total After VAT' }}</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <tr
+          *ngFor="let row of tableData"
+          class="hover:bg-gray-100 transition"
+        >
+          <td class="px-4 py-3 font-medium text-base">{{ row.Month }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Residence | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.CarWashing | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Total | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Days }}</td>
+          <td class="px-4 py-3 text-base">{{ row.FixedCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.VariableWaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.WastewaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base font-semibold text-black">
+            {{ row.TotalAfterVat | number: '1.2-2' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary -->
+<div *ngIf="result">
+  <div
+    class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
+  >
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الفاتورة' : 'Average Bill' }}</p>
+      <p class="font-bold text-black">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الاستهلاك' : 'Average Consumption' }}</p>
+      <p class="font-bold text-black">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'زيادة الصيف' : 'Summer Increase' }}</p>
+      <p class="font-bold text-black">{{ summary.summerIncreasePercent | number:'1.0-0' }}%</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'انخفاض الشتاء' : 'Winter Decrease' }}</p>
+      <p class="font-bold text-black">{{ summary.winterDecreasePercent | number:'1.0-0' }}%</p>
+    </div>
+  </div>
+</div>

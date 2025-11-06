@@ -41,8 +41,8 @@
         >
           {{
             language === "ar"
-              ? "يرجى اختيار مجال اهتماماتك"
-              : "Please select your areas of interest"
+              ? "عدد مرات تغير حمام السباحة"
+              : "Pool Change Frequency"
           }}
           <span class="text-[#b52218] ms-1">*</span>
         </label>
@@ -53,7 +53,7 @@
                 <input
                   type="checkbox"
                   class="form-checkbox h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out"
-                  [checked]="interestSelection[m.key] || false"
+                  [checked]="($any(form.get('PoolChangeMonths')?.value) || []).includes(m.key)"
                   (change)="onToggleMonth(m.key, $any($event.target).checked)"
                 />
                 <span class="text-base text-[#161616]">{{
@@ -118,21 +118,7 @@
         <app-text-input-modern-2
           [label]="
             language === 'ar'
-              ? 'عدد مرات غسل السيارات شهرياً'
-              : 'Car washes per month'
-          "
-          [isRequired]="true"
-          [type]="'numeric'"
-          [formControl]="$any(form.get('CarWashFreq'))"
-          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
-        ></app-text-input-modern-2>
-      </div>
-
-      <div>
-        <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'وتيرة غسل المساحات المفتوحة شهرياً'
+              ? 'وتيرة الغسيل في المساحة المفتوحة'
               : 'Open Space Wash Frequency'
           "
           [isRequired]="true"
@@ -143,11 +129,57 @@
       </div>
 
       <div>
+        <div class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3">
+          {{
+            language === 'ar'
+              ? 'ابعاد حمام السباحة (X × Y × Z)'
+              : 'Pool Dimensions X × Y × Z (m³)'
+          }}
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'X (م)' : 'X (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(0))"
+            [placeholder]="language === 'ar' ? 'X' : 'X'"
+          ></app-text-input-modern-2>
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'Y (م)' : 'Y (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(1))"
+            [placeholder]="language === 'ar' ? 'Y' : 'Y'"
+          ></app-text-input-modern-2>
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'Z (م)' : 'Z (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(2))"
+            [placeholder]="language === 'ar' ? 'Z' : 'Z'"
+          ></app-text-input-modern-2>
+        </div>
+      </div>
+
+      <div>
         <app-text-input-modern-2
           [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
           [isRequired]="true"
           [type]="'numeric'"
           [formControl]="$any(form.get('MeterSize'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'عدد مرات غسل السيارات شهرياً'
+              : 'Car washes per month'
+          "
+          [isRequired]="false"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('CarWashFreq'))"
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
         ></app-text-input-modern-2>
       </div>
@@ -171,75 +203,65 @@
       [disabled]="form.invalid"
     ></app-dga-button>
   </div>
+</form>
 
-  <!-- VAT Breakdown Table -->
-  <div class="mt-6">
-    <div class="mx-auto w-full overflow-x-auto px-0 md:px-2">
-      <div
-        class="block h-auto overflow-auto no-scrollbar border border-[#D2D6DB] rounded-xl"
-      >
-        <table class="w-full text-nowrap overflow-hidden table-fixed">
-          <thead
-            class="sticky top-0 z-10 bg-[#F3F4F6] border-b border-[#D2D6DB]"
-          >
-            <tr class="text-sm md:text-md font-bold">
-              <th class="text-start w-2/5 px-4 py-2">
-                {{ language === "ar" ? "البند" : "Item" }}
-              </th>
-              <th class="text-start w-1/5 px-4 py-2">
-                {{
-                  language === "ar"
-                    ? "قبل ضريبة القيمة المضافة (ر.س)"
-                    : "Before VAT (SAR)"
-                }}
-              </th>
-              <th class="text-start w-1/6 px-4 py-2">
-                {{ language === "ar" ? "نسبة الضريبة" : "Tax Rate" }}
-              </th>
-              <th class="text-start w-1/6 px-4 py-2">
-                {{
-                  language === "ar" ? "قيمة الضريبة (ر.س)" : "Tax Value (SAR)"
-                }}
-              </th>
-              <th class="text-start w-1/5 px-4 py-2">
-                {{
-                  language === "ar"
-                    ? "بعد ضريبة القيمة المضافة (ر.س)"
-                    : "After VAT (SAR)"
-                }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let r of billingRows" class="border-b border-[#EDEDED]">
-              <td class="px-4 py-2">
-                {{ language === "ar" ? r.labelAr : r.labelEn }}
-              </td>
-              <td class="px-4 py-2">{{ r.beforeVat | number : "1.2-2" }}</td>
-              <td class="px-4 py-2">{{ vatRate * 100 | number : "1.0-0" }}%</td>
-              <td class="px-4 py-2">
-                {{ r.beforeVat * vatRate | number : "1.2-2" }}
-              </td>
-              <td class="px-4 py-2">
-                {{ r.beforeVat * (1 + vatRate) | number : "1.2-2" }}
-              </td>
-            </tr>
-            <tr class="font-semibold">
-              <td class="px-4 py-2">
-                {{
-                  language === "ar"
-                    ? "إجمالي تكلفة استهلاك المياه"
-                    : "Total Water Consumption Cost"
-                }}
-              </td>
-              <td class="px-4 py-2">{{ totalBeforeVat | number : "1.2-2" }}</td>
-              <td class="px-4 py-2">{{ vatRate * 100 | number : "1.0-0" }}%</td>
-              <td class="px-4 py-2">{{ totalTax | number : "1.2-2" }}</td>
-              <td class="px-4 py-2">{{ totalAfterVat | number : "1.2-2" }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+
+ <div *ngIf="result" class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg overflow-x-auto">
+    <table class="min-w-full text-sm text-left text-black">
+  <thead class="bg-gray-100 text-black text-xs">
+        <tr>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الشهر' : 'Month' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'السكن (م³)' : 'Residence (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'غسيل السيارات (م³)' : 'Car Wash (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي (م³)' : 'Total (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الأيام' : 'Days' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'ثابت (ر.س)' : 'Fixed (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'متغير (ر.س)' : 'Variable (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الصرف الصحي (ر.س)' : 'Wastewater (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي بعد الضريبة' : 'Total After VAT' }}</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <tr
+          *ngFor="let row of tableData"
+          class="hover:bg-gray-100 transition"
+        >
+          <td class="px-4 py-3 font-medium text-base">{{ row.Month }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Residence | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.CarWashing | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Total | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Days }}</td>
+          <td class="px-4 py-3 text-base">{{ row.FixedCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.VariableWaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.WastewaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base font-semibold text-black">
+            {{ row.TotalAfterVat | number: '1.2-2' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary -->
+<div *ngIf="result">
+  <div
+    class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
+  >
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الفاتورة' : 'Average Bill' }}</p>
+      <p class="font-bold text-black">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الاستهلاك' : 'Average Consumption' }}</p>
+      <p class="font-bold text-black">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'زيادة الصيف' : 'Summer Increase' }}</p>
+      <p class="font-bold text-black">{{ summary.summerIncreasePercent | number:'1.0-0' }}%</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'انخفاض الشتاء' : 'Winter Decrease' }}</p>
+      <p class="font-bold text-black">{{ summary.winterDecreasePercent | number:'1.0-0' }}%</p>
     </div>
   </div>
-</form>
+</div>
