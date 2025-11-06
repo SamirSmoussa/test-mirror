@@ -349,22 +349,22 @@ const run = async () => {
     
     }
   });
-
-  server.post('/api/GetDocumentStatus', async (req, res) => {
+  //New implementation of GetDocumentStatus
+  server.get('/api/GetDocumentStatus', async (req, res) => {
     const thirdPartyUrl = environment.tarasulUrl;
     try {
       const response = await axios({
         method: 'get',
         url: thirdPartyUrl,
-        data: req.body,
+        params: req.query,
         headers: {
           Authorization: environment.tarasulKey,
           'Content-Type': 'application/json',
         },
-        transformRequest: [(data, headers) => {
-          headers['Content-Length'] = JSON.stringify(data).length;
-          return JSON.stringify(data);
-        }],
+        // transformRequest: [(data, headers) => {
+        //   headers['Content-Length'] = JSON.stringify(data).length;
+        //   return JSON.stringify(data);
+        // }],
       });
       res.status(200).send(response.data);
     } catch (error) {
@@ -379,6 +379,36 @@ const run = async () => {
       }
     }
   });
+  //Commented Out OLD implementation of GetDocumentStatus
+  // server.post('/api/GetDocumentStatus', async (req, res) => {
+  //   const thirdPartyUrl = environment.tarasulUrl;
+  //   try {
+  //     const response = await axios({
+  //       method: 'get',
+  //       url: thirdPartyUrl,
+  //       data: req.body,
+  //       headers: {
+  //         Authorization: environment.tarasulKey,
+  //         'Content-Type': 'application/json',
+  //       },
+  //       transformRequest: [(data, headers) => {
+  //         headers['Content-Length'] = JSON.stringify(data).length;
+  //         return JSON.stringify(data);
+  //       }],
+  //     });
+  //     res.status(200).send(response.data);
+  //   } catch (error) {
+  //     if (error.response) {
+  //       res.status(error.response.status).send({
+  //         error: error.response.data || 'Error from third-party API',
+  //       });
+  //     } else if (error.request) {
+  //       res.status(500).send({ error: 'No response from third-party API', details: error.message });
+  //     } else {
+  //       res.status(500).send({ error: 'An unexpected error occurred', details: error.message });
+  //     }
+  //   }
+  // });
 
   server.get("/api/get-reports", async (req, res) => { 
 
