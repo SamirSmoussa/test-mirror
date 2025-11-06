@@ -110,7 +110,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Water Meter Inspection Guide',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Water_Meter_Inspection_Guide.pdf',
+      id: this.cdn + 'Reports/Water_Meter_Inspection_Guide_2025.pdf',
     },
 
     {
