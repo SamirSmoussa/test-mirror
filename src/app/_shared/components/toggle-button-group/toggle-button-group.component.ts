@@ -20,7 +20,6 @@ interface ToggleOption {
         }"
         (click)="onOptionClick(option.value)"
       >
-      Expand Down
     {{ option.label }}
       </button>
     </div>
