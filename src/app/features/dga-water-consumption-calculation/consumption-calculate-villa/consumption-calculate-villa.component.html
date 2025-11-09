@@ -1,0 +1,267 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full">
+  <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="w-full space-y-4">
+      <div>
+        <app-dropdown-input
+          [label]="language === 'ar' ? 'المنطقة (Area)' : 'Area'"
+          [isRequired]="false"
+          [(ngModel)]="selectedRegion"
+          [ngModelOptions]="{ standalone: true }"
+          [options]="saRegionsOptions"
+        >
+        </app-dropdown-input>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar' ? 'عدد المقيمين في الفيلا' : 'Number of residents'
+          "
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumPeople'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'عدد الأشجار (Number of Trees)'
+              : 'Number of Trees'
+          "
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumTrees'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <label
+          class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3 flex items-center"
+        >
+          {{
+            language === "ar"
+              ? "عدد مرات تغير حمام السباحة"
+              : "Pool Change Frequency"
+          }}
+          <span class="text-[#b52218] ms-1">*</span>
+        </label>
+        <div class="flex w-72 flex-wrap space-x-2 gap-3">
+          <ng-container *ngFor="let column of monthsColumns">
+            <div class="space-y-3">
+              <div *ngFor="let m of column" class="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  class="form-checkbox h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out"
+                  [checked]="($any(form.get('PoolChangeMonths')?.value) || []).includes(m.key)"
+                  (change)="onToggleMonth(m.key, $any($event.target).checked)"
+                />
+                <span class="text-base text-[#161616]">{{
+                  language === "ar" ? m.ar : m.en
+                }}</span>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="language === 'ar' ? 'عدد السيارات' : 'Number of cars'"
+          [type]="'numeric'"
+          [isRequired]="true"
+          [formControl]="$any(form.get('NumCars'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+    </div>
+    <div class="w-full space-y-[1.26rem]">
+      <div>
+        <app-dropdown-input
+          [label]="language === 'ar' ? 'المدينة (City)' : 'City'"
+          [isRequired]="false"
+          [(ngModel)]="selectedCity"
+          [ngModelOptions]="{ standalone: true }"
+          [options]="saCityOptionsFiltered"
+        >
+        </app-dropdown-input>
+      </div>
+
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'المساحة الخضراء (Green Landscape)'
+              : 'Green Landscape Area'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('LandscapeArea'))"
+          [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"
+        ></app-text-input-modern-2>
+      </div>
+
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'المساحة المفتوحة (Open Space Area)'
+              : 'Open Space Area'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('OpenSpaceArea'))"
+          [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"
+        ></app-text-input-modern-2>
+      </div>
+
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'وتيرة الغسيل في المساحة المفتوحة'
+              : 'Open Space Wash Frequency'
+          "
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('OpenSpaceWashFreq'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+
+      <div>
+        <div class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3">
+          {{
+            language === 'ar'
+              ? 'ابعاد حمام السباحة (X × Y × Z)'
+              : 'Pool Dimensions X × Y × Z (m³)'
+          }}
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'X (م)' : 'X (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(0))"
+            [placeholder]="language === 'ar' ? 'X' : 'X'"
+          ></app-text-input-modern-2>
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'Y (م)' : 'Y (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(1))"
+            [placeholder]="language === 'ar' ? 'Y' : 'Y'"
+          ></app-text-input-modern-2>
+          <app-text-input-modern-2
+            [label]="language === 'ar' ? 'Z (م)' : 'Z (m)'"
+            [isRequired]="true"
+            [type]="'numeric'"
+            [formControl]="$any(poolDimensions.at(2))"
+            [placeholder]="language === 'ar' ? 'Z' : 'Z'"
+          ></app-text-input-modern-2>
+        </div>
+      </div>
+
+      <div>
+        <app-text-input-modern-2
+          [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
+          [isRequired]="true"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('MeterSize'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+      <div>
+        <app-text-input-modern-2
+          [label]="
+            language === 'ar'
+              ? 'عدد مرات غسل السيارات شهرياً'
+              : 'Car washes per month'
+          "
+          [isRequired]="false"
+          [type]="'numeric'"
+          [formControl]="$any(form.get('CarWashFreq'))"
+          [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
+        ></app-text-input-modern-2>
+      </div>
+    </div>
+  </div>
+  <div class="w-full flex flex-col md:flex-row gap-2 mt-6">
+    <app-dga-button
+      [title]="language === 'ar' ? 'إعادة تعيين' : 'Reset'"
+      (click)="form.reset()"
+      [color]="
+        'bg-[var(--dga-black-btn-color)] hover:bg-[var(--dga-black-btn-color-hover)] text-white  w-full md:w-[110px] '
+      "
+    ></app-dga-button>
+    <app-dga-button
+      [type]="'submit'"
+      [title]="language === 'ar' ? 'احسب الفاتورة' : 'Calculate bill'"
+      class="w-full md:w-auto"
+      [color]="
+        'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white w-full '
+      "
+      [disabled]="form.invalid"
+    ></app-dga-button>
+  </div>
+</form>
+
+
+ <div *ngIf="result" class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg overflow-x-auto">
+    <table class="min-w-full text-sm text-left text-black">
+  <thead class="bg-gray-100 text-black text-xs">
+        <tr>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الشهر' : 'Month' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'السكن (م³)' : 'Residence (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'غسيل السيارات (م³)' : 'Car Wash (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي (م³)' : 'Total (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الأيام' : 'Days' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'ثابت (ر.س)' : 'Fixed (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'متغير (ر.س)' : 'Variable (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الصرف الصحي (ر.س)' : 'Wastewater (SAR)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي بعد الضريبة' : 'Total After VAT' }}</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <tr
+          *ngFor="let row of tableData"
+          class="hover:bg-gray-100 transition"
+        >
+          <td class="px-4 py-3 font-medium text-base">{{ row.Month }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Residence | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.CarWashing | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Total | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Days }}</td>
+          <td class="px-4 py-3 text-base">{{ row.FixedCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.VariableWaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base">{{ row.WastewaterCharges | number: '1.2-2' }}</td>
+          <td class="px-4 py-3 text-base font-semibold text-black">
+            {{ row.TotalAfterVat | number: '1.2-2' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary -->
+<div *ngIf="result">
+  <div
+    class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
+  >
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الفاتورة' : 'Average Bill' }}</p>
+      <p class="font-bold text-black">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'متوسط الاستهلاك' : 'Average Consumption' }}</p>
+      <p class="font-bold text-black">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'زيادة الصيف' : 'Summer Increase' }}</p>
+      <p class="font-bold text-black">{{ summary.summerIncreasePercent | number:'1.0-0' }}%</p>
+    </div>
+    <div>
+      <p class="text-gray-600">{{ language === 'ar' ? 'انخفاض الشتاء' : 'Winter Decrease' }}</p>
+      <p class="font-bold text-black">{{ summary.winterDecreasePercent | number:'1.0-0' }}%</p>
+    </div>
+  </div>
+</div>
