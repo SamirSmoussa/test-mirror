@@ -4,15 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, ValidatorFn, AbstractControl, FormArray } from '@angular/forms';
 import { DropdownInputComponent } from '../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { TextInputModernComponent2 } from '../../../_shared/_forms/text-input-modern2/text-input-modern.component2';
-import { CheckboxInputComponent } from '../../../_shared/_forms/checkbox-input/checkbox-input.component';
 import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/dga-button.component';
 import { ConsumptionCalculator } from '../services/consumption-calculate.service';
 import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
+import { CheckboxInputConsumptionComponent } from '../../../_shared/_forms/checkbox-input-consumption/checkbox-input-consumption.component';
 
 @Component({
   selector: 'app-consumption-calculate-villa',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputComponent, DgaButtonComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent],
   templateUrl: './consumption-calculate-villa.component.html',
   styleUrl: './consumption-calculate-villa.component.scss'
 })
