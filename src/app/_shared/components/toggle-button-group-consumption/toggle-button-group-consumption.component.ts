@@ -20,7 +20,6 @@ interface ToggleOption {
         }"
         (click)="onOptionClick(option.value)"
       >
-      Expand Down
     {{ option.label }}
       </button>
     </div>
@@ -29,7 +28,7 @@ interface ToggleOption {
   standalone: true,
   imports: [CommonModule]
 })
-export class ToggleButtonGroupComponent {
+export class ToggleButtonGroupConsumptionComponent {
   @Input() options: ToggleOption[] = [];
   @Input() selectedValue: string = '';
   @Output() selectedValueChange = new EventEmitter<string>();
