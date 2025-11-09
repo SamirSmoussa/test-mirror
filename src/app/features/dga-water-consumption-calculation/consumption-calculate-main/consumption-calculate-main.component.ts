@@ -4,14 +4,15 @@ import { trigger, transition, style, animate } from '@angular/animations';
 import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
 import { ILocalizedItem } from '../../../_shared/_models/ILocalizedItem.interface';
 import { FormGroup } from '@angular/forms';
-import { ToggleButtonGroupComponent } from '../../../_shared/components/toggle-button-group/toggle-button-group.component';
 import { ConsumptionCalculateFlatComponent } from '../consumption-calculate-flat/consumption-calculate-flat.component';
 import { ConsumptionCalculateVillaComponent } from '../consumption-calculate-villa/consumption-calculate-villa.component';
+import { ToggleButtonGroupConsumptionComponent } from '../../../_shared/components/toggle-button-group-consumption/toggle-button-group-consumption.component';
+
 
 @Component({
   selector: 'app-consumption-calculate-main',
   standalone: true,
-  imports: [DgaPageContainerComponent, ToggleButtonGroupComponent, ConsumptionCalculateFlatComponent, ConsumptionCalculateVillaComponent],
+  imports: [DgaPageContainerComponent, ToggleButtonGroupConsumptionComponent, ConsumptionCalculateFlatComponent, ConsumptionCalculateVillaComponent],
   animations: [
     trigger('inOutAnimation', [
       transition(':enter', [
