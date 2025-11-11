@@ -632,6 +632,20 @@ export const routes: Routes = [
       ).then((m) => m.DgaBillCalculatorComponent),
   },
 
+  // Water Consumption Calculator
+  {
+    path: 'water-consumption-calculator',
+    redirectTo: '/services/service-calculator/water-consumption-calculator',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/service-calculator/water-consumption-calculator',
+    loadComponent: () =>
+      import(
+        './features/dga-water-consumption-calculation/consumption-calculate-main/consumption-calculate-main.component'
+      ).then((m) => m.ConsumptionCalculateMainComponent),
+  },
+  
   // Request Services
   {
     path: 'escalate-complaints-request',
