@@ -85,7 +85,7 @@ export class ReportsService {
           : 'AI Applications in The Desalination Industry',
       fileUrl: this.cdn +
 
-        'Reports/AIReport-SoftCopy.pdf',
+        'Reports/ai_applications_in_the_desalination_industry_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/1.webp',
       color: '#1B8354'
@@ -100,7 +100,7 @@ export class ReportsService {
           : 'Standards for Unbottled Drinking Water Quality in Saudi Arabia',
       fileUrl: this.cdn +
 
-        'Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf',
+        'Reports/unbottled_drinking_water_quality_standards_in_the_kingdom_of_saudi_arabia_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/11.webp',
       color: '#1B8354'
@@ -114,7 +114,7 @@ export class ReportsService {
           : 'Innovation Patterns in the Desalination Industry',
       fileUrl: this.cdn +
 
-        'Reports/انماط الابتكار في صناعة التحلية.pdf',
+        'Reports/innovation_frameworks_in_water_desalination_technologies_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/2.webp',
       color: '#1B8354'
@@ -128,7 +128,7 @@ export class ReportsService {
           : 'Energy Consumption in the Water Desalination Industry',
       fileUrl: this.cdn +
 
-        'Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf',
+        'Reports/desalination_energy_consumption_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/3.webp',
       color: '#1B8354'
@@ -479,7 +479,7 @@ export class ReportsService {
           ? 'التميز التشغيلي لقطاع المياه في المملكة العربية السعودية'
           : 'Operational Excellence in the Water Value Chain in the Kingdom of Saudi Arabia',
       fileUrl: this.cdn +
-        'Reports/Operational_Excellence_Report.pdf',
+        'Reports/operational_excellence_report_2025.pdf',
       date: '2025',
       img: '/assets/images/reports/تقرير التميز التشغيلي.jpg',
       color: '#1B8354'
@@ -492,7 +492,7 @@ export class ReportsService {
           ? 'تعدين مياه الرجيع الملحي'
           : 'Seawater Desalination Brine Mining',
       fileUrl: this.cdn +
-        'Reports/Brine_Mining_Report.pdf',
+        'Reports/brine_mining_report_2025.pdf',
       date: '2025',
       img: '/assets/images/reports/تقرير تعدين المياه.jpg',
       color: '#1B8354'
@@ -506,7 +506,7 @@ export class ReportsService {
           ? 'الدور التحولي لأكاديمية المياه في المملكة العربية السعودية'
           : 'The Transformative Role of The Water Academy in Saudi Arabia Report',
       fileUrl: this.cdn +
-        'Reports/transformative_role_of_water_academy_in_saudi_arabia_report.pdf',
+        'Reports/transformative_role_of_water_academy_in_saudi_arabia_report_2025.pdf',
       date: '2025',
       // img: this.cdn + 'images/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
       img: '/assets/images/reports/transformative_role_of_water_academy_in_saudi_arabia__report_cover.png',
