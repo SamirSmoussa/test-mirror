@@ -8,6 +8,7 @@ import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/d
 import { ConsumptionCalculator } from '../services/consumption-calculate.service';
 import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
 import { CheckboxInputConsumptionComponent } from '../../../_shared/_forms/checkbox-input-consumption/checkbox-input-consumption.component';
+import type { EChartsCoreOption } from 'echarts/core';
 
 @Component({
   selector: 'app-consumption-calculate-villa',
@@ -23,12 +24,11 @@ export class ConsumptionCalculateVillaComponent {
     Month: string;
     Residence: number;
     CarWashing: number;
-    Total: number;
     Days: number;
-    FixedCharges: number;
-    VariableWaterCharges: number;
-    WastewaterCharges: number;
-    TotalAfterVat: number;
+    GreenLandscape: number;
+    OpenSpace: number;
+    SwimmingPool: number;
+    Total: number;
   }> = [];
   summary = {
     avgBill: 0,
@@ -162,19 +162,19 @@ export class ConsumptionCalculateVillaComponent {
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
     this.form = this.fb.group({
       NumPeople: [null, [Validators.required, Validators.min(1)]],
-      LandscapeArea: [null, [Validators.required, Validators.min(0)]],
-      NumTrees: [null, [Validators.required, Validators.min(0)]],
+      LandscapeArea: [null, [Validators.min(0)]],
+      NumTrees: [null, [Validators.min(0)]],
       PoolDimensionsM: this.fb.array([
-        this.fb.control(null, [Validators.required, Validators.min(0)]),
-        this.fb.control(null, [Validators.required, Validators.min(0)]),
-        this.fb.control(null, [Validators.required, Validators.min(0)]),
+        this.fb.control(null, [Validators.min(0)]),
+        this.fb.control(null, [Validators.min(0)]),
+        this.fb.control(null, [Validators.min(0)]),
       ]),
       PoolChangeMonths: [],
-      OpenSpaceArea: [null, [Validators.required, Validators.min(0)]],
-      OpenSpaceWashFreq: [null, [Validators.required, Validators.min(0)]],
-      NumCars: [null, [Validators.required, Validators.min(0)]],
-      CarWashFreq: [null, [Validators.required, Validators.min(0)]],
-      MeterSize: [null, [Validators.required, Validators.min(0)]],
+      OpenSpaceArea: [null, [Validators.min(0)]],
+      OpenSpaceWashFreq: [null, [Validators.min(0)]],
+      NumCars: [null, [Validators.min(0)]],
+      CarWashFreq: [null, [Validators.min(0)]],
+      MeterSize: [null, [Validators.min(0)]],
     });
 
     const monthsGroup = this.form.get('months');
@@ -199,6 +199,55 @@ export class ConsumptionCalculateVillaComponent {
       const hasOneSelected = Object.values(group.value || {}).some((v) => !!v);
       return hasOneSelected ? null : { atLeastOne: true };
     };
+  }
+
+  // chart functionality 
+
+  options: EChartsCoreOption = {
+    legend: {},
+    tooltip: {},
+    dataset: {
+      // Provide a set of data.
+      source: [
+        ['product', '2015', '2016', '2017'],
+        ['Matcha Latte', 43.3, 85.8, 93.7],
+        ['Milk Tea', 83.1, 73.4, 55.1],
+        ['Cheese Cocoa', 86.4, 65.2, 82.5],
+        ['Walnut Brownie', 72.4, 53.9, 39.1],
+      ],
+    },
+    // Declare an x-axis (category axis).
+    // The category map the first column in the dataset by default.
+    xAxis: { type: 'category' },
+    // Declare a y-axis (value axis).
+    yAxis: {},
+    // Declare several 'bar' series,
+    // every series will auto-map to each column by default.
+    series: [{ type: 'bar' }, { type: 'bar' }, { type: 'bar' }],
+  };
+
+  mergeOptions?: EChartsCoreOption;
+
+  RandomDataset() {
+    this.mergeOptions = {
+      dataset: {
+        source: [
+          ['product', '2015', '2016', '2017'],
+          ['Matcha Latte', ...this.getRandomValues()],
+          ['Milk Tea', ...this.getRandomValues()],
+          ['Cheese Cocoa', ...this.getRandomValues()],
+          ['Walnut Brownie', ...this.getRandomValues()],
+        ],
+      },
+    };
+  }
+
+  private getRandomValues() {
+    const res: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      res.push(Math.random() * 100);
+    }
+    return res;
   }
 
   onSubmit() {
@@ -354,13 +403,11 @@ export class ConsumptionCalculateVillaComponent {
           Month: getMonthLabel(monthIndex),
           Residence: e.monthlyItem.residence ?? 0,
           CarWashing: e.monthlyItem.carWashing ?? 0,
-          Total: e.monthlyItem.total ?? 0,
           Days: e.monthlyItem.days ?? 0,
-          FixedCharges: e.billingItem?.fixedCharges ?? 0,
-          VariableWaterCharges: e.billingItem?.variableWaterCharges ?? 0,
-          WastewaterCharges: e.billingItem?.wastewaterCharges ?? 0,
-          TotalAfterVat: e.billingItem?.totalAfterVat ?? 0,
-          TotalBeforeVat: e.billingItem?.totalBeforeVat ?? 0,
+          GreenLandscape: e.monthlyItem.greenLandscape ?? 0,
+          OpenSpace: e.monthlyItem.openSpace ?? 0,
+          SwimmingPool: e.monthlyItem.swimmingPool ?? 0,
+          Total: e.monthlyItem.total ?? 0,
         };
       });
   
