@@ -13,9 +13,7 @@
       </div>
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar' ? 'عدد المقيمين في الفيلا' : 'Number of residents'
-          "
+          [label]="language === 'ar' ? 'عدد المقيمين في السكن' : 'Number of residents'"
           [type]="'numeric'"
           [isRequired]="true"
           [formControl]="$any(form.get('NumPeople'))"
@@ -24,11 +22,7 @@
       </div>
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'عدد الأشجار (Number of Trees)'
-              : 'Number of Trees'
-          "
+          [label]="language === 'ar' ? 'عدد الأشجار (Number of Trees)' : 'Number of Trees'"
           [type]="'numeric'"
           [isRequired]="true"
           [formControl]="$any(form.get('NumTrees'))"
@@ -36,17 +30,11 @@
         ></app-text-input-modern-2>
       </div>
       <div>
-        <label
-          class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3 flex items-center"
-        >
-          {{
-            language === "ar"
-              ? "عدد مرات تغير حمام السباحة"
-              : "Pool Change Frequency"
-          }}
+        <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3 flex items-center">
+          {{ language === 'ar' ? 'عدد مرات تغير حمام السباحة' : 'Pool Change Frequency' }}
           <span class="text-[#b52218] ms-1">*</span>
         </label>
-        <div class="flex w-72 flex-wrap space-x-2 gap-3">
+        <div class="flex lg:w-96 flex-wrap space-x-2 gap-3">
           <ng-container *ngFor="let column of monthsColumns">
             <div class="space-y-3">
               <div *ngFor="let m of column" class="flex items-center gap-3">
@@ -88,11 +76,7 @@
 
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'المساحة الخضراء (Green Landscape)'
-              : 'Green Landscape Area'
-          "
+          [label]="language === 'ar' ? 'المساحة الخضراء (Green Landscape)' : 'Green Landscape Area'"
           [isRequired]="true"
           [type]="'numeric'"
           [formControl]="$any(form.get('LandscapeArea'))"
@@ -102,11 +86,7 @@
 
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'المساحة المفتوحة (Open Space Area)'
-              : 'Open Space Area'
-          "
+          [label]="language === 'ar' ? 'الفناء المنزلي (Open Space Area)' : 'Open Space Area'"
           [isRequired]="true"
           [type]="'numeric'"
           [formControl]="$any(form.get('OpenSpaceArea'))"
@@ -116,11 +96,7 @@
 
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'وتيرة الغسيل في المساحة المفتوحة'
-              : 'Open Space Wash Frequency'
-          "
+          [label]="language === 'ar' ? 'عدد مرات غسيل الفناء' : 'Open Space Wash Frequency'"
           [isRequired]="true"
           [type]="'numeric'"
           [formControl]="$any(form.get('OpenSpaceWashFreq'))"
@@ -130,38 +106,34 @@
 
       <div>
         <div class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3">
-          {{
-            language === 'ar'
-              ? 'ابعاد حمام السباحة (X × Y × Z)'
-              : 'Pool Dimensions X × Y × Z (m³)'
-          }}
+          {{ language === 'ar' ? 'ابعاد حمام السباحة (العرض × الطول × العمق)' : 'Pool Dimensions X × Y × Z (m³)' }}
         </div>
         <div class="grid grid-cols-3 gap-3">
           <app-text-input-modern-2
-            [label]="language === 'ar' ? 'X (م)' : 'X (m)'"
-            [isRequired]="true"
+            [label]="language === 'ar' ? 'العرض (م)' : 'العرض (m)'"
+            [isRequired]="false"
             [type]="'numeric'"
             [formControl]="$any(poolDimensions.at(0))"
-            [placeholder]="language === 'ar' ? 'X' : 'X'"
+            [placeholder]="language === 'ar' ? 'العرض' : 'العرض'"
           ></app-text-input-modern-2>
           <app-text-input-modern-2
-            [label]="language === 'ar' ? 'Y (م)' : 'Y (m)'"
-            [isRequired]="true"
+            [label]="language === 'ar' ? 'الطول (م)' : 'الطول (m)'"
+            [isRequired]="false"
             [type]="'numeric'"
             [formControl]="$any(poolDimensions.at(1))"
-            [placeholder]="language === 'ar' ? 'Y' : 'Y'"
+            [placeholder]="language === 'ar' ? 'الطول' : 'الطول'"
           ></app-text-input-modern-2>
           <app-text-input-modern-2
-            [label]="language === 'ar' ? 'Z (م)' : 'Z (m)'"
-            [isRequired]="true"
+            [label]="language === 'ar' ? 'العمق (م)' : 'العمق (m)'"
+            [isRequired]="false"
             [type]="'numeric'"
             [formControl]="$any(poolDimensions.at(2))"
-            [placeholder]="language === 'ar' ? 'Z' : 'Z'"
+            [placeholder]="language === 'ar' ? 'العمق' : 'العمق'"
           ></app-text-input-modern-2>
         </div>
       </div>
 
-      <div>
+      <!-- <div>
         <app-text-input-modern-2
           [label]="language === 'ar' ? 'حجم العداد' : 'Meter Size'"
           [isRequired]="true"
@@ -169,14 +141,10 @@
           [formControl]="$any(form.get('MeterSize'))"
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"
         ></app-text-input-modern-2>
-      </div>
+      </div> -->
       <div>
         <app-text-input-modern-2
-          [label]="
-            language === 'ar'
-              ? 'عدد مرات غسل السيارات شهرياً'
-              : 'Car washes per month'
-          "
+          [label]="language === 'ar' ? 'عدد مرات غسل السيارات شهرياً' : 'Car washes per month'"
           [isRequired]="false"
           [type]="'numeric'"
           [formControl]="$any(form.get('CarWashFreq'))"
@@ -195,7 +163,7 @@
     ></app-dga-button>
     <app-dga-button
       [type]="'submit'"
-      [title]="language === 'ar' ? 'احسب الفاتورة' : 'Calculate bill'"
+      [title]="language === 'ar' ? 'احسب الاستهلاك' : 'Calculate Consumption'"
       class="w-full md:w-auto"
       [color]="
         'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]  text-white w-full '
@@ -213,12 +181,11 @@
           <th class="px-4 py-3">{{ language === 'ar' ? 'الشهر' : 'Month' }}</th>
           <th class="px-4 py-3">{{ language === 'ar' ? 'السكن (م³)' : 'Residence (m³)' }}</th>
           <th class="px-4 py-3">{{ language === 'ar' ? 'غسيل السيارات (م³)' : 'Car Wash (m³)' }}</th>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي (م³)' : 'Total (m³)' }}</th>
           <th class="px-4 py-3">{{ language === 'ar' ? 'الأيام' : 'Days' }}</th>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'ثابت (ر.س)' : 'Fixed (SAR)' }}</th>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'متغير (ر.س)' : 'Variable (SAR)' }}</th>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'الصرف الصحي (ر.س)' : 'Wastewater (SAR)' }}</th>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي بعد الضريبة' : 'Total After VAT' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'المساحات الخضراء (م³)' : 'Green Landscape (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'المساحات المفتوحة (م³)' : 'Open Space (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'حوض السباحة (م³)' : 'Swimming Pool (m³)' }}</th>
+          <th class="px-4 py-3">{{ language === 'ar' ? 'الإجمالي (م³)' : 'Total (m³)' }}</th>
         </tr>
       </thead>
       <tbody class="bg-white divide-y divide-gray-200">
@@ -229,14 +196,11 @@
           <td class="px-4 py-3 font-medium text-base">{{ row.Month }}</td>
           <td class="px-4 py-3 text-base">{{ row.Residence | number: '1.2-2' }}</td>
           <td class="px-4 py-3 text-base">{{ row.CarWashing | number: '1.2-2' }}</td>
-          <td class="px-4 py-3 text-base">{{ row.Total | number: '1.2-2' }}</td>
           <td class="px-4 py-3 text-base">{{ row.Days }}</td>
-          <td class="px-4 py-3 text-base">{{ row.FixedCharges | number: '1.2-2' }}</td>
-          <td class="px-4 py-3 text-base">{{ row.VariableWaterCharges | number: '1.2-2' }}</td>
-          <td class="px-4 py-3 text-base">{{ row.WastewaterCharges | number: '1.2-2' }}</td>
-          <td class="px-4 py-3 text-base font-semibold text-black">
-            {{ row.TotalAfterVat | number: '1.2-2' }}
-          </td>
+          <td class="px-4 py-3 text-base">{{ row.GreenLandscape }}</td>
+          <td class="px-4 py-3 text-base">{{ row.OpenSpace }}</td>
+          <td class="px-4 py-3 text-base">{{ row.SwimmingPool }}</td>
+          <td class="px-4 py-3 text-base">{{ row.Total | number: '1.2-2' }}</td>
         </tr>
       </tbody>
     </table>
@@ -265,3 +229,6 @@
     </div>
   </div>
 </div>
+
+<!-- chart -->
+ <div></div>
