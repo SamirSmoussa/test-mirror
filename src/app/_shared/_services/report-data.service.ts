@@ -35,8 +35,8 @@ export function createCardData(en: string): CardData[] {
           : 'AI Applications in The Desalination Industry',
       fileUrl: cdn +
         en === 'ar'
-        ? 'Reports/AIReport-SoftCopy.pdf'
-        : 'Reports/AIReport-SoftCopy.pdf',
+        ? 'Reports/ai_applications_in_the_desalination_industry_report_2025.pdf'
+        : 'Reports/ai_applications_in_the_desalination_industry_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/1.webp',
     },
@@ -48,8 +48,8 @@ export function createCardData(en: string): CardData[] {
           : 'Standards for Unbottled Drinking Water Quality in Saudi Arabia',
       fileUrl: cdn +
         en === 'ar'
-        ? 'Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf'
-        : 'Reports/معايير جودة مياه الشُرب غير المعبأة في المملكة العربية السعودية.pdf',
+        ? 'Reports/unbottled_drinking_water_quality_standards_in_the_kingdom_of_saudi_arabia_report_2025.pdf'
+        : 'Reports/unbottled_drinking_water_quality_standards_in_the_kingdom_of_saudi_arabia_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/11.webp',
     },
@@ -61,8 +61,8 @@ export function createCardData(en: string): CardData[] {
           : 'Innovation Patterns in the Desalination Industry',
       fileUrl: cdn +
         en === 'ar'
-        ? 'Reports/انماط الابتكار في صناعة التحلية.pdf'
-        : 'Reports/انماط الابتكار في صناعة التحلية.pdf',
+        ? 'Reports/innovation_frameworks_in_water_desalination_technologies_report_2025.pdf'
+        : 'Reports/innovation_frameworks_in_water_desalination_technologies_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/2.webp',
     },
@@ -74,8 +74,8 @@ export function createCardData(en: string): CardData[] {
           : 'Energy Consumption in the Water Desalination Industry',
       fileUrl: cdn +
         en === 'ar'
-        ? 'Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf'
-        : 'Reports/استهلاك الطاقة في صناعة تحلية المياه.pdf',
+        ? 'Reports/desalination_energy_consumption_report_2025.pdf'
+        : 'Reports/desalination_energy_consumption_report_2025.pdf',
       date: '2024',
       img: '/assets/images/reports/3.webp',
     },
