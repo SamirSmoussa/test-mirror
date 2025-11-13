@@ -90,7 +90,7 @@ export class ContactFormComponent {
     },
     {
       value: '1',
-      label: this.en === 'en' ? 'Complaint' : 'شكوى'
+      label: this.en === 'en' ? 'inquiry' : 'استفسار'
     },
     {
       value: '2',
