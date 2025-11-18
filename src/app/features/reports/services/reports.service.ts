@@ -18,7 +18,7 @@ export class ReportsService {
           ? 'آفاق المياه'
           : 'Water Horizons',
       fileUrl: this.cdn +
-        'Reports/water-horizons-report-october-2025.pdf',
+        'Reports/water-horizons-report-october-2025-v2.pdf',
       date: '2025',
       img: '/assets/images/reports/water-horizons-cover-october-2025.jpg',
       color: '#1B8354'
