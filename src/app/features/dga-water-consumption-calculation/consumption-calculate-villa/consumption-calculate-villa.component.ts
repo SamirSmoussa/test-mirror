@@ -8,12 +8,12 @@ import { DgaButtonComponent } from '../../../_shared/dga-components/dga-button/d
 import { ConsumptionCalculator } from '../services/consumption-calculate.service';
 import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
 import { CheckboxInputConsumptionComponent } from '../../../_shared/_forms/checkbox-input-consumption/checkbox-input-consumption.component';
-// import type { EChartsCoreOption } from 'echarts/core';
+import { ChartConsumptionComponent } from '../chart-consumption/chart-consumption.component';
 
 @Component({
   selector: 'app-consumption-calculate-villa',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent, ChartConsumptionComponent],
   templateUrl: './consumption-calculate-villa.component.html',
   styleUrl: './consumption-calculate-villa.component.scss'
 })
@@ -104,18 +104,18 @@ export class ConsumptionCalculateVillaComponent {
   }
 
   months = [
-    { key: 'jan', ar: 'يناير', en: 'January' },
-    { key: 'feb', ar: 'فبراير', en: 'February' },
-    { key: 'mar', ar: 'مارس', en: 'March' },
-    { key: 'apr', ar: 'أبريل', en: 'April' },
-    { key: 'may', ar: 'مايو', en: 'May' },
-    { key: 'jun', ar: 'يونيو', en: 'June' },
-    { key: 'jul', ar: 'يوليو', en: 'July' },
-    { key: 'aug', ar: 'أغسطس', en: 'August' },
-    { key: 'sep', ar: 'سبتمبر', en: 'September' },
-    { key: 'oct', ar: 'أكتوبر', en: 'October' },
-    { key: 'nov', ar: 'نوفمبر', en: 'November' },
-    { key: 'dec', ar: 'ديسمبر', en: 'December' },
+    { key: 'Jan', ar: 'يناير', en: 'January' },
+    { key: 'Feb', ar: 'فبراير', en: 'February' },
+    { key: 'Mar', ar: 'مارس', en: 'March' },
+    { key: 'Apr', ar: 'أبريل', en: 'April' },
+    { key: 'May', ar: 'مايو', en: 'May' },
+    { key: 'Jun', ar: 'يونيو', en: 'June' },
+    { key: 'Jul', ar: 'يوليو', en: 'July' },
+    { key: 'Aug', ar: 'أغسطس', en: 'August' },
+    { key: 'Sep', ar: 'سبتمبر', en: 'September' },
+    { key: 'Oct', ar: 'أكتوبر', en: 'October' },
+    { key: 'Nov', ar: 'نوفمبر', en: 'November' },
+    { key: 'Dec', ar: 'ديسمبر', en: 'December' },
   ];
 
   monthsColumns: { key: string; ar: string; en: string }[][] = [];
@@ -146,6 +146,10 @@ export class ConsumptionCalculateVillaComponent {
   interestSelection: Record<string, boolean> = {};
   selectedInterestMonths: string[] = [];
 
+  chartCategories: string[] = [];
+  chartSeriesData: { name: string; data: number[]; color?: string; barWidth?: number }[] = [];
+
+
   onToggleMonth(key: string, checked: boolean) {
     const ctrl = this.form.get('PoolChangeMonths');
     const current: string[] = Array.isArray(ctrl?.value) ? [...(ctrl!.value as string[])] : [];
@@ -161,20 +165,20 @@ export class ConsumptionCalculateVillaComponent {
 
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
     this.form = this.fb.group({
-      NumPeople: [null, [Validators.required, Validators.min(1)]],
-      LandscapeArea: [null, [Validators.min(0)]],
-      NumTrees: [null, [Validators.min(0)]],
+      NumPeople: [null, [Validators.required, Validators.min(5)]],
+      LandscapeArea: [null, Validators.maxLength(5)],
+      NumTrees: [null, Validators.maxLength(5)],
       PoolDimensionsM: this.fb.array([
-        this.fb.control(null, [Validators.min(0)]),
-        this.fb.control(null, [Validators.min(0)]),
-        this.fb.control(null, [Validators.min(0)]),
+        this.fb.control(null, Validators.maxLength(5)),
+        this.fb.control(null, Validators.maxLength(5)),
+        this.fb.control(null, Validators.maxLength(5)),
       ]),
       PoolChangeMonths: [],
-      OpenSpaceArea: [null, [Validators.min(0)]],
-      OpenSpaceWashFreq: [null, [Validators.min(0)]],
-      NumCars: [null, [Validators.min(0)]],
-      CarWashFreq: [null, [Validators.min(0)]],
-      MeterSize: [null, [Validators.min(0)]],
+      OpenSpaceArea: [null, Validators.maxLength(5)],
+      OpenSpaceWashFreq: [null, Validators.maxLength(5)],
+      NumCars: [null, Validators.maxLength(5)],
+      CarWashFreq: [null, Validators.maxLength(5)],
+      MeterSize: [null, Validators.maxLength(5)],
     });
 
     const monthsGroup = this.form.get('months');
@@ -183,9 +187,9 @@ export class ConsumptionCalculateVillaComponent {
     }
 
     this.monthsColumns = [
-      ['sep', 'oct', 'nov', 'dec'].map((k) => this.months.find((m) => m.key === k)!),
-      ['may', 'jun', 'jul', 'aug'].map((k) => this.months.find((m) => m.key === k)!),
-      ['jan', 'feb', 'mar', 'apr'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Sep', 'Oct', 'Nov', 'Dec'].map((k) => this.months.find((m) => m.key === k)!),
+      ['May', 'Jun', 'Jul', 'Aug'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Jan', 'Feb', 'Mar', 'Apr'].map((k) => this.months.find((m) => m.key === k)!),
     ];
   }
 
@@ -282,8 +286,8 @@ export class ConsumptionCalculateVillaComponent {
     const poolDimsRaw = this.form.get('PoolDimensionsM')?.value;
     const poolDimsClean = Array.isArray(poolDimsRaw)
       ? (poolDimsRaw as unknown[])
-          .map((v) => Number(v))
-          .filter((v) => !Number.isNaN(v))
+        .map((v) => Number(v))
+        .filter((v) => !Number.isNaN(v))
       : [];
     if (poolDimsClean.length > 0) {
       payload.PoolDimensionsM = poolDimsClean;
@@ -306,124 +310,157 @@ export class ConsumptionCalculateVillaComponent {
   }
 
   private populateTableAndSummary() {
-      if (!this.result) {
-        this.tableData = [];
-        return;
-      }
-  
-      const monthsEn = [
-        'January',
-        'February',
-        'March',
-        'April',
-        'May',
-        'June',
-        'July',
-        'August',
-        'September',
-        'October',
-        'November',
-        'December',
-      ];
-      const monthsAr = [
-        'يناير',
-        'فبراير',
-        'مارس',
-        'أبريل',
-        'مايو',
-        'يونيو',
-        'يوليو',
-        'أغسطس',
-        'سبتمبر',
-        'أكتوبر',
-        'نوفمبر',
-        'ديسمبر',
-      ];
-  
-      const getMonthLabel = (i: number) =>
-        this.language === 'ar' ? monthsAr[i] : monthsEn[i];
-  
-      // Build strongly-typed rows from the API response, supporting arrays and name keys.
-      const rAny = this.result as unknown as Record<string, unknown>;
-      const monthlyRaw: unknown = (rAny['Monthly'] ?? rAny['monthly']) ?? {};
-      const billingRaw: unknown = (rAny['MonthlyBilling'] ?? rAny['monthlyBilling']) ?? {};
-  
-      type Entry = { idx: number; monthlyItem: MonthlyBreakdown; billingItem?: MonthlyBilling };
-      const entries: Entry[] = [];
-  
-      const isRecord = (val: unknown): val is Record<string, unknown> => !!val && typeof val === 'object' && !Array.isArray(val);
-  
-      if (Array.isArray(monthlyRaw)) {
-        const mArr = monthlyRaw as MonthlyBreakdown[];
-        for (let idx = 0; idx < mArr.length; idx++) {
-          const monthlyItem = mArr[idx];
-          if (!monthlyItem) continue;
-          let billingItem: MonthlyBilling | undefined;
-          if (Array.isArray(billingRaw)) {
-            billingItem = (billingRaw as MonthlyBilling[])[idx];
-          } else if (isRecord(billingRaw)) {
-            const bRec = billingRaw as Record<string, MonthlyBilling>;
-            billingItem = bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
-          }
-          entries.push({ idx, monthlyItem, billingItem });
-        }
-      } else if (isRecord(monthlyRaw)) {
-        const mRec = monthlyRaw as Record<string, MonthlyBreakdown>;
-        const monthIndexByName = new Map<string, number>();
-        monthsEn.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
-        monthsAr.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
-  
-        for (const key of Object.keys(mRec)) {
-          const monthlyItem = mRec[key];
-          if (!monthlyItem) continue;
-          let idx = Number.parseInt(key, 10);
-          if (Number.isNaN(idx)) {
-            const mapped = monthIndexByName.get(key.toLowerCase());
-            if (typeof mapped !== 'number') continue;
-            idx = mapped;
-          }
-          let billingItem: MonthlyBilling | undefined;
-          if (Array.isArray(billingRaw)) {
-            billingItem = (billingRaw as MonthlyBilling[])[idx];
-          } else if (isRecord(billingRaw)) {
-            const bRec = billingRaw as Record<string, MonthlyBilling>;
-            billingItem = bRec[key] ?? bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
-          }
-          entries.push({ idx, monthlyItem, billingItem });
-        }
-      }
-  
-      // Detect one-based indexing
-      const idxs = entries.map((e) => e.idx);
-      const isOneBased = idxs.includes(1) && !idxs.includes(0);
-  
-      const rows = entries.map((e) => {
-        const monthIndex = Math.max(0, Math.min(11, isOneBased ? e.idx - 1 : e.idx));
-        return {
-          Month: getMonthLabel(monthIndex),
-          Residence: e.monthlyItem.residence ?? 0,
-          CarWashing: e.monthlyItem.carWashing ?? 0,
-          Days: e.monthlyItem.days ?? 0,
-          GreenLandscape: e.monthlyItem.greenLandscape ?? 0,
-          OpenSpace: e.monthlyItem.openSpace ?? 0,
-          SwimmingPool: e.monthlyItem.swimmingPool ?? 0,
-          Total: e.monthlyItem.total ?? 0,
-        };
-      });
-  
-      this.tableData = rows;
-      
-      const sAny = this.result as unknown as Record<string, unknown>;
-      const toNum = (v: unknown) => (typeof v === 'number' ? v : Number(v) || 0);
-      this.summary = {
-        avgBill: toNum(sAny['AvgBill'] ?? sAny['avgBill']),
-        totalConsumption: toNum(sAny['TotalConsumption'] ?? sAny['totalConsumption']),
-        avgConsumption: toNum(sAny['AvgConsumption'] ?? sAny['avgConsumption']),
-        totalFixedCharges: toNum(sAny['TotalFixedCharges'] ?? sAny['totalFixedCharges']),
-        totalVariableCharges: toNum(sAny['TotalVariableCharges'] ?? sAny['totalVariableCharges']),
-        totalWastewaterCharges: toNum(sAny['TotalWastewaterCharges'] ?? sAny['totalWastewaterCharges']),
-        summerIncreasePercent: toNum(sAny['SummerIncreasePercent'] ?? sAny['summerIncreasePercent']),
-        winterDecreasePercent: toNum(sAny['WinterDecreasePercent'] ?? sAny['winterDecreasePercent']),
-      };
+    if (!this.result) {
+      this.tableData = [];
+      return;
     }
+
+    const monthsEn = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    const monthsAr = [
+      'يناير',
+      'فبراير',
+      'مارس',
+      'أبريل',
+      'مايو',
+      'يونيو',
+      'يوليو',
+      'أغسطس',
+      'سبتمبر',
+      'أكتوبر',
+      'نوفمبر',
+      'ديسمبر',
+    ];
+
+    const getMonthLabel = (i: number) =>
+      this.language === 'ar' ? monthsAr[i] : monthsEn[i];
+
+    // Build strongly-typed rows from the API response, supporting arrays and name keys.
+    const rAny = this.result as unknown as Record<string, unknown>;
+    const monthlyRaw: unknown = (rAny['Monthly'] ?? rAny['monthly']) ?? {};
+    const billingRaw: unknown = (rAny['MonthlyBilling'] ?? rAny['monthlyBilling']) ?? {};
+
+    type Entry = { idx: number; monthlyItem: MonthlyBreakdown; billingItem?: MonthlyBilling };
+    const entries: Entry[] = [];
+
+    const isRecord = (val: unknown): val is Record<string, unknown> => !!val && typeof val === 'object' && !Array.isArray(val);
+
+    if (Array.isArray(monthlyRaw)) {
+      const mArr = monthlyRaw as MonthlyBreakdown[];
+      for (let idx = 0; idx < mArr.length; idx++) {
+        const monthlyItem = mArr[idx];
+        if (!monthlyItem) continue;
+        let billingItem: MonthlyBilling | undefined;
+        if (Array.isArray(billingRaw)) {
+          billingItem = (billingRaw as MonthlyBilling[])[idx];
+        } else if (isRecord(billingRaw)) {
+          const bRec = billingRaw as Record<string, MonthlyBilling>;
+          billingItem = bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
+        }
+        entries.push({ idx, monthlyItem, billingItem });
+      }
+    } else if (isRecord(monthlyRaw)) {
+      const mRec = monthlyRaw as Record<string, MonthlyBreakdown>;
+      const monthIndexByName = new Map<string, number>();
+      monthsEn.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
+      monthsAr.forEach((m, i) => monthIndexByName.set(m.toLowerCase(), i));
+
+      for (const key of Object.keys(mRec)) {
+        const monthlyItem = mRec[key];
+        if (!monthlyItem) continue;
+        let idx = Number.parseInt(key, 10);
+        if (Number.isNaN(idx)) {
+          const mapped = monthIndexByName.get(key.toLowerCase());
+          if (typeof mapped !== 'number') continue;
+          idx = mapped;
+        }
+        let billingItem: MonthlyBilling | undefined;
+        if (Array.isArray(billingRaw)) {
+          billingItem = (billingRaw as MonthlyBilling[])[idx];
+        } else if (isRecord(billingRaw)) {
+          const bRec = billingRaw as Record<string, MonthlyBilling>;
+          billingItem = bRec[key] ?? bRec[String(idx)] ?? bRec[idx as unknown as keyof typeof bRec];
+        }
+        entries.push({ idx, monthlyItem, billingItem });
+      }
+    }
+
+    // Detect one-based indexing
+    const idxs = entries.map((e) => e.idx);
+    const isOneBased = idxs.includes(1) && !idxs.includes(0);
+
+    const rows = entries.map((e) => {
+      const monthIndex = Math.max(0, Math.min(11, isOneBased ? e.idx - 1 : e.idx));
+      return {
+        Month: getMonthLabel(monthIndex),
+        Residence: e.monthlyItem.residence ?? 0,
+        CarWashing: e.monthlyItem.carWashing ?? 0,
+        Days: e.monthlyItem.days ?? 0,
+        GreenLandscape: e.monthlyItem.greenLandscape ?? 0,
+        OpenSpace: e.monthlyItem.openSpace ?? 0,
+        SwimmingPool: e.monthlyItem.swimmingPool ?? 0,
+        Total: e.monthlyItem.total ?? 0,
+      };
+    });
+
+    this.tableData = rows;
+    this.chartCategories = this.tableData.map((r) => r.Month);
+    this.chartSeriesData = [
+      {
+        name: this.language === 'ar' ? 'السكن' : 'Residence',
+        data: this.tableData.map((r) => r.Residence),
+        color: '#1B8354',
+        barWidth: 64,
+      },
+      {
+        name: this.language === 'ar' ? 'غسيل السيارات' : 'Car Wash',
+        data: this.tableData.map((r) => r.CarWashing),
+        color: '#166A45',
+        barWidth: 64,
+      },
+      {
+        name: this.language === 'ar' ? 'المساحة الخضراء' : 'Green Landscape',
+        data: this.tableData.map((r) => r.GreenLandscape),
+        color: '#54C08A',
+        barWidth: 64,
+      },
+      {
+        name: this.language === 'ar' ? 'مساحة حمام السباحة' : 'Swimming Pool',
+        data: this.tableData.map((r) => r.SwimmingPool),
+        color: '#E5E7EB',
+        barWidth: 64,
+      },
+      {
+        name: this.language === 'ar' ? 'الفناء المنزلي' : 'Courtyard',
+        data: this.tableData.map((r) => r.OpenSpace),
+        color: '#14573A',
+        barWidth: 64,
+      },
+    ];
+
+    const sAny = this.result as unknown as Record<string, unknown>;
+    const toNum = (v: unknown) => (typeof v === 'number' ? v : Number(v) || 0);
+    this.summary = {
+      avgBill: toNum(sAny['AvgBill'] ?? sAny['avgBill']),
+      totalConsumption: toNum(sAny['TotalConsumption'] ?? sAny['totalConsumption']),
+      avgConsumption: toNum(sAny['AvgConsumption'] ?? sAny['avgConsumption']),
+      totalFixedCharges: toNum(sAny['TotalFixedCharges'] ?? sAny['totalFixedCharges']),
+      totalVariableCharges: toNum(sAny['TotalVariableCharges'] ?? sAny['totalVariableCharges']),
+      totalWastewaterCharges: toNum(sAny['TotalWastewaterCharges'] ?? sAny['totalWastewaterCharges']),
+      summerIncreasePercent: toNum(sAny['SummerIncreasePercent'] ?? sAny['summerIncreasePercent']),
+      winterDecreasePercent: toNum(sAny['WinterDecreasePercent'] ?? sAny['winterDecreasePercent']),
+    };
+  }
 }
