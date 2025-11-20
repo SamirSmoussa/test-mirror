@@ -45,6 +45,7 @@ export class DgaHomeComponent implements OnInit {
   is2kScreen = false;
   is4kScreen = false;
 
+  // for deploy
   fullUrlWithoutPath = '';
   showContent = false;
 
