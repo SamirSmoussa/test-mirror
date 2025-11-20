@@ -47,8 +47,8 @@ export class ConsumptionCalculateMainComponent {
   };
 
   headerContent: ILocalizedItem = {
-    en: '',
-    ar: '',
+    en: 'The water consumption estimator helps you estimate your approximate monthly consumption based on the number of people and your daily usage, enabling you to better manage your water use and improve efficiency.',
+    ar: 'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه',
   };
 
   menuTab = [

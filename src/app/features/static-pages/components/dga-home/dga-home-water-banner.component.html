@@ -1,23 +1,16 @@
 <!-- Home Video Section -->
-<div id="home" class="relative h-[65vh] cursor-pointer">
+<div id="home" class="relative h-[45vh] md:h-[65vh] cursor-pointer">
   <div class="w-full h-full overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
+    <div class="absolute top-0 left-0 w-full h-full md:bg-black -z-10"></div>
 
 
     <ng-container *ngIf="isBrowser">
       <div class="absolute top-0 left-0 w-full h-full">
-        <a
-          class="cursor-pointer block w-full h-full"
+        <a class="cursor-pointer block w-full h-full"
           href="https://swa-cdn.swa.gov.sa/Reports/Water_Sector_Terminology_Guide_with_Glossary_List_29.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open: Water Sector Terminology Guide with Glossary">
-          <img
-            src="https://swa-cdn.swa.gov.sa/images/home-page/HeroSectionBanner_Oct2025.png"
-            alt="Image 1"
-            class="w-full h-full"
-            referrerpolicy="no-referrer"
-            crossorigin="anonymous" />
+          target="_blank" rel="noopener noreferrer" aria-label="Open: Water Sector Terminology Guide with Glossary">
+          <img src="https://swa-cdn.swa.gov.sa/images/home-page/HeroSectionBanner_Oct2025.png" alt="Image 1"
+            class="w-full h-auto md:h-full" referrerpolicy="no-referrer" crossorigin="anonymous" />
         </a>
       </div>
     </ng-container>
