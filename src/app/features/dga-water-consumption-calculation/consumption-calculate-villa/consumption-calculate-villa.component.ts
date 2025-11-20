@@ -652,7 +652,7 @@ export class ConsumptionCalculateVillaComponent {
         Total: e.monthlyItem.total ?? 0,
       };
     });
-
+    // for deploy
     this.tableData = rows;
     this.chartCategories = this.tableData.map((r) => r.Month);
     this.chartSeriesData = [
