@@ -47,7 +47,7 @@ export class DgaHomeComponent implements OnInit {
 
   fullUrlWithoutPath = '';
   showContent = false;
-
+  // ss
   pageName: ILocalizedItem = { en: 'Home Page', ar: 'الصفحة الرئيسية' };
   keywords: ILocalizedItem = {
     en: 'Saudi Water Authority, SWA, Main Home Page',
