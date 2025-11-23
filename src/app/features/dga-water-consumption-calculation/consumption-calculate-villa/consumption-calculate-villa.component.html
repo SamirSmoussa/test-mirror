@@ -1,5 +1,8 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full mt-6 space-y-4">
   <div>
+    <div>
+      <h1></h1>
+    </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div>
         <app-dropdown-input [label]="language === 'ar' ? 'المنطقة' : 'Area'" [isRequired]="true"
@@ -24,7 +27,7 @@
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة الخضراء' : 'Green Landscape Area'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة الخضراء (م²)' : 'Green Landscape Area'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('LandscapeArea'))"
           [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
       </div>
@@ -93,13 +96,13 @@
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'مساحة فناء المنزل' : 'Open Space Area'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'مساحة فناء المنزل (م²)' : 'Open Space Area'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceArea'))"
           [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
       </div>
 
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'تكرار غسيل الفناء شهريا' : 'Open Space Wash Frequency'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'تكرار غسيل الفناء شهرياً' : 'Open Space Wash Frequency'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceWashFreq'))"
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
       </div>
@@ -151,6 +154,16 @@
           <td class="px-4 py-3 text-base">{{ summary.totalConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
             'm³' }}</td>
         </tr> -->
+        <!-- <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'اعلى استهلاك' : 'Max Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ maxConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
+            'm³' }}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'اقل استهلاك' : 'Min Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ minConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
+            'm³' }}</td>
+        </tr> -->
         <tr>
           <td class="px-4 py-3">{{ language === 'ar' ? 'متوسط الاستهلاك' : 'Average Consumption' }}</td>
           <td class="px-4 py-3 text-base">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
@@ -159,6 +172,18 @@
         <tr>
           <td class="px-4 py-3">{{ language === 'ar' ? 'متوسط الفاتورة' : 'Average Bill' }}</td>
           <td class="px-4 py-3 text-base">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}
+          </td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'أعلى استهلاك شهري' : 'Max Monthly Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ maxConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}
+            <span class="text-gray-600">({{ maxMonthLabel }})</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'أدنى استهلاك شهري' : 'Min Monthly Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ minConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}
+            <span class="text-gray-600">({{ minMonthLabel }})</span>
           </td>
         </tr>
         <tr>
