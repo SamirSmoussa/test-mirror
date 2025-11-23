@@ -1,4 +1,11 @@
 <div *ngIf="isBrowser" class="w-full flex items-center justify-center mt-6">
+
     <div echarts [options]="chartOptions" class="demo-chart" [style.height]="chartHeight"
         style="width: 100%; direction: ltr;"></div>
+    <div>
+        <h3 class="rotate-90 flex items-center gap-1">
+            <span class="inline-flex">استهلاك المياه</span>
+            <span>(م³)</span>
+        </h3>
+    </div>
 </div>
