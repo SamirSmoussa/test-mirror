@@ -6,6 +6,7 @@
           [formControl]="$any(form.get('Region'))" [options]="saRegionsOptions">
         </app-dropdown-input>
       </div>
+
       <div>
         <app-dropdown-input [label]="language === 'ar' ? 'المدينة' : 'City'" [isRequired]="true"
           [formControl]="$any(form.get('City'))" [options]="saCityOptionsFiltered">
