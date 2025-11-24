@@ -125,15 +125,8 @@ export class AverageRegionChartComponent {
       grid: { containLabel: true },
       tooltip: { trigger: 'axis' },
       legend: {},
-      title: {
-        left: 'center',
-        text: Array.isArray(this.newChartAvgData) && this.newChartAvgData.length
-          ? 'متوسط استهلاك المياه حسب المنطقة'
-          : `متوسط استهلاك المياه حسب المنطقة ${this.selectedYear}`,
-        textStyle: { fontSize: 22, fontWeight: 700 },
-      },
       xAxis: { type: 'category', data: categories, axisLabel: { interval: 0, show: this.showAxisLabels() } },
-      yAxis: { type: 'value', name: 'الاستهلاك الشهري', nameLocation: 'end' },
+      yAxis: { type: 'value', name: '', nameLocation: 'end' },
       series: [
         {
           name: 'متوسط حجم الاستهلاك بالمتر المكعب',

@@ -1,7 +1,8 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID, Input, HostListener } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, Input, HostListener, OnChanges } from '@angular/core';
 import { EChartsOption } from 'echarts';
 import { NgxEchartsModule } from 'ngx-echarts';
+import { CalculationResult } from '../../../_shared/_models/consumption-calculate';
 
 @Component({
   selector: 'app-chart-consumption',
@@ -10,16 +11,11 @@ import { NgxEchartsModule } from 'ngx-echarts';
   imports: [NgxEchartsModule, CommonModule],
   styleUrl: './chart-consumption.component.scss',
 })
-export class ChartConsumptionComponent {
+export class ChartConsumptionComponent implements OnChanges {
   isBrowser = false;
   chartOptions: any;
   chartHeight = '50vh';
-  @Input() categories: string[] = [];
-  @Input() seriesData: { name: string; data: number[]; color?: string; barWidth?: number; large?: boolean }[] = [];
-  @Input() stackedPercent: boolean = false;
-  @Input() percentLabelShow: boolean = true;
-  @Input() percentLabelShowSmall: boolean = false;
-  @Input() percentLabelPosition?: string;
+  @Input() data?: CalculationResult;
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -34,50 +30,48 @@ export class ChartConsumptionComponent {
   }
   private isSmall(): boolean { return this.isBrowser && window.innerWidth < 768; }
 
+
   private buildOptions() {
-    if (!this.categories.length || !this.seriesData.length) { this.chartOptions = {}; return; }
-    const usePercent = this.stackedPercent;
-    const width = this.barWidth();
+    if (!this.data) { this.chartOptions = {}; return; }
+    const monthly: any = this.data.monthly as any;
+    const months = Object.keys(monthly).map(m => m);
+    const has0 = Object.prototype.hasOwnProperty.call(monthly, '0');
+    const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
+    const isOneBased = !has0 && has1;
+    const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+    const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
+    const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+    const categories = idxs.map(i => monthsAr[toLabelIdx(i)]);
+    const residence = idxs.map(i => monthly[i]?.residence || 0);
+    const green = idxs.map(i => monthly[i]?.greenLandscape || 0);
+    const pool = idxs.map(i => monthly[i]?.swimmingPool || 0);
+    const openSpace = idxs.map(i => monthly[i]?.openSpace || 0);
+    const cars = idxs.map(i => monthly[i]?.carWashing || 0);
+
+
     const horizontal = this.isSmall();
-    const labelShow = usePercent ? (horizontal ? this.percentLabelShowSmall : this.percentLabelShow) : false;
-    const labelPosition = this.percentLabelPosition ?? (horizontal ? 'insideRight' : 'insideTop');
-    let series = this.seriesData;
-    if (usePercent) {
-      const sums: number[] = this.categories.map((_, i) => this.seriesData.reduce((acc, s) => acc + (s.data[i] ?? 0), 0));
-      series = this.seriesData.map(s => ({
-        name: s.name,
-        data: s.data.map((v, i) => {
-          const sum = sums[i] || 0; return sum > 0 ? +(v * 100 / sum).toFixed(1) : 0;
-        }),
-        color: s.color,
-        barWidth: s.barWidth
-      }));
-    }
-    this.chartHeight = horizontal ? `${Math.max(300, this.categories.length * 42)}px` : '50vh';
+    const width = this.barWidth();
+    this.chartHeight = horizontal ? `${Math.max(300, categories.length * 42)}px` : '50vh';
     this.chartOptions = {
       grid: { containLabel: true },
       tooltip: { trigger: 'axis' },
       legend: {},
-      xAxis: horizontal ? (usePercent ? { type: 'value', max: 100 } : { type: 'value' }) : { type: 'category', data: this.categories },
-      yAxis: horizontal ? { type: 'category', data: this.categories } : (usePercent ? { type: 'value', max: 100 } : { type: 'value' }),
-      series: series.map(s => ({
-        name: s.name,
-        type: 'bar',
-        data: s.data,
-        large: true,
-        itemStyle: s.color ? { color: s.color } : undefined,
-        barWidth: width,
-        barCategoryGap: '15%',
-        barGap: '5%',
-        stack: usePercent ? 'total' : undefined,
-        label: labelShow ? { show: true, position: labelPosition, formatter: ({ value }: any) => (value ? value + '%' : '') } : undefined,
-      }))
-    };
+      xAxis: horizontal
+        ? { type: 'value' }
+        : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
+      yAxis: horizontal
+        ? { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } }
+        : { type: 'value' },
+      series: [
+        { name: 'السكن', type: 'bar', stack: 'total', data: residence, itemStyle: { color: '#1B8354' }, barWidth: width },
+        { name: 'غسل السيارات', type: 'bar', stack: 'total', data: cars, itemStyle: { color: '#166A45' }, barWidth: width },
+        { name: 'المساحة الخضراء', type: 'bar', stack: 'total', data: green, itemStyle: { color: '#54C08A' }, barWidth: width },
+        { name: 'حمام السباحة', type: 'bar', stack: 'total', data: pool, itemStyle: { color: '#E5E7EB' }, barWidth: width },
+        { name: 'الفناء المنزلي', type: 'bar', stack: 'total', data: openSpace, itemStyle: { color: '#14573A' }, barWidth: width },
+      ],
+    } as EChartsOption;
   }
-  ngOnInit() {
-    if (!this.isBrowser) return;
-    this.buildOptions();
-  }
+
   ngOnChanges() {
     if (!this.isBrowser) return;
     this.buildOptions();
