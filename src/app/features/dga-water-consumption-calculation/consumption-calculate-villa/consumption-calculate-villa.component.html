@@ -40,8 +40,8 @@
     <!-- Divider -->
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="mb-4 flex items-center gap-6">
-      <span class="text-[13px] font-medium leading-[14px] text-gray-700">{{ language === 'ar' ? 'عرض أجزاء المسبح؟' :
-        'Show Pool Parts?' }}</span>
+      <span class="text-[13px] font-medium leading-[14px] text-gray-700">{{ language === 'ar' ? 'هل يوجد مسبح ؟' :
+        'Is there a pool?' }}</span>
       <label class="flex items-center gap-2">
         <input type="radio" name="togglePoolParts" [checked]="$any(form.get('ShowPoolParts')?.value) === true"
           (change)="form.get('ShowPoolParts')?.setValue(true)" />
@@ -203,8 +203,7 @@
 <div *ngIf="result" class="mt-6">
   <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'مخطط استهلاك المياه الشهري' :
     'Monthly Water Consumption Chart' }}</h1>
-  <app-chart-consumption [categories]="chartCategories" [seriesData]="chartSeriesData" [stackedPercent]="true"
-    [percentLabelShow]="false" [percentLabelShowSmall]="false"></app-chart-consumption>
+  <app-chart-consumption [data]="result"></app-chart-consumption>
   <div class="mt-8">
     <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'متوسط استهلاك المياه حسب المنطقة'
       :
