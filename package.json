@@ -28,7 +28,6 @@
     "@ngx-dropzone/cdk": "^18.0.0",
     "aos": "^2.3.4",
     "axios": "^1.7.5",
-    "chart.js": "^4.5.1",
     "cheerio": "^1.0.0",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
