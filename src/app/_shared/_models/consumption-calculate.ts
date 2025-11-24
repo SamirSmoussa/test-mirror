@@ -1,12 +1,12 @@
 export interface CalculationResult {
-  Monthly: Record<number, MonthlyBreakdown>;
-  MonthlyBilling: Record<number, MonthlyBilling>;
-  AvgBill: number;
+  monthly: Record<number, MonthlyBreakdown>;
+  monthlyBilling: Record<number, MonthlyBilling>;
+  avgBill: number;
   maxMonth: number;
   minMonth: number;
-  AvgConsumption: number;
-  SummerIncreasePercent: number;
-  WinterDecreasePercent: number;
+  avgConsumption: number;
+  summerIncreasePercent: number;
+  winterDecreasePercent: number;
 }
 
 export interface MonthlyBreakdown {
