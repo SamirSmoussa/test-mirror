@@ -1,12 +1,12 @@
 export interface CalculationResult {
-  Monthly: Record<number, MonthlyBreakdown>;
-  MonthlyBilling: Record<number, MonthlyBilling>;
-  AvgBill: number;
-  MaxMonth: number;
-  MinMonth: number;
-  AvgConsumption: number;
-  SummerIncreasePercent: number;
-  WinterDecreasePercent: number;
+  monthly: Record<number, MonthlyBreakdown>;
+  monthlyBilling: Record<number, MonthlyBilling>;
+  avgBill: number;
+  maxMonth: number;
+  minMonth: number;
+  avgConsumption: number;
+  summerIncreasePercent: number;
+  winterDecreasePercent: number;
 }
 
 export interface MonthlyBreakdown {
@@ -41,8 +41,8 @@ export interface WaterInputModel {
   MeterSize: number;
 }
 
-export interface WaterPayloadFlat{
-    NumPeople: number,
-    NumCars: number,
-    CarWashFreq: number
+export interface WaterPayloadFlat {
+  NumPeople: number,
+  NumCars: number,
+  CarWashFreq: number
 }

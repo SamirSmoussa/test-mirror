@@ -1,28 +1,59 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full mt-6 space-y-4">
   <div>
     <div>
+      <h1></h1>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div>
+        <app-dropdown-input [label]="language === 'ar' ? 'المنطقة' : 'Area'" [isRequired]="true"
+          [formControl]="$any(form.get('Region'))" [options]="saRegionsOptions">
+        </app-dropdown-input>
+      </div>
+
+      <div>
+        <app-dropdown-input [label]="language === 'ar' ? 'المدينة' : 'City'" [isRequired]="true"
+          [formControl]="$any(form.get('City'))" [options]="saCityOptionsFiltered">
+        </app-dropdown-input>
+      </div>
+    </div>
+    <!-- Divider -->
+    <div class="w-full border-t border-gray-300 my-6"></div>
+    <div>
       <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد المقيمين في السكن' : 'Number of residents'"
         [type]="'numeric'" [isRequired]="true" [formControl]="$any(form.get('NumPeople'))"
-        [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
+        [placeholder]="language === 'ar' ? 'رقم' : 'Number'" [maxLength]="10"></app-text-input-modern-2>
     </div>
     <!-- Divider -->
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div>
-        <app-text-input-modern-2
-          [label]="language === 'ar' ? 'المساحة الخضراء (Green Landscape)' : 'Green Landscape Area'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'المساحة الخضراء (م²)' : 'Green Landscape Area'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('LandscapeArea'))"
           [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
       </div>
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد الأشجار (Number of Trees)' : 'Number of Trees'"
-          [type]="'numeric'" [isRequired]="false" [formControl]="$any(form.get('NumTrees'))"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'عدد الأشجار' : 'Number of Trees'" [type]="'numeric'"
+          [isRequired]="false" [formControl]="$any(form.get('NumTrees'))"
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
       </div>
     </div>
     <!-- Divider -->
     <div class="w-full border-t border-gray-300 my-6"></div>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="mb-4 flex items-center gap-6">
+      <span class="text-[13px] font-medium leading-[14px] text-gray-700">{{ language === 'ar' ? 'هل يوجد مسبح ؟' :
+        'Is there a pool?' }}</span>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="togglePoolParts" [checked]="$any(form.get('ShowPoolParts')?.value) === true"
+          (change)="form.get('ShowPoolParts')?.setValue(true)" />
+        <span>{{ language === 'ar' ? 'نعم' : 'Yes' }}</span>
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="togglePoolParts" [checked]="$any(form.get('ShowPoolParts')?.value) === false"
+          (change)="form.get('ShowPoolParts')?.setValue(false)" />
+        <span>{{ language === 'ar' ? 'لا' : 'No' }}</span>
+      </label>
+    </div>
+    <div *ngIf="$any(form.get('ShowPoolParts')?.value)" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div>
         <div class="text-[13px] font-medium leading-[14px] text-gray-700 mb-3">
           {{ language === 'ar' ? 'ابعاد المسبح' : 'Pool Dimensions' }}
@@ -44,7 +75,7 @@
           {{ language === 'ar' ? 'عدد مرات تغير مياه المسبح' : 'Pool Change Frequency' }}
           <!-- <span class="text-[#b52218] ms-1">*</span> -->
         </label>
-        <div class="flex lg:w-[30rem] flex-wrap gap-14">
+        <div class="grid grid-cols-4 gap-4">
           <ng-container *ngFor="let column of monthsColumns">
             <div class="space-y-3">
               <div *ngFor="let m of column" class="flex items-center gap-3">
@@ -65,13 +96,13 @@
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'مساحة فناء المنزل (Open Space Area)' : 'Open Space Area'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'مساحة فناء المنزل (م²)' : 'Open Space Area'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceArea'))"
           [placeholder]="language === 'ar' ? '(متر مربع)' : '(m²)'"></app-text-input-modern-2>
       </div>
 
       <div>
-        <app-text-input-modern-2 [label]="language === 'ar' ? 'تكرار غسيل الفناء شهريا' : 'Open Space Wash Frequency'"
+        <app-text-input-modern-2 [label]="language === 'ar' ? 'تكرار غسيل الفناء شهرياً' : 'Open Space Wash Frequency'"
           [isRequired]="false" [type]="'numeric'" [formControl]="$any(form.get('OpenSpaceWashFreq'))"
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
       </div>
@@ -90,20 +121,7 @@
           [placeholder]="language === 'ar' ? 'رقم' : 'Number'"></app-text-input-modern-2>
       </div>
     </div>
-    <!-- Divider -->
-    <div class="w-full border-t border-gray-300 my-6"></div>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-      <div>
-        <app-dropdown-input [label]="language === 'ar' ? 'المنطقة (Area)' : 'Area'" [isRequired]="false"
-          [(ngModel)]="selectedRegion" [ngModelOptions]="{ standalone: true }" [options]="saRegionsOptions">
-        </app-dropdown-input>
-      </div>
-      <div>
-        <app-dropdown-input [label]="language === 'ar' ? 'المدينة (City)' : 'City'" [isRequired]="false"
-          [(ngModel)]="selectedCity" [ngModelOptions]="{ standalone: true }" [options]="saCityOptionsFiltered">
-        </app-dropdown-input>
-      </div>
-    </div>
+
 
   </div>
   <div class="flex items-center gap-4 ">
@@ -117,27 +135,35 @@
   </div>
 </form>
 
-<!-- chart -->
-<div *ngIf="tableData">
-  <app-chart-consumption [categories]="chartCategories" [seriesData]="chartSeriesData"></app-chart-consumption>
-</div>
-
 <!-- Summary -->
-<div *ngIf="result">
+<div *ngIf="result" class="mt-6">
+  <div>
+    <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'حالة المياه السنوية' :
+      'Consumption Summary' }}</h1>
+  </div>
   <div class="mt-6 p-5 bg-gray-50 border border-gray-200 rounded-lg overflow-x-auto">
     <table class="min-w-full text-sm text-left text-black">
-      <thead class="bg-gray-100 text-black text-xs">
+      <thead class="text-black text-xs">
         <tr>
-          <th class="px-4 py-3">{{ language === 'ar' ? 'حالة المياه السنوية' : 'Annual Water Status' }}</th>
-          <!-- <th class="px-4 py-3">{{ language === 'ar' ? 'القيمة' : 'Value' }}</th> -->
+          <th class="px-4 py-3 font-bold">{{ language === 'ar' ? 'حالة المياه السنوية' : 'Annual Water Status' }}</th>
         </tr>
       </thead>
       <tbody class="bg-white divide-y divide-gray-200">
-        <tr>
+        <!-- <tr>
           <td class="px-4 py-3">{{ language === 'ar' ? 'إجمالي الاستهلاك' : 'Total Consumption' }}</td>
           <td class="px-4 py-3 text-base">{{ summary.totalConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
             'm³' }}</td>
+        </tr> -->
+        <!-- <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'اعلى استهلاك' : 'Max Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ maxConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
+            'm³' }}</td>
         </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'اقل استهلاك' : 'Min Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ minConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
+            'm³' }}</td>
+        </tr> -->
         <tr>
           <td class="px-4 py-3">{{ language === 'ar' ? 'متوسط الاستهلاك' : 'Average Consumption' }}</td>
           <td class="px-4 py-3 text-base">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
@@ -146,6 +172,18 @@
         <tr>
           <td class="px-4 py-3">{{ language === 'ar' ? 'متوسط الفاتورة' : 'Average Bill' }}</td>
           <td class="px-4 py-3 text-base">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}
+          </td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'أعلى استهلاك شهري' : 'Max Monthly Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ maxConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}
+            <span class="text-gray-600">({{ maxMonthLabel }})</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3">{{ language === 'ar' ? 'أدنى استهلاك شهري' : 'Min Monthly Consumption' }}</td>
+          <td class="px-4 py-3 text-base">{{ minConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' : 'm³' }}
+            <span class="text-gray-600">({{ minMonthLabel }})</span>
           </td>
         </tr>
         <tr>
@@ -158,5 +196,19 @@
         </tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<!-- charts -->
+<div *ngIf="result" class="mt-6">
+  <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'مخطط استهلاك المياه الشهري' :
+    'Monthly Water Consumption Chart' }}</h1>
+  <app-chart-consumption [data]="result"></app-chart-consumption>
+  <div class="mt-8">
+    <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'متوسط استهلاك المياه حسب المنطقة'
+      :
+      'Average
+      Water Consumption by Region' }}</h1>
+    <app-average-region-chart></app-average-region-chart>
   </div>
 </div>

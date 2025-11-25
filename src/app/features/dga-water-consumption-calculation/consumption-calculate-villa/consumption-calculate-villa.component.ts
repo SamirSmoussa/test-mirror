@@ -9,11 +9,12 @@ import { ConsumptionCalculator } from '../services/consumption-calculate.service
 import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } from '../../../_shared/_models/consumption-calculate';
 import { CheckboxInputConsumptionComponent } from '../../../_shared/_forms/checkbox-input-consumption/checkbox-input-consumption.component';
 import { ChartConsumptionComponent } from '../chart-consumption/chart-consumption.component';
+import { AverageRegionChartComponent } from '../average-region-chart/average-region-chart.component';
 
 @Component({
   selector: 'app-consumption-calculate-villa',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent, ChartConsumptionComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent, ChartConsumptionComponent, AverageRegionChartComponent],
   templateUrl: './consumption-calculate-villa.component.html',
   styleUrl: './consumption-calculate-villa.component.scss'
 })
@@ -44,6 +45,10 @@ export class ConsumptionCalculateVillaComponent {
   form: FormGroup;
   submitting = false;
   result?: CalculationResult;
+  maxConsumption = 0;
+  minConsumption = 0;
+  maxMonthLabel = '';
+  minMonthLabel = '';
 
   regionOptions: Array<{ value: string; label: string }> = [];
   cityOptions: Array<{ value: string; label: string }> = [];
@@ -52,42 +57,225 @@ export class ConsumptionCalculateVillaComponent {
   selectedRegion: string | null = null;
   selectedCity: string | null = null;
 
-  // Saudi Arabia regions and cities (base data with bilingual labels)
-  private saRegionsBase: Array<{ value: string; labelAr: string; labelEn: string }> = [
-    { value: 'riyadh', labelAr: 'الرياض', labelEn: 'Riyadh' },
-    { value: 'makkah', labelAr: 'مكة المكرمة', labelEn: 'Makkah' },
-    { value: 'madinah', labelAr: 'المدينة المنورة', labelEn: 'Madinah' },
-    { value: 'eastern', labelAr: 'المنطقة الشرقية', labelEn: 'Eastern Province' },
-    { value: 'asir', labelAr: 'عسير', labelEn: 'Asir' },
-    { value: 'tabuk', labelAr: 'تبوك', labelEn: 'Tabuk' },
-    { value: 'hail', labelAr: 'حائل', labelEn: 'Hail' },
-    { value: 'northern-borders', labelAr: 'الحدود الشمالية', labelEn: 'Northern Borders' },
-    { value: 'jazan', labelAr: 'جازان', labelEn: 'Jazan' },
-    { value: 'najran', labelAr: 'نجران', labelEn: 'Najran' },
-    { value: 'al-bahah', labelAr: 'الباحة', labelEn: 'Al Bahah' },
-    { value: 'al-jawf', labelAr: 'الجوف', labelEn: 'Al Jawf' },
-    { value: 'qassim', labelAr: 'القصيم', labelEn: 'Qassim' },
+  private saRegionsBase: Array<{ code: string; value: string; labelAr: string; labelEn: string }> = [
+    { code: 'RD', value: 'riyadh', labelAr: 'الرياض', labelEn: 'Riyadh' },
+    { code: 'QS', value: 'qassim', labelAr: 'القصيم', labelEn: 'Qassim' },
+    { code: 'MK', value: 'makkah', labelAr: 'مكة المكرمة', labelEn: 'Makkah' },
+    {
+      code: 'MD',
+      value: 'madinah',
+      labelAr: 'المدينة المنورة',
+      labelEn: 'Madinah',
+    },
+    {
+      code: 'EP',
+      value: 'eastern',
+      labelAr: 'المنطقة الشرقية',
+      labelEn: 'Eastern Province',
+    },
+    { code: 'TB', value: 'tabuk', labelAr: 'تبوك', labelEn: 'Tabuk' },
+    { code: 'HA', value: 'hail', labelAr: 'حائل', labelEn: "Ha'il" },
+    {
+      code: 'NB',
+      value: 'northern-borders',
+      labelAr: 'الحدود الشمالية',
+      labelEn: 'Northern Borders',
+    },
+    { code: 'JF', value: 'al-jawf', labelAr: 'الجوف', labelEn: 'Al-Jawf' },
+    { code: 'AS', value: 'asir', labelAr: 'عسير', labelEn: 'Asir' },
+    { code: 'JZ', value: 'jazan', labelAr: 'جازان', labelEn: 'Jazan' },
+    { code: 'NJ', value: 'najran', labelAr: 'نجران', labelEn: 'Najran' },
+    { code: 'BH', value: 'al-bahah', labelAr: 'الباحة', labelEn: 'Al Bahah' },
   ];
 
-  private saCitiesBase: Array<{ value: string; region: string; labelAr: string; labelEn: string }> = [
-    { value: 'riyadh-city', region: 'riyadh', labelAr: 'مدينة الرياض', labelEn: 'Riyadh' },
-    { value: 'al-kharj', region: 'riyadh', labelAr: 'الخرج', labelEn: 'Al Kharj' },
-    { value: 'makkah-city', region: 'makkah', labelAr: 'مكة المكرمة', labelEn: 'Makkah City' },
-    { value: 'jeddah', region: 'makkah', labelAr: 'جدة', labelEn: 'Jeddah' },
-    { value: 'medina', region: 'madinah', labelAr: 'المدينة المنورة', labelEn: 'Medina' },
-    { value: 'dammam', region: 'eastern', labelAr: 'الدمام', labelEn: 'Dammam' },
-    { value: 'khobar', region: 'eastern', labelAr: 'الخبر', labelEn: 'Khobar' },
-    { value: 'dhahran', region: 'eastern', labelAr: 'الظهران', labelEn: 'Dhahran' },
-    { value: 'abha', region: 'asir', labelAr: 'أبها', labelEn: 'Abha' },
-    { value: 'khamis-mushait', region: 'asir', labelAr: 'خميس مشيط', labelEn: 'Khamis Mushait' },
-    { value: 'tabuk-city', region: 'tabuk', labelAr: 'تبوك', labelEn: 'Tabuk' },
-    { value: 'hail-city', region: 'hail', labelAr: 'حائل', labelEn: 'Hail' },
-    { value: 'arar', region: 'northern-borders', labelAr: 'عرعر', labelEn: 'Arar' },
-    { value: 'jazan-city', region: 'jazan', labelAr: 'جازان', labelEn: 'Jazan' },
-    { value: 'najran-city', region: 'najran', labelAr: 'نجران', labelEn: 'Najran' },
-    { value: 'al-bahah-city', region: 'al-bahah', labelAr: 'الباحة', labelEn: 'Al Bahah' },
-    { value: 'sakaka', region: 'al-jawf', labelAr: 'سكاكا', labelEn: 'Sakaka' },
-    { value: 'buraydah', region: 'qassim', labelAr: 'بريدة', labelEn: 'Buraydah' },
+  private saCitiesBase: Array<{ code: string; value: string; labelAr: string; labelEn: string; region?: string; provinceCode?: string }> = [
+    // Riyadh Province (RD)
+    { code: 'RUH', value: 'riyadh', labelAr: 'الرياض', labelEn: 'Riyadh', provinceCode: 'RD' },
+    { code: 'DWD', value: 'dawadmi', labelAr: 'الدوادمي', labelEn: 'Dawadmi', provinceCode: 'RD' },
+    { code: 'MJM', value: 'al-majmaah', labelAr: 'المجمعة', labelEn: 'Al Majma\'ah', provinceCode: 'RD' },
+    { code: 'SHQ', value: 'shaqra', labelAr: 'شقراء', labelEn: 'Shaqra', provinceCode: 'RD' },
+    { code: 'ZLF', value: 'zulfi', labelAr: 'الزلفي', labelEn: 'Zulfi', provinceCode: 'RD' },
+    { code: 'HTB', value: 'hotat-bani-tamim', labelAr: 'حوطة بني تميم', labelEn: 'Hotat Bani Tamim', provinceCode: 'RD' },
+    { code: 'DIL', value: 'ad-dilam', labelAr: 'الدلم', labelEn: 'Ad-Dilam', provinceCode: 'RD' },
+    { code: 'HRQ', value: 'al-hareeq', labelAr: 'الحريق', labelEn: 'Al-Hareeq', provinceCode: 'RD' },
+    { code: 'DIR', value: 'diriyah', labelAr: 'الدرعية', labelEn: 'Diriyah', provinceCode: 'RD' },
+    { code: 'HRM', value: 'harmah', labelAr: 'حرمة', labelEn: 'Harmah', provinceCode: 'RD' },
+    { code: 'MZH', value: 'muzahmiyya', labelAr: 'المزاحمية', labelEn: 'Muzahmiyya', provinceCode: 'RD' },
+    { code: 'HWS', value: 'hautat-sudair', labelAr: 'حوطة سدير', labelEn: 'Hautat Sudair', provinceCode: 'RD' },
+    { code: 'DRM', value: 'dhurma', labelAr: 'ضرما', labelEn: 'Dhurma', provinceCode: 'RD' },
+    //newly added cities
+    { code: 'KHA', value: 'al-kharj', labelAr: 'الخرج', labelEn: 'Al Kharj', provinceCode: 'RD' },
+    { code: 'WAD', value: 'wadil-dawaser', labelAr: 'وادي الدواسر', labelEn: 'Wadil-Dawaser', provinceCode: 'RD' },
+    { code: 'QUE', value: 'al-queyah', labelAr: 'القويعية', labelEn: 'Al-Queyah', provinceCode: 'RD' },
+    { code: 'AFJ', value: 'al-aflaj', labelAr: 'الافلاج', labelEn: 'Al-Aflaj', provinceCode: 'RD' },
+    { code: 'AFF', value: 'afeef', labelAr: 'عفيف', labelEn: 'Afeef', provinceCode: 'RD' },
+    { code: 'SEL', value: 'al-selail', labelAr: 'السليل', labelEn: 'Al-Selail', provinceCode: 'RD' },
+    { code: 'RUM', value: 'rumah', labelAr: 'رماح', labelEn: 'Rumah', provinceCode: 'RD' },
+    { code: 'THA', value: 'thadeg', labelAr: 'ثادق', labelEn: 'Thadeg', provinceCode: 'RD' },
+    { code: 'HMA', value: 'huraimelaa', labelAr: 'حريملاء', labelEn: 'Huraimelaa', provinceCode: 'RD' },
+    { code: 'GAT', value: 'al-gatt', labelAr: 'الغاط', labelEn: 'Al-Gatt', provinceCode: 'RD' },
+
+    // Makkah Province (MK)
+    { code: 'MKH', value: 'mecca', labelAr: 'مكة المكرمة', labelEn: 'Mecca', provinceCode: 'MK' },
+    { code: 'JED', value: 'jeddah', labelAr: 'جدة', labelEn: 'Jeddah', provinceCode: 'MK' },
+    { code: 'TAF', value: 'taif', labelAr: 'الطائف', labelEn: 'Taif', provinceCode: 'MK' },
+    { code: 'LTH', value: 'al-lith', labelAr: 'الليث', labelEn: 'Al Lith', provinceCode: 'MK' },
+    { code: 'QNF', value: 'al-qunfudhah', labelAr: 'القنفذة', labelEn: 'Al Qunfudhah', provinceCode: 'MK' },
+    { code: 'RBG', value: 'rabigh', labelAr: 'رابغ', labelEn: 'Rabigh', provinceCode: 'MK' },
+    { code: 'KEC', value: 'king-abdullah-economic-city', labelAr: 'مدينة الملك عبد الله الاقتصادية', labelEn: 'King Abdullah Economic City', provinceCode: 'MK' },
+    //newly added cities
+    { code: 'JAM', value: 'al-jammom', labelAr: 'الجموم', labelEn: 'Al-Jammom', provinceCode: 'MK' },
+    { code: 'KLS', value: 'khulais', labelAr: 'الخليص', labelEn: 'Khulais', provinceCode: 'MK' },
+    { code: 'KAM', value: 'al-kamel', labelAr: 'الكامل', labelEn: 'Al-Kamel', provinceCode: 'MK' },
+    { code: 'KRM', value: 'al-khurma', labelAr: 'الخرمة', labelEn: 'Al-Khurma', provinceCode: 'MK' },
+    { code: 'RAN', value: 'ranya', labelAr: 'رنية', labelEn: 'Ranya', provinceCode: 'MK' },
+    { code: 'TUR', value: 'turba', labelAr: 'تربة', labelEn: 'Turba', provinceCode: 'MK' },
+    { code: 'MUW', value: 'al-muwayh', labelAr: 'المويه', labelEn: 'Al-Muwayh', provinceCode: 'MK' },
+    { code: 'MAY', value: 'al-maysan', labelAr: 'ميسان', labelEn: 'Al-Maysan', provinceCode: 'MK' },
+    { code: 'UDM', value: 'al-udhaym', labelAr: 'أضم', labelEn: 'Al-\'Udhaym', provinceCode: 'MK' },
+    { code: 'ARD', value: 'al-ardhiyat', labelAr: 'العرضيات', labelEn: 'Al-\'Ardhiyat', provinceCode: 'MK' },
+    { code: 'BHR', value: 'bahr', labelAr: 'بحرة', labelEn: 'Bahr', provinceCode: 'MK' },
+
+    // Madinah Province (MD)
+    { code: 'MED', value: 'medina', labelAr: 'المدينة المنورة', labelEn: 'Medina', provinceCode: 'MD' },
+    { code: 'YNB', value: 'yanbu', labelAr: 'ينبع', labelEn: 'Yanbu', provinceCode: 'MD' },
+    { code: 'BDR', value: 'badr', labelAr: 'بدر', labelEn: 'Badr', provinceCode: 'MD' },
+    { code: 'ULA', value: 'al-ula', labelAr: 'العلا', labelEn: 'Al-Ula', provinceCode: 'MD' },
+    { code: 'MDB', value: 'mahd-adh-dahab', labelAr: 'مهد الذهب', labelEn: 'Mahd adh Dhahab', provinceCode: 'MD' },
+    //newly added cities
+    { code: 'KBR', value: 'khaibar', labelAr: 'خيبر', labelEn: 'Khaibar', provinceCode: 'MD' },
+    { code: 'HAN', value: 'al-hannakiyah', labelAr: 'الحناكية', labelEn: 'Al-Hannakiyah', provinceCode: 'MD' },
+    { code: 'AYS', value: 'al-ais', labelAr: 'العيص', labelEn: 'Al-Ais', provinceCode: 'MD' },
+    { code: 'FRA', value: 'wadi-al-fara', labelAr: 'وادي الفرع', labelEn: 'Wadi Al-Fara', provinceCode: 'MD' },
+
+    // Eastern Province (EP)
+    { code: 'DMM', value: 'dammam', labelAr: 'الدمام', labelEn: 'Dammam', provinceCode: 'EP' },
+    { code: 'ASA', value: 'al-ahsa', labelAr: 'الأحساء', labelEn: 'Al-Ahsa', provinceCode: 'EP' },
+    { code: 'KHB', value: 'khobar', labelAr: 'الخبر', labelEn: 'Khobar', provinceCode: 'EP' },
+    { code: 'JBL', value: 'jubail', labelAr: 'الجبيل', labelEn: 'Jubail', provinceCode: 'EP' },
+    { code: 'HFB', value: 'hafr-al-batin', labelAr: 'حفر الباطن', labelEn: 'Hafr Al-Batin', provinceCode: 'EP' },
+    { code: 'QTF', value: 'qatif', labelAr: 'القطيف', labelEn: 'Qatif', provinceCode: 'EP' },
+    { code: 'RST', value: 'ras-tanura', labelAr: 'رأس تنورة', labelEn: 'Ras Tanura', provinceCode: 'EP' },
+    { code: 'KFJ', value: 'khafji', labelAr: 'الخفجي', labelEn: 'Khafji', provinceCode: 'EP' },
+    { code: 'AOD', value: 'al-olayad', labelAr: 'العديد', labelEn: 'Al-Olayad', provinceCode: 'EP' },
+    { code: 'ATA', value: 'abqaiq', labelAr: 'ابقيق', labelEn: 'Abqaiq', provinceCode: 'EP' },
+    { code: 'NAI', value: 'nairyah', labelAr: 'النعيرية', labelEn: 'Nairyah', provinceCode: 'EP' },
+    { code: 'QRA', value: 'qarya-al-olaya', labelAr: 'قرية العليا', labelEn: 'Qarya Al Olaya', provinceCode: 'EP' },
+    { code: 'BYD', value: 'baithah', labelAr: 'البيضاء', labelEn: 'Baithah', provinceCode: 'EP' },
+
+    // Al-Qassim Province (QS)
+    { code: 'BRD', value: 'buraydah', labelAr: 'بريدة', labelEn: 'Buraydah', provinceCode: 'QS' },
+    { code: 'UNZ', value: 'unaizah', labelAr: 'عنيزة', labelEn: 'Unaizah', provinceCode: 'QS' },
+    { code: 'RSS', value: 'ar-rass', labelAr: 'الرس', labelEn: 'Ar Rass', provinceCode: 'QS' },
+    { code: 'BKR', value: 'al-bukayriyah', labelAr: 'البكيرية', labelEn: 'Al Bukayriyah', provinceCode: 'QS' },
+    { code: 'MDN', value: 'al-midhnab', labelAr: 'المذنب', labelEn: 'Al Midhnab', provinceCode: 'QS' },
+    { code: 'BDA', value: 'al-badaya', labelAr: 'البدائع', labelEn: 'Al Badaya', provinceCode: 'QS' },
+    { code: 'ASH', value: 'al-asyah', labelAr: 'الأسياح', labelEn: 'Al Asyah', provinceCode: 'QS' },
+    { code: 'BNH', value: 'an-nabhaniyah', labelAr: 'النبهانية', labelEn: 'An Nabhaniyah', provinceCode: 'QS' },
+    { code: 'AHS', value: 'ash-shimasiyah', labelAr: 'الشماسية', labelEn: 'Ash Shimasiyah', provinceCode: 'QS' },
+    { code: 'AUY', value: 'uyun-al-jawa', labelAr: 'عيون الجواء', labelEn: 'Uyun Al Jawa', provinceCode: 'QS' },
+    { code: 'RKH', value: 'riyadh-al-khabra', labelAr: 'رياض الخبراء', labelEn: 'Riyadh Al Khabra', provinceCode: 'QS' },
+    { code: 'UGF', value: 'uglat-asugoor', labelAr: 'عقلة الصقور', labelEn: 'Uglat Asugoor', provinceCode: 'QS' },
+    { code: 'DHR', value: 'dariyah', labelAr: 'ضريه', labelEn: 'Dariyah', provinceCode: 'QS' },
+    //newly added cities
+    { code: 'ABN', value: 'abnat', labelAr: 'أبانات', labelEn: 'Abanat', provinceCode: 'QS' },
+
+    // Asir Province (AS)
+    { code: 'ABH', value: 'abha', labelAr: 'أبها', labelEn: 'Abha', provinceCode: 'AS' },
+    { code: 'KMS', value: 'khamis-mushait', labelAr: 'خميس مشيط', labelEn: 'Khamis Mushait', provinceCode: 'AS' },
+    { code: 'NMS', value: 'al-namas', labelAr: 'النماص', labelEn: 'Al-Namas', provinceCode: 'AS' },
+    { code: 'BHH', value: 'bisha', labelAr: 'بيشة', labelEn: 'Bisha', provinceCode: 'AS' },
+    { code: 'MHY', value: 'mahayil', labelAr: 'محايل', labelEn: 'Mahayil', provinceCode: 'AS' },
+    { code: 'TGH', value: 'tathlith', labelAr: 'تثليث', labelEn: 'Tathlith', provinceCode: 'AS' },
+    { code: 'TJN', value: 'tuhayat-janub', labelAr: 'ظهران الجنوب', labelEn: 'Tuhayat Janub', provinceCode: 'AS' },
+    { code: 'SRB', value: 'sarat-abidah', labelAr: 'سراة عبيدة', labelEn: 'Sarat Abidah', provinceCode: 'AS' },
+    { code: 'RGJ', value: 'rijal-almaa', labelAr: 'رجال المع', labelEn: 'Rijal Almaa', provinceCode: 'AS' },
+    { code: 'BLQ', value: 'balqarn', labelAr: 'بلقرن', labelEn: 'Balqarn', provinceCode: 'AS' },
+    { code: 'AHJ', value: 'ahad-rufaida', labelAr: 'أحد رفيدة', labelEn: 'Ahad Rufaida', provinceCode: 'AS' },
+    { code: 'MJR', value: 'al-majardah', labelAr: 'المجاردة', labelEn: 'Al-Majardah', provinceCode: 'AS' },
+    { code: 'BRK', value: 'al-birk', labelAr: 'البرك', labelEn: 'Al-Birk', provinceCode: 'AS' },
+    { code: 'BRQ', value: 'bareq', labelAr: 'بارق', labelEn: 'Bareq', provinceCode: 'AS' },
+    { code: 'TNM', value: 'tanuma', labelAr: 'تنومة', labelEn: 'Tanuma', provinceCode: 'AS' },
+    { code: 'HRJ', value: 'al-harajah', labelAr: 'الحرجة', labelEn: 'Al-Harajah', provinceCode: 'AS' },
+    { code: 'TRY', value: 'tareeb', labelAr: 'طريب', labelEn: 'Tareeb', provinceCode: 'AS' },
+    { code: 'AMW', value: 'al-awa', labelAr: 'الامواه', labelEn: 'Al-Awa', provinceCode: 'AS' },
+    //newly added cities
+    { code: 'FSH', value: 'al-farshah', labelAr: 'الفرشة', labelEn: 'Al-Farshah', provinceCode: 'AS' },
+
+    // Tabuk Province (TB)
+    { code: 'TBK', value: 'tabuk', labelAr: 'تبوك', labelEn: 'Tabuk', provinceCode: 'TB' },
+    { code: 'WJH', value: 'al-wajh', labelAr: 'الوجه', labelEn: 'Al Wajh', provinceCode: 'TB' },
+    { code: 'DBA', value: 'duba', labelAr: 'ضباء', labelEn: 'Duba', provinceCode: 'TB' },
+    { code: 'TYM', value: 'tayma', labelAr: 'تيماء', labelEn: 'Tayma', provinceCode: 'TB' },
+    { code: 'MLH', value: 'al-muwailih', labelAr: 'أملج', labelEn: 'Al Muwailih', provinceCode: 'TB' },
+    { code: 'HQL', value: 'haql', labelAr: 'حقل', labelEn: 'Haql', provinceCode: 'TB' },
+    { code: 'ABD', value: 'al-bada', labelAr: 'البدع', labelEn: 'Al Bada', provinceCode: 'TB' },
+
+    // Ha'il Province (HA)
+    { code: 'HAL', value: 'ha-il', labelAr: 'حائل', labelEn: "Ha'il", provinceCode: 'HA' },
+    { code: 'BQA', value: 'baqa', labelAr: 'بقعاء', labelEn: 'Baqa', provinceCode: 'HA' },
+    { code: 'GZL', value: 'al-ghazalah', labelAr: 'الغزالة', labelEn: 'Al-Ghazalah', provinceCode: 'HA' },
+    { code: 'SHN', value: 'ash-shinan', labelAr: 'الشنان', labelEn: 'Ash Shinan', provinceCode: 'HA' },
+    { code: 'HAT', value: 'al-hait', labelAr: 'الحائط', labelEn: 'Al Hait', provinceCode: 'HA' },
+    { code: 'SLM', value: 'as-sulaymi', labelAr: 'السليمي', labelEn: 'As Sulaymi', provinceCode: 'HA' },
+    { code: 'SHM', value: 'ash-shamli', labelAr: 'الشملي', labelEn: 'Ash Shamli', provinceCode: 'HA' },
+    { code: 'MFW', value: 'moqaq', labelEn: 'Moqaq', labelAr: 'موقق', provinceCode: 'HA' },
+    { code: 'SMR', value: 'samra', labelEn: 'Samra', labelAr: 'سميراء', provinceCode: 'HA' },
+
+    // Northern Borders Province (NB)
+    { code: 'ARR', value: 'arar', labelEn: 'Arar', labelAr: 'عرعر', provinceCode: 'NB' },
+    { code: 'RFH', value: 'rafha', labelEn: 'Rafha', labelAr: 'رفحاء', provinceCode: 'NB' },
+    { code: 'TRF', value: 'turaif', labelEn: 'Turaif', labelAr: 'طريف', provinceCode: 'NB' },
+    { code: 'AWQ', value: 'al-uwayqilah', labelEn: 'Al Uwayqilah', labelAr: 'العويقلية', provinceCode: 'NB' },
+    // Jazan Province (JZ)
+    { code: 'JZN', value: 'jizan', labelAr: 'جازان', labelEn: 'Jizan', provinceCode: 'JZ' },
+    { code: 'SBY', value: 'sabya', labelAr: 'صبيا', labelEn: 'Sabya', provinceCode: 'JZ' },
+    { code: 'BSH', value: 'baish', labelAr: 'بيش', labelEn: 'Baish', provinceCode: 'JZ' },
+    { code: 'ABU', value: 'abu-arish', labelAr: 'أبو عريش', labelEn: 'Abu Arish', provinceCode: 'JZ' },
+    { code: 'SMT', value: 'samta', labelAr: 'صامطة', labelEn: 'Samta', provinceCode: 'JZ' },
+    { code: 'DYR', value: 'al-dayer', labelAr: 'الدائر', labelEn: 'Al Dayer', provinceCode: 'JZ' },
+    { code: 'MAS', value: 'al-masarhah', labelAr: 'أحد المسارحة', labelEn: 'Al Masarhah', provinceCode: 'JZ' },
+    { code: 'ADR', value: 'al-aridah', labelAr: 'العارضة', labelEn: 'Al Aridah', provinceCode: 'JZ' },
+    { code: 'AJB', value: 'al-aydabi', labelAr: 'العيدابي', labelEn: 'Al Aydabi', provinceCode: 'JZ' },
+    { code: 'HUR', value: 'haroub', labelAr: 'هروب', labelEn: 'Haroub', provinceCode: 'JZ' },
+    { code: 'FAF', value: 'faifa', labelAr: 'فيفا', labelEn: 'Faifa', provinceCode: 'JZ' },
+    { code: 'TWL', value: 'al-tuwal', labelAr: 'الطوال', labelEn: 'Al Tuwal', provinceCode: 'JZ' },
+    { code: 'RTH', value: 'al-reeth', labelAr: 'الريث', labelEn: 'Al Reeth', provinceCode: 'JZ' },
+    { code: 'DUM', value: 'damad', labelAr: 'ضمد', labelEn: 'Damad', provinceCode: 'JZ' },
+    { code: 'FRS', value: 'farasan-islands', labelAr: 'جزر فرسان', labelEn: 'Farasan Islands', provinceCode: 'JZ' },
+    //newly added cities
+    { code: 'HRT', value: 'al-harth', labelAr: 'الحرث', labelEn: 'Al-Harth', provinceCode: 'JZ' },
+    { code: 'DRB', value: 'al-darb', labelAr: 'الدرب', labelEn: 'Al-Darb', provinceCode: 'JZ' },
+
+    // Najran Province (NJ)
+    { code: 'NJN', value: 'najran', labelEn: 'Najran', labelAr: 'نجران', provinceCode: 'NJ' },
+    { code: 'SRH', value: 'sharurah', labelEn: 'Sharurah', labelAr: 'شرورة', provinceCode: 'NJ' },
+    { code: 'HUB', value: 'hubuna', labelEn: 'Hubuna', labelAr: 'حبونا', provinceCode: 'NJ' },
+    { code: 'BDR', value: 'badr-al-janub', labelEn: 'Badr Al Janub', labelAr: 'بدر الجنوب', provinceCode: 'NJ' },
+    { code: 'YDM', value: 'yadmah', labelEn: 'Yadmah', labelAr: 'يدمة', provinceCode: 'NJ' },
+    { code: 'THR', value: 'thar', labelEn: 'Thar', labelAr: 'ثار', provinceCode: 'NJ' },
+    { code: 'KHS', value: 'khubash', labelEn: 'Khubash', labelAr: 'خباش', provinceCode: 'NJ' },
+    //newly added cities
+    { code: 'KHK', value: 'al-khirkheer', labelEn: 'Al-Khirkheer', labelAr: 'الخرخير', provinceCode: 'NJ' },
+    // Al Bahah Province (BH)
+    { code: 'BAH', value: 'al-bahah', labelEn: 'Al Bahah', labelAr: 'الباحة', provinceCode: 'BH' },
+    { code: 'BLJ', value: 'baljurashi', labelEn: 'Baljurashi', labelAr: 'بلجرشي', provinceCode: 'BH' },
+    { code: 'MND', value: 'al-mandaq', labelEn: 'Al Mandaq', labelAr: 'المندق', provinceCode: 'BH' },
+    { code: 'MKH', value: 'al-makhwah', labelEn: 'Al Makhwah', labelAr: 'المخواة', provinceCode: 'BH' },
+    { code: 'QLW', value: 'qilwah', labelEn: 'Qilwah', labelAr: 'قلوة', provinceCode: 'BH' },
+    { code: 'AQQ', value: 'al-aqiq', labelEn: 'Al Aqiq', labelAr: 'العقيق', provinceCode: 'BH' },
+    { code: 'FRQ', value: 'al-qura', labelEn: 'Al Qura', labelAr: 'القرى', provinceCode: 'BH' },
+    { code: 'BNH', value: 'bani-hassan', labelEn: 'Bani Hassan', labelAr: 'بني حسن', provinceCode: 'BH' },
+    { code: 'GZD', value: 'ghamid-al-zinad', labelEn: 'Ghamid Al-Zinad', labelAr: 'غامد الزناد', provinceCode: 'BH' },
+    { code: 'HJR', value: 'al-hujrah', labelEn: 'Al Hujrah', labelAr: 'الحجرة', provinceCode: 'BH' },
+
+    // Al-Jawf Province (JF)
+    { code: 'SKK', value: 'sakaka', labelEn: 'Sakaka', labelAr: 'سكاكا', provinceCode: 'JF' },
+    { code: 'QRY', value: 'qurayyat', labelEn: 'Qurayyat', labelAr: 'القريات', provinceCode: 'JF' },
+    { code: 'DMJ', value: 'dumat-al-jandal', labelEn: 'Dumat Al-Jandal', labelAr: 'دومة الجندل', provinceCode: 'JF' },
+    { code: 'TBJ', value: 'tabarjal', labelEn: 'Tabarjal', labelAr: 'طبرجل', provinceCode: 'JF' },
+    //newly added cities
+    { code: 'SWR', value: 'al-suwair', labelEn: 'Al-Suwair', labelAr: 'صوير', provinceCode: 'JF' }
   ];
 
   // Mapped options based on current language
@@ -96,11 +284,20 @@ export class ConsumptionCalculateVillaComponent {
     return this.saRegionsBase.map(r => ({ value: r.value, label: isAr ? r.labelAr : r.labelEn }));
   }
 
-  get saCityOptionsFiltered(): Array<{ value: string; label: string }> {
+  get saCityOptionsFiltered(): Array<{ code?: string; value: string; label: string }> {
     const isAr = this.language === 'ar';
-    return this.saCitiesBase
-      .filter(c => !this.selectedRegion || c.region === this.selectedRegion)
-      .map(c => ({ value: c.value, label: isAr ? c.labelAr : c.labelEn }));
+    const selected = this.form?.get('Region')?.value ?? this.selectedRegion ?? '';
+    const selectedCode = this.saRegionsBase.find(r => r.value === selected || r.code === selected)?.code;
+    const filtered = this.saCitiesBase
+      .filter((c: any) => {
+        if (!selected) return true;
+        if (c.region || c.provinceCode) {
+          return (c.region && (c.region === selected || c.region === selectedCode)) || (c.provinceCode && c.provinceCode === selectedCode);
+        }
+        return false;
+      });
+    const list = filtered.length ? filtered : this.saCitiesBase;
+    return list.map((c: any) => ({ code: c.code, value: c.value ?? '', label: isAr ? c.labelAr : c.labelEn }));
   }
 
   months = [
@@ -142,6 +339,7 @@ export class ConsumptionCalculateVillaComponent {
     return +(this.totalBeforeVat + this.totalTax).toFixed(2);
   }
 
+
   // Separate state for interest months selection (not part of reactive form)
   interestSelection: Record<string, boolean> = {};
   selectedInterestMonths: string[] = [];
@@ -165,20 +363,64 @@ export class ConsumptionCalculateVillaComponent {
 
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
     this.form = this.fb.group({
-      NumPeople: [null, [Validators.required, Validators.min(5)]],
-      LandscapeArea: [null, Validators.maxLength(5)],
-      NumTrees: [null, Validators.maxLength(5)],
+      NumPeople: [null, [Validators.required, Validators.min(1), Validators.maxLength(10)]],
+      LandscapeArea: [0],
+      NumTrees: [0],
       PoolDimensionsM: this.fb.array([
-        this.fb.control(null, Validators.maxLength(5)),
-        this.fb.control(null, Validators.maxLength(5)),
-        this.fb.control(null, Validators.maxLength(5)),
+        this.fb.control(0),
+        this.fb.control(0),
+        this.fb.control(0),
       ]),
       PoolChangeMonths: [],
-      OpenSpaceArea: [null, Validators.maxLength(5)],
-      OpenSpaceWashFreq: [null, Validators.maxLength(5)],
-      NumCars: [null, Validators.maxLength(5)],
-      CarWashFreq: [null, Validators.maxLength(5)],
-      MeterSize: [null, Validators.maxLength(5)],
+      ShowPoolParts: [false],
+      Region: [null, [Validators.required]],
+      City: [null, [Validators.required]],
+      OpenSpaceArea: [0],
+      OpenSpaceWashFreq: [0],
+      NumCars: [0],
+      CarWashFreq: [0],
+      MeterSize: [0],
+    });
+
+    const clampDigits = (ctrl: AbstractControl | null, max: number) => {
+      if (!ctrl) return;
+      ctrl.valueChanges.subscribe((val) => {
+        const s = typeof val === 'number' ? String(val) : String(val ?? '');
+        const digits = s.replace(/\D/g, '');
+        if (digits.length > max) {
+          ctrl.setValue(digits.slice(0, max), { emitEvent: false });
+        } else if (digits !== s) {
+          ctrl.setValue(digits, { emitEvent: false });
+        }
+      });
+    };
+
+    const maxLen = 10;
+    clampDigits(this.form.get('NumPeople'), maxLen);
+    clampDigits(this.form.get('LandscapeArea'), maxLen);
+    clampDigits(this.form.get('NumTrees'), maxLen);
+    clampDigits(this.form.get('OpenSpaceArea'), maxLen);
+    clampDigits(this.form.get('OpenSpaceWashFreq'), maxLen);
+    clampDigits(this.form.get('NumCars'), maxLen);
+    clampDigits(this.form.get('CarWashFreq'), maxLen);
+    clampDigits(this.form.get('MeterSize'), maxLen);
+    const dims = this.form.get('PoolDimensionsM') as FormArray;
+    [0, 1, 2].forEach(i => clampDigits(dims.at(i), maxLen));
+
+    const regionCtrl = this.form.get('Region');
+    regionCtrl?.valueChanges.subscribe((val) => {
+      this.selectedRegion = val;
+      this.form.get('City')?.setValue(null);
+    });
+
+    const showPoolCtrl = this.form.get('ShowPoolParts');
+    showPoolCtrl?.valueChanges.subscribe((show) => {
+      if (!show) {
+        dims.at(0).setValue(0, { emitEvent: false });
+        dims.at(1).setValue(0, { emitEvent: false });
+        dims.at(2).setValue(0, { emitEvent: false });
+        this.form.get('PoolChangeMonths')?.setValue([], { emitEvent: false });
+      }
     });
 
     const monthsGroup = this.form.get('months');
@@ -187,9 +429,10 @@ export class ConsumptionCalculateVillaComponent {
     }
 
     this.monthsColumns = [
-      ['Sep', 'Oct', 'Nov', 'Dec'].map((k) => this.months.find((m) => m.key === k)!),
-      ['May', 'Jun', 'Jul', 'Aug'].map((k) => this.months.find((m) => m.key === k)!),
-      ['Jan', 'Feb', 'Mar', 'Apr'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Jan', 'Feb', 'Mar'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Apr', 'May', 'Jun'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Jul', 'Aug', 'Sep'].map((k) => this.months.find((m) => m.key === k)!),
+      ['Oct', 'Nov', 'Dec'].map((k) => this.months.find((m) => m.key === k)!),
     ];
   }
 
@@ -301,12 +544,70 @@ export class ConsumptionCalculateVillaComponent {
       next: (res) => {
         this.result = res;
         this.populateTableAndSummary();
+        this.setMaxConsumption(res.maxMonth);
+        this.setMinConsumption(res.minMonth);
         this.submitting = false;
       },
       error: () => {
         this.submitting = false;
       },
     });
+  }
+
+  setMaxConsumption(maxMonth: number) {
+    const r: any = this.result as any;
+    const monthly = r?.monthly ?? r?.Monthly ?? [];
+    const item = Array.isArray(monthly) ? monthly[maxMonth] : monthly?.[maxMonth];
+    this.maxConsumption = item?.total ?? 0;
+    this.maxMonthLabel = this.monthLabelFromIndex(maxMonth);
+  }
+  setMinConsumption(minMonth: number) {
+    const r: any = this.result as any;
+    const monthly = r?.monthly ?? r?.Monthly ?? [];
+    const item = Array.isArray(monthly) ? monthly[minMonth] : monthly?.[minMonth];
+    this.minConsumption = item?.total ?? 0;
+    this.minMonthLabel = this.monthLabelFromIndex(minMonth);
+  }
+
+  private monthLabelFromIndex(idx: number): string {
+    const monthsEn = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    const monthsAr = [
+      'يناير',
+      'فبراير',
+      'مارس',
+      'أبريل',
+      'مايو',
+      'يونيو',
+      'يوليو',
+      'أغسطس',
+      'سبتمبر',
+      'أكتوبر',
+      'نوفمبر',
+      'ديسمبر',
+    ];
+    const r: any = this.result as any;
+    const monthly = r?.monthly ?? r?.Monthly ?? [];
+    let index = idx;
+    if (Array.isArray(monthly)) {
+      const zeroExists = monthly[0] !== undefined;
+      const oneExists = monthly[1] !== undefined;
+      if (!zeroExists && oneExists) index = idx - 1;
+    }
+    index = Math.max(0, Math.min(11, index));
+    return this.language === 'ar' ? monthsAr[index] : monthsEn[index];
   }
 
   private populateTableAndSummary() {
@@ -414,7 +715,7 @@ export class ConsumptionCalculateVillaComponent {
         Total: e.monthlyItem.total ?? 0,
       };
     });
-    // for deploy
+
     this.tableData = rows;
     this.chartCategories = this.tableData.map((r) => r.Month);
     this.chartSeriesData = [
