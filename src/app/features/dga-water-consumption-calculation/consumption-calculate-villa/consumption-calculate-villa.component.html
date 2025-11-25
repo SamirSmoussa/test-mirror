@@ -211,4 +211,9 @@
       Water Consumption by Region' }}</h1>
     <app-average-region-chart></app-average-region-chart>
   </div>
+  <div class="mt-8">
+    <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'مخطط الفواتير الشهري' :
+      'Monthly Bill Chart' }}</h1>
+    <app-chart-monthly-bill [data]="result"></app-chart-monthly-bill>
+  </div>
 </div>

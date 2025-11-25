@@ -10,11 +10,14 @@ import { CalculationResult, MonthlyBilling, MonthlyBreakdown, WaterInputModel } 
 import { CheckboxInputConsumptionComponent } from '../../../_shared/_forms/checkbox-input-consumption/checkbox-input-consumption.component';
 import { ChartConsumptionComponent } from '../chart-consumption/chart-consumption.component';
 import { AverageRegionChartComponent } from '../average-region-chart/average-region-chart.component';
+import { ChartMonthlyBillComponent } from '../chart-monthly-bill/chart-monthly-bill.component';
+
+
 
 @Component({
   selector: 'app-consumption-calculate-villa',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent, ChartConsumptionComponent, AverageRegionChartComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DropdownInputComponent, TextInputModernComponent2, CheckboxInputConsumptionComponent, DgaButtonComponent, ChartConsumptionComponent, AverageRegionChartComponent, ChartMonthlyBillComponent],
   templateUrl: './consumption-calculate-villa.component.html',
   styleUrl: './consumption-calculate-villa.component.scss'
 })

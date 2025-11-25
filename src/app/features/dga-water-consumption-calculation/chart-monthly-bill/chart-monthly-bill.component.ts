@@ -1,0 +1,96 @@
+import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { Component, HostListener, Inject, Input, OnChanges, PLATFORM_ID } from "@angular/core";
+import { NgxEchartsModule } from "ngx-echarts";
+import { EChartsOption } from "echarts";
+import { CalculationResult } from "../../../_shared/_models/consumption-calculate";
+
+
+@Component({
+    selector: 'app-chart-monthly-bill',
+    standalone: true,
+    imports: [CommonModule, NgxEchartsModule],
+    templateUrl: './chart-monthly-bill.component.html',
+    styleUrls: [],
+})
+export class ChartMonthlyBillComponent implements OnChanges {
+    @Input() data?: CalculationResult;
+    isBrowser = false;
+    chartOptions: any;
+    chartHeight = '50vh';
+
+    constructor(@Inject(PLATFORM_ID) platformId: object) {
+        this.isBrowser = isPlatformBrowser(platformId)
+    }
+
+    private barWidth(): number {
+        if (!this.isBrowser) return 40;
+        const w = window.innerWidth;
+        if (w >= 1280) return 64;
+        if (w >= 768) return 40;
+        return 18;
+    }
+    private isSmall(): boolean { return this.isBrowser && window.innerWidth < 768; }
+
+    private buildOptions() {
+        if (!this.data) { this.chartOptions = {}; return; }
+        const monthly: any = this.data.monthlyBilling as any;
+        const months = Object.keys(monthly).map(m => m);
+        const has0 = Object.prototype.hasOwnProperty.call(monthly, '0');
+        const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
+        const isOneBased = !has0 && has1;
+        const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+        const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
+        const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+        const categories = idxs.map(i => monthsAr[toLabelIdx(i)]);
+        const totals = idxs.map(i => monthly[i]?.totalAfterVat || monthly[i]?.totalBeforeVat || 0);
+        const avg = Number(this.data?.avgBill || 0);
+        const horizontal = this.isSmall();
+        const maxValue = Math.max(...(totals.length ? totals : [0]), avg || 0);
+        const width = this.barWidth();
+        this.chartHeight = horizontal ? `${Math.max(300, categories.length * 42)}px` : '50vh';
+        this.chartOptions = {
+            grid: { containLabel: true },
+            tooltip: { trigger: 'axis' },
+            legend: {},
+            xAxis: horizontal
+                ? { type: 'value', min: 0, max: maxValue }
+                : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
+            yAxis: horizontal
+                ? { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } }
+                : { type: 'value', min: 0, max: maxValue },
+            series: [
+                {
+                    name: 'قيمة الفاتورة',
+                    type: 'bar',
+                    data: totals,
+                    itemStyle: { color: '#1B8354' },
+                    barWidth: width,
+                    markLine: avg > 0 ? {
+                        silent: true,
+                        symbol: 'none',
+                        lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                        itemStyle: { color: '#FF0000' },
+                        emphasis: { lineStyle: { color: '#FF0000' } },
+                        data: [horizontal ? { xAxis: avg, name: 'متوسط الفاتورة', lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: 'متوسط الفاتورة', lineStyle: { color: '#FF0000' } }],
+                        label: { formatter: '{b}: {c}', color: '#FF0000' },
+                    } : undefined,
+                },
+                {
+                    name: 'متوسط الفاتورة',
+                    type: 'line',
+                    data: categories.map(() => avg),
+                    symbol: 'none',
+                    showSymbol: false,
+                    lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                    emphasis: { lineStyle: { color: '#FF0000' } },
+                }
+            ],
+        } as EChartsOption;
+    }
+
+    ngOnChanges() {
+        if (!this.isBrowser) return;
+        this.buildOptions();
+    }
+    @HostListener('window:resize') onResize() { if (this.isBrowser) this.buildOptions(); }
+}
