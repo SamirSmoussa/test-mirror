@@ -27,7 +27,8 @@ import { DgaSlideServicesNationalDay95Component } from "../../../../_shared/dga-
   // app-dga-home
   // National Day 95 changes - start
   // templateUrl: './dga-home-national-day-95.component.html',
-  templateUrl: './dga-home-water-banner.component.html',
+  // templateUrl: './dga-home-water-banner.component.html',
+  templateUrl: './dga-home-innovation.component.html',
   // ./dga-home.component.html
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
