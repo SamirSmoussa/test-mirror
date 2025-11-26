@@ -47,6 +47,7 @@ export class ChartConsumptionComponent implements OnChanges {
     const pool = idxs.map(i => monthly[i]?.swimmingPool || 0);
     const openSpace = idxs.map(i => monthly[i]?.openSpace || 0);
     const cars = idxs.map(i => monthly[i]?.carWashing || 0);
+    const total = idxs.map(i => monthly[i]?.total || 0);
 
 
     const horizontal = this.isSmall();
@@ -68,6 +69,7 @@ export class ChartConsumptionComponent implements OnChanges {
         { name: 'المساحة الخضراء', type: 'bar', stack: 'total', data: green, itemStyle: { color: '#54C08A' }, barWidth: width },
         { name: 'حمام السباحة', type: 'bar', stack: 'total', data: pool, itemStyle: { color: '#E5E7EB' }, barWidth: width },
         { name: 'الفناء المنزلي', type: 'bar', stack: 'total', data: openSpace, itemStyle: { color: '#14573A' }, barWidth: width },
+        { name: 'المجموع الكلي', type: 'bar', stack: 'total', data: total, itemStyle: { color: '#14573A' }, barWidth: width },
       ],
     } as EChartsOption;
   }

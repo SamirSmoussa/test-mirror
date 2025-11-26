@@ -547,8 +547,8 @@ export class ConsumptionCalculateVillaComponent {
       next: (res) => {
         this.result = res;
         this.populateTableAndSummary();
-        this.setMaxConsumption(res.maxMonth);
-        this.setMinConsumption(res.minMonth);
+        this.setMaxConsumption(res.maxMonth + 1);
+        this.setMinConsumption(res.minMonth + 1);
         this.submitting = false;
       },
       error: () => {

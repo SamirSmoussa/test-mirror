@@ -89,19 +89,19 @@ export class AverageRegionChartComponent {
 
 
   newChartAvgData = [
-    { id: 1, area: "الرياض", avg: 65 },
-    { id: 2, area: "مكة المكرمة", avg: 81.3 },
-    { id: 3, area: "المدينة المنورة", avg: 70.1 },
-    { id: 4, area: "المنطقة الشرقية", avg: 68.6 },
-    { id: 5, area: "تبوك", avg: 62.9 },
-    { id: 6, area: "حائل", avg: 29.6 },
-    { id: 7, area: "الجوف", avg: 40.2 },
-    { id: 8, area: "القصيم", avg: 35.4 },
-    { id: 9, area: "الحدود الشمالية", avg: 43.5 },
-    { id: 10, area: "نجران", avg: 22.2 },
-    { id: 11, area: "عسير", avg: 41.1 },
-    { id: 12, area: "جازان", avg: 33.5 },
-    { id: 13, area: "الباحة", avg: 26.6 },
+    { id: 1, area: "الرياض", avg: 66.48 },
+    { id: 2, area: "مكة المكرمة", avg: 81.39 },
+    { id: 3, area: "المدينة المنورة", avg: 69.72 },
+    { id: 4, area: "المنطقة الشرقية", avg: 67.73 },
+    { id: 5, area: "تبوك", avg: 63.00 },
+    { id: 6, area: "حائل", avg: 30.37 },
+    { id: 7, area: "الجوف", avg: 41.73 },
+    { id: 8, area: "القصيم", avg: 36.09 },
+    { id: 9, area: "الحدود الشمالية", avg: 44.64 },
+    { id: 10, area: "نجران", avg: 22.51 },
+    { id: 11, area: "عسير", avg: 42.40 },
+    { id: 12, area: "جازان", avg: 33.09 },
+    { id: 13, area: "الباحة", avg: 29.08 },
   ]
 
 
