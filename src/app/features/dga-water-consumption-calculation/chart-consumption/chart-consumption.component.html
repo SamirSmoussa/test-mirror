@@ -1,5 +1,5 @@
 <div *ngIf="isBrowser" class="w-full flex items-center justify-center mt-6">
 
     <div echarts [options]="chartOptions" class="demo-chart" [style.height]="chartHeight"
-        style="width: 100%; direction: ltr;"></div>
+        [style.direction]="en === 'en' ? 'ltr' : 'rtl'" style="width: 100%;"></div>
 </div>

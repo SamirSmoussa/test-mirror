@@ -43,8 +43,10 @@ export class ChartMonthlyBillComponent implements OnChanges {
         const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
         const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
-        const categories = idxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
-        const totals = idxs.map(i => monthly[i]?.totalAfterVat || monthly[i]?.totalBeforeVat || 0);
+        const isArabic = this.en !== 'en';
+        const orderedIdxs = isArabic ? [...idxs].reverse() : idxs;
+        const categories = orderedIdxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
+        const totals = orderedIdxs.map(i => monthly[i]?.totalAfterVat || monthly[i]?.totalBeforeVat || 0);
         const avg = Number(this.data?.avgBill || 0);
         const horizontal = this.isSmall();
         const maxValue = Math.max(...(totals.length ? totals : [0]), avg || 0);
