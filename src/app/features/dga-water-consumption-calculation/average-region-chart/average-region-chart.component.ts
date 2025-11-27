@@ -20,6 +20,7 @@ export class AverageRegionChartComponent {
   data: ConsumptionData | null = null;
   years: string[] = [];
   selectedYear = '2025';
+  en = $localize`:@@en:en`;
 
   constructor(@Inject(PLATFORM_ID) platformId: object, private http: HttpClient) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -89,19 +90,19 @@ export class AverageRegionChartComponent {
 
 
   newChartAvgData = [
-    { id: 1, area: "الرياض", avg: 65 },
-    { id: 2, area: "مكة المكرمة", avg: 81.3 },
-    { id: 3, area: "المدينة المنورة", avg: 70.1 },
-    { id: 4, area: "المنطقة الشرقية", avg: 68.6 },
-    { id: 5, area: "تبوك", avg: 62.9 },
-    { id: 6, area: "حائل", avg: 29.6 },
-    { id: 7, area: "الجوف", avg: 40.2 },
-    { id: 8, area: "القصيم", avg: 35.4 },
-    { id: 9, area: "الحدود الشمالية", avg: 43.5 },
-    { id: 10, area: "نجران", avg: 22.2 },
-    { id: 11, area: "عسير", avg: 41.1 },
-    { id: 12, area: "جازان", avg: 33.5 },
-    { id: 13, area: "الباحة", avg: 26.6 },
+    { id: 1, area: "الرياض", avg: 66.48 },
+    { id: 2, area: "مكة المكرمة", avg: 81.39 },
+    { id: 3, area: "المدينة المنورة", avg: 69.72 },
+    { id: 4, area: "المنطقة الشرقية", avg: 67.73 },
+    { id: 5, area: "تبوك", avg: 63.00 },
+    { id: 6, area: "حائل", avg: 30.37 },
+    { id: 7, area: "الجوف", avg: 41.73 },
+    { id: 8, area: "القصيم", avg: 36.09 },
+    { id: 9, area: "الحدود الشمالية", avg: 44.64 },
+    { id: 10, area: "نجران", avg: 22.51 },
+    { id: 11, area: "عسير", avg: 42.40 },
+    { id: 12, area: "جازان", avg: 33.09 },
+    { id: 13, area: "الباحة", avg: 29.08 },
   ]
 
 
@@ -111,11 +112,41 @@ export class AverageRegionChartComponent {
     let values: number[] = [];
 
     if (Array.isArray(this.newChartAvgData) && this.newChartAvgData.length) {
-      categories = this.newChartAvgData.map(r => r.area);
+      const enMap: Record<string, string> = {
+        'الرياض': 'Riyadh',
+        'مكة المكرمة': 'Makkah',
+        'المدينة المنورة': 'Madinah',
+        'المنطقة الشرقية': 'Eastern Province',
+        'تبوك': 'Tabuk',
+        'حائل': "Ha'il",
+        'الجوف': 'Al-Jawf',
+        'القصيم': 'Qassim',
+        'الحدود الشمالية': 'Northern Borders',
+        'نجران': 'Najran',
+        'عسير': 'Asir',
+        'جازان': 'Jazan',
+        'الباحة': 'Al Bahah',
+      };
+      categories = this.newChartAvgData.map(r => this.en === 'en' ? (enMap[r.area] ?? r.area) : r.area);
       values = this.newChartAvgData.map(r => r.avg);
     } else if (this.data) {
       const rows = this.data.years[this.selectedYear] ?? [];
-      categories = rows.map(r => r.region);
+      const enMap2: Record<string, string> = {
+        'الرياض': 'Riyadh',
+        'مكة المكرمة': 'Makkah',
+        'المدينة المنورة': 'Madinah',
+        'المنطقة الشرقية': 'Eastern Province',
+        'تبوك': 'Tabuk',
+        'حائل': "Ha'il",
+        'الجوف': 'Al-Jawf',
+        'القصيم': 'Qassim',
+        'الحدود الشمالية': 'Northern Borders',
+        'نجران': 'Najran',
+        'عسير': 'Asir',
+        'جازان': 'Jazan',
+        'الباحة': 'Al Bahah',
+      };
+      categories = rows.map(r => this.en === 'en' ? (enMap2[r.region] ?? r.region) : r.region);
       values = rows.map(r => r.avg);
     } else {
       return;
@@ -129,7 +160,7 @@ export class AverageRegionChartComponent {
       yAxis: { type: 'value', name: '', nameLocation: 'end' },
       series: [
         {
-          name: 'متوسط حجم الاستهلاك بالمتر المكعب',
+          name: this.en === 'en' ? 'Average consumption (m³)' : 'متوسط حجم الاستهلاك بالمتر المكعب',
           type: 'bar',
           data: values,
           large: true,

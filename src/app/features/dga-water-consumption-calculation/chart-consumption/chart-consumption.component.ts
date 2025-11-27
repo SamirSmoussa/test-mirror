@@ -16,6 +16,7 @@ export class ChartConsumptionComponent implements OnChanges {
   chartOptions: any;
   chartHeight = '50vh';
   @Input() data?: CalculationResult;
+  en = $localize`:@@en:en`;
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -33,41 +34,73 @@ export class ChartConsumptionComponent implements OnChanges {
 
   private buildOptions() {
     if (!this.data) { this.chartOptions = {}; return; }
+    const unit = this.en === 'en' ? 'm³' : 'م³';
     const monthly: any = this.data.monthly as any;
     const months = Object.keys(monthly).map(m => m);
     const has0 = Object.prototype.hasOwnProperty.call(monthly, '0');
     const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
     const isOneBased = !has0 && has1;
     const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+    const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
     const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
-    const categories = idxs.map(i => monthsAr[toLabelIdx(i)]);
+    const categories = idxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
     const residence = idxs.map(i => monthly[i]?.residence || 0);
     const green = idxs.map(i => monthly[i]?.greenLandscape || 0);
     const pool = idxs.map(i => monthly[i]?.swimmingPool || 0);
     const openSpace = idxs.map(i => monthly[i]?.openSpace || 0);
     const cars = idxs.map(i => monthly[i]?.carWashing || 0);
+    const total = idxs.map(i => monthly[i]?.total || 0);
 
 
     const horizontal = this.isSmall();
     const width = this.barWidth();
+    const avg = Number(this.data?.avgConsumption || 0);
+    const maxValue = Math.max(...(total.length ? total : [0]), avg || 0);
     this.chartHeight = horizontal ? `${Math.max(300, categories.length * 42)}px` : '50vh';
+    const nameResidence = this.en === 'en' ? 'Residence' : 'السكن';
+    const nameCars = this.en === 'en' ? 'Car Washing' : 'غسل السيارات';
+    const nameGreen = this.en === 'en' ? 'Green Landscape' : 'المساحة الخضراء';
+    const namePool = this.en === 'en' ? 'Swimming Pool' : 'حمام السباحة';
+    const nameOpen = this.en === 'en' ? 'Open Space' : 'الفناء المنزلي';
+    const nameTotal = this.en === 'en' ? 'Total' : 'المجموع الكلي';
+    const labelAvg = this.en === 'en' ? 'Avg Consumption' : 'متوسط الاستهلاك';
     this.chartOptions = {
       grid: { containLabel: true },
-      tooltip: { trigger: 'axis' },
+      tooltip: {
+        trigger: 'axis',
+        formatter: (params: any) => {
+          const list = Array.isArray(params) ? params : [params];
+          const title = list[0]?.axisValueLabel ?? list[0]?.name ?? '';
+          const lines = list.map((p: any) => `${p.seriesName}: ${Number(p.value).toLocaleString()} ${unit}`);
+          return `${title}<br/>${lines.join('<br/>')}`;
+        },
+      },
       legend: {},
       xAxis: horizontal
-        ? { type: 'value' }
+        ? { type: 'value', min: 0, max: maxValue }
         : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
       yAxis: horizontal
         ? { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } }
-        : { type: 'value' },
+        : { type: 'value', min: 0, max: maxValue },
       series: [
-        { name: 'السكن', type: 'bar', stack: 'total', data: residence, itemStyle: { color: '#1B8354' }, barWidth: width },
-        { name: 'غسل السيارات', type: 'bar', stack: 'total', data: cars, itemStyle: { color: '#166A45' }, barWidth: width },
-        { name: 'المساحة الخضراء', type: 'bar', stack: 'total', data: green, itemStyle: { color: '#54C08A' }, barWidth: width },
-        { name: 'حمام السباحة', type: 'bar', stack: 'total', data: pool, itemStyle: { color: '#E5E7EB' }, barWidth: width },
-        { name: 'الفناء المنزلي', type: 'bar', stack: 'total', data: openSpace, itemStyle: { color: '#14573A' }, barWidth: width },
+        { name: nameResidence, type: 'bar', stack: 'total', data: residence, itemStyle: { color: '#1B8354' }, barWidth: width },
+        { name: nameCars, type: 'bar', stack: 'total', data: cars, itemStyle: { color: '#166A45' }, barWidth: width },
+        { name: nameGreen, type: 'bar', stack: 'total', data: green, itemStyle: { color: '#54C08A' }, barWidth: width },
+        { name: namePool, type: 'bar', stack: 'total', data: pool, itemStyle: { color: '#E5E7EB' }, barWidth: width },
+        { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, itemStyle: { color: '#14573A' }, barWidth: width },
+        {
+          name: nameTotal, type: 'bar', stack: 'total', data: total, itemStyle: { color: '#14573A' }, barWidth: width,
+          markLine: avg > 0 ? {
+            silent: true,
+            symbol: 'none',
+            lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+            itemStyle: { color: '#FF0000' },
+            emphasis: { lineStyle: { color: '#FF0000' } },
+            data: [horizontal ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
+            label: { formatter: () => `${labelAvg}: ${avg.toLocaleString()} ${unit}`, color: '#FF0000', position: 'end' },
+          } : undefined,
+        },
       ],
     } as EChartsOption;
   }
