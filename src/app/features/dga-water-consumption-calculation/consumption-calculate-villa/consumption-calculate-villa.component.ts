@@ -710,6 +710,7 @@ export class ConsumptionCalculateVillaComponent {
 
   private monthLabelFromIndex(idx: number): string {
     const monthsEn = [
+      '',
       'January',
       'February',
       'March',
@@ -724,6 +725,7 @@ export class ConsumptionCalculateVillaComponent {
       'December',
     ];
     const monthsAr = [
+      '',
       'يناير',
       'فبراير',
       'مارس',

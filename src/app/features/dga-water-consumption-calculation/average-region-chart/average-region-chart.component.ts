@@ -164,7 +164,7 @@ export class AverageRegionChartComponent {
           type: 'bar',
           data: values,
           large: true,
-          itemStyle: { color: '#14573A' },
+          itemStyle: { color: '#1B8354' },
           barWidth: this.barWidth(),
           barCategoryGap: '20%',
         },

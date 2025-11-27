@@ -40,7 +40,7 @@
     <!-- Divider -->
     <div class="w-full border-t border-gray-300 my-6"></div>
     <div class="mb-4 flex items-center gap-6">
-      <span class="text-[13px] font-medium leading-[14px] text-gray-700">{{ language === 'ar' ? 'هل لديك المسبح ؟' :
+      <span class="text-[13px] font-medium leading-[14px] text-gray-700">{{ language === 'ar' ? 'هل لديك مسبح ؟' :
         'Is there a swimming pool ?' }}</span>
       <label class="flex items-center gap-2">
         <input type="radio" name="togglePoolParts" [checked]="$any(form.get('ShowPoolParts')?.value) === true"
@@ -59,19 +59,19 @@
           {{ language === 'ar' ? 'ابعاد المسبح' : 'Pool Dimensions' }}
         </div>
         <div class="mb-3">
-          <app-dropdown-input [label]="language === 'ar' ? 'اختيار القالب' : 'Select Preset'" [options]="poolOptions"
+          <app-dropdown-input [label]="language === 'ar' ? '' : ''" [options]="poolOptions"
             [formControl]="$any(form.get('PoolPreset'))" (onSelect)="onPoolPresetSelected($event)"></app-dropdown-input>
         </div>
         <div class="grid grid-cols-3 gap-3" *ngIf="$any(form.get('PoolPreset')?.value) === ''">
-          <app-text-input-modern-2 [label]="language === 'ar' ? 'العرض (م)' : 'العرض (m)'" [isRequired]="false"
+          <app-text-input-modern-2 [label]="language === 'ar' ? 'العرض (م)' : 'Width (m)'" [isRequired]="false"
             [type]="'numeric'" [formControl]="$any(poolDimensions.at(0))"
-            [placeholder]="language === 'ar' ? 'العرض' : 'العرض'"></app-text-input-modern-2>
-          <app-text-input-modern-2 [label]="language === 'ar' ? 'الطول (م)' : 'الطول (m)'" [isRequired]="false"
+            [placeholder]="language === 'ar' ? 'العرض' : 'Width'"></app-text-input-modern-2>
+          <app-text-input-modern-2 [label]="language === 'ar' ? 'الطول (م)' : 'Length (m)'" [isRequired]="false"
             [type]="'numeric'" [formControl]="$any(poolDimensions.at(1))"
-            [placeholder]="language === 'ar' ? 'الطول' : 'الطول'"></app-text-input-modern-2>
-          <app-text-input-modern-2 [label]="language === 'ar' ? 'العمق (م)' : 'العمق (m)'" [isRequired]="false"
+            [placeholder]="language === 'ar' ? 'الطول' : 'Length'"></app-text-input-modern-2>
+          <app-text-input-modern-2 [label]="language === 'ar' ? 'العمق (م)' : 'Depth (m)'" [isRequired]="false"
             [type]="'numeric'" [formControl]="$any(poolDimensions.at(2))"
-            [placeholder]="language === 'ar' ? 'العمق' : 'العمق'"></app-text-input-modern-2>
+            [placeholder]="language === 'ar' ? 'العمق' : 'Depth'"></app-text-input-modern-2>
         </div>
       </div>
       <div>
@@ -184,7 +184,7 @@
           <td class="px-4 py-3 text-base">{{ summary.avgConsumption | number:'1.2-2' }} {{ language === 'ar' ? 'م³' :
             'm³' }}</td>
         </tr>
-        <tr>
+        <!-- <tr>
           <td class="px-4 py-3">
             <div class="flex items-center gap-2">
               <span>
@@ -201,7 +201,7 @@
           </td>
           <td class="px-4 py-3 text-base">{{ summary.avgBill | number:'1.2-2' }} {{ language === 'ar' ? 'ر.س' : 'SAR' }}
           </td>
-        </tr>
+        </tr> -->
         <tr>
           <td class="px-4 py-3">
             <div class="flex items-center gap-2">
@@ -276,13 +276,14 @@
     <div>
       <p
         *ngIf="summary?.avgConsumption != null && selectedRegionAvg != null && summary.avgConsumption > selectedRegionAvg">
-        {{ language === 'ar' ? 'معدل استهلاكك عالي' : 'Your average consumption is higher than the average consumption
+        {{ language === 'ar' ? 'استهلاكك للمياه اعلى من متوسط الأستهلاك المعتاد' : 'Your average consumption is higher
+        than the average consumption
         in
         your region.' }}
       </p>
       <p
         *ngIf="summary?.avgConsumption != null && selectedRegionAvg != null && summary.avgConsumption < selectedRegionAvg">
-        {{ language === 'ar' ? 'معدل استهلاكك معتدل، استمر في الحفاظ على هذا النمو' : 'Your water consumption is within
+        {{ language === 'ar' ? "استهلاكك للمياه يقع ضمن النطاق الجيد، استمر" : 'Your water consumption is within
         a
         good range. Keep up the efficient usage!' }}
       </p>
