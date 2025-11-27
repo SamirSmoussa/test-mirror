@@ -105,6 +105,7 @@ export class ChartConsumptionComponent implements OnChanges {
         { name: nameGreen, type: 'bar', stack: 'total', data: green, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#54C08A' }, barWidth: width, barCategoryGap: categoryGap },
         { name: namePool, type: 'bar', stack: 'total', data: pool, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#E5E7EB' }, barWidth: width, barCategoryGap: categoryGap },
         { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
+        { name: nameTotal, type: 'bar', stack: 'total', data: total, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
         {
           name: labelAvg,
           type: 'line',
