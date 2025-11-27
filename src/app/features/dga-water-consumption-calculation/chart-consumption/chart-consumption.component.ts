@@ -27,7 +27,7 @@ export class ChartConsumptionComponent implements OnChanges {
     const w = window.innerWidth;
     if (w >= 1280) return 64; // large on big screens
     if (w >= 768) return 40;  // medium
-    return 18;
+    return 10;
   }
   private isSmall(): boolean { return this.isBrowser && window.innerWidth < 768; }
 
@@ -44,20 +44,24 @@ export class ChartConsumptionComponent implements OnChanges {
     const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
     const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
-    const categories = idxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
-    const residence = idxs.map(i => monthly[i]?.residence || 0);
-    const green = idxs.map(i => monthly[i]?.greenLandscape || 0);
-    const pool = idxs.map(i => monthly[i]?.swimmingPool || 0);
-    const openSpace = idxs.map(i => monthly[i]?.openSpace || 0);
-    const cars = idxs.map(i => monthly[i]?.carWashing || 0);
-    const total = idxs.map(i => monthly[i]?.total || 0);
+    const isArabic = this.en !== 'en';
+    const orderedIdxs = isArabic ? [...idxs].reverse() : idxs;
+    const categories = orderedIdxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
+    const residence = orderedIdxs.map(i => monthly[i]?.residence || 0);
+    const green = orderedIdxs.map(i => monthly[i]?.greenLandscape || 0);
+    const pool = orderedIdxs.map(i => monthly[i]?.swimmingPool || 0);
+    const openSpace = orderedIdxs.map(i => monthly[i]?.openSpace || 0);
+    const cars = orderedIdxs.map(i => monthly[i]?.carWashing || 0);
+    const total = orderedIdxs.map(i => monthly[i]?.total || 0);
 
 
     const horizontal = this.isSmall();
     const width = this.barWidth();
+    const categoryGap = horizontal ? '10%' : '20%';
     const avg = Number(this.data?.avgConsumption || 0);
-    const maxValue = Math.max(...(total.length ? total : [0]), avg || 0);
-    this.chartHeight = horizontal ? `${Math.max(300, categories.length * 42)}px` : '50vh';
+    const maxValueRaw = Math.max(...(total.length ? total : [0]), avg || 0);
+    const maxValue = Math.ceil(maxValueRaw * 1.15);
+    this.chartHeight = horizontal ? `${Math.max(360, categories.length * 56)}px` : '65vh';
     const nameResidence = this.en === 'en' ? 'Residence' : 'السكن';
     const nameCars = this.en === 'en' ? 'Car Washing' : 'غسل السيارات';
     const nameGreen = this.en === 'en' ? 'Green Landscape' : 'المساحة الخضراء';
@@ -69,6 +73,7 @@ export class ChartConsumptionComponent implements OnChanges {
       grid: { containLabel: true },
       tooltip: {
         trigger: 'axis',
+        axisPointer: { type: 'shadow' },
         formatter: (params: any) => {
           const list = Array.isArray(params) ? params : [params];
           const title = list[0]?.axisValueLabel ?? list[0]?.name ?? '';
@@ -78,19 +83,14 @@ export class ChartConsumptionComponent implements OnChanges {
       },
       legend: {},
       xAxis: horizontal
-        ? { type: 'value', min: 0, max: maxValue }
+        ? { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] }
         : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
       yAxis: horizontal
         ? { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } }
-        : { type: 'value', min: 0, max: maxValue },
+        : { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] },
       series: [
-        { name: nameResidence, type: 'bar', stack: 'total', data: residence, itemStyle: { color: '#1B8354' }, barWidth: width },
-        { name: nameCars, type: 'bar', stack: 'total', data: cars, itemStyle: { color: '#166A45' }, barWidth: width },
-        { name: nameGreen, type: 'bar', stack: 'total', data: green, itemStyle: { color: '#54C08A' }, barWidth: width },
-        { name: namePool, type: 'bar', stack: 'total', data: pool, itemStyle: { color: '#E5E7EB' }, barWidth: width },
-        { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, itemStyle: { color: '#14573A' }, barWidth: width },
         {
-          name: nameTotal, type: 'bar', stack: 'total', data: total, itemStyle: { color: '#14573A' }, barWidth: width,
+          name: nameResidence, type: 'bar', stack: 'total', data: residence, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#1B8354' }, barWidth: width, barCategoryGap: categoryGap,
           markLine: avg > 0 ? {
             silent: true,
             symbol: 'none',
@@ -100,6 +100,19 @@ export class ChartConsumptionComponent implements OnChanges {
             data: [horizontal ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
             label: { formatter: () => `${labelAvg}: ${avg.toLocaleString()} ${unit}`, color: '#FF0000', position: 'end' },
           } : undefined,
+        },
+        { name: nameCars, type: 'bar', stack: 'total', data: cars, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#166A45' }, barWidth: width, barCategoryGap: categoryGap },
+        { name: nameGreen, type: 'bar', stack: 'total', data: green, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#54C08A' }, barWidth: width, barCategoryGap: categoryGap },
+        { name: namePool, type: 'bar', stack: 'total', data: pool, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#E5E7EB' }, barWidth: width, barCategoryGap: categoryGap },
+        { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
+        {
+          name: labelAvg,
+          type: 'line',
+          data: categories.map(() => avg),
+          symbol: 'none',
+          showSymbol: false,
+          lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+          emphasis: { lineStyle: { color: '#FF0000' } },
         },
       ],
     } as EChartsOption;
