@@ -20,6 +20,7 @@ export class AverageRegionChartComponent {
   data: ConsumptionData | null = null;
   years: string[] = [];
   selectedYear = '2025';
+  en = $localize`:@@en:en`;
 
   constructor(@Inject(PLATFORM_ID) platformId: object, private http: HttpClient) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -111,11 +112,41 @@ export class AverageRegionChartComponent {
     let values: number[] = [];
 
     if (Array.isArray(this.newChartAvgData) && this.newChartAvgData.length) {
-      categories = this.newChartAvgData.map(r => r.area);
+      const enMap: Record<string, string> = {
+        'الرياض': 'Riyadh',
+        'مكة المكرمة': 'Makkah',
+        'المدينة المنورة': 'Madinah',
+        'المنطقة الشرقية': 'Eastern Province',
+        'تبوك': 'Tabuk',
+        'حائل': "Ha'il",
+        'الجوف': 'Al-Jawf',
+        'القصيم': 'Qassim',
+        'الحدود الشمالية': 'Northern Borders',
+        'نجران': 'Najran',
+        'عسير': 'Asir',
+        'جازان': 'Jazan',
+        'الباحة': 'Al Bahah',
+      };
+      categories = this.newChartAvgData.map(r => this.en === 'en' ? (enMap[r.area] ?? r.area) : r.area);
       values = this.newChartAvgData.map(r => r.avg);
     } else if (this.data) {
       const rows = this.data.years[this.selectedYear] ?? [];
-      categories = rows.map(r => r.region);
+      const enMap2: Record<string, string> = {
+        'الرياض': 'Riyadh',
+        'مكة المكرمة': 'Makkah',
+        'المدينة المنورة': 'Madinah',
+        'المنطقة الشرقية': 'Eastern Province',
+        'تبوك': 'Tabuk',
+        'حائل': "Ha'il",
+        'الجوف': 'Al-Jawf',
+        'القصيم': 'Qassim',
+        'الحدود الشمالية': 'Northern Borders',
+        'نجران': 'Najran',
+        'عسير': 'Asir',
+        'جازان': 'Jazan',
+        'الباحة': 'Al Bahah',
+      };
+      categories = rows.map(r => this.en === 'en' ? (enMap2[r.region] ?? r.region) : r.region);
       values = rows.map(r => r.avg);
     } else {
       return;
@@ -129,7 +160,7 @@ export class AverageRegionChartComponent {
       yAxis: { type: 'value', name: '', nameLocation: 'end' },
       series: [
         {
-          name: 'متوسط حجم الاستهلاك بالمتر المكعب',
+          name: this.en === 'en' ? 'Average consumption (m³)' : 'متوسط حجم الاستهلاك بالمتر المكعب',
           type: 'bar',
           data: values,
           large: true,

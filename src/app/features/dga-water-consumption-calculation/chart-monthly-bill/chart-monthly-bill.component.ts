@@ -17,6 +17,7 @@ export class ChartMonthlyBillComponent implements OnChanges {
     isBrowser = false;
     chartOptions: any;
     chartHeight = '50vh';
+    en = $localize`:@@en:en`;
 
     constructor(@Inject(PLATFORM_ID) platformId: object) {
         this.isBrowser = isPlatformBrowser(platformId)
@@ -39,15 +40,18 @@ export class ChartMonthlyBillComponent implements OnChanges {
         const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
         const isOneBased = !has0 && has1;
         const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+        const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
         const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
-        const categories = idxs.map(i => monthsAr[toLabelIdx(i)]);
+        const categories = idxs.map(i => (this.en === 'en' ? monthsEn[toLabelIdx(i)] : monthsAr[toLabelIdx(i)]));
         const totals = idxs.map(i => monthly[i]?.totalAfterVat || monthly[i]?.totalBeforeVat || 0);
         const avg = Number(this.data?.avgBill || 0);
         const horizontal = this.isSmall();
         const maxValue = Math.max(...(totals.length ? totals : [0]), avg || 0);
         const width = this.barWidth();
         this.chartHeight = horizontal ? `${Math.max(300, categories.length * 42)}px` : '50vh';
+        const nameBill = this.en === 'en' ? 'Bill Value' : 'قيمة الفاتورة';
+        const labelAvg = this.en === 'en' ? 'Average Bill' : 'متوسط الفاتورة';
         this.chartOptions = {
             grid: { containLabel: true },
             tooltip: { trigger: 'axis' },
@@ -60,7 +64,7 @@ export class ChartMonthlyBillComponent implements OnChanges {
                 : { type: 'value', min: 0, max: maxValue },
             series: [
                 {
-                    name: 'قيمة الفاتورة',
+                    name: nameBill,
                     type: 'bar',
                     data: totals,
                     itemStyle: { color: '#1B8354' },
@@ -71,12 +75,12 @@ export class ChartMonthlyBillComponent implements OnChanges {
                         lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
                         itemStyle: { color: '#FF0000' },
                         emphasis: { lineStyle: { color: '#FF0000' } },
-                        data: [horizontal ? { xAxis: avg, name: 'متوسط الفاتورة', lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: 'متوسط الفاتورة', lineStyle: { color: '#FF0000' } }],
+                        data: [horizontal ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
                         label: { formatter: '{b}: {c}', color: '#FF0000' },
                     } : undefined,
                 },
                 {
-                    name: 'متوسط الفاتورة',
+                    name: labelAvg,
                     type: 'line',
                     data: categories.map(() => avg),
                     symbol: 'none',

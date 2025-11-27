@@ -59,6 +59,32 @@ export class ConsumptionCalculateVillaComponent {
   // Separate variables for Area (Region) and City selection
   selectedRegion: string | null = null;
   selectedCity: string | null = null;
+  selectedRegionCode: string | null = null;
+  selectedRegionAvg: number | null = null;
+  highestCategoryPercent: string = '0';
+  highestCategoryKey: string = '';
+  get highestCategoryLabel(): string {
+    const key = this.highestCategoryKey;
+    if (this.language === 'ar') {
+      const map: Record<string, string> = {
+        Residence: 'السكن',
+        CarWashing: 'غسيل السيارات',
+        GreenLandscape: 'المساحة الخضراء',
+        SwimmingPool: 'حمام السباحة',
+        OpenSpace: 'الفناء المنزلي',
+      };
+      return map[key] ?? key;
+    } else {
+      const map: Record<string, string> = {
+        Residence: 'Residence',
+        CarWashing: 'Car Wash',
+        GreenLandscape: 'Green Landscape',
+        SwimmingPool: 'Swimming Pool',
+        OpenSpace: 'Open Space',
+      };
+      return map[key] ?? key;
+    }
+  }
 
   private saRegionsBase: Array<{ code: string; value: string; labelAr: string; labelEn: string }> = [
     { code: 'RD', value: 'riyadh', labelAr: 'الرياض', labelEn: 'Riyadh' },
@@ -343,6 +369,11 @@ export class ConsumptionCalculateVillaComponent {
   }
 
 
+  // get highestCategoryPercent(): number {
+
+  // }
+
+
   // Separate state for interest months selection (not part of reactive form)
   interestSelection: Record<string, boolean> = {};
   selectedInterestMonths: string[] = [];
@@ -374,6 +405,7 @@ export class ConsumptionCalculateVillaComponent {
         this.fb.control(0),
         this.fb.control(0),
       ]),
+      PoolPreset: [''],
       PoolChangeMonths: [],
       ShowPoolParts: [false],
       Region: [null, [Validators.required]],
@@ -413,6 +445,10 @@ export class ConsumptionCalculateVillaComponent {
     const regionCtrl = this.form.get('Region');
     regionCtrl?.valueChanges.subscribe((val) => {
       this.selectedRegion = val;
+      const selectedCode = this.saRegionsBase.find(r => r.value === val || r.code === val)?.code ?? null;
+      this.selectedRegionCode = selectedCode;
+      const avgItem = selectedCode ? this.newChartAvgData.find(d => d.code === selectedCode) : undefined;
+      this.selectedRegionAvg = avgItem?.avg ?? null;
       this.form.get('City')?.setValue(null);
     });
 
@@ -451,6 +487,58 @@ export class ConsumptionCalculateVillaComponent {
     };
   }
 
+  private computeHighestCategoryPercent() {
+    const categories = ['Residence', 'GreenLandscape', 'SwimmingPool', 'OpenSpace', 'CarWashing'];
+    const keyMap: Record<string, string> = {
+      Residence: 'residence',
+      GreenLandscape: 'greenLandscape',
+      SwimmingPool: 'swimmingPool',
+      OpenSpace: 'openSpace',
+      CarWashing: 'carWashing',
+    };
+    const resAny: any = this.result as any;
+    const monthly: any = resAny?.monthly ?? resAny?.Monthly ?? {};
+    const monthsEn = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const monthsAr = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+    const getMonthObj = (i: number) => {
+      if (Array.isArray(monthly)) {
+        // Prefer 0-based arrays, fallback to one-based
+        return monthly[i] ?? monthly[i + 1] ?? null;
+      }
+      const idx1 = i + 1;
+      return monthly[idx1] ?? monthly[i] ?? monthly[String(idx1)] ?? monthly[String(i)] ?? monthly[monthsEn[i]] ?? monthly[monthsAr[i]] ?? null;
+    };
+    const categoryTotals = categories.reduce((acc, cat) => {
+      acc[cat] = 0;
+      for (let i = 0; i < 12; i++) {
+        const monthObj: any = getMonthObj(i);
+        const prop = keyMap[cat] ?? cat;
+        const val = monthObj ? (monthObj[prop] ?? monthObj[cat] ?? 0) : 0;
+        acc[cat] += Number(val) || 0;
+      }
+      return acc;
+    }, {} as Record<string, number>);
+    const totalConsumptionAllCategories = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
+    let highestCategory = '';
+    let highestValue = 0;
+    for (const [cat, val] of Object.entries(categoryTotals)) {
+      if (val > highestValue) {
+        highestValue = val;
+        highestCategory = cat;
+      }
+    }
+    const highestCategoryPercent = totalConsumptionAllCategories
+      ? ((highestValue / totalConsumptionAllCategories) * 100).toFixed(2)
+      : '0';
+    this.highestCategoryPercent = highestCategoryPercent;
+    this.highestCategoryKey = highestCategory;
+  }
   // // chart functionality 
 
   // options: EChartsCoreOption = {
@@ -500,6 +588,53 @@ export class ConsumptionCalculateVillaComponent {
   //   return res;
   // }
 
+  newChartAvgData = [
+    { id: 1, area: "الرياض", avg: 66.48, code: "RD" },
+    { id: 2, area: "مكة المكرمة", avg: 81.39, code: "MK" },
+    { id: 3, area: "المدينة المنورة", avg: 69.72, code: "MD" },
+    { id: 4, area: "المنطقة الشرقية", avg: 67.73, code: "EP" },
+    { id: 5, area: "تبوك", avg: 63.00, code: "TB" },
+    { id: 6, area: "حائل", avg: 30.37, code: "HA" },
+    { id: 7, area: "الجوف", avg: 41.73, code: "JF" },
+    { id: 8, area: "القصيم", avg: 36.09, code: "QS" },
+    { id: 9, area: "الحدود الشمالية", avg: 44.64, code: "NB" },
+    { id: 10, area: "نجران", avg: 22.51, code: "NJ" },
+    { id: 11, area: "عسير", avg: 42.40, code: "AS" },
+    { id: 12, area: "جازان", avg: 33.09, code: "JZ" },
+    { id: 13, area: "الباحة", avg: 29.08, code: "BH" },
+  ]
+
+  private poolOptionsBase: { labelEn: string; labelAr: string; value: string }[] = [
+    { labelEn: 'Small (2x3x1m)', labelAr: 'صغير (2×3×1م)', value: '[2,3,1]' },
+    { labelEn: 'Medium (4x5x2m)', labelAr: 'متوسط (4×5×2م)', value: '[4, 5, 2]' },
+    { labelEn: 'Large (6x8x2m)', labelAr: 'كبير (6×8×2م)', value: '[6,8,2]' },
+    { labelEn: 'Custom', labelAr: 'مخصص', value: '' },
+  ];
+  get poolOptions(): { label: string; value: string }[] {
+    const isAr = this.language === 'ar';
+    return this.poolOptionsBase.map(o => ({ label: isAr ? o.labelAr : o.labelEn, value: o.value }));
+  }
+
+  onPoolPresetSelected(option: any) {
+    const v = option?.value ?? '';
+    if (v === '') {
+      this.poolDimensions.at(0).setValue(0, { emitEvent: false });
+      this.poolDimensions.at(1).setValue(0, { emitEvent: false });
+      this.poolDimensions.at(2).setValue(0, { emitEvent: false });
+      return;
+    }
+    try {
+      const arr = JSON.parse(v);
+      const a0 = Number(arr[0]) || 0;
+      const a1 = Number(arr[1]) || 0;
+      const a2 = Number(arr[2]) || 0;
+      this.poolDimensions.at(0).setValue(a0, { emitEvent: false });
+      this.poolDimensions.at(1).setValue(a1, { emitEvent: false });
+      this.poolDimensions.at(2).setValue(a2, { emitEvent: false });
+    } catch { }
+  }
+
+
   onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -547,8 +682,9 @@ export class ConsumptionCalculateVillaComponent {
       next: (res) => {
         this.result = res;
         this.populateTableAndSummary();
-        this.setMaxConsumption(res.maxMonth + 1);
-        this.setMinConsumption(res.minMonth + 1);
+        this.setMaxConsumption(res.maxMonth);
+        this.setMinConsumption(res.minMonth);
+        this.computeHighestCategoryPercent();
         this.submitting = false;
       },
       error: () => {
