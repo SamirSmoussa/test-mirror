@@ -119,8 +119,8 @@ export class DgaBillCalculatorComponent {
       value: 40,
     },
     {
-      ar: '50 أو أكثر',
-      en: '50 or more',
+      ar: '46-60',
+      en: '46-60',
       value: 50,
     },
   ];
@@ -142,6 +142,8 @@ export class DgaBillCalculatorComponent {
       value: 3,
     },
   ];
+
+  
 
   wastewaterConnectionOptions = [
     {

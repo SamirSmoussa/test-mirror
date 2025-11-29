@@ -26,7 +26,8 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 // } from 'ng-recaptcha-2';
 import { environment } from '../environments/environment';
 import * as echarts from 'echarts/core';
-import { GaugeChart } from 'echarts/charts';
+import { GaugeChart, BarChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent, LegendComponent, TitleComponent, MarkLineComponent } from 'echarts/components';
 import { provideEchartsCore } from 'ngx-echarts';
 import { CanvasRenderer } from 'echarts/renderers';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
@@ -34,7 +35,7 @@ import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 import { PageVisitsService } from './core/services/page-visits.service';
 import { customHeadersInterceptor } from './core/interceptors/custom-headers.interceptor';
 
-echarts.use([GaugeChart, CanvasRenderer]);
+echarts.use([GaugeChart, BarChart, GridComponent, TooltipComponent, LegendComponent, TitleComponent, MarkLineComponent, CanvasRenderer]);
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -110,7 +110,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Water Meter Inspection Guide',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Water_Meter_Inspection_Guide.pdf',
+      id: this.cdn + 'Reports/Water_Meter_Inspection_Guide_2025.pdf',
     },
 
     {
@@ -203,17 +203,17 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
-      TitleAr:
-        'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
-      TitleEn:
-        'Executive Regulations of the Water Law for Regulating Service Provision Activities',
-      categoryAr: 'الأنظمة واللوائح',
-      categoryEn: 'Regulations and rules',
-    },
+    //   id: 'Executive_Regulations_of_the_Water_Law_for_Regulating_Service_Provision_Activities',
+    //   TitleAr:
+    //     'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
+    //   TitleEn:
+    //     'Executive Regulations of the Water Law for Regulating Service Provision Activities',
+    //   categoryAr: 'الأنظمة واللوائح',
+    //   categoryEn: 'Regulations and rules',
+    // },
 
     {
       external: false,
@@ -283,6 +283,15 @@ export class DgaRegulationsRulesComponent implements OnInit {
       id: '2',
       TitleAr: 'نظام المياه لعام 1441هـ',
       TitleEn: 'Water Law 1441H',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+    },
+    {
+      external: false,
+
+      id: 'Rules_for_determining_repair_costs_for_lost_utility_benefits',
+      TitleAr: 'الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
+      TitleEn: 'guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },

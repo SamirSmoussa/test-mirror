@@ -149,7 +149,7 @@ export class SawqiServiceRequestComponent {
         'أداة متقدمة لتقييم جودة المياه باستخدام منهجيات علمية، حيث توفر رؤى​ حول السلامة، والمخاطر، والصحة البيئية؛​لدعم اتخاذ القرارات المستنيرة.';
       this.serviceData.serviceDescription =
         'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.';
-      this.serviceData.contactEmail = 'info@swa.gov.sa';
+      // this.serviceData.contactEmail = 'info@swa.gov.sa';
       this.showLogo = false
     });
   }

@@ -1,11 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-
 interface ToggleOption {
   value: string;
   label: string;
 }
-
 @Component({
   selector: 'app-toggle-button-group',
   template: `
@@ -22,7 +20,7 @@ interface ToggleOption {
         }"
         (click)="onOptionClick(option.value)"
       >
-        {{ option.label }}
+    {{ option.label }}
       </button>
     </div>
   `,
