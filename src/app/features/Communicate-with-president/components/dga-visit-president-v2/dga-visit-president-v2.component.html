@@ -1,35 +1,37 @@
-<!--Loading-->
-<!-- <div *ngIf="showLogo" [@fadeAnimation]
-  class="fixed inset-0 bg-black bg-opacity-20 z-50 lg:z-[100] flex items-center justify-center">
-  <img src="../assets/images/logos/swa-logo-plain.svg" alt="logo" class="w-32 animate-pulse" />
-</div> -->
-
 <div *ngIf="showLogo">
-  <app-dga-loader> </app-dga-loader>
+  <app-dga-loader></app-dga-loader>
 </div>
-
-
 
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
   [isBodyOverlapped]="true" [headerContent]="headerContent">
 
-  <!-- overlapped page -->
-  <section>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
 
+    <!-- MAIN FORM -->
+    <form class="order-2 md:order-1 md:col-span-3" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-    <!-- Main -->
-    <div class="">
-      <!-- Request Type -->
-      <div class="flex justify-center w-full my-6 p-4 ">
-        <app-dga-toggle-button-group (click)="checkType()" [options]="requestTypeOptions"
-          [(selectedValue)]="requestType"></app-dga-toggle-button-group>
-      </div>
+      <!-- ==================== STEP 1: Personal Information ==================== -->
+      <div *ngIf="step === 1">
 
-      <hr class="lg:col-span-2" />
+        <!-- Request Type Toggle -->
+        <div class="lg:col-span-2 mt-4 mb-6">
+          <p class="text-[#1B8354] font-bold text-[18px] text-center mb-6">
+            {{ en == "en" ? "Select Visit Type" : "حدد نوع المقابلة" }}
+          </p>
+          <!-- Add max-w-full and overflow handling -->
+          <div class="flex justify-center w-full max-w-full">
+            <div class="max-w-full scale-90 sm:scale-100 origin-center overflow-x-auto">
+              <app-dga-toggle-button-group (click)="checkType()" [options]="requestTypeOptions"
+                [(selectedValue)]="requestType">
+              </app-dga-toggle-button-group>
+            </div>
+          </div>
+        </div>
 
+        <hr class="lg:col-span-2 mb-6" />
 
-      <form [formGroup]="form" (ngSubmit)="onSubmit()">
-        <div class="grid grid-cols-1  lg:grid-cols-2 gap-6  my-6 ">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
           <!-- First Name -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryFirstName'))"
             [label]="en == 'en' ? 'First Name' : 'الاسم الأول'"
@@ -47,24 +49,24 @@
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
             [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
             [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-            [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="handleCheck()"
-            [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
+            [isNumericOnly]="true" (input)="onIdNumberInput($event)" [customErrorMsg]="en === 'en' 
+              ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' 
+              : 'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
             [startsWith]="['1', '2']">
           </app-text-input-modern-2>
 
           <!-- Phone Number -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
-            [type]="'tel'" [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+            [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
             [placeholder]="en == 'en' ? '05********' : '05********'" [isRequired]="true" [startsWith]="'05'"
-            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)"
-            [customErrorMsg]="en == 'en' ? 'Invalid phone number' : 'رقم الجوال غير صحيح'" [customErrorMsg]="language === 'en' ?
-            'Please enter a valid Saudi mobile number' :
-            'يرجى إدخال رقم جوال سعودي صحيح'">
+            [exactLength]="10" [isNumericOnly]="true" (input)="onNumberInput($event)" [customErrorMsg]="language === 'en' 
+              ? 'Please enter a valid Saudi mobile number' 
+              : 'يرجى إدخال رقم جوال سعودي صحيح'">
           </app-text-input-modern-2>
 
           <!-- Province -->
-          <app-dropdown-input formControlName="beneficiaryRegion" [label]="en == 'en' ? 'Region' : 'المنطقة '"
-            [options]="provinces" [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة '" [isRequired]="true">
+          <app-dropdown-input formControlName="beneficiaryRegion" [label]="en == 'en' ? 'Region' : 'المنطقة'"
+            [options]="provinces" [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'" [isRequired]="true">
           </app-dropdown-input>
 
           <!-- City -->
@@ -73,221 +75,175 @@
             [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'" [isRequired]="true">
           </app-dropdown-input>
 
+        </div>
 
+        <!-- Step 1 Navigation -->
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" [disabled]="!checkFormStep1() || isSending" (click)="proceedToStep2()" class="text-white bg-black px-6 py-2 rounded-md font-medium transition
+                   hover:bg-gray-800 disabled:bg-gray-200 disabled:text-gray-400 
+                   disabled:cursor-not-allowed">
+            {{ en === 'en' ? 'Next: Verify & Continue' : 'التالي: التحقق والمتابعة' }}
+          </button>
+        </div>
 
-          <div class=" lg:col-span-2 text-center mt-10">
-            <p class="text-[#1B8354] font-bold text-[18px] w-full text-center  leading-[14px]  mb-10">
-              {{ en == "en" ? "Visit Location" : "مكان المقابلة" }}
+      </div>
+
+      <!-- ==================== STEP 2: Visit Details ==================== -->
+      <div *ngIf="step === 2">
+
+        <!-- Nafath Success Message -->
+        <div *ngIf="isNafathVerified && requestType === 'Complaint'"
+          class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+          <div class="flex items-center gap-2 text-green-700">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd" />
+            </svg>
+            <p class="font-medium">
+              {{ en === 'en' ? 'Identity Verified Successfully' : 'تم التحقق من الهوية بنجاح' }}
             </p>
-            <app-dga-toggle-button-group [options]="visitTypeOptions"
-              [(selectedValue)]="meetingType"></app-dga-toggle-button-group>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Visit Location -->
+          <div class="lg:col-span-2 mt-4 mb-6">
+            <p class="text-[#1B8354] font-bold text-[18px] text-center mb-6">
+              {{ en == "en" ? "Select Visit Location" : "حدد مكان المقابلة" }}
+            </p>
+            <!-- Add max-w-full and overflow handling -->
+            <div class="flex justify-center w-full max-w-full">
+              <div class="max-w-full scale-90 sm:scale-100 origin-center overflow-x-auto">
+                <app-dga-toggle-button-group [options]="visitTypeOptions" [(selectedValue)]="meetingType">
+                </app-dga-toggle-button-group>
+              </div>
+            </div>
           </div>
 
-        </div>
-        <hr class="lg:col-span-2" />
-
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6  my-6">
-          <!-- Complaint Number Dropdown -->
-
-          <div class="flex flex-col lg:col-span-2 gap-2">
-            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
-              [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
-              [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
-              [isRequired]="true" (ngModelChange)="onComplaintSelection($event)">
+          <!-- Complaint Dropdown (Only for Complaint type) -->
+          <div class="flex flex-col lg:col-span-2 gap-2" *ngIf="requestType === 'Complaint'">
+            <app-dropdown-input formControlName="complaintId"
+              [label]="en == 'en' ? 'Escalated Complaint ID' : 'رقم الشكوى المصعدة للهيئة'" [options]="complaintList"
+              [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'" [isRequired]="true"
+              (ngModelChange)="onComplaintSelection($event)">
             </app-dropdown-input>
 
-            <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
-              *ngIf="!form.get('beneficiaryIdentityNumber')?.value && requestType === 'Complaint'">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p class="text-sm">
-                {{ en === 'en' ?
-                'Please enter National ID Number first' :
-                'ادخل رقم الهوية اولا'
-                }}
-              </p>
-            </div>
-
-            <div
-              *ngIf="complaintList.length == 0 && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
-              class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
+            <!-- No Complaints Message -->
+            <div *ngIf="complaintList.length === 0" class="flex flex-col gap-2 text-[#b52218]">
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <p class="text-sm">
-                  {{ en === 'en' ?
-                  'No complaints found for this National ID Number' :
-                  'لم يتم العثور على شكاوى مصعدة لرقم الهوية المدخل'
-                  }}
+                  {{ en === 'en'
+                  ? 'No complaints found for this National ID'
+                  : 'لم يتم العثور على شكاوى لرقم الهوية' }}
                 </p>
               </div>
-
-
-              <a class="cursor-pointer underline text-sm flex items-center gap-2 transition-all duration-200"
+              <a class="cursor-pointer underline text-sm flex items-center gap-2"
                 [routerLink]="['/services/request-service/escalate-complaints']">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-                {{ en === 'en' ? 'Go to Complaint Escalation Service' : 'اذهب لخدمة تصعيد الشكاوى' }} </a>
+                {{ en === 'en' ? 'Go to Complaint Escalation Service' : 'اذهب لخدمة تصعيد الشكاوى' }}
+              </a>
             </div>
           </div>
 
-
-          <!-- Related Authority Name -->
-          <!-- <app-dropdown-input formControlName="complainRelatedAuthorityName" *ngIf="requestType == 'Complaint'"
-            [label]="en == 'en' ? 'Related Authority' : 'الجهة ذات الصلة'" [options]="companies"
-            [placeholder]="en == 'en' ? 'Related authority' : 'الجهة ذات الصلة'" [isDisabled]="true"
-            (ngModelChange)="whenChoiceNationalWaterCompany($event)">
-          </app-dropdown-input>
-
-
-          <app-text-input-modern-2 *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'"
-            [formControl]="$any(form.get('complainRelatedAuthorityComplaintNumber'))" [isNumericOnly]="true"
-            [label]="en == 'en' ? 'Complainant’s Reference Number' : 'الرقم المرجعي لدى مقدم الخدمة'"
-            [placeholder]="en == 'en' ? 'Reference Number' : 'الرقم المرجعي'" [isDisabled]="true"
-            [customErrorMsg]="getCustomErrorMsg(minLength, maxLength)" [maxLength]="maxLength" [minLength]="minLength"
-            [exactLength]="excaxt">
-          </app-text-input-modern-2> -->
-
-          <!-- Has Met Relevant Party -->
-          <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'">
-            <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-              {{
-              en == "en"
+          <!-- Meeting Questions (for complaints with service provider) -->
+          <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType === 'Complaint'">
+            <label class="text-[13px] font-medium">
+              {{ en == "en"
               ? "Has the relevant party been met?"
-              : "هل تم الاجتماع بالجهة ذات العلاقة؟"
-              }}
+              : "هل تم الاجتماع بالجهة ذات العلاقة؟" }}
             </label>
             <div class="flex space-x-4 rtl:space-x-reverse">
               <label class="inline-flex items-center">
                 <input type="radio" formControlName="complainRelatedAuthorityMeetingHeld" [value]="true"
-                  name="complainRelatedAuthorityMeetingHeld"
-                  class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
-                <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-                  {{ en == "en" ? "Yes" : "نعم" }}
-                </span>
+                  class="form-radio" />
+                <span class="ml-2 rtl:mr-2">{{ en == "en" ? "Yes" : "نعم" }}</span>
               </label>
               <label class="inline-flex items-center">
-                <input type="radio" formControlName="complainRelatedAuthorityMeetingHeld" [value]="false"
-                  name="complainRelatedAuthorityMeetingHeld" checked
-                  class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
-                <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-                  {{ en == "en" ? "No" : "لا" }}
-                </span>
+                <input type="radio" formControlName="complainRelatedAuthorityMeetingHeld" [value]="false" checked
+                  class="form-radio" />
+                <span class="ml-2 rtl:mr-2">{{ en == "en" ? "No" : "لا" }}</span>
               </label>
             </div>
           </div>
 
-          <!-- Prefer Presence of Relevant Party -->
-          <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType == 'Complaint'">
-            <label class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-              {{
-              en == "en"
-              ? "Would you prefer the relevant party to be present at the interview?"
-              : "هل تفضل حضور الجهة ذات العلاقة في المقابلة؟"
-              }}
+          <div class="space-y-4" *ngIf="shouldShowComplaintNumber() && requestType === 'Complaint'">
+            <label class="text-[13px] font-medium">
+              {{ en == "en"
+              ? "Prefer relevant party presence?"
+              : "هل تفضل حضور الجهة ذات العلاقة؟" }}
             </label>
             <div class="flex space-x-4 rtl:space-x-reverse">
               <label class="inline-flex items-center">
                 <input type="radio" formControlName="complainRelatedAuthorityPreferPresence" [value]="true"
-                  name="complainRelatedAuthorityPreferPresence"
-                  class="form-radio h-3 w-3 text-green-600  ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
-                <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-                  {{ en == "en" ? "Yes" : "نعم" }}
-                </span>
+                  class="form-radio" />
+                <span class="ml-2 rtl:mr-2">{{ en == "en" ? "Yes" : "نعم" }}</span>
               </label>
               <label class="inline-flex items-center">
-                <input type="radio" formControlName="complainRelatedAuthorityPreferPresence" [value]="false"
-                  name="complainRelatedAuthorityPreferPresence" checked
-                  class="form-radio h-3 w-3 text-green-600 ring-green-500 focus:ring-green-500 transition duration-50 ease-in-out" />
-                <span
-                  class="ml-2 rtl:mr-2 mt-2 text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center">
-                  {{ en == "en" ? "No" : "لا" }}
-                </span>
+                <input type="radio" formControlName="complainRelatedAuthorityPreferPresence" [value]="false" checked
+                  class="form-radio" />
+                <span class="ml-2 rtl:mr-2">{{ en == "en" ? "No" : "لا" }}</span>
               </label>
             </div>
           </div>
 
-
           <!-- Visit Subject -->
           <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('requestSubject'))"
             [label]="en == 'en' ? 'Visit Subject' : 'عنوان المقابلة'" [placeholder]="en == 'en' ? 'Subject' : 'العنوان'"
-            [isRequired]="true"></app-text-input-modern-2>
+            [isRequired]="true">
+          </app-text-input-modern-2>
 
           <!-- Visit Message -->
           <app-text-input-modern-2 class="lg:col-span-2" [formControl]="$any(form.get('requestMessage'))"
             [type]="'textarea'" [label]="en == 'en' ? 'Visit Purpose' : 'موضوع المقابلة'"
-            [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع المقابلة...'" [description]="
-        en == 'en'
-          ? 'Please provide a brief description of the interview subject'
-          : 'يرجى تقديم وصف موجز لموضوع المقابلة'
-      " [isRequired]="true"></app-text-input-modern-2>
+            [placeholder]="en == 'en' ? 'Message...' : 'موجز موضوع المقابلة...'" [description]="en == 'en' 
+              ? 'Please provide a brief description' 
+              : 'يرجى تقديم وصف موجز'" [isRequired]="true">
+          </app-text-input-modern-2>
 
           <!-- Upload File -->
           <app-file-dropzone class="lg:col-span-2" [control]="$any(form.get('requestFile'))"
             [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
-            [allowedExtensions]="['pdf']" [description]="
-        en == 'en'
-          ? 'Combine all your files in 1 PDF document.'
-          : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
-      "></app-file-dropzone>
-
+            [allowedExtensions]="['pdf']">
+          </app-file-dropzone>
 
         </div>
 
-        <hr class="lg:col-span-2" />
+        <hr class="my-6" />
 
-        <div class=" mt-4">
+        <!-- Agreements -->
+        <div class="flex flex-col gap-5">
+          <app-checkbox-input [(ngModel)]="dataAccuracyChecked" [ngModelOptions]="{ standalone: true }" [label]="en == 'en' 
+              ? 'I declare that all information is accurate' 
+              : 'أقر بأن جميع المعلومات صحيحة'" [isRequiredTrue]="false">
+          </app-checkbox-input>
+        </div>
 
-          <!-- Agreement and Certification -->
-          <div class="flex flex-col gap-5 lg:col-span-2">
-            <!-- <app-checkbox-input
-        class="lg:col-span-2"
-        [(ngModel)]="agreementChecked"
-        [ngModelOptions]="{ standalone: true }"
-        [labelHtml]="
-          en == 'en'
-            ? 'You agree to the services <a href=\'#\' target=\'_blank\' class=\'underline\'>Terms & Conditions</a>.'
-            : 'أنت توافق على <a href=\'#\' target=\'_blank\' class=\'text-blue-600 hover:underline\'>شروط وأحكام</a> الخدمات.'
-        "
-        [isRequiredTrue]="false"
-        [customErrorMessage]="
-          en == 'en'
-            ? 'You must agree to the Terms & Conditions to proceed'
-            : 'يجب عليك الموافقة على الشروط والأحكام للمتابعة'
-        "
-      ></app-checkbox-input> -->
+        <!-- Step 2 Navigation -->
+        <div class="flex justify-between gap-4 mt-6">
+          <button type="button" (click)="backToStep1()" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-md 
+                   hover:bg-gray-50 transition">
+            {{ en === 'en' ? 'Previous' : 'السابق' }}
+          </button>
 
-            <app-checkbox-input class="lg:col-span-2" [(ngModel)]="dataAccuracyChecked"
-              [ngModelOptions]="{ standalone: true }" [label]="
-              en == 'en'
-                      ? 'I declare that all information provided is true and accurate, and I bear full responsibility for the accuracy of this data'
-                      : 'أقر بأن جميع المعلومات الواردة صحيحة ودقيقة، وأتحمل كامل المسؤولية عن صحة هذه البيانات'
-                      " [isRequiredTrue]="false" [customErrorMessage]="
-          en == 'en'
-            ? 'You must confirm that all data is accurate'
-            : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
-        "></app-checkbox-input>
-          </div>
-          <button (mouseenter)="check()" type="submit"
-            [disabled]="form.invalid || agreementChecked || !dataAccuracyChecked"
-            class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
-            {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
+          <button type="submit" [disabled]="form.invalid || !dataAccuracyChecked || isSending" class="text-white bg-black px-6 py-2 rounded-md 
+                   disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed">
+            {{ en === 'en' ? 'Send Request' : 'إرسال الطلب' }}
           </button>
         </div>
 
-      </form>
-    </div>
-  </section>
+      </div>
+
+    </form>
+
+    <!-- STEPPER SIDEBAR -->
+    <app-dga-stepper class="order-1 md:order-2 md:col-span-1" [steps]="serviceStep" [currentStep]="step">
+    </app-dga-stepper>
+
+  </div>
 
 </app-dga-page-container>
