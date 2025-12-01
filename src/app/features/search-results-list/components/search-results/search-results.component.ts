@@ -270,7 +270,8 @@ export class SearchResultsComponent implements AfterViewInit {
   }
 
   removePrefixFromUrl(url: string): string {
-    return url.slice(2);
+    console.log('url',url);
+    return url.slice(3);
   }
 
   removePostFixFromUrl(url: string): string {
