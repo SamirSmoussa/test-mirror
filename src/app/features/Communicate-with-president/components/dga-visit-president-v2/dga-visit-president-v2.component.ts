@@ -827,27 +827,18 @@ export class DgaVisitV2Component implements OnInit {
   }
 
   private fetchUserComplaints(id: any) {
-    let api = this.isProduction
-      ? this.escalationsService.getByNID(id)
-      : this.escalationsService.getClosedComplaintsByNID(id);
-      
+    let api = this.escalationsService.getByNID(id)
+
     api.subscribe({
       next: (res: any) => {
-        // Store raw complaints
+        // res.data is now just an array of integers [1, 2, 3, ...]
         let data = res;
-        this.complaintList = data.data.map((item: any) => {
-          // Transform each complaint into the required format
-          // No time difference calculation or disabled state based on days
+        this.complaintList = data.data.map((complaintId: number) => {
           return {
-            value: item.id,
-            label:
-              item.id +
-              ' - ' +
-              item.title.substring(0, 20) +
-              (item.title.length > 20 ? '...' : ''),
-            creationDate: item.creationDate,
-            disabled: false, // All complaints are now enabled
-            disabledMsg: '', // No disabled message
+            value: complaintId,
+            label: complaintId.toString(), // Just show the ID
+            disabled: false,
+            disabledMsg: '',
           };
         });
         console.log(this.complaintList);

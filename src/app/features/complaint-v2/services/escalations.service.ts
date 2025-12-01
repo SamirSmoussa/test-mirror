@@ -166,12 +166,7 @@ export class EscalationsService {
 
   getByNID(nid: string): Observable<IComplaint> {
     return this.http.get<IComplaint>(
-      `${this.ComplaintEscalationUrl}?nid=${nid}`
-    );
-  }
-  getClosedComplaintsByNID(nid: string): Observable<IComplaint> {
-    return this.http.get<IComplaint>(
-      `${environment.apiUrl}/api/ComplaintEscalation/user-closed-complaints?nid=${nid}`
+      `${this.ComplaintEscalationUrl}-id-list?nid=${nid}`
     );
   }
 }
