@@ -30,7 +30,13 @@ export const routes: Routes = [
       ).then((m) => m.DgaHomeComponent),
     pathMatch: 'full',
   },
-
+  {
+    path: 'innovation',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/innovation/innovation/innovation.component'
+      ).then((m) => m.InnovationComponent),
+  },
   // Static Pages - Lazy load
   {
     path: 'about-us',
@@ -129,6 +135,7 @@ export const routes: Routes = [
     redirectTo: '/services/request-service/escalate-complaints',
     pathMatch: 'full',
   },
+
   {
     path: 'services/request-service/escalate-complaints',
 
@@ -226,13 +233,7 @@ export const routes: Routes = [
         './features/static-pages/components/dga-sustainability/dga-sustainability.component'
       ).then((m) => m.DgaSustainabilityComponent),
   },
-  {
-    path: 'innovation',
-    loadComponent: () =>
-      import(
-        './features/static-pages/components/innovation/innovation/innovation.component'
-      ).then((m) => m.InnovationComponent),
-  },
+
   {
     path: 'community-page',
 
