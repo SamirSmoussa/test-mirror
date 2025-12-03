@@ -31,6 +31,7 @@ export class AverageRegionChartComponent {
     this.buildOptions();
     this.http.get<ConsumptionData>('assets/data/consumption_data.json').subscribe((json) => {
       this.data = json;
+      console.log("ttttttttttttttt", this.data);
       this.years = Object.keys(json?.years ?? {}).sort();
       if (!this.years.includes(this.selectedYear) && this.years.length) {
         this.selectedYear = this.years[this.years.length];

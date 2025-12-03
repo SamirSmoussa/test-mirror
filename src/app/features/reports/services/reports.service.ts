@@ -15,6 +15,19 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
+          ? 'أكادمية المياه'
+          : 'Water Academy',
+      fileUrl: this.en === 'ar' ? (this.cdn +
+        'Reports/water-academy-report-2024-ar.pdf') : (this.cdn +
+        'Reports/water-academy-report-2024-en.pdf'),
+      date: '2025',
+      img:this.en === 'ar' ? ('/assets/images/reports/water-academy-cover-AR.png') : ('/assets/images/reports/water-academy-cover-EN.png'),
+      color: '#1B8354'
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
           ? 'آفاق المياه'
           : 'Water Horizons',
       fileUrl: this.cdn +
