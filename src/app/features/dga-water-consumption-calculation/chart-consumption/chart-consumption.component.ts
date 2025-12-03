@@ -78,6 +78,10 @@ export class ChartConsumptionComponent implements OnChanges {
           const list = Array.isArray(params) ? params : [params];
           const title = list[0]?.axisValueLabel ?? list[0]?.name ?? '';
           const lines = list.map((p: any) => `${p.seriesName}: ${Number(p.value).toLocaleString()} ${unit}`);
+          // add line to display the total
+          const idx = list[0]?.dataIndex ?? 0;
+          const totalValue = (total && total[idx]) ? total[idx] : 0;
+          lines.push(`${nameTotal}: ${Number(totalValue).toLocaleString()} ${unit}`);
           return `${title}<br/>${lines.join('<br/>')}`;
         },
       },
@@ -105,7 +109,7 @@ export class ChartConsumptionComponent implements OnChanges {
         { name: nameGreen, type: 'bar', stack: 'total', data: green, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#54C08A' }, barWidth: width, barCategoryGap: categoryGap },
         { name: namePool, type: 'bar', stack: 'total', data: pool, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#E5E7EB' }, barWidth: width, barCategoryGap: categoryGap },
         { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
-        { name: nameTotal, type: 'bar', stack: 'total', data: total, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
+        // { name: nameTotal, type: 'bar', stack: 'total', data: total, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
         {
           name: labelAvg,
           type: 'line',
