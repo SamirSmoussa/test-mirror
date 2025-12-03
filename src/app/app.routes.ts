@@ -227,6 +227,13 @@ export const routes: Routes = [
       ).then((m) => m.DgaSustainabilityComponent),
   },
   {
+    path: 'innovation',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/innovation/innovation/innovation.component'
+      ).then((m) => m.InnovationComponent),
+  },
+  {
     path: 'community-page',
 
     loadComponent: () =>
@@ -234,6 +241,7 @@ export const routes: Routes = [
         './features/static-pages/components/dga-community-page/dga-community-page.component'
       ).then((m) => m.DgaCommunityPageComponent),
   },
+
   {
     path: 'reports',
 
@@ -645,7 +653,7 @@ export const routes: Routes = [
         './features/dga-water-consumption-calculation/consumption-calculate-main/consumption-calculate-main.component'
       ).then((m) => m.ConsumptionCalculateMainComponent),
   },
-  
+
   // Request Services
   {
     path: 'escalate-complaints-request',
