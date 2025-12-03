@@ -15,7 +15,7 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
-          ? 'أكادمية المياه'
+          ? 'أكاديمية المياه'
           : 'Water Academy',
       fileUrl: this.en === 'ar' ? (this.cdn +
         'Reports/water-academy-report-2024-ar.pdf') : (this.cdn +
