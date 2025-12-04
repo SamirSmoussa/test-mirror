@@ -10,3 +10,10 @@ export interface ICardWithContent {
   content: ILocalizedItem;
   img: string;
 }
+export interface ICardWithImageOnly {
+  img: string;
+}
+export interface ICardWithTextContentOnly {
+  title: ILocalizedItem;
+  content: ILocalizedItem;
+}
