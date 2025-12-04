@@ -52,7 +52,7 @@ export class InnovationComponent {
 
   innovationDescription: ILocalizedItem = {
     en: `Innovation stands at the heart of our priorities, driving sustainable development and elevating the efficiency of water services. Guided by this vision, our strategy focuses on building an integrated ecosystem that optimizes the use of water resources. We work to enhance the performance of water technologies through modernized applications, renewable energy integration, and advanced solutions for water reuse. These efforts contribute to shaping effective models that diversify and safeguard water resources. Today, we play a leading role in establishing a knowledge-driven, technology-enabled ecosystem supported by qualified national talent, an ecosystem that enhances service quality for beneficiaries and advances long-term water sustainability in alignment with the Saudi Vision 2030.`,
-    ar: `إن الابتكار من أهم اولوياتنا ويعد محور ارتكاز جوهري لتحقيق التنمية المستدامة والارتقاء بكفاءة الخدمات المائية. وانطلاقاً من هذا التوجه، ترتكز استراتيجيتنا على تطوير منظومة عمل متكاملة تهدف إلى تعظيم الاستفادة من الموارد المائية المتاحة. ويتحقق ذلك عبر التركيز على تطوير تقنيات التحلية بأقل معدلات استهلاك للطاقة، وتحسين كفاءة الشبكات وتقليل الفاقد باستخدام الحلول الابتكارية، والتوسع فى إعادة استخدام المياه المعالجة، إلى جانب تبنّي نماذج جديدة للشراكة مع القطاع الخاص ودعم البحث والتطوير. ونسعى إلى التحول من إدارة المياه كمورد تقليدي إلى صناعة متقدمة قائمة على المعرفة والتقنية والموارد البشرية المؤهلة، بما يرتقي بجودة الخدمات المقدمة للمستفيدين، وتعزيز الأمن المائي  والحفاظ على استدامة الموارد المائية تماشيا مع رؤية المملكة 2030.`,
+    ar: `إن الابتكار من أهم أولوياتنا ويعد محور ارتكاز جوهري لتحقيق التنمية المستدامة والارتقاء بكفاءة الخدمات المائية. وانطلاقاً من هذا التوجه، ترتكز استراتيجيتنا على تطوير منظومة عمل متكاملة تهدف إلى تعظيم الاستفادة من الموارد المائية المتاحة. ويتحقق ذلك عبر التركيز على تطوير تقنيات التحلية بأقل معدلات استهلاك للطاقة، وتحسين كفاءة الشبكات وتقليل الفاقد باستخدام الحلول الابتكارية، والتوسع فى إعادة استخدام المياه المعالجة، إلى جانب تبنّي نماذج جديدة للشراكة مع القطاع الخاص ودعم البحث والتطوير. ونسعى إلى التحول من إدارة المياه كمورد تقليدي إلى صناعة متقدمة قائمة على المعرفة والتقنية والموارد البشرية المؤهلة، بما يرتقي بجودة الخدمات المقدمة للمستفيدين، وتعزيز الأمن المائي  والحفاظ على استدامة الموارد المائية تماشياً مع رؤية المملكة 2030.`,
   };
 
   wtiiraTitle: ILocalizedItem = {
@@ -97,7 +97,7 @@ export class InnovationComponent {
 
   waterResearchCommunityDescription: ILocalizedItem = {
     en: 'This initiative reflects SWA’s leadership in unifying national and global research efforts across universities and scientific centers, with the aim of generating innovative ideas and solutions across all water-related fields. The first edition was held in Al Khobar in 2023, and the upcoming sixth edition will be hosted by the University of Melbourne in 2026.',
-    ar: `تأتي هذه المبادرة فى اطار دور الهيئة القيادي لتوحيد الجهود البحثية والعلمية للجامعات والمراكز البحثية محليا وعالميا، بهدف تقديم أفكار وحلول ابتكارية فى كافة مجالات المياه. وأقيمت النسخة الأولى فى مدينة الخبر عام 2023، من المقرر احتضان جامعة مانشستر للنسخة القادمة (السادسة) لعام 2026.`,
+    ar: `تأتي هذه المبادرة فى إطار دور الهيئة القيادي لتوحيد الجهود البحثية والعلمية للجامعات والمراكز البحثية محلياً وعالمياً، بهدف تقديم أفكار وحلول ابتكارية فى كافة مجالات المياه. وأقيمت النسخة الأولى فى مدينة الخبر عام 2023، من المقرر احتضان جامعة مانشستر للنسخة القادمة (السادسة) لعام 2026.`,
   };
 
   innovationResearchInNumbersTitle: ILocalizedItem = {
