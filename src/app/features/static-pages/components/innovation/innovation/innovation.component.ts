@@ -143,54 +143,56 @@ export class InnovationComponent {
         text: 'Technology and materials evaluation projects',
       },
       {
-        number: '750+',
+        number: '+750',
         text: 'Ideas submitted from 20 countries around the world',
       },
       {
-        number: '60+',
+        number: '+60',
         text: 'Startups incubated and graduated',
       },
     ],
     ar: [
       {
+        number: '74',
+        text: 'براءة اختراع نوعية مسجلة',
+      },
+      {
+        number: '+339',
+        text: 'تقرير ومنشور علمي',
+      },
+      {
+        number: '228',
+        text: 'بحث تطبيقي',
+      },
+      {
         number: '42',
         text: 'اتفاقية بحثية',
       },
       {
-        number: '228',
-        text: 'الأبحاث التطبيقية',
+        number: '23',
+        text: 'مشروع ابتكاري',
       },
+
       {
-        number: '339',
-        text: 'التقارير والأوراق العلمية',
-      },
-      {
-        number: '74',
-        text: 'براءة اختراع موثقة محليًا',
+        number: '366',
+        text: 'مشاركة في مؤتمرات بحثية',
       },
       {
         number: '122',
-        text: 'مشاريع تقييم الشركات والمواد',
-      },
-      {
-        number: '366',
-        text: 'المشاركة في المؤتمرات البحثية',
+        text: 'مشروع لتقييم التقنيات والمواد',
       },
       {
         number: '419',
         text: 'استكشاف الأجهزة والمشاريع وتحليل المشاريع',
       },
       {
-        number: '23',
-        text: 'المشاريع التجارية',
+        number: '+750',
+        text: 'فكرة ابتكارية مسجلة من 20 دولة حول العالم',
       },
+
       {
-        number: '60+',
-        text: 'شركة شراكة لائحة من تجربة',
-      },
-      {
-        number: '750+',
-        text: 'فكرة مسجلة في 20 دولة حول العالم',
+        number: '+60',
+        text: 'شركة ناشئة تم تخريجها',
       },
     ],
   };
