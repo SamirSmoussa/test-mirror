@@ -258,19 +258,19 @@ export class DgaHomeComponent implements OnInit {
   swaByNumbersCardsData: ICardWithTextContentOnly[] = [   
     {
       title: { en: '+36K', ar: '+36 ألف' },
-      content: { en: 'Regulatory visits', ar: ' زيارة رقابية' }
+      content: { en: 'Regulatory Inspection Visits', ar: ' زيارة رقابية' }
     },    
     {
       title: { en: '+12K', ar: '+12 ألف' },
-      content: { en: 'Resolved escalated complaints', ar: ' شكوى مصعدة  تم معالجتها' }
+      content: { en: 'Resolved Escalated Complaints', ar: ' شكوى مصعدة  تم معالجتها' }
     },         
     {
-      title: { en: '339+', ar: '+339' },
-      content: { en: 'Published scientific papers and reports', ar: 'أوراق وتقارير علمية منشورة' }
+      title: { en: '+339', ar: '339+' },
+      content: { en: 'Published Research Papers and Reports', ar: 'أوراق وتقارير علمية منشورة' }
     }, 
     {
       title: { en: '74', ar: '74' },
-      content: { en: 'Registered patents', ar: 'براءة اختراع نوعية مسجلة' }
+      content: { en: 'Registered Patents', ar: 'براءة اختراع نوعية مسجلة' }
     }, 
   ];
 
@@ -282,20 +282,20 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [    
     {
-      title: { en: '+16 million m³', ar: '+16 مليون م³ ' },
-      content: { en: 'Daily production capacity', ar: 'قدرات الإنتاج اليومي' }
+      title: { en: '+16 million m³/day', ar: '+16 مليون م³ ' },
+      content: { en: 'Daily Production Capacity', ar: 'قدرات الإنتاج اليومي' }
     }, 
     {
       title: { en: '+18K km', ar: '+18 ألف كم' },
-      content: { en: 'Transmission pipelines length', ar: 'أطوال خطوط النقل' }
+      content: { en: 'Transmission Pipelines Length', ar: 'أطوال خطوط النقل' }
     },
     {
       title: { en: '+135K km', ar: '+135 ألف كم' },
-      content: { en: 'Distribution network length', ar: 'أطوال شبكات التوزيع ' }
+      content: { en: 'Distribution Networks Length', ar: 'أطوال شبكات التوزيع ' }
     }, 
     {
       title: { en: '65%', ar: '65%' },
-      content: { en: 'Local content ratio', ar: ' نسبة المحتوى المحلي' }
+      content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' }
     }, 
   ];
 
@@ -334,16 +334,16 @@ export class DgaHomeComponent implements OnInit {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',
     },
     {
-      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
-    },
-    {
       img: '../../assets/images/dga-icons/WaterTransmissionCompany.svg',
     },
     {
-      img: '../../assets/images/dga-icons/MaeeCenter.svg',
+      img: '../../assets/images/dga-icons/SaudiIrrigationOrg.svg',
     },
     {
-      img: '../../assets/images/dga-icons/SaudiIrrigationOrg.svg',
+      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/MaeeCenter.svg',
     },
   ];
 
