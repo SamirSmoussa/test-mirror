@@ -328,6 +328,9 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorCardsData: ICardWithImageOnly[] = [
     {
+      img: '../../assets/images/dga-icons/MinistryOfenvironmentWaterAndAgriculture.jpeg',
+    },
+    {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',
     },
     {
