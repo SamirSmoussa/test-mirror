@@ -1,46 +1,64 @@
 <!-- Home Video Section -->
-<div id="home" class="relative h-[65vh]">
-  <div class="w-full h-full overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
+<div id="home" class="relative h-[70vh]">
+    <div class="w-full h-full overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
-    <div
-      class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10">
-      <div class="h-full w-full relative">
-        <div [ngClass]="{
+        <div
+            class="absolute left-1/2 transform -translate-x-1/2 h-full w-full mx-auto max-w-[1500px] px-5 sm:px-4 lg:px-20 z-10">
+            <div class="h-full w-full relative">
+                <div [ngClass]="{
             'opacity-0': !showContent,
             'animate-fade-fast': showContent
           }" class="absolute bottom-40 end-0 text-white flex flex-col gap-5 justify-center items-center"></div>
 
-        <div [ngClass]="{
+                <div [ngClass]="{
             'opacity-0': !showContent,
             'animate-fade-fast': showContent
-          }" class="absolute text-left bottom-32 start-0 flex flex-col gap-0 items-start">
-          <h1 class="text-shadow ltr:mt-2 rtl:mt-4 dga-text-xl-mobile lg:dga-text-xl-title mb-2 text-white">
-            {{
-            en == "en" ? "Saudi Water Authority" : "الهيئة السعودية للمياه"
-            }}
-          </h1>
-          <p class="text-shadow font-normal ltr:mt-auto rtl:mt-2 text-3xl text-white">
-            {{
-            en == "en" ? "Sustainability and Innovation" : "استدامة وابتكار"
-            }}
-          </p>
+          }" class="absolute text-left lg:bottom-10 bottom-1/3 ml-auto start-0 flex flex-col gap-3 lg:gap-4 items-start">
+                    <h1
+                        class="text-shadow ltr:mt-2 rtl:mt-4 dga-text-xl-mobile lg:dga-text-xl-title mb-2 text-white ltr:lg:w-[656px] ltr:w-auto">
+                        {{
+                        en == "en" ? "The Global Water Sustainability Conference" : "مؤتمر الابتكار في استدامة المياه"
+                        }}
+                    </h1>
+                    <p class="text-shadow font-semibold break-words ltr:mt-auto rtl:mt-2 text-xl text-white">
+                        {{
+                        en == "en" ? "8-10 December 2025" : "8 إلى 10 ديسمبر 2025"
+                        }}
+                    </p>
+                    <p class="text-shadow font-semibold break-words ltr:mt-auto rtl:mt-2 text-xl text-white">
+                        {{
+                        en == "en" ? "8:00AM to 5:00PM" : "من الساعة 8:00 صباحًا حتى 5:00 مساءً"
+                        }}
+                    </p>
+                    <p class="text-shadow font-light mb-3 ltr:mt-auto rtl:mt-2 text-xl text-white">
+                        {{
+                        en == "en" ? "The Ritz-Carlton, Jeddah" : "فندق الريتزكارلتون، جدة"
+                        }}
+                    </p>
+                    <div>
+                        <a href="https://idwsc.com/tickets"
+                            class="text-black bg-white py-2 px-6 rounded-md w-36 transition-all duration-200 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] disabled:cursor-not-allowed">
+                            {{ en == "en" ? "Register now" : "سجل الأن" }}
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
 
-    <ng-container *ngIf="isBrowser">
-      <video *ngIf="!isSmallScreen" class="animate-fade w-full h-full object-cover object-center opacity-80"
-        preload="metadata" autoplay [muted]="true" muted loop playsinline webkit-playsinline>
-        <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Website_V10_Desktop.mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover object-center" preload="metadata"
-        autoplay [muted]="true" muted loop playsinline webkit-playsinline style="z-index: -1; opacity: 1">
-        <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Website_V10_Mobile.mp4" />
-      </video>
-    </ng-container>
-  </div>
+        <ng-container *ngIf="isBrowser">
+            <video *ngIf="!isSmallScreen" class="animate-fade w-full h-full object-cover object-center opacity-80"
+                preload="metadata" autoplay [muted]="true" muted loop playsinline webkit-playsinline>
+                <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Innovation_Desktop.MOV" />
+                Your browser does not support the video tag.
+            </video>
+            <video *ngIf="isSmallScreen" class="animate-fade w-full h-full object-cover object-center"
+                preload="metadata" autoplay [muted]="true" muted loop playsinline webkit-playsinline
+                style="z-index: -1; opacity: 1">
+                <source src="https://swa-cdn.swa.gov.sa/swa/SWA_Innovation_Desktop.MOV" />
+            </video>
+        </ng-container>
+    </div>
 </div>
 
 <!-- no event now -->

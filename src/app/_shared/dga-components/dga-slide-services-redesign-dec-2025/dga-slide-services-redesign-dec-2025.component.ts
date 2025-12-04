@@ -83,48 +83,14 @@ export class DgaSlideServicesRedesignDec2025Component {
 
   ngAfterViewInit(): void {
     if (this.isBrowser) {
-      this.eService.loadAllServices().subscribe((data: any) => {
+      this.eService.loadAllServicesV2ForRedesignDec2025().subscribe((data: any) => {
         this.serviceData = data.filter((service: any) =>
-          service.beneficiaries.includes('Individual')
-          || service.beneficiaries.includes('Business')
-        );
-
-        this.serviceData.sort((a, b) => {
-          // Check if service has beneficiaries array
-          const hasIndividualA =
-            a.beneficiaries
-            && (
-              a.beneficiaries.includes('Individual')
-              || a.beneficiaries.includes('Business')
-            );
-          const hasIndividualB =
-            b.beneficiaries
-            && (
-              b.beneficiaries.includes('Individual')
-              || b.beneficiaries.includes('Business')
-            );
-
-          // Check if service is AI
-          const isAiA = a.isAi === true;
-          const isAiB = b.isAi === true;
-
-          // Primary sort: AI services first
-          if (isAiA && !isAiB) {
-            return -1; // a comes before b
-          } else if (!isAiA && isAiB) {
-            return 1; // b comes before a
-          }
-
-          // Secondary sort: Individual services first (within same AI category)
-          if (hasIndividualA && !hasIndividualB) {
-            return -1; // a comes before b
-          } else if (!hasIndividualA && hasIndividualB) {
-            return 1; // b comes before a
-          }
-
-          // If both conditions are equal, maintain original order
-          return 0;
-        });
+          (
+            service.beneficiaries.includes('Individual')
+            || service.beneficiaries.includes('Business')
+          )
+        );      
+        
 
         this.filterServiceData(this.selctedType);
       });
@@ -161,16 +127,18 @@ export class DgaSlideServicesRedesignDec2025Component {
   }
 
   filterServiceData(type: string) {
-    console.log('type', type);
-    this.selctedType = type;
+    this.selctedType = type;    
+    let individualServicesToDisplay = ['18', '23', '21', '22']
+    let businessServicesToDisplay = ['26','27','2','21'];
     this.filterdService = this.serviceData.filter((service: any) => {
       // if (type === 'All') return true;
       // if (type == 'License' && service.id != '25') {
       //   return service.category == type;
       // }
       return (
-        service.beneficiaries.includes(type) ||
-        service.beneficiariesAr.includes(type)
+        type==='Individual' ? individualServicesToDisplay.includes(service.id) : businessServicesToDisplay.includes(service.id) 
+        && (service.beneficiaries.includes(type) ||
+        service.beneficiariesAr.includes(type))
       );
     });
     // console.log(this.filterdService);

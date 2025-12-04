@@ -97,11 +97,11 @@ export class DgaHomeComponent implements OnInit {
     ar: 'أدوار الهيئة',
   };
   authorityRolesRedesignDec2025: ILocalizedItem = {
-    en:'SWA Roles',
+    en:'Strategic Focus Areas',
     ar:'محاور التركيز الاستراتيجية'
   };
   authorityRolesArticleRedesignDec2025: ILocalizedItem = {
-    en: 'SWA oversees the regulation of water-related activities and services, ensuring effective monitoring and continuous development across the following strategic pillars:',
+    en: 'The Authority\'s mandate is centered on clearly defined strategic pillars that enhance the efficiency and sustainability of the water sector.',
     ar: 'ترتكز مهام الهيئة على محاور استرتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:'
   }
   authorityRolesArticle: ILocalizedItem = {
@@ -257,15 +257,15 @@ export class DgaHomeComponent implements OnInit {
 
   swaByNumbersCardsData: ICardWithTextContentOnly[] = [   
     {
-      title: { en: '+36,000', ar: '+36 ألف' },
+      title: { en: '+36K', ar: '+36 ألف' },
       content: { en: 'Regulatory visits', ar: ' زيارة رقابية' }
     },    
     {
-      title: { en: '+12,000', ar: '+12 ألف' },
+      title: { en: '+12K', ar: '+12 ألف' },
       content: { en: 'Resolved escalated complaints', ar: ' شكوى مصعدة  تم معالجتها' }
     },         
     {
-      title: { en: '339+', ar: '339+' },
+      title: { en: '339+', ar: '+339' },
       content: { en: 'Published scientific papers and reports', ar: 'أوراق وتقارير علمية منشورة' }
     }, 
     {
@@ -286,11 +286,11 @@ export class DgaHomeComponent implements OnInit {
       content: { en: 'Daily production capacity', ar: 'قدرات الإنتاج اليومي' }
     }, 
     {
-      title: { en: '+18,000 km', ar: '+18 ألف كم' },
+      title: { en: '+18K km', ar: '+18 ألف كم' },
       content: { en: 'Transmission pipelines length', ar: 'أطوال خطوط النقل' }
     },
     {
-      title: { en: '+135,000 km', ar: '+135 ألف كم' },
+      title: { en: '+135K km', ar: '+135 ألف كم' },
       content: { en: 'Distribution network length', ar: 'أطوال شبكات التوزيع ' }
     }, 
     {
@@ -328,7 +328,7 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorCardsData: ICardWithImageOnly[] = [
     {
-      img: '../../assets/images/dga-icons/MinistryOfenvironmentWaterAndAgriculture.jpeg',
+      img: '../../assets/images/dga-icons/MinistryOfenvironmentWaterAndAgriculture.svg',
     },
     {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',

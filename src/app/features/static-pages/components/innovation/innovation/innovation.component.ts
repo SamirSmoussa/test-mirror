@@ -96,7 +96,7 @@ export class InnovationComponent {
   };
 
   waterResearchCommunityDescription: ILocalizedItem = {
-    en: 'This initiative reflects SWA’s leadership in unifying national and global research efforts across universities and scientific centers, with the aim of generating innovative ideas and solutions across all water-related fields. The first edition was held in Al Khobar in 2023, and the upcoming sixth edition will be hosted by the University of Melbourne in 2026.',
+    en: 'This initiative reflects SWA’s leadership in unifying national and global research efforts across universities and scientific centers, with the aim of generating innovative ideas and solutions across all water-related fields. The first edition was held in Al Khobar in 2023, and the upcoming sixth edition will be hosted by the University of Manchester in 2026.',
     ar: `تأتي هذه المبادرة فى إطار دور الهيئة القيادي لتوحيد الجهود البحثية والعلمية للجامعات والمراكز البحثية محلياً وعالمياً، بهدف تقديم أفكار وحلول ابتكارية فى كافة مجالات المياه. وأقيمت النسخة الأولى فى مدينة الخبر عام 2023، من المقرر احتضان جامعة مانشستر للنسخة القادمة (السادسة) لعام 2026.`,
   };
 
