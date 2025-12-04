@@ -265,7 +265,7 @@ export class DgaHomeComponent implements OnInit {
       content: { en: 'Resolved Escalated Complaints', ar: ' شكوى مصعدة  تم معالجتها' }
     },         
     {
-      title: { en: '+339', ar: '339+' },
+      title: { en: '+339', ar: '+339' },
       content: { en: 'Published Research Papers and Reports', ar: 'أوراق وتقارير علمية منشورة' }
     }, 
     {
@@ -328,7 +328,7 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorCardsData: ICardWithImageOnly[] = [
     {
-      img: '../../assets/images/dga-icons/MinistryOfenvironmentWaterAndAgriculture.svg',
+      img: '../../assets/images/dga-icons/MEWA.svg',
     },
     {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',
