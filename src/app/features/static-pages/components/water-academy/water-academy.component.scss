@@ -1,0 +1,41 @@
+ul.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.custom-list li {
+  position: relative;
+  padding-inline-start: 20px;
+  margin-bottom: 12px;
+}
+
+ul.custom-list li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #1b8354;
+  border-radius: 50%;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.sectionBG {
+  position: relative;
+  background-image: url("../../../../../assets/images/water-academy/waterbg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.sectionBG::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 0;
+}
