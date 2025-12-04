@@ -277,7 +277,7 @@ export class DgaHomeComponent implements OnInit {
   //Water Sector Numbers section data
   waterSectorInNumbers: ILocalizedItem = {
     en: 'Water Sector in Numbers',
-    ar: 'أبرز ارقام قطاع المياه',
+    ar: 'أبرز أرقام قطاع المياه',
   };
 
   waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [    
