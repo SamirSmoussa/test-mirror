@@ -40,8 +40,16 @@ export class WaterAcademyComponent {
   pageName: ILocalizedItem = { en: 'Water Academy', ar: 'أكاديمية المياه' };
 
   description: ILocalizedItem = {
-    ar: 'الذراع التدريبي للهيئة السعودية للمياه-، تلتزم بصناعة مستقبل قطاع المياه مــن خلال التــميز في التدريــب والابتــكار.',
-    en: 'At the Water Academy — the training arm of the Saudi Water Authority — is dedicated shaping the future of the water industry through excellence in training and innovation.',
+    ar: 'الذراع التدريبي للهيئة السعودية للمياه — منصة تدريبية متكاملة لتمكين رأس المال البشري وتأهيل الكوادر الوطنية والدولية في صناعة المياه.',
+    en: 'The training arm of the Saudi Water Authority - an integrated training platform to empower human capital and qualify national and international talent in the water industry.',
+  };
+  description2: ILocalizedItem = {
+    ar: 'ننطلق من رؤية طموحة: إعداد جيل من المتخصصين المؤهلين لقيادة التحول وتطوير مستقبل صناعة المياه، ممكنين بأحدث المعارف التقنية والمهارات التطبيقية، وقادرين على استشراف المستقبل وتطبيق الحلول المبتكرة التي تلبي التحديات المتزايدة للموارد المائية.',
+    en: 'It stems from an ambitious vision: to prepare a generation of qualified specialists to lead the transformation and develop the future of the water industry, equipped with the latest technical knowledge and applied skills, and capable of anticipating the future and implementing innovative solutions that meet the growing challenges of water resources.',
+  };
+  description3: ILocalizedItem = {
+    ar: 'تقديم برامج تدريبية مصممة وفق أعلى المعايير الدولية تستهدف الفنيين والمهندسين والقياديين، وتوفر مسارات تطوير متخصصة تلبي الطموح',
+    en: 'Providing training programs designed according to the highest international standards, targeting technicians, engineers, and leaders, and offering specialized development paths that meet ambition.',
   };
   keywords: ILocalizedItem = {
     en: 'Water Academy, Saudi Water Authority, training, capacity building, innovation, water sector, sustainable development, international standards, professional workforce, knowledge empowerment, technical training, future of water',
@@ -652,5 +660,135 @@ export class WaterAcademyComponent {
     if (this.isBrowser) {
       window.open(link, '_blank');
     }
+  }
+
+  cards = [
+    {
+      img: 'assets/images/water-academy/logos-2/1.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'الأمانة العامة لمجلس التعاون الخليجي',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: 'شهادة المواصفة الدولية 21001 ISO لمؤسسات التدريب',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: 'مدينة الملك عبد الله للطاقة الذرية والمتجددة K.A. CARE',
+    },
+
+    {
+      img: 'assets/images/water-academy/logos-2/technical.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'المؤسسة العامة للتدريب التقني والمهني TVTC',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: 'اعتماد من هيئة الاعتماد الدولي للتعليم والتدريب المستمر IACET',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: 'اعتماد دولي من City &Guilds للتدريب على أنظمة التناضح العكسي',
+    },
+    
+    {
+      img: 'assets/images/water-academy/logos-2/complince.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'المركز الوطني للرقابة على الالتزام البيئي',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: "اعتماد من هيئة تقويم التعليم والتدريب - مركز مسار",
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: 'اعتماد دولي من ABB للتدريب على أنظمة التحكم التوزيعي',
+    },
+
+    {
+      img: 'assets/images/water-academy/logos-2/prometric.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'اعتماد مقدم خدمات للاختبارات الهندسية والفنية والتشغيلية من PROMETRIC',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: '',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: 'اعتماد من المعهد القانوني لإدارة البيئة والمياه CIWEM',
+    },
+
+    {
+      img: 'assets/images/water-academy/logos-2/takamol.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'اعتماد مقدم خدمات الاختبارات للقوى العاملة لدى مقاولي سوق العمل من شركة تكامل للخدمات التجارية التابعة لوزارة الموارد البشرية والاجتماعية',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: '',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: 'اعتماد من المركز السعودي لكفاءة الطاقة - كفاءة',
+    },
+
+    {
+      img: 'assets/images/water-academy/logos-2/proexam.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'اعتماد مقدم خدمات الاختبارات من الشركة العربية للامتحانات الإلكترونية PROEXAM',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: '',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: '',
+    },
+
+    {
+      img: 'assets/images/water-academy/logos-2/electricty.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'اعتماد مقدم الخدمات التدريبية والاختبارات للقوى العاملة لدى مقاولي الشركة السعودية للكهرباء - SEC',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: '',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: '',
+    },
+    
+    {
+      img: 'assets/images/water-academy/logos-2/elearningcenter.png',
+      title_1_En: 'Service Provider License/Accreditation',
+      title_1_Ar: 'ترخيص/اعتماد مقدم الخدمات',
+      line1: 'رخصة المركز الوطن للتعليم الالكتروني',
+
+      title_2_En: 'Institutional Accreditation',
+      title_2_Ar: 'اعتماد مؤسسي',
+      line2: '',
+
+      title_3_En: 'Program Accreditation',
+      title_3_Ar: 'اعتماد برامجي',
+      line3: '',
+    },
+    
+  ];
+
+  // مصفوفة حالة الفتح لكل كارد (false = مغلق)
+  open: boolean[] = this.cards.map(() => false);
+
+  toggle(index: number) {
+    this.open[index] = !this.open[index];
   }
 }
