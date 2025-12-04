@@ -6,12 +6,13 @@ import {
   OnInit,
   PLATFORM_ID,
   ViewChild,
+  CUSTOM_ELEMENTS_SCHEMA
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UrlService } from '../../../../core/services/url.service';
 import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
-import { ICardWithContent } from '../../../../_shared/_models/ICard.interface';
+import { ICardWithContent, ICardWithImageOnly, ICardWithTextContentOnly } from '../../../../_shared/_models/ICard.interface';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { NewsItem, NewsService } from '../../../news/services/news.service';
 import { EventPopupComponent } from "../../../../_shared/dga-components/event-popup/event-popup.component";
@@ -21,19 +22,28 @@ import { DgaLatestNewsComponent } from "../../../news/components/dga-latest-news
 import { EventSectionComponent } from "../../../../_shared/dga-components/event-section/event-section.component";
 import { DgaSlideServicesComponent } from "../../../../_shared/dga-components/dga-slide-services/dga-slide-services.component";
 import { DgaSlideServicesNationalDay95Component } from "../../../../_shared/dga-components/dga-slide-services-national-day-95/dga-slide-services-national-day-95.component";
+import { DgaSlideServicesRedesignDec2025Component } from '../../../../_shared/dga-components/dga-slide-services-redesign-dec-2025/dga-slide-services-redesign-dec-2025.component';
+import { register } from 'swiper/element/bundle';
+import { DgaCardInfoImageComponent } from '../../../../_shared/dga-components/dga-card-info-image/dga-card-info-image.component';
+import { DgaCardInfoTextComponent } from '../../../../_shared/dga-components/dga-card-info-text/dga-card-info-text.component';
+
+// Register Swiper custom elements
+register();
 
 @Component({
   selector: 'app-dga-home',
   // app-dga-home
   // National Day 95 changes - start
+  // templateUrl: './dga-home.component.html',
   // templateUrl: './dga-home-national-day-95.component.html',
   // templateUrl: './dga-home-water-banner.component.html',
-  templateUrl: './dga-home-innovation.component.html',
-  // ./dga-home.component.html
+  // templateUrl: './dga-home-innovation.component.html',
+  templateUrl: './dga-home-redesign-dec-2025.component.html',
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent, DgaSlideServicesNationalDay95Component]
+  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaCardInfoImageComponent, DgaCardInfoTextComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent, DgaSlideServicesRedesignDec2025Component, DgaSlideServicesNationalDay95Component],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaHomeComponent implements OnInit {
   currentLang: string;
@@ -48,6 +58,14 @@ export class DgaHomeComponent implements OnInit {
 
   fullUrlWithoutPath = '';
   showContent = false;
+
+  @ViewChild('swiperRef') swiper!: any;
+  @ViewChild('swiperRef2') swiper2!: any;
+  swiperId: number = 1;
+  totalSlides: number = 0;
+  isMoreNext: boolean = true;
+  isMorePrevious: boolean = false;
+  clickCount: number = 0;
 
   pageName: ILocalizedItem = { en: 'Home Page', ar: 'الصفحة الرئيسية' };
   keywords: ILocalizedItem = {
@@ -64,10 +82,13 @@ export class DgaHomeComponent implements OnInit {
     en: 'About SWA',
     ar: 'عـن الهيئة',
   };
-
   aboutAuthorityArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority regulate activities and services related to water operations, oversees them, and develops methodologies that contribute to achieving the objectives of the National Water Strategy in line with the aspirations of Saudi Vision 2030.',
     ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الإستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
+  };  
+  aboutAuthorityArticleRedesignDec2025: ILocalizedItem = {
+    en: 'The Saudi Water Authority (SWA) oversees and regulates all water-sector activities, ensuring strong governance, high service standards, and continuous improvement in water management practices.Through its mandate, SWA plays a central role in advancing the National Water Strategy and supporting the broader objectives of Saudi Vision 2030.',
+    ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
   };
 
   // Roles Section Data
@@ -75,10 +96,94 @@ export class DgaHomeComponent implements OnInit {
     en: 'SWA Roles',
     ar: 'أدوار الهيئة',
   };
+  authorityRolesRedesignDec2025: ILocalizedItem = {
+    en:'SWA Roles',
+    ar:'محاور التركيز الاستراتيجية'
+  };
+  authorityRolesArticleRedesignDec2025: ILocalizedItem = {
+    en: 'SWA oversees the regulation of water-related activities and services, ensuring effective monitoring and continuous development across the following strategic pillars:',
+    ar: 'ترتكز مهام الهيئة على محاور استرتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:'
+  }
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
     ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه وتقوم بعدة أدوار وهي:',
   }
+  cardsDataRedesignDec2025: ICardWithContent[] = [
+    {
+      title: {
+        en: 'Regulatory Oversight',
+        ar:'الإشراف التنظيمي',
+      },
+      content: {
+        en:'Enhancing the regulatory and supervisory framework for the water sector by developing policies, standards, regulations, and licensing mechanisms, while continuously working to improve service quality and operational efficiency.',
+        ar:'تعزيز الإطار التنظيمي والإشرافي  لمنظومة المياه من خلال تطوير السياسات واللوائح والمعايير والاشتراطات وإصدار التراخيص والعمل على تحسين الخدمات ورفع الكفاءة التشغيلية.'
+      },
+      img: '../../assets/images/dga-icons/regulatory-oversight.svg',
+    },
+    {
+      title: {
+        en: 'Water Security & Sustainable Supply Management',
+        ar: 'أمن الإمدادات وإدارة مستدامة للمياه',
+      },
+      content: {
+        en:'Implementing integrated planning for the water supply chain to ensure reliable, high-quality water services while strengthening infrastructure readiness to handle emergencies and potential risks.',
+        ar: 'التخطيط التكاملي لسلسة الإمداد والتأكد من توفير إمدادات  مؤمنة وموثوقة بما يضمن استدامتها للمستفيدين، مع رفع جاهزية البنية التحتية لمواجهة المخاطر والطوارئ.'
+      },
+      img: '../../assets/images/dga-icons/enhancing-framework.svg',
+    },
+    {
+      title: {
+        en: 'Compliance & Regulatory Assurance',
+        ar: 'الالتزام والامتثال',
+      },
+      content: {
+        en:'Reinforcing oversight and ensuring compliance by monitoring water resource applications, validating operational data used for decision-making, and applying continuous compliance methods that support sustainable service delivery.',
+        ar: 'تعزيز الرقابة والامتثال من خلال مراقبة تطبيق معايير جودة المياه و الاستدامة البيئة والاجتماعية والحوكمة في منظومة المياه مع التحقق من جودة البيانات واتخاذ الإجراءات التصحيحية اللازمة لضمان الامتثال المستمر.'
+      },
+      img: '../../assets/images/dga-icons/compliance.svg',
+    },
+    {
+      title: { en: 'Beneficiary Experience', ar: 'مصالح المستفيدين' },
+      content: {
+        en:'Enhancing service quality and improving the beneficiary journey by protecting their rights and adopting effective mechanisms for handling complaints, thereby building trust and increasing satisfaction across the water sector.',
+        ar: 'الارتقاء بجودة الخدمات وتطوير تجربة المستفيدين وحماية حقوقهم من خلال تطبيق آليات فعّالة لمعالجة الشكاوى، بما يعزز الثقة ويرفع مستوى رضا المستفيدين في قطاع المياه.'
+      },
+      img: '../../assets/images/dga-icons/beneficiary-experience.svg',
+    },
+    {
+      title: {
+        en: 'Enabling Economic Development',
+        ar: 'تمكين التنمية الاقتصادية',
+      },
+      content: {
+        en: 'Strengthening economic growth and localizing water-related industries by increasing local content, empowering all operational levels, and enhancing sector readiness—supporting its contribution to the national economy.',
+        ar: 'تعزيز النمو الاقتصادي وتوطين الصناعات المرتبطة بالمياه ورفع نسبة المحتوى المحلي، مع تمكين الاستثمارات وبناء الشراكات والإسهام في تحقيق كفاءة الإنفاق، بما يدعم الاستدامة المالية والتشغيلية للقطاع ويعزز مساهمته في الاقتصاد الوطني.'
+      },
+      img: '../../assets/images/dga-icons/economic-development.svg',
+    },
+    {
+      title: {
+        en: 'Capacity Building',
+        ar: 'بناء القدرات',
+      },
+      content: {
+        en:'Developing human capital across the water ecosystem and strengthening national technical and operational competencies through training and upskilling programs to ensure sector sustainability and innovation.',
+        ar: 'تطوير القدرات البشرية في منظومة المياه ، ورفع جاهزية الكفاءات الوطنية في الجوانب الفنية والتنظيمية والتشغيلية عبر التدريب والتأهيل لدعم استدامة القطاع وابتكاره.'
+      },
+      img: '../../assets/images/dga-icons/human-capital.svg',
+    },
+    {
+      title: {
+        en: 'Digital Transformation, Innovation & Emerging Technologies',
+        ar: 'الرقمنة والابتكار وتمكين التقنيات الواعدة ',
+      },
+      content: {
+        en: 'Advancing digital technologies and adopting emerging water-sector solutions by developing unified data systems that enhance operational accuracy and improve overall efficiency.',
+        ar: 'تمكين التكنولوجية و حلول التقنيات الواعدة في قطاع المياه، مع تعزيز الرقمنة وبناء منظومة بيانات موحدة، تسهم في رفع دقة التنبؤ وتحسين الكفاءة التشغيلية.'
+      },
+      img: '../../assets/images/dga-icons/digital-transformation.svg',
+    }
+  ];
   cardsData: ICardWithContent[] = [
     {
       title: {
@@ -142,6 +247,101 @@ export class DgaHomeComponent implements OnInit {
     ,
     'assets/images/water-sector-governance/logos/7.svg'
     ,
+  ];
+
+  //SWA by Numbers section data
+  swaByNumbers: ILocalizedItem = {
+    en: 'SWA by the Numbers',
+    ar: 'أبرز أرقام الهيئة',
+  };
+
+  swaByNumbersCardsData: ICardWithTextContentOnly[] = [   
+    {
+      title: { en: '+36,000', ar: '+36 ألف' },
+      content: { en: 'Regulatory visits', ar: ' زيارة رقابية' }
+    },    
+    {
+      title: { en: '+12,000', ar: '+12 ألف' },
+      content: { en: 'Resolved escalated complaints', ar: ' شكوى مصعدة  تم معالجتها' }
+    },         
+    {
+      title: { en: '339+', ar: '339+' },
+      content: { en: 'Published scientific papers and reports', ar: 'أوراق وتقارير علمية منشورة' }
+    }, 
+    {
+      title: { en: '74', ar: '74' },
+      content: { en: 'Registered patents', ar: 'براءة اختراع نوعية مسجلة' }
+    }, 
+  ];
+
+  //Water Sector Numbers section data
+  waterSectorInNumbers: ILocalizedItem = {
+    en: 'Water Sector in Numbers',
+    ar: 'أبرز ارقام قطاع المياه',
+  };
+
+  waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [    
+    {
+      title: { en: '+16 million m³', ar: '+16 مليون م³ ' },
+      content: { en: 'Daily production capacity', ar: 'قدرات الإنتاج اليومي' }
+    }, 
+    {
+      title: { en: '+18,000 km', ar: '+18 ألف كم' },
+      content: { en: 'Transmission pipelines length', ar: 'أطوال خطوط النقل' }
+    },
+    {
+      title: { en: '+135,000 km', ar: '+135 ألف كم' },
+      content: { en: 'Distribution network length', ar: 'أطوال شبكات التوزيع ' }
+    }, 
+    {
+      title: { en: '65%', ar: '65%' },
+      content: { en: 'Local content ratio', ar: ' نسبة المحتوى المحلي' }
+    }, 
+  ];
+
+  //Affilliated Entities section data
+  affiliatedEntities: ILocalizedItem = {
+    en: 'SWA Affiliated Entitites',
+    ar: 'الجهات التابعة للهيئة',
+  };
+
+  affiliatedEntitiesCardsData: ICardWithImageOnly[] = [    
+    {
+      img: '../../assets/images/dga-icons/SalineWater.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/Wtiira.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/WaterAcademy.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/SaudiWaterInnvationCenter.svg',
+    },    
+  ];
+
+  //Water Sector section data
+  waterSector: ILocalizedItem = {
+    en: 'The Water Sector',
+    ar: 'منظومة المياه',
+  };
+
+  waterSectorCardsData: ICardWithImageOnly[] = [
+    {
+      img: '../../assets/images/dga-icons/NationalWatercompany.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/WaterTransmissionCompany.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/MaeeCenter.svg',
+    },
+    {
+      img: '../../assets/images/dga-icons/SaudiIrrigationOrg.svg',
+    },
   ];
 
   constructor(
@@ -236,14 +436,6 @@ export class DgaHomeComponent implements OnInit {
       }, 0);
     });
   }
-
-  @ViewChild('swiperRef') swiper!: any;
-  @ViewChild('swiperRef2') swiper2!: any;
-  swiperId: number = 1;
-  totalSlides: number = 0;
-  isMoreNext: boolean = true;
-  isMorePrevious: boolean = false;
-  clickCount: number = 0;
 
   cards: any[] = [
     {
@@ -388,6 +580,17 @@ export class DgaHomeComponent implements OnInit {
       observer.disconnect();
     }
   }
+
+  goNext() {
+    this.swiper.nativeElement.swiper.slideNext();
+    // Navigate to next slide
+  }
+
+  goPrev() {
+    this.swiper.nativeElement.swiper.slidePrev();
+    // Navigate to previous slide
+  }
+
   scrollLeft() {
     // if (this.currentSlideIndex > 0) {
     //     this.currentSlideIndex--;

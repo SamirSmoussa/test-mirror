@@ -962,6 +962,46 @@ input[type="radio"]:active {
   color: #88d8ad !important; /* لون أخضر فاتح عند الضغط على الرابط */
 }
 
+//home page redesign dec 2025 - start
+.toggle-tabs-container {
+  border-bottom: 2px solid #e5e5e5; // light grey line
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+
+  .toggle-tab {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #384250;
+    padding: 12px 24px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #161616;
+    }
+
+    &.active {
+      color: #161616;                 // green text for active tab
+      border-bottom-color: #1B8354;   // green underline
+      font-weight: 700;
+    }
+  }
+}
+
+.h-110 {
+    height: 7rem;
+}
+
+.text-custom-lg {
+  font-weight: 400;
+  font-size: 30px;
+}
+// home page redesign dec 2025 - end
+
 /* Global focus styles - excluding radio buttons and checkboxes */
 // input:not([type="radio"]):not([type="checkbox"]):focus,
 // textarea:focus,
