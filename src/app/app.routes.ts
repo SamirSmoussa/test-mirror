@@ -30,6 +30,13 @@ export const routes: Routes = [
       ).then((m) => m.DgaHomeComponent),
     pathMatch: 'full',
   },
+  {
+    path: 'innovation',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/innovation/innovation/innovation.component'
+      ).then((m) => m.InnovationComponent),
+  },
 
   // Static Pages - Lazy load
   {
@@ -129,6 +136,7 @@ export const routes: Routes = [
     redirectTo: '/services/request-service/escalate-complaints',
     pathMatch: 'full',
   },
+
   {
     path: 'services/request-service/escalate-complaints',
 
@@ -226,6 +234,7 @@ export const routes: Routes = [
         './features/static-pages/components/dga-sustainability/dga-sustainability.component'
       ).then((m) => m.DgaSustainabilityComponent),
   },
+
   {
     path: 'community-page',
 
@@ -234,6 +243,7 @@ export const routes: Routes = [
         './features/static-pages/components/dga-community-page/dga-community-page.component'
       ).then((m) => m.DgaCommunityPageComponent),
   },
+
   {
     path: 'reports',
 
@@ -645,7 +655,7 @@ export const routes: Routes = [
         './features/dga-water-consumption-calculation/consumption-calculate-main/consumption-calculate-main.component'
       ).then((m) => m.ConsumptionCalculateMainComponent),
   },
-  
+
   // Request Services
   {
     path: 'escalate-complaints-request',
@@ -931,14 +941,14 @@ export const routes: Routes = [
       ).then((m) => m.SurveyFormComponent),
   },
 
-  {
-    path: 'water-academy',
+  // {
+  //   path: 'water-academy',
 
-    loadComponent: () =>
-      import(
-        './features/static-pages/components/water-academy/water-academy.component'
-      ).then((m) => m.WaterAcademyComponent),
-  },
+  //   loadComponent: () =>
+  //     import(
+  //       './features/static-pages/components/water-academy/water-academy.component'
+  //     ).then((m) => m.WaterAcademyComponent),
+  // },
   environment.staging
     ? {
         path: 'consumption-tariff',

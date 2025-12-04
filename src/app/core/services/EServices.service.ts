@@ -153,5 +153,44 @@ export class EServicesService {
     );
   }
 
+  loadAllServicesV2ForRedesignDec2025(): Observable<any[]> {
+    // Return an observable that will emit the filtered services
+    const ORDER = [ '26','27','2','18', '23', '21', '22'];
+
+    return this.getEservice().pipe(
+      map((data: any[]) => {
+
+        if (!data || !Array.isArray(data)) {
+          console.warn('Invalid data format received from getEservice()');
+          return [];
+        }
+
+        // Filter services based on category and specific IDs
+        let filteredServices = data.filter(
+          (item: { category: string; id: string }) =>
+            ORDER.includes(item.id)
+        );
+
+        // Sort by custom order
+        filteredServices.sort(
+          (a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)
+        );
+        
+        filteredServices.forEach((service: any) => {
+          service.icon = '../../assets/images/dga-icons/droplet.svg';
+
+          if (service.id == '21') {
+            service.icon = '../../assets/images/dga-icons/calc.svg';
+          }
+        });
+
+
+        return filteredServices;
+      }),
+      catchError((error) => {
+        return of([]);  // Return empty array on error
+      })
+    );
+  }
 
 }

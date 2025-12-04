@@ -1,0 +1,245 @@
+
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
+  [isBodyOverlapped]="false" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
+<!-- hero section start -->
+<section id="about-us" class="relative mt-10 bg-white overflow-hidden">
+    <div class="dga-container py-5 lg:py-10">
+        <div class="relative z-10 flex flex-col">
+            <div class="absolute top-0 end-[-70px]"></div>
+
+            <div id="aboutSWASection" class="relative flex flex-row justify-between">
+                <div class="w-full flex gap-y-7 flex-col items-start">
+                    <div class="flex justify-between items-center w-full">
+                        <h2
+                            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                            {{ aboutInnovation[language] }}
+                        </h2>
+                    
+                    </div>
+                    <p class="w-full md:w-[90%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+                        {{ innovationDescription[language] }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- wtiira start -->
+  <section class="w-full">
+      <div class="dga-container py-14 lg:py-20 relative">
+      <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
+        <div class="w-full xl:w-[70%]">
+          <h2 data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+        {{ wtiiraTitle[language] }}
+          </h2>
+          <app-content>
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7">
+              {{ wtiiraDescription[language] }}
+            </p>
+          </app-content>
+          <!-- need to change to internal link -->
+             <a href="https://www.swa.gov.sa/ar/wtiira/about-institute" target="_blank">
+                            <app-dga-button [color]="
+                  'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
+                " [icon]="
+                  en == 'en'
+                    ? 'fa-solid fa-arrow-right'
+                    : 'fa-solid fa-arrow-left'
+                " [title]="moreDetails[language]" data-aos="fade-up" data-aos-duration="400"
+                                data-aos-easing="ease-in-out"></app-dga-button>
+                        </a>
+        </div>
+
+        <div class="relative w-full xl:w-[40%] xl:h-[400px]  overflow-hidden rounded-xl">
+          <img src="assets/images/innvation-assets/wtiira.png" class="object-cover object-center w-full h-full"
+            [attr.alt]="wtiiraTitle[language]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- wtiira end -->
+
+
+<!-- saudi Water Innovation Center start  -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div class="dga-container py-14 lg:py-20 relative">
+      <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
+             <div class="relative w-full xl:w-[40%] xl:h-[400px] bg-white px-2 overflow-hidden rounded-xl">
+          <img src="assets/images/innvation-assets/swic.png" class="object-contain object-center w-full h-full"
+            [attr.alt]="wtiiraTitle[language]" />
+        </div>
+        <div class="w-full xl:w-[70%]">
+          <h2 data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+        {{ saudiWaterInnovationCenterTitle[language] }}
+          </h2>
+          <app-content>
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7">
+              {{ saudiWaterInnovationCenterDescription[language] }}
+            </p>
+          </app-content>
+             <a href="https://swic.sa/" target="_blank">
+                            <app-dga-button [color]="
+                  'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
+                " [icon]="
+                  en == 'en'
+                    ? 'fa-solid fa-arrow-right'
+                    : 'fa-solid fa-arrow-left'
+                " [title]="moreDetails[language]" data-aos="fade-up" data-aos-duration="400"
+                                data-aos-easing="ease-in-out"></app-dga-button>
+                        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- saudi Water Innovation Center end  -->
+
+
+  <!-- globalWaterInnovationPlatform  start -->
+  <section class="w-full bg-[var(--gray-bg-color)]">
+    <div class="dga-container py-14 lg:py-20 relative">
+      <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
+        <div class="w-full xl:w-[70%]">
+          <h2 data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+        {{ globalWaterInnovationPlatformTitle[language] }}
+          </h2>
+          <app-content>
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7">
+              {{ globalWaterInnovationPlatformDescription[language] }}
+            </p>
+          </app-content>
+       
+             <a href="https://www.waterinnovationplatform.com" target="_blank">
+                            <app-dga-button [color]="
+                  'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
+                " [icon]="
+                  en == 'en'
+                    ? 'fa-solid fa-arrow-right'
+                    : 'fa-solid fa-arrow-left'
+                " [title]="moreDetails[language]" data-aos="fade-up" data-aos-duration="400"
+                                data-aos-easing="ease-in-out"></app-dga-button>
+                        </a>
+        </div>
+
+        <div class="relative w-full xl:w-[40%] xl:h-[400px] bg-white px-2 overflow-hidden rounded-xl">
+          <img src="assets/images/innvation-assets/GWIP.png" class="object-contain object-center w-full h-full"
+            [attr.alt]="wtiiraTitle[language]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- saudiWaterInnovationCenterTitle start  -->
+  <section class="w-full">
+    <div class="dga-container py-14 lg:py-20 relative">
+      <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
+             <div class="relative w-full xl:w-[40%] xl:h-[400px] overflow-hidden rounded-xl">
+          <img src="assets/images/innvation-assets/RSC.jpg" class="object-contain object-center w-full h-full"
+            [attr.alt]="waterResearchCommunityTitle[language]" />
+        </div>
+        <div class="w-full xl:w-[70%]">
+          <h2 data-aos-once="true"
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+        {{ waterResearchCommunityTitle[language] }}
+          </h2>
+          <app-content>
+            <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7">
+              {{ waterResearchCommunityDescription[language] }}
+            </p>
+          </app-content>
+             
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ssaudiWaterInnovationCenterTitle end  -->
+
+
+
+  <!-- innovationResearchInNumbers start  -->
+<section class="w-full">
+  <div class="dga-container py-14 lg:py-20 relative">
+    <div class="flex w-full flex-col gap-y-10 items-center">
+      <div class="w-full">
+        <h2 data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ innovationResearchInNumbersTitle[language] }}
+        </h2>
+        <app-content>
+       <!-- Outer container centers the entire list block horizontally -->
+<div class="flex justify-center w-full">
+  
+    <!-- UL now uses flexbox properties instead of grid properties -->
+    <ul class="flex flex-wrap justify-center gap-10 w-full rtl:max-w-5xl text-center">
+      
+      <!-- Angular loop for dynamic items -->
+      <li *ngFor="let item of innovationResearchInNumbersList[language]"
+          class="flex flex-col gap-y-3 items-center justify-center text-center p-4">
+        <strong class="text-[var(--dga-green-text-color)] dga-text-30">{{ item.number }}</strong>
+        <span class="dga-text-title-desc text-[var(--dga-black-text-color)] max-w-80">{{ item.text }}</span>
+      </li>
+      
+      <!-- Empty state handler -->
+      <li *ngIf="!innovationResearchInNumbersList[language] || innovationResearchInNumbersList[language].length === 0"
+          class="w-full text-center">
+        لا توجد عناصر
+      </li>
+      
+    </ul>
+    
+</div>
+        </app-content>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- innovationResearchInNumbers end  -->
+
+
+  <!-- researchOpportunities start -->
+   <section class="w-full">
+
+     <div class="dga-container">
+       <div class="flex justify-between items-center mb-4">
+             <h2 data-aos-once="true"
+               class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+               {{ researchOpportunitiesTitle[language] }}
+             </h2>
+                 <a 
+                 href="https://app.waterinnovationplatform.com/spaces/2/pages/130" target="_blank"> 
+                                 <app-dga-button [color]="
+                       'border-[1px] border-[#D2D6DB]  hover:bg-[#F3F4F6]'
+                     " [icon]="
+                       en == 'en'
+                         ? 'fa-solid fa-arrow-right'
+                         : 'fa-solid fa-arrow-left'
+                     " [title]="moreDetails[language]" data-aos="fade-up" data-aos-duration="400"
+                                     data-aos-easing="ease-in-out"></app-dga-button>
+                             </a>
+      
+       </div>
+       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center w-full">
+         <li *ngFor="let card of researchOpportunities;"
+             class="w-full max-w-md pb-10 bg-white rounded shadow p-4 flex flex-col ">
+           <a [routerLink]="card.url || null" class="block">
+             <img *ngIf="card.image" [src]="card.image" alt="" class="w-full h-40 object-cover rounded mb-3" />
+             <h4 class="font-semibold text-[var(--dga-black-text-color)] mb-2">{{ card.title[language] }}</h4>
+           </a>
+         </li>
+       </ul>
+     </div>
+   </section>
+<!-- researchOpportunities end  -->
+
+
+
+   
