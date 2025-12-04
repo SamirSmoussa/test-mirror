@@ -69,7 +69,7 @@
     <div class="dga-container py-14 lg:py-20 relative">
       <div class="flex w-full flex-col-reverse gap-y-10 xl:flex-row items-center gap-x-10">
              <div class="relative w-full xl:w-[40%] xl:h-[400px] bg-white px-2 overflow-hidden rounded-xl">
-          <img src="assets/images/innvation-assets/swic.png" class="object-cover object-center w-full h-full"
+          <img src="assets/images/innvation-assets/swic.png" class="object-contain object-center w-full h-full"
             [attr.alt]="wtiiraTitle[language]" />
         </div>
         <div class="w-full xl:w-[70%]">
@@ -179,13 +179,13 @@
 <div class="flex justify-center w-full">
   
     <!-- UL now uses flexbox properties instead of grid properties -->
-    <ul class="flex flex-wrap justify-center gap-10 w-full max-w-5xl text-center">
+    <ul class="flex flex-wrap justify-center gap-10 w-full rtl:max-w-5xl text-center">
       
       <!-- Angular loop for dynamic items -->
       <li *ngFor="let item of innovationResearchInNumbersList[language]"
-          class="flex flex-col gap-y-3 items-center text-center p-4">
+          class="flex flex-col gap-y-3 items-center justify-center text-center p-4">
         <strong class="text-[var(--dga-green-text-color)] dga-text-30">{{ item.number }}</strong>
-        <span class="dga-text-title-desc text-[var(--dga-black-text-color)]">{{ item.text }}</span>
+        <span class="dga-text-title-desc text-[var(--dga-black-text-color)] max-w-80">{{ item.text }}</span>
       </li>
       
       <!-- Empty state handler -->
