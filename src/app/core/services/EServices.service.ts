@@ -155,6 +155,8 @@ export class EServicesService {
 
   loadAllServicesV2ForRedesignDec2025(): Observable<any[]> {
     // Return an observable that will emit the filtered services
+    const ORDER = [ '26','27','2','18', '23', '21', '22'];
+
     return this.getEservice().pipe(
       map((data: any[]) => {
 
@@ -166,9 +168,14 @@ export class EServicesService {
         // Filter services based on category and specific IDs
         let filteredServices = data.filter(
           (item: { category: string; id: string }) =>
-            [ '26','27','2','18', '23', '21', '22'].includes(item.id)
+            ORDER.includes(item.id)
         );
 
+        // Sort by custom order
+        filteredServices.sort(
+          (a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)
+        );
+        
         filteredServices.forEach((service: any) => {
           service.icon = '../../assets/images/dga-icons/droplet.svg';
 
