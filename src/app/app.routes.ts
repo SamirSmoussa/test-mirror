@@ -37,6 +37,7 @@ export const routes: Routes = [
         './features/static-pages/components/innovation/innovation/innovation.component'
       ).then((m) => m.InnovationComponent),
   },
+
   // Static Pages - Lazy load
   {
     path: 'about-us',
