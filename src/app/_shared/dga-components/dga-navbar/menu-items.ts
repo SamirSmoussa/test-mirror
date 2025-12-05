@@ -115,11 +115,11 @@ export const menuItems: MenuItem[] = [
         hasTitle: true,
         url: '',
         children: [
-          // {
-          //   title: 'أكاديمية المياه',
-          //   titleEn: 'Water Academy',
-          //   url: '/water-academy',
-          // },
+          {
+            title: 'أكاديمية المياه',
+            titleEn: 'Water Academy',
+            url: '/water-academy',
+          },
           {
             title: 'تحلية المياه',
             titleEn: 'Water Desalination',
