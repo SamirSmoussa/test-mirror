@@ -941,14 +941,14 @@ export const routes: Routes = [
       ).then((m) => m.SurveyFormComponent),
   },
 
-  // {
-  //   path: 'water-academy',
+  {
+    path: 'water-academy',
 
-  //   loadComponent: () =>
-  //     import(
-  //       './features/static-pages/components/water-academy/water-academy.component'
-  //     ).then((m) => m.WaterAcademyComponent),
-  // },
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/water-academy/water-academy.component'
+      ).then((m) => m.WaterAcademyComponent),
+  },
   environment.staging
     ? {
         path: 'consumption-tariff',
