@@ -42,12 +42,23 @@ register();
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, EventPopupComponent, DgaButtonComponent, DgaCardInfoComponent, DgaCardInfoImageComponent, DgaCardInfoTextComponent, DgaLatestNewsComponent, EventSectionComponent, DgaSlideServicesComponent, DgaSlideServicesRedesignDec2025Component, DgaSlideServicesNationalDay95Component],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  imports: [
+    CommonModule,
+    RouterModule,
+    EventPopupComponent,
+    DgaButtonComponent,
+    DgaCardInfoComponent,
+    DgaCardInfoImageComponent,
+    DgaCardInfoTextComponent,
+    DgaLatestNewsComponent,
+    EventSectionComponent,
+    DgaSlideServicesComponent,
+    DgaSlideServicesRedesignDec2025Component,
+    DgaSlideServicesNationalDay95Component,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DgaHomeComponent implements OnInit {
-  // live stream button 
-  // showLiveButton: boolean = false;
   currentLang: string;
   delayHideFullText: boolean = false;
   isBrowser: boolean;
@@ -87,7 +98,7 @@ export class DgaHomeComponent implements OnInit {
   aboutAuthorityArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority regulate activities and services related to water operations, oversees them, and develops methodologies that contribute to achieving the objectives of the National Water Strategy in line with the aspirations of Saudi Vision 2030.',
     ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الإستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
-  };  
+  };
   aboutAuthorityArticleRedesignDec2025: ILocalizedItem = {
     en: 'The Saudi Water Authority (SWA) oversees and regulates all water-sector activities, ensuring strong governance, high service standards, and continuous improvement in water management practices.Through its mandate, SWA plays a central role in advancing the National Water Strategy and supporting the broader objectives of Saudi Vision 2030.',
     ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
@@ -99,26 +110,26 @@ export class DgaHomeComponent implements OnInit {
     ar: 'أدوار الهيئة',
   };
   authorityRolesRedesignDec2025: ILocalizedItem = {
-    en:'Strategic Focus Areas',
-    ar:'محاور التركيز الاستراتيجية'
+    en: 'Strategic Focus Areas',
+    ar: 'محاور التركيز الاستراتيجية',
   };
   authorityRolesArticleRedesignDec2025: ILocalizedItem = {
-    en: 'The Authority\'s mandate is centered on clearly defined strategic pillars that enhance the efficiency and sustainability of the water sector.',
-    ar: 'ترتكز مهام الهيئة على محاور استرتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:'
-  }
+    en: "The Authority's mandate is centered on clearly defined strategic pillars that enhance the efficiency and sustainability of the water sector.",
+    ar: 'ترتكز مهام الهيئة على محاور استرتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:',
+  };
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
     ar: 'تهدف أدوار الهيئة إلى تعزيز استدامة قطاع المياه وتقوم بعدة أدوار وهي:',
-  }
+  };
   cardsDataRedesignDec2025: ICardWithContent[] = [
     {
       title: {
         en: 'Regulatory Oversight',
-        ar:'الإشراف التنظيمي',
+        ar: 'الإشراف التنظيمي',
       },
       content: {
-        en:'Enhancing the regulatory and supervisory framework for the water sector by developing policies, standards, regulations, and licensing mechanisms, while continuously working to improve service quality and operational efficiency.',
-        ar:'تعزيز الإطار التنظيمي والإشرافي  لمنظومة المياه من خلال تطوير السياسات واللوائح والمعايير والاشتراطات وإصدار التراخيص والعمل على تحسين الخدمات ورفع الكفاءة التشغيلية.'
+        en: 'Enhancing the regulatory and supervisory framework for the water sector by developing policies, standards, regulations, and licensing mechanisms, while continuously working to improve service quality and operational efficiency.',
+        ar: 'تعزيز الإطار التنظيمي والإشرافي  لمنظومة المياه من خلال تطوير السياسات واللوائح والمعايير والاشتراطات وإصدار التراخيص والعمل على تحسين الخدمات ورفع الكفاءة التشغيلية.',
       },
       img: '../../assets/images/dga-icons/regulatory-oversight.svg',
     },
@@ -128,8 +139,8 @@ export class DgaHomeComponent implements OnInit {
         ar: 'أمن الإمدادات وإدارة مستدامة للمياه',
       },
       content: {
-        en:'Implementing integrated planning for the water supply chain to ensure reliable, high-quality water services while strengthening infrastructure readiness to handle emergencies and potential risks.',
-        ar: 'التخطيط التكاملي لسلسة الإمداد والتأكد من توفير إمدادات  مؤمنة وموثوقة بما يضمن استدامتها للمستفيدين، مع رفع جاهزية البنية التحتية لمواجهة المخاطر والطوارئ.'
+        en: 'Implementing integrated planning for the water supply chain to ensure reliable, high-quality water services while strengthening infrastructure readiness to handle emergencies and potential risks.',
+        ar: 'التخطيط التكاملي لسلسة الإمداد والتأكد من توفير إمدادات  مؤمنة وموثوقة بما يضمن استدامتها للمستفيدين، مع رفع جاهزية البنية التحتية لمواجهة المخاطر والطوارئ.',
       },
       img: '../../assets/images/dga-icons/enhancing-framework.svg',
     },
@@ -139,16 +150,16 @@ export class DgaHomeComponent implements OnInit {
         ar: 'الالتزام والامتثال',
       },
       content: {
-        en:'Reinforcing oversight and ensuring compliance by monitoring water resource applications, validating operational data used for decision-making, and applying continuous compliance methods that support sustainable service delivery.',
-        ar: 'تعزيز الرقابة والامتثال من خلال مراقبة تطبيق معايير جودة المياه و الاستدامة البيئة والاجتماعية والحوكمة في منظومة المياه مع التحقق من جودة البيانات واتخاذ الإجراءات التصحيحية اللازمة لضمان الامتثال المستمر.'
+        en: 'Reinforcing oversight and ensuring compliance by monitoring water resource applications, validating operational data used for decision-making, and applying continuous compliance methods that support sustainable service delivery.',
+        ar: 'تعزيز الرقابة والامتثال من خلال مراقبة تطبيق معايير جودة المياه و الاستدامة البيئة والاجتماعية والحوكمة في منظومة المياه مع التحقق من جودة البيانات واتخاذ الإجراءات التصحيحية اللازمة لضمان الامتثال المستمر.',
       },
       img: '../../assets/images/dga-icons/compliance.svg',
     },
     {
       title: { en: 'Beneficiary Experience', ar: 'مصالح المستفيدين' },
       content: {
-        en:'Enhancing service quality and improving the beneficiary journey by protecting their rights and adopting effective mechanisms for handling complaints, thereby building trust and increasing satisfaction across the water sector.',
-        ar: 'الارتقاء بجودة الخدمات وتطوير تجربة المستفيدين وحماية حقوقهم من خلال تطبيق آليات فعّالة لمعالجة الشكاوى، بما يعزز الثقة ويرفع مستوى رضا المستفيدين في قطاع المياه.'
+        en: 'Enhancing service quality and improving the beneficiary journey by protecting their rights and adopting effective mechanisms for handling complaints, thereby building trust and increasing satisfaction across the water sector.',
+        ar: 'الارتقاء بجودة الخدمات وتطوير تجربة المستفيدين وحماية حقوقهم من خلال تطبيق آليات فعّالة لمعالجة الشكاوى، بما يعزز الثقة ويرفع مستوى رضا المستفيدين في قطاع المياه.',
       },
       img: '../../assets/images/dga-icons/beneficiary-experience.svg',
     },
@@ -159,7 +170,7 @@ export class DgaHomeComponent implements OnInit {
       },
       content: {
         en: 'Strengthening economic growth and localizing water-related industries by increasing local content, empowering all operational levels, and enhancing sector readiness—supporting its contribution to the national economy.',
-        ar: 'تعزيز النمو الاقتصادي وتوطين الصناعات المرتبطة بالمياه ورفع نسبة المحتوى المحلي، مع تمكين الاستثمارات وبناء الشراكات والإسهام في تحقيق كفاءة الإنفاق، بما يدعم الاستدامة المالية والتشغيلية للقطاع ويعزز مساهمته في الاقتصاد الوطني.'
+        ar: 'تعزيز النمو الاقتصادي وتوطين الصناعات المرتبطة بالمياه ورفع نسبة المحتوى المحلي، مع تمكين الاستثمارات وبناء الشراكات والإسهام في تحقيق كفاءة الإنفاق، بما يدعم الاستدامة المالية والتشغيلية للقطاع ويعزز مساهمته في الاقتصاد الوطني.',
       },
       img: '../../assets/images/dga-icons/economic-development.svg',
     },
@@ -169,8 +180,8 @@ export class DgaHomeComponent implements OnInit {
         ar: 'بناء القدرات',
       },
       content: {
-        en:'Developing human capital across the water ecosystem and strengthening national technical and operational competencies through training and upskilling programs to ensure sector sustainability and innovation.',
-        ar: 'تطوير القدرات البشرية في منظومة المياه ، ورفع جاهزية الكفاءات الوطنية في الجوانب الفنية والتنظيمية والتشغيلية عبر التدريب والتأهيل لدعم استدامة القطاع وابتكاره.'
+        en: 'Developing human capital across the water ecosystem and strengthening national technical and operational competencies through training and upskilling programs to ensure sector sustainability and innovation.',
+        ar: 'تطوير القدرات البشرية في منظومة المياه ، ورفع جاهزية الكفاءات الوطنية في الجوانب الفنية والتنظيمية والتشغيلية عبر التدريب والتأهيل لدعم استدامة القطاع وابتكاره.',
       },
       img: '../../assets/images/dga-icons/human-capital.svg',
     },
@@ -181,10 +192,10 @@ export class DgaHomeComponent implements OnInit {
       },
       content: {
         en: 'Advancing digital technologies and adopting emerging water-sector solutions by developing unified data systems that enhance operational accuracy and improve overall efficiency.',
-        ar: 'تمكين التكنولوجية و حلول التقنيات الواعدة في قطاع المياه، مع تعزيز الرقمنة وبناء منظومة بيانات موحدة، تسهم في رفع دقة التنبؤ وتحسين الكفاءة التشغيلية.'
+        ar: 'تمكين التكنولوجية و حلول التقنيات الواعدة في قطاع المياه، مع تعزيز الرقمنة وبناء منظومة بيانات موحدة، تسهم في رفع دقة التنبؤ وتحسين الكفاءة التشغيلية.',
       },
       img: '../../assets/images/dga-icons/digital-transformation.svg',
-    }
+    },
   ];
   cardsData: ICardWithContent[] = [
     {
@@ -227,7 +238,7 @@ export class DgaHomeComponent implements OnInit {
         ar: 'تكامل مشاريع وخدمات سلسلة الإمداد المائي وتعظيم المنافع، وضمان توفر متطلبات الأمن المائي ووضع الخطط والبرامج اللازمة لذلك، ومراقبة وتحليل البيانات وقياس أداء الخدمات والمشاريع.',
       },
       img: '../../assets/images/dga-icons/droplet.svg',
-    }
+    },
   ];
 
   // Services Section Data
@@ -237,18 +248,14 @@ export class DgaHomeComponent implements OnInit {
   a1: ILocalizedItem = { en: '', ar: '' };
   s2: ILocalizedItem = { en: '', ar: '' };
 
-
   partner = [
-
     'assets/images/water-sector-governance/logos/3.svg',
     // 'assets/images/water-sector-governance/logos/8.svg',
     'assets/images/water-sector-governance/logos/1.svg',
     'assets/images/water-sector-governance/logos/2.svg',
     'assets/images/water-sector-governance/logos/5.svg',
-    'assets/images/water-sector-governance/logos/6.svg'
-    ,
-    'assets/images/water-sector-governance/logos/7.svg'
-    ,
+    'assets/images/water-sector-governance/logos/6.svg',
+    'assets/images/water-sector-governance/logos/7.svg',
   ];
 
   //SWA by Numbers section data
@@ -257,23 +264,29 @@ export class DgaHomeComponent implements OnInit {
     ar: 'أبرز أرقام الهيئة',
   };
 
-  swaByNumbersCardsData: ICardWithTextContentOnly[] = [   
+  swaByNumbersCardsData: ICardWithTextContentOnly[] = [
     {
       title: { en: '+36K', ar: '+36 ألف' },
-      content: { en: 'Regulatory Inspection Visits', ar: ' زيارة رقابية' }
-    },    
+      content: { en: 'Regulatory Inspection Visits', ar: ' زيارة رقابية' },
+    },
     {
       title: { en: '+12K', ar: '+12 ألف' },
-      content: { en: 'Resolved Escalated Complaints', ar: ' شكوى مصعدة  تم معالجتها' }
-    },         
+      content: {
+        en: 'Resolved Escalated Complaints',
+        ar: ' شكوى مصعدة  تم معالجتها',
+      },
+    },
     {
       title: { en: '+339', ar: '+339' },
-      content: { en: 'Published Research Papers and Reports', ar: 'أوراق وتقارير علمية منشورة' }
-    }, 
+      content: {
+        en: 'Published Research Papers and Reports',
+        ar: 'أوراق وتقارير علمية منشورة',
+      },
+    },
     {
       title: { en: '74', ar: '74' },
-      content: { en: 'Registered Patents', ar: 'براءة اختراع نوعية مسجلة' }
-    }, 
+      content: { en: 'Registered Patents', ar: 'براءة اختراع نوعية مسجلة' },
+    },
   ];
 
   //Water Sector Numbers section data
@@ -282,23 +295,26 @@ export class DgaHomeComponent implements OnInit {
     ar: 'أبرز أرقام قطاع المياه',
   };
 
-  waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [    
+  waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [
     {
       title: { en: '+16 million m³/day', ar: '+16 مليون م³ ' },
-      content: { en: 'Daily Production Capacity', ar: 'قدرات الإنتاج اليومي' }
-    }, 
+      content: { en: 'Daily Production Capacity', ar: 'قدرات الإنتاج اليومي' },
+    },
     {
       title: { en: '+18K km', ar: '+18 ألف كم' },
-      content: { en: 'Transmission Pipelines Length', ar: 'أطوال خطوط النقل' }
+      content: { en: 'Transmission Pipelines Length', ar: 'أطوال خطوط النقل' },
     },
     {
       title: { en: '+135K km', ar: '+135 ألف كم' },
-      content: { en: 'Distribution Networks Length', ar: 'أطوال شبكات التوزيع ' }
-    }, 
+      content: {
+        en: 'Distribution Networks Length',
+        ar: 'أطوال شبكات التوزيع ',
+      },
+    },
     {
       title: { en: '65%', ar: '65%' },
-      content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' }
-    }, 
+      content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' },
+    },
   ];
 
   //Affilliated Entities section data
@@ -307,7 +323,7 @@ export class DgaHomeComponent implements OnInit {
     ar: 'الجهات التابعة للهيئة',
   };
 
-  affiliatedEntitiesCardsData: ICardWithImageOnly[] = [    
+  affiliatedEntitiesCardsData: ICardWithImageOnly[] = [
     {
       img: '../../assets/images/dga-icons/SalineWater.svg',
     },
@@ -319,7 +335,7 @@ export class DgaHomeComponent implements OnInit {
     },
     {
       img: '../../assets/images/dga-icons/SaudiWaterInnvationCenter.svg',
-    },    
+    },
   ];
 
   //Water Sector section data
@@ -356,7 +372,7 @@ export class DgaHomeComponent implements OnInit {
     private router: Router,
     private newsService: NewsService,
     private el: ElementRef,
-    private route: ActivatedRoute,
+    private route: ActivatedRoute
   ) {
     this.fullUrlWithoutPath = this.urlService.urlWithoutPath;
     let lang =
@@ -392,11 +408,6 @@ export class DgaHomeComponent implements OnInit {
     //Unnecessary API Call
     // this.getLatestNews();
 
-    // this.checkTime();
-    // setInterval(() => {
-    //   this.checkTime();
-    // }, 60000)
-
     const currentPath = this.router.url;
     if (currentPath.includes('/home')) {
       this.metaService.setMetaTags(
@@ -425,19 +436,15 @@ export class DgaHomeComponent implements OnInit {
         this.showContent = true;
       }, 100); // 1000ms = 1 second
     }
-
   }
 
-  // // show live strem button
-  // checkTime(){
-  //   const now = new Date();
-  //   const currentHour = now.getHours();
+  // show live stream button
+  isWorkingHours() {
+    const now = new Date();
+    const hour = now.getHours();
 
-  //   const startHour = 8;
-  //   const endHour = 17;
-
-  //   this.showLiveButton = currentHour >= startHour && currentHour < endHour;
-  // }
+    return hour >= 8 && hour < 17;
+  }
 
   scrollToSection(sectionId: string, offset = 100) {
     // Default offset is 100px
@@ -465,41 +472,46 @@ export class DgaHomeComponent implements OnInit {
       descriptionAr:
         'إثبات المبدأ وإدخال الابتكار لربط التناضح بالطاقة الشمسية في المحطات التجريبية لتقليل التكاليف التشغيلية والرأسمالية بنسبة تصل إلى 50%.',
       descriptionEn:
-        'Proof of principle and introduction of innovation to connect osmosis to solar energy in pilot plants to reduce operational and capital costs by up to 50%.'
+        'Proof of principle and introduction of innovation to connect osmosis to solar energy in pilot plants to reduce operational and capital costs by up to 50%.',
     },
     {
       image: '../../assets/images/vision/2.jpg',
       title: 'Bromine and magnesium mineral gas in experimental stations',
       titleAr: 'غاز البروم والمغنيسيوم المعدني في المحطات التجريبية',
-      descriptionAr: 'تطبيق البحث والتكنولوجيا الابتكارية لاستعادة معدن المغنيسيوم وغاز البروم بدرجات نقاء عالية.',
-      descriptionEn: 'Apply innovative research and technology to recover magnesium metal and bromine gas with high purity.'
+      descriptionAr:
+        'تطبيق البحث والتكنولوجيا الابتكارية لاستعادة معدن المغنيسيوم وغاز البروم بدرجات نقاء عالية.',
+      descriptionEn:
+        'Apply innovative research and technology to recover magnesium metal and bromine gas with high purity.',
     },
     {
       image: '../../assets/images/vision/2.jpg',
       title: 'Capture carbon dioxide',
       titleAr: 'التقاط ثاني أكسيد الكربون',
-      descriptionAr: 'تطبيق البحوث والدراسات الاقتصادية لتقنية التقاط ثاني أكسيد الكربون لإنتاج 200 طن يوميًا بنقاوة عالية لثاني أكسيد الكربون السائل.',
+      descriptionAr:
+        'تطبيق البحوث والدراسات الاقتصادية لتقنية التقاط ثاني أكسيد الكربون لإنتاج 200 طن يوميًا بنقاوة عالية لثاني أكسيد الكربون السائل.',
       descriptionEn:
-        'Applying economic research and studies to carbon dioxide capture technology to produce 200 tons per day of high purity liquid carbon dioxide.'
+        'Applying economic research and studies to carbon dioxide capture technology to produce 200 tons per day of high purity liquid carbon dioxide.',
     },
     {
       image: '../../assets/images/vision/2.jpg',
       title: 'Innovative membrane coating',
       titleAr: 'طلاء الأغشية المبتكر',
-      descriptionAr: 'استخدام مواد طلاء مبتكرة لتقليل احتمال التلوث وزيادة انتقائية الأغشية ذات أحجام المسام المختلفة، بدءًا من الترشيح الفائق إلى التحلية باستخدام التناضح العكسي.',
+      descriptionAr:
+        'استخدام مواد طلاء مبتكرة لتقليل احتمال التلوث وزيادة انتقائية الأغشية ذات أحجام المسام المختلفة، بدءًا من الترشيح الفائق إلى التحلية باستخدام التناضح العكسي.',
       descriptionEn:
-        'Use of innovative coating materials to reduce the potential for contamination and increase the selectivity of membranes with different pore sizes, from ultrafiltration to reverse osmosis desalination.'
+        'Use of innovative coating materials to reduce the potential for contamination and increase the selectivity of membranes with different pore sizes, from ultrafiltration to reverse osmosis desalination.',
     },
     {
       image: '../../assets/images/vision/2.jpg',
-      title: 'Cultivation of microalgae using brine water from reverse osmosis desalination',
-      titleAr: 'مزراعة الطحالب الدقيقة باستخدام مياه محلول ملحي من التحلية باستخدام التناضح العكسي',
+      title:
+        'Cultivation of microalgae using brine water from reverse osmosis desalination',
+      titleAr:
+        'مزراعة الطحالب الدقيقة باستخدام مياه محلول ملحي من التحلية باستخدام التناضح العكسي',
       descriptionAr:
         'عرض تجريبي لزراعة الطحالب الدقيقة المتحملة للملوحة (Dunaliella Salina) باستخدام المحلول الملحي الناتج عن التحلية بالتناضح العكسي (SWRO) واستكشاف استخراج المنتجات القيمة المحتملة مثل البيتا كاروتين والدهون من الكتلة الحيوية للطحالب الدقيقة.',
       descriptionEn:
-        'Demonstration of the cultivation of salt-tolerant microalgae (Dunaliella Salina) using brine generated by desalination reverse osmosis (SWRO) and exploring the extraction of potential valuable products such as beta-carotene and lipids from microalgal biomass.'
+        'Demonstration of the cultivation of salt-tolerant microalgae (Dunaliella Salina) using brine generated by desalination reverse osmosis (SWRO) and exploring the extraction of potential valuable products such as beta-carotene and lipids from microalgal biomass.',
     },
-
   ];
 
   statics = [
@@ -507,20 +519,23 @@ export class DgaHomeComponent implements OnInit {
       titleAr: 'إجمالي الإنفاق المحلي',
       titleEn: 'Water quality monitoring',
       value: 300,
-    }, {
-      titleAr: 'إجمالي الإنفاق المحلي',
-      titleEn: 'Water quality monitoring',
-      value: 300,
-    }, {
-      titleAr: 'إجمالي الإنفاق المحلي',
-      titleEn: 'Water quality monitoring',
-      value: 300,
-    }, {
+    },
+    {
       titleAr: 'إجمالي الإنفاق المحلي',
       titleEn: 'Water quality monitoring',
       value: 300,
     },
-  ]
+    {
+      titleAr: 'إجمالي الإنفاق المحلي',
+      titleEn: 'Water quality monitoring',
+      value: 300,
+    },
+    {
+      titleAr: 'إجمالي الإنفاق المحلي',
+      titleEn: 'Water quality monitoring',
+      value: 300,
+    },
+  ];
 
   ngAfterViewInit(): void {
     // Initialize Swiper instances
@@ -544,7 +559,7 @@ export class DgaHomeComponent implements OnInit {
           });
         },
         {
-          threshold: 0.5 // Start autoplay when 50% of the section is visible
+          threshold: 0.5, // Start autoplay when 50% of the section is visible
         }
       );
 
@@ -593,7 +608,7 @@ export class DgaHomeComponent implements OnInit {
         });
       },
       {
-        threshold: 0.5 // Start autoplay when 50% of the section is visible
+        threshold: 0.5, // Start autoplay when 50% of the section is visible
       }
     );
     if (section) {
@@ -656,6 +671,4 @@ export class DgaHomeComponent implements OnInit {
       return 1;
     }
   }
-
-
 }
