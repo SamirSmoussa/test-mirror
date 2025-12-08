@@ -419,6 +419,14 @@
         </div>
       </div>
 
+      <div class="w-fit mt-5 mb-7">
+        <app-dga-button [title]="en == 'en' ? 'visit website' : 'موقع الأكاديمية'"
+          (click)="openLink('https://www.watercademy.com/')" [icon]="'fa-solid fa-arrow-up-right-from-square'"
+          [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
+          data-aos="fade-in" data-aos-delay="600" data-aos-duration="800" data-aos-easing="ease-out"
+          data-aos-once="true">
+        </app-dga-button>
+      </div>
     </div>
   </section>
 
@@ -465,11 +473,10 @@
     </div> -->
 
   <!-- ================= مسؤوليتنا الاجتماعية ============== -->
-  <div class="bg-[var(--gray-bg-color)]" id="about-us-decr" data-aos="fade-in" data-aos-duration="1000"
+  <!-- <div class="bg-[var(--gray-bg-color)]" id="about-us-decr" data-aos="fade-in" data-aos-duration="1000"
     data-aos-easing="ease-out" data-aos-once="true">
     <div class="dga-container py-5 lg:py-10 relative">
       <div class="relative flex flex-col-reverse xl:flex-row xl:justify-between gap-16">
-        <!-- Left Column -->
         <div class="xl:w-[45%]">
           <div>
             <h2 data-aos="fade-in" data-aos-delay="200" data-aos-duration="1200" data-aos-easing="ease-out"
@@ -522,7 +529,7 @@
 
       </div>
     </div>
-  </div>
+  </div> -->
 
   <!-- ============ شركاؤنا ========== -->
   <section class="w-full overflow-hidden">
