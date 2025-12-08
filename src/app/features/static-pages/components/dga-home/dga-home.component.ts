@@ -46,6 +46,8 @@ register();
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DgaHomeComponent implements OnInit {
+  // live stream button 
+  // showLiveButton: boolean = false;
   currentLang: string;
   delayHideFullText: boolean = false;
   isBrowser: boolean;
@@ -390,6 +392,10 @@ export class DgaHomeComponent implements OnInit {
     //Unnecessary API Call
     // this.getLatestNews();
 
+    // this.checkTime();
+    // setInterval(() => {
+    //   this.checkTime();
+    // }, 60000)
 
     const currentPath = this.router.url;
     if (currentPath.includes('/home')) {
@@ -421,6 +427,17 @@ export class DgaHomeComponent implements OnInit {
     }
 
   }
+
+  // // show live strem button
+  // checkTime(){
+  //   const now = new Date();
+  //   const currentHour = now.getHours();
+
+  //   const startHour = 8;
+  //   const endHour = 17;
+
+  //   this.showLiveButton = currentHour >= startHour && currentHour < endHour;
+  // }
 
   scrollToSection(sectionId: string, offset = 100) {
     // Default offset is 100px
