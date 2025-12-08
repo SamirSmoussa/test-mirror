@@ -37,7 +37,14 @@ export const routes: Routes = [
         './features/static-pages/components/innovation/innovation/innovation.component'
       ).then((m) => m.InnovationComponent),
   },
-
+  // app-water-research-community
+  {
+    path: 'water-research-community',
+    loadComponent: () =>
+      import(
+        './features/static-pages/components/innovation/water-research-community/water-research-community.component'
+      ).then((m) => m.WaterResearchCommunityComponent),
+  },
   // Static Pages - Lazy load
   {
     path: 'about-us',

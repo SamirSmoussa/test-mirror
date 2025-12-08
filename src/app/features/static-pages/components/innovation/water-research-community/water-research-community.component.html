@@ -1,2 +1,114 @@
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="en"
   [isBodyOverlapped]="false" [headerContent]="isInquiry ? { en: '', ar: '' } : headerContent">
+
+
+
+  <section id="about-us" class="relative mt-10 bg-white overflow-hidden">
+    <div class="dga-container py-5 lg:py-10">
+        <div class="relative z-10 flex flex-col">
+            <div class="absolute top-0 end-[-70px]"></div>
+
+            <div id="aboutSWASection" class="relative flex flex-row justify-between">
+                <div class="w-full flex gap-y-7 flex-col items-start">
+                    <div class="flex justify-between items-center w-full">
+                        <h2
+                            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]">
+                            {{ aboutComunityTitle[language] }}
+                        </h2>
+                    
+                    </div>
+                    <p class="w-full md:w-[90%] dga-text-title-desc text-[var(--dga-black-text-color)]">
+                        {{ aboutComunityContent[language] }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- editions section start -->
+
+<section class="w-full">
+  <div class="dga-container py-14 lg:py-20 relative">
+    <div class="flex w-full flex-col gap-y-10 items-center">
+      <div class="w-full">
+        <h2 data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ editionTitle[language] }}
+        </h2>
+        <app-content>
+       <!-- Outer container centers the entire list block horizontally -->
+<div class="flex justify-center w-full">
+  
+    <!-- UL now uses flexbox properties instead of grid properties -->
+    <ul class="flex flex-wrap justify-center gap-10 w-full rtl:max-w-4xl ltr:max-w-5xl text-center">
+      
+      <!-- Angular loop for dynamic items -->
+      <li *ngFor="let item of editions[language]"
+          class="flex flex-col gap-y-3 items-center justify-center text-center p-4">
+        <strong class="text-[var(--dga-green-text-color)] dga-text-30">{{ item.title }}</strong>
+        <span class="dga-text-title-desc text-[var(--dga-black-text-color)] max-w-80">{{ item.content }}</span>
+      </li>
+      
+      <!-- Empty state handler -->
+      <li *ngIf="!editions[language] || editions[language].length === 0"
+          class="w-full text-center">
+        لا توجد عناصر
+      </li>
+      
+    </ul>
+    
+</div>
+        </app-content>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- editions section end -->
+
+
+
+<!-- statistics start -->
+
+<section class="w-full">
+  <div class="dga-container py-14 lg:py-20 relative">
+    <div class="flex w-full flex-col gap-y-10 items-center">
+      <div class="w-full">
+        <h2 data-aos-once="true"
+          class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
+          {{ statisticsTitle[language] }}
+        </h2>
+        <app-content>
+       <!-- Outer container centers the entire list block horizontally -->
+<div class="flex justify-center w-full">
+  
+    <!-- UL now uses flexbox properties instead of grid properties -->
+    <ul class="flex flex-wrap justify-center  gap-x-24 w-full  text-center">
+      
+      <!-- Angular loop for dynamic items -->
+      <li *ngFor="let item of statistics[language]"
+          class="flex flex-col gap-y-3 items-center justify-center text-center p-4 text-xl">
+        <strong class="text-[var(--dga-green-text-color)] dga-text-md">{{ item.number }}</strong>
+        <span class="dga-text-title-desc text-[var(--dga-black-text-color)] max-w-80">{{ item.title }}</span>
+      </li>
+      
+      <!-- Empty state handler -->
+      <li *ngIf="!editions[language] || editions[language].length === 0"
+          class="w-full text-center">
+        لا توجد عناصر
+      </li>
+      
+    </ul>
+    
+</div>
+        </app-content>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- statistics start -->
