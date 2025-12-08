@@ -43,7 +43,7 @@
                               {{ en == "en" ? "Register now" : "سجل الآن" }}
                           </a>
                       </div>
-                      <div>
+                      <div *ngIf="isWorkingHours()">
                           <a href="https://idwsc.com/youtube-live-stream"
                               class="text-black bg-white py-2 px-6 rounded-md w-36 transition-all duration-200 disabled:bg-[#e5e7eb] disabled:text-[#9da4ae] disabled:cursor-not-allowed">
                               {{ en == "en" ? "Live Stream" : "البث المباشر" }}
