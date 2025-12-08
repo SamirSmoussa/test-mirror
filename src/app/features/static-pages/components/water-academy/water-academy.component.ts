@@ -40,15 +40,19 @@ export class WaterAcademyComponent {
   pageName: ILocalizedItem = { en: 'Water Academy', ar: 'أكاديمية المياه' };
 
   description: ILocalizedItem = {
-    ar: 'الذراع التدريبي للهيئة السعودية للمياه — منصة تدريبية متكاملة لتمكين رأس المال البشري وتأهيل الكوادر الوطنية والدولية في صناعة المياه.',
-    en: 'The training arm of the Saudi Water Authority - an integrated training platform to empower human capital and qualify national and international talent in the water industry.',
+    ar: 'الذراع التدريبي للهيئة السعودية للمياه – مهمتنا بناء القدرات وتطوير الكفاءات في قطاع المياه عبر تزويد الأفراد بالمعرفة، وتمكين الشركات بقوى عاملة متخصصة وفعّالة تدعم الابتكار وتواكب أحدث التقنيات والمعايير الدولية.',
+    en: 'The training arm of the Saudi Water Authority - Our mission is to build capacity and develop competencies in the water sector by providing individuals with knowledge and empowering companies with a professional, specialized, and efficient workforce that supports innovation and keeps pace with the latest technologies and international standards.',
   };
   description2: ILocalizedItem = {
-    ar: 'ننطلق من رؤية طموحة: إعداد جيل من المتخصصين المؤهلين لقيادة التحول وتطوير مستقبل صناعة المياه، ممكنين بأحدث المعارف التقنية والمهارات التطبيقية، وقادرين على استشراف المستقبل وتطبيق الحلول المبتكرة التي تلبي التحديات المتزايدة للموارد المائية.',
+    ar: 'ننطلق من رؤية طموحة لإعداد جيل من المتخصصين المؤهلين لقيادة التحول وتطوير مستقبل صناعة المياه، متمكنين بأحدث المعارف التقنية والمهارات التطبيقية، وقادرين على استشراف المستقبل وتوظيف الحلول المبتكرة التي تلبي التحديات المتزايدة للموارد المائية.',
     en: 'It stems from an ambitious vision: to prepare a generation of qualified specialists to lead the transformation and develop the future of the water industry, equipped with the latest technical knowledge and applied skills, and capable of anticipating the future and implementing innovative solutions that meet the growing challenges of water resources.',
   };
   description3: ILocalizedItem = {
-    ar: 'تقديم برامج تدريبية مصممة وفق أعلى المعايير الدولية تستهدف الفنيين والمهندسين والقياديين، وتوفر مسارات تطوير متخصصة تلبي الطموح',
+    ar: 'وتشمل برامج الأكاديمية مجالات تدريبية واسعة تغطي: المياه، البيئة، القيادة، الذكاء الاصطناعي، والطاقة المتجددة، إلى جانب نطاق تخصصي في سلسلة قيمة المياه يشمل: الإنتاج والنقل، الجمع والمعالجة، التخزين والتوزيع، وإعادة الاستخدام.',
+    en: "The Academy's programs cover a wide range of training areas, including water, environment, leadership, artificial intelligence, and renewable energy, as well as a specialized scope in the water value chain, including production and transportation, collection and treatment, storage and distribution, and reuse.",
+  };
+  description4: ILocalizedItem = {
+    ar: 'برامجنا مصممة وفق أعلى المعايير الدولية وتستهدف الفنيين والمهندسين والقياديين، وتوفر مسارات تطوير متخصصة تلبي الطموح',
     en: 'Providing training programs designed according to the highest international standards, targeting technicians, engineers, and leaders, and offering specialized development paths that meet ambition.',
   };
   keywords: ILocalizedItem = {
