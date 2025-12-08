@@ -33,8 +33,8 @@ export class WaterResearchCommunityComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: '',
-    ar: 'ﻣﺠﺘﻤﻊ اﺑﺤﺎث اﻟﻤﻴﺎه',
+    en: 'Water Research Community',
+    ar: 'ﻣﺠﺘﻤﻊ أﺑﺤﺎث اﻟﻤﻴﺎه',
   };
 
   headerContent: ILocalizedItem = {
@@ -46,12 +46,12 @@ export class WaterResearchCommunityComponent {
 
   aboutComunityTitle: ILocalizedItem = {
     en: 'About Water Research Community',
-    ar: 'عن ﻣﺠﺘﻤﻊ اﺑﺤﺎث اﻟﻤﻴﺎه',
+    ar: 'عن ﻣﺠﺘﻤﻊ أﺑﺤﺎث اﻟﻤﻴﺎه',
   };
 
   aboutComunityContent: ILocalizedItem = {
-    en: 'This initiative reflects SWA’s leadership in unifying national and global research efforts across universities and scientific centers, with the aim of generating innovative ideas and solutions across all water-related fields. The first edition was held in Al Khobar in 2023, and the upcoming sixth edition will be hosted by the University of Melbourne in 2026.',
-    ar: 'تأتي هذه المبادرة فى إطار دور الهيئة القيادي لتوحيد الجهود البحثية والعلمية للجامعات والمراكز البحثية محليا وعالميا، بهدف تقديم أفكار وحلول ابتكارية فى كافة مجالات المياه. وأقيمت النسخة الأولى فى مدينة الخبر عام 2023م، من المقرر احتضان جامعة مانشستر للنسخة القادمة (السادسة) لعام 2026.',
+    en: 'This initiative reflects SWA’s leadership in unifying national and global research efforts across universities and scientific centers, with the aim of generating innovative ideas and solutions across all water-related fields. The first edition was held in Al Khobar in 2023, and the upcoming sixth edition will be hosted by the University of Manchester in 2026.',
+    ar: 'تأتي هذه المبادرة في إطار دور الهيئة القيادي لتوحيد الجهود البحثية والعلمية للجامعات والمراكز البحثية محلياً وعالمياً، بهدف تقديم أفكار وحلول ابتكارية في كافة مجالات المياه. وأقيمت النسخة الأولى فى مدينة الخبر عام 2023م، من المقرر احتضان جامعة مانشستر للنسخة القادمة (السادسة) لعام 2026.',
   };
 
   editionTitle: ILocalizedItem = {
@@ -85,7 +85,7 @@ export class WaterResearchCommunityComponent {
     ],
     ar: [
       {
-        title: 'النسخة الاولى',
+        title: 'النسخة الأولى',
         content: 'معهد الأبحاث والابتكار وتقنيات التحلية (الخبر)',
       },
       {
@@ -115,38 +115,39 @@ export class WaterResearchCommunityComponent {
   statistics: Record<string, { title: string; number: string }[]> = {
     en: [
       {
-        title: 'Participants (experts and researchers)',
-        number: '1400+',
+        title: 'Joint Research Projects',
+        number: '+30',
+      },
+      {
+        title: 'Research Proposals',
+        number: '+285',
       },
       {
         title: 'Cooperation Agreements',
         number: '29',
       },
+
       {
-        title: 'Research Proposals',
-        number: '285+',
-      },
-      {
-        title: 'Joint Research Projects',
-        number: '30+',
+        title: 'Participants (experts and researchers)',
+        number: '+1400',
       },
     ],
     ar: [
       {
-        title: 'مشارك من الخبراء والباحثين',
-        number: '1400+',
+        title: 'مشروع مشترك',
+        number: '+30',
+      },
+      {
+        title: 'مقترح بحثي',
+        number: '+285',
       },
       {
         title: 'اتفاقية',
         number: '29',
       },
       {
-        title: 'مقترح بحثي',
-        number: '285+',
-      },
-      {
-        title: 'مشروع مشترك',
-        number: '30+',
+        title: 'مشارك من الخبراء والباحثين',
+        number: '+1400',
       },
     ],
   };
