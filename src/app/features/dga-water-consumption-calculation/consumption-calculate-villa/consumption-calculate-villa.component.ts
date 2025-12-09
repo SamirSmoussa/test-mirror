@@ -609,8 +609,8 @@ export class ConsumptionCalculateVillaComponent {
 
   private poolOptionsBase: { labelEn: string; labelAr: string; value: string }[] = [
     { labelEn: 'Small (2x3x1m)', labelAr: 'صغير (2×3×1م)', value: '[2,3,1]' },
-    { labelEn: 'Medium (4x5x2m)', labelAr: 'متوسط (4×5×2م)', value: '[4, 5, 2]' },
-    { labelEn: 'Large (6x8x2m)', labelAr: 'كبير (6×8×2م)', value: '[6,8,2]' },
+    { labelEn: 'Medium (5x5x3m)', labelAr: 'متوسط (5×5×3م)', value: '[5, 5, 3]' },
+    { labelEn: 'Large (4x6x2m)', labelAr: 'كبير (4×6×2م)', value: '[4,6,2]' },
     { labelEn: 'Custom', labelAr: 'مخصص', value: '' },
   ];
   get poolOptions(): { label: string; value: string }[] {
