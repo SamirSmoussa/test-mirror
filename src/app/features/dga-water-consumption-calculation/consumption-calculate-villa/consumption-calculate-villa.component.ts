@@ -397,24 +397,27 @@ export class ConsumptionCalculateVillaComponent {
 
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
     this.form = this.fb.group({
-      NumPeople: [null, [Validators.required, Validators.min(1), Validators.maxLength(10)]],
-      LandscapeArea: [0],
-      NumTrees: [0],
+      NumPeople: [
+        null,
+        [Validators.required, Validators.min(1), Validators.maxLength(10)],
+      ],
+      LandscapeArea: [null],
+      NumTrees: [null],
       PoolDimensionsM: this.fb.array([
-        this.fb.control(0),
-        this.fb.control(0),
-        this.fb.control(0),
+        this.fb.control(null),
+        this.fb.control(null),
+        this.fb.control(null),
       ]),
-      PoolPreset: [''],
+      PoolPreset: [],
       PoolChangeMonths: [],
       ShowPoolParts: [false],
       Region: [null, [Validators.required]],
       City: [null, [Validators.required]],
-      OpenSpaceArea: [0],
-      OpenSpaceWashFreq: [0],
-      NumCars: [0],
-      CarWashFreq: [0],
-      MeterSize: [0],
+      OpenSpaceArea: [null],
+      OpenSpaceWashFreq: [null],
+      NumCars: [null],
+      CarWashFreq: [null],
+      MeterSize: [null],
     });
 
     const clampDigits = (ctrl: AbstractControl | null, max: number) => {
@@ -650,9 +653,13 @@ export class ConsumptionCalculateVillaComponent {
     const addNum = (key: keyof WaterInputModel, controlName: string) => {
       const raw = this.form.get(controlName)?.value;
       const isEmptyString = typeof raw === 'string' && raw.trim() === '';
-      if (raw === null || raw === undefined || isEmptyString) return;
+      if (raw === null || raw === undefined || isEmptyString) {
+        (payload as Record<string, unknown>)[key as string] = 0;
+        return;
+      }
       const num = Number(raw);
-      if (!Number.isNaN(num)) (payload as Record<string, unknown>)[key as string] = num;
+      if (!Number.isNaN(num))
+        (payload as Record<string, unknown>)[key as string] = num;
     };
 
     addNum('NumPeople', 'NumPeople');
