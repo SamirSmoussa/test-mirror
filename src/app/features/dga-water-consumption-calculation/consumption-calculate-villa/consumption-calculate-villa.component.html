@@ -60,7 +60,7 @@
         </div>
         <div class="mb-3">
           <app-dropdown-input [label]="language === 'ar' ? '' : ''" [options]="poolOptions"
-            [formControl]="$any(form.get('PoolPreset'))" (onSelect)="onPoolPresetSelected($event)"></app-dropdown-input>
+            [placeholder]="language === 'ar' ? 'اختر أبعاد المسبح' : 'Select Pool Dimensions'" [formControl]="$any(form.get('PoolPreset'))" (onSelect)="onPoolPresetSelected($event)"></app-dropdown-input>
         </div>
         <div class="grid grid-cols-3 gap-3" *ngIf="$any(form.get('PoolPreset')?.value) === ''">
           <app-text-input-modern-2 [label]="language === 'ar' ? 'العرض (م)' : 'Width (m)'" [isRequired]="false"
@@ -271,7 +271,7 @@
   </div>
   <div *ngIf="result" class="space-y-3 my-6">
     <h1 class="font-semibold text-xl">
-      {{ language === 'ar' ? 'الأقتراحات' : 'Suggestions' }}
+      {{ language === 'ar' ? 'الاقتراحات' : 'Suggestions' }}
     </h1>
     <div>
       <p
@@ -312,5 +312,12 @@
     <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'مخطط الفواتير الشهري' :
       'Monthly Bill Chart' }}</h1>
     <app-chart-monthly-bill [data]="result"></app-chart-monthly-bill>
+
+    <div class="flex items-center gap-3 text-xl text-center">
+      <span><img src="../../../../assets/images/dga-icons/!.svg" alt=""></span>
+      <p class="text-[var(--dga-green-text-color)]">{{language === 'ar' ? 'تم احتساب الفاتورة بناء على عداد بحجم قطر 20 مم، وحدة واحدة، متصل بشبكة الصرف الصحي
+  
+        ' : 'The bill was calculated based on a 20 mm diameter, one unit, connected to the sewage network'}}</p>
+    </div>
   </div>
 </div>

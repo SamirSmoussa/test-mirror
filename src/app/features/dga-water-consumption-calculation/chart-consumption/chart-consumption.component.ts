@@ -40,7 +40,7 @@ export class ChartConsumptionComponent implements OnChanges {
     const has0 = Object.prototype.hasOwnProperty.call(monthly, '0');
     const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
     const isOneBased = !has0 && has1;
-    const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+    const monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
     const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
     const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
@@ -73,43 +73,139 @@ export class ChartConsumptionComponent implements OnChanges {
       grid: { containLabel: true },
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow' },
+        axisPointer: { type: 'line' },
         formatter: (params: any) => {
           const list = Array.isArray(params) ? params : [params];
           const title = list[0]?.axisValueLabel ?? list[0]?.name ?? '';
-          const lines = list.map((p: any) => `${p.seriesName}: ${Number(p.value).toLocaleString()} ${unit}`);
-          // add line to display the total
+          const lines = list.map(
+            (p: any) =>
+              `${p.seriesName}: ${Number(p.value).toLocaleString()} ${unit}`
+          );
           const idx = list[0]?.dataIndex ?? 0;
-          const totalValue = (total && total[idx]) ? total[idx] : 0;
-          lines.push(`${nameTotal}: ${Number(totalValue).toLocaleString()} ${unit}`);
+          const totalValue = total && total[idx] ? total[idx] : 0;
+          lines.push(
+            `${nameTotal}: ${Number(totalValue).toLocaleString()} ${unit}`
+          );
           return `${title}<br/>${lines.join('<br/>')}`;
         },
       },
       legend: {},
       xAxis: horizontal
         ? { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] }
-        : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
+        : {
+            type: 'category',
+            data: categories,
+            axisLabel: { interval: 0 },
+            axisTick: { alignWithLabel: true },
+          },
       yAxis: horizontal
-        ? { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } }
+        ? {
+            type: 'category',
+            data: categories,
+            axisLabel: { interval: 0 },
+            axisTick: { alignWithLabel: true },
+          }
         : { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] },
+
       series: [
         {
-          name: nameResidence, type: 'bar', stack: 'total', data: residence, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#1B8354' }, barWidth: width, barCategoryGap: categoryGap,
-          markLine: avg > 0 ? {
-            silent: true,
-            symbol: 'none',
-            lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
-            itemStyle: { color: '#FF0000' },
-            emphasis: { lineStyle: { color: '#FF0000' } },
-            data: [horizontal ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
-            label: { formatter: () => `${labelAvg}: ${avg.toLocaleString()} ${unit}`, color: '#FF0000', position: 'end' },
-          } : undefined,
+          name: nameResidence,
+          type: 'bar',
+          stack: 'total',
+          data: residence,
+          label: { show: false },
+
+          emphasis: {
+            itemStyle: {
+              opacity: 1,
+              borderWidth: 0,
+              borderColor: 'transparent',
+              shadowBlur: 0,
+            },
+          },
+          itemStyle: { color: '#1B8354', opacity: 1 },
+          barWidth: width,
+          barCategoryGap: categoryGap,
+          markLine:
+            avg > 0
+              ? {
+                  /* ... */
+                }
+              : undefined,
         },
-        { name: nameCars, type: 'bar', stack: 'total', data: cars, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#166A45' }, barWidth: width, barCategoryGap: categoryGap },
-        { name: nameGreen, type: 'bar', stack: 'total', data: green, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#54C08A' }, barWidth: width, barCategoryGap: categoryGap },
-        { name: namePool, type: 'bar', stack: 'total', data: pool, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#E5E7EB' }, barWidth: width, barCategoryGap: categoryGap },
-        { name: nameOpen, type: 'bar', stack: 'total', data: openSpace, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
-        // { name: nameTotal, type: 'bar', stack: 'total', data: total, label: { show: false }, emphasis: { focus: 'series' }, itemStyle: { color: '#14573A' }, barWidth: width, barCategoryGap: categoryGap },
+        {
+          name: nameCars,
+          type: 'bar',
+          stack: 'total',
+          data: cars,
+          label: { show: false },
+          emphasis: {
+            itemStyle: {
+              opacity: 1,
+              borderWidth: 0,
+              borderColor: 'transparent',
+              shadowBlur: 0,
+            },
+          },
+          itemStyle: { color: '#166A45', opacity: 1 },
+          barWidth: width,
+          barCategoryGap: categoryGap,
+        },
+        {
+          name: nameGreen,
+          type: 'bar',
+          stack: 'total',
+          data: green,
+          label: { show: false },
+          emphasis: {
+            itemStyle: {
+              opacity: 1,
+              borderWidth: 0,
+              borderColor: 'transparent',
+              shadowBlur: 0,
+            },
+          },
+          itemStyle: { color: '#54C08A', opacity: 1 },
+          barWidth: width,
+          barCategoryGap: categoryGap,
+        },
+        {
+          name: namePool,
+          type: 'bar',
+          stack: 'total',
+          data: pool,
+          label: { show: false },
+          emphasis: {
+            itemStyle: {
+              opacity: 1,
+              borderWidth: 0,
+              borderColor: 'transparent',
+              shadowBlur: 0,
+            },
+          },
+          itemStyle: { color: '#E5E7EB', opacity: 1 },
+          barWidth: width,
+          barCategoryGap: categoryGap,
+        },
+        {
+          name: nameOpen,
+          type: 'bar',
+          stack: 'total',
+          data: openSpace,
+          label: { show: false },
+          emphasis: {
+            itemStyle: {
+              opacity: 1,
+              borderWidth: 0,
+              borderColor: 'transparent',
+              shadowBlur: 0,
+            },
+          },
+          itemStyle: { color: '#14573A', opacity: 1 },
+          barWidth: width,
+          barCategoryGap: categoryGap,
+        },
+
         {
           name: labelAvg,
           type: 'line',
