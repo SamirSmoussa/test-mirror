@@ -15,6 +15,19 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
+          ? 'سلسلة قيمة الابتكار في قطاع المياه في المملكة العربية السعودية'
+          : 'The Innovation Value Chain in The Water Sector of Saudi Arabia',
+      fileUrl: this.en === 'ar' ? (this.cdn +
+        'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf') : (this.cdn +
+        'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf'),
+      date: '2025',
+      img: '/assets/images/reports/The-Innovation-Value-Chain.png',
+      color: '#1B8354'
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
           ? 'أكاديمية المياه'
           : 'Water Academy',
       fileUrl: this.en === 'ar' ? (this.cdn +
