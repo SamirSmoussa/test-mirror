@@ -397,24 +397,27 @@ export class ConsumptionCalculateVillaComponent {
 
   constructor(private fb: FormBuilder, private calcService: ConsumptionCalculator) {
     this.form = this.fb.group({
-      NumPeople: [null, [Validators.required, Validators.min(1), Validators.maxLength(10)]],
-      LandscapeArea: [0],
-      NumTrees: [0],
+      NumPeople: [
+        null,
+        [Validators.required, Validators.min(1), Validators.maxLength(10)],
+      ],
+      LandscapeArea: [null],
+      NumTrees: [null],
       PoolDimensionsM: this.fb.array([
-        this.fb.control(0),
-        this.fb.control(0),
-        this.fb.control(0),
+        this.fb.control(null),
+        this.fb.control(null),
+        this.fb.control(null),
       ]),
-      PoolPreset: [''],
+      PoolPreset: [],
       PoolChangeMonths: [],
       ShowPoolParts: [false],
       Region: [null, [Validators.required]],
       City: [null, [Validators.required]],
-      OpenSpaceArea: [0],
-      OpenSpaceWashFreq: [0],
-      NumCars: [0],
-      CarWashFreq: [0],
-      MeterSize: [0],
+      OpenSpaceArea: [null],
+      OpenSpaceWashFreq: [null],
+      NumCars: [null],
+      CarWashFreq: [null],
+      MeterSize: [null],
     });
 
     const clampDigits = (ctrl: AbstractControl | null, max: number) => {
@@ -606,8 +609,8 @@ export class ConsumptionCalculateVillaComponent {
 
   private poolOptionsBase: { labelEn: string; labelAr: string; value: string }[] = [
     { labelEn: 'Small (2x3x1m)', labelAr: 'صغير (2×3×1م)', value: '[2,3,1]' },
-    { labelEn: 'Medium (4x5x2m)', labelAr: 'متوسط (4×5×2م)', value: '[4, 5, 2]' },
-    { labelEn: 'Large (6x8x2m)', labelAr: 'كبير (6×8×2م)', value: '[6,8,2]' },
+    { labelEn: 'Medium (5x5x3m)', labelAr: 'متوسط (5×5×3م)', value: '[5, 5, 3]' },
+    { labelEn: 'Large (4x6x2m)', labelAr: 'كبير (4×6×2م)', value: '[4,6,2]' },
     { labelEn: 'Custom', labelAr: 'مخصص', value: '' },
   ];
   get poolOptions(): { label: string; value: string }[] {
@@ -650,9 +653,13 @@ export class ConsumptionCalculateVillaComponent {
     const addNum = (key: keyof WaterInputModel, controlName: string) => {
       const raw = this.form.get(controlName)?.value;
       const isEmptyString = typeof raw === 'string' && raw.trim() === '';
-      if (raw === null || raw === undefined || isEmptyString) return;
+      if (raw === null || raw === undefined || isEmptyString) {
+        (payload as Record<string, unknown>)[key as string] = 0;
+        return;
+      }
       const num = Number(raw);
-      if (!Number.isNaN(num)) (payload as Record<string, unknown>)[key as string] = num;
+      if (!Number.isNaN(num))
+        (payload as Record<string, unknown>)[key as string] = num;
     };
 
     addNum('NumPeople', 'NumPeople');

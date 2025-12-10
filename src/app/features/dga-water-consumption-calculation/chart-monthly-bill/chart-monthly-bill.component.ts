@@ -39,7 +39,7 @@ export class ChartMonthlyBillComponent implements OnChanges {
         const has0 = Object.prototype.hasOwnProperty.call(monthly, '0');
         const has1 = Object.prototype.hasOwnProperty.call(monthly, '1');
         const isOneBased = !has0 && has1;
-        const monthsAr = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+        const monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
         const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const toLabelIdx = (n: number) => Math.max(0, Math.min(11, isOneBased ? n - 1 : n));
         const idxs = months.map(i => Number(i)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
