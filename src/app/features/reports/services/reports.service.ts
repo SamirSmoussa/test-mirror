@@ -15,6 +15,19 @@ export class ReportsService {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
       description:
         this.en === 'ar'
+          ? 'المحتوى المحلي في قطاع المياه'
+          : 'Local content in the Water Sector',
+      fileUrl: this.en === 'ar' ? (this.cdn +
+        'Reports/water_report_12_15_2025.pdf') : (this.cdn +
+        'Reports/water_report_12_15_2025.pdf'),
+      date: '2025',
+      img: '/assets/images/reports/local-content.jpg',
+      color: '#1B8354'
+    },
+    {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
           ? 'سلسلة قيمة الابتكار في قطاع المياه في المملكة العربية السعودية'
           : 'The Innovation Value Chain in The Water Sector of Saudi Arabia',
       fileUrl: this.en === 'ar' ? (this.cdn +
