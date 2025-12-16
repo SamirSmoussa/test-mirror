@@ -56,7 +56,16 @@ export class ChartMonthlyBillComponent implements OnChanges {
         const labelAvg = this.en === 'en' ? 'Average Bill' : 'متوسط الفاتورة';
         this.chartOptions = {
             grid: { containLabel: true },
-            tooltip: { trigger: 'axis' },
+            tooltip: {
+              trigger: 'axis',
+              formatter: (params: any) => {
+                const p = params[0];
+                return `
+                  ${p.axisValue}<br/>
+                  ${p.marker} ${p.seriesName}: <b>${p.value} ${this.en === 'en' ? 'SAR' : 'ريال'}</b>
+                `;
+              }
+            },
             legend: {},
             xAxis: horizontal
                 ? { type: 'value', min: 0, max: maxValue }
