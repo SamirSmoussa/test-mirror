@@ -506,11 +506,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     const vehicle = this.fb.group({
       plateNumber: [
         null,
-        [Validators.required, Validators.pattern(Pattern.SAUDI_PLATE_NUMBER_NEW)],
+        [ Validators.pattern(Pattern.SAUDI_PLATE_NUMBER_NEW)],
       ],
       manufacturingDate: [
         null,
-        [Validators.required, Validators.pattern(Pattern.MANUFACTURING_YEAR)],
+        [ Validators.pattern(Pattern.MANUFACTURING_YEAR)],
       ],
       // chassisNumber: [
       //   null,
@@ -522,7 +522,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       serialNumber: [
         null,
         [
-          Validators.required,
+          
           Validators.pattern(Pattern.SERIAL_NUMBER_PATTERN),
         ],
       ],
@@ -535,11 +535,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       // ],
       ownerName: [
         null,
-        [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
+        [ Validators.pattern(Pattern.TEXT_PATTERN)],
       ],
       authorizedDriver: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
       authorizationReason: [null, [Validators.pattern(Pattern.TEXT_PATTERN)]],
-      tankerCapacity: [null, Validators.required],
+      tankerCapacity: [null],
     });
 
     this.vehicles.push(vehicle);
