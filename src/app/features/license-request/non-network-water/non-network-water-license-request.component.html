@@ -248,7 +248,7 @@
               [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
               [placeholder]="en == 'en' ? 'Enter plate number' : 'أدخل رقم اللوحة'"
               [tooltip]="en == 'en' ? 'Must be 7 characters using Arabic/English letters, numbers or hyphens. Example: ABC-1234 or ABC1234' : 'يجب أن يكون من 3 إلى 10 أحرف باستخدام الحروف العربية/الإنجليزية، الأرقام أو علامة الواصلة (-). مثال: ABC-1234 أو ABC1234'"
-              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER_NEW" [isRequired]="true">
+              [patternKey]="patternKeys.SAUDI_PLATE_NUMBER_NEW" [isRequired]="false">
             </app-text-input-modern-temp>
 
             <!-- Manufacturing Date -->
@@ -257,7 +257,7 @@
               [maxLength]="4" 
               [placeholder]="en == 'en' ? 'Enter Manufacturing Date' : 'أدخل سنة الصنع'"
               [tooltip]="en == 'en' ? 'Manufacturing Date must be a 4-digit calendar year. Example: 2001' : 'يجب أن يكون تاريخ التصنيع سنةً تقويميةً مكونةً من أربعة أرقام. مثال: ٢٠٠١'"
-              [patternKey]="patternKeys.MANUFACTURING_YEAR" [isRequired]="true">
+              [patternKey]="patternKeys.MANUFACTURING_YEAR" [isRequired]="false">
             </app-text-input-modern-temp>
 <!-- 
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('chassisNumber'))"
@@ -271,7 +271,7 @@
               [label]="en == 'en' ? 'Vehicle Registration Serial Number' : 'الرقم التسلسلي لرخصة السير'"
               [placeholder]="en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'"
               [tooltip]="en == 'en' ? 'Serial number must be 1-30 alphanumeric characters or hyphens. Example: SN12345678' : 'يجب أن يكون الرقم التسلسلي من 1 إلى 30 حروف وأرقام وعلامة الواصلة (-). مثال: SN12345678'"
-              [patternKey]="patternKeys.SERIAL_NUMBER" [isRequired]="true">
+              [patternKey]="patternKeys.SERIAL_NUMBER" [isRequired]="false">
             </app-text-input-modern-temp>
 
             <!-- <app-text-input-modern-temp [formControl]="$any(vehicle.get('accessPointNumber'))"
@@ -284,7 +284,7 @@
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('ownerName'))"
               [label]="en == 'en' ? 'Owner Name' : 'اسم المالك'" [minLength]="3" [maxLength]="25"
               [placeholder]="en == 'en' ? 'Enter owner name' : 'أدخل اسم المالك'" [patternKey]="patternKeys.TEXT_ONLY"
-              [isRequired]="true">
+              [isRequired]="false">
             </app-text-input-modern-temp>
 
             <app-text-input-modern-temp [formControl]="$any(vehicle.get('authorizedDriver'))"
@@ -303,7 +303,7 @@
               [label]="en == 'en' ? 'Tanker Capacity (volume in m³)' : 'سعة الصهريج (م³)'"
               [options]="en == 'ar' ? tankerCapacityVolumes : tankerCapacityVolumes"
               [placeholder]="en == 'en' ? 'Enter tanker capacity (volume in m³)' : 'أدخل سعة الصهريج (م³)'"
-              [isRequired]="true">
+              [isRequired]="false">
             </app-dropdown-input>
           </div>
         </div>
