@@ -57,14 +57,20 @@ export class ChartMonthlyBillComponent implements OnChanges {
         this.chartOptions = {
             grid: { containLabel: true },
             tooltip: {
-              trigger: 'axis',
-              formatter: (params: any) => {
-                const p = params[0];
-                return `
-                  ${p.axisValue}<br/>
-                  ${p.marker} ${p.seriesName}: <b>${p.value} ${this.en === 'en' ? 'SAR' : 'ريال'}</b>
-                `;
-              }
+                trigger: 'axis',
+                formatter: (params: any) => {
+                    const p = params[0];
+
+                    const currencyIcon = `<img src="assets/images/Saudi_Riyal_Symbol.svg" 
+                            style="width:14px;height:14px;vertical-align:middle;margin-left:4px;" />`
+                    return `
+                    ${p.axisValue}<br/>
+                    ${p.marker} ${p.seriesName}: 
+                    <div class="flex items-center justify-center gap-1">
+                    <b>${p.value}</b>${currencyIcon}
+                    </div>
+                    `;
+                }
             },
             legend: {},
             xAxis: horizontal
@@ -84,11 +90,19 @@ export class ChartMonthlyBillComponent implements OnChanges {
                         silent: true,
                         symbol: 'none',
                         lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
-                        itemStyle: { color: '#FF0000' },
-                        emphasis: { lineStyle: { color: '#FF0000' } },
-                        data: [horizontal ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } } : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
-                        label: { formatter: '{b}: {c}', color: '#FF0000' },
-                    } : undefined,
+                        label: {
+                            show: true,
+                            formatter: `{b}: {c} ${this.en === 'en' ? 'SAR' : 'ريال'}`,
+                            color: '#FF0000',
+                            width: 110,
+                            overflow: 'break',
+                        },
+                        data: [
+                            horizontal 
+                            ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
+                            : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
+                        ],
+                    } : undefined
                 },
                 {
                     name: labelAvg,

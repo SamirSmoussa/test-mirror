@@ -234,14 +234,14 @@ export class AverageRegionChartComponent {
         {
           name:
             this.en === 'en'
-              ? 'Average consumption (m³)'
-              : 'متوسط حجم الاستهلاك بالمتر المكعب',
+              ? 'Average consumption'
+              : 'متوسط حجم الاستهلاك',
           type: 'bar',
           data: values,
           large: true,
           itemStyle: { color: '#1B8354' },
           barWidth: this.barWidth(),
-          barCategoryGap: '20%',
+          barCategoryGap: '25%',
           markLine:
             this.avg > 0
               ? {
@@ -257,7 +257,11 @@ export class AverageRegionChartComponent {
                       lineStyle: { color: '#FF0000' },
                     },
                   ],
-                  label: { formatter: '{b}: {c}', color: '#FF0000' },
+                  label: { formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                          distance: 6,
+                          fontSize: 11,
+                           color: '#FF0000',
+                          overflow: 'break' },
                 }
               : undefined,
         },
