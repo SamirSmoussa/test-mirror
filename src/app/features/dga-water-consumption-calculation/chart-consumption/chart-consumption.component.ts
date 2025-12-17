@@ -147,7 +147,13 @@ export class ChartConsumptionComponent implements OnChanges {
                           lineStyle: { color: '#FF0000' },
                         },
                   ],
-                  label: { formatter: '{b}: {c}', color: '#FF0000' },
+                  label: {
+                    show: true,
+                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                    color: '#FF0000',
+                    width: 110,
+                    overflow: 'break',
+                  }
                 }
               : undefined,
         },
