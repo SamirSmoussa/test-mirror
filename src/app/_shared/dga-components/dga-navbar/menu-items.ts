@@ -385,11 +385,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Contact His Excellency the President',
             url: '/request-visit',
           },
-          {
-            title: 'طلب تصعيد الشكاوى',
-            titleEn: 'Request to escalate complaints',
-            url: 'services/escalate-complaints-request',
-          },
+          // {
+          //     title: 'طلب تصعيد الشكاوى',
+          //     titleEn: 'Request to escalate complaints',
+          //     url: 'services/escalate-complaints-request',
+          //   },
           // {
           //   title: 'استعلام عن المعاملات',
           //   titleEn: 'Inquiries about transactions',
