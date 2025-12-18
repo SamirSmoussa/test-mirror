@@ -1,5 +1,14 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, ElementRef, HostListener, Inject, InjectionToken, OnInit, Optional, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Inject,
+  InjectionToken,
+  OnInit,
+  Optional,
+  PLATFORM_ID,
+} from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from 'express';
 import { UrlService } from '../../core/services/url.service';
@@ -7,7 +16,7 @@ import { UrlService } from '../../core/services/url.service';
 @Component({
   selector: 'app-coming-soon',
   templateUrl: './coming-soon.component.html',
-  styleUrls: ['./coming-soon.component.scss']
+  styleUrls: ['./coming-soon.component.scss'],
 })
 export class ComingSoonComponent {
   currentLang: string;
@@ -18,9 +27,14 @@ export class ComingSoonComponent {
   en = $localize`:@@en:en`;
   isSmallScreen = false;
 
-  fullUrl = ''
-  constructor(private urlService: UrlService,
-    @Inject(PLATFORM_ID) private platformId: Object, private el: ElementRef, private metaService: Meta, private titleService: Title) {
+  fullUrl = '';
+  constructor(
+    private urlService: UrlService,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private el: ElementRef,
+    private metaService: Meta,
+    private titleService: Title
+  ) {
     let lang =
       this.el.nativeElement.ownerDocument.documentElement.getAttribute('lang');
     this.currentLang = lang;
@@ -31,13 +45,10 @@ export class ComingSoonComponent {
     }
 
     this.fullUrl = this.urlService.fullUrl;
-
   }
 
   changeLang(lang: String) {
-
-
-    let newFullUrl = "" + this.fullUrl;
+    let newFullUrl = '' + this.fullUrl;
     if (this.isBrowser) {
       newFullUrl = window.location.href;
       let hostname = window.location.host;
@@ -58,7 +69,6 @@ export class ComingSoonComponent {
       }
     }
 
-
     return newFullUrl;
   }
 
@@ -71,17 +81,13 @@ export class ComingSoonComponent {
     this.isSmallScreen = width <= 768;
   }
 
-
-
   ngOnInit() {
     this.setMetaTags();
   }
 
   setMetaTags() {
-
     // const siteUrl = 'https://swa.atit.sa/';
     const siteUrl = 'https://swa.gov.sa/';
-
 
     this.titleService.setTitle(this.en === 'en' ? 'Soon' : 'قريباُ');
     this.metaService.updateTag({
@@ -97,5 +103,4 @@ export class ComingSoonComponent {
       content: siteUrl + 'assets/images/default_meta_image.png',
     });
   }
-
 }

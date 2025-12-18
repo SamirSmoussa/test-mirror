@@ -16,7 +16,7 @@
         </div>
 
         <div class="relative w-full xl:w-[40%] xl:h-[400px] overflow-hidden rounded-xl">
-          <img src="assets/images/Foundation.webp" class="object-cover object-center w-full h-full"
+          <img src="../../../../../assets/images/supplier_relations_hero_img.jpg" class="object-cover object-center w-full h-full"
             [attr.alt]="en == 'en' ? 'Overview' : 'نظرة عامة'" />
         </div>
       </div>
@@ -32,7 +32,7 @@
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-7 ps-4 border-[var(--dga-green-text-color)]">
           {{ en == 'en'
           ? "Supplier Approval Steps at the Saudi Water Authority"
-          : "خطوات اعتماد الموُرّدين في الهيئة السعودية للمياه" }}
+          : "إجراءات تسجيل الموُرّدين في الهيئة السعودية للمياه" }}
         </h2>
         <app-content>
           <p class="w-full dga-text-title-desc text-[var(--dga-black-text-color)] mb-7" data-aos="fade"
@@ -48,7 +48,7 @@
       <div class="flex w-full flex-col gap-y-12">
         <div *ngFor="let step of steps" class="flex gap-4" data-aos="fade-up" data-aos-duration="900"
           data-aos-easing="ease-in-out" data-aos-once="true">
-          <img class="w-16" [src]="'../../../../../assets/svg/number-' + step.id + '.svg'" alt="">
+         
           <div
             class="border w-full border-[#D2D6DB] p-4 flex flex-col md:flex-row gap-6 rounded-2xl bg-white h-full object-cover">
             <div
@@ -122,7 +122,7 @@
                 {{ en == 'en'
                 ? 'You can view and apply for Saudi Water Authority (SWA) tenders via the'
                 : 'يمكنكم الاطلاع والتقديم على منافسات الهيئة السعودية للمياه عبر ' }}
-                <a href="https://tenders.etimad.sa/Tender/AllTendersForVisitor?PageNumber=1" target="_blank"
+                <a href="https://tenders.etimad.sa/Tender/AllTendersForVisitor?&MultipleSearch=&TenderCategory=&ReferenceNumber=&TenderNumber=&agency=063002000000&ConditionaBookletRange=&PublishDateId=5&LastOfferPresentationDate=&LastOfferPresentationDate=&TenderAreasIdString=&TenderTypeId=&TenderActivityId=&TenderSubActivityId=&AgencyCode=063002000000&FromLastOfferPresentationDateString=&ToLastOfferPresentationDateString=&SortDirection=DESC&Sort=SubmitionDate&PageSize=6&IsSearch=true&ConditionaBookletRange=&PublishDateId=5&PageNumber=1" target="_blank"
                   class="link-DGA" rel="noopener">
                   {{ en == 'en' ? 'Etimad Platform' : 'منصة اعتماد' }}
                 </a>.
