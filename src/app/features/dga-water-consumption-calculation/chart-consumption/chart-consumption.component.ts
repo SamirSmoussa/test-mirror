@@ -129,7 +129,31 @@ export class ChartConsumptionComponent implements OnChanges {
           markLine:
             avg > 0
               ? {
-                  /* ... */
+                  silent: true,
+                  symbol: 'none',
+                  lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                  itemStyle: { color: '#FF0000' },
+                  emphasis: { lineStyle: { color: '#FF0000' } },
+                  data: [
+                    horizontal
+                      ? {
+                          xAxis: avg,
+                          name: labelAvg,
+                          lineStyle: { color: '#FF0000' },
+                        }
+                      : {
+                          yAxis: avg,
+                          name: labelAvg,
+                          lineStyle: { color: '#FF0000' },
+                        },
+                  ],
+                  label: {
+                    show: true,
+                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                    color: '#FF0000',
+                    width: 110,
+                    overflow: 'break',
+                  }
                 }
               : undefined,
         },

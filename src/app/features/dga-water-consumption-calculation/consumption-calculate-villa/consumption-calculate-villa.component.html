@@ -249,7 +249,7 @@
               <span>{{ language === 'ar' ? 'ارتفاع الصيف' : 'Summer Increase' }}</span>
             </div>
           </td>
-          <td class="px-4 py-3 text-base">{{ summary.summerIncreasePercent | number:'1.2-2' }}%</td>
+          <td class="px-4 py-3 text-base">%{{ summary.summerIncreasePercent | number:'1.2-2' }}</td>
         </tr>
         <tr>
           <td class="px-4 py-3">
@@ -264,7 +264,7 @@
               <span>{{ language === 'ar' ? 'انخفاض الشتاء' : 'Winter Decrease' }}</span>
             </div>
           </td>
-          <td class="px-4 py-3 text-base">{{ summary.winterDecreasePercent | number:'1.2-2' }}%</td>
+          <td class="px-4 py-3 text-base">%{{ summary.winterDecreasePercent | number:'1.2-2' }}</td>
         </tr>
       </tbody>
     </table>
@@ -306,7 +306,7 @@
       :
       'Average
       Water Consumption by Region' }}</h1>
-    <app-average-region-chart></app-average-region-chart>
+    <app-average-region-chart [avg_data]="result"></app-average-region-chart>
   </div>
   <div class="mt-8">
     <h1 class="lg:text-2xl text-base font-bold text-[#161616]">{{ language === 'ar' ? 'مخطط الفواتير الشهري' :

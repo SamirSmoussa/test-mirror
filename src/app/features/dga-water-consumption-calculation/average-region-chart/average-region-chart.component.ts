@@ -1,7 +1,8 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID, HostListener } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, HostListener, Input } from '@angular/core';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { HttpClient } from '@angular/common/http';
+import { CalculationResult } from '../../../_shared/_models/consumption-calculate';
 
 interface RegionDatum { region: string; avg: number }
 interface ConsumptionData { years: Record<string, RegionDatum[]> }
@@ -20,6 +21,8 @@ export class AverageRegionChartComponent {
   years: string[] = [];
   selectedYear: string = String(new Date().getFullYear());
   en = $localize`:@@en:en`;
+  avg = 0;
+  @Input() avg_data?: CalculationResult;
 
   constructor(@Inject(PLATFORM_ID) platformId: object, private http: HttpClient) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -29,6 +32,7 @@ export class AverageRegionChartComponent {
     if (!this.isBrowser) return;
     this.buildOptions();
     this.loadAndComputeRegionAverages();
+    this.avg = Number(this.avg_data?.avgConsumption || 0);
   }
 
   private loadAndComputeRegionAverages() {
@@ -45,6 +49,7 @@ export class AverageRegionChartComponent {
     this.http.get<any>(url).subscribe({
       next: (res) => {
         const items: any[] = Array.isArray(res?.items) ? res.items : [];
+        // this.avg = Number(res?.average_AverageConsumptionByMeter ?? 0);
 
         const hasDataForYear = items.some(it => Number(it.year) === Number(yearToTry) && it?.region && it.averageConsumptionByMeter != null);
 
@@ -202,21 +207,63 @@ export class AverageRegionChartComponent {
       return;
     }
 
+    const labelAvg = this.en === 'en' ? 'Avg Consumption' : 'متوسط الاستهلاك';
+    // const horizontal = this.showAxisLabels();
     this.chartOptions = {
       grid: { containLabel: true },
-      tooltip: { trigger: 'axis' },
+      tooltip: {
+        trigger: 'axis',
+        formatter: (params: any) => {
+          const p = params[0];
+          return `
+                  ${p.axisValue}<br/>
+                  ${p.marker} ${p.seriesName}: <b>${p.value} ${
+            this.en === 'en' ? 'm³' : 'م³'
+          }</b>
+                `;
+        },
+      },
       legend: {},
-      xAxis: { type: 'category', data: categories, axisLabel: { interval: 0, show: this.showAxisLabels() } },
+      xAxis: {
+        type: 'category',
+        data: categories,
+        axisLabel: { interval: 0, show: this.showAxisLabels() },
+      },
       yAxis: { type: 'value', name: '', nameLocation: 'end' },
       series: [
         {
-          name: this.en === 'en' ? 'Average consumption (m³)' : 'متوسط حجم الاستهلاك بالمتر المكعب',
+          name:
+            this.en === 'en'
+              ? 'Average consumption'
+              : 'متوسط حجم الاستهلاك',
           type: 'bar',
           data: values,
           large: true,
           itemStyle: { color: '#1B8354' },
           barWidth: this.barWidth(),
-          barCategoryGap: '20%',
+          barCategoryGap: '25%',
+          markLine:
+            this.avg > 0
+              ? {
+                  silent: true,
+                  symbol: 'none',
+                  lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                  itemStyle: { color: '#FF0000' },
+                  emphasis: { lineStyle: { color: '#FF0000' } },
+                  data: [
+                    {
+                      yAxis: this.avg,
+                      name: labelAvg,
+                      lineStyle: { color: '#FF0000' },
+                    },
+                  ],
+                  label: { formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                          distance: 6,
+                          fontSize: 11,
+                           color: '#FF0000',
+                          overflow: 'break' },
+                }
+              : undefined,
         },
       ],
     };

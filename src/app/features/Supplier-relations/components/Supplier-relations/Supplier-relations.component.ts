@@ -112,7 +112,12 @@ export class SupplierRelationsComponent implements OnInit {
             en: 'Supplier Code of Conduct Document',
             ar: 'وثيقة قواعد السلوك الخاصة بالمُورّدين',
           },
-          link: this.cdn + 'Reports/Suppliers_Code_of_Conduct_Document.pdf',
+          // link: this.cdn + `Reports/Suppliers_Code_of_Conduct_Document.pdf`,
+          link:
+            this.cdn +
+            `Reports/${
+              this.language === 'ar' ? 'supplier_report_ar' : 'supplierReportEn'
+            }.pdf`,
         },
       ],
     },
@@ -150,11 +155,13 @@ export class SupplierRelationsComponent implements OnInit {
       links: [
         {
           title: { en: 'Create Supplier Account', ar: 'إنشاء حساب مورد' },
-          link: 'https://www.swcc.gov.sa/ar/Pages/Index/SupplierSystem',
+          link: 'https://s1.mn2.ariba.com/Sourcing/Main/aw?awh=r&awssk=aCK0QguBh08xj79X&realm=swcc&dard=1#b0',
+          // link: 'https://www.swcc.gov.sa/ar/Pages/Index/SupplierSystem',
         },
         {
           title: { en: 'Log In', ar: 'تسجيل الدخول' },
-          link: 'https://www.swcc.gov.sa/ar/Pages/Index/SupplierSystem',
+          link: 'https://service.ariba.com/Supplier.aw/109547049/aw?awh=r&awssk=Uj0RaB2E&dard=1',
+          // link: 'https://service.ariba.com/Supplier.aw/109547049/aw?awh=r&awssk=Uj0RaB2E&dard=1',
         },
       ],
     },
