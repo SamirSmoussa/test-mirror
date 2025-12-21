@@ -175,6 +175,23 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      // حاسية استهلاك المياه
+      this.filterdService.push(
+        {
+          id: '100',
+          serviceTitle: 'Water Consumption Calculator',
+          serviceTitleAr: ' حاسبة استهلاك المياه ',
+          serviceDescription:
+            'The water consumption estimator helps you estimate your approximate monthly consumption based on the number of people and your daily usage, enabling you to better manage your water use and improve efficiency.',
+          serviceDescriptionAr:
+            'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/calc.svg',
+          slug: 'service-calculator/water-consumption-calculator',
+        }
+        // hide coop
+      );
       this.filterdService.push(
         {
           id: '26',
