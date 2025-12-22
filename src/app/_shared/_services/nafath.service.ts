@@ -13,7 +13,6 @@ import { DgaToasterService } from '../_dga-toaster/services/dga-toaster.service'
 export class NafathService {
   en = $localize`:@@en:en`;
   private baseUrl = environment.apiUrl;
-  private stagingBaseUrl = environment.nafathSTG;
   private timerInterval: ReturnType<typeof setInterval> | null = null;
   private statusCheckInterval: ReturnType<typeof setInterval> | null = null;
   private remainingTime: number = 119;
@@ -30,7 +29,7 @@ export class NafathService {
 
   sendRequest(nationalId: string): Observable<any> {
     return this.http.get(
-      `${this.stagingBaseUrl}/api/nafath/sendRequest?nationalId=${nationalId}`
+      `${this.baseUrl}/api/nafath/sendRequest?nationalId=${nationalId}`
     );
   }
 
@@ -40,7 +39,7 @@ export class NafathService {
     randomNumber: string
   ): Observable<any> {
     return this.http.get(
-      `${this.stagingBaseUrl}/api/nafath/checkStatus?nationalId=${nationalId}&transId=${transId}&randomNumber=${randomNumber}`
+      `${this.baseUrl}/api/nafath/checkStatus?nationalId=${nationalId}&transId=${transId}&randomNumber=${randomNumber}`
     );
   }
 
