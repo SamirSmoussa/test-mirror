@@ -677,13 +677,13 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
               : 'تم تقديم الطلب بنجاح',
             this.en === 'en'
               ? 'Your license request of non-networked water services for ' +
-              licenseTypeEn +
-              ' has been received, request number is: ' +
-              response
+                  licenseTypeEn +
+                  ' has been received, request number is: ' +
+                  response
               : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع ' +
-              licenseTypeAr +
-              '، رقم الطلب هو: ' +
-              response
+                  licenseTypeAr +
+                  '، رقم الطلب هو: ' +
+                  response
           );
 
           // this.resetForm();
@@ -691,16 +691,46 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             '/services/request-non-networked-water-license',
           ]);
         },
+        // error: (err) => {
+        //   this.isSubmitting = false;
+        //   this.showLoadingLogo = false;
+
+        //   // Since the interceptor converts HttpErrorResponse to Error, check the message
+        //   const isRequestExists =
+        //     (err.message && err.message.includes('400')) ||
+        //     (err.message && err.message.toLowerCase().includes('exists'));
+
+        //   // if (err.status === 400) {
+        //   if (isRequestExists) {
+        //     this.sweetAlertService.warning(
+        //       this.en == 'en'
+        //         ? 'Cannot request this service'
+        //         : 'لا يمكن بدء الخدمة',
+        //       this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
+        //       this.en == 'en' ? 'Ok' : 'موافق'
+        //     );
+        //   } else {
+        //     this.sweetAlertService.error(
+        //       this.en === 'en' ? 'Alert' : 'تنبيه',
+        //       this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
+        //       this.en === 'en' ? 'Ok' : 'موافق'
+        //     );
+        //   }
+        // },
         error: (err) => {
           this.isSubmitting = false;
           this.showLoadingLogo = false;
 
-          // Since the interceptor converts HttpErrorResponse to Error, check the message
+          console.group('API ERROR 🔴');
+          console.log('Full Error:', err);
+          console.log('Message:', err.message);
+          console.log('Stack:', err.stack);
+          console.groupEnd();
+
           const isRequestExists =
             (err.message && err.message.includes('400')) ||
             (err.message && err.message.toLowerCase().includes('exists'));
 
-          // if (err.status === 400) {
           if (isRequestExists) {
             this.sweetAlertService.warning(
               this.en == 'en'
