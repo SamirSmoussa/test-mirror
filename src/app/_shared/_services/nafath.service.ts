@@ -28,9 +28,12 @@ export class NafathService {
   ) { }
 
   sendRequest(nationalId: string): Observable<any> {
-    return this.http.get(
-      `${this.baseUrl}/api/nafath/sendRequest?nationalId=${nationalId}`
+    return this.http.post(
+      `${this.baseUrl}/api/nafath/sendRequest`, {nationalId:nationalId}
     );
+    // return this.http.get(
+    //   `${this.baseUrl}/api/nafath/sendRequest?nationalId=${nationalId}`
+    // );
   }
 
   checkStatus(
