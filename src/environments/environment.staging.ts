@@ -5,6 +5,7 @@ export const environment = {
   staging: true,
   apiUrl: 'https://e-services-swa-api.atit.sa', // revert back to original api
   // apiUrl: 'https://e-services-tst.swa.gov.sa/api/',
+  nafathSTG: 'https://api-test.swa.gov.sa',
   url: 'https://tst.swa.gov.sa',
   // url: 'https://swa-dga.atit.sa',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
