@@ -11,10 +11,10 @@ export class ReportsService {
 
   cardData = [
     {
-      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
-          ? 'التقرير السنوي 1445هـ - 1446هـ 2024م'
+          ? 'التقرير السنوي 1445هـ - 1446هـ (2024م)'
           : 'Annual Report 2024',
       fileUrl:
         this.en === 'ar'
@@ -22,7 +22,7 @@ export class ReportsService {
           : this.cdn + 'Reports/AnnualReport2024.pdf',
       date: '2025',
       img: '/assets/images/reports/annulReport2024.jpg',
-      color: '#1B8354',
+      color: '#DBA102',
     },
     {
       title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
