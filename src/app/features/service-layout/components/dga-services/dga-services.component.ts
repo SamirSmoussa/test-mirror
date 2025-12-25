@@ -176,22 +176,22 @@ export class DgaServicesComponent implements OnInit {
       });
       // add new service
       // حاسية استهلاك المياه
-      // this.filterdService.push(
-      //   {
-      //     id: '100',
-      //     serviceTitle: 'Water Consumption Calculator',
-      //     serviceTitleAr: ' حاسبة استهلاك المياه ',
-      //     serviceDescription:
-      //       'The water consumption estimator helps you estimate your approximate monthly consumption based on the number of people and your daily usage, enabling you to better manage your water use and improve efficiency.',
-      //     serviceDescriptionAr:
-      //       'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه',
-      //     beneficiariesAr: ['الأفراد'],
-      //     beneficiaries: ['Individual'],
-      //     icon: '../../assets/images/dga-icons/calc.svg',
-      //     slug: 'service-calculator/water-consumption-calculator',
-      //   }
-      //   // hide coop
-      // );
+      this.filterdService.push(
+        {
+          id: '100',
+          serviceTitle: 'Water Consumption Estimation Calculator',
+          serviceTitleAr: ' حاسبة تقدير استهلاك المياه',
+          serviceDescription:
+            'helps you estimate your monthly water consumption based on the number of residents and daily water usage, contributing to improved water-use efficiency.',
+          serviceDescriptionAr:
+            'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
+          icon: '../../assets/images/dga-icons/calc.svg',
+          slug: 'service-calculator/water-consumption-calculator',
+        }
+        //   // hide coop
+      );
       this.filterdService.push(
         {
           id: '26',
@@ -253,7 +253,7 @@ export class DgaServicesComponent implements OnInit {
       //     // serviceTitle: 'King Fahd University of Petroleum and Minerals Career Fair',
       //     // serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
       //     // serviceDescription: 'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
-      //     // serviceDescriptionAr: 'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',  
+      //     // serviceDescriptionAr: 'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',
       //     beneficiariesAr: ['الأفراد'],
       //     beneficiaries: ['Individual'],
       //     icon: '../../assets/images/dga-icons/droplet.svg',
@@ -267,8 +267,10 @@ export class DgaServicesComponent implements OnInit {
           id: '270',
           serviceTitle: 'Co-op Training Program',
           serviceTitleAr: 'برنامج التدريب التعاوني',
-          serviceDescription: 'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          serviceDescriptionAr: 'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+          serviceDescription:
+            'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+          serviceDescriptionAr:
+            'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
           // serviceTitle:
           //   'King Fahd University of Petroleum and Minerals Career Fair',
           // serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
