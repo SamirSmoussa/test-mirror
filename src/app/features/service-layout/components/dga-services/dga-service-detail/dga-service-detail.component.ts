@@ -1,24 +1,39 @@
-import { trigger, state, style, transition, animate } from "@angular/animations";
-import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
-import { Component, OnInit, Inject, PLATFORM_ID, Renderer2 } from "@angular/core";
-import { FormBuilder } from "@angular/forms";
+import {
+  trigger,
+  state,
+  style,
+  transition,
+  animate,
+} from '@angular/animations';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import {
+  Component,
+  OnInit,
+  Inject,
+  PLATFORM_ID,
+  Renderer2,
+} from '@angular/core';
+import { FormBuilder } from '@angular/forms';
 import { Meta, Title as TitleService } from '@angular/platform-browser';
-import { RouterModule, ActivatedRoute } from "@angular/router";
-import { Router } from "@angular/router";
-import { ILocalizedItem } from "../../../../../_shared/_models/ILocalizedItem.interface";
-import { Service } from "../../../../../_shared/_models/service";
-import { IPreviousRoutes, ILink } from "../../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaBreadcrumbComponent } from "../../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component";
-import { DgaButtonComponent } from "../../../../../_shared/dga-components/dga-button/dga-button.component";
-import { DgaLoaderComponent } from "../../../../../_shared/dga-components/dga-loader/dga-loader.component";
-import { DgaSuggestionsComponent } from "../../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component";
-import { ServiceBoxDetailComponent } from "../../../../../_shared/dga-components/service-box-detail/service-box-detail.component";
-import { SkeletonComponent } from "../../../../../_shared/dga-components/skeleton/skeleton.component";
-import { EServicesService } from "../../../../../core/services/EServices.service";
-import { UrlService } from "../../../../../core/services/url.service";
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
+import { ILocalizedItem } from '../../../../../_shared/_models/ILocalizedItem.interface';
+import { Service } from '../../../../../_shared/_models/service';
+import {
+  IPreviousRoutes,
+  ILink,
+} from '../../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaBreadcrumbComponent } from '../../../../../_shared/dga-components/dga-breadcrumb/dga-breadcrumb.component';
+import { DgaButtonComponent } from '../../../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { DgaSuggestionsComponent } from '../../../../../_shared/dga-components/dga-suggestions/dga-suggestions.component';
+import { ServiceBoxDetailComponent } from '../../../../../_shared/dga-components/service-box-detail/service-box-detail.component';
+import { SkeletonComponent } from '../../../../../_shared/dga-components/skeleton/skeleton.component';
+import { EServicesService } from '../../../../../core/services/EServices.service';
+import { UrlService } from '../../../../../core/services/url.service';
 import { environment } from '../../../../../../environments/environment';
-import { finalize } from "rxjs";
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-dga-service-detail',
@@ -33,7 +48,7 @@ import { finalize } from "rxjs";
     DgaButtonComponent,
     ServiceBoxDetailComponent,
     DgaSuggestionsComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
   ],
   animations: [
     trigger('fadeAnimation', [
@@ -47,7 +62,7 @@ import { finalize } from "rxjs";
 export class DgaServiceDetailComponent implements OnInit {
   en = $localize`:@@en:en`;
 
-  cdn = environment.cdnUrl
+  cdn = environment.cdnUrl;
 
   isSmallScreen = false;
   isBrowser?: boolean;
@@ -102,86 +117,86 @@ export class DgaServiceDetailComponent implements OnInit {
     {
       id: 1,
       descriptionEn: 'Click on “Start Service.”',
-      descriptionAr: 'اضغط على "بدء الخدمة".'
+      descriptionAr: 'اضغط على "بدء الخدمة".',
     },
     {
       id: 2,
       descriptionEn: 'Log in through the National Single Sign-On (Nafath).',
-      descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد.'
+      descriptionAr: 'سجّل دخولك عبر النفاذ الوطني الموحد.',
     },
     {
       id: 3,
       descriptionEn: 'Fill in the asset data related to the activity (if any).',
-      descriptionAr: 'قم بتعبئة بيانات الأصول المرتبطة بالنشاط (إن وُجدت).'
+      descriptionAr: 'قم بتعبئة بيانات الأصول المرتبطة بالنشاط (إن وُجدت).',
     },
     {
       id: 4,
       descriptionEn: 'Ensure that all conditions and requirements are met.',
-      descriptionAr: 'تأكد من مطابقة الشروط، والمتطلبات​ اللازمة.'
+      descriptionAr: 'تأكد من مطابقة الشروط، والمتطلبات​ اللازمة.',
     },
     {
       id: 5,
       descriptionEn: 'Submit the application and attach the required files.',
-      descriptionAr: 'التقديم على النشاط، وإرفاق​ الملفات المطلوبة.'
+      descriptionAr: 'التقديم على النشاط، وإرفاق​ الملفات المطلوبة.',
     },
     {
       id: 6,
       descriptionEn: 'Pay the fees (if any).',
-      descriptionAr: 'ادفع الرسوم (إن وُجدت).'
+      descriptionAr: 'ادفع الرسوم (إن وُجدت).',
     },
     {
       id: 7,
       descriptionEn: 'Share your feedback about the service (optional).',
-      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).'
-    }
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).',
+    },
   ];
 
   stepsLicenseNonNetwork = [
     {
       id: 1,
       descriptionAr: 'اضغط على "بدء الخدمة".',
-      descriptionEn: 'Click on "Start Service".'
+      descriptionEn: 'Click on "Start Service".',
     },
     {
       id: 2,
       descriptionAr: 'قم بتعبئة البيانات وإرفاق الملفات المطلوبة.',
-      descriptionEn: 'Fill in the data and attach the required files.'
+      descriptionEn: 'Fill in the data and attach the required files.',
     },
     {
       id: 3,
       descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة.',
-      descriptionEn: 'Ensure compliance with the necessary conditions and requirements.'
+      descriptionEn:
+        'Ensure compliance with the necessary conditions and requirements.',
     },
     {
       id: 4,
       descriptionAr: 'تأكيد الطلب عبر النفاذ الوطني الموحد.',
-      descriptionEn: 'Confirm the request through the Unified National Access.'
-    }
+      descriptionEn: 'Confirm the request through the Unified National Access.',
+    },
   ];
 
   steepNotLicense = [
     {
       id: 1,
       descriptionEn: 'Click on "Start Service".',
-      descriptionAr: 'الضغط على خيار بدء الخدمة.'
+      descriptionAr: 'الضغط على خيار بدء الخدمة.',
     },
     {
       id: 2,
       descriptionEn: 'Log in through the National Single Sign-On (Nafath).',
-      descriptionAr: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد.'
+      descriptionAr: 'سجل دخولك عبر خدمة النفاذ الوطني الموحد.',
     },
     {
       id: 3,
       descriptionEn: 'Fill out the Complaint Escalation Form.',
-      descriptionAr: 'قم بتعبئة نموذج تصعيد الشكوى.'
+      descriptionAr: 'قم بتعبئة نموذج تصعيد الشكوى.',
     },
     {
       id: 4,
       descriptionEn: 'Optionally, share your feedback on the service.',
-      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).'
-    }
+      descriptionAr: 'شاركنا تقييم الخدمة (اختياري).',
+    },
   ];
-
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -199,9 +214,7 @@ export class DgaServiceDetailComponent implements OnInit {
     if (this.isBrowser) {
       this.checkScreenSize(window.innerWidth);
     }
-
   }
-
 
   ngOnInit() {
     // if (this.isBrowser) {
@@ -210,10 +223,6 @@ export class DgaServiceDetailComponent implements OnInit {
       const slug = params.get('slug');
       this.loadInitialData(slug);
       this.loadInitialDataLicense();
-
-
-
-
     });
   }
 
@@ -235,63 +244,56 @@ export class DgaServiceDetailComponent implements OnInit {
     this.isSmallScreen = width < 768;
   }
 
-  ngAfterContentInit() { }
+  ngAfterContentInit() {}
 
-  ngOnDestroy() {
+  ngOnDestroy() {}
 
-  }
-
-  checker: any = null
+  checker: any = null;
 
   checkRoute() {
     // console.log("checker", this.checker);
     if (this.checker === undefined) {
       this.router.navigateByUrl('/404', { skipLocationChange: false });
-      return
+      return;
     }
     this.showLogo = false;
-
-
   }
 
-  filterdService: any
+  filterdService: any;
   loadAllServices(): void {
     this.eService.loadAllServices().subscribe({
       next: (data: any) => {
         this.filterdService = data;
-        this.checker = this.filterdService.find((item: any) => item.slug == this.service.slug);
-
+        this.checker = this.filterdService.find(
+          (item: any) => item.slug == this.service.slug
+        );
       },
       error: (err) => {
-        console.error("Error loading services:", err);
+        console.error('Error loading services:', err);
       },
       complete: () => {
         this.checkRoute();
 
-
         // The finalize operator ensures checkRoute is called even in case of error
-      }
+      },
     });
   }
 
-
-
   loadInitialData(slug: string | null) {
     if (slug && slug !== null) {
-      this.eService.getEserviceBySlug(slug).subscribe((data: any) => {
-
-        this.updateServiceData(data);
-        this.loadAllServices();
-
-      },
+      this.eService.getEserviceBySlug(slug).subscribe(
+        (data: any) => {
+          this.updateServiceData(data);
+          this.loadAllServices();
+        },
         (error: any) => {
           this.router.navigate(['/404']);
-        });
+        }
+      );
     } else {
       this.eService.getEservice().subscribe((data: any) => {
         this.updateServiceData(data[0]);
         this.loadAllServices();
-
       });
     }
   }
@@ -307,13 +309,9 @@ export class DgaServiceDetailComponent implements OnInit {
   updateServiceData(data: any) {
     this.service = data;
     if (this.service.steps != null || this.service.steps != undefined) {
-
       this.stepsLicense = this.service.steps;
-      this.steepNotLicense = this.service.steps
-
-
-    }
-    else {
+      this.steepNotLicense = this.service.steps;
+    } else {
       this.stepsLicense = this.stepsLicense;
     }
     this.service.serviceLink = this.transformServiceLink(
@@ -329,7 +327,6 @@ export class DgaServiceDetailComponent implements OnInit {
       ar: `${this.service.serviceTitleAr}`,
     };
     this.setMetaTags();
-
   }
 
   onCategoryChange(event: any) {
@@ -436,7 +433,10 @@ export class DgaServiceDetailComponent implements OnInit {
       name: 'twitter:description',
       content: description,
     });
-    this.metaService.updateTag({ name: 'twitter:image', content: defaultImage });
+    this.metaService.updateTag({
+      name: 'twitter:image',
+      content: defaultImage,
+    });
   }
 
   transformServiceLink(link: string): string {
@@ -475,7 +475,12 @@ export class DgaServiceDetailComponent implements OnInit {
   ];
 
   tabsForViolationAndEsc = [
-    { titleAr: 'خطوات تقديم الخدمة', titleEn: 'Service Steps', isActive: true, value: 'steps' },
+    {
+      titleAr: 'خطوات تقديم الخدمة',
+      titleEn: 'Service Steps',
+      isActive: true,
+      value: 'steps',
+    },
     {
       titleAr: 'شروط الحصول على الخدمة',
       titleEn: 'Eligibility Criteria',
@@ -489,7 +494,6 @@ export class DgaServiceDetailComponent implements OnInit {
       value: 'required-information',
     },
   ];
-
 
   tabsNotLicenseId22 = [
     { titleAr: 'الخطوات', titleEn: 'Steps', isActive: true, value: 'steps' },

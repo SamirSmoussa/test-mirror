@@ -3,7 +3,7 @@
 // Internal services (different domain, uses slug-based rating API).
 // Service details page  has evaluation and rating sections, and
 // Service page has rating section only.
-// 
+//
 // Key responsibilities:
 // - Match URLs to service configurations
 // - Determine which services support ratings and how to query them
@@ -12,7 +12,7 @@
 //
 // Usage examples:
 // - Check if current page is a service: isServicePageWithRating(url)
-// - Get service config: getServiceByUrl(url) 
+// - Get service config: getServiceByUrl(url)
 // - Get rating URL: getRatingUrl(url)
 // - Get slug for internal services: service.isInternal ? service.slug : undefined
 //
@@ -22,10 +22,9 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ServiceConfigurationService {
-
   private readonly services: ServiceConfig[] = [
     {
       id: 1,
@@ -34,7 +33,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Escalate Complaints Service',
-      nameAr: 'خدمة تصعيد الشكاوى'
+      nameAr: 'خدمة تصعيد الشكاوى',
     },
     {
       id: 2,
@@ -43,7 +42,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Water Bill Calculator',
-      nameAr: 'حاسبة فاتورة المياه'
+      nameAr: 'حاسبة فاتورة المياه',
     },
     {
       id: 3,
@@ -52,7 +51,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Inquiry Complaints Service',
-      nameAr: 'خدمة الاستعلام عن الشكوى'
+      nameAr: 'خدمة الاستعلام عن الشكوى',
     },
     {
       id: 4,
@@ -61,7 +60,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Submit Citizens Violation Report',
-      nameAr: 'خدمة تقديم البلاغات'
+      nameAr: 'خدمة تقديم البلاغات',
     },
     {
       id: 5,
@@ -70,7 +69,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Inquiry Citizens Violation Report',
-      nameAr: 'خدمة الاستعلام عن بلاغ'
+      nameAr: 'خدمة الاستعلام عن بلاغ',
     },
     {
       id: 6,
@@ -79,34 +78,37 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Request Non-Networked Water License',
-      nameAr: 'طلب ترخيص خدمات المياه اللاشبكية (صهريج)'
+      nameAr: 'طلب ترخيص خدمات المياه اللاشبكية (صهريج)',
     },
     {
       id: 7,
-      serviceUrl: '/services/request-service/request-saudi-water-quality-index/sawqi',
+      serviceUrl:
+        '/services/request-service/request-saudi-water-quality-index/sawqi',
       detailsUrl: '/services/request-service/request-saudi-water-quality-index',
       isInternal: false,
       hasRating: true,
       nameEn: 'Saudi Water Quality Index Service',
-      nameAr: 'خدمة مؤشر جودة المياه السعودي'
+      nameAr: 'خدمة مؤشر جودة المياه السعودي',
     },
     {
       id: 8,
-      serviceUrl: '/services/request-service/request-transaction-inquiry/transaction-inquiry',
+      serviceUrl:
+        '/services/request-service/request-transaction-inquiry/transaction-inquiry',
       detailsUrl: '/services/request-service/request-transaction-inquiry',
       isInternal: false,
       hasRating: false,
       nameEn: 'Transaction Inquiry',
-      nameAr: 'الاستعلام عن المعاملات'
+      nameAr: 'الاستعلام عن المعاملات',
     },
     {
       id: 9,
-      serviceUrl: '/services/organization-support-entity-representation-eservice',
+      serviceUrl:
+        '/services/organization-support-entity-representation-eservice',
       detailsUrl: null,
       isInternal: false,
       hasRating: false,
       nameEn: 'Organization Support Request',
-      nameAr: 'طلب الدعم التنظيمي'
+      nameAr: 'طلب الدعم التنظيمي',
     },
     {
       id: 10,
@@ -115,7 +117,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Communication channels',
-      nameAr: 'قنوات التواصل'
+      nameAr: 'قنوات التواصل',
     },
     {
       id: 11,
@@ -124,7 +126,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Visit President',
-      nameAr: 'تواصل مع معالي الهيئة'
+      nameAr: 'تواصل مع معالي الهيئة',
     },
     {
       id: 12,
@@ -133,7 +135,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Visit President - Elm',
-      nameAr: 'تواصل مع معالي الهيئة - علم'
+      nameAr: 'تواصل مع معالي الهيئة - علم',
     },
     {
       id: 13,
@@ -142,7 +144,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Escalate Complaints Service - Elm',
-      nameAr: 'خدمة تصعيد الشكاوى - علم'
+      nameAr: 'خدمة تصعيد الشكاوى - علم',
     },
     {
       id: 14,
@@ -151,7 +153,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Open Data Request',
-      nameAr: 'طلب مشاركة البيانات'
+      nameAr: 'طلب مشاركة البيانات',
     },
     {
       id: 15,
@@ -160,7 +162,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Open Data Request',
-      nameAr: 'طلب مشاركة البيانات'
+      nameAr: 'طلب مشاركة البيانات',
     },
     {
       id: 16,
@@ -169,7 +171,7 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Public Data Request',
-      nameAr: 'طلب بيانات عامة'
+      nameAr: 'طلب بيانات عامة',
     },
     {
       id: 17,
@@ -178,16 +180,17 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Submit Citizens Violation Report',
-      nameAr: 'خدمة تقديم البلاغات'
+      nameAr: 'خدمة تقديم البلاغات',
     },
     {
       id: 18,
-      serviceUrl: '/services/request-service/request-coop-training-program/coop-training',
+      serviceUrl:
+        '/services/request-service/request-coop-training-program/coop-training',
       detailsUrl: '/services/request-service/request-coop-training-program',
       isInternal: false,
       hasRating: true,
       nameEn: 'Apply for Cooperative Training',
-      nameAr: 'التقديم على التدريب التعاوني'
+      nameAr: 'التقديم على التدريب التعاوني',
     },
     {
       id: 19,
@@ -197,7 +200,7 @@ export class ServiceConfigurationService {
       slug: 'desalinated-water-eservice',
       hasRating: true,
       nameEn: 'Production of Desalinated Water',
-      nameAr: 'إنتاج المياه المحلاة'
+      nameAr: 'إنتاج المياه المحلاة',
     },
     {
       id: 20,
@@ -207,7 +210,7 @@ export class ServiceConfigurationService {
       slug: 'purified-water-eservice',
       hasRating: true,
       nameEn: 'Production of Purified Water',
-      nameAr: 'إنتاج المياه المنقاة'
+      nameAr: 'إنتاج المياه المنقاة',
     },
     {
       id: 21,
@@ -217,7 +220,7 @@ export class ServiceConfigurationService {
       slug: 'transport-purified-water-service',
       hasRating: true,
       nameEn: 'Transport of Desalinated and Purified Water',
-      nameAr: 'نقل المياه المحلاة و المنقاة'
+      nameAr: 'نقل المياه المحلاة و المنقاة',
     },
     {
       id: 22,
@@ -227,7 +230,7 @@ export class ServiceConfigurationService {
       slug: 'water-storage-eservice',
       hasRating: true,
       nameEn: 'Strategic Water Storage',
-      nameAr: 'الخزن الإستراتيجي'
+      nameAr: 'الخزن الإستراتيجي',
     },
     {
       id: 23,
@@ -237,7 +240,7 @@ export class ServiceConfigurationService {
       slug: 'water-retail-eservice',
       hasRating: true,
       nameEn: 'Distribution of Desalinated and Purified Water',
-      nameAr: 'توزيع المياه المحلاة والمنقاة'
+      nameAr: 'توزيع المياه المحلاة والمنقاة',
     },
     {
       id: 24,
@@ -247,7 +250,7 @@ export class ServiceConfigurationService {
       slug: 'sewage-wastewater-eservice',
       hasRating: true,
       nameEn: 'Collecting and Transmitting of Sewage Wastewater',
-      nameAr: 'تجميع ونقل مياه الصرف الصحي'
+      nameAr: 'تجميع ونقل مياه الصرف الصحي',
     },
     {
       id: 25,
@@ -257,7 +260,7 @@ export class ServiceConfigurationService {
       slug: 'wastewater-treatment-eservice',
       hasRating: true,
       nameEn: 'Wastewater Treatment',
-      nameAr: 'معالجة مياه الصرف الصحي'
+      nameAr: 'معالجة مياه الصرف الصحي',
     },
     {
       id: 26,
@@ -267,7 +270,7 @@ export class ServiceConfigurationService {
       slug: 'treated-water-eservice',
       hasRating: true,
       nameEn: 'Transportation and Distribution of Treated Water',
-      nameAr: 'نقل وتوزيع المياه المعالجة'
+      nameAr: 'نقل وتوزيع المياه المعالجة',
     },
     {
       id: 27,
@@ -277,7 +280,7 @@ export class ServiceConfigurationService {
       slug: 'purified-mini-plants-eservice',
       hasRating: true,
       nameEn: 'Production of Purified Water from Small Stations',
-      nameAr: 'إنتاج المياه المنقاة من المحطات المصغرة'
+      nameAr: 'إنتاج المياه المنقاة من المحطات المصغرة',
     },
     {
       id: 28,
@@ -287,7 +290,7 @@ export class ServiceConfigurationService {
       slug: 'desalinated-mini-plants-eservice',
       hasRating: true,
       nameEn: 'Production of Desalinated Water from Small Stations',
-      nameAr: 'إنتاج المياه المحلاة من المحطات المصغرة'
+      nameAr: 'إنتاج المياه المحلاة من المحطات المصغرة',
     },
     {
       id: 29,
@@ -296,11 +299,30 @@ export class ServiceConfigurationService {
       isInternal: false,
       hasRating: true,
       nameEn: 'Non-Potable Water Production License Request',
-      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب'
+      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
     },
+    {
+      id: 29,
+      serviceUrl: '/request-service/request-non-potable-water-license',
+      detailsUrl: '/services/request-non-potable-water-license',
+      isInternal: false,
+      hasRating: true,
+      nameEn: 'Non-Potable Water Production License Request',
+      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
+    },
+    // ADD CALC TO THE DETAILS HERE WHAT KH UPDATE
+    // {
+    //   id: 30,
+    //   serviceUrl: '/request-service/request-non-potable-water-license',
+    //   detailsUrl: '/services/request-non-potable-water-license',
+    //   isInternal: false,
+    //   hasRating: true,
+    //   nameEn: 'Non-Potable Water Production License Request',
+    //   nameAr: 'حاسبة استهلاك المياه',
+    // },
   ];
 
-  constructor() { }
+  constructor() {}
 
   /**
    * Check if the current URL is a service page (either service or details URL)
@@ -321,8 +343,10 @@ export class ServiceConfigurationService {
    * Check if the current URL is specifically a service details page (not the service itself)
    */
   isServiceDetails(currentUrl: string): boolean {
-    return this.services.some(service =>
-      service.detailsUrl && this.urlMatchesExact(currentUrl, service.detailsUrl)
+    return this.services.some(
+      (service) =>
+        service.detailsUrl &&
+        this.urlMatchesExact(currentUrl, service.detailsUrl)
     );
   }
 
@@ -332,17 +356,21 @@ export class ServiceConfigurationService {
   getServiceByUrl(currentUrl: string): ServiceConfig | null {
     // STEP 1: First check if current URL matches any serviceUrl (exact match)
     // Only check services that have a non-null serviceUrl
-    let matchedService = this.services.find(service =>
-      service.serviceUrl && this.urlMatchesExact(currentUrl, service.serviceUrl)
+    let matchedService = this.services.find(
+      (service) =>
+        service.serviceUrl &&
+        this.urlMatchesExact(currentUrl, service.serviceUrl)
     );
-  
+
     // STEP 2: If no serviceUrl match, then check detailsUrl
     if (!matchedService) {
-      matchedService = this.services.find(service =>
-        service.detailsUrl && this.urlMatchesExact(currentUrl, service.detailsUrl)
+      matchedService = this.services.find(
+        (service) =>
+          service.detailsUrl &&
+          this.urlMatchesExact(currentUrl, service.detailsUrl)
       );
     }
-  
+
     return matchedService || null;
   }
 
@@ -365,7 +393,7 @@ export class ServiceConfigurationService {
    * Get all services with rating enabled
    */
   getServicesWithRating(): ServiceConfig[] {
-    return this.services.filter(service => service.hasRating);
+    return this.services.filter((service) => service.hasRating);
   }
 
   /**
@@ -381,8 +409,10 @@ export class ServiceConfigurationService {
     const normalizedConfig = normalizeUrl(configUrl);
 
     // Check exact match or if current URL starts with config URL
-    return normalizedCurrent === normalizedConfig ||
-      normalizedCurrent.startsWith(normalizedConfig);
+    return (
+      normalizedCurrent === normalizedConfig ||
+      normalizedCurrent.startsWith(normalizedConfig)
+    );
   }
 
   /**
@@ -404,11 +434,11 @@ export class ServiceConfigurationService {
 
 export interface ServiceConfig {
   id: number;
-  serviceUrl: string | null;    // The actual service URL (for rating API)
-  detailsUrl: string | null;    // The details/info page URL (nullable)
-  isInternal: boolean;          // Whether this service is internal
-  slug?: string;                // for internal services
-  hasRating: boolean;           // Whether this service supports ratings
-  nameEn: string;               // Service name in English
-  nameAr: string;               // Service name in Arabic
+  serviceUrl: string | null; // The actual service URL (for rating API)
+  detailsUrl: string | null; // The details/info page URL (nullable)
+  isInternal: boolean; // Whether this service is internal
+  slug?: string; // for internal services
+  hasRating: boolean; // Whether this service supports ratings
+  nameEn: string; // Service name in English
+  nameAr: string; // Service name in Arabic
 }
