@@ -8,11 +8,15 @@ import { ConsumptionCalculateFlatComponent } from '../consumption-calculate-flat
 import { ConsumptionCalculateVillaComponent } from '../consumption-calculate-villa/consumption-calculate-villa.component';
 import { ToggleButtonGroupConsumptionComponent } from '../../../_shared/components/toggle-button-group-consumption/toggle-button-group-consumption.component';
 
-
 @Component({
   selector: 'app-consumption-calculate-main',
   standalone: true,
-  imports: [DgaPageContainerComponent, ToggleButtonGroupConsumptionComponent, ConsumptionCalculateFlatComponent, ConsumptionCalculateVillaComponent],
+  imports: [
+    DgaPageContainerComponent,
+    ToggleButtonGroupConsumptionComponent,
+    ConsumptionCalculateFlatComponent,
+    ConsumptionCalculateVillaComponent,
+  ],
   animations: [
     trigger('inOutAnimation', [
       transition(':enter', [
@@ -26,10 +30,9 @@ import { ToggleButtonGroupConsumptionComponent } from '../../../_shared/componen
     ]),
   ],
   templateUrl: './consumption-calculate-main.component.html',
-  styleUrl: './consumption-calculate-main.component.scss'
+  styleUrl: './consumption-calculate-main.component.scss',
 })
 export class ConsumptionCalculateMainComponent {
-
   en = $localize`:@@en:en`;
   language: string = $localize`:@@en:en`;
   previousRoutes: IPreviousRoutes[] = [
@@ -42,8 +45,8 @@ export class ConsumptionCalculateMainComponent {
   serviceData: any;
 
   pageName: ILocalizedItem = {
-    en: 'Water Consumption Calculator',
-    ar: 'حاسبة استهلاك المياه',
+    en: 'Water Consumption Estimation Calculator',
+    ar: 'حاسبة تقدير استهلاك المياه',
   };
 
   headerContent: ILocalizedItem = {
@@ -116,6 +119,4 @@ export class ConsumptionCalculateMainComponent {
       value: 3,
     },
   ];
-
-
 }
