@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:   # <-- add this line to enable manual runs
+
 
 jobs:
   build:
