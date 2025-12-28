@@ -99,12 +99,12 @@ import { environment } from '../../../../environments/environment';
 export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   // ===================================================================================
   // baseUrl = environment.apiUrl;
-  baseUrl = 'https://e-services-tst-api.swa.gov.sa/api/';
+  baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   // ========= falgs ========
-  nafathFlag: boolean = false;
+  nafathFlag: boolean = true;
   phoneNumberFlag: boolean = false;
   otpFlag: boolean = false;
-  mainFormFlag: boolean = true;
+  mainFormFlag: boolean = false;
 
   // =========== Forms ======
   nafathForm: FormGroup;
@@ -113,6 +113,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
   // ========= switch ===============
   selectedView: 'form' | 'table' | null = null;
+  // selectedView = 'table';
 
   showForm() {
     this.selectedView = 'form';
@@ -209,7 +210,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     });
 
     this.otpForm = this.fb.group({
-      otp: ['', [Validators.required, Validators.pattern(/^\d{4}$/)]],
+      otp: ['', [Validators.required]],
     });
 
     // ================================================================================
@@ -417,111 +418,98 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
   // ============================= Nafath ===================
   startAuth() {
-    this.nafathFlag = false;
-    this.phoneNumberFlag = true;
+    // this.nafathFlag = false;
+    // this.phoneNumberFlag = true;
 
-    // const formValue = this.nafathForm.value;
-    // const contactNationalId = formValue.beneficiaryId;
+    const formValue = this.nafathForm.value;
+    const contactNationalId = formValue.beneficiaryId;
+    this.showLoadingLogo = true;
 
-    // this.nafathService
-    //   .startNafathAuthentication(contactNationalId)
-    //   .pipe(take(1))
-    //   .subscribe((status) => {
-    //     switch (status) {
-    //       case 'COMPLETED':
-    //         console.log('Nafath verification completed ---');
-    //         console.log('1 ---');
-    //         this.showLoadingLogo = false;
-    //         // this.onAuthenticationSuccess();
+    this.nafathService
+      .startNafathAuthentication(contactNationalId)
+      .pipe(take(1))
+      .subscribe((status) => {
+        this.showLoadingLogo = false;
+        switch (status) {
+          case 'COMPLETED':
+            console.log('Nafath verification completed ---');
+            console.log('1 ---');
+            this.showLoadingLogo = false;
+            this.nafathFlag = false;
 
-    //         break;
-    //       case 'CANCELLED':
-    //         this.showLoadingLogo = false;
-    //         this.isSubmitting = false;
-    //         console.log('2 ---');
-    //         this.nafathService.showAuthenticationError(status);
+            this.checkPhoneExist((hasMobile) => {
+              if (hasMobile) {
+                this.mainFormFlag = true;
+              } else {
+                this.phoneNumberFlag = true;
+              }
+            });
+            // this.onAuthenticationSuccess();
 
-    //         break;
-    //       case 'EXPIRED':
-    //       case 'NOTFOUND':
-    //       case 'ERROR':
-    //         this.showLoadingLogo = false;
-    //         this.isSubmitting = false;
-    //         this.nafathService.showAuthenticationError(status);
-    //         console.log('3 ---');
-    //         break;
+            break;
+          case 'CANCELLED':
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            console.log('2 ---');
+            this.nafathService.showAuthenticationError(status);
 
-    //       default:
-    //         this.showLoadingLogo = false;
-    //         this.isSubmitting = false;
-    //         console.log('4 ---');
-    //         break;
-    //     }
-    //   });
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            this.nafathService.showAuthenticationError(status);
+            console.log('3 ---');
+            break;
+
+          default:
+            this.showLoadingLogo = false;
+            this.isSubmitting = false;
+            console.log('4 ---');
+            break;
+        }
+      });
   }
 
-  checkPhoneExist() {
-    const params = new HttpParams().set(
-      'nationalId ',
-      this.nafathForm.value.beneficiaryId
-    );
-
+  checkPhoneExist(callback: (hasMobile: boolean) => void): void {
     this.http
-      .get(
-        this.baseUrl + 'NonNetworkWaterLicenseAutomation/check-mobile-exists/',
-        {
-          params,
-        }
-      )
-      .subscribe((response: any) => {
-        this.mainFormFlag = response;
-      });
-
-    const body = {
-      nationalId: this.form.get('nationalIdOrUnifiedNumber')?.value,
-      phoneNumber: this.form.get('contactPhoneNumber')?.value,
-      otp: this.form.get('contactPhoneNumber')?.value,
-    };
-
-    this.http
-      .post(
+      .get<any>(
         this.baseUrl +
-          'NonNetworkWaterLicenseAutomation/send-mobile-verification',
-        body
+          '/api/NonNetworkWaterLicenseAutomation/check-mobile-exists/' +
+          this.nafathForm.value.beneficiaryId
       )
-      .subscribe({
-        next: (res) => console.log('send phone number', res),
-        error: (err) => console.error('Error', err),
+      .subscribe((response) => {
+        callback(response.data.hasMobileNumber);
       });
   }
 
   // =========================== Phone Number ============================
   sendPhoneNumber() {
-    this.phoneNumberFlag = false;
-    this.otpFlag = true;
-
     const body = {
       nationalId: this.nafathForm.get('beneficiaryId')?.value,
       phoneNumber: this.phoneForm.get('phoneNumber')?.value,
     };
 
+    // this.showLoadingLogo = true;
     this.http
       .post(
         this.baseUrl +
-          'NonNetworkWaterLicenseAutomation/send-mobile-verification',
+          '/api/NonNetworkWaterLicenseAutomation/send-mobile-verification',
         body
       )
       .subscribe({
-        next: (res) => console.log('send phone number', res),
+        next: (res) => {
+          console.log('send phone number', res);
+          this.phoneNumberFlag = false;
+          this.otpFlag = true;
+        },
         error: (err) => console.error('Error', err),
       });
   }
 
   // =========================== Verify OTP ==============================
   verifyOTP() {
-    this.otpFlag = false;
-    this.mainFormFlag = true;
-
     const body = {
       nationalId: this.nafathForm.get('beneficiaryId')?.value,
       phoneNumber: this.phoneForm.get('phoneNumber')?.value,
@@ -530,11 +518,16 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
     this.http
       .post(
-        this.baseUrl + 'NonNetworkWaterLicenseAutomation/verify-mobile-otp',
+        this.baseUrl +
+          '/api/NonNetworkWaterLicenseAutomation/verify-mobile-otp',
         body
       )
       .subscribe({
-        next: (res) => console.log('verify otp', res),
+        next: (res) => {
+          console.log('verify otp', res);
+          this.otpFlag = false;
+          this.mainFormFlag = true;
+        },
         error: (err) => console.error('Error', err),
       });
   }
@@ -605,7 +598,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.showLoadingLogo = true;
     this.http
       .post<any>(
-        this.baseUrl + 'NonNetworkWaterLicenseAutomation/get-user-info',
+        this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/get-user-info',
         body
       )
       .subscribe({
@@ -671,7 +664,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.http
       .get<any>(
         this.baseUrl +
-          'NonNetworkWaterLicenseAutomation/cr-basic-info/' +
+          '/api/NonNetworkWaterLicenseAutomation/cr-basic-info/' +
           this.form.value.nationalIdOrUnifiedNumber
       )
       .subscribe({
@@ -742,7 +735,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.http
       .post<any>(
         this.baseUrl +
-          'NonNetworkWaterLicenseAutomation/validate-transport-permit/',
+          '/api/NonNetworkWaterLicenseAutomation/validate-transport-permit/',
         body
       )
       .subscribe({
@@ -957,7 +950,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
     this.http
       .post<any>(
-        `${this.baseUrl}NonNetworkWaterLicenseAutomation/create-automated`,
+        `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/create-automated`,
         body
       )
       .subscribe({

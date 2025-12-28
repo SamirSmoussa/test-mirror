@@ -1,14 +1,18 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 
 @Component({
   selector: 'app-licenses-table',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DgaLoaderComponent],
   templateUrl: './licenses-table.component.html',
 })
 export class LicensesTableComponent implements OnInit {
+  baseUrl = 'https://e-services-tst-api.swa.gov.sa';
+  showLoadingLogo = false;
   @Input() nationalID!: string;
 
   // items: any[] = [];
@@ -158,26 +162,29 @@ export class LicensesTableComponent implements OnInit {
   totalPages = 6;
 
   // modal
+  pdfUrl: SafeResourceUrl | null = null;
   showModal = false;
-  pdfUrl: string | null = null;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
-    // this.getData();
+    this.getData();
   }
 
   getData(page: number = this.currentPage) {
     this.loading = true;
 
     this.http
-      .get<any>('API_URL', {
-        params: {
-          nationalID: this.nationalID,
-          pageNumber: page,
-          pageSize: this.pageSize,
-        },
-      })
+      .get<any>(
+        this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/user-requests',
+        {
+          params: {
+            nationalID: this.nationalID,
+            pageNumber: page,
+            pageSize: this.pageSize,
+          },
+        }
+      )
       .subscribe((res) => {
         this.items = res.items;
         this.currentPage = res.currentPage;
@@ -192,16 +199,41 @@ export class LicensesTableComponent implements OnInit {
   }
 
   openPdf(itemId: number) {
-    // this.http.get<any>(`API_URL/${itemId}`).subscribe((res) => {
-    //   this.pdfUrl = res.pdfUrl;
-    //   this.showModal = true;
-    // });
-    this.showModal = true;
+    this.showLoadingLogo = true;
+    const url = `/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
+
+    this.http.get(url, { responseType: 'blob' }).subscribe((blob) => {
+      const pdfBlob = new Blob([blob], { type: 'application/pdf' });
+      const objectUrl = URL.createObjectURL(pdfBlob);
+
+      this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+
+      this.showLoadingLogo = false;
+      this.showModal = true;
+    });
   }
 
   closeModal() {
     this.showModal = false;
     this.pdfUrl = null;
+  }
+
+  downloadPdf(itemId: number) {
+    const url = `https://e-services-tst-api.swa.gov.sa/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
+
+    this.showLoadingLogo = true;
+    this.http.get(url, { responseType: 'blob' }).subscribe((blob) => {
+      const pdfBlob = new Blob([blob], { type: 'application/pdf' });
+      const objectUrl = URL.createObjectURL(pdfBlob);
+
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = 'license.pdf';
+      a.click();
+
+      URL.revokeObjectURL(objectUrl);
+      this.showLoadingLogo = false;
+    });
   }
 
   get paginationPages(): number[] {

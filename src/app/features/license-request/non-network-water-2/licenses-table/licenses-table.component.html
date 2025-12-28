@@ -38,7 +38,7 @@
             </button>
             <button
               class="px-4 py-2 bg-[#1b8354] text-white rounded"
-              (click)="openPdf(item.id)"
+              (click)="downloadPdf(item.id)"
             >
               تحميل
             </button>
@@ -83,15 +83,32 @@
   </div>
 </div>
 
-<!-- Modal -->
+<!-- Overlay -->
 <div
   *ngIf="showModal"
-  class="fixed inset-0 bg-black/50 flex items-center justify-center"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
   (click)="closeModal()"
 >
-  <div class="bg-white w-3/4 h-3/4 p-4 relative">
-    <button class="absolute top-2 right-2" (click)="closeModal()">✖</button>
+  <div
+    class="bg-white w-[90%] h-[90vh] rounded-xl relative"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"></iframe> -->
+    <object
+      *ngIf="pdfUrl"
+      [data]="pdfUrl"
+      type="application/pdf"
+      class="w-full h-full"
+    >
+      <p>لا يمكن عرض الملف</p>
+    </object>
 
-    <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"> </iframe>
+    <button class="absolute top-2 left-2 text-red-600" (click)="closeModal()">
+      ✕
+    </button>
   </div>
+</div>
+
+<div *ngIf="showLoadingLogo">
+  <app-dga-loader></app-dga-loader>
 </div>
