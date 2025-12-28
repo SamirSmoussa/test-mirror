@@ -844,7 +844,7 @@ export const routes: Routes = [
 
     loadComponent: () =>
       import(
-        './features/license-request/non-network-water/non-network-water-license-request.component'
+        './features/license-request/non-network-water-2/non-network-water-license-request.component'
       ).then((m) => m.NonNetworkWaterLicenseRequestComponent),
   },
   {
