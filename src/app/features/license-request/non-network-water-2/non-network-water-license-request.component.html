@@ -144,7 +144,6 @@
         <div class="flex justify-center items-center">
           <app-dga-button
             [type]="'submit'"
-            [disabled]="!otpForm.get('otp')?.valid || isSubmitting"
             [title]="en === 'ar' ? 'إرسال' : 'Send'"
             [color]="
               'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
