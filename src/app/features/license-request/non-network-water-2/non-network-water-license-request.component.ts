@@ -979,7 +979,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       contactNationalId: formValue.contactNationalId,
       contactEmail: this.form.value.contactEmail,
       contactPhoneNumber: formValue.contactPhoneNumber,
-      commercialRegistrationNumber: this.form.value.cr,
+      commercialRegistrationNumber: formValue.nationalIdOrUnifiedNumber,
       tankerSequenceNumber: this.form.value.vehicleSerialNumber,
       acceptTermsAndConditions: true,
       birthdate: this.form.value.hijriBirthDate,
