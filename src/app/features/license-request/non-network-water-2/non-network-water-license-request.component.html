@@ -872,14 +872,16 @@
                       <h3 class="text-xl mb-5">
                         {{
                           language === "en"
-                            ? "The order is successfully received."
+                            ? "The request is successfully received."
                             : "تم استلام الطلب بنجاح "
                         }}
                       </h3>
 
                       <div class="bg-[#067647] p-5 text-white rounded-lg mb-4">
                         <p>
-                          {{ language === "en" ? "Order Number" : "رقم الطلب" }}
+                          {{
+                            language === "en" ? "Request Number" : "رقم الطلب"
+                          }}
                         </p>
                         <p class="font-bold text-2xl my-2">
                           {{ requestNumber }}
@@ -887,20 +889,33 @@
                       </div>
                     </div>
 
-                    <!-- <p class="bg-gray-100 p-5 rounded my-4">
-                      {{
-                        language === "en"
-                          ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
-                          : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
-                      }}
-                    </p> -->
-                    <p class="text-md text-gray-600 my-4">
-                      {{
-                        language === "en"
-                          ? "You can view and download the license immediately through the (Requests List) page below"
-                          : "يمكنك استعراض وتحميل الترخيص فورياً من خلال صفحة (قائمة الطلبات) أدناه:"
-                      }}
-                    </p>
+                    <div *ngIf="!isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
+                            : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
+                        }}
+                      </p>
+
+                      <p class="my-3">
+                        {{
+                          language === "en"
+                            ? "You can view the status of the request on the (Request List) page below."
+                            : "يمكنك الاطلاع على حالة الطلب في صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
+
+                    <div *ngIf="isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "You can view and download the license immediately through the (Requests List) page below"
+                            : "يمكنك استعراض وتحميل الترخيص فورياً من خلال صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
 
                     <button
                       class="bg-[#067647] px-4 py-2 text-white rounded-md"
@@ -913,7 +928,7 @@
                   </div>
 
                   <!-- REJECTED -->
-                  <div *ngIf="isRejected">
+                  <!-- <div *ngIf="isRejected">
                     <div class="w-3/4 m-auto">
                       <h3 class="text-red-600 mb-4 text-xl text-center">
                         {{
@@ -923,7 +938,7 @@
                         }}
                       </h3>
                     </div>
-                  </div>
+                  </div> -->
 
                   <div class="absolute top-4 left-4">
                     <button
