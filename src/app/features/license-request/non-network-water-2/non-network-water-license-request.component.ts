@@ -959,6 +959,11 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   // ================================================================================
   showPopup = false;
 
+  closeAndRedirect() {
+    this.showPopup = false;
+    this.showTable();
+  }
+
   isSuccess = false;
   isApproved = false;
 
