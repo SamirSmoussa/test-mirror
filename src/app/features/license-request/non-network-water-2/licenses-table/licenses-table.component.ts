@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -13,7 +13,6 @@ import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loade
 export class LicensesTableComponent implements OnInit {
   baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   showLoadingLogo = false;
-  // @Input() nationalID!: string;
 
   nationalID = '';
 
@@ -177,16 +176,16 @@ export class LicensesTableComponent implements OnInit {
   getData(page: number = this.currentPage) {
     this.loading = true;
 
+    const body = {
+      nationalId: String(this.nationalID),
+      pageNumber: page,
+      pageSize: this.pageSize,
+    };
+
     this.http
-      .get<any>(
+      .post<any>(
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/user-requests',
-        {
-          params: {
-            nationalId: String(this.nationalID),
-            pageNumber: page,
-            pageSize: this.pageSize,
-          },
-        }
+        body
       )
       .subscribe((res) => {
         this.items = res.items;

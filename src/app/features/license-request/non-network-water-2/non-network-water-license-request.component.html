@@ -941,9 +941,7 @@
 
     <!-- =========== table ======== -->
     <div *ngIf="selectedView === 'table'">
-      <app-licenses-table
-        [nationalID]="nafathForm.get('beneficiaryId')?.value"
-      ></app-licenses-table>
+      <app-licenses-table></app-licenses-table>
     </div>
   </section>
 </app-dga-page-container>
