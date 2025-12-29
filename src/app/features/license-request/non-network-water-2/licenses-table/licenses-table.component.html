@@ -32,19 +32,33 @@
             {{ item.licenseActivityEnglish }}
           </td>
           <td class="px-4 py-3 text-center">{{ item.requestStatus }}</td>
-          <td class="px-4 py-3 flex items-center justify-center gap-4">
-            <button
-              class="px-4 py-2 bg-[#1b8354] text-white rounded"
-              (click)="openPdf(item.id)"
+          <td class="px-4 py-3">
+            <div
+              *ngIf="item.requestStatus === 'Approved'"
+              class="flex items-center justify-center gap-4"
             >
-              عرض
-            </button>
-            <button
-              class="px-4 py-2 bg-[#1b8354] text-white rounded"
-              (click)="downloadPdf(item.id)"
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="openPdf(item.id)"
+              >
+                عرض
+              </button>
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="downloadPdf(item.id)"
+              >
+                تحميل
+              </button>
+            </div>
+
+            <!-- <div
+              *ngIf="item.requestStatus !== 'Approved'"
+              class="flex items-center justify-center gap-4"
             >
-              تحميل
-            </button>
+              <button class="px-3 py-1 bg-[#1b8354] text-white rounded">
+                تفاصيل
+              </button>
+            </div> -->
           </td>
         </tr>
       </tbody>
