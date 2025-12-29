@@ -670,6 +670,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.showLoadingLogo = false;
+          debugger;
           if (res.isSuccess) {
             // ✅ نجاح
             this.stepOneRes = 'تم استرجاع البيانات بنجاح';
@@ -741,7 +742,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.showLoadingLogo = false;
-
+          debugger;
           if (res.isValid) {
             // ✅ نجاح
             this.stepThreeRes = 'تم استرجاع بيانات بطاقة التشغيل بنجاح';

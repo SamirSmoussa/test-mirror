@@ -130,13 +130,11 @@
           [label]="en == 'en' ? 'otp' : 'رمز التحقيق'"
           [isRequired]="true"
           [isNumericOnly]="true"
-          [startsWith]="'05'"
-          [exactLength]="10"
           (input)="onQueryOPTInput($event)"
           [customErrorMsg]="
             language === 'en'
-              ? 'Please enter a valid Saudi mobile number'
-              : 'يرجى إدخال رقم جوال سعودي صحيح'
+              ? 'Please valid OTP code'
+              : 'يرجى إدخال رمز تحقق صالح'
           "
         >
         </app-text-input-modern-2>

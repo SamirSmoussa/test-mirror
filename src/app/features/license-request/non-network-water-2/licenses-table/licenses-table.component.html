@@ -94,14 +94,13 @@
     (click)="$event.stopPropagation()"
   >
     <!-- <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"></iframe> -->
-    <object
+    <iframe
       *ngIf="pdfUrl"
-      [data]="pdfUrl"
-      type="application/pdf"
+      [src]="pdfUrl"
       class="w-full h-full"
     >
       <p>لا يمكن عرض الملف</p>
-    </object>
+    </iframe>
 
     <button class="absolute top-2 left-2 text-red-600" (click)="closeModal()">
       ✕
