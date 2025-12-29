@@ -102,20 +102,20 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
     {
       name: {
         en: 'Dr. Abdulaziz Muhareb Alshaibani',
-        ar: 'سعادة د. عبدالعزيز محارب الشيباني',
+        ar: 'سعادة د. عبدالعزيز بن محارب الشيباني',
       },
       title: {
-        en: '',
+        en: 'Deputy Minister for Water',
         ar: 'وكيل الوزارة للمياه، وزارة البيئة والمياه والزراعة',
       },
       role: {
         en: 'Board Member',
         ar: 'عضو مجلس الإدارة',
       },
-      image: '/assets/images/board-directors-v2/عبدالرحمن الزغبي.webp',
+      image: '/assets/images/board-directors-v2/Abulaziz.png',
       biography: {
-        en: ' ',
-        ar: '',
+        en: 'Deputy Minister for Water',
+        ar: 'وكيل الوزارة للمياه، وزارة البيئة والمياه والزراعة',
       },
     },
     {
