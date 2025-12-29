@@ -960,7 +960,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   showPopup = false;
 
   isSuccess = false;
-  isRejected = false;
+  isApproved = false;
 
   requestNumber: string | null = null;
   rejectionMessage = '';
@@ -998,21 +998,14 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           this.requestNumber = res.requestNumber;
           this.isSuccess = true;
 
-          // if (res?.validationResults?.overallValid) {
-          //   this.isRejected = false;
-          // } else {
-          //   this.isSuccess = false;
-          //   this.isRejected = true;
-          //   this.rejectionMessage = res.message;
-          //   this.validationErrors =
-          //     res.validationResults?.validationErrors || [];
-          // }
+          if (res.status === 3) {
+            this.isApproved = true;
+          }
         },
         error: () => {
           this.showLoadingLogo = false;
           this.showPopup = true;
           this.isSuccess = false;
-          this.isRejected = true;
           this.rejectionMessage = 'حدث خطأ غير متوقع';
         },
       });
