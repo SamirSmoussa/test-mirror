@@ -98,8 +98,8 @@ import { environment } from '../../../../environments/environment';
 })
 export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   // ===================================================================================
-  // baseUrl = environment.apiUrl;
-  baseUrl = 'https://e-services-tst-api.swa.gov.sa';
+  baseUrl = environment.apiUrl;
+  // baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   // ========= falgs ========
   nafathFlag: boolean = false;
   phoneNumberFlag: boolean = false;

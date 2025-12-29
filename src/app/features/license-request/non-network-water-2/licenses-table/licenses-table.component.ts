@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
 import { debugPort } from 'process';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-licenses-table',
@@ -12,7 +13,8 @@ import { debugPort } from 'process';
   templateUrl: './licenses-table.component.html',
 })
 export class LicensesTableComponent implements OnInit {
-  baseUrl = 'https://e-services-tst-api.swa.gov.sa';
+  baseUrl = environment.apiUrl;
+  // baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   showLoadingLogo = false;
 
   nationalID = '';

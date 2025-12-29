@@ -887,18 +887,18 @@
                       </div>
                     </div>
 
-                    <p class="bg-gray-100 p-5 rounded my-4">
+                    <!-- <p class="bg-gray-100 p-5 rounded my-4">
                       {{
                         language === "en"
                           ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
                           : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
                       }}
-                    </p>
+                    </p> -->
                     <p class="text-md text-gray-600 my-4">
                       {{
                         language === "en"
-                          ? "You can view the status of the request on the (Request List) page below."
-                          : "يمكنك الاطلاع على حالة الطلب في صفحة (قائمة الطلبات) أدناه:"
+                          ? "You can view and download the license immediately through the (Requests List) page below"
+                          : "يمكنك استعراض وتحميل الترخيص فورياً من خلال صفحة (قائمة الطلبات) أدناه:"
                       }}
                     </p>
 
@@ -906,7 +906,9 @@
                       class="bg-[#067647] px-4 py-2 text-white rounded-md"
                       (click)="showTable()"
                     >
-                      {{ language === "en" ? "Orders List" : "قائمة الطلبات" }}
+                      {{
+                        language === "en" ? "Requests List" : "قائمة الطلبات"
+                      }}
                     </button>
                   </div>
 
