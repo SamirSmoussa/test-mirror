@@ -93,18 +93,30 @@
   (click)="closeModal()"
 >
   <div
-    class="bg-white w-[90%] h-[90vh] rounded-xl relative"
+    class="bg-white w-[90%] h-[90vh] flex justify-center items-center rounded-xl relative"
     (click)="$event.stopPropagation()"
   >
+  <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-[90%] h-[90%]" style="border: none;"></iframe>
+
     <!-- <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"></iframe> -->
-    <object
+    <!-- <object
       *ngIf="pdfUrl"
       [data]="pdfUrl"
       type="application/pdf"
       class="w-full h-full"
     >
       <p>لا يمكن عرض الملف</p>
-    </object>
+    </object> -->
+    <!-- <div style="height: 80vh;"> -->
+  <!-- <ngx-extended-pdf-viewer 
+
+    [base64Src]="this.pdfUrl" 
+    [height]="'100%'"
+    [useBrowserLocale]="true"
+    [textLayer]="true"
+    [showHandToolButton]="true">
+  </ngx-extended-pdf-viewer> -->
+<!-- </div> -->
 
     <button class="absolute top-2 left-2 text-red-600" (click)="closeModal()">
       ✕
