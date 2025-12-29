@@ -1,4 +1,7 @@
-<div *ngIf="!loading && items.length === 0" class="text-lg text-center py-10">
+<div
+  *ngIf="!loading && items.length === 0"
+  class="text-2xl text-center text-[#1b8354] py-10"
+>
   ليس لديك تراخيص حالية
 </div>
 
@@ -29,19 +32,33 @@
             {{ item.licenseActivityEnglish }}
           </td>
           <td class="px-4 py-3 text-center">{{ item.requestStatus }}</td>
-          <td class="px-4 py-3 flex items-center justify-center gap-4">
-            <button
-              class="px-4 py-2 bg-[#1b8354] text-white rounded"
-              (click)="openPdf(item.id)"
+          <td class="px-4 py-3">
+            <div
+              *ngIf="item.requestStatus === 'Approved'"
+              class="flex items-center justify-center gap-4"
             >
-              عرض
-            </button>
-            <button
-              class="px-4 py-2 bg-[#1b8354] text-white rounded"
-              (click)="downloadPdf(item.id)"
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="openPdf(item.id)"
+              >
+                عرض
+              </button>
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="downloadPdf(item.id)"
+              >
+                تحميل
+              </button>
+            </div>
+
+            <!-- <div
+              *ngIf="item.requestStatus !== 'Approved'"
+              class="flex items-center justify-center gap-4"
             >
-              تحميل
-            </button>
+              <button class="px-3 py-1 bg-[#1b8354] text-white rounded">
+                تفاصيل
+              </button>
+            </div> -->
           </td>
         </tr>
       </tbody>
@@ -90,18 +107,30 @@
   (click)="closeModal()"
 >
   <div
-    class="bg-white w-[90%] h-[90vh] rounded-xl relative"
+    class="bg-white w-[90%] h-[90vh] flex justify-center items-center rounded-xl relative"
     (click)="$event.stopPropagation()"
   >
+  <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-[90%] h-[90%]" style="border: none;"></iframe>
+
     <!-- <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"></iframe> -->
-    <object
+    <!-- <object
       *ngIf="pdfUrl"
       [data]="pdfUrl"
       type="application/pdf"
       class="w-full h-full"
     >
       <p>لا يمكن عرض الملف</p>
-    </object>
+    </object> -->
+    <!-- <div style="height: 80vh;"> -->
+  <!-- <ngx-extended-pdf-viewer 
+
+    [base64Src]="this.pdfUrl" 
+    [height]="'100%'"
+    [useBrowserLocale]="true"
+    [textLayer]="true"
+    [showHandToolButton]="true">
+  </ngx-extended-pdf-viewer> -->
+<!-- </div> -->
 
     <button class="absolute top-2 left-2 text-red-600" (click)="closeModal()">
       ✕

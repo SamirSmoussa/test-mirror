@@ -443,7 +443,7 @@
               >
                 <!-- name -->
                 <app-text-input-modern-temp
-                  [formControl]="$any(form.get('companyName'))"
+                  [formControl]="$any(form.get('NameAR'))"
                   [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
                   [isRequired]="true"
                 >
@@ -534,7 +534,7 @@
               </h3>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <app-text-input-modern-temp
-                  [formControl]="$any(nafathForm.get('beneficiaryId'))"
+                  [formControl]="$any(form.get('contactNationalId'))"
                   [type]="'numeric'"
                   [exactLength]="10"
                   [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
@@ -583,7 +583,7 @@
                 <div *ngIf="requesterType === 'establishment'">
                   <!-- name -->
                   <app-text-input-modern-temp
-                    [formControl]="$any(form.get('companyName'))"
+                    [formControl]="$any(form.get('NameAR'))"
                     [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
                     [isRequired]="true"
                   >
@@ -683,7 +683,7 @@
                     </app-text-input-modern-temp>
                   </div>
 
-                  <div class="col-span-1">
+                  <div class="col-span-1 mt-8 md:mt-0">
                     <app-dga-button
                       type="button"
                       [title]="en == 'en' ? 'Check' : 'تحقيق'"
@@ -913,7 +913,7 @@
                   <!-- REJECTED -->
                   <div *ngIf="isRejected">
                     <div class="w-3/4 m-auto">
-                      <h3 class="text-red-600 mb-4 text-center">
+                      <h3 class="text-red-600 mb-4 text-xl text-center">
                         {{
                           language === "en"
                             ? "Request Rejected"
@@ -941,9 +941,7 @@
 
     <!-- =========== table ======== -->
     <div *ngIf="selectedView === 'table'">
-      <app-licenses-table
-        [nationalID]="nafathForm.get('beneficiaryId')?.value"
-      ></app-licenses-table>
+      <app-licenses-table></app-licenses-table>
     </div>
   </section>
 </app-dga-page-container>

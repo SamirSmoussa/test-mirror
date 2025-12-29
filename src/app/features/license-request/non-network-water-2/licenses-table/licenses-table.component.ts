@@ -1,8 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { debugPort } from 'process';
 
 @Component({
   selector: 'app-licenses-table',
@@ -13,7 +14,6 @@ import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loade
 export class LicensesTableComponent implements OnInit {
   baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   showLoadingLogo = false;
-  // @Input() nationalID!: string;
 
   nationalID = '';
 
@@ -157,7 +157,7 @@ export class LicensesTableComponent implements OnInit {
   //   },
   // ];
   loading = false;
-
+  private currentBlobUrl: string | null = null;
   // pagination
   currentPage = 1;
   pageSize = 10;
@@ -177,16 +177,16 @@ export class LicensesTableComponent implements OnInit {
   getData(page: number = this.currentPage) {
     this.loading = true;
 
+    const body = {
+      nationalId: String(this.nationalID),
+      pageNumber: page,
+      pageSize: this.pageSize,
+    };
+
     this.http
-      .get<any>(
+      .post<any>(
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/user-requests',
-        {
-          params: {
-            nationalId: String(this.nationalID),
-            pageNumber: page,
-            pageSize: this.pageSize,
-          },
-        }
+        body
       )
       .subscribe((res) => {
         this.items = res.items;
@@ -203,16 +203,32 @@ export class LicensesTableComponent implements OnInit {
 
   openPdf(itemId: number) {
     this.showLoadingLogo = true;
-    const url = `/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
 
-    this.http.get(url, { responseType: 'blob' }).subscribe((blob) => {
-      const pdfBlob = new Blob([blob], { type: 'application/pdf' });
-      const objectUrl = URL.createObjectURL(pdfBlob);
+    // Revoke old URL if it exists to free memory
+    if (this.currentBlobUrl) {
+      URL.revokeObjectURL(this.currentBlobUrl);
+    }
 
-      this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+    const url = `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=true`;
 
-      this.showLoadingLogo = false;
-      this.showModal = true;
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        // Since responseType is 'blob', the 'blob' variable is already a Blob object.
+        // We create a local URL for it.
+        this.currentBlobUrl = URL.createObjectURL(blob);
+
+        // Sanitize the URL so Angular allows it in an iframe
+        this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+          this.currentBlobUrl
+        );
+
+        this.showLoadingLogo = false;
+        this.showModal = true;
+      },
+      error: (err) => {
+        console.error('PDF loading failed', err);
+        this.showLoadingLogo = false;
+      },
     });
   }
 
