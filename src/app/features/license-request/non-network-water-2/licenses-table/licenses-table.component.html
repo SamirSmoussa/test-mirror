@@ -1,0 +1,143 @@
+<div
+  *ngIf="!loading && items.length === 0"
+  class="text-2xl text-center text-[#1b8354] py-10"
+>
+  ليس لديك تراخيص حالية
+</div>
+
+<div class="w-3/4 m-auto">
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <table
+      *ngIf="items.length > 0"
+      class="min-w-[800px] w-full border border-gray-300 rounded-xl overflow-hidden border-collapse"
+    >
+      <thead class="bg-gray-200">
+        <tr class="divide-x divide-gray-300">
+          <th class="px-4 py-3 text-center">رقم الرخصة</th>
+          <th class="px-4 py-3 text-center">نوع الرخصة</th>
+          <th class="px-4 py-3 text-center">تاريخ الإصدار</th>
+          <th class="px-4 py-3 text-center">حالة</th>
+          <th class="px-4 py-3 text-center">الإجراء</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200">
+        <tr *ngFor="let item of items">
+          <td class="px-4 py-3 text-center">{{ item.requestNumber }}</td>
+          <td class="px-4 py-3 text-center">
+            {{ item.licenseActivityArabic }}
+          </td>
+          <td class="px-4 py-3 text-center">
+            {{ item.licenseActivityEnglish }}
+          </td>
+          <td class="px-4 py-3 text-center">{{ item.requestStatus }}</td>
+          <td class="px-4 py-3">
+            <div
+              *ngIf="item.requestStatus === 'Approved'"
+              class="flex items-center justify-center gap-4"
+            >
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="openPdf(item.id)"
+              >
+                عرض
+              </button>
+              <button
+                class="px-3 py-1 bg-[#1b8354] text-white rounded"
+                (click)="downloadPdf(item.id)"
+              >
+                تحميل
+              </button>
+            </div>
+
+            <!-- <div
+              *ngIf="item.requestStatus !== 'Approved'"
+              class="flex items-center justify-center gap-4"
+            >
+              <button class="px-3 py-1 bg-[#1b8354] text-white rounded">
+                تفاصيل
+              </button>
+            </div> -->
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="totalPages > 1" class="flex gap-2 mt-4">
+    <button
+      (click)="changePage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+    >
+      <
+    </button>
+
+    <button
+      *ngFor="let page of paginationPages"
+      (click)="changePage(page)"
+      [class.active]="page === currentPage"
+    >
+      {{ page }}
+    </button>
+
+    <span *ngIf="currentPage + 2 < totalPages">...</span>
+
+    <button
+      *ngIf="currentPage + 2 < totalPages"
+      (click)="changePage(totalPages)"
+    >
+      {{ totalPages }}
+    </button>
+
+    <button
+      (click)="changePage(currentPage + 1)"
+      [disabled]="currentPage === totalPages"
+    >
+      >
+    </button>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  (click)="closeModal()"
+>
+  <div
+    class="bg-white w-[90%] h-[90vh] flex justify-center items-center rounded-xl relative"
+    (click)="$event.stopPropagation()"
+  >
+  <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-[90%] h-[90%]" style="border: none;"></iframe>
+
+    <!-- <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="w-full h-full"></iframe> -->
+    <!-- <object
+      *ngIf="pdfUrl"
+      [data]="pdfUrl"
+      type="application/pdf"
+      class="w-full h-full"
+    >
+      <p>لا يمكن عرض الملف</p>
+    </object> -->
+    <!-- <div style="height: 80vh;"> -->
+  <!-- <ngx-extended-pdf-viewer 
+
+    [base64Src]="this.pdfUrl" 
+    [height]="'100%'"
+    [useBrowserLocale]="true"
+    [textLayer]="true"
+    [showHandToolButton]="true">
+  </ngx-extended-pdf-viewer> -->
+<!-- </div> -->
+
+    <button class="absolute top-2 left-2 text-red-600" (click)="closeModal()">
+      ✕
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showLoadingLogo">
+  <app-dga-loader></app-dga-loader>
+</div>

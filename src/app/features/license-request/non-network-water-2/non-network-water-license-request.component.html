@@ -1,0 +1,964 @@
+<div *ngIf="showLoadingLogo">
+  <app-dga-loader></app-dga-loader>
+</div>
+
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [headerContent]="headerContent"
+  [language]="en"
+  [isBodyOverlapped]="true"
+>
+  <!-- ======= Nafath Verification ======== -->
+  <section *ngIf="nafathFlag && !logged" class="my-4">
+    <form
+      [formGroup]="nafathForm"
+      (ngSubmit)="startAuth()"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+      [ngClass]="
+        nafathForm.invalid && !nafathForm.pristine && nafathForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <app-text-input-modern-2
+          [formControl]="$any(nafathForm.get('beneficiaryId'))"
+          [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'"
+          [isRequired]="true"
+          [exactLength]="10"
+          [isNumericOnly]="true"
+          (input)="onQueryIdNumberInput($event)"
+          [customErrorMsg]="
+            en === 'en'
+              ? 'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)'
+              : 'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'
+          "
+          [startsWith]="['1', '2']"
+        >
+        </app-text-input-modern-2>
+      </div>
+      <!-- <button> -->
+      <div class="grid grid-cols-1 justify-self-end">
+        <app-dga-button
+          [type]="'submit'"
+          [disabled]="nafathForm.invalid || isSubmitting"
+          [title]="en === 'ar' ? 'الاستعلام' : 'Inquiry'"
+          [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "
+        ></app-dga-button>
+      </div>
+      <!-- </button> -->
+    </form>
+  </section>
+
+  <!-- ========= Phone Number Verification ===== -->
+  <section *ngIf="phoneNumberFlag && !logged" class="my-4">
+    <form
+      [formGroup]="phoneForm"
+      (ngSubmit)="sendPhoneNumber()"
+      class="w-1/2 m-auto border-gray-50 bg-gray-100 rounded-lg p-4"
+      [ngClass]="
+        phoneForm.invalid && !phoneForm.pristine && phoneForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="w-full">
+        <h1
+          class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-3 text-center"
+        >
+          {{ en == "en" ? "Enter Your Phone Number" : "ادخل رقم هاتفك" }}
+        </h1>
+      </div>
+      <div class="flex flex-col gap-5 w-full">
+        <app-text-input-modern-2
+          [formControl]="$any(phoneForm.get('phoneNumber'))"
+          [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
+          [placeholder]="en == 'en' ? '05********' : '05********'"
+          [isRequired]="true"
+          [isNumericOnly]="true"
+          [startsWith]="'05'"
+          [exactLength]="10"
+          (input)="onQueryComplaintIdNumberInput($event)"
+          [customErrorMsg]="
+            language === 'en'
+              ? 'Please enter a valid Saudi mobile number'
+              : 'يرجى إدخال رقم جوال سعودي صحيح'
+          "
+        >
+        </app-text-input-modern-2>
+
+        <div class="flex justify-center items-center">
+          <app-dga-button
+            [type]="'submit'"
+            [disabled]="phoneForm.invalid || isSubmitting"
+            [title]="en === 'ar' ? 'تحقق' : 'Send'"
+            [color]="
+              'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+            "
+          ></app-dga-button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========= OTP Verification ===== -->
+  <section *ngIf="otpFlag && !logged" class="my-4">
+    <form
+      [formGroup]="otpForm"
+      (ngSubmit)="verifyOTP()"
+      class="w-1/2 m-auto border-gray-50 bg-gray-100 rounded-lg p-4"
+      [ngClass]="
+        otpForm.invalid && !otpForm.pristine && otpForm.touched
+          ? 'items-center'
+          : 'items-end'
+      "
+    >
+      <div class="w-full">
+        <h1
+          class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-3 text-center"
+        >
+          {{ en == "en" ? "Enter The OTP Number" : "ادخل رمز التحقق" }}
+        </h1>
+      </div>
+      <div class="flex flex-col gap-5 w-full">
+        <app-text-input-modern-2
+          [formControl]="$any(otpForm.get('otp'))"
+          [label]="en == 'en' ? 'otp' : 'رمز التحقق'"
+          [isRequired]="true"
+          [isNumericOnly]="true"
+          [exactLength]="6"
+          (input)="onQueryOPTInput($event)"
+        >
+        </app-text-input-modern-2>
+
+        <div class="flex justify-center items-center">
+          <app-dga-button
+            [type]="'submit'"
+            [title]="en === 'ar' ? 'إرسال' : 'Send'"
+            [color]="
+              'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+            "
+          ></app-dga-button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- =========== Switch =========== -->
+  <div
+    class="flex gap-4 justify-center p-5 my-5"
+    *ngIf="!selectedView && mainFormFlag && logged"
+  >
+    <button
+      class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
+      (click)="showForm()"
+    >
+      تقديم الطلب
+    </button>
+
+    <button
+      class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
+      (click)="showTable()"
+    >
+      طلبات ترخيصي
+    </button>
+  </div>
+
+  <!-- ====== Main Content ========= -->
+  <section *ngIf="mainFormFlag && logged" class="my-8">
+    <!-- =========== from ========= -->
+    <div *ngIf="selectedView === 'form'">
+      <div class="grid grid-cols-5 gap-8">
+        <!-- ===== Steps Sidebar (2/5) ===== -->
+        <div class="col-span-5 lg:col-span-2 bg-gray-50 p-8 rounded-lg">
+          <div class="flex flex-col gap-6 relative">
+            <ng-container *ngFor="let step of steps; let i = index">
+              <div class="flex items-start gap-4 relative">
+                <!-- Circle -->
+                <div
+                  class="w-8 h-8 rounded-full flex items-center justify-center font-bold border-2 z-10 shrink-0"
+                  [ngClass]="{
+                    'bg-[#1B8354] text-white border-[#1B8354]':
+                      currentStep > i + 1,
+                    'bg-white text-[#1B8354] border-[#1B8354]':
+                      currentStep === i + 1,
+                    'bg-white text-gray-400 border-gray-300':
+                      currentStep < i + 1
+                  }"
+                >
+                  <ng-container *ngIf="currentStep > i + 1">✔</ng-container>
+                  <ng-container *ngIf="currentStep <= i + 1">
+                    {{ i + 1 }}
+                  </ng-container>
+                </div>
+
+                <!-- Label -->
+                <p
+                  class="text-sm mt-1"
+                  [ngClass]="{
+                    'text-[#1B8354] font-semibold': currentStep === i + 1,
+                    'text-gray-400': currentStep !== i + 1
+                  }"
+                >
+                  {{ step }}
+                </p>
+
+                <!-- Line -->
+                <div
+                  *ngIf="i < steps.length - 1"
+                  class="absolute top-8 w-[2px] h-6"
+                  style="inset-inline-start: 16px"
+                  [ngClass]="{
+                    'bg-[#1B8354]': currentStep > i + 1,
+                    'bg-gray-300': currentStep <= i + 1
+                  }"
+                ></div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- ===== Form (3/5) ===== -->
+        <div class="col-span-5 lg:col-span-3">
+          <form [formGroup]="form" class="my-6">
+            <!-- ============ step 1 ============ -->
+            <div *ngIf="currentStep === 1">
+              <p
+                *ngIf="stepOneRes"
+                [ngClass]="{
+                  'text-green-700 bg-green-300 border-b-2 border-b-green-700 p-3':
+                    stepOneStatus === 'success',
+                  'text-red-700 bg-red-300 border-b-2 border-b-red-700 p-3':
+                    stepOneStatus === 'error'
+                }"
+              >
+                {{ stepOneRes }}
+              </p>
+              <h3
+                class="my-4 text-lg font-bold text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+              >
+                <!-- data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-easing="ease-in-out" -->
+                اختر النوع
+              </h3>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+                <!-- License Type -->
+                <app-dropdown-input
+                  formControlName="licenseActivityId"
+                  [label]="en == 'en' ? 'License Type' : 'نوع الرخصة'"
+                  [options]="en == 'ar' ? licenseTypes : licenseTypesEn"
+                  [placeholder]="
+                    en == 'en' ? 'License Type' : 'اختر نوع الرخصة'
+                  "
+                  [isRequired]="true"
+                >
+                </app-dropdown-input>
+
+                <!-- Applicant Type -->
+                <div class="mb-4">
+                  <label
+                    class="text-[13px] font-medium leading-[14px] text-gray-700 mb-2 flex items-center"
+                  >
+                    <span *ngIf="true" class="text-[#b52218] pe-1">*</span>
+                    {{ en === "en" ? "Applicant Type" : "نوع مقدم الطلب" }}
+                  </label>
+                  <div
+                    class="inline-flex rounded-lg w-auto flex-grow-0 flex-shrink overflow-hidden justify-center bg-gray-100"
+                  >
+                    <button
+                      type="button"
+                      class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
+                      [ngClass]="{
+                        'bg-black text-white shadow-lg':
+                          requesterType === 'person',
+                        'text-gray-700 hover:bg-gray-200':
+                          requesterType !== 'person'
+                      }"
+                      (click)="selectEntityType('person')"
+                    >
+                      {{ en === "en" ? "Person" : "فرد" }}
+                    </button>
+                    <button
+                      type="button"
+                      class="px-4 py-2 font-normal text-[16px] w-full md:w-auto transition-all duration-200 ease-in-out text-wrap"
+                      [ngClass]="{
+                        'bg-black text-white shadow-lg':
+                          requesterType === 'establishment',
+                        'text-gray-700 hover:bg-gray-200':
+                          requesterType !== 'establishment'
+                      }"
+                      (click)="selectEntityType('establishment')"
+                    >
+                      {{ en === "en" ? "Establishment" : "منشأة" }}
+                    </button>
+                  </div>
+
+                  <!-- Error message if touched but none selected -->
+                  <div
+                    *ngIf="form.get('requesterType')?.touched && !requesterType"
+                    class="text-[#b52218] text-sm mt-1"
+                  >
+                    {{
+                      en === "en"
+                        ? "Please select an applicant type"
+                        : "الرجاء اختيار نوع مقدم الطلب"
+                    }}
+                  </div>
+
+                  <!-- Hidden input to hold the value in the form -->
+                  <input
+                    type="hidden"
+                    [formControl]="$any(form.get('requesterType'))"
+                  />
+                </div>
+              </div>
+
+              <!-- Applicant Information Section -->
+              <h3
+                class="my-4 text-lg font-bold text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+              >
+                {{
+                  en == "en" ? "Applicant Information" : "معلومات طالب الرخصة"
+                }}
+              </h3>
+
+              <div class="grid grid-cols-1 gap-6 mb-3">
+                <div
+                  class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4 items-stretch"
+                >
+                  <!-- National ID -->
+                  <app-text-input-modern-temp
+                    class="h-full"
+                    [formControl]="$any(form.get('nationalIdOrUnifiedNumber'))"
+                    [type]="'numeric'"
+                    [exactLength]="10"
+                    [label]="
+                      en === 'en'
+                        ? requesterType === 'person'
+                          ? 'National Id'
+                          : 'National Unified Number'
+                        : requesterType === 'person'
+                        ? 'الهوية/الإقامة'
+                        : 'الرقم الوطني الموحد للمنشأة'
+                    "
+                    [placeholder]="
+                      en == 'en' ? 'Enter the number' : 'أدخل الرقم'
+                    "
+                    [patternKey]="
+                      requesterType === 'person'
+                        ? patternKeys.NATIONAL_ID_START
+                        : patternKeys.UNIFIED_NUMBER_START
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+
+                  <!-- Date + Button -->
+                  <div
+                    class="flex gap-3 h-full"
+                    [ngClass]="{ 'items-stretch': requesterType === 'person' }"
+                  >
+                    <!-- Hijri Date -->
+                    <div *ngIf="requesterType === 'person'" class="flex-[2]">
+                      <label
+                        class="block mb-1 text-sm font-medium text-gray-700"
+                      >
+                        {{
+                          en === "en"
+                            ? "Date of Birth (Hijri)"
+                            : "تاريخ الميلاد (هجري)"
+                        }}
+                      </label>
+
+                      <div
+                        class="flex items-center gap-2 px-3 h-[44px] rounded-md border border-gray-300 bg-white focus-within:border-[var(--dga-primary-btn-color)]"
+                      >
+                        <input
+                          #dayInput
+                          type="text"
+                          placeholder="يوم"
+                          maxlength="2"
+                          inputmode="numeric"
+                          class="w-14 text-center bg-transparent border-none outline-none focus:outline-none focus:ring-0"
+                          (input)="onDayChange(dayInput.value)"
+                        />
+
+                        <span class="text-gray-400">/</span>
+
+                        <input
+                          #monthInput
+                          type="text"
+                          placeholder="شهر"
+                          maxlength="2"
+                          inputmode="numeric"
+                          class="w-14 text-center bg-transparent border-none outline-none focus:outline-none focus:ring-0"
+                          (input)="onMonthChange(monthInput.value)"
+                        />
+
+                        <span class="text-gray-400">/</span>
+
+                        <input
+                          #yearInput
+                          type="text"
+                          placeholder="سنة"
+                          maxlength="4"
+                          inputmode="numeric"
+                          class="w-16 text-center bg-transparent border-none outline-none focus:outline-none focus:ring-0"
+                          (input)="onYearChange(yearInput.value)"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Button -->
+                    <app-dga-button
+                      class="flex-1 mt-auto h-[44px]"
+                      [disabled]="
+                        !form.get('nationalIdOrUnifiedNumber')?.valid ||
+                        (requesterType === 'person' && !isHijriDateValid)
+                      "
+                      type="button"
+                      [title]="en == 'en' ? 'Verify' : 'تحقق'"
+                      [color]="
+                        'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                      "
+                      (click)="
+                        requesterType === 'person'
+                          ? checkPersonData()
+                          : checkEntityData()
+                      "
+                    ></app-dga-button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================================================  -->
+              <div
+                *ngIf="requesterType === 'establishment'"
+                class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-3"
+              >
+                <!-- name -->
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('NameAR'))"
+                  [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+
+                <!-- CGA -->
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('crStatus'))"
+                  [label]="en == 'en' ? 'Status' : 'حالة السجل التجاري'"
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+              </div>
+
+              <!-- ================================================  -->
+              <div
+                *ngIf="requesterType === 'person'"
+                class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-3"
+              >
+                <!-- name ar -->
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('NameAR'))"
+                  [label]="
+                    en == 'en'
+                      ? 'Full Name in Arabic'
+                      : 'الأسم بالكامل باللغة العربية'
+                  "
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+
+                <!-- name en -->
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('NameEN'))"
+                  [label]="
+                    en == 'en'
+                      ? 'Full Name in English'
+                      : 'الأسم بالكامل باللغة الإنجليزية'
+                  "
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Region -->
+                <app-dropdown-input
+                  formControlName="region"
+                  (onSelect)="loadCities($event)"
+                  [label]="en == 'en' ? 'Region' : 'المنطقة'"
+                  [options]="regions"
+                  [placeholder]="en == 'en' ? 'Select Region' : 'اختر المنطقة'"
+                  [isRequired]="true"
+                >
+                </app-dropdown-input>
+
+                <!-- City -->
+                <app-dropdown-input
+                  formControlName="city"
+                  [label]="en == 'en' ? 'City' : 'المدينة'"
+                  [options]="cities"
+                  [placeholder]="en == 'en' ? 'Select city' : 'اختر المدينة'"
+                  [isRequired]="true"
+                >
+                </app-dropdown-input>
+              </div>
+
+              <div class="flex justify-end mt-6">
+                <app-dga-button
+                  type="button"
+                  [title]="en == 'en' ? 'Next' : 'التالي'"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [disabled]="!isStepOneValid()"
+                  (click)="nextStep()"
+                ></app-dga-button>
+              </div>
+            </div>
+
+            <!-- ================ step 2 =============== -->
+            <div *ngIf="currentStep === 2">
+              <!-- Contact Information Section -->
+              <h3
+                class="my-4 text-lg font-bold text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+              >
+                {{ en == "en" ? "Contact Information" : "معلومات الاتصال" }}
+              </h3>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('contactNationalId'))"
+                  [type]="'numeric'"
+                  [exactLength]="10"
+                  [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
+                  [patternKey]="patternKeys.NATIONAL_ID_START"
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('contactPhoneNumber'))"
+                  [type]="'numeric'"
+                  [isNumericOnly]="true"
+                  [startsWith]="'05'"
+                  [exactLength]="10"
+                  [label]="en == 'en' ? 'Phone Number' : 'رقم التواصل'"
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameAR'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in Arabic'
+                        : 'الأسم بالكامل باللغة العربية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameEN'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in English'
+                        : 'الأسم بالكامل باللغة الإنجليزية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- name -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameAR'))"
+                    [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- CGA -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('crStatus'))"
+                    [label]="en == 'en' ? 'Status' : 'حالة السجل التجاري'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <app-text-input-modern-temp
+                  [formControl]="$any(form.get('contactEmail'))"
+                  [type]="'email'"
+                  [maxLength]="50"
+                  [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+                  [patternKey]="patternKeys.CONTACT_EMAIL"
+                  [placeholder]="
+                    en == 'en'
+                      ? 'Enter email address'
+                      : 'أدخل البريد الإلكتروني'
+                  "
+                  [isRequired]="true"
+                >
+                </app-text-input-modern-temp>
+              </div>
+
+              <div class="flex justify-between mt-6">
+                <app-dga-button
+                  type="button"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [title]="en == 'en' ? 'Back' : 'السابق'"
+                  (click)="prevStep()"
+                ></app-dga-button>
+
+                <app-dga-button
+                  type="button"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [title]="en == 'en' ? 'Next' : 'التالي'"
+                  [disabled]="!isStepTwoValid()"
+                  (click)="nextStep()"
+                ></app-dga-button>
+              </div>
+            </div>
+
+            <!-- ================== step 3 =============== -->
+            <div *ngIf="currentStep === 3">
+              <p
+                *ngIf="stepThreeRes"
+                [ngClass]="{
+                  'text-green-700 bg-green-300 border-b-2 border-b-green-700 p-3':
+                    stepThreeStatus === 'success',
+                  'text-red-700 bg-red-300 border-b-2 border-b-red-700 p-3':
+                    stepThreeStatus === 'error'
+                }"
+              >
+                {{ stepThreeRes }}
+              </p>
+              <h3
+                class="my-4 text-lg font-bold text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]"
+              >
+                {{
+                  en == "en"
+                    ? "Enter Vehicle Information"
+                    : "إدخال بيانات المركبة"
+                }}
+              </h3>
+
+              <!-- Vehicle -->
+              <div
+                class="border border-gray-300 hover:border-[#161616] transition-all duration-300 rounded-md p-4 mb-4"
+                [@fadeInOut]
+              >
+                <div class="grid grid-cols-5 gap-5 mb-4">
+                  <div class="col-span-4">
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('vehicleSerialNumber'))"
+                      [label]="
+                        en == 'en'
+                          ? 'Vehicle Registration Serial Number'
+                          : 'الرقم التسلسلي للمركبة '
+                      "
+                      [placeholder]="
+                        en == 'en' ? 'Enter serial number' : 'أدخل رقم التسلسل'
+                      "
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+                  </div>
+
+                  <div class="col-span-1 mt-8 md:mt-0">
+                    <app-dga-button
+                      type="button"
+                      [title]="en == 'en' ? 'Check' : 'تحقيق'"
+                      [disabled]="!!form.get('vehicleSerialNumber')?.invalid"
+                      [color]="
+                        'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                      "
+                      (click)="checkVehicle()"
+                    ></app-dga-button>
+                  </div>
+                </div>
+
+                <div
+                  *ngIf="
+                    form.get('VehicleEntityID')?.value != null &&
+                    form.get('VehicleEntityID')?.value !== ''
+                  "
+                >
+                  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-4">
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehicleEntityID'))"
+                      [label]="
+                        en == 'en' ? 'Establishment Number' : 'رقم هوية المنشأة'
+                      "
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehicleOperationCard'))"
+                      [label]="
+                        en == 'en'
+                          ? 'Operating Card Number'
+                          : 'رقم بطاقة التشغيل '
+                      "
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+
+                    <div>
+                      <p>حالة بطاقة التشغيل</p>
+                      <p
+                        class="text-lg"
+                        [class.text-green-600]="
+                          form.get('VehicleIsActive')?.value
+                        "
+                        [class.text-red-600]="
+                          !form.get('VehicleIsActive')?.value
+                        "
+                      >
+                        {{
+                          form.get("VehicleIsActive")?.value ? "نشط" : "غير نشط"
+                        }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehicleMake'))"
+                      [label]="en == 'en' ? 'Make' : 'الماركة'"
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehicleModel'))"
+                      [label]="en == 'en' ? 'Model' : 'الطراز'"
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehiclePlateNumber'))"
+                      [label]="en == 'en' ? 'Plate Number' : 'رقم اللوحة'"
+                      [isRequired]="true"
+                    >
+                    </app-text-input-modern-temp>
+
+                    <app-text-input-modern-temp
+                      [formControl]="$any(form.get('VehicleManufacturingDate'))"
+                      [label]="en == 'en' ? 'Manufacturing Date' : 'سنة الصنع'"
+                      [isRequired]="true"
+                      s
+                    >
+                    </app-text-input-modern-temp>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-between mt-6">
+                <app-dga-button
+                  type="button"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [title]="en == 'en' ? 'Back' : 'السابق'"
+                  (click)="prevStep()"
+                ></app-dga-button>
+
+                <app-dga-button
+                  type="button"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [title]="en == 'en' ? 'Next' : 'التالي'"
+                  [disabled]="!isStepThreeValid()"
+                  (click)="nextStep()"
+                ></app-dga-button>
+              </div>
+            </div>
+
+            <!-- ================== step 4 =============== -->
+            <div *ngIf="currentStep === 4">
+              <div class="flex justify-start flex-col gap-5 lg:col-span-2 mt-8">
+                <app-checkbox-input
+                  class="lg:col-span-2"
+                  [(ngModel)]="dataAccuracyChecked"
+                  [ngModelOptions]="{ standalone: true }"
+                  [label]="dataAccuracyLabel[en]"
+                  [isRequiredTrue]="false"
+                  [customErrorMessage]="
+                    en == 'en'
+                      ? 'You must confirm that all data is accurate'
+                      : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+                  "
+                ></app-checkbox-input>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <app-checkbox-input
+                    class="lg:col-span-2"
+                    [(ngModel)]="dataDeclarationChecked"
+                    [ngModelOptions]="{ standalone: true }"
+                    [label]="dataDeclarationLabel[en]"
+                    [isRequiredTrue]="false"
+                    [customErrorMessage]="
+                      en == 'en'
+                        ? 'You must confirm that all data is accurate'
+                        : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
+                    "
+                  ></app-checkbox-input>
+                </div>
+              </div>
+
+              <div class="flex justify-between mt-8">
+                <app-dga-button
+                  type="button"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+                  "
+                  [title]="en == 'en' ? 'Back' : 'السابق'"
+                  (click)="prevStep()"
+                ></app-dga-button>
+                <app-dga-button
+                  type="button"
+                  [title]="en == 'en' ? 'Submit Request' : 'تقديم الطلب'"
+                  [disabled]="
+                    isSubmitting ||
+                    !dataAccuracyChecked ||
+                    !requesterType ||
+                    (requesterType === 'establishment' &&
+                      !dataDeclarationChecked)
+                  "
+                  (click)="createL()"
+                  [color]="
+                    'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+                  "
+                >
+                </app-dga-button>
+              </div>
+
+              <!-- Overlay -->
+              <div
+                *ngIf="showPopup"
+                class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+                (click)="closeAndRedirect()"
+              >
+                <!-- Popup -->
+                <div
+                  class="bg-white p-8 rounded-xl w-[90%] max-w-lg relative"
+                  (click)="$event.stopPropagation()"
+                >
+                  <!-- SUCCESS -->
+                  <div *ngIf="isSuccess" class="text-center">
+                    <div class="w-3/4 m-auto">
+                      <h3 class="text-xl mb-5">
+                        {{
+                          language === "en"
+                            ? "The request is successfully received."
+                            : "تم استلام الطلب بنجاح "
+                        }}
+                      </h3>
+
+                      <div class="bg-[#067647] p-5 text-white rounded-lg mb-4">
+                        <p>
+                          {{
+                            language === "en" ? "Request Number" : "رقم الطلب"
+                          }}
+                        </p>
+                        <p class="font-bold text-2xl my-2">
+                          {{ requestNumber }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div *ngIf="!isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
+                            : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
+                        }}
+                      </p>
+
+                      <p class="my-3">
+                        {{
+                          language === "en"
+                            ? "You can view the status of the request on the (Request List) page below."
+                            : "يمكنك الاطلاع على حالة الطلب في صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
+
+                    <div *ngIf="isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "You can view and download the license immediately through the (Requests List) page below"
+                            : "يمكنك استعراض وتحميل الترخيص فورياً من خلال صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
+
+                    <button
+                      class="bg-[#067647] px-4 py-2 text-white rounded-md"
+                      (click)="showTable()"
+                    >
+                      {{
+                        language === "en" ? "Requests List" : "قائمة الطلبات"
+                      }}
+                    </button>
+                  </div>
+
+                  <!-- REJECTED -->
+                  <!-- <div *ngIf="isRejected">
+                    <div class="w-3/4 m-auto">
+                      <h3 class="text-red-600 mb-4 text-xl text-center">
+                        {{
+                          language === "en"
+                            ? "Request Rejected"
+                            : "تم رفض الطلب"
+                        }}
+                      </h3>
+                    </div>
+                  </div> -->
+
+                  <div class="absolute top-4 left-4">
+                    <button
+                      class="text-red-500 px-6 py-2 rounded"
+                      (click)="closeAndRedirect()"
+                    >
+                      X
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========== table ======== -->
+    <div *ngIf="selectedView === 'table'">
+      <app-licenses-table></app-licenses-table>
+    </div>
+  </section>
+</app-dga-page-container>
