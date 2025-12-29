@@ -10,7 +10,7 @@
   [isBodyOverlapped]="true"
 >
   <!-- ======= Nafath Verification ======== -->
-  <section *ngIf="nafathFlag" class="my-4">
+  <section *ngIf="nafathFlag && !logged" class="my-4">
     <form
       [formGroup]="nafathForm"
       (ngSubmit)="startAuth()"
@@ -55,7 +55,7 @@
   </section>
 
   <!-- ========= Phone Number Verification ===== -->
-  <section *ngIf="phoneNumberFlag" class="my-4">
+  <section *ngIf="phoneNumberFlag && !logged" class="my-4">
     <form
       [formGroup]="phoneForm"
       (ngSubmit)="sendPhoneNumber()"
@@ -106,7 +106,7 @@
   </section>
 
   <!-- ========= OTP Verification ===== -->
-  <section *ngIf="otpFlag" class="my-4">
+  <section *ngIf="otpFlag && !logged" class="my-4">
     <form
       [formGroup]="otpForm"
       (ngSubmit)="verifyOTP()"
@@ -121,23 +121,17 @@
         <h1
           class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-3 text-center"
         >
-          {{ en == "en" ? "Enter The OTP" : "ادخل مز التحقق" }}
+          {{ en == "en" ? "Enter The OTP Number" : "ادخل رمز التحقق" }}
         </h1>
       </div>
       <div class="flex flex-col gap-5 w-full">
         <app-text-input-modern-2
           [formControl]="$any(otpForm.get('otp'))"
-          [label]="en == 'en' ? 'otp' : 'رمز التحقيق'"
+          [label]="en == 'en' ? 'otp' : 'رمز التحقق'"
           [isRequired]="true"
           [isNumericOnly]="true"
-          [startsWith]="'05'"
-          [exactLength]="10"
+          [exactLength]="6"
           (input)="onQueryOPTInput($event)"
-          [customErrorMsg]="
-            language === 'en'
-              ? 'Please enter a valid Saudi mobile number'
-              : 'يرجى إدخال رقم جوال سعودي صحيح'
-          "
         >
         </app-text-input-modern-2>
 
@@ -157,7 +151,7 @@
   <!-- =========== Switch =========== -->
   <div
     class="flex gap-4 justify-center p-5 my-5"
-    *ngIf="!selectedView && mainFormFlag"
+    *ngIf="!selectedView && mainFormFlag && logged"
   >
     <button
       class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
@@ -175,7 +169,7 @@
   </div>
 
   <!-- ====== Main Content ========= -->
-  <section *ngIf="mainFormFlag" class="my-8">
+  <section *ngIf="mainFormFlag && logged" class="my-8">
     <!-- =========== from ========= -->
     <div *ngIf="selectedView === 'form'">
       <div class="grid grid-cols-5 gap-8">
@@ -540,7 +534,7 @@
               </h3>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <app-text-input-modern-temp
-                  [formControl]="$any(form.get('contactNationalId'))"
+                  [formControl]="$any(nafathForm.get('beneficiaryId'))"
                   [type]="'numeric'"
                   [exactLength]="10"
                   [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
@@ -560,27 +554,51 @@
                 >
                 </app-text-input-modern-temp>
 
-                <app-text-input-modern-temp
-                  [formControl]="$any(form.get('NameAR'))"
-                  [label]="
-                    en == 'en'
-                      ? 'Full Name in Arabic'
-                      : 'الأسم بالكامل باللغة العربية'
-                  "
-                  [isRequired]="true"
-                >
-                </app-text-input-modern-temp>
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameAR'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in Arabic'
+                        : 'الأسم بالكامل باللغة العربية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
 
-                <app-text-input-modern-temp
-                  [formControl]="$any(form.get('NameEN'))"
-                  [label]="
-                    en == 'en'
-                      ? 'Full Name in English'
-                      : 'الأسم بالكامل باللغة الإنجليزية'
-                  "
-                  [isRequired]="true"
-                >
-                </app-text-input-modern-temp>
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameEN'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in English'
+                        : 'الأسم بالكامل باللغة الإنجليزية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- name -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('companyName'))"
+                    [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- CGA -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('crStatus'))"
+                    [label]="en == 'en' ? 'Status' : 'حالة السجل التجاري'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
 
                 <app-text-input-modern-temp
                   [formControl]="$any(form.get('contactEmail'))"
@@ -924,7 +942,7 @@
     <!-- =========== table ======== -->
     <div *ngIf="selectedView === 'table'">
       <app-licenses-table
-        [nationalID]="form.get('nationalIdOrUnifiedNumber')?.value"
+        [nationalID]="nafathForm.get('beneficiaryId')?.value"
       ></app-licenses-table>
     </div>
   </section>

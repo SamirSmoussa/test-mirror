@@ -13,153 +13,155 @@ import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loade
 export class LicensesTableComponent implements OnInit {
   baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   showLoadingLogo = false;
-  @Input() nationalID!: string;
+  // @Input() nationalID!: string;
 
-  // items: any[] = [];
-  items: any[] = [
-    {
-      id: 0,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 1,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 2,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 3,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 4,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 5,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 6,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 7,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 8,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 9,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 10,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 11,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 12,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 13,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 14,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 15,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-    {
-      id: 16,
-      requestNumber: 'string',
-      licenseActivityArabic: 'string',
-      licenseActivityEnglish: 'string',
-      createdDate: '2025-12-26T16:49:48.439Z',
-      requestStatus: 'string',
-    },
-  ];
+  nationalID = '';
+
+  items: any[] = [];
+  // items: any[] = [
+  //   {
+  //     id: 0,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 1,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 2,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 3,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 4,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 5,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 6,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 7,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 8,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 9,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 10,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 11,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 12,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 13,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 14,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 15,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  //   {
+  //     id: 16,
+  //     requestNumber: 'string',
+  //     licenseActivityArabic: 'string',
+  //     licenseActivityEnglish: 'string',
+  //     createdDate: '2025-12-26T16:49:48.439Z',
+  //     requestStatus: 'string',
+  //   },
+  // ];
   loading = false;
 
   // pagination
   currentPage = 1;
   pageSize = 10;
-  totalPages = 6;
+  totalPages = 0;
 
   // modal
   pdfUrl: SafeResourceUrl | null = null;
@@ -168,6 +170,7 @@ export class LicensesTableComponent implements OnInit {
   constructor(private http: HttpClient, private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
+    this.nationalID = sessionStorage.getItem('userID') ?? '';
     this.getData();
   }
 
@@ -179,7 +182,7 @@ export class LicensesTableComponent implements OnInit {
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/user-requests',
         {
           params: {
-            nationalID: this.nationalID,
+            nationalId: String(this.nationalID),
             pageNumber: page,
             pageSize: this.pageSize,
           },
