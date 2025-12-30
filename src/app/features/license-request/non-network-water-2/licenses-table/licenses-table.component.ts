@@ -211,7 +211,7 @@ export class LicensesTableComponent implements OnInit {
       URL.revokeObjectURL(this.currentBlobUrl);
     }
 
-    const url = `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=true`;
+    const url = `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
 
     this.http.get(url, { responseType: 'blob' }).subscribe({
       next: (blob) => {
