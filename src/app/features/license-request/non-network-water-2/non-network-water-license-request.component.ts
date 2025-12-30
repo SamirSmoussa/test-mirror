@@ -97,9 +97,7 @@ import { environment } from '../../../../environments/environment';
   ],
 })
 export class NonNetworkWaterLicenseRequestComponent implements OnInit {
-  // ===================================================================================
   baseUrl = environment.apiUrl;
-  // baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   // ========= falgs ========
   nafathFlag: boolean = false;
   phoneNumberFlag: boolean = false;
@@ -150,19 +148,6 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     ar: 'أقر بأنني مخول من المالك لتقديم هذا الطلب وفق الأنظمة واللوائح في المملكة العربية السعودية، وأن جميع البيانات والمرفقات المقدمة تمت بموافقته ، وأنه يحق للهيئة السعودية للمياه الرجوع علي بالمطالبة القانونية والتعويض في حال ثبوت غير ذلك',
   };
 
-  // licenseTypes: { value: string; label: string }[] = [
-  //   { value: 'potable-water', label: 'مياه صالحة للشرب' },
-  //   { value: 'non-potable-water', label: 'مياه غير صالحة للشرب' },
-  //   { value: 'treated-water', label: 'مياه معالجة' },
-  //   { value: 'wastewater', label: 'تجميع مياه الصرف' },
-  // ];
-
-  // licenseTypesEn: { value: string; label: string }[] = [
-  //   { value: 'potable-water', label: 'Potable Water' },
-  //   { value: 'non-potable-water', label: 'Non-Potable Water' },
-  //   { value: 'treated-water', label: 'Treated Water' },
-  //   { value: 'wastewater', label: 'Wastewater Collection' },
-  // ];
   licenseTypes: { value: number; label: string }[] = [
     { value: 1, label: 'مياه صالحة للشرب' },
     { value: 2, label: 'مياه غير صالحة للشرب' },
@@ -298,6 +283,19 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   // ======================================================
 
   ngOnInit() {
+    const expiry = sessionStorage.getItem('expiry');
+
+    if (expiry) {
+      const now = new Date().getTime();
+
+      if (now > +expiry) {
+        sessionStorage.clear();
+        this.logged = false;
+        this.nafathFlag = true;
+        return;
+      }
+    }
+
     this.logged = sessionStorage.getItem('user') === 'logged';
     if (this.logged) {
       this.nafathFlag = false;
@@ -444,6 +442,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
   // ============================= Nafath ===================
   startAuth() {
+    const expiryTime = new Date().getTime() + 60 * 60 * 1000;
     const formValue = this.nafathForm.value;
     const contactNationalId = formValue.beneficiaryId;
     this.showLoadingLogo = true;
@@ -461,23 +460,14 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             this.nafathFlag = false;
             sessionStorage.setItem('user', 'logged');
             sessionStorage.setItem('userID', contactNationalId);
-            // sessionStorage.setItem('iqama', contactNationalId);
-
-            // const nationalId = this.nafathForm.get('beneficiaryId')?.value;
-
-            // this.form.get('contactNationalId')?.enable();
-            // this.form.patchValue({
-            //   contactNationalId: nationalId,
-            // });
+            sessionStorage.setItem('expiry', expiryTime.toString());
 
             this.checkPhoneExist().subscribe({
               next: (res) => {
                 if (res.data.hasMobileNumber) {
                   this.mainFormFlag = true;
+                  this.logged = true;
                   sessionStorage.setItem('userPhone', res.data.mobileNumber);
-                  // this.form.patchValue({
-                  //   contactPhoneNumber: res.data.mobileNumber,
-                  // });
                 } else {
                   this.phoneNumberFlag = true;
                 }
@@ -487,7 +477,6 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
                 this.stepOneStatus = 'error';
               },
             });
-            // this.onAuthenticationSuccess();
 
             break;
           case 'CANCELLED':
@@ -530,16 +519,12 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       this.phoneForm.get('phoneNumber')?.value
     );
 
-    // this.form.patchValue({
-    //   contactPhoneNumber: this.phoneForm.get('phoneNumber')?.value,
-    // });
-
     const body = {
       nationalId: this.nafathForm.get('beneficiaryId')?.value,
       phoneNumber: this.phoneForm.get('phoneNumber')?.value,
     };
 
-    // this.showLoadingLogo = true;
+    this.showLoadingLogo = true;
     this.http
       .post(
         this.baseUrl +
@@ -548,8 +533,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       )
       .subscribe({
         next: (res) => {
-          console.log('send phone number', res);
-
+          this.showLoadingLogo = false;
           this.phoneNumberFlag = false;
           this.otpFlag = true;
         },
@@ -576,6 +560,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           console.log('verify otp', res);
           this.otpFlag = false;
           this.mainFormFlag = true;
+          this.logged = true;
         },
         error: (err) => console.error('Error', err),
       });
