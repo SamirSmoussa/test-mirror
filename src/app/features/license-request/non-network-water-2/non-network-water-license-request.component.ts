@@ -20,7 +20,7 @@ import { ILocalizedItem } from '../../../_shared/_models/ILocalizedItem.interfac
 import { IPreviousRoutes } from '../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
 import { SaudiCitiesService } from '../../../_shared/_services/saudi-cities.service';
 import { SaudiCityApiService } from '../../../_shared/_services/saudi-city-api.service';
-import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
+// import { SweetAlertService } from '../../../_shared/_services/sweet-alert.service';
 import {
   trigger,
   state,
@@ -98,13 +98,15 @@ import { environment } from '../../../../environments/environment';
 })
 export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   // ===================================================================================
-  // baseUrl = environment.apiUrl;
-  baseUrl = 'https://e-services-tst-api.swa.gov.sa';
+  baseUrl = environment.apiUrl;
+  // baseUrl = 'https://e-services-tst-api.swa.gov.sa';
   // ========= falgs ========
-  nafathFlag: boolean = true;
+  nafathFlag: boolean = false;
   phoneNumberFlag: boolean = false;
   otpFlag: boolean = false;
   mainFormFlag: boolean = false;
+
+  logged = false;
 
   // =========== Forms ======
   nafathForm: FormGroup;
@@ -148,18 +150,31 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     ar: 'أقر بأنني مخول من المالك لتقديم هذا الطلب وفق الأنظمة واللوائح في المملكة العربية السعودية، وأن جميع البيانات والمرفقات المقدمة تمت بموافقته ، وأنه يحق للهيئة السعودية للمياه الرجوع علي بالمطالبة القانونية والتعويض في حال ثبوت غير ذلك',
   };
 
-  licenseTypes: { value: string; label: string }[] = [
-    { value: 'potable-water', label: 'مياه صالحة للشرب' },
-    { value: 'non-potable-water', label: 'مياه غير صالحة للشرب' },
-    { value: 'treated-water', label: 'مياه معالجة' },
-    { value: 'wastewater', label: 'تجميع مياه الصرف' },
+  // licenseTypes: { value: string; label: string }[] = [
+  //   { value: 'potable-water', label: 'مياه صالحة للشرب' },
+  //   { value: 'non-potable-water', label: 'مياه غير صالحة للشرب' },
+  //   { value: 'treated-water', label: 'مياه معالجة' },
+  //   { value: 'wastewater', label: 'تجميع مياه الصرف' },
+  // ];
+
+  // licenseTypesEn: { value: string; label: string }[] = [
+  //   { value: 'potable-water', label: 'Potable Water' },
+  //   { value: 'non-potable-water', label: 'Non-Potable Water' },
+  //   { value: 'treated-water', label: 'Treated Water' },
+  //   { value: 'wastewater', label: 'Wastewater Collection' },
+  // ];
+  licenseTypes: { value: number; label: string }[] = [
+    { value: 1, label: 'مياه صالحة للشرب' },
+    { value: 2, label: 'مياه غير صالحة للشرب' },
+    { value: 3, label: 'مياه معالجة' },
+    { value: 4, label: 'تجميع مياه الصرف' },
   ];
 
-  licenseTypesEn: { value: string; label: string }[] = [
-    { value: 'potable-water', label: 'Potable Water' },
-    { value: 'non-potable-water', label: 'Non-Potable Water' },
-    { value: 'treated-water', label: 'Treated Water' },
-    { value: 'wastewater', label: 'Wastewater Collection' },
+  licenseTypesEn: { value: number; label: string }[] = [
+    { value: 1, label: 'Potable Water' },
+    { value: 2, label: 'Non-Potable Water' },
+    { value: 3, label: 'Treated Water' },
+    { value: 4, label: 'Wastewater Collection' },
   ];
 
   tankerCapacityVolumes: { value: number; label: string }[] = [];
@@ -190,7 +205,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     private nafathService: NafathService,
     private saudiCityApiService: SaudiCityApiService,
     private saudiCitiesService: SaudiCitiesService,
-    private sweetAlertService: SweetAlertService,
+    // private sweetAlertService: SweetAlertService,
     private router: Router,
     private licenseService: LicenseService,
     private metaService: Meta,
@@ -261,6 +276,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     return (
       this.form.get('licenseActivityId')?.valid &&
       this.form.get('requesterType')?.value &&
+      this.form.get('NameAR')?.value &&
       // this.form.get('requesterName')?.valid &&
       this.form.get('nationalIdOrUnifiedNumber')?.valid &&
       this.form.get('region')?.valid &&
@@ -273,21 +289,28 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   }
 
   isStepThreeValid(): any {
-    return this.form.get('vehicleSerialNumber')?.valid;
+    return (
+      this.form.get('vehicleSerialNumber')?.valid &&
+      this.form.get('VehicleEntityID')?.value
+    );
   }
-
-  // isStepFourValid(): any {
-  //   return (
-  //     this.form.get('contactName')?.valid &&
-  //     this.form.get('contactNationalId')?.valid &&
-  //     this.form.get('contactPhoneNumber')?.valid &&
-  //     this.form.get('contactEmail')?.valid
-  //   );
-  // }
 
   // ======================================================
 
   ngOnInit() {
+    this.logged = sessionStorage.getItem('user') === 'logged';
+    if (this.logged) {
+      this.nafathFlag = false;
+      this.phoneNumberFlag = false;
+      this.otpFlag = false;
+      this.mainFormFlag = true;
+    } else {
+      this.nafathFlag = true;
+      this.phoneNumberFlag = false;
+      this.otpFlag = false;
+      this.mainFormFlag = false;
+    }
+
     this.showLoadingLogo = false;
     this.setMetaTags();
     this.loadRegions();
@@ -331,14 +354,17 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
         [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
       ],
       contactNationalId: [
-        { value: '', disabled: true },
+        { value: sessionStorage.getItem('userID'), disabled: true },
         Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
       ],
       contactEmail: [
         null,
         [Validators.required, Validators.pattern(Pattern.CONTACT_EMAIL)],
       ],
-      contactPhoneNumber: [{ value: '', disabled: true }, Validators.required],
+      contactPhoneNumber: [
+        { value: sessionStorage.getItem('userPhone'), disabled: true },
+        Validators.required,
+      ],
 
       // plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
       vehicles: this.fb.array([]), // Vehicle details
@@ -406,21 +432,18 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
       console.log('Form else:', this.form);
 
-      this.sweetAlertService.warning(
-        this.en === 'en' ? 'Warning' : 'تنبيه',
-        this.en === 'en'
-          ? 'Please fill in all required fields correctly'
-          : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
-        this.en === 'en' ? 'OK' : 'موافق'
-      );
+      // this.sweetAlertService.warning(
+      //   this.en === 'en' ? 'Warning' : 'تنبيه',
+      //   this.en === 'en'
+      //     ? 'Please fill in all required fields correctly'
+      //     : 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح',
+      //   this.en === 'en' ? 'OK' : 'موافق'
+      // );
     }
   }
 
   // ============================= Nafath ===================
   startAuth() {
-    // this.nafathFlag = false;
-    // this.phoneNumberFlag = true;
-
     const formValue = this.nafathForm.value;
     const contactNationalId = formValue.beneficiaryId;
     this.showLoadingLogo = true;
@@ -436,13 +459,33 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             console.log('1 ---');
             this.showLoadingLogo = false;
             this.nafathFlag = false;
+            sessionStorage.setItem('user', 'logged');
+            sessionStorage.setItem('userID', contactNationalId);
+            // sessionStorage.setItem('iqama', contactNationalId);
 
-            this.checkPhoneExist((hasMobile) => {
-              if (hasMobile) {
-                this.mainFormFlag = true;
-              } else {
-                this.phoneNumberFlag = true;
-              }
+            // const nationalId = this.nafathForm.get('beneficiaryId')?.value;
+
+            // this.form.get('contactNationalId')?.enable();
+            // this.form.patchValue({
+            //   contactNationalId: nationalId,
+            // });
+
+            this.checkPhoneExist().subscribe({
+              next: (res) => {
+                if (res.data.hasMobileNumber) {
+                  this.mainFormFlag = true;
+                  sessionStorage.setItem('userPhone', res.data.mobileNumber);
+                  // this.form.patchValue({
+                  //   contactPhoneNumber: res.data.mobileNumber,
+                  // });
+                } else {
+                  this.phoneNumberFlag = true;
+                }
+              },
+              error: () => {
+                this.showLoadingLogo = false;
+                this.stepOneStatus = 'error';
+              },
             });
             // this.onAuthenticationSuccess();
 
@@ -472,20 +515,25 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       });
   }
 
-  checkPhoneExist(callback: (hasMobile: boolean) => void): void {
-    this.http
-      .get<any>(
-        this.baseUrl +
-          '/api/NonNetworkWaterLicenseAutomation/check-mobile-exists/' +
-          this.nafathForm.value.beneficiaryId
-      )
-      .subscribe((response) => {
-        callback(response.data.hasMobileNumber);
-      });
+  checkPhoneExist() {
+    return this.http.get<any>(
+      this.baseUrl +
+        '/api/NonNetworkWaterLicenseAutomation/check-mobile-exists/' +
+        this.nafathForm.value.beneficiaryId
+    );
   }
 
   // =========================== Phone Number ============================
   sendPhoneNumber() {
+    sessionStorage.setItem(
+      'userPhone',
+      this.phoneForm.get('phoneNumber')?.value
+    );
+
+    // this.form.patchValue({
+    //   contactPhoneNumber: this.phoneForm.get('phoneNumber')?.value,
+    // });
+
     const body = {
       nationalId: this.nafathForm.get('beneficiaryId')?.value,
       phoneNumber: this.phoneForm.get('phoneNumber')?.value,
@@ -501,6 +549,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .subscribe({
         next: (res) => {
           console.log('send phone number', res);
+
           this.phoneNumberFlag = false;
           this.otpFlag = true;
         },
@@ -670,14 +719,13 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.showLoadingLogo = false;
-          debugger;
-          if (res.isSuccess) {
+          if (res.entityFullNameAr) {
             // ✅ نجاح
             this.stepOneRes = 'تم استرجاع البيانات بنجاح';
             this.stepOneStatus = 'success';
 
             this.form.patchValue({
-              companyName: res.entityFullNameAr,
+              NameAR: res.entityFullNameAr,
               crStatus: res.crStatusDescAr,
             });
           } else {
@@ -772,7 +820,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
           switch (err.status) {
             case 500:
-              this.stepThreeRes = 'حدث خطأ في السيرفر، حاول مرة أخرى';
+              this.stepThreeRes = 'حدث خطأ، حاول مرة أخرى';
               break;
 
             case 404:
@@ -855,20 +903,20 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
           console.log('response', response);
 
-          this.sweetAlertService.successWithRating(
-            this.en === 'en'
-              ? 'Request Submitted Successfully'
-              : 'تم تقديم الطلب بنجاح',
-            this.en === 'en'
-              ? 'Your license request of non-networked water services for ' +
-                  licenseTypeEn +
-                  ' has been received, request number is: ' +
-                  response
-              : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع ' +
-                  licenseTypeAr +
-                  '، رقم الطلب هو: ' +
-                  response
-          );
+          // this.sweetAlertService.successWithRating(
+          //   this.en === 'en'
+          //     ? 'Request Submitted Successfully'
+          //     : 'تم تقديم الطلب بنجاح',
+          //   this.en === 'en'
+          //     ? 'Your license request of non-networked water services for ' +
+          //         licenseTypeEn +
+          //         ' has been received, request number is: ' +
+          //         response
+          //     : 'تم استلام طلب ترخيص خدمات المياه اللاشبكية لنوع ' +
+          //         licenseTypeAr +
+          //         '، رقم الطلب هو: ' +
+          //         response
+          // );
 
           // this.resetForm();
           this.router.navigate([
@@ -889,30 +937,35 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             (err.message && err.message.includes('400')) ||
             (err.message && err.message.toLowerCase().includes('exists'));
 
-          if (isRequestExists) {
-            this.sweetAlertService.warning(
-              this.en == 'en'
-                ? 'Cannot request this service'
-                : 'لا يمكن بدء الخدمة',
-              this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
-              this.en == 'en' ? 'Ok' : 'موافق'
-            );
-          } else {
-            this.sweetAlertService.error(
-              this.en === 'en' ? 'Alert' : 'تنبيه',
-              this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
-              this.en === 'en' ? 'Ok' : 'موافق'
-            );
-          }
+          // if (isRequestExists) {
+          //   this.sweetAlertService.warning(
+          //     this.en == 'en'
+          //       ? 'Cannot request this service'
+          //       : 'لا يمكن بدء الخدمة',
+          //     this.en == 'en' ? 'A request already exists' : 'يوجد طلب بالفعل',
+          //     this.en == 'en' ? 'Ok' : 'موافق'
+          //   );
+          // } else {
+          //   this.sweetAlertService.error(
+          //     this.en === 'en' ? 'Alert' : 'تنبيه',
+          //     this.en === 'en' ? 'Error occurred!' : 'حدث خطأ!',
+          //     this.en === 'en' ? 'Ok' : 'موافق'
+          //   );
+          // }
         },
       });
   }
 
   // ================================================================================
-  showPopup = true;
+  showPopup = false;
 
-  isSuccess = true;
-  isRejected = false;
+  closeAndRedirect() {
+    this.showPopup = false;
+    this.showTable();
+  }
+
+  isSuccess = false;
+  isApproved = false;
 
   requestNumber: string | null = null;
   rejectionMessage = '';
@@ -922,33 +975,22 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     const formValue = this.form.getRawValue();
 
     const body = {
-      // licenseActivityId: 1,
-      // requesterName: 'string',
-      // nationalIdOrUnifiedNumber: '7882369070',
-      // region: 'strin',
-      // city: 'strin',
-      // contactName: 'string',
-      // contactNationalId: '1429980128',
-      // contactEmail: 'user@example.com',
-      // contactPhoneNumber: '0595338904',
-      // commercialRegistrationNumber: '7642541646',
-      // tankerSequenceNumber: '03106675',
-      // acceptTermsAndConditions: true,
-
-      licenseActivityId: formValue.licenseActivityId,
-      requesterName: formValue.requesterName,
+      licenseActivityId: this.form.value.licenseActivityId,
+      requesterName: formValue.NameAR,
       nationalIdOrUnifiedNumber: formValue.nationalIdOrUnifiedNumber,
-      region: formValue.region,
-      city: formValue.city,
-      contactName: formValue.contactName,
+      region: this.form.value.region,
+      city: this.form.value.city,
+      contactName: formValue.NameAR,
       contactNationalId: formValue.contactNationalId,
-      contactEmail: formValue.contactEmail,
+      contactEmail: this.form.value.contactEmail,
       contactPhoneNumber: formValue.contactPhoneNumber,
-      commercialRegistrationNumber: formValue.cr,
-      tankerSequenceNumber: formValue.vehicleSerialNumber,
+      commercialRegistrationNumber: formValue.nationalIdOrUnifiedNumber,
+      tankerSequenceNumber: this.form.value.vehicleSerialNumber,
       acceptTermsAndConditions: true,
+      birthdate: this.form.value.hijriBirthDate,
     };
 
+    this.showLoadingLogo = true;
     this.http
       .post<any>(
         `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/create-automated`,
@@ -956,26 +998,19 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       )
       .subscribe({
         next: (res) => {
+          this.showLoadingLogo = false;
           this.showPopup = true;
           this.requestNumber = res.requestNumber;
+          this.isSuccess = true;
 
-          if (res?.validationResults?.overallValid) {
-            // ✅ الطلب ناجح
-            this.isSuccess = true;
-            this.isRejected = false;
-          } else {
-            // ❌ الطلب مرفوض
-            this.isSuccess = false;
-            this.isRejected = true;
-            this.rejectionMessage = res.message;
-            this.validationErrors =
-              res.validationResults?.validationErrors || [];
+          if (res.status === 3) {
+            this.isApproved = true;
           }
         },
         error: () => {
+          this.showLoadingLogo = false;
           this.showPopup = true;
           this.isSuccess = false;
-          this.isRejected = true;
           this.rejectionMessage = 'حدث خطأ غير متوقع';
         },
       });

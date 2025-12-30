@@ -10,7 +10,7 @@
   [isBodyOverlapped]="true"
 >
   <!-- ======= Nafath Verification ======== -->
-  <section *ngIf="nafathFlag" class="my-4">
+  <section *ngIf="nafathFlag && !logged" class="my-4">
     <form
       [formGroup]="nafathForm"
       (ngSubmit)="startAuth()"
@@ -55,7 +55,7 @@
   </section>
 
   <!-- ========= Phone Number Verification ===== -->
-  <section *ngIf="phoneNumberFlag" class="my-4">
+  <section *ngIf="phoneNumberFlag && !logged" class="my-4">
     <form
       [formGroup]="phoneForm"
       (ngSubmit)="sendPhoneNumber()"
@@ -106,7 +106,7 @@
   </section>
 
   <!-- ========= OTP Verification ===== -->
-  <section *ngIf="otpFlag" class="my-4">
+  <section *ngIf="otpFlag && !logged" class="my-4">
     <form
       [formGroup]="otpForm"
       (ngSubmit)="verifyOTP()"
@@ -121,21 +121,17 @@
         <h1
           class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-3 text-center"
         >
-          {{ en == "en" ? "Enter The OTP" : "ادخل مز التحقق" }}
+          {{ en == "en" ? "Enter The OTP Number" : "ادخل رمز التحقق" }}
         </h1>
       </div>
       <div class="flex flex-col gap-5 w-full">
         <app-text-input-modern-2
           [formControl]="$any(otpForm.get('otp'))"
-          [label]="en == 'en' ? 'otp' : 'رمز التحقيق'"
+          [label]="en == 'en' ? 'otp' : 'رمز التحقق'"
           [isRequired]="true"
           [isNumericOnly]="true"
+          [exactLength]="6"
           (input)="onQueryOPTInput($event)"
-          [customErrorMsg]="
-            language === 'en'
-              ? 'Please valid OTP code'
-              : 'يرجى إدخال رمز تحقق صالح'
-          "
         >
         </app-text-input-modern-2>
 
@@ -155,7 +151,7 @@
   <!-- =========== Switch =========== -->
   <div
     class="flex gap-4 justify-center p-5 my-5"
-    *ngIf="!selectedView && mainFormFlag"
+    *ngIf="!selectedView && mainFormFlag && logged"
   >
     <button
       class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
@@ -173,7 +169,7 @@
   </div>
 
   <!-- ====== Main Content ========= -->
-  <section *ngIf="mainFormFlag" class="my-8">
+  <section *ngIf="mainFormFlag && logged" class="my-8">
     <!-- =========== from ========= -->
     <div *ngIf="selectedView === 'form'">
       <div class="grid grid-cols-5 gap-8">
@@ -447,7 +443,7 @@
               >
                 <!-- name -->
                 <app-text-input-modern-temp
-                  [formControl]="$any(form.get('companyName'))"
+                  [formControl]="$any(form.get('NameAR'))"
                   [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
                   [isRequired]="true"
                 >
@@ -558,27 +554,51 @@
                 >
                 </app-text-input-modern-temp>
 
-                <app-text-input-modern-temp
-                  [formControl]="$any(form.get('NameAR'))"
-                  [label]="
-                    en == 'en'
-                      ? 'Full Name in Arabic'
-                      : 'الأسم بالكامل باللغة العربية'
-                  "
-                  [isRequired]="true"
-                >
-                </app-text-input-modern-temp>
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameAR'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in Arabic'
+                        : 'الأسم بالكامل باللغة العربية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
 
-                <app-text-input-modern-temp
-                  [formControl]="$any(form.get('NameEN'))"
-                  [label]="
-                    en == 'en'
-                      ? 'Full Name in English'
-                      : 'الأسم بالكامل باللغة الإنجليزية'
-                  "
-                  [isRequired]="true"
-                >
-                </app-text-input-modern-temp>
+                <div *ngIf="requesterType === 'person'">
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameEN'))"
+                    [label]="
+                      en == 'en'
+                        ? 'Full Name in English'
+                        : 'الأسم بالكامل باللغة الإنجليزية'
+                    "
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- name -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('NameAR'))"
+                    [label]="en == 'en' ? 'Name' : 'اسم المنشأه'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
+
+                <div *ngIf="requesterType === 'establishment'">
+                  <!-- CGA -->
+                  <app-text-input-modern-temp
+                    [formControl]="$any(form.get('crStatus'))"
+                    [label]="en == 'en' ? 'Status' : 'حالة السجل التجاري'"
+                    [isRequired]="true"
+                  >
+                  </app-text-input-modern-temp>
+                </div>
 
                 <app-text-input-modern-temp
                   [formControl]="$any(form.get('contactEmail'))"
@@ -663,7 +683,7 @@
                     </app-text-input-modern-temp>
                   </div>
 
-                  <div class="col-span-1">
+                  <div class="col-span-1 mt-8 md:mt-0">
                     <app-dga-button
                       type="button"
                       [title]="en == 'en' ? 'Check' : 'تحقيق'"
@@ -839,7 +859,7 @@
               <div
                 *ngIf="showPopup"
                 class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-                (click)="showPopup = false"
+                (click)="closeAndRedirect()"
               >
                 <!-- Popup -->
                 <div
@@ -852,14 +872,16 @@
                       <h3 class="text-xl mb-5">
                         {{
                           language === "en"
-                            ? "The order is successfully received."
+                            ? "The request is successfully received."
                             : "تم استلام الطلب بنجاح "
                         }}
                       </h3>
 
                       <div class="bg-[#067647] p-5 text-white rounded-lg mb-4">
                         <p>
-                          {{ language === "en" ? "Order Number" : "رقم الطلب" }}
+                          {{
+                            language === "en" ? "Request Number" : "رقم الطلب"
+                          }}
                         </p>
                         <p class="font-bold text-2xl my-2">
                           {{ requestNumber }}
@@ -867,33 +889,48 @@
                       </div>
                     </div>
 
-                    <p class="bg-gray-100 p-5 rounded my-4">
-                      {{
-                        language === "en"
-                          ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
-                          : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
-                      }}
-                    </p>
-                    <p class="text-md text-gray-600 my-4">
-                      {{
-                        language === "en"
-                          ? "You can view the status of the request on the (Request List) page below."
-                          : "يمكنك الاطلاع على حالة الطلب في صفحة (قائمة الطلبات) أدناه:"
-                      }}
-                    </p>
+                    <div *ngIf="!isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
+                            : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
+                        }}
+                      </p>
+
+                      <p class="my-3">
+                        {{
+                          language === "en"
+                            ? "You can view the status of the request on the (Request List) page below."
+                            : "يمكنك الاطلاع على حالة الطلب في صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
+
+                    <div *ngIf="isApproved">
+                      <p class="text-md text-gray-600 my-4">
+                        {{
+                          language === "en"
+                            ? "You can view and download the license immediately through the (Requests List) page below"
+                            : "يمكنك استعراض وتحميل الترخيص فورياً من خلال صفحة (قائمة الطلبات) أدناه:"
+                        }}
+                      </p>
+                    </div>
 
                     <button
                       class="bg-[#067647] px-4 py-2 text-white rounded-md"
                       (click)="showTable()"
                     >
-                      {{ language === "en" ? "Orders List" : "قائمة الطلبات" }}
+                      {{
+                        language === "en" ? "Requests List" : "قائمة الطلبات"
+                      }}
                     </button>
                   </div>
 
                   <!-- REJECTED -->
-                  <div *ngIf="isRejected">
+                  <!-- <div *ngIf="isRejected">
                     <div class="w-3/4 m-auto">
-                      <h3 class="text-red-600 mb-4 text-center">
+                      <h3 class="text-red-600 mb-4 text-xl text-center">
                         {{
                           language === "en"
                             ? "Request Rejected"
@@ -901,12 +938,12 @@
                         }}
                       </h3>
                     </div>
-                  </div>
+                  </div> -->
 
                   <div class="absolute top-4 left-4">
                     <button
                       class="text-red-500 px-6 py-2 rounded"
-                      (click)="showPopup = false"
+                      (click)="closeAndRedirect()"
                     >
                       X
                     </button>
@@ -921,9 +958,7 @@
 
     <!-- =========== table ======== -->
     <div *ngIf="selectedView === 'table'">
-      <app-licenses-table
-        [nationalID]="form.get('nationalIdOrUnifiedNumber')?.value"
-      ></app-licenses-table>
+      <app-licenses-table></app-licenses-table>
     </div>
   </section>
 </app-dga-page-container>
