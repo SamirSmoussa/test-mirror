@@ -1,19 +1,23 @@
-import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
-import { RouterModule } from "@angular/router";
-import { Router } from "@angular/router";
-import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
-import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
-import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { IBoardMember } from "./IBoardMember.interface";
+import {
+  CommonModule,
+  isPlatformBrowser,
+  isPlatformServer,
+} from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
+import { IPreviousRoutes } from '../../../../_shared/components/page-container/IPreviousRoutes.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { IBoardMember } from './IBoardMember.interface';
 
 @Component({
   selector: 'appdga--board-of-directors',
   templateUrl: './dga-board-of-directors.component.html',
   styleUrls: ['./dga-board-of-directors.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
 })
 export class DgaBoardOfDirectorsComponent implements OnInit {
   isBrowser: boolean;
@@ -73,10 +77,8 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
 
         بالإضافة لذلك يشغل منصب رئيس مجلس إدارة شركة نقل المياه (WTCO) ونائب رئيس مجلس إدارة شركة حلول المياه (WSM) وهي أدوار قيادية مؤثرة على مستوى قطاع المياه في النمو والتطور في مختلف الاتجاهات.
 
-        تعكس إنجازات العبدالكريم وسيرته الذاتية قدراتٍ عالية في إدارة المنظمات وقيادة التحولات الإستراتيجية والاهتمام بالابتكار ودعم الكفاءات والعمل المنهجي لتحقيق الاستدامة.`
+        تعكس إنجازات العبدالكريم وسيرته الذاتية قدراتٍ عالية في إدارة المنظمات وقيادة التحولات الإستراتيجية والاهتمام بالابتكار ودعم الكفاءات والعمل المنهجي لتحقيق الاستدامة.`,
       },
-
-
     },
     {
       name: {
@@ -99,21 +101,21 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
     },
     {
       name: {
-        en: 'Eng. Abdul Rahman bin Muhammad Al-Zughaibi',
-        ar: 'سعادة أ. عبدالرحمن بن محمد الزغيبي',
+        en: 'Dr. Abdulaziz Muhareb Alshaibani',
+        ar: 'سعادة د. عبدالعزيز بن محارب الشيباني',
       },
       title: {
-        en: 'Deputy Minister for Economic Affairs and Privatization At Ministry Of Environment, Water & Agriculture',
-        ar: 'وكيل وزارة البيئة والمياه والزراعة للشؤون الاقتصادية والتخصيص',
+        en: 'Deputy Minister for Water',
+        ar: 'وكيل الوزارة للمياه، وزارة البيئة والمياه والزراعة',
       },
       role: {
         en: 'Board Member',
         ar: 'عضو مجلس الإدارة',
       },
-      image: '/assets/images/board-directors-v2/عبدالرحمن الزغبي.webp',
+      image: '/assets/images/board-directors-v2/Abulaziz.png',
       biography: {
-        en: "Abdulrahman Al-Zughaibi has over 30 years of experience in finance and accounting across various sectors, including banking, investment, consulting, telecommunications, aviation, real estate, agriculture, and auditing. He holds a Master's and Bachelor's degree in Accounting from King Saud University. Currently, he serves as the Deputy Minister for Economic Affairs and Privatization at the Ministry of Environment, Water, and Agriculture since September 2018. Previously, he was the CEO of the National Agricultural Services Company, and held positions as Deputy Minister for Planning and Budget, and financial advisor in several prestigious institutions. He has played a significant role in the privatization of Saudi Telecom, established the National Agricultural Services Company, and developed privatization strategies for the environment, water, and agriculture sectors. He is a board member of several notable companies, including the Saudi Water Authority, National Water Company, and SABIC, and has chaired various supervisory and executive committees focusing on privatization, governance, and strategic development.",
-        ar: 'وكيل وزارة البيئة والمياه والزراعة للشؤون الاقتصادية والتخصيص يمتلك الأستاذ عبدالرحمن أكثر من 30 عامًا من الخبرة في مجال المالية والمحاسبة وتطوير الأعمال في قطاعات مختلفة تشمل البنوك، والاستثمار، والاستشارات، والاتصالات، والطيران، والعقارات، والزراعة، والتدقيق، وحصل الأستاذ عبدالرحمن على درجة الماجستير في المحاسبة، ودرجة البكالوريوس في المحاسبة من جامعة الملك سعود، يشغل الأستاذ عبدالرحمن حاليًا منصب وكيل وزارة البيئة والمياه والزراعة للشؤون الاقتصادية والتخصيص منذ سبتمبر 2018، وعمل سابقًا رئيسًا تنفيذيًا لشركة الخدمات الزراعية الوطنية. وتشمل مناصب الأستاذ عبدالرحمن السابقة وكيل وزارة البيئة والمياه والزراعة للتخطيط والميزانية ومستشار ومدير عام الخصخصة والاستثمار، ومستشار ومدير مالي في عدة مؤسسات مرموقة. تمتد خبرة الأستاذ عبدالرحمن إلى قيادة عمليات إعادة الهيكلة والخصخصة والتحول، وكان له دور بارز في خصخصة الاتصالات السعودية، وتأسيس شركة الخدمات الزراعية الوطنية، وتطوير استراتيجيات الخصخصة لقطاعات البيئة والمياه والزراعة. ويتولى الأستاذ عبدالرحمن منصب عضو مجلس إدارة في العديد من الشركات والهيئات البارزة، بما في ذلك الهيئة السعودية للمياه، وشركة المياه الوطنية، وسابك، كما ترأس وشارك في العديد من اللجان الإشرافية والتنفيذية، مع التركيز على الخصخصة والحوكمة والتطوير الإستراتيجي.',
+        en: 'Deputy Minister for Water',
+        ar: 'وكيل الوزارة للمياه، وزارة البيئة والمياه والزراعة',
       },
     },
     {
@@ -220,7 +222,7 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
 
         تقلد الدكتور سطام عضوية عدد من مجالس الإدارات واللجان الوطنية، منها عضوية مجلس إدارة برنامج التنمية الريفية الزراعية المستدامة، والمركز الوطني لإدارة النفايات، ولجنة وفرة السلع، كما شارك في إعداد العديد من الإستراتيجيات الوطنية في مجالات البيئة والمياه والزراعة، وساهم في تأسيس القوات الخاصة للأمن البيئي.
 
-        كما ساهم الدكتور سطام في نشر أكثر من 50 ورقة علمية في مجالات المياه والبيئة والطاقة والاقتصاد، وشارك في إعداد ومراجعة الأنظمة واللوائح الفنية والتنظيمية لعدد من القطاعات التنموية، كما كان له دور بارز في تطوير الحوكمة وآليات التمويل لعدد من المبادرات والصناديق والبرامج الوطنية، مثل مبادرة السعودية الخضراء، وإستراتيجية استدامة البحر الأحمر، وصندوق البيئة.`
+        كما ساهم الدكتور سطام في نشر أكثر من 50 ورقة علمية في مجالات المياه والبيئة والطاقة والاقتصاد، وشارك في إعداد ومراجعة الأنظمة واللوائح الفنية والتنظيمية لعدد من القطاعات التنموية، كما كان له دور بارز في تطوير الحوكمة وآليات التمويل لعدد من المبادرات والصناديق والبرامج الوطنية، مثل مبادرة السعودية الخضراء، وإستراتيجية استدامة البحر الأحمر، وصندوق البيئة.`,
       },
     },
   ];
