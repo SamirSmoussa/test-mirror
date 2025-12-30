@@ -46,4 +46,5 @@ export interface Service {
       descriptionAr: string;
     }
   ];
+  isExternalUrl?: boolean;
 }

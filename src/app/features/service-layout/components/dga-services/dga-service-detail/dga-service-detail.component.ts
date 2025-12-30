@@ -151,30 +151,86 @@ export class DgaServiceDetailComponent implements OnInit {
     },
   ];
 
+  // Old
+  // stepsLicenseNonNetwork = [
+  //   {
+  //     id: 1,
+  //     descriptionAr: 'اضغط على "بدء الخدمة".',
+  //     descriptionEn: 'Click on "Start Service".',
+  //   },
+  //   {
+  //     id: 2,
+  //     descriptionAr: 'قم بتعبئة البيانات وإرفاق الملفات المطلوبة.',
+  //     descriptionEn: 'Fill in the data and attach the required files.',
+  //   },
+  //   {
+  //     id: 3,
+  //     descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة.',
+  //     descriptionEn:
+  //       'Ensure compliance with the necessary conditions and requirements.',
+  //   },
+  //   {
+  //     id: 4,
+  //     descriptionAr: 'تأكيد الطلب عبر النفاذ الوطني الموحد.',
+  //     descriptionEn: 'Confirm the request through the Unified National Access.',
+  //   },
+  // ];
+
   stepsLicenseNonNetwork = [
     {
       id: 1,
-      descriptionAr: 'اضغط على "بدء الخدمة".',
-      descriptionEn: 'Click on "Start Service".',
+      descriptionEn: "Click on 'Start Service'",
+      descriptionAr: "اضغط على 'بدء الخدمة'",
     },
     {
       id: 2,
-      descriptionAr: 'قم بتعبئة البيانات وإرفاق الملفات المطلوبة.',
-      descriptionEn: 'Fill in the data and attach the required files.',
+      descriptionEn: 'Sign in via Nafath',
+      descriptionAr: 'سجّل الدخول عبر نفاذ',
     },
     {
       id: 3,
-      descriptionAr: 'تأكد من مطابقة الشروط والمتطلبات اللازمة.',
-      descriptionEn:
-        'Ensure compliance with the necessary conditions and requirements.',
+      descriptionEn: 'Enter the OTP (One-Time Password)',
+      descriptionAr: 'أدخل رمز التحقق (OTP)',
     },
     {
       id: 4,
-      descriptionAr: 'تأكيد الطلب عبر النفاذ الوطني الموحد.',
-      descriptionEn: 'Confirm the request through the Unified National Access.',
+      descriptionEn:
+        'Select the Applicant Type, then choose the License Type, Region, and City. Complete the verification information.',
+      descriptionAr:
+        'اختر نوع مقدم الطلب وحدد نوع الرخصة/المنطقة/المدينة وأكمل بيانات التحقق',
+    },
+    {
+      id: 5,
+      descriptionEn: 'Enter contact details (Name + Email)',
+      descriptionAr: 'أدخل بيانات التواصل (الاسم + البريد الإلكتروني)',
+    },
+    {
+      id: 6,
+      descriptionEn:
+        "Enter the vehicle's VIN (Vehicle Identification Number) to validate the Operating Card",
+      descriptionAr:
+        'أدخل الرقم التسلسلي للمركبة (VIN) للتحقق من بطاقة التشغيل',
+    },
+    {
+      id: 7,
+      descriptionEn: 'Accept the declaration',
+      descriptionAr: 'وافق على الإقرار',
+    },
+    {
+      id: 8,
+      descriptionEn: "Click 'Submit'",
+      descriptionAr: 'اضغط إرسال',
+    },
+    {
+      id: 9,
+      descriptionEn:
+        'Download the license instantly, or you will receive a request number if the application is pending until requirements are met',
+      descriptionAr:
+        'حمّل الرخصة فورًا أو سيظهر لك رقم الطلب إذا كانت معلّق حتى استيفاء المتطلبات',
     },
   ];
 
+  // HERE THE STEPS FOR SERVICE
   steepNotLicense = [
     {
       id: 1,
@@ -267,7 +323,9 @@ export class DgaServiceDetailComponent implements OnInit {
         this.checker = this.filterdService.find(
           (item: any) => item.slug == this.service.slug
         );
+        debugger;
       },
+
       error: (err) => {
         console.error('Error loading services:', err);
       },
