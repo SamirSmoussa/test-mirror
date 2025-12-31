@@ -3,39 +3,36 @@ import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-
 @Component({
   selector: 'app-dga-card-service',
   standalone: true,
   templateUrl: './dga-card-service.component.html',
   styleUrls: ['./dga-card-service.component.scss'],
-  imports: [DgaButtonComponent, CommonModule, RouterModule]
-
+  imports: [DgaButtonComponent, CommonModule, RouterModule],
 })
 export class DgaCardServiceComponent {
+  @Input() data: any;
+  @Input() desc = false;
+  @Input() icon = false;
+  @Input() tags = true;
+  @Input() link: any;
 
-  @Input() data: any
-  @Input() desc = false
-  @Input() icon = false
-  @Input() tags = true
-  @Input() link: any
+  url = '';
 
-  url = ''
-
-  en = $localize`:@@en:en`
+  en = $localize`:@@en:en`;
 
   ngOnInit(): void {
-    this.url = this.data.slug === 'request-license'
-      ? 'desalinated-water-eservice'
-      : this.data.slug == 'water-bill-calculator-details'
+    this.url =
+      this.data.slug === 'request-license'
+        ? 'desalinated-water-eservice'
+        : this.data.slug == 'water-bill-calculator-details'
         ? '../services/service-calculator/water-bill-calculator'
         : this.data.slug == 'request-transaction-inquiry'
-          ? '../services/request-service/request-transaction-inquiry' :
-          this.data.slug == 'request-saudi-water-quality-index'
-            ? '../services/request-service/request-saudi-water-quality-index'
-            : this.data.slug == 'request-coop-training-program'
-              ? '../services/request-service/request-coop-training-program'
-              : this.data.slug
+        ? '../services/request-service/request-transaction-inquiry'
+        : this.data.slug == 'request-saudi-water-quality-index'
+        ? '../services/request-service/request-saudi-water-quality-index'
+        : this.data.slug == 'request-coop-training-program'
+        ? '../services/request-service/request-coop-training-program'
+        : this.data.slug;
   }
-
 }
