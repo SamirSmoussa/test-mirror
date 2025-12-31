@@ -9,6 +9,7 @@ import {
 import { NgxEchartsModule } from 'ngx-echarts';
 import { HttpClient } from '@angular/common/http';
 import { CalculationResult } from '../../../_shared/_models/consumption-calculate';
+import { environment } from '../../../../environments/environment';
 
 interface RegionDatum {
   region: string;
@@ -26,6 +27,7 @@ interface ConsumptionData {
   styleUrls: ['./average-region-chart.component.scss'],
 })
 export class AverageRegionChartComponent {
+  baseUrl = `${environment.apiUrl}/api/`;
   isBrowser = false;
   chartOptions: any;
   data: ConsumptionData | null = null;
