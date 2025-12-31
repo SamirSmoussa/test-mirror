@@ -360,6 +360,8 @@ export class DgaServicesComponent implements OnInit {
         // Apply search-based filtering
         const searchMatch = this.isSearchMatch(service);
 
+        console.log('Filtering service:', this.filterdService);
+
         return typeMatch && searchMatch;
       } catch (error) {
         console.error('Error filtering service:', error, service);
