@@ -250,14 +250,15 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
             <!-- Type  -->
-            <app-dropdown-input formControlName="type" [label]="en == 'en' ? 'Type ' : 'النوع'" [options]="types"
+             <!-- UPDATE -->
+            <app-dropdown-input  formControlName="type" [label]="en == 'en' ? 'Type ' : 'النوع'" [options]="types"
               [placeholder]="en == 'en' ? 'Select Type' : 'اختر النوع '" [isRequired]="true" [isDisabled]="isInquiry">
             </app-dropdown-input>
 
             <!-- LeakAmount -->
-            <app-dropdown-input formControlName="leakAmount" [label]="en == 'en' ? 'Type of Leakage ' : 'نوعية التسريب'"
+            <app-dropdown-input formControlName="leakAmount" [label]="en == 'en' ?showHinitOfTankerImage?'Violation Type': 'Type of Leakage ' : showHinitOfTankerImage?'نوع المخالفة': 'نوعية التسريب'"
               [options]="leakAmount" [placeholder]="
-                en == 'en' ? 'Select Type of Leakage' : 'اختر نوعية التسريب '
+                en == 'en' ? showHinitOfTankerImage ?'Violation Type':  'Select Type of Leakage' : showHinitOfTankerImage? 'اختر نوع المخالفة ': 'اختر نوعية التسريب '
               " [isRequired]="true" [isDisabled]="isInquiry">
             </app-dropdown-input>
             @if(isInquiry ? form.get('description')?.value != null : true){
@@ -281,13 +282,50 @@
             }
             <ng-container *ngIf="!isInquiry">
               <!-- Upload File -->
-              <app-file-dropzone [control]="$any(form.get('attachmentFile'))"
-                [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
-                [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
-                  en == 'en'
-                    ? 'If Combine all your files in 1 PDF document.'
-                    : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
-                " [isRequired]="true"></app-file-dropzone>
+           
+ <div>
+<!-- hint start -->
+ @if(showHinitOfTankerImage){
+
+   <div  class="max-w-2xl mx-auto my-4">
+    <div class="bg-[#DFF6E7] border-s-4 border-[#166A45]  p-4 rounded-e-lg shadow-sm">
+      <div class="flex items-center mb-3">
+        <svg class="w-5 h-5 text-text-[#166A45] me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="box-13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <h3 class="text-sm font-bold text-[#166A45]">
+          {{ en === 'en' ? 'Photo Upload Requirements' : 'متطلبات إرفاق الصور' }}
+        </h3>
+      </div>
+  
+      <ul class="space-y-3">
+        @for (hint of uploadHints; track hint.id) {
+          <li class="flex items-start">
+            <svg class="w-4 h-4 text-[#166A45] mt-0.5 me-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="hint.icon"></path>
+            </svg>
+            <span class="text-sm text-gray-700 leading-relaxed">
+              {{ hint.text }}
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+ }
+ <!-- hint eىd -->
+   <app-file-dropzone  [control]="$any(form.get('attachmentFile'))"
+     [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
+     [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
+       en == 'en'
+         ? 'If Combine all your files in 1 PDF document.'
+         : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
+     " [isRequired]="true">
+     
+   
+   </app-file-dropzone>
+ </div>
+           
             </ng-container>
           </div>
           <ng-container *ngIf="!isInquiry">
