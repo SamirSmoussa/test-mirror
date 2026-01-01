@@ -68,7 +68,7 @@ export class CitizensViolationReportsService {
     },
   ];
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   submitReport(report: SubmitReportDTO): Observable<SubmitReportResponse> {
     const formData = this.createFormData(report);
