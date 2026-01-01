@@ -67,7 +67,13 @@ export class AverageRegionChartComponent {
   ) {
     // const url = `https://e-services-swa-api.atit.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(customerClass)}&Years=${encodeURIComponent(String(yearToTry))}`;
 
-    const url = `https://e-services-tst-api.swa.gov.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+    // const url = `https://e-services-tst-api.swa.gov.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+    //   customerClass
+    // )}&Years=${encodeURIComponent(String(yearToTry))}`;
+
+    const url = `${
+      this.baseUrl
+    }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
       customerClass
     )}&Years=${encodeURIComponent(String(yearToTry))}`;
 

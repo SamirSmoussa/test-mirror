@@ -6,7 +6,7 @@ export const environment = {
   serve: true,
   // apiUrl: 'https://e-services-api.swa.gov.sa', // production
   // apiUrl: 'https://e-services-swa-api.atit.sa', // staging
-  apiUrl: 'https://e-services-tst.swa.gov.sa',
+  apiUrl: 'https://e-services-tst-api.swa.gov.sa',
   // apiUrl: 'http://localhost:5000', // local
   // apiUrl: 'https://localhost:5000', // local https
 
