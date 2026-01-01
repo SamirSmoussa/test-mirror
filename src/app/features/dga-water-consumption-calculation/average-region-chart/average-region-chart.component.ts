@@ -1,11 +1,22 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID, HostListener, Input } from '@angular/core';
+import {
+  Component,
+  Inject,
+  PLATFORM_ID,
+  HostListener,
+  Input,
+} from '@angular/core';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { HttpClient } from '@angular/common/http';
 import { CalculationResult } from '../../../_shared/_models/consumption-calculate';
 
-interface RegionDatum { region: string; avg: number }
-interface ConsumptionData { years: Record<string, RegionDatum[]> }
+interface RegionDatum {
+  region: string;
+  avg: number;
+}
+interface ConsumptionData {
+  years: Record<string, RegionDatum[]>;
+}
 
 @Component({
   selector: 'app-average-region-chart',
@@ -24,7 +35,10 @@ export class AverageRegionChartComponent {
   avg = 0;
   @Input() avg_data?: CalculationResult;
 
-  constructor(@Inject(PLATFORM_ID) platformId: object, private http: HttpClient) {
+  constructor(
+    @Inject(PLATFORM_ID) platformId: object,
+    private http: HttpClient
+  ) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
@@ -43,25 +57,47 @@ export class AverageRegionChartComponent {
     this.tryLoadForYear(current, previous, customerClass);
   }
 
-  private tryLoadForYear(yearToTry: number, fallbackYear: number, customerClass: string, triedFallback = false) {
-    const url = `https://e-services-swa-api.atit.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(customerClass)}&Years=${encodeURIComponent(String(yearToTry))}`;
-
+  private tryLoadForYear(
+    yearToTry: number,
+    fallbackYear: number,
+    customerClass: string,
+    triedFallback = false
+  ) {
+    // const url = `https://e-services-swa-api.atit.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(customerClass)}&Years=${encodeURIComponent(String(yearToTry))}`;
+    const url = `https://e-services-tst-api.swa.gov.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+      customerClass
+    )}&Years=${encodeURIComponent(String(yearToTry))}`;
     this.http.get<any>(url).subscribe({
       next: (res) => {
         const items: any[] = Array.isArray(res?.items) ? res.items : [];
         // this.avg = Number(res?.average_AverageConsumptionByMeter ?? 0);
 
-        const hasDataForYear = items.some(it => Number(it.year) === Number(yearToTry) && it?.region && it.averageConsumptionByMeter != null);
+        const hasDataForYear = items.some(
+          (it) =>
+            Number(it.year) === Number(yearToTry) &&
+            it?.region &&
+            it.averageConsumptionByMeter != null
+        );
 
         if (!hasDataForYear && !triedFallback) {
-         // try prev year
-          console.warn(`No data for ${yearToTry}, retrying with ${fallbackYear}`);
-          this.tryLoadForYear(fallbackYear, fallbackYear - 1, customerClass, true);
+          // try prev year
+          console.warn(
+            `No data for ${yearToTry}, retrying with ${fallbackYear}`
+          );
+          this.tryLoadForYear(
+            fallbackYear,
+            fallbackYear - 1,
+            customerClass,
+            true
+          );
           return;
         }
 
         if (!hasDataForYear && triedFallback) {
-          console.warn(`No data found for ${yearToTry} nor for fallback. Response years:`, res?.years);
+          console.warn(
+            `No data found for ${yearToTry} nor for fallback. Response years:`,
+            res?.years
+          );
           this.newChartAvgData = [];
           this.buildOptions();
           return;
@@ -87,31 +123,31 @@ export class AverageRegionChartComponent {
           const avg = s.count ? s.sum / s.count : 0;
           return {
             area: region || 'Unknown',
-            avg: Math.round(avg * 100) / 100
+            avg: Math.round(avg * 100) / 100,
           };
         });
 
         const engToAr: Record<string, string> = {
-          'Riyadh': 'الرياض',
-          'Makkah': 'مكة المكرمة',
+          Riyadh: 'الرياض',
+          Makkah: 'مكة المكرمة',
           'Al Madinah': 'المدينة المنورة',
           'Eastern Province': 'المنطقة الشرقية',
-          'Tabuk': 'تبوك',
-          'Hail': 'حائل',
+          Tabuk: 'تبوك',
+          Hail: 'حائل',
           'Al Jouf': 'الجوف',
           'Al Qassim': 'القصيم',
           'Northern Borders': 'الحدود الشمالية',
-          'Najran': 'نجران',
-          'Asir': 'عسير',
-          'Jazan': 'جازان',
+          Najran: 'نجران',
+          Asir: 'عسير',
+          Jazan: 'جازان',
           'Al Baha': 'الباحة',
-          'Al Bahah': 'الباحة'
+          'Al Bahah': 'الباحة',
         };
 
         this.newChartAvgData = arr.map((r, i) => ({
           id: i + 1,
           area: engToAr[r.area] ?? r.area,
-          avg: r.avg
+          avg: r.avg,
         }));
 
         this.selectedYear = String(yearToTry);
@@ -119,19 +155,24 @@ export class AverageRegionChartComponent {
       },
       error: (err) => {
         console.error('API error', err);
-      }
+      },
     });
   }
 
-  @HostListener('window:resize') onResize() { this.buildOptions(); }
+  @HostListener('window:resize') onResize() {
+    this.buildOptions();
+  }
 
-  onYearChange(year: string) { this.selectedYear = year; this.buildOptions(); }
+  onYearChange(year: string) {
+    this.selectedYear = year;
+    this.buildOptions();
+  }
 
   private barWidth(): number {
     if (!this.isBrowser) return 40;
     const w = window.innerWidth;
     if (w >= 1280) return 64; // large on big screens
-    if (w >= 768) return 40;  // medium
+    if (w >= 768) return 40; // medium
     return 10;
   }
 
@@ -140,23 +181,37 @@ export class AverageRegionChartComponent {
     return window.innerWidth >= 768;
   }
 
-  categories: { value: string, label: string }[] = [
+  categories: { value: string; label: string }[] = [
     { value: 'Commercial', label: 'تجاري' },
     { value: 'Government', label: 'حكومي' },
     { value: 'Residential', label: 'سكني' },
-  ]
+  ];
   selectedCategory = 'CUSTOMER_CLASS_NAME_en';
 
   months: { value: string; label: string }[] = [
-    { value: '01', label: 'يناير' }, { value: '02', label: 'فبراير' }, { value: '03', label: 'مارس' },
-    { value: '04', label: 'أبريل' }, { value: '05', label: 'مايو' }, { value: '06', label: 'يونيو' },
-    { value: '07', label: 'يوليو' }, { value: '08', label: 'أغسطس' }, { value: '09', label: 'سبتمبر' },
-    { value: '10', label: 'أكتوبر' }, { value: '11', label: 'نوفمبر' }, { value: '12', label: 'ديسمبر' },
+    { value: '01', label: 'يناير' },
+    { value: '02', label: 'فبراير' },
+    { value: '03', label: 'مارس' },
+    { value: '04', label: 'أبريل' },
+    { value: '05', label: 'مايو' },
+    { value: '06', label: 'يونيو' },
+    { value: '07', label: 'يوليو' },
+    { value: '08', label: 'أغسطس' },
+    { value: '09', label: 'سبتمبر' },
+    { value: '10', label: 'أكتوبر' },
+    { value: '11', label: 'نوفمبر' },
+    { value: '12', label: 'ديسمبر' },
   ];
   selectedMonth = '01';
 
-  onMonthChange(month: string) { this.selectedMonth = month; this.buildOptions(); }
-  onCategoryChange(category: string) { this.selectedCategory = category; this.buildOptions(); }
+  onMonthChange(month: string) {
+    this.selectedMonth = month;
+    this.buildOptions();
+  }
+  onCategoryChange(category: string) {
+    this.selectedCategory = category;
+    this.buildOptions();
+  }
 
   newChartAvgData: { id: number; area: string; avg: number }[] = [];
 
@@ -167,41 +222,45 @@ export class AverageRegionChartComponent {
 
     if (Array.isArray(this.newChartAvgData) && this.newChartAvgData.length) {
       const enMap: Record<string, string> = {
-        'الرياض': 'Riyadh',
+        الرياض: 'Riyadh',
         'مكة المكرمة': 'Makkah',
         'المدينة المنورة': 'Madinah',
         'المنطقة الشرقية': 'Eastern Province',
-        'تبوك': 'Tabuk',
-        'حائل': "Ha'il",
-        'الجوف': 'Al-Jawf',
-        'القصيم': 'Qassim',
+        تبوك: 'Tabuk',
+        حائل: "Ha'il",
+        الجوف: 'Al-Jawf',
+        القصيم: 'Qassim',
         'الحدود الشمالية': 'Northern Borders',
-        'نجران': 'Najran',
-        'عسير': 'Asir',
-        'جازان': 'Jazan',
-        'الباحة': 'Al Bahah',
+        نجران: 'Najran',
+        عسير: 'Asir',
+        جازان: 'Jazan',
+        الباحة: 'Al Bahah',
       };
-      categories = this.newChartAvgData.map(r => this.en === 'en' ? (enMap[r.area] ?? r.area) : r.area);
-      values = this.newChartAvgData.map(r => r.avg);
+      categories = this.newChartAvgData.map((r) =>
+        this.en === 'en' ? enMap[r.area] ?? r.area : r.area
+      );
+      values = this.newChartAvgData.map((r) => r.avg);
     } else if (this.data) {
       const rows: any[] = (this.data as any).years?.[this.selectedYear] ?? [];
       const enMap2: Record<string, string> = {
-        'الرياض': 'Riyadh',
+        الرياض: 'Riyadh',
         'مكة المكرمة': 'Makkah',
         'المدينة المنورة': 'Madinah',
         'المنطقة الشرقية': 'Eastern Province',
-        'تبوك': 'Tabuk',
-        'حائل': "Ha'il",
-        'الجوف': 'Al-Jawf',
-        'القصيم': 'Qassim',
+        تبوك: 'Tabuk',
+        حائل: "Ha'il",
+        الجوف: 'Al-Jawf',
+        القصيم: 'Qassim',
         'الحدود الشمالية': 'Northern Borders',
-        'نجران': 'Najran',
-        'عسير': 'Asir',
-        'جازان': 'Jazan',
-        'الباحة': 'Al Bahah',
+        نجران: 'Najran',
+        عسير: 'Asir',
+        جازان: 'Jazan',
+        الباحة: 'Al Bahah',
       };
-      categories = rows.map(r => this.en === 'en' ? (enMap2[r.region] ?? r.region) : r.region);
-      values = rows.map(r => r.avg);
+      categories = rows.map((r) =>
+        this.en === 'en' ? enMap2[r.region] ?? r.region : r.region
+      );
+      values = rows.map((r) => r.avg);
     } else {
       this.chartOptions = undefined;
       return;
@@ -233,9 +292,7 @@ export class AverageRegionChartComponent {
       series: [
         {
           name:
-            this.en === 'en'
-              ? 'Average consumption'
-              : 'متوسط حجم الاستهلاك',
+            this.en === 'en' ? 'Average consumption' : 'متوسط حجم الاستهلاك',
           type: 'bar',
           data: values,
           large: true,
@@ -257,11 +314,13 @@ export class AverageRegionChartComponent {
                       lineStyle: { color: '#FF0000' },
                     },
                   ],
-                  label: { formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
-                          distance: 6,
-                          fontSize: 11,
-                           color: '#FF0000',
-                          overflow: 'break' },
+                  label: {
+                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                    distance: 6,
+                    fontSize: 11,
+                    color: '#FF0000',
+                    overflow: 'break',
+                  },
                 }
               : undefined,
         },
