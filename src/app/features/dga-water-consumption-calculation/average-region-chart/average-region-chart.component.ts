@@ -9,6 +9,7 @@ import {
 import { NgxEchartsModule } from 'ngx-echarts';
 import { HttpClient } from '@angular/common/http';
 import { CalculationResult } from '../../../_shared/_models/consumption-calculate';
+import { environment } from '../../../../environments/environment';
 
 interface RegionDatum {
   region: string;
@@ -26,6 +27,7 @@ interface ConsumptionData {
   styleUrls: ['./average-region-chart.component.scss'],
 })
 export class AverageRegionChartComponent {
+  baseUrl = `${environment.apiUrl}/api/`;
   isBrowser = false;
   chartOptions: any;
   data: ConsumptionData | null = null;
@@ -64,9 +66,17 @@ export class AverageRegionChartComponent {
     triedFallback = false
   ) {
     // const url = `https://e-services-swa-api.atit.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(customerClass)}&Years=${encodeURIComponent(String(yearToTry))}`;
-    const url = `https://e-services-tst-api.swa.gov.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+
+    // const url = `https://e-services-tst-api.swa.gov.sa/api/WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+    //   customerClass
+    // )}&Years=${encodeURIComponent(String(yearToTry))}`;
+
+    const url = `${
+      this.baseUrl
+    }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
       customerClass
     )}&Years=${encodeURIComponent(String(yearToTry))}`;
+
     this.http.get<any>(url).subscribe({
       next: (res) => {
         const items: any[] = Array.isArray(res?.items) ? res.items : [];
