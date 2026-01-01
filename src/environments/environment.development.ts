@@ -1,7 +1,5 @@
 // environment.ts
 
-import { app } from '../../server';
-
 export const environment = {
   production: false,
   staging: true,
