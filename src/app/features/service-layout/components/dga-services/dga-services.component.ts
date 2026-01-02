@@ -180,11 +180,11 @@ export class DgaServicesComponent implements OnInit {
         {
           id: '101',
           serviceTitle: 'Inquiry about a non-network water license',
-          serviceTitleAr: 'استعلام عن رخصة مياه لا شبكية',
+          serviceTitleAr: 'الاستعلام عن رخص المياه اللاشبكية (صهريج)',
           serviceDescription:
-            '',
+            "This service allows individuals and establishments to easily inquire and verify non-network water licenses (tankers) by searching with the vehicle's serial number or request/license number, displaying the license status.",
           serviceDescriptionAr:
-            'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
+            'تتيح هذه الخدمة للأفراد والمنشآت الاستعلام والتحقق من رخص المياه اللاشبكية (صهريج) بسهولة، عبر البحث الرقم التسلسلي للمركبة أو رقم الطلب/الرخصة، مع عرض حالة الترخيص.',
           beneficiariesAr: ['الأفراد', 'التراخيص'],
           beneficiaries: ['Individual', 'Licenses'],
           icon: '../../assets/images/dga-icons/droplet.svg',

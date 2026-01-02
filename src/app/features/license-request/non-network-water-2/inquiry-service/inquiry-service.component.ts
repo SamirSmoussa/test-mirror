@@ -50,8 +50,8 @@ export class InquiryServiceComponent {
   };
 
   headerContent: ILocalizedItem = {
-    en: 'Inquiry about a non-network water license',
-    ar: 'استعلام عن رخصة مياه لا شبكية',
+    en: 'This service allows individuals and establishments to easily inquire and verify non-network water (tanker) licenses by searching for the vehicle serial number or request/license number, displaying the license status.',
+    ar: 'تتيح هذه الخدمة للأفراد والمنشآت الاستعلام والتحقق من رخص المياه اللاشبكية (صهريج) بسهولة، عبر البحث الرقم التسلسلي للمركبة أو رقم الطلب/الرخصة، مع عرض حالة الترخيص.',
   };
 
   //  ============== Form =================
@@ -132,7 +132,7 @@ export class InquiryServiceComponent {
 
     this.http
       .post<any>(
-        this.baseUrl + '/NonNetworkWaterLicenseAutomation/search',
+        this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/search',
         body
       )
       .subscribe({
