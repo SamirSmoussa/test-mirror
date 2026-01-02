@@ -175,6 +175,23 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      // استعلام عن رخصة مياه لا شبكية
+      this.filterdService.push(
+        {
+          id: '101',
+          serviceTitle: 'Inquiry about a non-network water license',
+          serviceTitleAr: 'استعلام عن رخصة مياه لا شبكية',
+          serviceDescription:
+            '',
+          serviceDescriptionAr:
+            'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
+          beneficiariesAr: ['الأفراد', 'التراخيص'],
+          beneficiaries: ['Individual', 'Licenses'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'inquery-service/non-networked-water-license',
+        }
+        //   // hide coop
+      );
       // حاسية استهلاك المياه
       this.filterdService.push(
         {

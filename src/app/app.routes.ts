@@ -840,6 +840,14 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'services/inquery-service/non-networked-water-license',
+
+    loadComponent: () =>
+      import(
+        './features/license-request/non-network-water-2/inquiry-service/inquiry-service.component'
+      ).then((m) => m.InquiryServiceComponent),
+  },
+  {
     path: 'request-service/request-non-networked-water-license',
 
     loadComponent: () =>
