@@ -45,8 +45,8 @@ export class InquiryServiceComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Inquiry about a non-network water license',
-    ar: 'استعلام عن رخصة مياه لا شبكية',
+    en: 'Inquiry about Non-Network Water License (Tanker)',
+    ar: 'الاستعلام عن رخص المياه اللاشبكية (صهريج)',
   };
 
   headerContent: ILocalizedItem = {
