@@ -958,6 +958,14 @@
 
     <!-- =========== table ======== -->
     <div *ngIf="selectedView === 'table'">
+      <app-dga-button
+        type="button"
+        [color]="
+          'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] text-white'
+        "
+        [title]="en == 'en' ? 'Back' : 'رجوع'"
+        (click)="backToForm()"
+      ></app-dga-button>
       <app-licenses-table></app-licenses-table>
     </div>
   </section>
