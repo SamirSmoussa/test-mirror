@@ -1,0 +1,178 @@
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [headerContent]="headerContent"
+  [language]="en"
+  [isBodyOverlapped]="true"
+>
+  <form [formGroup]="form" class="w-3/5 m-auto flex flex-col items-center">
+    <div class="grid grid-cols-2 gap-3 my-4">
+      <app-dropdown-input
+        formControlName="type"
+        [label]="en == 'en' ? 'Search Type' : 'نوع البحث'"
+        [options]="en == 'ar' ? searchTypes : searchTypesEn"
+        [placeholder]="en == 'en' ? 'Search Type' : 'اختر نوع البحث'"
+        [isRequired]="true"
+      >
+      </app-dropdown-input>
+
+      <app-text-input-modern-temp
+        [formControl]="$any(form.get('value'))"
+        [label]="en == 'en' ? 'Value' : 'الرقم'"
+        [isRequired]="true"
+      >
+      </app-text-input-modern-temp>
+    </div>
+
+    <div class="flex justify-center">
+      <app-dga-button
+        type="button"
+        [title]="en == 'en' ? 'Inquiry' : 'استعلام'"
+        [disabled]="form.invalid"
+        (click)="submit()"
+        [color]="
+          'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+        "
+      >
+      </app-dga-button>
+    </div>
+  </form>
+</app-dga-page-container>
+
+<!-- Overlay -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  (click)="closeModal()"
+>
+  <div
+    class="bg-white p-7 flex justify-center items-center rounded-xl relative"
+    (click)="$event.stopPropagation()"
+  >
+    <div>
+      <h2 class="text-xl mb-3">
+        {{ en == "en" ? "Search Result" : "نتيجة البحث" }}
+      </h2>
+
+      <div *ngIf="noData" class="text-center p-6">
+        <p class="text-red-600 text-lg font-semibold">
+          {{ errorMessage }}
+        </p>
+      </div>
+
+      <div class="my-4 flex justify-end">
+        <p
+          *ngIf="active"
+          class="bg-green-200 text-green-800 px-3 py-1 rounded-2xl"
+        >
+          {{ en == "en" ? "active" : "نشط" }}
+        </p>
+        <p
+          *ngIf="inactive"
+          class="bg-red-200 text-red-800 px-3 py-1 rounded-2xl"
+        >
+          {{ en == "en" ? "inactive" : "غير نشط" }}
+        </p>
+        <p
+          *ngIf="pending"
+          class="bg-gray-200 text-gray-800 px-3 py-1 rounded-2xl"
+        >
+          {{ en == "en" ? "pinding" : "معلق" }}
+        </p>
+      </div>
+
+      <div
+        *ngIf="!noData && (active || inactive)"
+        class="grid grid-cols-2 gap-4 p-2"
+      >
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Type:" : "نوع الترخيص:" }}
+            </p>
+            <p class="text-lg font-bold">{{ licenseType }}</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Type:" : "بيانات المقطورة/الصهريج:" }}
+            </p>
+            <p class="text-lg font-bold">{{ tankData }}</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Type:" : "تاريخ إصدار الرخصة:" }}
+            </p>
+            <p class="text-lg font-bold">{{ startDate }}</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Type:" : "تاريخ إنتهاء الرخصة:" }}
+            </p>
+            <p class="text-lg font-bold">{{ endDate }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!noData && pending">
+        <div class="w-4/5 mx-auto">
+          <div class="bg-[#067647] p-5 text-white rounded-lg mb-4 text-center">
+            <p>
+              {{ en === "en" ? "Request Number" : "رقم الطلب" }}
+            </p>
+            <p class="font-bold text-2xl my-2">
+              <!-- {{ requestNumber }} -->
+              jd974392874
+            </p>
+          </div>
+          <p class="text-md text-gray-600 my-4">
+            {{
+              en === "en"
+                ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
+                : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+    <button
+      class="absolute text-lg top-4 left-4 text-red-600"
+      (click)="closeModal()"
+    >
+      ✕
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showLoadingLogo">
+  <app-dga-loader></app-dga-loader>
+</div>

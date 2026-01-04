@@ -379,7 +379,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       // ================ vehicle ======
       vehicleSerialNumber: [
         null,
-        [Validators.required, Validators.pattern('^[0-9]{9}$')],
+        [Validators.required],
+        // [Validators.required, Validators.pattern('^[0-9]{9}$')],
       ],
 
       VehicleEntityID: [{ value: '', disabled: true }],

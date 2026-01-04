@@ -175,6 +175,23 @@ export class DgaServicesComponent implements OnInit {
         }
       });
       // add new service
+      // استعلام عن رخصة مياه لا شبكية
+      // this.filterdService.push(
+      //   {
+      //     id: '101',
+      //     serviceTitle: 'Inquiry about a non-network water license',
+      //     serviceTitleAr: 'الاستعلام عن رخص المياه اللاشبكية (صهريج)',
+      //     serviceDescription:
+      //       "This service allows individuals and establishments to easily inquire and verify non-network water licenses (tankers) by searching with the vehicle's serial number or request/license number, displaying the license status.",
+      //     serviceDescriptionAr:
+      //       'تتيح هذه الخدمة للأفراد والمنشآت الاستعلام والتحقق من رخص المياه اللاشبكية (صهريج) بسهولة، عبر البحث الرقم التسلسلي للمركبة أو رقم الطلب/الرخصة، مع عرض حالة الترخيص.',
+      //     beneficiariesAr: ['الأفراد', 'التراخيص'],
+      //     beneficiaries: ['Individual', 'Licenses'],
+      //     icon: '../../assets/images/dga-icons/droplet.svg',
+      //     slug: 'inquery-service/non-networked-water-license',
+      //   }
+      //   //   // hide coop
+      // );
       // حاسية استهلاك المياه
       this.filterdService.push(
         {

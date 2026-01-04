@@ -96,6 +96,8 @@ export class CitizensViolationReportsComponent implements OnInit {
   presentOfRelevantParty?: boolean = false;
   dataAccuracyChecked: boolean = false;
 
+  showHinitOfTankerImage: boolean = false;
+
   showLogo = false;
 
   headerContent: ILocalizedItem = {
@@ -190,8 +192,49 @@ export class CitizensViolationReportsComponent implements OnInit {
   ngOnInit(): void {
     this.checkInquiry();
     this.loadIncidentTypes();
+
     this.statuses = this.citizensViolationReportsService.status;
     this.leakAmount = this.citizensViolationReportsService.leakAmount;
+
+    // this.form.get('type')?.valueChanges.subscribe((selectedValue) => {
+    //   // if the selected value is 6 الصهاريج   then add some values to the exisiting list to the leakAmount
+    //   console.log('The user selected:', selectedValue);
+    // });
+    this.form.get('type')?.valueChanges.subscribe((selectedValue) => {
+      // if the selected value is 6 الصهاريج   then add some values to the exisiting list to the leakAmount
+      if (selectedValue == 6) {
+        this.showHinitOfTankerImage = true;
+        this.leakAmount = [
+          // ...this.citizensViolationReportsService.leakAmount,
+          {
+            value: '2',
+            label:
+              this.en === 'en'
+                ? 'Water tanker not committed to the approved identity'
+                : 'ناقلة غير ملتزمة بالهوية المعتمدة',
+          },
+          {
+            value: '3',
+            label: this.en === 'en' ? 'Dirty water tanker' : 'ناقلة مياه متسخة',
+          },
+          {
+            value: '4',
+            label:
+              this.en === 'en'
+                ? 'Incomplete information'
+                : 'معلومات غير مكتملة',
+          },
+          {
+            value: '5',
+            label:
+              this.en === 'en' ? 'Leakage from the tanker' : 'تسريب من الناقلة',
+          },
+        ];
+      } else {
+        this.showHinitOfTankerImage = false;
+        this.leakAmount = this.citizensViolationReportsService.leakAmount;
+      }
+    });
   }
   popupTemplate = (entry: any) => {
     return `
@@ -348,9 +391,7 @@ export class CitizensViolationReportsComponent implements OnInit {
             this.ratingShown = true;
             setTimeout(() => {
               this.sweetAlertService.successWithRating(
-                this.en == 'en'
-                  ? 'Rate the Service'
-                  : 'قيّم الخدمة',
+                this.en == 'en' ? 'Rate the Service' : 'قيّم الخدمة',
                 this.en == 'en'
                   ? 'We appreciate your feedback on this service.'
                   : 'نقدّر تقييمك لهذه الخدمة.'
@@ -578,11 +619,14 @@ export class CitizensViolationReportsComponent implements OnInit {
   }
 
   setMetaTags() {
-    const title = this.en === 'en'
-      ? 'SWA | ' + this.pageName.en
-      : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
+    const title =
+      this.en === 'en'
+        ? 'SWA | ' + this.pageName.en
+        : 'الهيئة السعودية للمياه | ' + this.pageName.ar;
     const description =
-      this.en == 'en' ? this.pageName.en + ' | ' + this.headerContent.en : this.pageName.ar + ' | ' + this.headerContent.ar;
+      this.en == 'en'
+        ? this.pageName.en + ' | ' + this.headerContent.en
+        : this.pageName.ar + ' | ' + this.headerContent.ar;
     const defaultImage =
       this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
@@ -637,5 +681,26 @@ export class CitizensViolationReportsComponent implements OnInit {
       name: 'twitter:image',
       content: defaultImage,
     });
+  }
+  // Define this in your component class
+  get uploadHints() {
+    return [
+      {
+        id: 1,
+        icon: 'M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z',
+        text:
+          this.en === 'en'
+            ? 'Ensure the photo clearly shows the tanker data and license plate.'
+            : 'تأكد من إرفاق صورة توضح بيانات ولوحة الناقلة بشكل واضح.',
+      },
+      {
+        id: 2,
+        icon: 'M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z',
+        text:
+          this.en === 'en'
+            ? 'Ensure a clear photo of the violation type is attached.'
+            : 'تأكد من إرفاق صورة واضحة لنوع المخالفة.',
+      },
+    ];
   }
 }
