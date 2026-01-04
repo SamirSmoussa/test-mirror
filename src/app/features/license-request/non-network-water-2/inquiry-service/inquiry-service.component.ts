@@ -1,0 +1,193 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import { IPreviousRoutes } from '../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface';
+import { ILocalizedItem } from '../../../../_shared/_models/ILocalizedItem.interface';
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
+import { TextInputModernTempComponent } from '../../../../_shared/_forms/text-input-modern-temp/text-input-modern-temp.component';
+import { DgaButtonComponent } from '../../../../_shared/dga-components/dga-button/dga-button.component';
+import { DgaLoaderComponent } from '../../../../_shared/dga-components/dga-loader/dga-loader.component';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../environments/environment';
+
+@Component({
+  selector: 'app-inquiry-service',
+  standalone: true,
+  imports: [
+    DgaPageContainerComponent,
+    CommonModule,
+    ReactiveFormsModule,
+    DropdownInputComponent,
+    TextInputModernTempComponent,
+    DgaButtonComponent,
+    DgaLoaderComponent,
+  ],
+  templateUrl: './inquiry-service.component.html',
+})
+export class InquiryServiceComponent {
+  baseUrl = environment.apiUrl;
+  showLoadingLogo = false;
+  showModal = false;
+  en = $localize`:@@en:en`;
+
+  previousRoutes: IPreviousRoutes[] = [
+    { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
+    {
+      title: { en: 'Services', ar: 'الخدمات الإلكترونية' },
+      link: { path: '/services' },
+    },
+  ];
+
+  pageName: ILocalizedItem = {
+    en: 'Inquiry about Non-Network Water License (Tanker)',
+    ar: 'الاستعلام عن رخص المياه اللاشبكية (صهريج)',
+  };
+
+  headerContent: ILocalizedItem = {
+    en: 'This service allows individuals and establishments to easily inquire and verify non-network water (tanker) licenses by searching for the vehicle serial number or request/license number, displaying the license status.',
+    ar: 'تتيح هذه الخدمة للأفراد والمنشآت الاستعلام والتحقق من رخص المياه اللاشبكية (صهريج) بسهولة، عبر البحث الرقم التسلسلي للمركبة أو رقم الطلب/الرخصة، مع عرض حالة الترخيص.',
+  };
+
+  //  ============== Form =================
+  form!: FormGroup;
+
+  searchTypes: { value: number; label: string }[] = [
+    { value: 1, label: 'رقم الرخصة' },
+    { value: 2, label: 'رقم الطلب' },
+    { value: 3, label: 'الرقم التسلسلي' },
+  ];
+
+  searchTypesEn: { value: number; label: string }[] = [
+    { value: 1, label: 'Licence Number' },
+    { value: 2, label: 'Request Number' },
+    { value: 3, label: 'Sequanse Number' },
+  ];
+
+  patterns: any = {
+    1: /^[a-zA-Z0-9]{6,}$/,
+    2: /^[a-zA-Z0-9]{6,}$/,
+    3: /^[a-zA-Z0-9]{6,}$/,
+  };
+  // patterns: any = {
+  //   1: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  //   2: /^01[0-2,5]\d{8}$/,
+  //   3: /^[a-zA-Z0-9_]{3,20}$/,
+  // };
+
+  constructor(private fb: FormBuilder, private http: HttpClient) {
+    this.form = this.fb.group({
+      type: [null, Validators.required],
+      value: [{ value: '', disabled: true }],
+    });
+
+    this.form.get('type')?.valueChanges.subscribe((type) => {
+      const valueControl = this.form.get('value');
+
+      valueControl?.reset();
+      valueControl?.enable();
+      valueControl?.setValidators([
+        Validators.required,
+        Validators.pattern(this.patterns[type]),
+      ]);
+      valueControl?.updateValueAndValidity();
+    });
+  }
+
+  // --------- license status --------
+  active = false;
+  inactive = false;
+  pending = false;
+
+  noData = false;
+  errorMessage = '';
+
+  licenseType: string = '';
+  tankData: string = '';
+  startDate: string = '';
+  endDate: string = '';
+
+  resetStatus() {
+    this.active = false;
+    this.inactive = false;
+    this.pending = false;
+    this.noData = false;
+  }
+
+  submit() {
+    if (this.form.invalid) return;
+
+    this.resetStatus();
+    this.showLoadingLogo = true;
+
+    const body = {
+      searchField: this.form.value.type,
+      searchValue: this.form.value.value,
+    };
+
+    this.http
+      .post<any>(
+        this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/search',
+        body
+      )
+      .subscribe({
+        next: (res) => {
+          this.showLoadingLogo = false;
+          this.showModal = true;
+
+          // لا توجد بيانات
+          if (!res || res.status == null) {
+            this.noData = true;
+            this.errorMessage =
+              this.en === 'en'
+                ? 'No data found or invalid number'
+                : 'لا توجد بيانات أو الرقم المدخل غير صحيح';
+            return;
+          }
+
+          // بيانات عامة
+          this.licenseType = res.requesterType;
+          this.tankData = res.tankerSequenceNumber;
+          this.startDate = res.createdDate;
+          this.endDate = res.endDate;
+
+          // الحالة حسب status
+          switch (res.status) {
+            case 1:
+              this.pending = true;
+              break;
+            case 2:
+              this.inactive = true;
+              break;
+            case 3:
+              this.active = true;
+              break;
+            default:
+              this.noData = true;
+              this.errorMessage =
+                this.en === 'en'
+                  ? 'Unknown license status'
+                  : 'حالة الترخيص غير معروفة';
+          }
+        },
+        error: () => {
+          this.showLoadingLogo = false;
+          this.showModal = true;
+          this.noData = true;
+          this.errorMessage =
+            this.en === 'en'
+              ? 'Invalid number or no data found'
+              : 'الرقم المدخل غير صحيح أو لا توجد بيانات';
+        },
+      });
+  }
+
+  closeModal() {
+    this.showModal = false;
+  }
+}
