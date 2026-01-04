@@ -70,15 +70,31 @@ export class InquiryServiceComponent {
   ];
 
   patterns: any = {
-    1: /^[a-zA-Z0-9]{6,}$/,
-    2: /^[a-zA-Z0-9]{6,}$/,
-    3: /^[a-zA-Z0-9]{6,}$/,
+    1: /^[a-zA-Z0-9-]{6,}$/,
+    2: /^[a-zA-Z0-9-]{6,}$/,
+    3: /^[a-zA-Z0-9-]{6,}$/,
   };
+
   // patterns: any = {
   //   1: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   //   2: /^01[0-2,5]\d{8}$/,
   //   3: /^[a-zA-Z0-9_]{3,20}$/,
   // };
+
+  valuePlaceholder: string = '';
+
+  placeholders: any = {
+    en: {
+      1: 'Enter licence number',
+      2: 'Enter request number',
+      3: 'Enter sequence number',
+    },
+    ar: {
+      1: 'ادخل رقم الرخصة',
+      2: 'ادخل رقم الطلب',
+      3: 'ادخل الرقم التسلسلي',
+    },
+  };
 
   constructor(private fb: FormBuilder, private http: HttpClient) {
     this.form = this.fb.group({
@@ -96,6 +112,11 @@ export class InquiryServiceComponent {
         Validators.pattern(this.patterns[type]),
       ]);
       valueControl?.updateValueAndValidity();
+
+      this.valuePlaceholder =
+        this.en === 'en'
+          ? this.placeholders.en[type]
+          : this.placeholders.ar[type];
     });
   }
 
@@ -107,10 +128,17 @@ export class InquiryServiceComponent {
   noData = false;
   errorMessage = '';
 
-  licenseType: string = '';
+  licenseActivityId: string = '';
+  requestNumber: string = '';
   tankData: string = '';
-  startDate: string = '';
-  endDate: string = '';
+  TransportPlateNumber: string = '';
+
+  licenseTextMap: any = {
+    1: 'مياه صالحة للشرب',
+    2: 'مياه غير صالحة للشرب',
+    3: 'مياه معالجة',
+    4: 'تجميع مياه الصرف',
+  };
 
   resetStatus() {
     this.active = false;
@@ -151,10 +179,10 @@ export class InquiryServiceComponent {
           }
 
           // بيانات عامة
-          this.licenseType = res.requesterType;
+          this.licenseActivityId = res.licenseActivityId;
           this.tankData = res.tankerSequenceNumber;
-          this.startDate = res.createdDate;
-          this.endDate = res.endDate;
+          this.requestNumber = res.requestNumber;
+          this.TransportPlateNumber = res.TransportPlateNumber;
 
           // الحالة حسب status
           switch (res.status) {
