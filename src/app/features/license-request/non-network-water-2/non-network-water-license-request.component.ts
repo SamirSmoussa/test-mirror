@@ -122,6 +122,12 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
   showTable() {
     this.selectedView = 'table';
   }
+
+  backToForm()
+  {
+    this.mainFormFlag = true;
+    this.selectedView = null;
+  }
   // ===================================================================================
 
   language: string = $localize`:@@en:en`;
