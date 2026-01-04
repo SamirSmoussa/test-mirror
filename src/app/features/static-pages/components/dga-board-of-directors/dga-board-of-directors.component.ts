@@ -114,8 +114,14 @@ export class DgaBoardOfDirectorsComponent implements OnInit {
       },
       image: '/assets/images/board-directors-v2/Abulaziz.png',
       biography: {
-        en: 'Deputy Minister for Water',
-        ar: 'وكيل الوزارة للمياه، وزارة البيئة والمياه والزراعة',
+        en: `Dr. Abdulaziz Al-Shaibani serves as the Deputy Minister for Water at the Ministry of Environment, Water and Agriculture. He holds a Bachelor’s degree with honors in Geophysics from King Fahd University of Petroleum and Minerals, a Master’s degree, and a PhD in Geology from Texas A&M University in the United States.
+
+He previously worked in academia at King Fahd University of Petroleum and Minerals as a faculty member and Head of the Department of Earth Sciences, and contributed to a number of applied research projects in water management and Earth sciences in partnership with national and international institutions.
+
+Since his appointment in 2019, Dr. Al-Shaibani has led major initiatives in developing the water sector in alignment with Saudi Vision 2030, including the implementation of the National Water Strategy, sector restructuring, and strengthening governance and sustainability in water resources management. He also represents Saudi Arabia in regional and international water-related forums and organizations.`,
+        ar: `يحمل درجة البكالوريوس بمرتبة الشرف في الجيوفيزياء من جامعة الملك فهد للبترول والمعادن، ودرجة الماجستير في الجيوفيزياء، والدكتوراه في الجيولوجيا من جامعة Texas A&M في الولايات المتحدة الأمريكية. وقد سبق له العمل الأكاديمي في جامعة الملك فهد للبترول والمعان، حيث شغل عضوية هيئة التدريس وتولى رئاسة قسم علوم الأرض، كما عمل في شركة أرامكو السعودية، وأشرف على عدد من الأبحاث والمشاريع العلمية التطبيقية المرتبطة بإدارة المياه وعلوم الأرض لصالح جهات حكومية وخاصة وأكاديمية.
+ويشغل حاليًا منصب وكيل الوزارة للمياه في وزارة البيئة والمياه والزراعة منذ عام 2019م. وقد تزامن تعيينه مع مرحلة مفصلية في مسار تحول قطاع المياه ضمن مستهدفات رؤية المملكة العربية السعودية 2030، والتي تم خلالها إطلاق الاستراتيجية الوطنية للمياه وإعادة هيكلة القطاع وإقرار نظام المياه.
+منذ توليه المنصب، يقود الدكتور الشيباني متابعة تنفيذ الاستراتيجية الوطنية للمياه، والتي تمثل الإطار الشامل لإدارة قطاع المياه في المملكة، وأسهم في إطلاق المركز الدولي للأبحاث في المياه، والمنظمة العالمية للمياه، ويشرف حالياً على الاستعدادات الخاصة باستضافة المملكة للمنتدى العالمي الحادي عشر للمياه في الرياض.`,
       },
     },
     {
