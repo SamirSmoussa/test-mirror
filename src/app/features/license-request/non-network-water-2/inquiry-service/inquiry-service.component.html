@@ -20,6 +20,10 @@
         [formControl]="$any(form.get('value'))"
         [label]="en == 'en' ? 'Value' : 'الرقم'"
         [isRequired]="true"
+        [placeholder]="
+          valuePlaceholder ||
+          (en == 'en' ? 'Select search type first' : 'اختر نوع البحث أولاً')
+        "
       >
       </app-text-input-modern-temp>
     </div>
@@ -60,27 +64,6 @@
         </p>
       </div>
 
-      <div class="my-4 flex justify-end">
-        <p
-          *ngIf="active"
-          class="bg-green-200 text-green-800 px-3 py-1 rounded-2xl"
-        >
-          {{ en == "en" ? "active" : "نشط" }}
-        </p>
-        <p
-          *ngIf="inactive"
-          class="bg-red-200 text-red-800 px-3 py-1 rounded-2xl"
-        >
-          {{ en == "en" ? "inactive" : "غير نشط" }}
-        </p>
-        <p
-          *ngIf="pending"
-          class="bg-gray-200 text-gray-800 px-3 py-1 rounded-2xl"
-        >
-          {{ en == "en" ? "pinding" : "معلق" }}
-        </p>
-      </div>
-
       <div
         *ngIf="!noData && (active || inactive)"
         class="grid grid-cols-2 gap-4 p-2"
@@ -94,9 +77,28 @@
             }"
           >
             <p class="text-md text-gray-600 mb-2">
-              {{ en == "en" ? "License Type:" : "نوع الترخيص:" }}
+              {{ en == "en" ? "License Type:" : "حالة الرخصة:" }}
             </p>
-            <p class="text-lg font-bold">{{ licenseType }}</p>
+            <div class="flex justify-start items-center">
+              <p
+                *ngIf="active"
+                class="bg-green-200 text-green-800 px-3 py-1 rounded-2xl"
+              >
+                {{ en == "en" ? "active" : "نشط" }}
+              </p>
+              <p
+                *ngIf="inactive"
+                class="bg-red-200 text-red-800 px-3 py-1 rounded-2xl"
+              >
+                {{ en == "en" ? "inactive" : "غير نشط" }}
+              </p>
+              <p
+                *ngIf="pending"
+                class="bg-gray-200 text-gray-800 px-3 py-1 rounded-2xl"
+              >
+                {{ en == "en" ? "pinding" : "معلق" }}
+              </p>
+            </div>
           </div>
         </div>
         <div class="border border-gray-200 rounded-lg p-2">
@@ -108,37 +110,43 @@
             }"
           >
             <p class="text-md text-gray-600 mb-2">
-              {{ en == "en" ? "License Type:" : "بيانات المقطورة/الصهريج:" }}
+              {{ en == "en" ? "License Type:" : "نوع الرخصه:" }}
+            </p>
+            <p class="text-lg font-bold">
+              {{ licenseTextMap[licenseActivityId] }}
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "Plate Number:" : "رقم اللوحه للمركبة:" }}
+            </p>
+            <p class="text-lg font-bold">{{ TransportPlateNumber }}</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{
+                en == "en"
+                  ? "Vehicle Serial Number:"
+                  : "الرقم التسلسلي للمركبة:"
+              }}
             </p>
             <p class="text-lg font-bold">{{ tankData }}</p>
-          </div>
-        </div>
-        <div class="border border-gray-200 rounded-lg p-2">
-          <div
-            class="px-3 py-1 border-r-4"
-            [ngClass]="{
-              'border-green-700': active,
-              'border-gray-300': inactive
-            }"
-          >
-            <p class="text-md text-gray-600 mb-2">
-              {{ en == "en" ? "License Type:" : "تاريخ إصدار الرخصة:" }}
-            </p>
-            <p class="text-lg font-bold">{{ startDate }}</p>
-          </div>
-        </div>
-        <div class="border border-gray-200 rounded-lg p-2">
-          <div
-            class="px-3 py-1 border-r-4"
-            [ngClass]="{
-              'border-green-700': active,
-              'border-gray-300': inactive
-            }"
-          >
-            <p class="text-md text-gray-600 mb-2">
-              {{ en == "en" ? "License Type:" : "تاريخ إنتهاء الرخصة:" }}
-            </p>
-            <p class="text-lg font-bold">{{ endDate }}</p>
           </div>
         </div>
       </div>
@@ -150,17 +158,66 @@
               {{ en === "en" ? "Request Number" : "رقم الطلب" }}
             </p>
             <p class="font-bold text-2xl my-2">
-              <!-- {{ requestNumber }} -->
-              jd974392874
+              {{ requestNumber }}
             </p>
           </div>
-          <p class="text-md text-gray-600 my-4">
+          <!-- <p class="text-md text-gray-600 my-4">
             {{
               en === "en"
                 ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
                 : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
             }}
-          </p>
+          </p> -->
+        </div>
+        <div class="grid grid-cols-2 gap-4 p-2">
+          <div class="border border-gray-200 rounded-lg p-2">
+            <div
+              class="px-3 py-1 border-r-4"
+              [ngClass]="{
+                'border-green-700': active,
+                'border-gray-300': inactive
+              }"
+            >
+              <p class="text-md text-gray-600 mb-2">
+                {{ en == "en" ? "License Type:" : "نوع الرخصه:" }}
+              </p>
+              <p class="text-lg font-bold">
+                {{ licenseTextMap[licenseActivityId] }}
+              </p>
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-lg p-2">
+            <div
+              class="px-3 py-1 border-r-4"
+              [ngClass]="{
+                'border-green-700': active,
+                'border-gray-300': inactive
+              }"
+            >
+              <p class="text-md text-gray-600 mb-2">
+                {{ en == "en" ? "Plate Number:" : "رقم اللوحه للمركبة:" }}
+              </p>
+              <p class="text-lg font-bold">{{ TransportPlateNumber }}</p>
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-lg p-2">
+            <div
+              class="px-3 py-1 border-r-4"
+              [ngClass]="{
+                'border-green-700': active,
+                'border-gray-300': inactive
+              }"
+            >
+              <p class="text-md text-gray-600 mb-2">
+                {{
+                  en == "en"
+                    ? "Vehicle Serial Number:"
+                    : "الرقم التسلسلي للمركبة:"
+                }}
+              </p>
+              <p class="text-lg font-bold">{{ tankData }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
