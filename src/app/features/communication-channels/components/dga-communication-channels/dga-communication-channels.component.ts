@@ -30,8 +30,8 @@ export class DgaCommunicationChannelsComponent implements OnInit {
 
   // start Meta Data
   description: ILocalizedItem = {
-    en: 'This page provides an overview of the communication channels used by the Saudi Water Authority. These channels ensure clear and effective communication with stakeholders.',
-    ar: 'تستعرض هذه الصفحة قنوات الاتصال المستخدمة من قبل هيئة المياه السعودية. تضمن هذه القنوات التواصل الواضح والفعال مع الأطراف المعنيه.',
+    en: 'This page aims to receive general inquiries related to the Saudi Water Authority, as well as development suggestions and any feedback or technical difficulties that visitors may encounter while browsing the website.',
+    ar: 'تهدف هذه الصفحة إلى استقبال الاستفسارات العامة المتعلقة بالهيئة السعودية للمياه، بالإضافة إلى المقترحات التطويرية،وأي ملاحظات أو صعوبات تقنية تواجه الزائر أثناء تصفح الموقع الالكتروني',
   };
   keywords: ILocalizedItem = {
     en: 'communication channels, transparency, accessibility, stakeholders, water authority',
@@ -144,9 +144,8 @@ export class DgaCommunicationChannelsComponent implements OnInit {
 
   submit() {
     if (this.form.valid) {
-      const subject = `${this.form.get('subject')?.value} (${
-        this.form.get('category')?.value
-      })`;
+      const subject = `${this.form.get('subject')?.value} (${this.form.get('category')?.value
+        })`;
 
       const message = [
         this.form.get('firstName')?.value,
