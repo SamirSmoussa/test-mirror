@@ -52,8 +52,8 @@ export class ContactFormComponent {
 
   // start Meta Data
   description: ILocalizedItem = {
-    en: 'This page presents the official communication channels approved by the Saudi Water Authority, ensuring clear and effective interaction with stakeholders.',
-    ar: 'تستعرض هذه الصفحة قنوات الاتصال المعتمدة من قبل الهيئة السعودية للمياه؛ لتضمن​ تضمن تواصلًا واضحًا، وفعّالًا مع الأطراف المعنية.​',
+    en: 'This page aims to receive general inquiries related to the Saudi Water Authority, as well as development suggestions and any comments or technical difficulties that visitors may encounter while browsing the website.',
+    ar: 'تهدف هذه الصفحة إلى استقبال الاستفسارات العامة المتعلقة بالهيئة السعودية للمياه، بالإضافة إلى المقترحات التطويرية، وأي ملاحظات أو صعوبات تقنية تواجه الزائر أثناء تصفح الموقع الالكتروني​',
   };
 
   keywords: ILocalizedItem = {
@@ -235,8 +235,8 @@ export class ContactFormComponent {
                     ? 'Message Sent Successfully!'
                     : 'تم إرسال رسالتك بنجاح!',
                   this.en == 'en'
-                    ? 'Thank you for contacting us. We will respond to you shortly.'
-                    : 'شكراً لك على التواصل معنا. سنرد عليك في أقرب وقت.'
+                    ? 'Thank you for contacting the Saudi Water Authority. Your request has been received, and we appreciate your interest.'
+                    : 'شكراً لتواصلك مع الهيئة السعودية للمياه. تم استلام طلبك ونقدر اهتمامك.'
                 );
 
                 // Optionally reset form after successful submission
