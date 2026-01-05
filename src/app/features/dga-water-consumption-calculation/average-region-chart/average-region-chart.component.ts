@@ -71,11 +71,10 @@ export class AverageRegionChartComponent {
     //   customerClass
     // )}&Years=${encodeURIComponent(String(yearToTry))}`;
 
-    const url = `${
-      this.baseUrl
-    }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
-      customerClass
-    )}&Years=${encodeURIComponent(String(yearToTry))}`;
+    const url = `${this.baseUrl
+      }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+        customerClass
+      )}&Years=${encodeURIComponent(String(yearToTry))}`;
 
     this.http.get<any>(url).subscribe({
       next: (res) => {
@@ -286,9 +285,8 @@ export class AverageRegionChartComponent {
           const p = params[0];
           return `
                   ${p.axisValue}<br/>
-                  ${p.marker} ${p.seriesName}: <b>${p.value} ${
-            this.en === 'en' ? 'm³' : 'م³'
-          }</b>
+                  ${p.marker} ${p.seriesName}: <b>${p.value} ${this.en === 'en' ? 'm³' : 'م³'
+            }</b>
                 `;
         },
       },
@@ -312,26 +310,26 @@ export class AverageRegionChartComponent {
           markLine:
             this.avg > 0
               ? {
-                  silent: true,
-                  symbol: 'none',
-                  lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
-                  itemStyle: { color: '#FF0000' },
-                  emphasis: { lineStyle: { color: '#FF0000' } },
-                  data: [
-                    {
-                      yAxis: this.avg,
-                      name: labelAvg,
-                      lineStyle: { color: '#FF0000' },
-                    },
-                  ],
-                  label: {
-                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
-                    distance: 6,
-                    fontSize: 11,
-                    color: '#FF0000',
-                    overflow: 'break',
+                silent: true,
+                symbol: 'none',
+                lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                itemStyle: { color: '#FF0000' },
+                emphasis: { lineStyle: { color: '#FF0000' } },
+                data: [
+                  {
+                    yAxis: this.avg,
+                    name: labelAvg,
+                    lineStyle: { color: '#FF0000' },
                   },
-                }
+                ],
+                label: {
+                  formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                  distance: 6,
+                  fontSize: 11,
+                  color: '#FF0000',
+                  overflow: 'break',
+                },
+              }
               : undefined,
         },
       ],
