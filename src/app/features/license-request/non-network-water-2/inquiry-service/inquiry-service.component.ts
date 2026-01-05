@@ -182,7 +182,7 @@ export class InquiryServiceComponent {
           this.licenseActivityId = res.licenseActivityId;
           this.tankData = res.tankerSequenceNumber;
           this.requestNumber = res.requestNumber;
-          this.TransportPlateNumber = res.TransportPlateNumber;
+          this.TransportPlateNumber = res.transportPlateNumber;
 
           // الحالة حسب status
           switch (res.status) {
