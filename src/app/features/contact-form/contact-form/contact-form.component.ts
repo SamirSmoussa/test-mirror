@@ -235,8 +235,8 @@ export class ContactFormComponent {
                     ? 'Message Sent Successfully!'
                     : 'تم إرسال رسالتك بنجاح!',
                   this.en == 'en'
-                    ? 'Thank you for contacting us. We will respond to you shortly.'
-                    : 'شكراً لك على التواصل معنا. سنرد عليك في أقرب وقت.'
+                    ? 'Thank you for contacting the Saudi Water Authority. Your request has been received, and we appreciate your interest.'
+                    : 'شكراً على تواصلك مع الهيئة السعودية للمياه. تم استلام طلبك ونقدر اهتمامك'
                 );
 
                 // Optionally reset form after successful submission
