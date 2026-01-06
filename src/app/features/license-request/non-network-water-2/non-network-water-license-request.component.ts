@@ -672,7 +672,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل
             this.stepOneRes =
-              'نعذر التحقق من البيانات المدخلة. يرجى إدخال رقم الهوية/الإقامة وتاريخ الميلاد الهجري  بالشكل الصحيح';
+              'تعذر التحقق من البيانات المدخلة. يرجى إدخال رقم الهوية/الإقامة وتاريخ الميلاد الهجري  بالشكل الصحيح';
             // this.stepOneRes = res.messageAr;
             this.stepOneStatus = 'error';
           }
@@ -738,7 +738,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل
             this.stepOneRes =
-              'نعذر التحقق من البيانات المدخلة. يرجى  إدخال البيانات بالشكل الصحيح';
+              'تعذر التحقق من البيانات المدخلة. يرجى  إدخال البيانات بالشكل الصحيح';
             this.stepOneStatus = 'error';
           }
         },
