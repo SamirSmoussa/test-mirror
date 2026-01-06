@@ -25,7 +25,7 @@
         <app-text-input-modern-2
           [formControl]="$any(nafathForm.get('beneficiaryId'))"
           [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
-          [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'"
+          [placeholder]="en == 'en' ? '109*******' : 'أدخل رقم الهوية / الإقامة'"
           [isRequired]="true"
           [exactLength]="10"
           [isNumericOnly]="true"
@@ -77,7 +77,7 @@
         <app-text-input-modern-2
           [formControl]="$any(phoneForm.get('phoneNumber'))"
           [label]="en == 'en' ? 'Phone Number' : 'رقم الجوال'"
-          [placeholder]="en == 'en' ? '05********' : '05********'"
+          [placeholder]="en == 'en' ? '05********' : '********05'"
           [isRequired]="true"
           [isNumericOnly]="true"
           [startsWith]="'05'"
@@ -121,7 +121,7 @@
         <h1
           class="text-[18px] md:text-[24px] font-medium self-stretch text-[#2F2B3D] opacity-90 mb-3 text-center"
         >
-          {{ en == "en" ? "Enter The OTP Number" : "ادخل رمز التحقق" }}
+          {{ en == "en" ? "Enter The OTP Number" : "أدخل رمز التحقق" }}
         </h1>
       </div>
       <div class="flex flex-col gap-5 w-full">
@@ -157,14 +157,14 @@
       class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
       (click)="showForm()"
     >
-      تقديم الطلب
+      {{ en == "en" ? "Submit Request" : "تقديم الطلب" }}
     </button>
 
     <button
       class="px-6 py-3 bg-[#1b8354] text-white rounded-lg"
       (click)="showTable()"
     >
-      طلبات ترخيصي
+      {{ en == "en" ? "My License Requests" : "طلبات ترخيصي" }}
     </button>
   </div>
 
@@ -244,7 +244,7 @@
                 <!-- data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-easing="ease-in-out" -->
-                اختر النوع
+                {{ en == "en" ? "Select Type" : "اختر النوع" }}
               </h3>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
                 <!-- License Type -->
@@ -469,7 +469,7 @@
                   [label]="
                     en == 'en'
                       ? 'Full Name in Arabic'
-                      : 'الأسم بالكامل باللغة العربية'
+                      : 'الاسم بالكامل باللغة العربية'
                   "
                   [isRequired]="true"
                 >
@@ -481,7 +481,7 @@
                   [label]="
                     en == 'en'
                       ? 'Full Name in English'
-                      : 'الأسم بالكامل باللغة الإنجليزية'
+                      : 'الاسم بالكامل باللغة الإنجليزية'
                   "
                   [isRequired]="true"
                 >
@@ -560,7 +560,7 @@
                     [label]="
                       en == 'en'
                         ? 'Full Name in Arabic'
-                        : 'الأسم بالكامل باللغة العربية'
+                        : 'الاسم بالكامل باللغة العربية'
                     "
                     [isRequired]="true"
                   >
@@ -573,7 +573,7 @@
                     [label]="
                       en == 'en'
                         ? 'Full Name in English'
-                        : 'الأسم بالكامل باللغة الإنجليزية'
+                        : 'الاسم بالكامل باللغة الإنجليزية'
                     "
                     [isRequired]="true"
                   >

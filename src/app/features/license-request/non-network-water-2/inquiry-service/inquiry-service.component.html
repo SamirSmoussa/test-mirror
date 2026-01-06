@@ -113,7 +113,7 @@
               {{ en == "en" ? "License Type:" : "نوع الرخصه:" }}
             </p>
             <p class="text-lg font-bold">
-              {{ licenseTextMap[licenseActivityId] }}
+              {{ licenseTextMap[licenseData.licenseActivityId] }}
             </p>
           </div>
         </div>
@@ -128,10 +128,15 @@
             <p class="text-md text-gray-600 mb-2">
               {{ en == "en" ? "Plate Number:" : "رقم اللوحه للمركبة:" }}
             </p>
-            <p class="text-lg font-bold">{{ TransportPlateNumber }}</p>
+            <p class="text-lg font-bold">
+              {{ licenseData.transportPlateNumber }}
+            </p>
           </div>
         </div>
-        <div class="border border-gray-200 rounded-lg p-2">
+        <div
+          *ngIf="licenseData.licenseNumber || licenseData.licenseNumber != ''"
+          class="border border-gray-200 rounded-lg p-2"
+        >
           <div
             class="px-3 py-1 border-r-4"
             [ngClass]="{
@@ -140,13 +145,9 @@
             }"
           >
             <p class="text-md text-gray-600 mb-2">
-              {{
-                en == "en"
-                  ? "Vehicle Serial Number:"
-                  : "الرقم التسلسلي للمركبة:"
-              }}
+              {{ en == "en" ? "License Number:" : "رقم الرخصة:" }}
             </p>
-            <p class="text-lg font-bold">{{ tankData }}</p>
+            <p class="text-lg font-bold">{{ licenseData.licenseNumber }}</p>
           </div>
         </div>
       </div>
@@ -158,16 +159,9 @@
               {{ en === "en" ? "Request Number" : "رقم الطلب" }}
             </p>
             <p class="font-bold text-2xl my-2">
-              {{ requestNumber }}
+              {{ licenseData.requestNumber }}
             </p>
           </div>
-          <!-- <p class="text-md text-gray-600 my-4">
-            {{
-              en === "en"
-                ? "The license will be issued automatically after receiving and verifying the Qualification Certificate information, and it will be sent to you via email and text messages."
-                : "سيتم إصدار الرخصة تلقائيًا بعد استلام بيانات شهادة التأهيل والتحقق منها، وسيتم إرسالها لكم عبر البريد الإلكتروني والرسائل النصية."
-            }}
-          </p> -->
         </div>
         <div class="grid grid-cols-2 gap-4 p-2">
           <div class="border border-gray-200 rounded-lg p-2">
@@ -182,7 +176,7 @@
                 {{ en == "en" ? "License Type:" : "نوع الرخصه:" }}
               </p>
               <p class="text-lg font-bold">
-                {{ licenseTextMap[licenseActivityId] }}
+                {{ licenseTextMap[licenseData.licenseActivityId] }}
               </p>
             </div>
           </div>
@@ -197,10 +191,12 @@
               <p class="text-md text-gray-600 mb-2">
                 {{ en == "en" ? "Plate Number:" : "رقم اللوحه للمركبة:" }}
               </p>
-              <p class="text-lg font-bold">{{ TransportPlateNumber }}</p>
+              <p class="text-lg font-bold">
+                {{ licenseData.transportPlateNumber }}
+              </p>
             </div>
           </div>
-          <div class="border border-gray-200 rounded-lg p-2">
+          <!-- <div class="border border-gray-200 rounded-lg p-2">
             <div
               class="px-3 py-1 border-r-4"
               [ngClass]="{
@@ -215,9 +211,9 @@
                     : "الرقم التسلسلي للمركبة:"
                 }}
               </p>
-              <p class="text-lg font-bold">{{ tankData }}</p>
+              <p class="text-lg font-bold">{{ licenseData.tankerSequenceNumber }}</p>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
