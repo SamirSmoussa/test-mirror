@@ -30,6 +30,7 @@ export class AverageRegionChartComponent {
   baseUrl = `${environment.apiUrl}/api/`;
   isBrowser = false;
   chartOptions: any;
+  chartHeight = '420px';
   data: ConsumptionData | null = null;
   years: string[] = [];
   selectedYear: string = String(new Date().getFullYear());
@@ -53,7 +54,7 @@ export class AverageRegionChartComponent {
 
   private loadAndComputeRegionAverages() {
     const customerClass = 'Residential';
-    const current = Number(new Date().getFullYear());
+    const current = Number(new Date().getFullYear() - 1);
     const previous = current - 1;
 
     this.tryLoadForYear(current, previous, customerClass);
@@ -71,11 +72,10 @@ export class AverageRegionChartComponent {
     //   customerClass
     // )}&Years=${encodeURIComponent(String(yearToTry))}`;
 
-    const url = `${
-      this.baseUrl
-    }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
-      customerClass
-    )}&Years=${encodeURIComponent(String(yearToTry))}`;
+    const url = `${this.baseUrl
+      }WaterCalculator/GetAverageConsumptions/?CustomerClassifications=${encodeURIComponent(
+        customerClass
+      )}&Years=${encodeURIComponent(String(yearToTry))}`;
 
     this.http.get<any>(url).subscribe({
       next: (res) => {
@@ -186,6 +186,11 @@ export class AverageRegionChartComponent {
     return 10;
   }
 
+  private isSmall(): boolean {
+    if (!this.isBrowser) return false;
+    return window.innerWidth < 768;
+  }
+
   private showAxisLabels(): boolean {
     if (!this.isBrowser) return true;
     return window.innerWidth >= 768;
@@ -277,7 +282,10 @@ export class AverageRegionChartComponent {
     }
 
     const labelAvg = this.en === 'en' ? 'Avg Consumption' : 'متوسط الاستهلاك';
-    // const horizontal = this.showAxisLabels();
+    const horizontal = this.isSmall();
+    const maxValueRaw = Math.max(...(values.length ? values : [0]), this.avg || 0);
+    const maxValue = Math.ceil(maxValueRaw * 1.15);
+    this.chartHeight = horizontal ? `w-[90%]` : '50vh';
     this.chartOptions = {
       grid: { containLabel: true },
       tooltip: {
@@ -286,19 +294,18 @@ export class AverageRegionChartComponent {
           const p = params[0];
           return `
                   ${p.axisValue}<br/>
-                  ${p.marker} ${p.seriesName}: <b>${p.value} ${
-            this.en === 'en' ? 'm³' : 'م³'
-          }</b>
+                  ${p.marker} ${p.seriesName}: <b>${p.value} ${this.en === 'en' ? 'm³' : 'م³'
+            }</b>
                 `;
         },
       },
       legend: {},
-      xAxis: {
-        type: 'category',
-        data: categories,
-        axisLabel: { interval: 0, show: this.showAxisLabels() },
-      },
-      yAxis: { type: 'value', name: '', nameLocation: 'end' },
+      xAxis: horizontal
+        ? { type: 'value', min: 0, max: maxValue }
+        : { type: 'category', data: categories, axisLabel: { interval: 0, show: this.showAxisLabels() }, axisTick: { alignWithLabel: true } },
+      yAxis: horizontal
+        ? { type: 'category', data: categories, axisLabel: { interval: 0, show: true }, axisTick: { alignWithLabel: true } }
+        : { type: 'value', name: '', nameLocation: 'end' },
       series: [
         {
           name:
@@ -308,30 +315,26 @@ export class AverageRegionChartComponent {
           large: true,
           itemStyle: { color: '#1B8354' },
           barWidth: this.barWidth(),
-          barCategoryGap: '25%',
+          barCategoryGap: horizontal ? '10%' : '25%',
           markLine:
             this.avg > 0
               ? {
-                  silent: true,
-                  symbol: 'none',
-                  lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
-                  itemStyle: { color: '#FF0000' },
-                  emphasis: { lineStyle: { color: '#FF0000' } },
-                  data: [
-                    {
-                      yAxis: this.avg,
-                      name: labelAvg,
-                      lineStyle: { color: '#FF0000' },
-                    },
-                  ],
-                  label: {
-                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
-                    distance: 6,
-                    fontSize: 11,
-                    color: '#FF0000',
-                    overflow: 'break',
-                  },
-                }
+                silent: true,
+                symbol: 'none',
+                lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                itemStyle: { color: '#FF0000' },
+                emphasis: { lineStyle: { color: '#FF0000' } },
+                data: horizontal
+                  ? [{ xAxis: this.avg, name: labelAvg, lineStyle: { color: '#FF0000' } }]
+                  : [{ yAxis: this.avg, name: labelAvg, lineStyle: { color: '#FF0000' } }],
+                label: {
+                  formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                  distance: 6,
+                  fontSize: 11,
+                  color: '#FF0000',
+                  overflow: 'break',
+                },
+              }
               : undefined,
         },
       ],

@@ -93,18 +93,18 @@ export class ChartConsumptionComponent implements OnChanges {
       xAxis: horizontal
         ? { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] }
         : {
-            type: 'category',
-            data: categories,
-            axisLabel: { interval: 0 },
-            axisTick: { alignWithLabel: true },
-          },
+          type: 'category',
+          data: categories,
+          axisLabel: { interval: 0 },
+          axisTick: { alignWithLabel: true },
+        },
       yAxis: horizontal
         ? {
-            type: 'category',
-            data: categories,
-            axisLabel: { interval: 0 },
-            axisTick: { alignWithLabel: true },
-          }
+          type: 'category',
+          data: categories,
+          axisLabel: { interval: 0 },
+          axisTick: { alignWithLabel: true },
+        }
         : { type: 'value', min: 0, max: maxValue, boundaryGap: [0, '15%'] },
 
       series: [
@@ -123,38 +123,38 @@ export class ChartConsumptionComponent implements OnChanges {
               shadowBlur: 0,
             },
           },
-          itemStyle: { color: '#1B8354', opacity: 1 },
+          itemStyle: { color: '#092A1E', opacity: 1 },
           barWidth: width,
           barCategoryGap: categoryGap,
           markLine:
             avg > 0
               ? {
-                  silent: true,
-                  symbol: 'none',
-                  lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
-                  itemStyle: { color: '#FF0000' },
-                  emphasis: { lineStyle: { color: '#FF0000' } },
-                  data: [
-                    horizontal
-                      ? {
-                          xAxis: avg,
-                          name: labelAvg,
-                          lineStyle: { color: '#FF0000' },
-                        }
-                      : {
-                          yAxis: avg,
-                          name: labelAvg,
-                          lineStyle: { color: '#FF0000' },
-                        },
-                  ],
-                  label: {
-                    show: true,
-                    formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
-                    color: '#FF0000',
-                    width: 110,
-                    overflow: 'break',
-                  }
+                silent: true,
+                symbol: 'none',
+                lineStyle: { type: 'dashed', color: '#FF0000', width: 2 },
+                itemStyle: { color: '#FF0000' },
+                emphasis: { lineStyle: { color: '#FF0000' } },
+                data: [
+                  horizontal
+                    ? {
+                      xAxis: avg,
+                      name: labelAvg,
+                      lineStyle: { color: '#FF0000' },
+                    }
+                    : {
+                      yAxis: avg,
+                      name: labelAvg,
+                      lineStyle: { color: '#FF0000' },
+                    },
+                ],
+                label: {
+                  show: true,
+                  formatter: `{b}: {c} ${this.en === 'en' ? 'm³' : 'م³'}`,
+                  color: '#FF0000',
+                  width: 110,
+                  overflow: 'break',
                 }
+              }
               : undefined,
         },
         {
@@ -171,7 +171,7 @@ export class ChartConsumptionComponent implements OnChanges {
               shadowBlur: 0,
             },
           },
-          itemStyle: { color: '#166A45', opacity: 1 },
+          itemStyle: { color: '#E5E7EB', opacity: 1 },
           barWidth: width,
           barCategoryGap: categoryGap,
         },
@@ -189,7 +189,7 @@ export class ChartConsumptionComponent implements OnChanges {
               shadowBlur: 0,
             },
           },
-          itemStyle: { color: '#54C08A', opacity: 1 },
+          itemStyle: { color: '#166A45', opacity: 1 },
           barWidth: width,
           barCategoryGap: categoryGap,
         },
@@ -207,7 +207,7 @@ export class ChartConsumptionComponent implements OnChanges {
               shadowBlur: 0,
             },
           },
-          itemStyle: { color: '#E5E7EB', opacity: 1 },
+          itemStyle: { color: '#DFF6E7', opacity: 1 },
           barWidth: width,
           barCategoryGap: categoryGap,
         },
@@ -225,7 +225,7 @@ export class ChartConsumptionComponent implements OnChanges {
               shadowBlur: 0,
             },
           },
-          itemStyle: { color: '#14573A', opacity: 1 },
+          itemStyle: { color: '#54C08A', opacity: 1 },
           barWidth: width,
           barCategoryGap: categoryGap,
         },

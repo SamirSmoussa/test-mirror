@@ -128,10 +128,13 @@ export class InquiryServiceComponent {
   noData = false;
   errorMessage = '';
 
-  licenseActivityId: string = '';
-  requestNumber: string = '';
-  tankData: string = '';
-  TransportPlateNumber: string = '';
+  licenseData: any = null;
+
+  // licenseActivityId: string = '';
+  // requestNumber: string = '';
+  // tankData: string = '';
+  // TransportPlateNumber: string = '';
+  // licenseNumber: string = '';
 
   licenseTextMap: any = {
     1: 'مياه صالحة للشرب',
@@ -179,10 +182,11 @@ export class InquiryServiceComponent {
           }
 
           // بيانات عامة
-          this.licenseActivityId = res.licenseActivityId;
-          this.tankData = res.tankerSequenceNumber;
-          this.requestNumber = res.requestNumber;
-          this.TransportPlateNumber = res.TransportPlateNumber;
+          // this.licenseActivityId = res.licenseActivityId;
+          // this.tankData = res.tankerSequenceNumber;
+          // this.requestNumber = res.requestNumber;
+          // this.TransportPlateNumber = res.transportPlateNumber;
+          this.licenseData = res;
 
           // الحالة حسب status
           switch (res.status) {

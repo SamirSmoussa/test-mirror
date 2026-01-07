@@ -123,8 +123,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.selectedView = 'table';
   }
 
-  backToForm()
-  {
+  backToForm() {
     this.mainFormFlag = true;
     this.selectedView = null;
   }
@@ -271,7 +270,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       // this.form.get('requesterName')?.valid &&
       this.form.get('nationalIdOrUnifiedNumber')?.valid &&
       this.form.get('region')?.valid &&
-      this.form.get('city')?.valid
+      this.form.get('city')?.valid &&
+      this.form.get('crStatus')?.value === 'نشط'
     );
   }
 
@@ -308,6 +308,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       this.phoneNumberFlag = false;
       this.otpFlag = false;
       this.mainFormFlag = true;
+      this.fillContactData();
     } else {
       this.nafathFlag = true;
       this.phoneNumberFlag = false;
@@ -358,17 +359,14 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
         [Validators.required, Validators.pattern(Pattern.TEXT_PATTERN)],
       ],
       contactNationalId: [
-        { value: sessionStorage.getItem('userID'), disabled: true },
+        { value: '', disabled: true },
         Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN),
       ],
       contactEmail: [
         null,
         [Validators.required, Validators.pattern(Pattern.CONTACT_EMAIL)],
       ],
-      contactPhoneNumber: [
-        { value: sessionStorage.getItem('userPhone'), disabled: true },
-        Validators.required,
-      ],
+      contactPhoneNumber: [{ value: '', disabled: true }, Validators.required],
 
       // plants: this.fb.array([]), // المورد ( الشيب أو المحطة )
       vehicles: this.fb.array([]), // Vehicle details
@@ -568,11 +566,28 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           this.otpFlag = false;
           this.mainFormFlag = true;
           this.logged = true;
+          this.fillContactData();
         },
         error: (err) => console.error('Error', err),
       });
   }
   // =========================== Checks ==============================
+  fillContactData() {
+    const userID = sessionStorage.getItem('userID');
+    const userPhone = sessionStorage.getItem('userPhone');
+
+    if (userID) {
+      this.form.get('contactNationalId')?.enable();
+      this.form.patchValue({ contactNationalId: userID });
+      this.form.get('contactNationalId')?.disable();
+    }
+
+    if (userPhone) {
+      this.form.get('contactPhoneNumber')?.enable();
+      this.form.patchValue({ contactPhoneNumber: userPhone });
+      this.form.get('contactPhoneNumber')?.disable();
+    }
+  }
 
   // --------------- user
   day = '';
@@ -657,7 +672,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل
             this.stepOneRes =
-              'نعذر التحقق من البيانات المدخلة. يرجى إدخال رقم الهوية/الإقامة وتاريخ الميلاد الهجري  بالشكل الصحيح';
+              'تعذر التحقق من البيانات المدخلة. يرجى إدخال رقم الهوية/الإقامة وتاريخ الميلاد الهجري  بالشكل الصحيح';
             // this.stepOneRes = res.messageAr;
             this.stepOneStatus = 'error';
           }
@@ -723,7 +738,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل
             this.stepOneRes =
-              'نعذر التحقق من البيانات المدخلة. يرجى  إدخال البيانات بالشكل الصحيح';
+              'تعذر التحقق من البيانات المدخلة. يرجى  إدخال البيانات بالشكل الصحيح';
             this.stepOneStatus = 'error';
           }
         },
