@@ -215,15 +215,15 @@ export class DgaRegulationsRulesComponent implements OnInit {
     //   categoryEn: 'Regulations and rules',
     // },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'Regulatory_Framework_for_Off-Grid_Water_Services',
-      TitleAr: 'الإطار التنظيمي لخدمات المياه اللاشبكية',
-      TitleEn: 'Regulatory Framework for Off-Grid Water Services',
-      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
-      categoryEn: 'Guides, Rules and Regulatory Frameworks',
-    },
+    //   id: 'Regulatory_Framework_for_Off-Grid_Water_Services',
+    //   TitleAr: 'الإطار التنظيمي لخدمات المياه اللاشبكية',
+    //   TitleEn: 'Regulatory Framework for Off-Grid Water Services',
+    //   categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+    //   categoryEn: 'Guides, Rules and Regulatory Frameworks',
+    // },
 
     {
       external: false,
@@ -235,16 +235,16 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Codes and Standards',
     },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
-      TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
-      TitleEn:
-        'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
-      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
-      categoryEn: 'Guides, Rules and Regulatory Frameworks',
-    },
+    //   id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
+    //   TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
+    //   TitleEn:
+    //     'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
+    //   categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+    //   categoryEn: 'Guides, Rules and Regulatory Frameworks',
+    // },
 
     {
       external: false,
@@ -290,8 +290,10 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: 'Rules_for_determining_repair_costs_for_lost_utility_benefits',
-      TitleAr: 'الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
-      TitleEn: 'guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
+      TitleAr:
+        'الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
+      TitleEn:
+        'guide to controls for determining repair costs and estimating compensation for lost utility benefits.',
       categoryAr: 'الأنظمة واللوائح',
       categoryEn: 'Regulations and rules',
     },
@@ -422,6 +424,123 @@ export class DgaRegulationsRulesComponent implements OnInit {
     },
   ];
 
+  // القائمة الجديدة للملفات المرفوعة
+  newFilesList = [
+    {
+      external: true,
+      TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
+      TitleEn:
+        'Procedural Rules for Monitoring Unbottled Drinking Water Quality Standards',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      // الرابط المحدث بعد تعديل اسم الملف في لينكس
+      id:
+        this.cdn +
+        'Reports/7-القواعد_الإجرائية_لمراقبة_معايير_جودة_مياه_الشرب_غير_المعبأة.pdf',
+    },
+    {
+      // not found in cdn
+      external: true,
+      TitleAr: 'الإطار التنظيمي لخدمات المياه اللاشبكية',
+      TitleEn: 'Regulatory Framework for Off-Grid Water Services',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id: this.cdn + 'Reports/الاطار_التنظيمي_لخدمات_المياه_اللاشبكية_2.pdf',
+    },
+    {
+      external: true,
+      TitleAr: 'قواعد حوكمة وإدارة حالات حيود جودة مياه الشرب غير المعبأة',
+      TitleEn:
+        'Rules for Governance and Management of Unbottled Drinking Water Quality Deviations',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/23-القواعد_حوكمة_وإدارة_حالات_حيود_جودة_مياه_الشرب_غير_المعبأة.pdf',
+    },
+    {
+      external: true,
+      TitleAr: 'الإطار التنظيمي لمحطات تعبئة المياه',
+      TitleEn: 'Regulatory Framework for Water Filling Stations',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id: this.cdn + 'Reports/24-الاطار_التنظيمي_لمحطات_التعبئة_النهائي.pdf',
+    },
+    {
+      // not found in cdn
+      external: true,
+      TitleAr: 'دليل حوكمة الأكواد الفنية لسلسلة خدمات المياه',
+      TitleEn:
+        'Governance Manual for Technical Codes in the Water Services Chain',
+      categoryAr: 'الأكواد والمعايير',
+      categoryEn: 'Codes and Standards',
+      id:
+        this.cdn +
+        'Reports/25-دليل_حوكمة_الأكواد_الفنية_لسلسلة_خدمات_المياه.pdf',
+    },
+    {
+      external: true,
+      TitleAr:
+        'القواعد الإرشادية للتعامل مع إضرار المرخص له أو مقاوليه على المرافق العامة',
+      TitleEn:
+        'Guidelines for Handling Damage to Public Utilities by Licensees or Their Contractors',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/26-القواعد_الإرشادية_للتعامل_مع_إضرار_المرخص_له_أو_مقاوليه_على_المرافق_العامة.pdf',
+    },
+
+    {
+      external: true,
+      TitleAr:
+        'الدليل الإرشادي لنظام إدارة المخاطر للجهات المرخص لها لتقديم أنشطة وخدمات المياه',
+      TitleEn:
+        'Guidance Manual for Risk Management System for Water Service Licensees',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/27-الدليل_الإرشادي_لنظام_إدارة_المخاطر_للجهات_المرخص_لها_لتقديم_أنشطة_وخدمات_المياه.pdf',
+    },
+    {
+      external: true,
+      TitleAr:
+        'الدليل الإرشادي لحماية البنى التحتية الحيوية للجهات المرخص لها لتقديم أنشطة وخدمات المياه',
+      TitleEn:
+        'Guidance Manual for Critical Infrastructure Protection for Water Service Licensees',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/28-الدليل_الإرشادي_لحماية_البنى_التحتية_الحيوية_للجهات_المرخص_لها_لتقديم_أنشطة_وخدمات_المياه.pdf',
+    },
+    {
+      external: true,
+      TitleAr: 'قواعد المحتوى المحلي والتوطين لأنشطة تقديم خدمات المياه',
+      TitleEn:
+        'Local Content and Localization Rules for Water Service Activities',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/29-قواعد_المحتوى_المحلي_والتوطين_لأنشطة_تقديم_خدمات_المياه.pdf',
+    },
+    {
+      // not found in cdn
+      external: true,
+      TitleAr:
+        'اللائحة التنفيذية لنظام المياه الخاصة بتنظيم أنشطة تقديم الخدمة',
+      TitleEn:
+        'Executive Regulations of the Water Law for Regulating Service Provision Activities',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+      id:
+        this.cdn +
+        'Reports/اللائحة_التنفيذية_لنظام_الماه__الخاصة_بتنظيم_أنشطة_تقديم_الخدمة.pdf',
+    },
+  ];
+
   constructor(
     private metaService: Meta,
     private titleService: Title,
@@ -441,7 +560,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * Initialize data and pagination
    */
   private initializeData(): void {
-    this.allRules = [...this.ruleList];
+    // append new rule list
+    this.allRules = [...this.ruleList, ...this.newFilesList];
     this.filteredRules = [...this.allRules];
 
     // Reset to first page

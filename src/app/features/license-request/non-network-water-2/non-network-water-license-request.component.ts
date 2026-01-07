@@ -797,7 +797,6 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.showLoadingLogo = false;
-          debugger;
           if (res.isValid) {
             // ✅ نجاح
             this.stepThreeRes = 'تم استرجاع بيانات بطاقة التشغيل بنجاح';
