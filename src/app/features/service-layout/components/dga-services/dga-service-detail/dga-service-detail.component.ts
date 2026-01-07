@@ -323,7 +323,6 @@ export class DgaServiceDetailComponent implements OnInit {
         this.checker = this.filterdService.find(
           (item: any) => item.slug == this.service.slug
         );
-        debugger;
       },
 
       error: (err) => {
