@@ -537,7 +537,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Regulations and rules',
       id:
         this.cdn +
-        'Reports/اللائحة_التنفيذية_لنظام_الماه_الخاصة_بتنظيم_أنشطة_تقديم_الخدمة.pdf',
+        'Reports/اللائحة_التنفيذية_لنظام_الماه__الخاصة_بتنظيم_أنشطة_تقديم_الخدمة.pdf',
     },
   ];
 
