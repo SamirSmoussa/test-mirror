@@ -235,16 +235,16 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Codes and Standards',
     },
 
-    {
-      external: false,
+    // {
+    //   external: false,
 
-      id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
-      TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
-      TitleEn:
-        'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
-      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
-      categoryEn: 'Guides, Rules and Regulatory Frameworks',
-    },
+    //   id: 'procedural_rules_for_monitoring_quality_standards_of_unbottled_drinking-water',
+    //   TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
+    //   TitleEn:
+    //     'Procedural Rules for Monitoring Quality Standards of Unbottled Drinking Water',
+    //   categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+    //   categoryEn: 'Guides, Rules and Regulatory Frameworks',
+    // },
 
     {
       external: false,
@@ -426,6 +426,18 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
   // القائمة الجديدة للملفات المرفوعة
   newFilesList = [
+    {
+      external: true,
+      TitleAr: 'القواعد الإجرائية لمراقبة معايير جودة مياه الشرب غير المعبأة',
+      TitleEn:
+        'Procedural Rules for Monitoring Unbottled Drinking Water Quality Standards',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      // الرابط المحدث بعد تعديل اسم الملف في لينكس
+      id:
+        this.cdn +
+        'Reports/7-القواعد_الإجرائية_لمراقبة_معايير_جودة_مياه_الشرب_غير_المعبأة.pdf',
+    },
     {
       // not found in cdn
       external: true,
