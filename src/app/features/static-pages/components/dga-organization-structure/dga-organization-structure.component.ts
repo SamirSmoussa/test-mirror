@@ -5,18 +5,21 @@ import { IPreviousRoutes } from '../../../../_shared/components/page-container/I
 import { UrlService } from '../../../../core/services/url.service';
 import { MetaTagsService } from '../../../../_shared/_services/meta-tags.service';
 import { RouterModule } from '@angular/router';
-import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
+import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dga-page-container/dga-page-container.component';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'appdga--organization-structure',
   templateUrl: './dga-organization-structure.component.html',
   styleUrls: ['./dga-organization-structure.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule, DgaPageContainerComponent]
+  imports: [CommonModule, RouterModule, DgaPageContainerComponent],
 })
 export class DgaOrganizationStructureComponent implements OnInit {
   language: string = $localize`:@@en:en`;
   isBrowser: boolean;
+
+  cdn = environment.cdnUrl;
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
