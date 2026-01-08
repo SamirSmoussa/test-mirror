@@ -189,8 +189,8 @@ export class SupplierRelationsComponent implements OnInit {
     {
       icon: '../../../../../assets/images/dga-icons/shopping-bag-02.png',
       title: {
-        en: 'Procurement Department',
-        ar: 'إدارة المشتريات',
+        en: 'Procurement',
+        ar: ' المشتريات',
       },
       link: 'PurchasingDpt@swa.gov.sa',
     },
@@ -198,8 +198,8 @@ export class SupplierRelationsComponent implements OnInit {
     {
       icon: '../../../../../assets/images/dga-icons/file-02.png',
       title: {
-        en: 'Contracts Department',
-        ar: 'إدارة العقود',
+        en: 'Contracts',
+        ar: 'العقود',
       },
       link: 'contracts@swa.gov.sa',
     },
@@ -207,7 +207,7 @@ export class SupplierRelationsComponent implements OnInit {
     {
       icon: '../../../../../assets/images/dga-icons/flag-02.png',
       title: {
-        en: 'General Department of Local Content',
+        en: 'Local Content and Localization',
         ar: 'المحتوى المحلي والتوطين',
       },
       link: 'LCD@swa.gov.sa',
