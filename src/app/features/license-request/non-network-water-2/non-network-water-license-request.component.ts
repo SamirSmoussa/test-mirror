@@ -271,7 +271,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       this.form.get('nationalIdOrUnifiedNumber')?.valid &&
       this.form.get('region')?.valid &&
       this.form.get('city')?.valid &&
-      this.form.get('crStatus')?.value === 'نشط'
+      (!this.form.get('crStatus')?.value ||
+        this.form.get('crStatus')?.value === 'نشط')
     );
   }
 
@@ -328,6 +329,12 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.form.get('requesterType')?.markAsTouched();
 
     this.updateNationalIdOrUnifiedNumberPattern(type);
+
+    this.form.patchValue({
+      NameAR: '',
+      NameEN: '',
+      crStatus: '',
+    });
   }
 
   initForm() {
@@ -668,6 +675,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             this.form.patchValue({
               NameAR: res.data.fullNameAR,
               NameEN: res.data.fullNameEN,
+              crStatus: '',
             });
           } else {
             // ❌ فشل
