@@ -62,7 +62,7 @@ export class SupplierRelationsComponent implements OnInit {
   description: ILocalizedItem = {
     en: 'The Saudi Water Authority seeks to build strong strategic relationships with suppliers, recognizing their role as key partners in achieving its goals. In line with its commitment to Saudi Vision 2030, the Authority supports localization initiatives to enhance the local economy and provide job opportunities for citizens. It also believes in the importance of effective and sustainable partnerships to ensure the delivery of high-quality water services, with a focus on innovation and continuous development that achieves sustainable development and serves the community efficiently and effectively.',
 
-    ar: 'تسعى الهيئة السعودية للمياه إلى بناء علاقات استراتيجية راسخة مع الموردين، إدراكاً لدورهم كشركاء أساسيين في تحقيق أهدافها. وانطلاقاً من التزامها برؤية المملكة 2030، تدعم الهيئة مبادرات التوطين لتعزيز الاقتصاد المحلي وتوفير فرص عمل للمواطنين. كما تؤمن بأهمية الشراكة الفعّالة والمستدامة لضمان تقديم خدمات مائية عالية الجودة، مع الحرص على الابتكار والتطوير المستمر بما يحقق التنمية المستدامة ويخدم المجتمع بكفاءة وفاعلية.',
+    ar: 'تسعى الهيئة السعودية للمياه إلى بناء علاقات استراتيجية راسخة مع الموردين، إدراكاً لدورهم كشركاء أساسيين في تحقيق أهدافها. وانطلاقاً من التزامها برؤية المملكة 2030، تدعم الهيئة مبادرات التوطين لتعزيز الاقتصاد المحلي وتوفير فرص عمل للمواطنين. كما تؤمن بأهمية الشراكة الفعّالة والمستدامة لضمان تقديم خدمات عالية الجودة، مع الحرص على الابتكار والتطوير المستمر بما يحقق التنمية المستدامة ويخدم المجتمع بكفاءة وفاعلية.',
   };
 
   keywords: ILocalizedItem = {
@@ -189,8 +189,8 @@ export class SupplierRelationsComponent implements OnInit {
     {
       icon: '../../../../../assets/images/dga-icons/shopping-bag-02.png',
       title: {
-        en: 'Procurement Department',
-        ar: 'إدارة المشتريات',
+        en: 'Procurement ',
+        ar: ' المشتريات',
       },
       link: 'PurchasingDpt@swa.gov.sa',
     },
@@ -198,17 +198,17 @@ export class SupplierRelationsComponent implements OnInit {
     {
       icon: '../../../../../assets/images/dga-icons/file-02.png',
       title: {
-        en: 'Contracts Department',
-        ar: 'إدارة العقود',
+        en: 'Contracts',
+        ar: ' العقود',
       },
-      link: 'Contract@swa.gov.sa',
+      link: 'contracts@swa.gov.sa',
     },
 
     {
       icon: '../../../../../assets/images/dga-icons/flag-02.png',
       title: {
-        en: 'General Department of Local Content',
-        ar: 'الإدارة العامة للمحتوى المحلي',
+        en: 'Local Content and Localization',
+        ar: 'المحتوى المحلي والتوطين',
       },
       link: 'LCD@swa.gov.sa',
     },
