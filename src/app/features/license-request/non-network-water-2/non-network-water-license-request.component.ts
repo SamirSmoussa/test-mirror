@@ -707,7 +707,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
             case 400:
               // this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
-              'بيانات غير صحيحة';
+              this.stepOneRes = 'بيانات غير صحيحة';
               break;
 
             case 401:
@@ -774,7 +774,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
             case 400:
               // this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
-              'بيانات غير صحيحة';
+              this.stepOneRes = 'بيانات غير صحيحة';
               break;
 
             case 401:
