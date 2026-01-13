@@ -700,6 +700,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
   /**
    * Handle search functionality
    */
+  // TODO UPDATE THE SEARCH based on user story 1 requirments
   search(event: any): void {
     const searchValue = event.target.value?.trim().toLowerCase() || '';
     this.form.get('search')?.setValue(searchValue);
