@@ -857,8 +857,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
 
             case 400:
               this.stepThreeRes =
-                // err.error?.messageAr || 'رقم المركبة غير صحيح';
-                'بيانات المركبة غير موجودة';
+                err.error?.messageAr || 'رقم المركبة غير صحيح';
+                // 'بيانات المركبة غير موجودة';
               break;
 
             case 401:
@@ -876,7 +876,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     setTimeout(() => {
       this.stepThreeRes = '';
       this.stepThreeStatus = null;
-    }, 5000);
+    }, 10000);
   }
 
   // ==================================== End Checks ==========================
