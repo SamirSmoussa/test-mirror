@@ -230,9 +230,27 @@ export class CitizensViolationReportsComponent implements OnInit {
               this.en === 'en' ? 'Leakage from the tanker' : 'تسريب من الناقلة',
           },
         ];
+        this.form.addControl(
+          'tankerImage',
+          this.fb.control(undefined, Validators.required)
+        );
+        this.form.addControl(
+          'plateImage',
+          this.fb.control(undefined, Validators.required)
+        );
+        this.form.removeControl('attachmentFile');
+        // Always call this to refresh the form's validity status
+        this.form.updateValueAndValidity();
       } else {
+        this.form.removeControl('tankerImage');
+        this.form.removeControl('plateImage');
+        this.form.addControl(
+          'attachmentFile',
+          this.fb.control(undefined, Validators.required)
+        );
         this.showHinitOfTankerImage = false;
         this.leakAmount = this.citizensViolationReportsService.leakAmount;
+        this.form.updateValueAndValidity();
       }
     });
   }
