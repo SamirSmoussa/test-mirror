@@ -31,6 +31,8 @@ import { environment } from '../../../../../environments/environment';
   templateUrl: './inquiry-service.component.html',
 })
 export class InquiryServiceComponent {
+  private arabicRegex = /^[\u0600-\u06FF]$/;
+
   baseUrl = environment.apiUrl;
   showLoadingLogo = false;
   showModal = false;
@@ -61,18 +63,21 @@ export class InquiryServiceComponent {
     { value: 1, label: 'رقم الرخصة' },
     { value: 2, label: 'رقم الطلب' },
     { value: 3, label: 'الرقم التسلسلي' },
+    { value: 4, label: 'رقم اللوحة' },
   ];
 
   searchTypesEn: { value: number; label: string }[] = [
     { value: 1, label: 'Licence Number' },
     { value: 2, label: 'Request Number' },
     { value: 3, label: 'Sequanse Number' },
+    { value: 4, label: 'Plate Number' },
   ];
 
   patterns: any = {
     1: /^[a-zA-Z0-9-]{6,}$/,
     2: /^[a-zA-Z0-9-]{6,}$/,
     3: /^[a-zA-Z0-9-]{6,}$/,
+    4: /^[0-9]{4,}$/,
   };
 
   // patterns: any = {
@@ -88,11 +93,13 @@ export class InquiryServiceComponent {
       1: 'Enter licence number',
       2: 'Enter request number',
       3: 'Enter sequence number',
+      4: 'Enter plate number',
     },
     ar: {
       1: 'ادخل رقم الرخصة',
       2: 'ادخل رقم الطلب',
       3: 'ادخل الرقم التسلسلي',
+      4: 'ادخل رقم اللوحة',
     },
   };
 
@@ -142,6 +149,32 @@ export class InquiryServiceComponent {
     3: 'مياه معالجة',
     4: 'تجميع مياه الصرف',
   };
+  ngOnInit() {
+    this.form.get('type')?.valueChanges.subscribe((type) => {
+      this.handlePlateFields(type);
+    });
+  }
+
+  handlePlateFields(type: number) {
+    const isVehicle = type === 4;
+
+    if (isVehicle) {
+      const letterValidators = [
+        Validators.required,
+        Validators.pattern(this.arabicRegex),
+      ];
+
+      this.form.addControl('letter1', this.fb.control('', letterValidators));
+      this.form.addControl('letter2', this.fb.control('', letterValidators));
+      this.form.addControl('letter3', this.fb.control('', letterValidators));
+    } else {
+      this.form.removeControl('letter1');
+      this.form.removeControl('letter2');
+      this.form.removeControl('letter3');
+    }
+
+    this.form.updateValueAndValidity();
+  }
 
   resetStatus() {
     this.active = false;
