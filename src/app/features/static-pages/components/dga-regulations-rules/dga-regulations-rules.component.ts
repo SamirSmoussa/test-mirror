@@ -16,6 +16,7 @@ import {
   PaginationEvent,
 } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
 import { environment } from '../../../../../environments/environment';
+import Fuse from 'fuse.js';
 
 @Component({
   selector: 'app-dga-regulations-rules',
@@ -682,7 +683,8 @@ export class DgaRegulationsRulesComponent implements OnInit {
     }
 
     // Apply current search filter if exists
-    const searchValue = this.form.value.search?.trim().toLowerCase();
+    const searchValue = this.form.get('search')?.value;
+    console.log('Current search value on tab select:', searchValue);
     if (searchValue) {
       this.applySearchFilter(searchValue);
     }
@@ -700,8 +702,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
   /**
    * Handle search functionality
    */
+  // TODO UPDATE THE SEARCH based on user story 1 requirments
   search(event: any): void {
-    const searchValue = event.target.value?.trim().toLowerCase() || '';
+    const searchValue = event.target.value;
     this.form.get('search')?.setValue(searchValue);
 
     if (searchValue) {
@@ -726,16 +729,25 @@ export class DgaRegulationsRulesComponent implements OnInit {
    * Apply search filter to current filtered rules
    */
   private applySearchFilter(searchValue: string): void {
+    const searchOptions = {
+      keys: this.en === 'en' ? ['TitleEn'] : ['TitleAr'],
+    };
+
     let baseRules =
       this.selectedTab !== 'All'
         ? this.allRules.filter((rule) => rule.categoryEn === this.selectedTab)
         : this.allRules;
 
-    this.filteredRules = baseRules.filter((rule: any) =>
-      this.en === 'en'
-        ? rule.TitleEn.toLowerCase().includes(searchValue)
-        : rule.TitleAr.toLowerCase().includes(searchValue)
-    );
+    const fuse = new Fuse(baseRules, searchOptions);
+    const searchResult = fuse.search(searchValue);
+    const results = searchResult.map((result) => result.item);
+    this.filteredRules = results;
+    console.log('Applying search filter on baseRules:', results);
+    // this.filteredRules = baseRules.filter((rule: any) =>
+    //   this.en === 'en'
+    //     ? rule.TitleEn.toLowerCase().includes(searchValue)
+    //     : rule.TitleAr.toLowerCase().includes(searchValue)
+    // );
   }
 
   /**
