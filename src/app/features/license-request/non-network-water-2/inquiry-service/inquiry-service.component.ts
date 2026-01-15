@@ -189,11 +189,23 @@ export class InquiryServiceComponent {
     this.resetStatus();
     this.showLoadingLogo = true;
 
-    const body = {
-      searchField: this.form.value.type,
-      searchValue: this.form.value.value,
-    };
+    let body = null;
 
+    if (this.form.value.type === 4) {
+      const plateNumber = `${this.form.value.value} ${this.form.value.letter3} ${this.form.value.letter2} ${this.form.value.letter1}`;
+
+      body = {
+        searchField: this.form.value.type,
+        searchValue: plateNumber,
+      };
+    } else {
+      body = {
+        searchField: this.form.value.type,
+        searchValue: this.form.value.value,
+      };
+    }
+
+    console.log(body);
     this.http
       .post<any>(
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/search',
@@ -231,6 +243,9 @@ export class InquiryServiceComponent {
               break;
             case 3:
               this.active = true;
+              break;
+            case 4:
+              this.inactive = true;
               break;
             default:
               this.noData = true;
