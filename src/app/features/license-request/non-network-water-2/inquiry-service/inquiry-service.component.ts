@@ -245,7 +245,7 @@ export class InquiryServiceComponent {
               this.active = true;
               break;
             case 4:
-              this.inactive = true;
+              this.pending = true;
               break;
             default:
               this.noData = true;
