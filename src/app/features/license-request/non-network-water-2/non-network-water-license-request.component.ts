@@ -43,6 +43,8 @@ import { LeafletMapComponent } from '../../../_shared/components/leaflet-map/lea
 import { LicensesTableComponent } from './licenses-table/licenses-table.component';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { HttpContext } from '@angular/common/http';
+import { SKIP_GLOBAL_ERROR_INTERCEPTOR } from '../../../core/interceptors/skip-error-interceptor.context';
 
 @Component({
   selector: 'app-non-network-water-license-request',
@@ -271,7 +273,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       this.form.get('nationalIdOrUnifiedNumber')?.valid &&
       this.form.get('region')?.valid &&
       this.form.get('city')?.valid &&
-      this.form.get('crStatus')?.value === 'نشط'
+      (!this.form.get('crStatus')?.value ||
+        this.form.get('crStatus')?.value === 'نشط')
     );
   }
 
@@ -328,6 +331,12 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.form.get('requesterType')?.markAsTouched();
 
     this.updateNationalIdOrUnifiedNumberPattern(type);
+
+    this.form.patchValue({
+      NameAR: '',
+      NameEN: '',
+      crStatus: '',
+    });
   }
 
   initForm() {
@@ -655,7 +664,10 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     this.http
       .post<any>(
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/get-user-info',
-        body
+        body,
+        {
+          context: new HttpContext().set(SKIP_GLOBAL_ERROR_INTERCEPTOR, true),
+        }
       )
       .subscribe({
         next: (res) => {
@@ -668,6 +680,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             this.form.patchValue({
               NameAR: res.data.fullNameAR,
               NameEN: res.data.fullNameEN,
+              crStatus: '',
             });
           } else {
             // ❌ فشل
@@ -693,7 +706,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
               break;
 
             case 400:
-              this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
+              // this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
+              this.stepOneRes = 'بيانات غير صحيحة';
               break;
 
             case 401:
@@ -721,7 +735,10 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .get<any>(
         this.baseUrl +
           '/api/NonNetworkWaterLicenseAutomation/cr-basic-info/' +
-          this.form.value.nationalIdOrUnifiedNumber
+          this.form.value.nationalIdOrUnifiedNumber,
+        {
+          context: new HttpContext().set(SKIP_GLOBAL_ERROR_INTERCEPTOR, true),
+        }
       )
       .subscribe({
         next: (res) => {
@@ -738,7 +755,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل
             this.stepOneRes =
-              'تعذر التحقق من البيانات المدخلة. يرجى  إدخال البيانات بالشكل الصحيح';
+              'تعذر التحقق من البيانات المدخلة. يرجى إدخال البيانات بالشكل الصحيح';
             this.stepOneStatus = 'error';
           }
         },
@@ -756,7 +773,8 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
               break;
 
             case 400:
-              this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
+              // this.stepOneRes = err.error?.messageAr || 'بيانات غير صحيحة';
+              this.stepOneRes = 'بيانات غير صحيحة';
               break;
 
             case 401:
@@ -792,15 +810,18 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
       .post<any>(
         this.baseUrl +
           '/api/NonNetworkWaterLicenseAutomation/validate-transport-permit/',
-        body
+        body,
+        {
+          context: new HttpContext().set(SKIP_GLOBAL_ERROR_INTERCEPTOR, true),
+        }
       )
       .subscribe({
         next: (res) => {
           this.showLoadingLogo = false;
-          debugger;
           if (res.isValid) {
             // ✅ نجاح
-            this.stepThreeRes = 'تم استرجاع بيانات بطاقة التشغيل بنجاح';
+            // this.stepThreeRes = 'تم استرجاع بيانات بطاقة التشغيل بنجاح';
+            this.stepThreeRes = 'تم استرجاع بيانات المركبة بنجاح';
             this.stepThreeStatus = 'success';
 
             this.form.patchValue({
@@ -816,7 +837,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
           } else {
             // ❌ فشل منطقي من الباك اند
             this.stepThreeRes =
-              'تعذر استرجاع البيانات، يرجى التأكد من الرقم المدخل والمحاولة مرة أخرى';
+              'تعذر التحقق من البيانات المدخلة. يرجى إدخال البيانات بالشكل الصحيح';
             this.stepThreeStatus = 'error';
           }
         },
@@ -837,6 +858,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
             case 400:
               this.stepThreeRes =
                 err.error?.messageAr || 'رقم المركبة غير صحيح';
+                // 'بيانات المركبة غير موجودة';
               break;
 
             case 401:
@@ -854,7 +876,7 @@ export class NonNetworkWaterLicenseRequestComponent implements OnInit {
     setTimeout(() => {
       this.stepThreeRes = '';
       this.stepThreeStatus = null;
-    }, 5000);
+    }, 10000);
   }
 
   // ==================================== End Checks ==========================
