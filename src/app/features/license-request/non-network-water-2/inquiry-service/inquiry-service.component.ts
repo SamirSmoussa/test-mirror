@@ -36,6 +36,7 @@ export class InquiryServiceComponent {
   baseUrl = environment.apiUrl;
   showLoadingLogo = false;
   showModal = false;
+  isSearchByPlate = false;
   en = $localize`:@@en:en`;
 
   previousRoutes: IPreviousRoutes[] = [
@@ -77,7 +78,7 @@ export class InquiryServiceComponent {
     1: /^[a-zA-Z0-9-]{6,}$/,
     2: /^[a-zA-Z0-9-]{6,}$/,
     3: /^[a-zA-Z0-9-]{6,}$/,
-    4: /^[0-9]{4,}$/,
+    4: /^[0-9]{1,4}$/,
   };
 
   // patterns: any = {
@@ -103,7 +104,10 @@ export class InquiryServiceComponent {
     },
   };
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient,
+  ) {
     this.form = this.fb.group({
       type: [null, Validators.required],
       value: [{ value: '', disabled: true }],
@@ -161,13 +165,17 @@ export class InquiryServiceComponent {
     if (isVehicle) {
       const letterValidators = [
         Validators.required,
+        Validators.max(1),
         Validators.pattern(this.arabicRegex),
       ];
+
+      this.isSearchByPlate = true;
 
       this.form.addControl('letter1', this.fb.control('', letterValidators));
       this.form.addControl('letter2', this.fb.control('', letterValidators));
       this.form.addControl('letter3', this.fb.control('', letterValidators));
     } else {
+      this.isSearchByPlate = false;
       this.form.removeControl('letter1');
       this.form.removeControl('letter2');
       this.form.removeControl('letter3');
@@ -209,7 +217,7 @@ export class InquiryServiceComponent {
     this.http
       .post<any>(
         this.baseUrl + '/api/NonNetworkWaterLicenseAutomation/search',
-        body
+        body,
       )
       .subscribe({
         next: (res) => {
@@ -269,5 +277,51 @@ export class InquiryServiceComponent {
 
   closeModal() {
     this.showModal = false;
+  }
+
+  validateArabic(event: InputEvent) {
+    const nextChar = event.data; // The character being typed
+
+    // 1. If user is deleting (data is null), allow it
+    if (!nextChar) return;
+
+    // 2. If it's not Arabic OR if there is already a character (enforce length 1)
+    const currentVal = (event.target as HTMLInputElement).value;
+
+    if (!this.arabicRegex.test(nextChar) || currentVal.length >= 1) {
+      event.preventDefault(); // This stops the character from appearing in the box
+    }
+  }
+
+  validateInput(
+    event: any,
+    type: 'arabic' | 'number' | 'string',
+    limit: number,
+  ) {
+    const nextChar = event.data;
+    const currentVal = event.target.value;
+
+    if (!nextChar) return; // Allow deletion
+
+    let regex: RegExp;
+
+    switch (type) {
+      case 'arabic': {
+        regex = /^[\u0600-\u06FF]$/;
+        break;
+      }
+      case 'number': {
+        regex = /^[0-9]$/;
+        break;
+      }
+      default: {
+        regex = /^[a-zA-Z0-9-]$/;
+      }
+    }
+
+    // Strict rejection
+    if (!regex.test(nextChar) || currentVal.length >= limit) {
+      event.preventDefault();
+    }
   }
 }
