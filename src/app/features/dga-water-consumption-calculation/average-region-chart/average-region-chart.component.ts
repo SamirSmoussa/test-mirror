@@ -299,7 +299,7 @@ export class AverageRegionChartComponent {
                 `;
         },
       },
-      legend: {},
+      legend: { show: true, selectedMode: false, icon: 'none' },
       xAxis: horizontal
         ? { type: 'value', min: 0, max: maxValue }
         : { type: 'category', data: categories, axisLabel: { interval: 0, show: this.showAxisLabels() }, axisTick: { alignWithLabel: true } },

@@ -72,7 +72,17 @@ export class ChartMonthlyBillComponent implements OnChanges {
                     `;
                 }
             },
-            legend: {},
+            legend: {
+                show: true,
+                selectedMode: false,
+                icon: 'image://assets/images/Saudi_Riyal_Symbol.svg',
+                itemGap: 10,
+                textStyle: {
+                    color: '#333',
+                    fontSize: 14,
+                    fontWeight: 'bold',
+                }
+            },
             xAxis: horizontal
                 ? { type: 'value', min: 0, max: maxValue }
                 : { type: 'category', data: categories, axisLabel: { interval: 0 }, axisTick: { alignWithLabel: true } },
@@ -98,9 +108,9 @@ export class ChartMonthlyBillComponent implements OnChanges {
                             overflow: 'break',
                         },
                         data: [
-                            horizontal 
-                            ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
-                            : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
+                            horizontal
+                                ? { xAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
+                                : { yAxis: avg, name: labelAvg, lineStyle: { color: '#FF0000' } }
                         ],
                     } : undefined
                 },
