@@ -21,7 +21,7 @@
           {{
           en == "en"
           ? "A government website registered with the Digital Government Authority"
- : "موقع حكومي مسجل لدى هيئة الحكومة الرقمية"
+          : "موقع حكومي مسجل لدى هيئة الحكومة الرقمية"
           }}
         </p>
 
@@ -61,8 +61,8 @@
             <p class="text-[16px] font-normal text-[#6C737F]">
               {{
               en == "en"
-               ? "Secured governments websites in the Kingdom of Saudi Arabia use Https encryption."
-  : "المواقع الحكومية الآمنة في المملكة العربية السعودية تستخدم تشفير HTTPS."
+              ? "Secured governments websites in the Kingdom of Saudi Arabia use Https encryption."
+              : "المواقع الحكومية الآمنة في المملكة العربية السعودية تستخدم تشفير HTTPS."
               }}
             </p>
           </div>
@@ -74,17 +74,18 @@
           <div class="flex flex-col gap-2 leading-relaxed">
             <h2 class="text-[18px] font-semibold">
               {{
-  en == "en"
-  ? "Official Saudi Government website URL ends with "
-  : "رابط الموقع الرسمي للحكومة السعودية ينتهي بـ"
+              en == "en"
+              ? "Official Saudi Government website URL ends with "
+              : "رابط الموقع الرسمي للحكومة السعودية ينتهي بـ"
               }}
               <span class="text-[#1B8354]">.gov.sa</span>
             </h2>
             <p class="text-[16px] font-normal text-[#6C737F]">
               {{
-  en == "en"
-  ? "Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with .gov.sa."
-  : "الموقع الذي يتبع جهة حكومية رسمية في المملكة العربية السعودية ينتهي دائمًا بـ ‎.gov.sa"
+              en == "en"
+              ? "Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with
+              .gov.sa."
+              : "الموقع الذي يتبع جهة حكومية رسمية في المملكة العربية السعودية ينتهي دائمًا بـ ‎.gov.sa"
               }}
             </p>
           </div>
@@ -375,7 +376,35 @@
               class="absolute bottom-0 right-0 left-0 list-none w-[90%] mx-auto h-[6px] rounded-full hidden group-hover:block group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]">
             </div>
           </button>
+
+
         </div>
+        <!-- <div>
+          <app-dga-button (click)="redirectToEservice()" [title]="en == 'en' ? 'Rigester' : 'تسجيل الدخول'"
+            [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] px-1 text-white'">
+          </app-dga-button>
+        </div> -->
+        <button (click)="redirectToEservice()"
+          class="relative list-none h-full flex rounded-[4px] justify-center items-center px-4 group gap-2 active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] whitespace-nowrap"
+          [ngClass]="
+              searchButton
+                ? 'text-white !bg-[var(--navbar-bg-color-active)] hover:!bg-[var(--navbar-bg-color-hover)] active:!bg-[var(--navbar-bg-color)] hover:text-white'
+                : 'hover:bg-[var(--bg-gray-card-hover)]  active:bg-[var(--bg-gray-card-active)] hover:text-[var(--dga-black-text-color)] active:text-[var(--dga-black-text-color)] text-[var(--dga-black-text-color)]'
+            ">
+          <div class="absolute bottom-0 left-0 right-0 h-[6px] w-[90%] mx-auto rounded-full" [ngClass]="
+                searchButton
+                  ? 'block !bg-[var(--dga-green-border-color)]'
+                  : 'hidden group-hover:block  group-hover:bg-gray-400 group-active:bg-[var(--dga-black-text-color)]'
+              "></div>
+
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M6.19416 14.8369C9.74816 12.7209 14.2525 12.7207 17.8065 14.8369C17.9227 14.9061 18.0659 14.9875 18.2283 15.0791C18.9412 15.4812 20.0195 16.089 20.7576 16.8115C21.2193 17.2634 21.6574 17.8593 21.7371 18.5889C21.8219 19.3647 21.4835 20.0924 20.8045 20.7393C19.6331 21.8553 18.2273 22.75 16.409 22.75H7.59064C5.77245 22.7499 4.36654 21.8553 3.19514 20.7393C2.51633 20.0924 2.17777 19.3646 2.26252 18.5889C2.34227 17.8593 2.78132 17.2634 3.24299 16.8115C3.98115 16.0891 5.05859 15.4812 5.77131 15.0791C5.93392 14.9874 6.07788 14.9062 6.19416 14.8369ZM17.0389 16.126C13.9578 14.2914 10.0429 14.2915 6.96174 16.126C6.79389 16.2259 6.60946 16.3302 6.41682 16.4395C5.70421 16.8437 4.87191 17.316 4.29182 17.8838C3.93175 18.2363 3.77829 18.5273 3.75373 18.752C3.73429 18.9303 3.77984 19.2242 4.23029 19.6533C5.26607 20.6401 6.31831 21.2499 7.59064 21.25H16.409C17.6815 21.25 18.7345 20.6402 19.7703 19.6533C20.2206 19.2243 20.2654 18.9303 20.2459 18.752C20.2214 18.5273 20.068 18.2363 19.7078 17.8838C19.1277 17.316 18.2954 16.8437 17.5828 16.4395C17.3903 16.3302 17.2066 16.2259 17.0389 16.126ZM11.9998 1.25C14.8993 1.25 17.2498 3.6005 17.2498 6.5C17.2498 9.39949 14.8993 11.75 11.9998 11.75C9.10033 11.75 6.74982 9.39949 6.74982 6.5C6.74982 3.6005 9.10033 1.25 11.9998 1.25ZM11.9998 2.75C9.92876 2.75 8.24982 4.42893 8.24982 6.5C8.24982 8.57107 9.92876 10.25 11.9998 10.25C14.0709 10.25 15.7498 8.57107 15.7498 6.5C15.7498 4.42893 14.0709 2.75 11.9998 2.75Z"
+              fill="#161616" />
+          </svg>
+
+          {{ en == "en" ? "Login" : "تسجيل الدخول" }}
+        </button>
       </div>
 
       <!-- Mobile Icon -->
