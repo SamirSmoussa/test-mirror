@@ -5,8 +5,8 @@
   [language]="en"
   [isBodyOverlapped]="true"
 >
-  <form [formGroup]="form" class="w-3/5 m-auto flex flex-col items-center">
-    <div class="grid grid-cols-2 gap-3 my-4">
+  <form [formGroup]="form" class="w-3/5 m-auto flex flex-col  items-center">
+    <div class="grid gap-3  my-4" [ngClass]="isSearchByPlate? 'md:grid-cols-3 ' : 'md:grid-cols-2'">
       <app-dropdown-input
         formControlName="type"
         [label]="en == 'en' ? 'Search Type' : 'نوع البحث'"
@@ -15,16 +15,50 @@
         [isRequired]="true"
       >
       </app-dropdown-input>
+@if (isSearchByPlate) {
+    <div class="animate-fade-in " dir="rtl">
+      <div class="grid grid-cols-3 gap-4">
+        <app-text-input-modern-temp
+        [formControl]="$any(form.get('letter1'))"
+        [label]="en == 'en' ? 'Letter 1' : 'حرف ١'"
+        [isRequired]="true"
+        placeholder="أ"
+        (keydown)="handleKeyDown($event,'letter1')"
+          class="text-center"
+        ></app-text-input-modern-temp>
+
+        <app-text-input-modern-temp
+          [formControl]="$any(form.get('letter2'))"
+          [label]="en == 'en' ? 'Letter 2' : 'حرف ٢'"
+          [isRequired]="true"
+          placeholder="ب"      
+          (keydown)="handleKeyDown($event,'letter2')"
+        ></app-text-input-modern-temp>
+
+        <app-text-input-modern-temp
+          [formControl]="$any(form.get('letter3'))"
+          [label]="en == 'en' ? 'Letter 3' : 'حرف ٣'"
+          [isRequired]="true"
+          placeholder="ج"
+          (keydown)="handleKeyDown($event,'letter3')"
+
+        ></app-text-input-modern-temp>
+      </div>
+    </div>
+  }
 
       <app-text-input-modern-temp
         [formControl]="$any(form.get('value'))"
         [label]="en == 'en' ? 'Value' : 'الرقم'"
         [isRequired]="true"
+         (focusin)="forceSelect($event)"
+         (beforeinput)="isSearchByPlate ? validateInput($event, 'number', 4): validateInput($event, 'number', 6)"
         [placeholder]="
           valuePlaceholder ||
           (en == 'en' ? 'Select search type first' : 'اختر نوع البحث أولاً')
         "
       >
+
       </app-text-input-modern-temp>
     </div>
 
@@ -34,6 +68,7 @@
         [title]="en == 'en' ? 'Inquiry' : 'استعلام'"
         [disabled]="form.invalid"
         (click)="submit()"
+        
         [color]="
           'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
         "

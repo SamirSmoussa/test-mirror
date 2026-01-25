@@ -12,12 +12,16 @@ import { ToastrService } from 'ngx-toastr';
 import { catchError, Observable, throwError } from 'rxjs';
 import { DgaToasterService } from '../../_shared/_dga-toaster/services/dga-toaster.service';
 import { SweetAlertService } from '../../_shared/_services/sweet-alert.service';
+import { SKIP_GLOBAL_ERROR_INTERCEPTOR } from './skip-error-interceptor.context';
 
 // This interceptor is used to catch errors from the API and display them to the user.
 export const errorInterceptor: HttpInterceptorFn = (
   req: HttpRequest<unknown>,
   next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> => {
+  if (req.context.get(SKIP_GLOBAL_ERROR_INTERCEPTOR)) {
+    return next(req);
+  }
   const router = inject(Router);
   const toastr = inject(ToastrService);
   const sweetAlertService = inject(SweetAlertService);
