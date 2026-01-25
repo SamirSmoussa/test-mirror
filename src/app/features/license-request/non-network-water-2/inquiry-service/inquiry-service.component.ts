@@ -223,7 +223,6 @@ export class InquiryServiceComponent {
         next: (res) => {
           this.showLoadingLogo = false;
           this.showModal = true;
-
           // لا توجد بيانات
           if (!res || res.status == null) {
             this.noData = true;
@@ -345,5 +344,15 @@ export class InquiryServiceComponent {
     if (!regex.test(nextChar) || currentVal.length >= limit) {
       event.preventDefault();
     }
+  }
+
+  formatPlateNumber(plateNumber: string): string {
+    const parts = plateNumber.trim().split(' ');
+
+    if (parts.length !== 4) return plateNumber; // Invalid format
+
+    const [numbers, letter3, letter2, letter1] = parts;
+
+    return `${numbers} ${letter3} ${letter2} ${letter1} `;
   }
 }

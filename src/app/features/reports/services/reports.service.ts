@@ -19,7 +19,7 @@ export class ReportsService {
       fileUrl:
         this.en === 'ar'
           ? this.cdn + 'Reports/AnnualReport2024.pdf'
-          : this.cdn + 'Reports/AnnualReport2024_en%5B1%5D.pdf',
+          : this.cdn + 'Reports/AnnualReport2024.pdf',
       date: '2025',
       img:
         this.en === 'ar'
