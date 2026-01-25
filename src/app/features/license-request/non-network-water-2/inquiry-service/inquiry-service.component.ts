@@ -223,7 +223,6 @@ export class InquiryServiceComponent {
         next: (res) => {
           this.showLoadingLogo = false;
           this.showModal = true;
-
           // لا توجد بيانات
           if (!res || res.status == null) {
             this.noData = true;
@@ -279,20 +278,42 @@ export class InquiryServiceComponent {
     this.showModal = false;
   }
 
-  validateArabic(event: InputEvent) {
-    const nextChar = event.data; // The character being typed
+  handleKeyDown(event: KeyboardEvent, controllerName: string) {
+    // 1. Allow functional keys (Backspace, Tab, etc.)
+    if (event.key.length !== 1) return;
 
-    // 1. If user is deleting (data is null), allow it
-    if (!nextChar) return;
+    // 2. Stop the browser's default behavior immediately
+    event.preventDefault();
 
-    // 2. If it's not Arabic OR if there is already a character (enforce length 1)
-    const currentVal = (event.target as HTMLInputElement).value;
+    const newChar = event.key;
 
-    if (!this.arabicRegex.test(nextChar) || currentVal.length >= 1) {
-      event.preventDefault(); // This stops the character from appearing in the box
+    // 3. Run your Validation Logic here
+    // Only proceed if the character is Arabic (or whatever your criteria is)
+    const arabicRegex = /[\u0600-\u06FF]/;
+    if (!arabicRegex.test(newChar)) {
+      console.log('Invalid character blocked');
+      return;
+    }
+
+    // 4. Manual Replacement
+    const input = event.target as HTMLInputElement;
+    input.value = newChar; // Visual update
+    this.form.get(controllerName)?.setValue(newChar); // Form update
+    this.form.get(controllerName)?.markAsDirty();
+  }
+  forceSelect(event: Event) {
+    // event.currentTarget is the <app-text-input-modern-temp>
+    const host = event.currentTarget as HTMLElement;
+    const input = host.querySelector('input');
+
+    if (input) {
+      // Timeout ensures the browser has finished positioning the cursor
+      // before we tell it to select everything
+      setTimeout(() => {
+        input.select();
+      }, 0);
     }
   }
-
   validateInput(
     event: any,
     type: 'arabic' | 'number' | 'string',
@@ -323,5 +344,15 @@ export class InquiryServiceComponent {
     if (!regex.test(nextChar) || currentVal.length >= limit) {
       event.preventDefault();
     }
+  }
+
+  formatPlateNumber(plateNumber: string): string {
+    const parts = plateNumber.trim().split(' ');
+
+    if (parts.length !== 4) return plateNumber; // Invalid format
+
+    const [numbers, letter3, letter2, letter1] = parts;
+
+    return `${numbers} ${letter3} ${letter2} ${letter1} `;
   }
 }
