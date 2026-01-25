@@ -313,44 +313,17 @@
     </div>
   </div>
  }
- <!-- hint end -->
-
-@if(showHinitOfTankerImage){
-<div class="space-y-3">
-<div>
-  <app-file-dropzone  [control]="$any(form.get('tankerImage'))"
-    [label]="en == 'en' ? 'Tanker Image' : ' صورة الناقلة'" [maxFileSize]="2 * 1024 * 1024"
-    [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [isRequired]="true"  >
-  </app-file-dropzone>
-</div>
-
-<div>
-  <app-file-dropzone  [control]="$any(form.get('plateImage'))"
-  [label]="en == 'en' ? 'Plate Image' : ' صورة اللوحة'" [maxFileSize]="2 * 1024 * 1024"
-  [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']"  [isRequired]="true"  >  
-  </app-file-dropzone>
-</div>
-
-
-</div>
-
-}@else {
-
-
-  <app-file-dropzone  [control]="$any(form.get('attachmentFile'))"
-    [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
-    [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
-      en == 'en'
-        ? 'If Combine all your files in 1 PDF document.'
-        : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
-    " [isRequired]="true">
-    
-  
-  </app-file-dropzone>
-}
-
-
-
+ <!-- hint eىd -->
+   <app-file-dropzone  [control]="$any(form.get('attachmentFile'))"
+     [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
+     [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
+       en == 'en'
+         ? 'If Combine all your files in 1 PDF document.'
+         : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'
+     " [isRequired]="true">
+     
+   
+   </app-file-dropzone>
  </div>
            
             </ng-container>
