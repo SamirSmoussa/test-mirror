@@ -23,8 +23,7 @@
         [label]="en == 'en' ? 'Letter 1' : 'حرف ١'"
         [isRequired]="true"
         placeholder="أ"
-        (beforeinput)="validateInput($event,'arabic', 1)"
-
+        (keydown)="handleKeyDown($event,'letter1')"
           class="text-center"
         ></app-text-input-modern-temp>
 
@@ -32,8 +31,8 @@
           [formControl]="$any(form.get('letter2'))"
           [label]="en == 'en' ? 'Letter 2' : 'حرف ٢'"
           [isRequired]="true"
-          placeholder="ب"
-           (beforeinput)="validateInput($event,'arabic', 1)"
+          placeholder="ب"      
+          (keydown)="handleKeyDown($event,'letter2')"
         ></app-text-input-modern-temp>
 
         <app-text-input-modern-temp
@@ -41,7 +40,7 @@
           [label]="en == 'en' ? 'Letter 3' : 'حرف ٣'"
           [isRequired]="true"
           placeholder="ج"
-         (beforeinput)="validateInput($event,'arabic', 1)"
+          (keydown)="handleKeyDown($event,'letter3')"
 
         ></app-text-input-modern-temp>
       </div>
@@ -52,6 +51,7 @@
         [formControl]="$any(form.get('value'))"
         [label]="en == 'en' ? 'Value' : 'الرقم'"
         [isRequired]="true"
+         (focusin)="forceSelect($event)"
          (beforeinput)="isSearchByPlate ? validateInput($event, 'number', 4): validateInput($event, 'number', 6)"
         [placeholder]="
           valuePlaceholder ||
