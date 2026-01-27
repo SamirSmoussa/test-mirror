@@ -13,7 +13,11 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchInputComponent } from '../../../../_shared/_forms/search-input/search-input.component';
 import { DropdownInputComponent } from '../../../../_shared/_forms/dropdown-input/dropdown-input.component';
 import { PaginationComponent } from '../../../../_shared/dga-components/components-list/pagination/pagination.component';
-import { UnifiedPaginationComponent, PaginationConfig, PaginationEvent } from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
+import {
+  UnifiedPaginationComponent,
+  PaginationConfig,
+  PaginationEvent,
+} from '../../../../_shared/dga-components/unified-pagination/unified-pagination.component';
 
 interface NewsApiResponse {
   hasNext: boolean;
@@ -41,8 +45,8 @@ interface NewsApiResponse {
     SearchInputComponent,
     DropdownInputComponent,
     RouterModule,
-    UnifiedPaginationComponent
-  ]
+    UnifiedPaginationComponent,
+  ],
 })
 export class DgaAllNewsComponent implements OnInit {
   // News and display data
@@ -69,7 +73,7 @@ export class DgaAllNewsComponent implements OnInit {
     hasPrevious: false,
     language: 'en', // Will be set based on current language
     showPageInfo: true,
-    maxVisiblePages: 5
+    maxVisiblePages: 5,
   };
 
   // Loading state
@@ -100,11 +104,11 @@ export class DgaAllNewsComponent implements OnInit {
   sort = [
     {
       value: 'Descending',
-      label: this.en === 'en' ? 'Descending' : 'تنازلي',
+      label: this.en === 'en' ? 'Descending' : 'الأحدث',
     },
     {
       value: 'Ascending',
-      label: this.en === 'en' ? 'Ascending' : 'تصاعدي',
+      label: this.en === 'en' ? 'Ascending' : 'الأقدم',
     },
   ];
 
@@ -135,8 +139,8 @@ export class DgaAllNewsComponent implements OnInit {
         // Filter items based on language and draft status
         if (response && response.items && response.items.length > 0) {
           // Filter out draft items based on current language
-          const filteredItems = response.items.filter(item => {
-            if (this.en === "en") {
+          const filteredItems = response.items.filter((item) => {
+            if (this.en === 'en') {
               return item.newsEn && item.newsEn.isDraft == false;
             } else {
               return item.newsAr && item.newsAr.isDraft === false;
@@ -158,7 +162,7 @@ export class DgaAllNewsComponent implements OnInit {
           totalCount: response.totalCount,
           itemsPerPage: response.pageSize,
           hasNext: response.hasNext,
-          hasPrevious: response.hasPrevious
+          hasPrevious: response.hasPrevious,
         });
 
         // Store all news for client-side filtering
@@ -172,7 +176,7 @@ export class DgaAllNewsComponent implements OnInit {
       error: (error) => {
         console.error('Error fetching news:', error);
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -182,7 +186,7 @@ export class DgaAllNewsComponent implements OnInit {
   private updatePaginationConfig(updates: Partial<PaginationConfig>): void {
     this.paginationConfig = {
       ...this.paginationConfig,
-      ...updates
+      ...updates,
     };
   }
 
@@ -213,7 +217,7 @@ export class DgaAllNewsComponent implements OnInit {
       if (this.searchTerm) {
         // For client-side filtering
         this.updatePaginationConfig({
-          currentPage: this.paginationConfig.currentPage + 1
+          currentPage: this.paginationConfig.currentPage + 1,
         });
         this.updateCurrentPageData();
       } else {
@@ -231,7 +235,7 @@ export class DgaAllNewsComponent implements OnInit {
       if (this.searchTerm) {
         // For client-side filtering
         this.updatePaginationConfig({
-          currentPage: this.paginationConfig.currentPage - 1
+          currentPage: this.paginationConfig.currentPage - 1,
         });
         this.updateCurrentPageData();
       } else {
@@ -245,11 +249,15 @@ export class DgaAllNewsComponent implements OnInit {
    * Handle go to specific page
    */
   private handleGoToPage(page: number): void {
-    if (page !== this.paginationConfig.currentPage && page >= 1 && page <= this.paginationConfig.totalPages) {
+    if (
+      page !== this.paginationConfig.currentPage &&
+      page >= 1 &&
+      page <= this.paginationConfig.totalPages
+    ) {
       if (this.searchTerm) {
         // For client-side filtering
         this.updatePaginationConfig({
-          currentPage: page
+          currentPage: page,
         });
         this.updateCurrentPageData();
       } else {
@@ -263,9 +271,13 @@ export class DgaAllNewsComponent implements OnInit {
    * Set meta tags for SEO
    */
   setMetaTags(): void {
-    const title = this.en === 'en' ? 'SWA | News Stream' : 'الهيئة السعودية للمياه | تدفق الأخبار';
+    const title =
+      this.en === 'en'
+        ? 'SWA | News Stream'
+        : 'الهيئة السعودية للمياه | تدفق الأخبار';
     const description = this.en === 'en' ? 'News Feed' : 'تغذية الأخبار';
-    const defaultImage = this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
+    const defaultImage =
+      this.urlService.urlWithoutLang + 'assets/images/default_meta_image.png';
 
     // Set the page title
     this.titleService.setTitle(title);
@@ -279,9 +291,10 @@ export class DgaAllNewsComponent implements OnInit {
     // Set keywords meta tags
     this.metaService.updateTag({
       name: 'keywords',
-      content: this.en === 'en'
-        ? 'Saudi Water Authority, SWA, News Feed, News Stream'
-        : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار, تدفق الأخبار',
+      content:
+        this.en === 'en'
+          ? 'Saudi Water Authority, SWA, News Feed, News Stream'
+          : 'الهيئة السعودية للمياه, SWA, تغذية الأخبار, تدفق الأخبار',
     });
 
     this.metaService.updateTag({ name: 'description', content: description });
@@ -323,8 +336,12 @@ export class DgaAllNewsComponent implements OnInit {
    * Update the data for the current page when using client-side filtering
    */
   updateCurrentPageData(): void {
-    const startIndex = (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
-    const endIndex = Math.min(startIndex + this.itemsPerPage, this.filteredNews.length);
+    const startIndex =
+      (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
+    const endIndex = Math.min(
+      startIndex + this.itemsPerPage,
+      this.filteredNews.length,
+    );
     this.paginatedCards = this.filteredNews.slice(startIndex, endIndex);
 
     // Update pagination configuration based on filtered data
@@ -332,7 +349,9 @@ export class DgaAllNewsComponent implements OnInit {
       totalCount: this.filteredNews.length,
       totalPages: Math.ceil(this.filteredNews.length / this.itemsPerPage),
       hasPrevious: this.paginationConfig.currentPage > 1,
-      hasNext: this.paginationConfig.currentPage < Math.ceil(this.filteredNews.length / this.itemsPerPage)
+      hasNext:
+        this.paginationConfig.currentPage <
+        Math.ceil(this.filteredNews.length / this.itemsPerPage),
     });
   }
 
@@ -361,9 +380,10 @@ export class DgaAllNewsComponent implements OnInit {
 
     // Filter news based on search term
     const searchTermLower = this.searchTerm.toLowerCase();
-    this.filteredNews = this.allNews.filter(item =>
-    (item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
-      item.newsEn.title?.toLowerCase().includes(searchTermLower))
+    this.filteredNews = this.allNews.filter(
+      (item) =>
+        item.newsAr.title?.toLowerCase().includes(searchTermLower) ||
+        item.newsEn.title?.toLowerCase().includes(searchTermLower),
     );
 
     // Reset to first page of filtered results
@@ -443,14 +463,19 @@ export class DgaAllNewsComponent implements OnInit {
    * @deprecated Use paginationConfig instead
    */
   get startItem(): number {
-    return this.paginationConfig.totalCount === 0 ? 0 : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
+    return this.paginationConfig.totalCount === 0
+      ? 0
+      : (this.paginationConfig.currentPage - 1) * this.itemsPerPage + 1;
   }
 
   /**
    * @deprecated Use paginationConfig instead
    */
   get endItem(): number {
-    return Math.min(this.startItem + this.itemsPerPage - 1, this.paginationConfig.totalCount);
+    return Math.min(
+      this.startItem + this.itemsPerPage - 1,
+      this.paginationConfig.totalCount,
+    );
   }
 
   /**

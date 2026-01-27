@@ -21,7 +21,10 @@ export class ReportsService {
           ? this.cdn + 'Reports/AnnualReport2024.pdf'
           : this.cdn + 'Reports/AnnualReport2024.pdf',
       date: '2025',
-      img: '/assets/images/reports/annulReport2024.jpg',
+      img:
+        this.en === 'ar'
+          ? '/assets/images/reports/annulReport2024.jpg'
+          : '/assets/images/reports/annulReport2024.jpg',
       color: '#DBA102',
     },
     {
