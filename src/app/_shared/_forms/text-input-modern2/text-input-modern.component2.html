@@ -35,8 +35,14 @@
         [attr.inputmode]="inputMode" [attr.pattern]="type === 'numeric' ? '[0-9]*' : null"
         [attr.max]="isBirthDate ? today : null" [maxlength]="exactLength || null" />
 
-      <span class="border_dga"></span>
-      <span class="textarea_border_dga"></span>
+      <span class="border_dga" [ngClass]="{
+        'invalid-line': control.invalid && (control.dirty || control.touched),
+        'valid-line': control.valid && (control.dirty || control.touched)
+      }"></span>
+      <span class="textarea_border_dga" [ngClass]="{
+        'invalid-line': control.invalid && (control.dirty || control.touched),
+        'valid-line': control.valid && (control.dirty || control.touched)
+      }"></span>
       <button *ngIf="type === 'password'" (click)="togglePassword()" type="button"
         class="absolute right-2 top-1/2 transform -translate-y-1/2 focus:outline-none">
         <svg *ngIf="!isPasswordVisible" width="16" height="16" viewBox="0 0 16 16" fill="none"
