@@ -268,7 +268,7 @@ export class InquiryServiceComponent {
           this.noData = true;
           this.errorMessage =
             this.en === 'en'
-              ? 'There is no license or application linked to the entered information.'
+              ? 'There is no license or request with the current inputs.'
               : 'لا يتوفر ترخيص أو طلب مرتبط بالمدخلات الحالية.';
         },
       });
