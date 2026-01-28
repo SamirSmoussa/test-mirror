@@ -268,8 +268,8 @@ export class InquiryServiceComponent {
           this.noData = true;
           this.errorMessage =
             this.en === 'en'
-              ? 'Invalid number or no data found'
-              : 'الرقم المدخل غير صحيح أو لا توجد بيانات';
+              ? 'There is no license or application linked to the entered information.'
+              : 'لا يتوفر ترخيص أو طلب مرتبط بالمدخلات الحالية.';
         },
       });
   }
