@@ -75,9 +75,9 @@ export class InquiryServiceComponent {
   ];
 
   patterns: any = {
-    1: /^[a-zA-Z0-9-]{6,}$/,
-    2: /^[a-zA-Z0-9-]{6,}$/,
-    3: /^[a-zA-Z0-9-]{6,}$/,
+    1: /^[a-zA-Z0-9-]{8,}$/,
+    2: /^[a-zA-Z0-9-]{8,}$/,
+    3: /^[a-zA-Z0-9-]{8,}$/,
     4: /^[0-9]{1,4}$/,
   };
 
