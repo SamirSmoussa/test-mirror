@@ -321,7 +321,7 @@ export class InquiryServiceComponent {
       case 1:
         return this.validateInput(event, 'string', 8);
       case 2:
-        return this.validateInput(event, 'string', 16);
+        return this.validateInput(event, 'number', 16);
       case 3:
         this.validateInput(event, 'string', 12);
         break;
