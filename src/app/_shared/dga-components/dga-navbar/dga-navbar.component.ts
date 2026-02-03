@@ -86,7 +86,10 @@ export class DgaNavbarComponent implements OnInit {
   }
 
   redirectToEservice() {
-    window.open('https://e-services.swa.gov.sa/ar/auth/login');
+    if (environment.production) {
+      window.open('https://e-services.swa.gov.sa/ar/auth/login');
+    }
+    window.open('https://e-services-tst.swa.gov.sa/ar/auth/login');
   }
 
   get imageSource(): string {
