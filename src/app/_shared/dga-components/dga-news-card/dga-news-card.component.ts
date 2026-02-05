@@ -28,5 +28,11 @@ export class DgaNewsCardComponent {
   en = $localize`:@@en:en`
 
 
+  extractText(html: string) {
+    if (!html) return '';
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div.textContent?.trim() || '';
+  }
 
 }

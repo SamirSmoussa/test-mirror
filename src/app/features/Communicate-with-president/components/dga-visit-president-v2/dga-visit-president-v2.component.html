@@ -236,7 +236,7 @@
           <!-- Upload File -->
           <app-file-dropzone class="lg:col-span-2" [control]="$any(form.get('requestFile'))"
             [label]="en == 'en' ? 'Upload File' : 'إرفاق ملف'" [maxFileSize]="2 * 1024 * 1024"
-            [allowedExtensions]="['pdf']" [description]="
+            [allowedExtensions]="['pdf']" [isRequired]="false" [description]="
         en == 'en'
           ? 'Combine all your files in 1 PDF document.'
           : 'قم بدمج جميع ملفاتك في مستند PDF واحد.'

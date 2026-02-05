@@ -75,9 +75,9 @@ export class InquiryServiceComponent {
   ];
 
   patterns: any = {
-    1: /^[a-zA-Z0-9-]{6,}$/,
-    2: /^[a-zA-Z0-9-]{6,}$/,
-    3: /^[a-zA-Z0-9-]{6,}$/,
+    1: /^[a-zA-Z0-9-]{8,}$/,
+    2: /^[a-zA-Z0-9-]{8,}$/,
+    3: /^[a-zA-Z0-9-]{8,}$/,
     4: /^[0-9]{1,4}$/,
   };
 
@@ -268,8 +268,8 @@ export class InquiryServiceComponent {
           this.noData = true;
           this.errorMessage =
             this.en === 'en'
-              ? 'Invalid number or no data found'
-              : 'الرقم المدخل غير صحيح أو لا توجد بيانات';
+              ? 'There is no license or request with the current inputs.'
+              : 'لا يتوفر ترخيص أو طلب مرتبط بالمدخلات الحالية.';
         },
       });
   }
@@ -314,6 +314,24 @@ export class InquiryServiceComponent {
       }, 0);
     }
   }
+
+  limitTextInputLengthBasedOnType() {
+    const type = this.form.get('type')?.value;
+    switch (type) {
+      case 1:
+        return this.validateInput(event, 'string', 8);
+      case 2:
+        return this.validateInput(event, 'string', 16);
+      case 3:
+        this.validateInput(event, 'number', 12);
+        break;
+      case 4:
+        return this.validateInput(event, 'number', 4);
+      default:
+        return this.validateInput(event, 'string', 8);
+    }
+  }
+
   validateInput(
     event: any,
     type: 'arabic' | 'number' | 'string',

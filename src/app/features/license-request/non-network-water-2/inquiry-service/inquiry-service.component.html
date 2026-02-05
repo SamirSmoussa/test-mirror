@@ -52,7 +52,7 @@
         [label]="en == 'en' ? 'Value' : 'الرقم'"
         [isRequired]="true"
          (focusin)="forceSelect($event)"
-         (beforeinput)="isSearchByPlate ? validateInput($event, 'number', 4): validateInput($event, 'number', 6)"
+         (beforeinput)="limitTextInputLengthBasedOnType()"
         [placeholder]="
           valuePlaceholder ||
           (en == 'en' ? 'Select search type first' : 'اختر نوع البحث أولاً')

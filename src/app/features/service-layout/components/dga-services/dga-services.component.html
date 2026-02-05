@@ -10,7 +10,7 @@
 <!-- Header Section -->
 
 <app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
-  [isBodyOverlapped]="true" [buttonContent]="buttonContent"
+  [isBodyOverlapped]="true"
   [link]=" environment.production ? 'https://e-services.swa.gov.sa/ar/auth/login' : 'https://e-services-tst.swa.gov.sa/ar/auth/login'">
 
   <!-- Search -->
@@ -52,7 +52,7 @@
         <app-dga-card-service
           *ngIf="!(service.id == '250' && isProduction) && (service.isAi == undefined || service.isAi == null)"
           [data]="service" [icon]="true" [desc]="true" data-aos="fade-up" data-aos-once="true"
-          [attr.data-aos-delay]="i * 100"  data-aos-duration="500" data-aos-easing="ease-in-out">
+          [attr.data-aos-delay]="i * 100" data-aos-duration="500" data-aos-easing="ease-in-out">
         </app-dga-card-service>
 
         <!-- AI Service Card -->

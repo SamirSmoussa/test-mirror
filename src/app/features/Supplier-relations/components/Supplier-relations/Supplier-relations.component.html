@@ -16,8 +16,8 @@
         </div>
 
         <div class="relative w-full xl:w-[40%] xl:h-[400px] overflow-hidden rounded-xl">
-          <img src="{{cdn}}/images/supplier_hero_image_v2.webp" class="object-cover object-center w-full h-full"
-            [attr.alt]="en == 'en' ? 'Overview' : 'نظرة عامة'" />
+          <img src="{{cdn}}/images/supplier_hero_image_v2.webp" [title]="en == 'en' ? 'Overview' : 'نظرة عامة'"
+            class="object-cover object-center w-full h-full" [attr.alt]="en == 'en' ? 'Overview' : 'نظرة عامة'" />
         </div>
       </div>
     </div>
@@ -40,7 +40,7 @@
             {{ en == 'en'
             ? "The Saudi Water Authority enables suppliers to register and obtain approval through streamlined
             electronic steps, including:"
-            : "تتيح الهيئة السعودية للمياه للموردين التسجيل  عبر خطوات إلكترونية ميسّرة، تتضمن:" }}
+            : "تتيح الهيئة السعودية للمياه للموردين التسجيل عبر خطوات إلكترونية ميسّرة، تتضمن:" }}
           </p>
         </app-content>
       </div>
@@ -48,7 +48,7 @@
       <div class="flex w-full flex-col gap-y-12">
         <div *ngFor="let step of steps" class="flex gap-4" data-aos="fade-up" data-aos-duration="900"
           data-aos-easing="ease-in-out" data-aos-once="true">
-         
+
           <div
             class="border w-full border-[#D2D6DB] p-4 flex flex-col md:flex-row gap-6 rounded-2xl bg-white h-full object-cover">
             <div
@@ -122,8 +122,8 @@
                 {{ en == 'en'
                 ? 'You can view and apply for Saudi Water Authority (SWA) tenders via the'
                 : 'يمكنكم الاطلاع والتقديم على منافسات الهيئة السعودية للمياه عبر ' }}
-                <a href="https://tenders.etimad.sa/Tender/AllTendersForVisitor?&MultipleSearch=&TenderCategory=&ReferenceNumber=&TenderNumber=&agency=063002000000&ConditionaBookletRange=&PublishDateId=5&LastOfferPresentationDate=&LastOfferPresentationDate=&TenderAreasIdString=&TenderTypeId=&TenderActivityId=&TenderSubActivityId=&AgencyCode=063002000000&FromLastOfferPresentationDateString=&ToLastOfferPresentationDateString=&SortDirection=DESC&Sort=SubmitionDate&PageSize=6&IsSearch=true&ConditionaBookletRange=&PublishDateId=5&PageNumber=1" target="_blank"
-                  class="link-DGA" rel="noopener">
+                <a href="https://tenders.etimad.sa/Tender/AllTendersForVisitor?&MultipleSearch=&TenderCategory=&ReferenceNumber=&TenderNumber=&agency=063002000000&ConditionaBookletRange=&PublishDateId=5&LastOfferPresentationDate=&LastOfferPresentationDate=&TenderAreasIdString=&TenderTypeId=&TenderActivityId=&TenderSubActivityId=&AgencyCode=063002000000&FromLastOfferPresentationDateString=&ToLastOfferPresentationDateString=&SortDirection=DESC&Sort=SubmitionDate&PageSize=6&IsSearch=true&ConditionaBookletRange=&PublishDateId=5&PageNumber=1"
+                  target="_blank" class="link-DGA" rel="noopener">
                   {{ en == 'en' ? 'Etimad Platform' : 'منصة اعتماد' }}
                 </a>.
               </p>

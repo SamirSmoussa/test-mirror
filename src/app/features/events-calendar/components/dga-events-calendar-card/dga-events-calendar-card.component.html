@@ -6,7 +6,8 @@
 
   <!-- img -->
   <div div *ngIf="event">
-    <img [src]="getImageUrl(event)" [alt]="en === 'ar' ? event.titleAr : event.titleEn" loading="lazy"
+    <img [src]="getImageUrl(event)" [alt]="en === 'ar' ? event.titleAr : event.titleEn"
+      [title]="en === 'ar' ? event.titleAr : event.titleEn" loading="lazy"
       class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-cover rounded-md border border-[#f3f4f6]"
       (error)="onImageError($event)" />
   </div>

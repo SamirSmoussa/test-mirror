@@ -25,6 +25,7 @@ import { MobileMenuComponent } from './mobile-menu-new/mobile-menu-new.component
 import { DropdownDGADirective } from '../../directives/dropdownDGA.directive';
 import { AcceptPolicyComponent } from '../accept-policy/accept-policy.component';
 import { environment } from '../../../../environments/environment';
+import { DgaButtonComponent } from '../dga-button/dga-button.component';
 
 @Component({
   selector: 'app-dga-navbar',
@@ -37,6 +38,7 @@ import { environment } from '../../../../environments/environment';
     MobileMenuComponent,
     DropdownDGADirective,
     AcceptPolicyComponent,
+    DgaButtonComponent,
   ],
 })
 export class DgaNavbarComponent implements OnInit {
@@ -81,6 +83,13 @@ export class DgaNavbarComponent implements OnInit {
 
   setAuthoritySectionTab(number: number) {
     this.sharedService.setAuthoritySection(number);
+  }
+
+  redirectToEservice() {
+    if (environment.production) {
+      window.open('https://e-services.swa.gov.sa/ar/auth/login');
+    }
+    window.open('https://e-services-tst.swa.gov.sa/ar/auth/login');
   }
 
   get imageSource(): string {
@@ -340,7 +349,7 @@ export class DgaNavbarComponent implements OnInit {
   @HostListener('window:DOMContentLoaded', ['$event'])
   onLoad(event: any) {
     // Call checkScreenSize once on DOMContentLoaded
-    setTimeout(() => {}, 2000);
+    setTimeout(() => { }, 2000);
 
     this.isLoaded = true;
 
