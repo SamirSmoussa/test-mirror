@@ -540,13 +540,21 @@ export class DgaRegulationsRulesComponent implements OnInit {
         this.cdn +
         'Reports/اللائحة_التنفيذية_لنظام_الماه__الخاصة_بتنظيم_أنشطة_تقديم_الخدمة.pdf',
     },
+    {
+      external: true,
+      TitleAr: 'الوثائق التنظيمية لقطاع المياه - 2026م، 1447هـ',
+      TitleEn: 'Regulatory documents in the water sector',
+      categoryAr: 'الأنظمة واللوائح',
+      categoryEn: 'Regulations and rules',
+      id: this.cdn + 'Reports/Water_Sector_Regulatory_Documents_2026_1447H.pdf',
+    },
   ];
 
   constructor(
     private metaService: Meta,
     private titleService: Title,
     private urlService: UrlService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {
     // Set pagination language based on current language
     this.paginationConfig.language = this.en === 'en' ? 'en' : 'ar';
@@ -598,7 +606,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       (this.paginationConfig.currentPage - 1) * this.itemsPerPage;
     const endIndex = Math.min(
       startIndex + this.itemsPerPage,
-      this.filteredRules.length
+      this.filteredRules.length,
     );
     this.paginatedRules = this.filteredRules.slice(startIndex, endIndex);
   }
@@ -676,7 +684,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
 
     if (this.selectedTab !== 'All') {
       this.filteredRules = this.allRules.filter(
-        (rule) => rule.categoryEn === tab
+        (rule) => rule.categoryEn === tab,
       );
     } else {
       this.filteredRules = [...this.allRules];
@@ -884,7 +892,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
   get currentPageItemsEnd(): number {
     return Math.min(
       this.currentPageItemsStart + this.itemsPerPage - 1,
-      this.paginationConfig.totalCount
+      this.paginationConfig.totalCount,
     );
   }
 
