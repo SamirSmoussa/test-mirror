@@ -1,0 +1,300 @@
+<app-dga-page-container
+  [previousRoutes]="previousRoutes"
+  [pageName]="pageName"
+  [headerContent]="headerContent"
+  [language]="en"
+  [isBodyOverlapped]="true"
+>
+  <form [formGroup]="form" class="w-3/5 m-auto flex flex-col items-center">
+    <div class="my-5">
+      <app-text-input-modern-temp
+        [formControl]="$any(form.get('value'))"
+        [label]="en == 'en' ? 'Bill Number' : 'رقم الفاتورة'"
+        [isRequired]="true"
+        [placeholder]="
+          en == 'en' ? 'Please enter the bill number' : 'ادخل رقم الفاتورة'
+        "
+      >
+      </app-text-input-modern-temp>
+    </div>
+
+    <div class="flex justify-center">
+      <app-dga-button
+        type="button"
+        [title]="en == 'en' ? 'Inquiry' : 'استعلام'"
+        [disabled]="form.invalid"
+        (click)="submit()"
+        [color]="
+          'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+        "
+      >
+      </app-dga-button>
+    </div>
+  </form>
+</app-dga-page-container>
+
+<!-- Overlay -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+  (click)="closeModal()"
+>
+  <div
+    class="bg-white p-8 rounded-2xl relative max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl scrollbar-hide"
+    (click)="$event.stopPropagation()"
+  >
+    <div>
+      <!-- ========== Invoice Details ========== -->
+      <div *ngIf="inquiryResult" class="grid grid-cols-2 gap-4 p-2">
+        <h2 class="text-xl mb-3">
+          {{ en == "en" ? "Search Result" : "نتيجة الاستعلام" }}
+        </h2>
+
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div class="px-3 py-1 border-r-4 border-green-700">
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Type:" : "حالة الفاتورة:" }}
+            </p>
+            <div class="flex justify-start items-center">
+              <p
+                [ngClass]="
+                  paied
+                    ? 'bg-green-200 text-green-800 px-3 py-1 rounded-2xl'
+                    : 'bg-red-200 text-red-800 px-3 py-1 rounded-2xl'
+                "
+              >
+                {{
+                  en == "en"
+                    ? paied
+                      ? "Paid"
+                      : "Unpaid"
+                    : paied
+                      ? "مدفوعة"
+                      : "غير مدفوعة"
+                }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div class="px-3 py-1 border-r-4 border-green-700">
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "Bill Number:" : "رقم الفاتورة:" }}
+            </p>
+            <p class="text-lg font-bold">779869828</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div class="px-3 py-1 border-r-4 border-green-700">
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "Bill Amount:" : "مبلغ الفاتورة:" }}
+            </p>
+            <p class="text-lg font-bold">
+              {{ en == "en" ? "500 SAR" : "500 ريال" }}
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div class="px-3 py-1 border-r-4 border-green-700">
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "License Expiry Date:" : "تاريخ الإستحقاق:" }}
+            </p>
+            <p class="text-lg font-bold">2025-12-31</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================ Payment Success Receipt ================ -->
+      <div *ngIf="success" class="payment-receipt-container w-full">
+        <!-- Success Icon -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-green-100 rounded-full p-3">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.542 0C19.458 0 25.084 5.62599 25.084 12.542C25.084 19.458 19.458 25.084 12.542 25.084C5.62599 25.084 0 19.458 0 12.542C2.62617e-08 5.62599 5.62599 2.62624e-08 12.542 0ZM12.542 1.75C6.59199 1.75 1.75 6.59199 1.75 12.542C1.75 18.492 6.59199 23.334 12.542 23.334C18.492 23.334 23.334 18.492 23.334 12.542C23.334 6.59199 18.492 1.75 12.542 1.75ZM16.79 7.10742C17.2135 6.87556 17.7454 7.03173 17.9775 7.45508C18.2096 7.87846 18.0531 8.41031 17.6299 8.64258C14.1987 10.5186 11.4985 16.3479 11.4717 16.4062C11.3363 16.7011 11.0486 16.8972 10.7246 16.916C10.7084 16.916 10.6918 16.917 10.6768 16.917H10.6748C10.3681 16.9169 10.0823 16.7559 9.9248 16.4912C9.12843 15.1608 7.47383 14.1955 7.44141 14.1768C7.02257 13.9364 6.87802 13.4013 7.11719 12.9824C7.35767 12.564 7.89091 12.4182 8.30957 12.6572C8.37515 12.6949 9.51536 13.3539 10.5186 14.4141C11.5849 12.4377 13.891 8.69288 16.79 7.10742Z"
+                fill="#067647"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Success Message -->
+        <h2
+          class="text-center text-lg font-semibold text-gray-800 mb-4"
+          [style.direction]="en == 'en' ? 'ltr' : 'rtl'"
+        >
+          {{
+            en == "en"
+              ? "Payment completed successfully"
+              : "تمت عملية الدفع بنجاح"
+          }}
+        </h2>
+
+        <!-- ============ Invoice Content ============  -->
+        <div class="invoice p-2 border border-gray-200 rounded-lg">
+          <!-- Header with Logo -->
+          <div
+            class="receipt-header text-center mb-4 pb-3 border-b-2 border-gray-200"
+          >
+            <div class="flex justify-center mb-3">
+              <img
+                class="w-1/5"
+                src="assets/images/swa logo dark.png"
+                alt="Logo"
+              />
+            </div>
+
+            <h3
+              class="text-lg font-semibold text-gray-700"
+              [style.direction]="en == 'en' ? 'ltr' : 'rtl'"
+            >
+              {{
+                en == "en" ? "Electronic Payment Receipt" : "إيصال دفع إلكتروني"
+              }}
+            </h3>
+          </div>
+
+          <!-- Invoice Details Grid -->
+          <div
+            class="receipt-details space-y-4 mb-4 pb-3 border-b-2 border-gray-200"
+            [style.direction]="en == 'en' ? 'ltr' : 'rtl'"
+          >
+            <!-- Invoice Number -->
+            <div class="detail-row flex justify-between items-center py-1">
+              <span class="text-gray-600 font-medium">
+                {{ en == "en" ? "Invoice Number:" : "الرقم القانوني:" }}
+              </span>
+              <span class="text-gray-900 font-bold">INV-2024-002</span>
+            </div>
+
+            <!-- Payment Date -->
+            <div class="detail-row flex justify-between items-center py-1">
+              <span class="text-gray-600 font-medium">
+                {{ en == "en" ? "Payment Date:" : "تاريخ الدفع:" }}
+              </span>
+              <span class="text-gray-900 font-bold">2024-02-08</span>
+            </div>
+
+            <!-- Transaction Number -->
+            <div class="detail-row flex justify-between items-center py-1">
+              <span class="text-gray-600 font-medium">
+                {{ en == "en" ? "Transaction Number:" : "الرقم عملية الدفع:" }}
+              </span>
+              <span class="text-gray-900 font-bold">883992922882</span>
+            </div>
+
+            <!-- Invoice Status -->
+            <div class="detail-row flex justify-between items-center py-1">
+              <span class="text-gray-600 font-medium">
+                {{ en == "en" ? "Invoice Status:" : "الحالة:" }}
+              </span>
+              <span
+                class="bg-green-100 text-green-700 px-4 py-1 rounded-full font-semibold text-sm"
+              >
+                {{ en == "en" ? "Paid" : "مدفوعة" }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Amount Section -->
+          <div
+            class="amount-section bg-[#ECFDF3] border-2 border-[#067647] rounded-2xl p-4 mb-4 shadow-md"
+          >
+            <div
+              class="flex items-center justify-between"
+              [style.direction]="en == 'en' ? 'ltr' : 'rtl'"
+            >
+              <span class="text-lg font-semibold text-[#067647]">
+                {{ en == "en" ? "Invoice Amount:" : "المبلغ الفاتورة:" }}
+              </span>
+              <span class="text-2xl font-bold text-[#067647]">3500.00</span>
+            </div>
+          </div>
+
+          <!-- Thank You Message -->
+          <div class="thank-you-section text-center py-4 bg-gray-50 rounded-lg">
+            <p
+              class="text-gray-600 text-sm"
+              [style.direction]="en == 'en' ? 'ltr' : 'rtl'"
+            >
+              {{ en == "en" ? "Thank you" : "شكراً لك" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================ Payment Failed Receipt ================ -->
+      <div *ngIf="!success" class="text-center mb-4">
+        <div class="flex justify-center mb-2">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12.542 0C19.4686 0 25.084 5.61542 25.084 12.542C25.084 19.4686 19.4686 25.084 12.542 25.084C5.61542 25.084 8.05326e-07 19.4686 0 12.542C0 5.61542 5.61542 4.59036e-07 12.542 0ZM12.542 1.75C6.58192 1.75 1.75 6.58192 1.75 12.542C1.75 18.5021 6.58192 23.334 12.542 23.334C18.5021 23.334 23.334 18.5021 23.334 12.542C23.334 6.58192 18.5021 1.75 12.542 1.75ZM11.6982 10.5C11.9373 10.4999 12.1958 10.5 12.4141 10.5293C12.6699 10.5637 12.9974 10.6526 13.2725 10.9277C13.5474 11.2027 13.6355 11.5294 13.6699 11.7852C13.6993 12.0036 13.6993 12.2627 13.6992 12.502V18.375C13.6992 18.8582 13.3075 19.25 12.8242 19.25C12.3411 19.2498 11.9492 18.8581 11.9492 18.375V12.542C11.9492 12.4265 11.9495 12.3329 11.9482 12.252C11.8673 12.2506 11.7736 12.25 11.6582 12.25C11.175 12.25 10.7832 11.8582 10.7832 11.375C10.7834 10.8919 11.1751 10.5 11.6582 10.5C11.6714 10.5 11.6849 10.5 11.6982 10.5ZM12.543 6.70898C13.1872 6.70898 13.7098 7.23082 13.71 7.875C13.71 8.51933 13.1873 9.04199 12.543 9.04199H12.5332C11.8889 9.04199 11.3662 8.51933 11.3662 7.875C11.3664 7.23082 11.889 6.70898 12.5332 6.70898H12.543Z"
+              fill="#93370D"
+            />
+          </svg>
+        </div>
+        <p class="text-lg font-semibold text-gray-700">
+          {{ en == "en" ? "Incomplete Payment" : "معاملة غير مكتملة" }}
+        </p>
+      </div>
+
+      <!-- ============ Action Button ============ -->
+      <div class="mt-3 flex justify-center items-center">
+        <div *ngIf="!paied">
+          <app-dga-button
+            type="button"
+            [title]="en == 'en' ? 'Pay Now' : 'ادفع الان'"
+            [color]="
+              'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+            "
+          >
+          </app-dga-button>
+        </div>
+
+        <div *ngIf="paied" class="w-full">
+          <button
+            class="w-1/4 m-auto bg-[#1B8354] hover:bg-[#1B8354] text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              ></path>
+            </svg>
+            <span>{{ en == "en" ? "Download" : "تحميل" }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="absolute text-2xl top-4 right-4 text-gray-500 hover:text-gray-700 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+      (click)="closeModal()"
+    >
+      ✕
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showLoadingLogo">
+  <app-dga-loader></app-dga-loader>
+</div>
