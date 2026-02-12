@@ -240,7 +240,7 @@ export class LicensesTableComponent implements OnInit {
   }
 
   downloadPdf(itemId: number) {
-    const url = `https://e-services-tst-api.swa.gov.sa/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
+    const url = `${this.baseUrl}/api/NonNetworkWaterLicenseAutomation/generate-assets?licenseRequestId=${itemId}&nationalId=${this.nationalID}&forPublicView=false`;
 
     this.showLoadingLogo = true;
     this.http.get(url, { responseType: 'blob' }).subscribe((blob) => {
