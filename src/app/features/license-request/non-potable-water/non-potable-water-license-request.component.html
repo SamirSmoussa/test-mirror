@@ -6,7 +6,48 @@
   [language]="en" [isBodyOverlapped]="true">
 
   <section class="my-8">
-    <form [formGroup]="form" class="my-6">
+    <!-- ============ nafath form ============= -->
+    <div *ngIf="nafathFlag">
+      <form [formGroup]="nafathForm" (ngSubmit)="startAuth()">
+        <div
+          class="flex flex-col items-center w-full max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg border border-gray-300">
+          <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">{{ en == 'en' ? 'Identity Verification' : 'التحقق من
+              الهوية' }}</h2>
+            <p class="text-gray-500 text-sm">{{ en == 'en' ? 'For Saudi citizens or residents with Saudi residence' :
+              'للمواطن السعودي أو للمقيم الذي يحمل إقامة سعودية' }}</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mb-8 w-full">
+            <img src="assets/images/logos/swa-logo-dark.svg" alt="SWA" class="h-12 w-1/3">
+            <div class="h-px w-10 bg-gray-300"></div>
+            <svg _ngcontent-ng-c4040213978="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor"
+              class="w-6 h-6 md:w-8 md:h-8 z-10 relative transition-colors duration-300 text-blue-500">
+              <path _ngcontent-ng-c4040213978="" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" class="animate-pulse"></path><!---->
+            </svg>
+            <div class="h-px w-10 bg-gray-300"></div>
+            <img src="assets/images/nafath.svg" alt="Nafath" class="h-12 w-1/3">
+          </div>
+
+          <div class="flex flex-col gap-5 w-full">
+            <app-text-input-modern-temp [formControl]="$any(nafathForm.get('nationalId'))" [type]="'numeric'"
+              [exactLength]="10" [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
+              [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'"
+              [patternKey]="patternKeys.NATIONAL_ID_START" [isRequired]="true">
+            </app-text-input-modern-temp>
+
+            <button type="submit" [disabled]="nafathForm.invalid"
+              class="flex flex-col justify-center disabled:opacity-50 items-center self-stretch rounded-md bg-[#2c85cd] text-white py-2 px-4 shadow-custom-md hover:bg-[#0967D2] transition-all duration-200 ease-in-out">
+              {{ en == 'en' ? 'Authenticate' : 'التحقق' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <form *ngIf="mainFormFlag" [formGroup]="form" class="my-6">
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
         <!-- License Type -->
@@ -120,8 +161,7 @@
         </app-text-input-modern-temp>
 
         <app-text-input-modern-temp [formControl]="$any(form.get('contactEmail'))" [type]="'email'" [maxLength]="50"
-          [patternKey]="patternKeys.CONTACT_EMAIL"
-          [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
+          [patternKey]="patternKeys.CONTACT_EMAIL" [label]="en == 'en' ? 'Email' : 'البريد الإلكتروني'"
           [placeholder]="en == 'en' ? 'Enter email address' : 'أدخل البريد الإلكتروني'" [isRequired]="true">
         </app-text-input-modern-temp>
       </div>
@@ -159,37 +199,33 @@
               [patternKey]="patternKeys.TEXT" [isRequired]="true">
             </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp [formControl]="$any(plant.get('landArea'))" [type]="'numeric'"
-              [minValue]="1" [maxValue]="1000000000" 
-              [label]="en == 'en' ? 'Land Area (m²)' : 'مساحة الأرض (م²)'"
+            <app-text-input-modern-temp [formControl]="$any(plant.get('landArea'))" [type]="'numeric'" [minValue]="1"
+              [maxValue]="1000000000" [label]="en == 'en' ? 'Land Area (m²)' : 'مساحة الأرض (م²)'"
               [placeholder]="en == 'en' ? 'Enter land area' : 'أدخل مساحة الأرض'"
               [tooltip]="en == 'en' ? 'Must be a positive number representing the total land area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل إجمالي مساحة الأرض بالمتر المربع.'"
               [isRequired]="true">
             </app-text-input-modern-temp>
 
-            <app-text-input-modern-temp [formControl]="$any(plant.get('plantArea'))" [type]="'numeric'"
-              [minValue]="1" [maxValue]="1000000000" 
-              [label]="en == 'en' ? 'Plant Area (m²)' : 'مساحة المحطة أو الشيب (م²)'"
+            <app-text-input-modern-temp [formControl]="$any(plant.get('plantArea'))" [type]="'numeric'" [minValue]="1"
+              [maxValue]="1000000000" [label]="en == 'en' ? 'Plant Area (m²)' : 'مساحة المحطة أو الشيب (م²)'"
               [placeholder]="en == 'en' ? 'Enter plant area' : 'أدخل مساحة المحطة'"
               [tooltip]="en == 'en' ? 'Must be a positive number representing the plant area in square meters.' : 'يجب أن يكون رقمًا موجبًا يمثل مساحة المحطة بالمتر المربع.'"
               [isRequired]="true">
             </app-text-input-modern-temp>
 
             <!-- Filling Station Daily Capacity -->
-            <app-text-input-modern-temp [formControl]="$any(plant.get('dailyCapacity'))" 
+            <app-text-input-modern-temp [formControl]="$any(plant.get('dailyCapacity'))"
               [label]="en == 'en' ? 'Filling Station Daily Capacity (m³)' : 'السعة الإنتاجية اليومية للمحطة (م³)'"
-              [minValue]="1" [maxValue]="1000000000" 
+              [minValue]="1" [maxValue]="1000000000"
               [placeholder]="en == 'en' ? 'Enter filling station daily capacity' : 'أدخل السعة الإنتاجية اليومية للمحطة'"
               [tooltip]="en == 'en' ? 'Must be a positive number representing the filling station daily capacity in cubic meters.' : 'يجب أن يكون رقمًا موجبًا يمثل السعة الإنتاجية اليومية للمحطة بالمتر المكعب.'"
               [isRequired]="true">
             </app-text-input-modern-temp>
 
             <!-- Water Source -->
-            <app-dropdown-input formControlName="waterSource"
-              [label]="en == 'en' ? 'Water source' : 'مصدر المياه'"
+            <app-dropdown-input formControlName="waterSource" [label]="en == 'en' ? 'Water source' : 'مصدر المياه'"
               [options]="en == 'ar' ? waterSources : waterSourcesEn"
-              [placeholder]="en == 'en' ? 'Enter Water Source' : 'أدخل مصدر المياه'"
-              [isRequired]="true">
+              [placeholder]="en == 'en' ? 'Enter Water Source' : 'أدخل مصدر المياه'" [isRequired]="true">
             </app-dropdown-input>
 
             <!-- Coordinates and Map Button -->
@@ -247,67 +283,57 @@
       <h3 class="my-4 text-lg font-bold mt-8"> {{ en == 'en' ? 'Required Attachments' : 'المرفقات المطلوبة' }} </h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- National ID -->
-        <app-file-dropzone [control]="$any(form.get('nationalIdFile'))" 
-          [label]="en == 'en' ? 'National ID' : 'الهوية'"
+        <app-file-dropzone [control]="$any(form.get('nationalIdFile'))" [label]="en == 'en' ? 'National ID' : 'الهوية'"
           [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']"
           [isRequired]="requesterType === 'person'">
         </app-file-dropzone>
 
         <!-- Commercial Register -->
         <app-file-dropzone [control]="$any(form.get('commercialRegisterFile'))"
-          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" 
-          [maxFileSize]="2 * 1024 * 1024"
-          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="requesterType === 'establishment'">
+          [label]="en == 'en' ? 'Commercial Register' : 'السجل التجاري'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="requesterType === 'establishment'">
         </app-file-dropzone>
 
         <!-- Ownership Document -->
         <app-file-dropzone [control]="$any(form.get('ownershipDocument'))"
           [label]="en == 'en' ? 'Ownership Document / Rental Contract' : 'سند الحيازة (صك الملكية / عقد الإيجار)'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
         <!-- Municipal License -->
         <app-file-dropzone [control]="$any(form.get('municipalLicense'))"
-          [label]="en == 'en' ? 'Municipal License (If any)' : 'رخصة البلدية (إن وُجد)'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="false">
+          [label]="en == 'en' ? 'Municipal License (If any)' : 'رخصة البلدية (إن وُجد)'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="false">
         </app-file-dropzone>
 
         <!-- Transit License -->
         <app-file-dropzone [control]="$any(form.get('transitLicense'))"
-          [label]="en == 'en' ? 'Transit License (If any)' : 'رخصة المرور (إن وُجد)'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="false">
+          [label]="en == 'en' ? 'Transit License (If any)' : 'رخصة المرور (إن وُجد)'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="false">
         </app-file-dropzone>
 
         <!-- Water Source License -->
         <app-file-dropzone [control]="$any(form.get('waterSourceLicense'))"
           [label]="en == 'en' ? 'Water Source License (If any)' : 'رخصة المصدر المائي (إن وُجد)'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="false">
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="false">
         </app-file-dropzone>
 
-         <!-- Filling Station Design License -->
+        <!-- Filling Station Design License -->
         <app-file-dropzone [control]="$any(form.get('fillingStationDesign'))"
           [label]="en == 'en' ? 'Design of filling station from an approved design office by ministry of municipal and housing' : 'مخطط (تصميم) لمحطة التعبئة من مكتب هندسي معتمد من البلدية'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
-         <!-- FeasibilityStudy -->
+        <!-- FeasibilityStudy -->
         <app-file-dropzone [control]="$any(form.get('feasibilityStudy'))"
-          [label]="en == 'en' ? 'Feasibility study' : 'دراسة الجدوى'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="true">
+          [label]="en == 'en' ? 'Feasibility study' : 'دراسة الجدوى'" [maxFileSize]="2 * 1024 * 1024"
+          [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="true">
         </app-file-dropzone>
 
-         <!-- Local Content Certificate License -->
+        <!-- Local Content Certificate License -->
         <app-file-dropzone [control]="$any(form.get('localContentCertificate'))"
           [label]="en == 'en' ? 'Local Content Certificate (If any)' : 'شهادة المحتوى المحلي (إن وُجد)'"
-          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" 
-          [isRequired]="false">
+          [maxFileSize]="2 * 1024 * 1024" [allowedExtensions]="['pdf', 'jpg', 'jpeg', 'png']" [isRequired]="false">
         </app-file-dropzone>
       </div>
 

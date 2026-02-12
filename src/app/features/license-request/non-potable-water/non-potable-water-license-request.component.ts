@@ -93,9 +93,16 @@ import { LeafletMapComponent } from '../../../_shared/components/leaflet-map/lea
   ],
 })
 export class NonPotableWaterLicenseRequestComponent implements OnInit {
+  // check login
+  logged: boolean = false;
+
+  nafathFlag: boolean = false;
+  mainFormFlag: boolean = false;
+
   en = $localize`:@@en:en`;
   patternKeys = PATTERN_KEYS;
   form: FormGroup;
+  nafathForm: FormGroup;
 
   showLoadingLogo = false;
   useTestData = false; // test
@@ -172,9 +179,19 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     private urlService: UrlService
   ) {
     this.form = this.initForm();
+    this.nafathForm = this.initNafathForm();
   }
 
   ngOnInit() {
+    this.logged = sessionStorage.getItem('logged') === 'true';
+    if (this.logged) {
+      this.nafathFlag = false;
+      this.mainFormFlag = true;
+    } else {
+      this.nafathFlag = true;
+      this.mainFormFlag = false;
+    }
+    
     this.showLoadingLogo = false;
     this.setMetaTags();
     this.loadRegions();
@@ -239,6 +256,15 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     });
   }
 
+  initNafathForm() {
+    return this.fb.group({
+      nationalId: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)],
+      ],
+    });
+  }
+
   initTestData() {
     // Set main form values
     this.form.patchValue({
@@ -292,7 +318,7 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
         [Validators.required, Validators.min(1)],
       ],
       dailyCapacity: [
-        plantData.dailyCapacity, 
+        plantData.dailyCapacity,
         [Validators.required]
       ],
       waterSource: [
@@ -372,7 +398,8 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
     if (this.form.valid) {
       this.showLoadingLogo = true;
       this.isSubmitting = true;
-      this.startAuth();
+      // this.startAuth();
+      this.postRequest();
     } else {
       // Mark all form controls as touched to show validation errors
       this.markFormGroupTouched(this.form);
@@ -390,8 +417,9 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
   }
 
   startAuth() {
-    const formValue = this.form.value;
-    const contactNationalId = formValue.contactNationalId;
+    const formValue = this.nafathForm.value;
+    const contactNationalId = formValue.nationalId;
+    this.showLoadingLogo = true;
 
     this.nafathService
       .startNafathAuthentication(contactNationalId)
@@ -401,7 +429,10 @@ export class NonPotableWaterLicenseRequestComponent implements OnInit {
           case 'COMPLETED':
             console.log('Nafath verification completed');
             this.showLoadingLogo = false;
-            this.onAuthenticationSuccess();
+            // this.onAuthenticationSuccess();
+            this.nafathFlag = false;
+            this.mainFormFlag = true;
+            sessionStorage.setItem('logged', 'true');
             break;
           case 'CANCELLED':
             this.showLoadingLogo = false;
