@@ -313,9 +313,9 @@
     </div>
   </div>
  }
- <!-- hint eىd -->
+ <!-- hint end -->
    <app-file-dropzone  [control]="$any(form.get('attachmentFile'))"
-     [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="2 * 1024 * 1024"
+     [label]="en == 'en' ? 'Case Image' : ' صورة الحالة'" [maxFileSize]="10 * 1024 * 1024"
      [allowedExtensions]="['pdf', 'jpg', 'png', 'HEIC']" [description]="
        en == 'en'
          ? 'If Combine all your files in 1 PDF document.'
