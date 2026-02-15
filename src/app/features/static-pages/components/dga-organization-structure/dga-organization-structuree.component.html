@@ -1,0 +1,222 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName">
+    <div class="org-wrap">
+        <svg class="org-svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet">
+            <!-- ===== Lines (main spine) ===== -->
+            <!-- Vertical line from president down -->
+            <line x1="800" y1="140" x2="800" y2="520" class="line" />
+
+            <!-- Horizontal lines to left/right blocks -->
+            <line x1="800" y1="210" x2="240" y2="210" class="line" />
+            <line x1="800" y1="210" x2="1360" y2="210" class="line" />
+
+            <line x1="800" y1="290" x2="240" y2="290" class="line" />
+            <line x1="800" y1="290" x2="1360" y2="290" class="line" />
+
+            <line x1="800" y1="370" x2="240" y2="370" class="line" />
+            <line x1="800" y1="370" x2="1360" y2="370" class="line" />
+
+            <line x1="800" y1="450" x2="240" y2="450" class="line" />
+            <line x1="800" y1="450" x2="1360" y2="450" class="line" />
+
+            <!-- Bottom rail -->
+            <line x1="120" y1="520" x2="1480" y2="520" class="line" />
+
+            <!-- Bottom connectors -->
+            <line x1="200" y1="520" x2="200" y2="560" class="line" />
+            <line x1="380" y1="520" x2="380" y2="560" class="line" />
+            <line x1="560" y1="520" x2="560" y2="560" class="line" />
+            <line x1="740" y1="520" x2="740" y2="560" class="line" />
+            <line x1="920" y1="520" x2="920" y2="560" class="line" />
+            <line x1="1100" y1="520" x2="1100" y2="560" class="line" />
+            <line x1="1280" y1="520" x2="1280" y2="560" class="line" />
+            <line x1="1460" y1="520" x2="1460" y2="560" class="line" />
+
+            <!-- ===== TOP BOXES ===== -->
+            <!-- Board -->
+            <g class="node board" (click)="openNode('BOARD')">
+                <rect x="640" y="20" width="320" height="70" rx="10" />
+                <text x="800" y="52" text-anchor="middle">
+                    <tspan x="800" dy="0">مجلس إدارة الهيئة السعودية</tspan>
+                    <tspan x="800" dy="22">للمياه</tspan>
+                </text>
+            </g>
+
+            <!-- President -->
+            <g class="node board" (click)="openNode('PRESIDENT')">
+                <rect x="640" y="110" width="320" height="70" rx="10" />
+                <text x="800" y="142" text-anchor="middle">
+                    <tspan x="800" dy="0">معالي رئيس الهيئة السعودية</tspan>
+                    <tspan x="800" dy="22">للمياه</tspan>
+                </text>
+            </g>
+
+            <!-- Connection board -> president -->
+            <line x1="800" y1="90" x2="800" y2="110" class="line" />
+
+            <!-- ===== LEFT COLUMN ===== -->
+            <!-- IA Committee -->
+            <g class="node exec" (click)="openNode('IA_COMMITTEE')">
+                <rect x="120" y="20" width="360" height="70" rx="10" />
+                <text x="300" y="62" text-anchor="middle">لجنة المراجعة الداخلية</text>
+            </g>
+
+            <!-- line to board -->
+            <line x1="480" y1="55" x2="640" y2="55" class="line" />
+
+            <!-- IA Executive (dashed to president) -->
+            <g class="node exec" (click)="openNode('IA_EXEC')">
+                <rect x="120" y="110" width="360" height="70" rx="10" />
+                <text x="300" y="142" text-anchor="middle">
+                    <tspan x="300" dy="0">الإدارة التنفيذية للمراجعة</tspan>
+                    <tspan x="300" dy="22">الداخلية</tspan>
+                </text>
+            </g>
+
+            <line x1="480" y1="145" x2="640" y2="145" class="line dashed" />
+
+            <!-- Safety -->
+            <g class="node exec" (click)="openNode('SAFETY')">
+                <rect x="120" y="200" width="360" height="70" rx="10" />
+                <text x="300" y="232" text-anchor="middle">
+                    <tspan x="300" dy="0">الإدارة التنفيذية للسلامة</tspan>
+                    <tspan x="300" dy="22">والأمن الصناعي</tspan>
+                </text>
+            </g>
+
+            <!-- Excellence (gray) -->
+            <g class="node general" (click)="openNode('EXCELLENCE')">
+                <rect x="120" y="280" width="360" height="70" rx="10" />
+                <text x="300" y="322" text-anchor="middle">
+                    الإدارة العامة للتميز المؤسسي
+                </text>
+            </g>
+
+            <!-- Corporate Affairs -->
+            <g class="node agency" (click)="openNode('CORP_AFFAIRS')">
+                <rect x="120" y="360" width="360" height="70" rx="10" />
+                <text x="300" y="402" text-anchor="middle">
+                    وكالة الشؤون المؤسسية
+                </text>
+            </g>
+
+            <!-- Cyber -->
+            <g class="node exec" (click)="openNode('CYBER')">
+                <rect x="120" y="440" width="360" height="70" rx="10" />
+                <text x="300" y="472" text-anchor="middle">
+                    <tspan x="300" dy="0">الإدارة التنفيذية للأمن</tspan>
+                    <tspan x="300" dy="22">السيبراني</tspan>
+                </text>
+            </g>
+
+            <!-- Digital sector -->
+            <g class="node sector" (click)="openNode('DIGITAL')">
+                <rect x="120" y="520" width="360" height="70" rx="10" />
+                <text x="300" y="562" text-anchor="middle">
+                    قطاع الرقمنة وتقنية الأعمال
+                </text>
+            </g>
+
+            <!-- ===== RIGHT COLUMN ===== -->
+            <g class="node sector" (click)="openNode('SUPPORT')">
+                <rect x="1120" y="200" width="360" height="70" rx="10" />
+                <text x="1300" y="242" text-anchor="middle">
+                    قطاع المساندة القيادية للهيئة
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('LEGAL')">
+                <rect x="1120" y="280" width="360" height="70" rx="10" />
+                <text x="1300" y="312" text-anchor="middle">
+                    <tspan x="1300" dy="0">وكالة الشؤون القانونية</tspan>
+                    <tspan x="1300" dy="22">والحوكمة والامتثال</tspan>
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('MEDIA')">
+                <rect x="1120" y="360" width="360" height="70" rx="10" />
+                <text x="1300" y="402" text-anchor="middle">
+                    وكالة التواصل والإعلام
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('BENEFICIARIES')">
+                <rect x="1120" y="440" width="360" height="70" rx="10" />
+                <text x="1300" y="482" text-anchor="middle">
+                    وكالة شؤون المستفيدين
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('HUMAN_CAPITAL')">
+                <rect x="1120" y="520" width="360" height="70" rx="10" />
+                <text x="1300" y="562" text-anchor="middle">
+                    وكالة رأس المال البشري
+                </text>
+            </g>
+
+            <!-- ===== BOTTOM ROW ===== -->
+            <!-- dashed group box around first two -->
+            <rect x="70" y="545" width="520" height="95" rx="14" class="group-dashed" />
+
+            <g class="node sector" (click)="openNode('WATER_DESALINATION')">
+                <rect x="100" y="560" width="300" height="70" rx="10" />
+                <text x="250" y="602" text-anchor="middle">
+                    قطاع أعمال تحلية المياه
+                </text>
+            </g>
+
+            <g class="node sector" (click)="openNode('TECH_PROJECTS')">
+                <rect x="420" y="560" width="300" height="70" rx="10" />
+                <text x="570" y="592" text-anchor="middle">
+                    <tspan x="570" dy="0">قطاع الشؤون الفنية</tspan>
+                    <tspan x="570" dy="22">والمشروعات</tspan>
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('PARTNERS_PRICING')">
+                <rect x="740" y="560" width="300" height="70" rx="10" />
+                <text x="890" y="590" text-anchor="middle">
+                    <tspan x="890" dy="0">وكالة الشراكات الاستراتيجية</tspan>
+                    <tspan x="890" dy="22">والتسعير والمحتوى المحلي</tspan>
+                </text>
+            </g>
+
+            <g class="node agency" (click)="openNode('RESEARCH_TECH')">
+                <rect x="1060" y="560" width="300" height="70" rx="10" />
+                <text x="1210" y="590" text-anchor="middle">
+                    <tspan x="1210" dy="0">وكالة الأبحاث والتقنيات</tspan>
+                    <tspan x="1210" dy="22">الواعدة</tspan>
+                </text>
+            </g>
+
+            <g class="node sector" (click)="openNode('SUSTAINABILITY')">
+                <rect x="920" y="560" width="300" height="70" rx="10" />
+                <text x="1070" y="590" text-anchor="middle">
+                    <tspan x="1070" dy="0">قطاع استدامة خدمات</tspan>
+                    <tspan x="1070" dy="22">قطاع المياه</tspan>
+                </text>
+            </g>
+
+            <g class="node sector" (click)="openNode('RISK_BCP')">
+                <rect x="1240" y="560" width="300" height="70" rx="10" />
+                <text x="1390" y="590" text-anchor="middle">
+                    <tspan x="1390" dy="0">قطاع المخاطر</tspan>
+                    <tspan x="1390" dy="22">واستمرارية قطاع المياه</tspan>
+                </text>
+            </g>
+
+            <g class="node sector" (click)="openNode('INTEGRATION')">
+                <rect x="1420" y="560" width="300" height="70" rx="10" />
+                <text x="1570" y="602" text-anchor="middle">
+                    قطاع تكامل قطاع المياه
+                </text>
+            </g>
+
+            <g class="node sector" (click)="openNode('REGULATION')">
+                <rect x="1600" y="560" width="300" height="70" rx="10" />
+                <text x="1750" y="602" text-anchor="middle">
+                    قطاع تنظيم قطاع المياه
+                </text>
+            </g>
+        </svg>
+    </div>
+</app-dga-page-container>

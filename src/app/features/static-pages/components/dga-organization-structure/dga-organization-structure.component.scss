@@ -1,0 +1,81 @@
+.org-wrap {
+    width: 100%;
+    overflow: auto;
+    background: #ffffff;
+    padding: 16px;
+}
+
+.org-svg {
+    width: 1400px;
+    /* يخليها واضحة على الديسكتوب */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Lines */
+.line {
+    stroke: #8b8b8b;
+    stroke-width: 2;
+}
+
+.dashed {
+    stroke-dasharray: 8 6;
+}
+
+/* Nodes */
+.node rect {
+    stroke-width: 0;
+}
+
+.node text {
+    font-family: "Cairo", "Tajawal", Arial, sans-serif;
+    font-size: 18px;
+    fill: #ffffff;
+    pointer-events: none;
+}
+
+/* Colors */
+.board rect {
+    fill: #070a58;
+}
+
+.exec rect {
+    fill: #0b6fe3;
+}
+
+.agency rect {
+    fill: #0b46b5;
+}
+
+.sector rect {
+    fill: #00d7c7;
+}
+
+.general rect {
+    fill: #e9e9e9;
+}
+
+.general text {
+    fill: #0b1b4a;
+}
+
+/* Hover clickable */
+.node {
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    transform-origin: center;
+}
+
+.node:hover {
+    transform: scale(1.02);
+}
+
+/* dashed group around first two bottom boxes */
+.group-dashed {
+    fill: transparent;
+    stroke: #1a1a1a;
+    stroke-width: 2;
+    stroke-dasharray: 10 8;
+}

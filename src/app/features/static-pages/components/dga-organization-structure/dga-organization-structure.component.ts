@@ -9,7 +9,7 @@ import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dg
 import { environment } from '../../../../../environments/environment';
 
 @Component({
-  selector: 'appdga--organization-structure',
+  selector: 'dga-organization-structuree',
   templateUrl: './dga-organization-structure.component.html',
   styleUrls: ['./dga-organization-structure.component.scss'],
   standalone: true,

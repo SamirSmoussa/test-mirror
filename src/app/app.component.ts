@@ -172,7 +172,7 @@ export class AppComponent implements OnInit {
   // }
 
   ngAfterViewInit() {
-        if (this.isBrowser) {
+    if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
       const lang = this.currentLang;
@@ -584,12 +584,12 @@ export class AppComponent implements OnInit {
     }
 
     // UserWay widget initial visibility logic
-    if (this.isBrowser) {
-      // Ensure the UserWay widget is loaded, then update its visibility
-      setTimeout(() => {
-        this.updateUserWayWidgetVisibility();
-      }, 0); // Adjust the delay as necessary
-    }
+    // if (this.isBrowser) {
+    //   // Ensure the UserWay widget is loaded, then update its visibility
+    //   setTimeout(() => {
+    //     this.updateUserWayWidgetVisibility();
+    //   }, 0); // Adjust the delay as necessary
+    // }
   }
 
   // ngAfterViewChecked() {
@@ -630,7 +630,7 @@ export class AppComponent implements OnInit {
     this.showScrollUpButton = yOffset > 300; // Show button after scrolling 300px
 
     // Update UserWay widget visibility based on scroll position
-    this.updateUserWayWidgetVisibility();
+    // this.updateUserWayWidgetVisibility();
   }
 
   private updateUserWayWidgetVisibility(): void {

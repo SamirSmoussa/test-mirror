@@ -7,12 +7,14 @@ import { isPlatformBrowser } from '@angular/common';
 export class UserwayService {
   private script: HTMLScriptElement | null = null;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
   // s.setAttribute("data-widget_layout", "mini");
   // s.setAttribute("data-position", 5);
   // s.setAttribute("data-widget_layout", "mini");
 
   loadScript(delay: number = 4000): void {
+    // UserWay script disabled per user request
+    /*
     if (isPlatformBrowser(this.platformId)) {
       setTimeout(() => {
         this.script = document.createElement('script');
@@ -29,5 +31,6 @@ export class UserwayService {
         document.body.appendChild(this.script);
       }, delay);
     }
+    */
   }
 }
