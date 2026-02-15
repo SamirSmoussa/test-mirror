@@ -8,7 +8,9 @@
   <div>
     <img
       [src]="en == 'ar' ? news.newsAr?.mainImage?.fileUrl || news.imageUrl : news.newsEn?.mainImage?.fileUrl || news.imageUrl"
-      alt="card image" loading="lazy"
+      [alt]="en == 'ar' ? extractText(news.newsAr?.title || news.titleAr) : extractText(news.newsEn?.title || news.title)"
+      [title]="en == 'ar' ? extractText(news.newsAr?.title || news.titleAr) : extractText(news.newsEn?.title || news.title)"
+      loading="lazy"
       class="w-full h-[250px] sm:h-[250px] lg:h-[250px] object-cover rounded-md border border-[#f3f4f6]" />
   </div>
 

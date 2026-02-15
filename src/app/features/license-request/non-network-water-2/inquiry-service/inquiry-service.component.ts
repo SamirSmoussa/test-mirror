@@ -314,6 +314,24 @@ export class InquiryServiceComponent {
       }, 0);
     }
   }
+
+  limitTextInputLengthBasedOnType() {
+    const type = this.form.get('type')?.value;
+    switch (type) {
+      case 1:
+        return this.validateInput(event, 'string', 8);
+      case 2:
+        return this.validateInput(event, 'string', 16);
+      case 3:
+        this.validateInput(event, 'number', 12);
+        break;
+      case 4:
+        return this.validateInput(event, 'number', 4);
+      default:
+        return this.validateInput(event, 'string', 8);
+    }
+  }
+
   validateInput(
     event: any,
     type: 'arabic' | 'number' | 'string',
