@@ -17,6 +17,8 @@ import { HttpClient } from '@angular/common/http';
 import { Pattern, PATTERN_KEYS } from '../../_shared/_helpers/pattern-validator';
 import { NafathService } from '../../_shared/_services/nafath.service';
 import { take } from 'rxjs';
+import { interval, switchMap, Subscription } from 'rxjs';
+import { OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-payment-service',
@@ -31,7 +33,7 @@ import { take } from 'rxjs';
   ],
   templateUrl: './payment-service.component.html',
 })
-export class PaymentServiceComponent {
+export class PaymentServiceComponent implements OnDestroy {
   // check login
   logged: boolean = false;
   nafathFlag: boolean = false;
@@ -90,14 +92,14 @@ export class PaymentServiceComponent {
     }
   }
 
-  inquiryResult: any;
-  paied: boolean = false;
+  ngOnDestroy() {
+    this.stopPolling();
+  }
 
+  inquiryResult: any;
   popupMessage: string = '';
 
-  success: boolean = false;
-
-
+  // =============== Nafath =================
   isSubmitting = false;
   startAuth() {
     const formValue = this.nafathForm.value;
@@ -116,6 +118,7 @@ export class PaymentServiceComponent {
             this.nafathFlag = false;
             this.mainFormFlag = true;
             sessionStorage.setItem('logged', 'true');
+            sessionStorage.setItem('nationalId', contactNationalId);
             break;
           case 'CANCELLED':
             this.showLoadingLogo = false;
@@ -141,9 +144,7 @@ export class PaymentServiceComponent {
   inquiry() {
     if (this.form.invalid) return;
 
-    // this.showLoadingLogo = true;
-    this.showModal = true;
-    this.inquiryResult = this.form.value.value;
+    this.showLoadingLogo = true;
 
     const payload = {
       invoiceNumber: this.form.value.value,
@@ -156,17 +157,6 @@ export class PaymentServiceComponent {
           this.showLoadingLogo = false;
           this.showModal = true;
           this.inquiryResult = res;
-          this.paied = res.paied;
-
-
-          // مثال حسب الرد
-          // this.popupMessage = res.success
-          //   ? this.en === 'en'
-          //     ? 'Bill found successfully'
-          //     : 'تم العثور على الفاتورة'
-          //   : this.en === 'en'
-          //     ? 'Bill not found'
-          //     : 'لم يتم العثور على الفاتورة';
         },
         error: () => {
           this.showLoadingLogo = false;
@@ -178,22 +168,25 @@ export class PaymentServiceComponent {
   }
 
   // ================ initiatePayment ============ 
+  transactionId: any;
   initiatePayment() {
     this.showLoadingLogo = true;
     const payload = {
       invoiceNumber: this.inquiryResult.invoiceNumber,
       amount: this.inquiryResult.amount,
-      nationalId: this.nafathForm.value.nationalId,
+      nationalId: sessionStorage.getItem('nationalId'),
     };
 
     this.http
       .post(`${this.baseUrl}/api/rajhi-payments/initiate`, payload)
       .subscribe({
         next: (res: any) => {
-          this.showLoadingLogo = false;
+          this.transactionId = res.transactionId;
           if (res.redirectToGatewayUrl) {
-            window.location.href = res.redirectToGatewayUrl;
+            // window.location.href = res.redirectToGatewayUrl;
+            window.open(`${this.baseUrl}${res.redirectToGatewayUrl}`, '_blank');
           }
+          this.startPolling();
         },
         error: () => {
           this.showLoadingLogo = false;
@@ -204,24 +197,46 @@ export class PaymentServiceComponent {
       });
   }
 
-  // ============ check response every 5 seconds ===========
-  checkResponse() {
-    this.http
-      .get(`${this.baseUrl}/api/rajhi-payments/payment-response?paymentid=${this.inquiryResult.paymentId}`)
+  // ============ check payment status ===========
+  pollingSubscription: Subscription | null = null;
+
+  checkResponseResult: any;
+  processSuccess = false;
+
+  private startPolling() {
+
+    this.stopPolling();
+
+    this.pollingSubscription = interval(5000)
+      .pipe(
+        switchMap(() =>
+          this.http.get(
+            `${this.baseUrl}/api/rajhi-payments/transactions/${this.transactionId}`
+          )
+        )
+      )
       .subscribe({
         next: (res: any) => {
-          this.showLoadingLogo = false;
-          this.showModal = true;
-          this.inquiryResult = res;
-          this.paied = res.paied;
+          this.checkResponseResult = res;
+
+          if (res.status === 'PAID') {
+            this.processSuccess = true;
+            this.showLoadingLogo = false;
+            this.showModal = true;
+
+            this.stopPolling();
+          }
         },
         error: () => {
-          this.showLoadingLogo = false;
-          this.showModal = true;
-          this.popupMessage =
-            this.en === 'en' ? 'Something went wrong' : 'حدث خطأ غير متوقع';
+          this.stopPolling();
         },
       });
+  }
+
+  private stopPolling() {
+    if (this.pollingSubscription) {
+      this.pollingSubscription.unsubscribe();
+    }
   }
 
   closeModal() {
