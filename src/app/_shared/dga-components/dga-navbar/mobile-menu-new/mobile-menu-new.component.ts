@@ -71,6 +71,7 @@ interface MenuItem {
               <!-- Language Switch -->
               <a *ngIf="en == 'en'"
                 [href]="changeLang('ar')"
+                (click)="saveLang('ar')"
                 class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F8F9FA] hover:bg-[var(--dga-gray-border-color)] text-[var(--dga-black-text-color)] transition-all">
                 <img   src="../../../../assets/images/dga-icons/Leading Icon.svg"
                 class="w-5 h-5" alt="language" loading="lazy"/>
@@ -78,6 +79,7 @@ interface MenuItem {
               </a>
               <a *ngIf="en == 'ar'"
                 [href]="changeLang('en')"
+                (click)="saveLang('en')"
                 class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F8F9FA] hover:bg-[var(--dga-gray-border-color)] text-[var(--dga-black-text-color)] transition-all">
                 <img src="../../../../assets/images/dga-icons/Leading Icon.svg" class="w-5 h-5" alt="language" loading="lazy"/>
                 <span class="text-sm">EN</span>
@@ -312,6 +314,16 @@ export class MobileMenuComponent implements OnInit {
 
   changeLang(lang: string): string {
     return `/${lang}${this.router.url}`;
+  }
+
+  // ========== save lang in cookie ==========
+  saveLang(lang: string) {
+    const days = 365;
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+
+    document.cookie = `lang=${lang}; ${expires}; path=/`;
   }
 
   onOpenOverlay() {
