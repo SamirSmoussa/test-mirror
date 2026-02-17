@@ -6,7 +6,8 @@ import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-footer',
-  templateUrl: './dga-footer.component.html',
+  // templateUrl: './dga-footer.component.html',
+  templateUrl: './dga-footer-foundation-day.component.html',
   styleUrls: ['./dga-footer.component.scss'],
   standalone: true,
   imports: [CommonModule, RouterModule]

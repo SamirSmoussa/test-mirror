@@ -91,17 +91,17 @@ export class DgaServicesComponent implements OnInit {
       label: this.en === 'en' ? 'All' : 'الكل',
     },
     {
-      value: 'Business',
-      label: this.en === 'en' ? 'Business' : 'الأعمال',
-    },
-    {
       value: 'Individual',
       label: this.en === 'en' ? 'Individual' : 'الأفراد',
     },
     {
-      value: 'License',
-      label: this.en === 'en' ? 'Licenses' : 'التراخيص',
+      value: 'Business',
+      label: this.en === 'en' ? 'Business' : 'الأعمال',
     },
+    // {
+    //   value: 'License',
+    //   label: this.en === 'en' ? 'Licenses' : 'التراخيص',
+    // },
   ];
 
   form = this.fb.group({
@@ -185,13 +185,28 @@ export class DgaServicesComponent implements OnInit {
             "This service allows individuals and establishments to easily inquire and verify non-network water licenses (tankers) by searching with the vehicle's serial number or request/license number, displaying the license status.",
           serviceDescriptionAr:
             'تتيح هذه الخدمة للأفراد والمنشآت الاستعلام والتحقق من رخص المياه اللاشبكية (صهريج) بسهولة، عبر البحث الرقم التسلسلي للمركبة أو رقم الطلب/الرخصة، مع عرض حالة الترخيص.',
-          beneficiariesAr: ['الأفراد', 'التراخيص'],
-          beneficiaries: ['Individual', 'Licenses'],
+          beneficiariesAr: ['الأفراد'],
+          beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/droplet.svg',
           slug: 'inquery-service/non-networked-water-license',
         }
         //   // hide coop
       );
+      // this.filterdService.push(
+      //   {
+      //     id: '99',
+      //     serviceTitle: 'Payment Service',
+      //     serviceTitleAr: 'خدمة الدفع الإلكتروني',
+      //     serviceDescription:
+      //       'This service allows individuals and establishments to make payments for water-related services.',
+      //     serviceDescriptionAr:
+      //       'تتيح هذه الخدمة للأفراد والمنشآت إجراء مدفوعات خدمات المياه.',
+      //     beneficiariesAr: ['الأفراد', 'المنشآت'],
+      //     beneficiaries: ['Individual', 'Establishments'],
+      //     icon: '../../assets/images/dga-icons/calc.svg',
+      //     slug: 'request-service/payment-service',
+      //   },
+      // );
       // حاسية استهلاك المياه
       this.filterdService.push(
         {
