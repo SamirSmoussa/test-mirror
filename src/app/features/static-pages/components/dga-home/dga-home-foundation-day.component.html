@@ -14,7 +14,7 @@
     }
 
     .foundation-day-img-anim {
-        animation: foundationDayGrayscaleColorCycle 9s ease-in-out infinite;
+        animation: foundationDayGrayscaleColorCycle 9s ease-in-out;
     }
 </style>
 <!-- Home National Day animation Section -->
@@ -25,8 +25,12 @@
     ">
             <ng-container *ngIf="isBrowser">
                 <div class="absolute inset-0 w-full h-full">
-                    <img src="assets/images/foundation-day/foundation-day.svg" alt="Image 1"
-                        class="h-full w-full object-cover lg:aspect-[18/27] block foundation-day-img-anim">
+                    <picture class="h-full w-full lg:aspect-[18/27] block">
+                        <source srcset="assets/images/foundation-day/mobile-hero-section.png"
+                            media="(max-width: 440px)">
+                        <img src="assets/images/foundation-day/hero-section.png" alt="Image 1"
+                            class="h-full w-full object-cover lg:aspect-[18/27] block foundation-day-img-anim">
+                    </picture>
                 </div>
             </ng-container>
         </div>
