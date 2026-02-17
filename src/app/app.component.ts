@@ -36,6 +36,7 @@ import { AcceptPolicyComponent } from './_shared/dga-components/accept-policy/ac
 import { PageVisitCounterComponent } from './_shared/components/page-visit-counter/page-visit-counter.component';
 import { DgaLoaderComponent } from './_shared/dga-components/dga-loader/dga-loader.component';
 import { NavigationLoaderService } from './_shared/_services/navigation-loader-service.service';
+import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-float.component';
 
 interface botpressEvent {
   type: string;
@@ -54,7 +55,8 @@ interface botpressEvent {
     DgaFooterNationalDay95Component,
     AcceptPolicyComponent,
     PageVisitCounterComponent,
-    DgaLoaderComponent
+    DgaLoaderComponent,
+    IhsanFloatComponent
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -172,7 +174,7 @@ export class AppComponent implements OnInit {
   // }
 
   ngAfterViewInit() {
-        if (this.isBrowser) {
+    if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
       const lang = this.currentLang;
