@@ -8,7 +8,8 @@ import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-dga-breadcrumb',
-  templateUrl: './dga-breadcrumb.component.html',
+  // templateUrl: './dga-breadcrumb.component.html',
+  templateUrl: './dga-breadcrumb-foundation.component.html',
   styleUrls: ['./dga-breadcrumb.component.scss'],
   standalone: true,
   imports: [CommonModule, RouterModule]
@@ -17,7 +18,7 @@ export class DgaBreadcrumbComponent implements OnInit {
   @Input() previousRoutes: IPreviousRoutes[] = [];
   @Input() pageName!: ILocalizedItem;
   @Input() language: string = $localize`:@@en:en`;
-  @Input() textColor = 'text-white';
+  @Input() textColor = 'text-black';
   @Input() noLink = "text-[#c0c3c7]";
 
   url: string = '';

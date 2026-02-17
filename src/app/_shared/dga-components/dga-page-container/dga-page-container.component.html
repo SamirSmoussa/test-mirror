@@ -1,6 +1,7 @@
 <!-- Header Section -->
+<!-- class="min-h-[280px] pt-5 mb-7  flex items-center bg-cover bg-no-repeat bg-center bg-gradient-to-tr from-[#14573A] to-[#1B8354] relative overflow-hidden " -->
 <div
-  class="min-h-[280px] pt-5 mb-7  flex items-center bg-cover bg-no-repeat bg-center bg-gradient-to-tr from-[#14573A] to-[#1B8354] relative overflow-hidden "
+  class="min-h-[280px] pt-5 mb-7  flex items-center bg-cover bg-no-repeat bg-center bg-gradient-to-tr bg-[#F8F5F4] relative overflow-hidden "
   [ngClass]="isBodyOverlapped ? 'pb-24' : 'pb-5'">
 
   <!-- <div class="absolute -end-[400px] pointer-events-none bottom-0 opacity-35 ">
@@ -15,7 +16,7 @@
         <app-dga-breadcrumb [previousRoutes]="previousRoutes" [language]="language"
           [pageName]="pageName"></app-dga-breadcrumb>
         <!-- main header -->
-        <h1 class="text-white dga-text-md  font-bold my-[36px] " *ngIf="pageName">
+        <h1 class="text-black dga-text-md  font-bold my-[36px] " *ngIf="pageName">
           {{ pageName[language] }}
         </h1>
       </section>
