@@ -192,21 +192,21 @@ export class DgaServicesComponent implements OnInit {
         }
         //   // hide coop
       );
-      this.filterdService.push(
-        {
-          id: '99',
-          serviceTitle: 'Payment Service',
-          serviceTitleAr: 'خدمة الدفع الإلكتروني',
-          serviceDescription:
-            'This service allows individuals and establishments to make payments for water-related services.',
-          serviceDescriptionAr:
-            'تتيح هذه الخدمة للأفراد والمنشآت إجراء مدفوعات خدمات المياه.',
-          beneficiariesAr: ['الأفراد', 'المنشآت'],
-          beneficiaries: ['Individual', 'Establishments'],
-          icon: '../../assets/images/dga-icons/calc.svg',
-          slug: 'request-service/payment-service',
-        },
-      );
+      // this.filterdService.push(
+      //   {
+      //     id: '99',
+      //     serviceTitle: 'Payment Service',
+      //     serviceTitleAr: 'خدمة الدفع الإلكتروني',
+      //     serviceDescription:
+      //       'This service allows individuals and establishments to make payments for water-related services.',
+      //     serviceDescriptionAr:
+      //       'تتيح هذه الخدمة للأفراد والمنشآت إجراء مدفوعات خدمات المياه.',
+      //     beneficiariesAr: ['الأفراد', 'المنشآت'],
+      //     beneficiaries: ['Individual', 'Establishments'],
+      //     icon: '../../assets/images/dga-icons/calc.svg',
+      //     slug: 'request-service/payment-service',
+      //   },
+      // );
       // حاسية استهلاك المياه
       this.filterdService.push(
         {
