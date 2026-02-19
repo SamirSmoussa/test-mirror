@@ -333,13 +333,17 @@ transition-transform duration-500 ease-out">
     </div>
 </section>
 
-<img src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
+<img *ngIf="isMobileDivider" src="assets/images/foundation-day/founding-day-divider-mobiler.svg" alt=""
+    class="w-full" />
+<img *ngIf="!isMobileDivider" src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
 
 
 <app-dga-slide-services-redesign-dec-2025 [color]="'bg-white'"></app-dga-slide-services-redesign-dec-2025>
 
 <!-- divider -->
-<img src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
+<img *ngIf="isMobileDivider" src="assets/images/foundation-day/founding-day-divider-mobiler.svg" alt=""
+    class="w-full" />
+<img *ngIf="!isMobileDivider" src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
 
 <!-- SWA Roles Section Old - remove ngIF to enable this section-->
 <section class="bg-white" *ngIf="false">
@@ -427,7 +431,9 @@ transition-transform duration-500 ease-out">
 </section>
 
 <!-- divider -->
-<img src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
+<img *ngIf="isMobileDivider" src="assets/images/foundation-day/founding-day-divider-mobiler.svg" alt=""
+    class="w-full" />
+<img *ngIf="!isMobileDivider" src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
 
 <br>
 <!-- SWA by the numbers-->
@@ -480,7 +486,9 @@ transition-transform duration-500 ease-out">
 </section>
 
 <!-- divider -->
-<img src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
+<img *ngIf="isMobileDivider" src="assets/images/foundation-day/founding-day-divider-mobiler.svg" alt=""
+    class="w-full" />
+<img *ngIf="!isMobileDivider" src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
 
 
 <!-- SWA News Section -->
@@ -570,8 +578,9 @@ transition-transform duration-500 ease-out">
 </section>
 
 <!-- divider -->
-<img src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
-
+<img *ngIf="isMobileDivider" src="assets/images/foundation-day/founding-day-divider-mobiler.svg" alt=""
+    class="w-full" />
+<img *ngIf="!isMobileDivider" src="assets/images/foundation-day/separator-1.svg" alt="" class="w-full" />
 
 <!-- Affiliated Entities-->
 <section class="bg-white">
