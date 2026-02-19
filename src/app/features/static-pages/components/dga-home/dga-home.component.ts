@@ -69,6 +69,7 @@ export class DgaHomeComponent implements OnInit {
   isTabletScreen = false;
   is2kScreen = false;
   is4kScreen = false;
+  isMobileDivider = false;
 
   fullUrlWithoutPath = '';
   showContent = false;
@@ -401,6 +402,7 @@ export class DgaHomeComponent implements OnInit {
     this.isTabletScreen = width >= 768 && width <= 1192;
     this.is2kScreen = width >= 1920 && width < 2740;
     this.is4kScreen = width >= 2740;
+    this.isMobileDivider = width <= 440;
   }
   isBot: boolean = false;
   isNormalUser: boolean = false;
