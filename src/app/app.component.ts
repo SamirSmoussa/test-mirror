@@ -39,6 +39,7 @@ import { NavigationLoaderService } from './_shared/_services/navigation-loader-s
 import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-float.component';
 import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
+import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
 
 interface botpressEvent {
   type: string;
@@ -59,7 +60,8 @@ interface botpressEvent {
     PageVisitCounterComponent,
     DgaLoaderComponent,
     IhsanFloatComponent,
-    SurveyDgaFloatComponent
+    SurveyDgaFloatComponent,
+    DgaSurveySideComponent,
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',

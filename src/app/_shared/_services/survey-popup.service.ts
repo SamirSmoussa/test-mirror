@@ -39,27 +39,9 @@ export class SurveyPopupService {
 
     if (!this.isEligible()) return;
 
-    const timer$ = timer(6000).pipe(
-      map(() => true),
-      startWith(false)
-    );
-
-    const scroll$ = fromEvent(window, 'scroll').pipe(
-      throttleTime(200),
-      map(() => this.getScrollRatio()),
-      startWith(this.getScrollRatio()),
-      map((ratio) => ratio >= 0.05),
-      distinctUntilChanged()
-    );
-
-    combineLatest([timer$, scroll$])
-      .pipe(
-        map(([timeReady, scrolledEnough]) => timeReady && scrolledEnough),
-        filter((ready) => ready),
-        take(1)
-      )
+    timer(6000)
+      .pipe(take(1))
       .subscribe(() => {
-        this.markSeenInSession();
         this.shouldShowSubject.next(true);
       });
   }
@@ -124,4 +106,3 @@ export class SurveyPopupService {
     sessionStorage.setItem(this.seenSessionKey, 'true');
   }
 }
-
