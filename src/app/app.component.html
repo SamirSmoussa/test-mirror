@@ -37,6 +37,7 @@
   <!-- <span class="hidden" remove>Scroll to top</span>
   </button> -->
 </router-outlet>
+<app-survey-dga-float *ngIf="shouldShowSurvey$ | async"></app-survey-dga-float>
 <!-- <app-privacy class="hidden"></app-privacy> -->
 <p class="hidden" remove>
   الهيئة السعودية للمياه بالعربية: الهيئة السعودية للمياه هي الجهة الحكومية
