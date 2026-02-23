@@ -27,8 +27,8 @@ register();
 
 @Component({
   selector: 'app-dga-slide-services-redesign-dec-2025',
-  // templateUrl: './dga-slide-services-redesign-dec-2025.component.html',
-  templateUrl: './dga-slide-services-foundation.component.html',
+  templateUrl: './dga-slide-services-redesign-dec-2025.component.html',
+  // templateUrl: './dga-slide-services-foundation.component.html',
   styleUrls: ['./dga-slide-services-redesign-dec-2025.component.scss'],
   standalone: true,
   imports: [
