@@ -38,7 +38,8 @@ register();
   // templateUrl: './dga-home-national-day-95.component.html',
   // templateUrl: './dga-home-water-banner.component.html',
   // templateUrl: './dga-home-innovation.component.html',
-  templateUrl: './dga-home-redesign-dec-2025.component.html',
+  // templateUrl: './dga-home-redesign-dec-2025.component.html',
+  templateUrl: './dga-home-foundation-day.component.html',
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
   standalone: true,
@@ -68,6 +69,7 @@ export class DgaHomeComponent implements OnInit {
   isTabletScreen = false;
   is2kScreen = false;
   is4kScreen = false;
+  isMobileDivider = false;
 
   fullUrlWithoutPath = '';
   showContent = false;
@@ -400,6 +402,7 @@ export class DgaHomeComponent implements OnInit {
     this.isTabletScreen = width >= 768 && width <= 1192;
     this.is2kScreen = width >= 1920 && width < 2740;
     this.is4kScreen = width >= 2740;
+    this.isMobileDivider = width <= 440;
   }
   isBot: boolean = false;
   isNormalUser: boolean = false;
