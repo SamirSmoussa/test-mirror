@@ -119,6 +119,15 @@ export class AppComponent implements OnInit {
     private userwayService: UserwayService,
     private elRef: ElementRef
   ) {
+    // set cookies with 'ar' by default
+    if (isPlatformBrowser(this.platformId)) {
+      const days = 365;
+      const date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = `swa_user_language=ar; ${expires}; path=/; domain=.swa.gov.sa; SameSite=Lax`;
+    }
+
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
         'lang'
