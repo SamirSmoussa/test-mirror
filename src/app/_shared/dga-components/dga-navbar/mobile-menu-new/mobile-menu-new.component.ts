@@ -323,7 +323,7 @@ export class MobileMenuComponent implements OnInit {
     date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
     const expires = "expires=" + date.toUTCString();
 
-    document.cookie = `swa_user_language=${lang}; ${expires}; path=/`;
+    document.cookie = `swa_user_language=${lang}; ${expires}; path=/; domain=.swa.gov.sa; SameSite=Lax`;
   }
 
   onOpenOverlay() {
