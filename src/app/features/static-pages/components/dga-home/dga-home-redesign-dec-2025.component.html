@@ -1,6 +1,6 @@
 <!-- Home Video Section -->
 <div id="home" class="relative h-[70vh]">
-    <div class="w-full h-full overflow-hidden">
+  <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
     <div
@@ -218,18 +218,19 @@ transition-transform duration-500 ease-out">
 
 
 
-      <!-- Swiper Container -->
-      <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
+        <!-- Swiper Container -->
+        <swiper-container class="shadow-none" #swiperRef init="false" [spaceBetween]="20" pagination="true"
           autoplay-delay="4000" autoplay-disable-on-interaction="false" pagination-clickable="true" [navigation]="false"
           [breakpoints]="{
       '600': { slidesPerView: 1, spaceBetween: 0},
       '768': { slidesPerView: 2, spaceBetween: 20 , speed : 500},
       '1025': { slidesPerView: 4, spaceBetween: 20 , speed : 2000}
     }" [autoplay]="{ pauseOnMouseEnter: true , pauseOnTouch : true }" [allowTouchMove]="true">
-          <swiper-slide *ngFor="let card of cardsDataRedesignDec2025; let i = index" class="aos-init aos-animate mb-16 h-auto">
+          <swiper-slide *ngFor="let card of cardsDataRedesignDec2025; let i = index"
+            class="aos-init aos-animate mb-16 h-auto">
             <div class="mb-4 h-full">
-              <app-dga-card-info [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
-            data-aos-easing="ease-in-out"></app-dga-card-info>
+              <app-dga-card-info [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
+                data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info>
               <!-- <app-dga-card-service [data]="item" [tags]="true"
                 [link]="item.slug == 'request-transaction-inquiry' ? '/services/request-service/request-transaction-inquiry' : item.slug == 'water-bill-calculator-details' ? '/services/service-calculator/water-bill-calculator' : item.slug == 'request-saudi-water-quality-index' ? '/services/request-service/request-saudi-water-quality-index' : item.slug == 'request-coop-training-program' ? '/services/request-service/request-coop-training-program' : '/services/' + item.slug"></app-dga-card-service> -->
             </div>
@@ -259,14 +260,14 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <ng-container *ngFor="let card of swaByNumbersCardsData; let i = index">
-          <app-dga-card-info-text [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
-            data-aos-easing="ease-in-out"></app-dga-card-info-text>
-          </ng-container>
-        </div>
-     
-        </div>
+          <app-dga-card-info-text [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
+            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-text>
+        </ng-container>
+      </div>
 
     </div>
+
+  </div>
 </section>
 
 <br>
@@ -286,8 +287,8 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <ng-container *ngFor="let card of waterSectorInNumbersCardsData; let i = index">
-          <app-dga-card-info-text [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
-            data-aos-easing="ease-in-out"></app-dga-card-info-text>
+          <app-dga-card-info-text [data]="card" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
+            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-text>
         </ng-container>
       </div>
 
@@ -347,8 +348,8 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <ng-container *ngFor="let card of affiliatedEntitiesCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
-            data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
+            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 
@@ -357,7 +358,7 @@ transition-transform duration-500 ease-out">
 </section>
 
 <!-- Water Sector-->
-<section class="bg-[var(--gray-bg-color)]">
+<section class="">
   <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-in-out">
     <div class="flex flex-col gap-y-7">
 
@@ -371,8 +372,8 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6">
         <ng-container *ngFor="let card of waterSectorCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
-            data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
+            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 
