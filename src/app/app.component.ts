@@ -37,6 +37,9 @@ import { PageVisitCounterComponent } from './_shared/components/page-visit-count
 import { DgaLoaderComponent } from './_shared/dga-components/dga-loader/dga-loader.component';
 import { NavigationLoaderService } from './_shared/_services/navigation-loader-service.service';
 import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-float.component';
+import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
+import { SurveyPopupService } from './_shared/_services/survey-popup.service';
+import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
 
 interface botpressEvent {
   type: string;
@@ -56,7 +59,9 @@ interface botpressEvent {
     AcceptPolicyComponent,
     PageVisitCounterComponent,
     DgaLoaderComponent,
-    IhsanFloatComponent
+    IhsanFloatComponent,
+    SurveyDgaFloatComponent,
+    DgaSurveySideComponent,
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -94,6 +99,8 @@ export class AppComponent implements OnInit {
 
   // Add navigation loader service
   navigationLoaderService = inject(NavigationLoaderService);
+  surveyPopupService = inject(SurveyPopupService);
+  shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
   evaluationSection!: DgaEvaluationPageComponent;
@@ -148,13 +155,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    // this.router.events.subscribe(event => {
-    //   AOS.refresh();
-    // });
-
-    // if (isPlatformBrowser(this.platformId)) {
-    //   this.userwayService.loadUserway('bottom-right');
-    // }
+    this.surveyPopupService.init();
   }
 
   ngOnChanges() {

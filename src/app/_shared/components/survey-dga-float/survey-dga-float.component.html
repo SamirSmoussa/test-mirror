@@ -1,0 +1,30 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm" dir="auto">
+  <div class="bg-white rounded-xl shadow-2xl px-6 pt-6 pb-5 min-w-[320px] max-w-[420px] flex flex-col items-stretch">
+    <button type="button"
+      class="border-0 bg-transparent cursor-pointer text-[18px] leading-none self-end text-[#555555]"
+      (click)="onClose()">
+      ×
+    </button>
+
+    <!-- <div class="flex justify-center mt-1 mb-3">
+      <span
+        class="w-8 h-8 rounded-full border-2 border-[var(--dga-green-text-color,#008a4c)] flex items-center justify-center">
+        <span class="w-[14px] h-[3px] rounded-full bg-[var(--dga-green-text-color,#008a4c)]"></span>
+      </span>
+    </div> -->
+
+    <h3 class="text-lg font-bold text-center text-[var(--dga-black-text-color,#1a1a1a)] mt-1 mb-2">
+      {{ title }}
+    </h3>
+
+    <p class="text-sm leading-7 text-center text-[#4b4b4b] mb-4">
+      {{ description }}
+    </p>
+
+    <button type="button"
+      class="w-full border-0 rounded-lg px-4 py-2.5 text-sm font-semibold cursor-pointer bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] transition-all duration-300 text-white"
+      (click)="onOpenSurvey()">
+      {{ buttonText }}
+    </button>
+  </div>
+</div>
