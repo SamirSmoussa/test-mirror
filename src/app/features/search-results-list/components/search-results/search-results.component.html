@@ -30,11 +30,24 @@
           }}</span>"
 
       </h2>
-      <p class="text-[#6C737F] text-base">
-        {{ en === 'en'
-        ? searchResults.length + ' results found'
-        : 'تم إيجاد ' + searchResults.length + ' نتيجة' }}
-      </p>
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[#6C737F] text-base">
+          {{ en === 'en'
+          ? filteredResults.length + ' results found'
+          : 'تم إيجاد ' + filteredResults.length + ' نتيجة' }}
+        </p>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <app-dropdown [label]="en === 'en' ? 'Filter by category' : 'تصفية حسب التصنيف'"
+            [options]="categoryDropdownOptions" [selectedOption]="selectedCategoryOption"
+            [placeholder]="en === 'en' ? 'All categories' : 'كل التصنيفات'"
+            (optionSelected)="onCategoryDropdownSelect($event)">
+            <ng-template #optionTemplate let-option>
+              <span>{{ option.name }}</span>
+            </ng-template>
+          </app-dropdown>
+        </div>
+      </div>
     </div>
 
     <div *ngIf="showLogo == false && !checkIfResultsFound()" class="mb-8  pb-4 text-start relative">
@@ -45,9 +58,9 @@
     </div>
 
     <div class="space-y-4">
-      <ng-container *ngFor="let result of searchResults">
+      <ng-container *ngFor="let result of filteredResults">
         <!-- Search Result Card -->
-        <div *ngIf="result.title && result.title.trim().length > 0 && checkUrlCompatibility(result.route)"
+        <div
           class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-6 hover:shadow-lg transition-shadow duration-300">
 
           <div class="flex flex-col space-y-4">

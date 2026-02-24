@@ -15,6 +15,7 @@ import { SearchDataService } from "../../services/search-data.service";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { IPreviousRoutes } from "../../../../_shared/dga-components/dga-page-container/IPreviousRoutes.interface";
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
+import { DropdownComponent } from "../../../../_shared/components/dropdown/dropdown.component";
 
 type Translator = {
   [key: string]: string;
@@ -25,7 +26,7 @@ type Translator = {
   selector: 'app-search-results',
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss'],
-  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent, DgaPageContainerComponent],
+  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent, DgaPageContainerComponent, DropdownComponent],
 
 
 })
@@ -81,6 +82,12 @@ export class SearchResultsComponent implements AfterViewInit {
     'media-center': 'المركز الإعلامي',
     pages: 'صفحة',
   };
+
+  categoryFilterOptions: string[] = [];
+  selectedCategory: string = 'all';
+  filteredResults: SearchResult[] = [];
+  categoryDropdownOptions: { name: string; value: string }[] = [];
+  selectedCategoryOption?: { name: string; value: string };
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -150,17 +157,52 @@ export class SearchResultsComponent implements AfterViewInit {
         )
         .subscribe(
           (results) => {
-            this.searchResults = results; //Comment to debug
+            this.searchResults = results;
             this.showLogo = false;
+            this.applyCategoryFilter();
           },
           (error) => {
             console.error('Error fetching search results:', error);
-            // this.showLogo=false; //Uncomment to debug
           }
         );
     }
 
     this.setMetaTags();
+  }
+
+  onCategorySelect(category: string) {
+    this.selectedCategory = category;
+    this.applyCategoryFilter();
+  }
+
+  onCategoryDropdownSelect(option: { name: string; value: string }) {
+    this.selectedCategoryOption = option;
+    this.onCategorySelect(option.value);
+  }
+
+  private applyCategoryFilter() {
+    this.filteredResults = this.searchResults.filter((res) => {
+      if (!res.title || res.title.trim().length === 0) return false;
+      if (!this.checkUrlCompatibility(res.route)) return false;
+      if (this.selectedCategory === 'all') return true;
+      return this.extractSubTagFromRoute(res.route) === this.selectedCategory;
+    });
+
+    const categoriesSet = new Set<string>();
+    for (const res of this.searchResults) {
+      if (!res.title || res.title.trim().length === 0) continue;
+      if (!this.checkUrlCompatibility(res.route)) continue;
+      categoriesSet.add(this.extractSubTagFromRoute(res.route));
+    }
+    this.categoryFilterOptions = Array.from(categoriesSet);
+
+    this.categoryDropdownOptions = [
+      {
+        name: this.en === 'en' ? 'All categories' : 'كل التصنيفات',
+        value: 'all',
+      },
+      ...this.categoryFilterOptions.map((c) => ({ name: c, value: c })),
+    ];
   }
 
   removeLanguageSuffix(str: string): string {
