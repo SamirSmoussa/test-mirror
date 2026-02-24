@@ -37,7 +37,7 @@
           : 'تم إيجاد ' + filteredResults.length + ' نتيجة' }}
         </p>
 
-        <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="flex items-center gap-2 max-w-lg w-full py-4 sm:w-auto">
           <app-dropdown [label]="en === 'en' ? 'Filter by category' : 'تصفية حسب التصنيف'"
             [options]="categoryDropdownOptions" [selectedOption]="selectedCategoryOption"
             [placeholder]="en === 'en' ? 'All categories' : 'كل التصنيفات'"
