@@ -1,6 +1,4 @@
-<a href='{{ surveyUrl }}' target="_blank" rel="noopener">
-    <button
-        class="fixed left-0 bottom-[10%] -translate-y-1/2 px-6 pt-8 pb-2 origin-left -rotate-90 rounded-bl-xl rounded-br-xl bg-green-600 cursor-pointer z-40 lg:text-base text-sm leading-none text-white ">
-        {{ en == 'en' ? 'Digital Experiment Values' : 'قيم التجربة الرقمية' }}
-    </button>
-</a>
+<button (click)="openPopup()"
+    class="fixed left-0 bottom-[10%] -translate-y-1/2 px-6 pt-8 pb-2 origin-left -rotate-90 rounded-bl-xl rounded-br-xl bg-[#14573A] cursor-pointer z-40 lg:text-base text-sm leading-none text-white ">
+    {{ en == 'en' ? 'Digital Experiment Values' : 'قيم التجربة الرقمية' }}
+</button>
