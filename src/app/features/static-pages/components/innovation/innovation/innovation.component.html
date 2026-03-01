@@ -244,7 +244,7 @@
              class="w-full max-w-md pb-10 bg-white rounded shadow p-4 flex flex-col ">
            <a [routerLink]="card.url || null" class="block">
              <img *ngIf="card.image" [src]="card.image" alt="" class="w-full h-40 object-cover rounded mb-3" />
-             <h4 class="font-semibold text-[var(--dga-black-text-color)] mb-2">{{ card.title[language] }}</h4>
+             <h3 class="font-semibold text-[var(--dga-black-text-color)] mb-2">{{ card.title[language] }}</h3>
            </a>
          </li>
        </ul>

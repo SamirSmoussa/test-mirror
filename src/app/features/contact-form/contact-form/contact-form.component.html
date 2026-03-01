@@ -11,7 +11,7 @@
 
       <div class="w-full xl:col-span-8">
         <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
-          [noLink]="'text-[#9DA4AE]'" [language]="language" [pageName]="pageName">
+          [noLink]="'text-[#6C737F]'" [language]="language" [pageName]="pageName">
         </app-dga-breadcrumb>
         <div class="flex justify-between flex-wrap items-center">
           <h1 class="dga-text-30  my-6 ">
@@ -134,9 +134,9 @@
 
     <div class="p-6">
       <div class="mb-6">
-        <h4 class="text-[--dga-black-text-color] font-bold mb-4">
+        <h2 class="text-[--dga-black-text-color] font-bold mb-4">
           {{en === 'en' ? pageName.en : pageName.ar}}
-        </h4>
+        </h2>
 
         <!-- phone  -->
         <div class="flex gap-2 items-start mb-6">
@@ -155,7 +155,7 @@
                 class="relative flex items-center justify-center w-6 h-6 transition-colors duration-200 "
                 [title]="getCopyTitle('phone')" aria-label="نسخ الهاتف" role="button">
 
-                <svg class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
+                <svg aria-hidden="true" focusable="false" class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
                   viewBox="0 0 24 24">
                   <path *ngIf="!isCopied('phone')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
@@ -191,7 +191,7 @@
                 class="relative flex items-center justify-center w-6 h-6 transition-colors duration-200 "
                 [title]="getCopyTitle('email')" aria-label="نسخ البريد الإلكتروني" role="button">
 
-                <svg class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
+                <svg aria-hidden="true" focusable="false" class="w-4 h-4 link-DGA font-normal transition-all duration-200" fill="none" stroke="currentColor"
                   viewBox="0 0 24 24">
                   <path *ngIf="!isCopied('email')" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
@@ -219,12 +219,11 @@
               {{ language === "en" ? "Live Chat" : "المحادثة الفورية" }}
             </p>
             <a href="https://x.com/swa_care?s=11" target="_blank" rel="noopener noreferrer"
-              class="flex items-center mt-1 gap-2 link-DGA font-normal hover:underline" aria-label="Chat in X Platform"
+              class="flex items-center mt-1 gap-2 link-DGA font-normal hover:underline" [attr.aria-label]="language === 'en' ? 'Open Chat (via X Platform)' : 'افتح الدردشة (عبر منصة إكس)'"
               title="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}">
               {{ language === 'en' ? 'Open Chat (via X Platform)' : 'افتح الدردشة (عبر منصة إكس)' }}
               <img src="../../assets/images/dga-icons/linkURL.svg"
-                alt="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}" class="w-4 h-4"
-                title="{{ language === 'en' ? 'Chat in X Platform' : 'الدردشة في منصة إكس' }}" />
+                alt="" class="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -242,15 +241,14 @@
             <!-- رابط الموقع -->
             <a href="https://maps.app.goo.gl/4sEh3b8PZRYuu1CSA" target="_blank" rel="noopener"
               class="flex items-center mt-1 gap-2 link-DGA font-normal hover:underline"
-              aria-label="Open location in Google Maps"
+              [attr.aria-label]="language === 'en' ? 'Riyadh - Olaya, open in Google Maps' : 'الرياض - العليا، افتح الموقع على خرائط جوجل'"
               title="{{ language === 'en' ? 'Open in Google Maps' : 'افتح الموقع على خرائط جوجل' }}">
               {{ language === 'en' ? 'Riyadh - Olaya' : 'الرياض - العليا' }}
 
 
               <!-- أيقونة الرابط -->
               <img src="../../assets/images/dga-icons/link.svg"
-                alt="{{ language === 'en' ? 'Map link icon' : 'أيقونة رابط الخريطة' }}" class="w-4 h-4"
-                title="{{ language === 'en' ? 'Open in Google Maps' : 'افتح الموقع على الخريطة' }}" />
+                alt="" class="w-4 h-4" aria-hidden="true" />
             </a>
 
           </div>
@@ -259,9 +257,9 @@
 
         <!-- ------ -->
 
-        <h4 class="text-[--dga-black-text-color] font-bold mb-4">
+        <h2 class="text-[--dga-black-text-color] font-bold mb-4">
           {{en === 'en' ? 'Follow Us' : 'تابعنا'}}
-        </h4>
+        </h2>
         <div class="flex gap-2 items-start flex-wrap mb-6">
           <!-- Twitter (X) -->
           <a href="https://twitter.com/swa_gov" target="_blank" rel="noopener"

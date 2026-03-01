@@ -16,59 +16,61 @@ export const routes: Routes = [
     path: '',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-home/dga-home.component'
-      ).then((m) => m.DgaHomeComponent),
+      import('./features/static-pages/components/dga-home/dga-home.component').then(
+        (m) => m.DgaHomeComponent,
+      ),
     pathMatch: 'full',
   },
   {
     path: 'home',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-home/dga-home.component'
-      ).then((m) => m.DgaHomeComponent),
+      import('./features/static-pages/components/dga-home/dga-home.component').then(
+        (m) => m.DgaHomeComponent,
+      ),
     pathMatch: 'full',
   },
   {
     path: 'innovation',
+    title: 'SWA | Innovation',
     loadComponent: () =>
-      import(
-        './features/static-pages/components/innovation/innovation/innovation.component'
-      ).then((m) => m.InnovationComponent),
+      import('./features/static-pages/components/innovation/innovation/innovation.component').then(
+        (m) => m.InnovationComponent,
+      ),
   },
   // app-water-research-community
   {
     path: 'water-research-community',
+    title: 'SWA | Water Research Community',
     loadComponent: () =>
-      import(
-        './features/static-pages/components/innovation/water-research-community/water-research-community.component'
-      ).then((m) => m.WaterResearchCommunityComponent),
+      import('./features/static-pages/components/innovation/water-research-community/water-research-community.component').then(
+        (m) => m.WaterResearchCommunityComponent,
+      ),
   },
   // Static Pages - Lazy load
   {
     path: 'about-us',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-about-us/dga-about-us.component'
-      ).then((m) => m.DgaAboutUsComponent),
+      import('./features/static-pages/components/dga-about-us/dga-about-us.component').then(
+        (m) => m.DgaAboutUsComponent,
+      ),
   },
   {
     path: 'local-content',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-local-content/dga-local-content.component'
-      ).then((m) => m.DgaLocalContentComponent),
+      import('./features/static-pages/components/dga-local-content/dga-local-content.component').then(
+        (m) => m.DgaLocalContentComponent,
+      ),
   },
   {
     path: 'regulations-rules',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component'
-      ).then((m) => m.DgaRegulationsRulesComponent),
+      import('./features/static-pages/components/dga-regulations-rules/dga-regulations-rules.component').then(
+        (m) => m.DgaRegulationsRulesComponent,
+      ),
   },
 
   // News - Direct lazy loading.
@@ -76,25 +78,25 @@ export const routes: Routes = [
     path: 'news',
 
     loadComponent: () =>
-      import(
-        './features/news/components/dga-all-news/dga-all-news.component'
-      ).then((m) => m.DgaAllNewsComponent),
+      import('./features/news/components/dga-all-news/dga-all-news.component').then(
+        (m) => m.DgaAllNewsComponent,
+      ),
   },
   {
     path: 'news/:id',
 
     loadComponent: () =>
-      import(
-        './features/news/components/dga-single-news/dga-single-news.component'
-      ).then((m) => m.DgaSingleNewsComponent),
+      import('./features/news/components/dga-single-news/dga-single-news.component').then(
+        (m) => m.DgaSingleNewsComponent,
+      ),
   },
   {
     path: 'all-news',
 
     loadComponent: () =>
-      import(
-        './features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component'
-      ).then((m) => m.DgaAllNewsWithoutPaginationComponent),
+      import('./features/news/components/dga-all-news-without-pagination/dga-all-news-without-pagination.component').then(
+        (m) => m.DgaAllNewsWithoutPaginationComponent,
+      ),
   },
 
   // Services - Direct lazy loading
@@ -102,17 +104,17 @@ export const routes: Routes = [
     path: 'services',
 
     loadComponent: () =>
-      import(
-        './features/service-layout/components/dga-services/dga-services.component'
-      ).then((m) => m.DgaServicesComponent),
+      import('./features/service-layout/components/dga-services/dga-services.component').then(
+        (m) => m.DgaServicesComponent,
+      ),
   },
   {
     path: 'services/:slug',
 
     loadComponent: () =>
-      import(
-        './features/service-layout/components/dga-services/dga-service-detail/dga-service-detail.component'
-      ).then((m) => m.DgaServiceDetailComponent),
+      import('./features/service-layout/components/dga-services/dga-service-detail/dga-service-detail.component').then(
+        (m) => m.DgaServiceDetailComponent,
+      ),
   },
 
   // تصعيد الشكوى v1
@@ -148,9 +150,9 @@ export const routes: Routes = [
     path: 'services/request-service/escalate-complaints',
 
     loadComponent: () =>
-      import(
-        './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
-      ).then((m) => m.DgaComplaintV2Component),
+      import('./features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component').then(
+        (m) => m.DgaComplaintV2Component,
+      ),
   },
   {
     path: 'inquiry-complaints',
@@ -161,9 +163,9 @@ export const routes: Routes = [
     path: 'services/request-service/inquiry-complaints',
 
     loadComponent: () =>
-      import(
-        './features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component'
-      ).then((m) => m.DgaComplaintV2Component),
+      import('./features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component').then(
+        (m) => m.DgaComplaintV2Component,
+      ),
   },
 
   // Visit President
@@ -171,17 +173,17 @@ export const routes: Routes = [
     path: 'request-visit/visit-president',
 
     loadComponent: () =>
-      import(
-        './features/Communicate-with-president/components/dga-visit-president-v2/dga-visit-president-v2.component'
-      ).then((m) => m.DgaVisitV2Component),
+      import('./features/Communicate-with-president/components/dga-visit-president-v2/dga-visit-president-v2.component').then(
+        (m) => m.DgaVisitV2Component,
+      ),
   },
   {
     path: 'request-visit/elm-visit-president',
 
     loadComponent: () =>
-      import(
-        './features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component'
-      ).then((m) => m.ElmDgaVisitPresidentComponentComponent),
+      import('./features/Communicate-with-president/elm-dga-visit-president.component/elm-dga-visit-president.component.component').then(
+        (m) => m.ElmDgaVisitPresidentComponentComponent,
+      ),
   },
 
   // Other components
@@ -189,32 +191,32 @@ export const routes: Routes = [
     path: 'components',
 
     loadComponent: () =>
-      import(
-        './_shared/dga-components/components-list/components-list.component'
-      ).then((m) => m.ComponentsListComponent),
+      import('./_shared/dga-components/components-list/components-list.component').then(
+        (m) => m.ComponentsListComponent,
+      ),
   },
   {
     path: 'board-of-directors',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component'
-      ).then((m) => m.DgaBoardOfDirectorsComponent),
+      import('./features/static-pages/components/dga-board-of-directors/dga-board-of-directors.component').then(
+        (m) => m.DgaBoardOfDirectorsComponent,
+      ),
   },
   {
     path: 'site-map',
 
     loadComponent: () =>
-      import(
-        './features/site-map/components/dga-site-map/dga-site-map.component'
-      ).then((m) => m.DgaSiteMapComponent),
+      import('./features/site-map/components/dga-site-map/dga-site-map.component').then(
+        (m) => m.DgaSiteMapComponent,
+      ),
   },
   {
     path: 'faq',
 
     loadComponent: () =>
       import('./features/faqs/components/dga-faq/dga-faq.component').then(
-        (m) => m.DgaFAQComponent
+        (m) => m.DgaFAQComponent,
       ),
   },
   {
@@ -222,59 +224,59 @@ export const routes: Routes = [
 
     loadComponent: () =>
       import('./features/faqs/components/dga-faq/dga-faq.component').then(
-        (m) => m.DgaFAQComponent
+        (m) => m.DgaFAQComponent,
       ),
   },
   {
     path: 'organization-structure',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-organization-structure/dga-organization-structure.component'
-      ).then((m) => m.DgaOrganizationStructureComponent),
+      import('./features/static-pages/components/dga-organization-structure/dga-organization-structure.component').then(
+        (m) => m.DgaOrganizationStructureComponent,
+      ),
   },
   {
     path: 'sustainability',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-sustainability/dga-sustainability.component'
-      ).then((m) => m.DgaSustainabilityComponent),
+      import('./features/static-pages/components/dga-sustainability/dga-sustainability.component').then(
+        (m) => m.DgaSustainabilityComponent,
+      ),
   },
 
   {
     path: 'community-page',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-community-page/dga-community-page.component'
-      ).then((m) => m.DgaCommunityPageComponent),
+      import('./features/static-pages/components/dga-community-page/dga-community-page.component').then(
+        (m) => m.DgaCommunityPageComponent,
+      ),
   },
 
   {
     path: 'reports',
 
     loadComponent: () =>
-      import(
-        './features/reports/components/dga-reports/dga-reports.component'
-      ).then((m) => m.DgaReportsComponent),
+      import('./features/reports/components/dga-reports/dga-reports.component').then(
+        (m) => m.DgaReportsComponent,
+      ),
   },
   {
     path: 'vision',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-vision/dga-vision.component'
-      ).then((m) => m.DgaVisionComponent),
+      import('./features/static-pages/components/dga-vision/dga-vision.component').then(
+        (m) => m.DgaVisionComponent,
+      ),
   },
 
   {
     path: 'related-sectors/:slug',
 
     loadComponent: () =>
-      import(
-        './features/sector-governance/components/dga-related-sectors/dga-related-sectors.component'
-      ).then((m) => m.DgaRelatedSectorsComponent),
+      import('./features/sector-governance/components/dga-related-sectors/dga-related-sectors.component').then(
+        (m) => m.DgaRelatedSectorsComponent,
+      ),
   },
 
   // Open Data
@@ -282,9 +284,9 @@ export const routes: Routes = [
     path: 'open-data',
 
     loadComponent: () =>
-      import(
-        './features/new-open-data/components/open-data-library/open-data-library.component'
-      ).then((m) => m.OpenDataLibraryComponent),
+      import('./features/new-open-data/components/open-data-library/open-data-library.component').then(
+        (m) => m.OpenDataLibraryComponent,
+      ),
   },
 
   // Strategies
@@ -292,17 +294,17 @@ export const routes: Routes = [
     path: 'water-strategy',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-national-water-strategy/dga-national-water-strategy.component'
-      ).then((m) => m.DgaNationalWaterStrategyComponent),
+      import('./features/static-pages/components/dga-national-water-strategy/dga-national-water-strategy.component').then(
+        (m) => m.DgaNationalWaterStrategyComponent,
+      ),
   },
   {
     path: 'swa-strategy',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/dga-water-authority-strategy/dga-water-authority-strategy.component'
-      ).then((m) => m.DgaWaterAuthorityStrategyComponent),
+      import('./features/static-pages/components/dga-water-authority-strategy/dga-water-authority-strategy.component').then(
+        (m) => m.DgaWaterAuthorityStrategyComponent,
+      ),
   },
 
   // Search
@@ -310,9 +312,9 @@ export const routes: Routes = [
     path: 'search',
 
     loadComponent: () =>
-      import(
-        './features/search-results-list/components/search-results/search-results.component'
-      ).then((m) => m.SearchResultsComponent),
+      import('./features/search-results-list/components/search-results/search-results.component').then(
+        (m) => m.SearchResultsComponent,
+      ),
   },
 
   // Policies
@@ -320,49 +322,49 @@ export const routes: Routes = [
     path: 'terms-and-policies',
 
     loadComponent: () =>
-      import(
-        './features/policies-and-legal/components/dga-policies/dga-policies.component'
-      ).then((m) => m.DgaPoliciesComponent),
+      import('./features/policies-and-legal/components/dga-policies/dga-policies.component').then(
+        (m) => m.DgaPoliciesComponent,
+      ),
   },
   {
     path: 'use-and-disclaimer',
 
     loadComponent: () =>
-      import(
-        './features/policies-and-legal/components/dga-policies/dga-policies.component'
-      ).then((m) => m.DgaPoliciesComponent),
+      import('./features/policies-and-legal/components/dga-policies/dga-policies.component').then(
+        (m) => m.DgaPoliciesComponent,
+      ),
   },
   {
     path: 'privacy-policy',
 
     loadComponent: () =>
-      import(
-        './features/policies-and-legal/components/dga-policies/dga-policies.component'
-      ).then((m) => m.DgaPoliciesComponent),
+      import('./features/policies-and-legal/components/dga-policies/dga-policies.component').then(
+        (m) => m.DgaPoliciesComponent,
+      ),
   },
   {
     path: 'intellectual-property-rights',
 
     loadComponent: () =>
-      import(
-        './features/policies-and-legal/components/dga-policies/dga-policies.component'
-      ).then((m) => m.DgaPoliciesComponent),
+      import('./features/policies-and-legal/components/dga-policies/dga-policies.component').then(
+        (m) => m.DgaPoliciesComponent,
+      ),
   },
   {
     path: 'customer-charter',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/customer-charter/customer-charter.component'
-      ).then((m) => m.CustomerCharterComponent),
+      import('./features/static-pages/components/customer-charter/customer-charter.component').then(
+        (m) => m.CustomerCharterComponent,
+      ),
   },
   {
     path: 'safe-usage-policy',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/safe-usage-policy/safe-usage-policy.component'
-      ).then((m) => m.SafeUsagePolicyComponent),
+      import('./features/static-pages/components/safe-usage-policy/safe-usage-policy.component').then(
+        (m) => m.SafeUsagePolicyComponent,
+      ),
   },
 
   // Communication
@@ -377,9 +379,9 @@ export const routes: Routes = [
     path: 'communication-channels',
 
     loadComponent: () =>
-      import(
-        './features/contact-form/contact-form/contact-form.component'
-      ).then((m) => m.ContactFormComponent),
+      import('./features/contact-form/contact-form/contact-form.component').then(
+        (m) => m.ContactFormComponent,
+      ),
   },
 
   // {
@@ -394,32 +396,32 @@ export const routes: Routes = [
 
     loadComponent: () =>
       import('./features/jadarat/jadarat.component').then(
-        (m) => m.JadaratComponent
+        (m) => m.JadaratComponent,
       ),
   },
   {
     path: 'water-sector-governance',
 
     loadComponent: () =>
-      import(
-        './features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component'
-      ).then((m) => m.DgaWaterSectorGovernanceComponent),
+      import('./features/sector-governance/components/dga-water-sector-governance/dga-water-sector-governance.component').then(
+        (m) => m.DgaWaterSectorGovernanceComponent,
+      ),
   },
   {
     path: 'Key-Residential-Water',
 
     loadComponent: () =>
-      import(
-        './features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component'
-      ).then((m) => m.DgaWaterKeyResidentialWaterComponent),
+      import('./features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component').then(
+        (m) => m.DgaWaterKeyResidentialWaterComponent,
+      ),
   },
   {
     path: 'Dashboards',
 
     loadComponent: () =>
-      import(
-        './features/Dashboards/components/dga-Dashboards/dga-Dashboards.component'
-      ).then((m) => m.DgaDashboardsComponent),
+      import('./features/Dashboards/components/dga-Dashboards/dga-Dashboards.component').then(
+        (m) => m.DgaDashboardsComponent,
+      ),
   },
 
   // WTIIRA
@@ -427,9 +429,9 @@ export const routes: Routes = [
     path: 'wtiira',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component'
-      ).then((m) => m.DgaWatiiraLayoutComponent),
+      import('./features/WTIIRA/components/dga-watiira-layout/dga-watiira-layout.component').then(
+        (m) => m.DgaWatiiraLayoutComponent,
+      ),
   },
   {
     path: 'about-institute',
@@ -439,9 +441,9 @@ export const routes: Routes = [
     path: 'wtiira/about-institute',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-watiira/dga-watiira.component'
-      ).then((m) => m.DgaWatiiraComponent),
+      import('./features/WTIIRA/components/dga-watiira/dga-watiira.component').then(
+        (m) => m.DgaWatiiraComponent,
+      ),
   },
   {
     path: 'laborateis-watiira',
@@ -451,9 +453,9 @@ export const routes: Routes = [
     path: 'wtiira/laborateis-watiira',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component'
-      ).then((m) => m.DgaLaborateiesWatiiraComponent),
+      import('./features/WTIIRA/components/dga-laborateies-watiira/dga-laborateies-watiira.component').then(
+        (m) => m.DgaLaborateiesWatiiraComponent,
+      ),
   },
   {
     path: 'patents',
@@ -463,9 +465,9 @@ export const routes: Routes = [
     path: 'wtiira/patents',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-patents/dga-patents.component'
-      ).then((m) => m.DgaPatentsComponent),
+      import('./features/WTIIRA/components/dga-patents/dga-patents.component').then(
+        (m) => m.DgaPatentsComponent,
+      ),
   },
   {
     path: 'research-areas',
@@ -475,18 +477,18 @@ export const routes: Routes = [
     path: 'wtiira/research-areas',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-research-areas/dga-research-areas.component'
-      ).then((m) => m.DgaResearchAreasComponent),
+      import('./features/WTIIRA/components/dga-research-areas/dga-research-areas.component').then(
+        (m) => m.DgaResearchAreasComponent,
+      ),
   },
   { path: 'pilot-plant', redirectTo: 'wtiira/pilot-plant' },
   {
     path: 'wtiira/pilot-plant',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component'
-      ).then((m) => m.DgaPilotPlantComponent),
+      import('./features/WTIIRA/components/dga-pilot-plant/dga-pilot-plant.component').then(
+        (m) => m.DgaPilotPlantComponent,
+      ),
   },
   {
     path: 'wtiira-services',
@@ -496,9 +498,9 @@ export const routes: Routes = [
     path: 'wtiira/wtiira-services',
 
     loadComponent: () =>
-      import(
-        './features/WTIIRA/components/watira-services/watira-services.component'
-      ).then((m) => m.WatiraServicesComponent),
+      import('./features/WTIIRA/components/watira-services/watira-services.component').then(
+        (m) => m.WatiraServicesComponent,
+      ),
   },
 
   { path: 'wtiira-partnership', redirectTo: 'wtiira/wtiira-partnership' },
@@ -516,17 +518,17 @@ export const routes: Routes = [
     path: 'licensed-entities',
 
     loadComponent: () =>
-      import(
-        './features/licensed/components/licensed-entities/licensed-entities.component'
-      ).then((m) => m.LicensedEntitiesComponent),
+      import('./features/licensed/components/licensed-entities/licensed-entities.component').then(
+        (m) => m.LicensedEntitiesComponent,
+      ),
   },
   {
     path: 'licensed-entities/:id',
 
     loadComponent: () =>
-      import(
-        './features/licensed/components/verify-license/verify-license.component'
-      ).then((m) => m.VerifyLicenseComponent),
+      import('./features/licensed/components/verify-license/verify-license.component').then(
+        (m) => m.VerifyLicenseComponent,
+      ),
   },
 
   // Service Level
@@ -534,9 +536,9 @@ export const routes: Routes = [
     path: 'service-level-agreement',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/service-lvl/service-lvl.component'
-      ).then((m) => m.ServiceLvlComponent),
+      import('./features/static-pages/components/service-lvl/service-lvl.component').then(
+        (m) => m.ServiceLvlComponent,
+      ),
   },
 
   // ELM Complaints
@@ -549,9 +551,9 @@ export const routes: Routes = [
     path: 'services/request-service/elm-complaint-escalation',
 
     loadComponent: () =>
-      import(
-        './features/elm-complaint-escalation/elm-complaint-escalation.component'
-      ).then((m) => m.ElmComplaintEscalationComponent),
+      import('./features/elm-complaint-escalation/elm-complaint-escalation.component').then(
+        (m) => m.ElmComplaintEscalationComponent,
+      ),
   },
   {
     path: 'elm-complaint-inquiry',
@@ -560,11 +562,11 @@ export const routes: Routes = [
   },
   {
     path: 'services/request-service/elm-complaint-inquiry',
-
+    title: 'SWA | Complaint Inquiry',
     loadComponent: () =>
-      import(
-        './features/elm-complaint-inquiry/elm-complaint-inquiry.component'
-      ).then((m) => m.ElmComplaintInquiryComponent),
+      import('./features/elm-complaint-inquiry/elm-complaint-inquiry.component').then(
+        (m) => m.ElmComplaintInquiryComponent,
+      ),
   },
 
   // Citizens Violation Reports
@@ -577,9 +579,9 @@ export const routes: Routes = [
     path: 'services/request-service/submit-citizens-violation-report',
 
     loadComponent: () =>
-      import(
-        './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
-      ).then((m) => m.CitizensViolationReportsComponent),
+      import('./features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component').then(
+        (m) => m.CitizensViolationReportsComponent,
+      ),
   },
   {
     path: 'inquiry-citizens-violation-report',
@@ -590,9 +592,9 @@ export const routes: Routes = [
     path: 'services/request-service/inquiry-citizens-violation-report',
 
     loadComponent: () =>
-      import(
-        './features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component'
-      ).then((m) => m.CitizensViolationReportsComponent),
+      import('./features/citizens-violation/components/citizens-violation-reports/citizens-violation-reports.component').then(
+        (m) => m.CitizensViolationReportsComponent,
+      ),
   },
   {
     path: 'license-inquiry',
@@ -603,9 +605,9 @@ export const routes: Routes = [
     path: 'services/request-service/license-inquiry',
 
     loadComponent: () =>
-      import(
-        './features/licensed/components/license-inquiry/license-inquiry.component'
-      ).then((m) => m.LicenseInquiryComponent),
+      import('./features/licensed/components/license-inquiry/license-inquiry.component').then(
+        (m) => m.LicenseInquiryComponent,
+      ),
   },
   {
     path: 'submit-citizens-violation-report2',
@@ -616,9 +618,9 @@ export const routes: Routes = [
     path: 'services/request-service/submit-citizens-violation-report2',
 
     loadComponent: () =>
-      import(
-        './features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component'
-      ).then((m) => m.WaterIncidentReportSubmissionComponent),
+      import('./features/water-incident-report/components/water-incident-report-submission/water-incident-report-submission.component').then(
+        (m) => m.WaterIncidentReportSubmissionComponent,
+      ),
   },
   {
     path: 'submit-citizens-violation-report-ai',
@@ -629,9 +631,9 @@ export const routes: Routes = [
     path: 'services/request-service/submit-citizens-violation-report-ai',
 
     loadComponent: () =>
-      import(
-        './features/water-incident-report-ai/components/water-incident-report-ai/water-incident-report-ai.component'
-      ).then((m) => m.WaterIncidentReportAiComponent),
+      import('./features/water-incident-report-ai/components/water-incident-report-ai/water-incident-report-ai.component').then(
+        (m) => m.WaterIncidentReportAiComponent,
+      ),
   },
 
   // Bill Calculator with red
@@ -644,9 +646,9 @@ export const routes: Routes = [
     path: 'services/service-calculator/water-bill-calculator',
 
     loadComponent: () =>
-      import(
-        './features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component'
-      ).then((m) => m.DgaBillCalculatorComponent),
+      import('./features/bill-calculator/components/dga-bill-calculator/dga-bill-calculator.component').then(
+        (m) => m.DgaBillCalculatorComponent,
+      ),
   },
 
   // Water Consumption Calculator
@@ -657,10 +659,11 @@ export const routes: Routes = [
   },
   {
     path: 'services/service-calculator/water-consumption-calculator',
+    title: 'SWA | Water Consumption Calculator',
     loadComponent: () =>
-      import(
-        './features/dga-water-consumption-calculation/consumption-calculate-main/consumption-calculate-main.component'
-      ).then((m) => m.ConsumptionCalculateMainComponent),
+      import('./features/dga-water-consumption-calculation/consumption-calculate-main/consumption-calculate-main.component').then(
+        (m) => m.ConsumptionCalculateMainComponent,
+      ),
   },
 
   // Request Services
@@ -673,9 +676,9 @@ export const routes: Routes = [
     path: 'request-visit',
 
     loadComponent: () =>
-      import(
-        './features/Communicate-with-president/components/dga-request-visit/dga-request-visit.component'
-      ).then((m) => m.DgaRequestVisitComponent),
+      import('./features/Communicate-with-president/components/dga-request-visit/dga-request-visit.component').then(
+        (m) => m.DgaRequestVisitComponent,
+      ),
   },
   {
     path: 'request-open-data',
@@ -694,17 +697,17 @@ export const routes: Routes = [
     path: 'services/request-service/request-transaction-inquiry',
 
     loadComponent: () =>
-      import(
-        './features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component'
-      ).then((m) => m.DgaTransactionInqueryComponent),
+      import('./features/transaction-inquery/components/dga-transaction-inquery/dga-transaction-inquery.component').then(
+        (m) => m.DgaTransactionInqueryComponent,
+      ),
   },
   {
     path: 'services/request-service/request-transaction-inquiry/transaction-inquiry',
 
     loadComponent: () =>
-      import(
-        './features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component'
-      ).then((m) => m.DgaTransactionInqueryFormComponent),
+      import('./features/transaction-inquery/components/dga-transaction-inquery-form/dga-transaction-inquery-form.component').then(
+        (m) => m.DgaTransactionInqueryFormComponent,
+      ),
   },
 
   // SAWQI
@@ -717,16 +720,16 @@ export const routes: Routes = [
     path: 'services/request-service/request-saudi-water-quality-index',
 
     loadComponent: () =>
-      import(
-        './features/SAWQI/components/sawqi-service-request/sawqi-service-request.component'
-      ).then((m) => m.SawqiServiceRequestComponent),
+      import('./features/SAWQI/components/sawqi-service-request/sawqi-service-request.component').then(
+        (m) => m.SawqiServiceRequestComponent,
+      ),
   },
   {
     path: 'services/request-service/request-saudi-water-quality-index/sawqi',
 
     loadComponent: () =>
       import('./features/SAWQI/components/sawqi-ui/sawqi-ui.component').then(
-        (m) => m.SawqiUiComponent
+        (m) => m.SawqiUiComponent,
       ),
   },
 
@@ -735,25 +738,25 @@ export const routes: Routes = [
     path: 'investment-chances',
 
     loadComponent: () =>
-      import(
-        './features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component'
-      ).then((m) => m.DgaInvestmentChancesComponent),
+      import('./features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component').then(
+        (m) => m.DgaInvestmentChancesComponent,
+      ),
   },
   {
     path: 'localization-field',
 
     loadComponent: () =>
-      import(
-        './features/investment-and-localization/components/dga-localization-field/dga-localization-field.component'
-      ).then((m) => m.DgaLocalizationFieldComponent),
+      import('./features/investment-and-localization/components/dga-localization-field/dga-localization-field.component').then(
+        (m) => m.DgaLocalizationFieldComponent,
+      ),
   },
   {
     path: 'localization-item/:id',
 
     loadComponent: () =>
-      import(
-        './features/investment-and-localization/components/dga-localization-items/dga-localization-items.component'
-      ).then((m) => m.DgalocalizationItemsComponent),
+      import('./features/investment-and-localization/components/dga-localization-items/dga-localization-items.component').then(
+        (m) => m.DgalocalizationItemsComponent,
+      ),
   },
 
   // Satisfaction Survey
@@ -761,9 +764,9 @@ export const routes: Routes = [
     path: 'satisfaction-survey',
 
     loadComponent: () =>
-      import(
-        './features/satisfaction-survey/components/dga-satisfaction-survey/dga-satisfaction-survey.component'
-      ).then((m) => m.DgaSatisfactionSurveyComponent),
+      import('./features/satisfaction-survey/components/dga-satisfaction-survey/dga-satisfaction-survey.component').then(
+        (m) => m.DgaSatisfactionSurveyComponent,
+      ),
   },
 
   // --------------------------------------------------------------------------------------------------------------
@@ -773,18 +776,18 @@ export const routes: Routes = [
     path: 'events',
 
     loadComponent: () =>
-      import(
-        './features/events-calendar/components/events-calendar/events-calendar.component'
-      ).then((m) => m.EventsCalendarComponent),
+      import('./features/events-calendar/components/events-calendar/events-calendar.component').then(
+        (m) => m.EventsCalendarComponent,
+      ),
   },
 
   {
     path: 'events/:slug',
 
     loadComponent: () =>
-      import(
-        './features/events-calendar/components/events-calendar-details/events-calendar-details.component'
-      ).then((m) => m.EventsCalendarDetailsComponent),
+      import('./features/events-calendar/components/events-calendar-details/events-calendar-details.component').then(
+        (m) => m.EventsCalendarDetailsComponent,
+      ),
   },
   //  { path: 'event/:id', component: DgaEventPageComponent },
   //  { path: 'event/:community/registration', component: DgaEventFormComponent },
@@ -799,17 +802,17 @@ export const routes: Routes = [
     path: 'services/request-service/request-coop-training-program',
 
     loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training/dga-coop-training.component'
-      ).then((m) => m.DgaCoopTrainingComponent),
+      import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then(
+        (m) => m.DgaCoopTrainingComponent,
+      ),
   },
   {
     path: 'services/request-service/request-coop-training-program/coop-training',
 
     loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
-      ).then((m) => m.DgaCoopTrainingFormComponent),
+      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+        (m) => m.DgaCoopTrainingFormComponent,
+      ),
   },
   {
     path: 'request-coop-training-program',
@@ -820,17 +823,17 @@ export const routes: Routes = [
     path: 'services/request-service/request-coop-training-program',
 
     loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training/dga-coop-training.component'
-      ).then((m) => m.DgaCoopTrainingComponent),
+      import('./features/coop-training/components/dga-coop-training/dga-coop-training.component').then(
+        (m) => m.DgaCoopTrainingComponent,
+      ),
   },
   {
     path: 'services/request-service/request-coop-training-program/coop-training',
 
     loadComponent: () =>
-      import(
-        './features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component'
-      ).then((m) => m.DgaCoopTrainingFormComponent),
+      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+        (m) => m.DgaCoopTrainingFormComponent,
+      ),
   },
 
   // License Service
@@ -843,17 +846,17 @@ export const routes: Routes = [
     path: 'services/inquery-service/non-networked-water-license',
 
     loadComponent: () =>
-      import(
-        './features/license-request/non-network-water-2/inquiry-service/inquiry-service.component'
-      ).then((m) => m.InquiryServiceComponent),
+      import('./features/license-request/non-network-water-2/inquiry-service/inquiry-service.component').then(
+        (m) => m.InquiryServiceComponent,
+      ),
   },
   {
     path: 'request-service/request-non-networked-water-license',
 
     loadComponent: () =>
-      import(
-        './features/license-request/non-network-water-2/non-network-water-license-request.component'
-      ).then((m) => m.NonNetworkWaterLicenseRequestComponent),
+      import('./features/license-request/non-network-water-2/non-network-water-license-request.component').then(
+        (m) => m.NonNetworkWaterLicenseRequestComponent,
+      ),
   },
   {
     path: 'request-non-potable-water-license',
@@ -864,9 +867,9 @@ export const routes: Routes = [
     path: 'request-service/request-non-potable-water-license',
 
     loadComponent: () =>
-      import(
-        './features/license-request/non-potable-water/non-potable-water-license-request.component'
-      ).then((m) => m.NonPotableWaterLicenseRequestComponent),
+      import('./features/license-request/non-potable-water/non-potable-water-license-request.component').then(
+        (m) => m.NonPotableWaterLicenseRequestComponent,
+      ),
   },
 
   // New Open Data
@@ -874,33 +877,33 @@ export const routes: Routes = [
     path: 'open-data-overview',
 
     loadComponent: () =>
-      import(
-        './features/new-open-data/components/open-data-overview/open-data-overview.component'
-      ).then((m) => m.OpenDataOverviewComponent),
+      import('./features/new-open-data/components/open-data-overview/open-data-overview.component').then(
+        (m) => m.OpenDataOverviewComponent,
+      ),
   },
   {
     path: 'open-data-policy',
 
     loadComponent: () =>
-      import(
-        './features/new-open-data/components/open-data-policy/open-data-policy.component'
-      ).then((m) => m.OpenDataPolicyComponent),
+      import('./features/new-open-data/components/open-data-policy/open-data-policy.component').then(
+        (m) => m.OpenDataPolicyComponent,
+      ),
   },
   {
     path: 'open-data-request',
 
     loadComponent: () =>
-      import(
-        './features/new-open-data/components/open-data-request/open-data-request.component'
-      ).then((m) => m.OpenDataRequestComponent),
+      import('./features/new-open-data/components/open-data-request/open-data-request.component').then(
+        (m) => m.OpenDataRequestComponent,
+      ),
   },
   {
     path: 'open-data-library',
 
     loadComponent: () =>
-      import(
-        './features/new-open-data/components/open-data-library/open-data-library.component'
-      ).then((m) => m.OpenDataLibraryComponent),
+      import('./features/new-open-data/components/open-data-library/open-data-library.component').then(
+        (m) => m.OpenDataLibraryComponent,
+      ),
   },
 
   // Public Data
@@ -908,17 +911,17 @@ export const routes: Routes = [
     path: 'freedom-of-information-overview',
 
     loadComponent: () =>
-      import(
-        './features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component'
-      ).then((m) => m.FreedomOfInformationOverviewComponent),
+      import('./features/public-data/components/freedom-of-information-overview/freedom-of-information-overview.component').then(
+        (m) => m.FreedomOfInformationOverviewComponent,
+      ),
   },
   {
     path: 'public-data-request',
 
     loadComponent: () =>
-      import(
-        './features/public-data/components/public-data-request/public-data-request.component'
-      ).then((m) => m.PublicDataRequestComponent),
+      import('./features/public-data/components/public-data-request/public-data-request.component').then(
+        (m) => m.PublicDataRequestComponent,
+      ),
   },
 
   // Community
@@ -926,51 +929,51 @@ export const routes: Routes = [
     path: 'community-participation',
 
     loadComponent: () =>
-      import(
-        './features/community-participation/components/community-participation/community-participation.component'
-      ).then((m) => m.CommunityParticipationComponent),
+      import('./features/community-participation/components/community-participation/community-participation.component').then(
+        (m) => m.CommunityParticipationComponent,
+      ),
   },
   {
     path: 'public-visuals',
 
     loadComponent: () =>
-      import(
-        './features/public-visual/components/public-visuals/public-visuals.component'
-      ).then((m) => m.PublicVisualsComponent),
+      import('./features/public-visual/components/public-visuals/public-visuals.component').then(
+        (m) => m.PublicVisualsComponent,
+      ),
   },
 
   {
     path: 'public-visuals/:surveySlug',
 
     loadComponent: () =>
-      import(
-        './features/public-visual/components/public-visuals-details/public-visuals-details.component'
-      ).then((m) => m.PublicVisualsDetailsComponent),
+      import('./features/public-visual/components/public-visuals-details/public-visuals-details.component').then(
+        (m) => m.PublicVisualsDetailsComponent,
+      ),
   },
   {
     path: 'public-visuals/:surveySlug/complete-survey',
 
     loadComponent: () =>
-      import(
-        './features/public-visual/components/survey-form/survey-form.component'
-      ).then((m) => m.SurveyFormComponent),
+      import('./features/public-visual/components/survey-form/survey-form.component').then(
+        (m) => m.SurveyFormComponent,
+      ),
   },
 
   {
     path: 'water-academy',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/water-academy/water-academy.component'
-      ).then((m) => m.WaterAcademyComponent),
+      import('./features/static-pages/components/water-academy/water-academy.component').then(
+        (m) => m.WaterAcademyComponent,
+      ),
   },
   environment.staging
     ? {
         path: 'consumption-tariff',
         loadComponent: () =>
-          import(
-            './features/static-pages/components/consumption-tariff/consumption-tariff.component'
-          ).then((m) => m.ConsumptionTariffComponent),
+          import('./features/static-pages/components/consumption-tariff/consumption-tariff.component').then(
+            (m) => m.ConsumptionTariffComponent,
+          ),
       }
     : {
         path: 'consumption-tariff',
@@ -982,9 +985,9 @@ export const routes: Routes = [
     path: 'digital-accessibility-policy',
 
     loadComponent: () =>
-      import(
-        './features/static-pages/components/accessibility-policy/accessibility-policy.component'
-      ).then((m) => m.AccessibilityPolicyComponent),
+      import('./features/static-pages/components/accessibility-policy/accessibility-policy.component').then(
+        (m) => m.AccessibilityPolicyComponent,
+      ),
   },
 
   // Supplier relations
@@ -992,9 +995,9 @@ export const routes: Routes = [
     path: 'supplier-relations',
 
     loadComponent: () =>
-      import(
-        './features/Supplier-relations/components/Supplier-relations/Supplier-relations.component'
-      ).then((m) => m.SupplierRelationsComponent),
+      import('./features/Supplier-relations/components/Supplier-relations/Supplier-relations.component').then(
+        (m) => m.SupplierRelationsComponent,
+      ),
   },
   // archive routes
   // { path: 'journey-swa', component: JourneySwaComponent },
@@ -1007,18 +1010,18 @@ export const routes: Routes = [
   {
     path: 'system-maintenance',
     loadComponent: () =>
-      import(
-        './features/static-pages/components/system-maintenance/system-maintenance.component'
-      ).then((m) => m.SystemMaintenanceComponent),
+      import('./features/static-pages/components/system-maintenance/system-maintenance.component').then(
+        (m) => m.SystemMaintenanceComponent,
+      ),
     pathMatch: 'full',
   },
   // 404
   {
     path: '404',
     loadComponent: () =>
-      import(
-        './features/static-pages/components/page-not-found/page-not-found.component'
-      ).then((m) => m.PageNotFoundComponent),
+      import('./features/static-pages/components/page-not-found/page-not-found.component').then(
+        (m) => m.PageNotFoundComponent,
+      ),
   },
   { path: '**', redirectTo: '/404' },
 ];

@@ -7,10 +7,10 @@
     <div class="" *ngFor="let list of listSite; let i = index">
       <div class="md:w-4/5 mb-5">
 
-        <h3
+        <h2
           class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
           {{ language === "en" ? list.titleEn : list.title }}
-        </h3>
+        </h2>
 
         <ul class="list-none" *ngIf="!list.children">
           <li class="text-base font-normal link-DGA flex gap-2 mb-[16px] ps-2">
