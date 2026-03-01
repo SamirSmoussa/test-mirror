@@ -53,6 +53,7 @@ import { DgaPageContainerComponent } from '../../../../_shared/dga-components/dg
 import { ReplaceCommasWithHyphensPipe } from '../../../../_shared/pipes/replace-commas-with-hyphens.pipe';
 import { UrlService } from '../../../../core/services/url.service';
 import { WaterIncidentReportService } from '../../../water-incident-report/services/water-incident-report.service';
+import { Pattern } from '../../../../_shared/_helpers/pattern-validator';
 
 @Component({
   selector: 'app-citizens-violation-reports',
@@ -87,6 +88,12 @@ import { WaterIncidentReportService } from '../../../water-incident-report/servi
   ],
 })
 export class CitizensViolationReportsComponent implements OnInit {
+  // check login
+  logged: boolean = false;
+
+  nafathFlag: boolean = false;
+  mainFormFlag: boolean = false;
+  
   en = $localize`:@@en:en`;
   isSending: boolean = false;
   isLoading: boolean = false;
@@ -124,6 +131,8 @@ export class CitizensViolationReportsComponent implements OnInit {
   inquiryForm: FormGroup;
   types: { value: any; label: string }[] = [];
   leakAmount: { value: string; label: string }[] = [];
+
+  nafathForm: FormGroup;
 
   statuses: any[] = [];
   isInquiry: boolean = false;
@@ -187,9 +196,29 @@ export class CitizensViolationReportsComponent implements OnInit {
       id: ['', [Validators.required]],
       beneficiaryId: ['', [Validators.required]],
     });
+
+    this.nafathForm = this.initNafathForm();
+  }
+
+  initNafathForm() {
+    return this.fb.group({
+      nationalId: [
+        null,
+        [Validators.required, Validators.pattern(Pattern.NATIONAL_ID_START_PATTERN)],
+      ],
+    });
   }
 
   ngOnInit(): void {
+    this.logged = sessionStorage.getItem('logged') === 'true';
+    if (this.logged) {
+      this.nafathFlag = false;
+      this.mainFormFlag = true;
+    } else {
+      this.nafathFlag = true;
+      this.mainFormFlag = false;
+    }
+  
     this.checkInquiry();
     this.loadIncidentTypes();
 
@@ -288,6 +317,45 @@ export class CitizensViolationReportsComponent implements OnInit {
       },
     });
   }
+
+  startAuth() {
+    const formValue = this.nafathForm.value;
+    const contactNationalId = formValue.nationalId;
+    this.showLogo = true;
+
+    this.nafathService
+      .startNafathAuthentication(contactNationalId)
+      .pipe(take(1))
+      .subscribe((status) => {
+        switch (status) {
+          case 'COMPLETED':
+            console.log('Nafath verification completed');
+            this.showLogo = false;
+            // this.onAuthenticationSuccess();
+            this.nafathFlag = false;
+            this.mainFormFlag = true;
+            sessionStorage.setItem('logged', 'true');
+            break;
+          case 'CANCELLED':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          case 'EXPIRED':
+          case 'NOTFOUND':
+          case 'ERROR':
+            this.showLogo = false;
+            this.isSending = false;
+            this.nafathService.showAuthenticationError(status);
+            break;
+          default:
+            this.showLogo = false;
+            this.isSending = false;
+            break;
+        }
+      });
+  }
+
   onSubmit() {
     if (this.form.valid) {
       this.showLogo = true;
@@ -331,42 +399,43 @@ export class CitizensViolationReportsComponent implements OnInit {
           locationDescription: this.form.value.locationDescription,
         },
       };
+      this.submitRequest(report);
       // Nafath verification
-      this.nafathService
-        .startNafathAuthentication(report.beneficiaryIdentityNumber)
-        .pipe(take(1))
-        .subscribe((status) => {
-          switch (status) {
-            case 'COMPLETED':
-              console.log('Nafath verification completed ---');
-              this.submitRequest(report);
-              console.log('1 ---');
-              this.showLogo = false;
+      // this.nafathService
+      //   .startNafathAuthentication(report.beneficiaryIdentityNumber)
+      //   .pipe(take(1))
+      //   .subscribe((status) => {
+      //     switch (status) {
+      //       case 'COMPLETED':
+      //         console.log('Nafath verification completed ---');
+      //         this.submitRequest(report);
+      //         console.log('1 ---');
+      //         this.showLogo = false;
 
-              break;
-            case 'CANCELLED':
-              this.showLogo = false;
-              this.isSending = false;
-              console.log('2 ---');
-              this.onAuthenticationCancelled();
-              this.nafathService.showAuthenticationError(status);
-              break;
-            case 'EXPIRED':
-            case 'NOTFOUND':
-            case 'ERROR':
-              this.showLogo = false;
-              this.isSending = false;
-              this.nafathService.showAuthenticationError(status);
-              console.log('3 ---');
-              break;
+      //         break;
+      //       case 'CANCELLED':
+      //         this.showLogo = false;
+      //         this.isSending = false;
+      //         console.log('2 ---');
+      //         this.onAuthenticationCancelled();
+      //         this.nafathService.showAuthenticationError(status);
+      //         break;
+      //       case 'EXPIRED':
+      //       case 'NOTFOUND':
+      //       case 'ERROR':
+      //         this.showLogo = false;
+      //         this.isSending = false;
+      //         this.nafathService.showAuthenticationError(status);
+      //         console.log('3 ---');
+      //         break;
 
-            default:
-              this.showLogo = false;
-              this.isSending = false;
-              console.log('4 ---');
-              break;
-          }
-        });
+      //       default:
+      //         this.showLogo = false;
+      //         this.isSending = false;
+      //         console.log('4 ---');
+      //         break;
+      //     }
+      //   });
       this.showLogo = false;
       // this.isSending = false;
     }

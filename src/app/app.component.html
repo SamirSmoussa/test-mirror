@@ -38,6 +38,9 @@
   <!-- <span class="hidden" remove>Scroll to top</span>
   </button> -->
 </router-outlet>
+<app-survey-dga-float *ngIf="shouldShowSurvey$ | async"></app-survey-dga-float>
+
+<app-dga-survey-side></app-dga-survey-side>
 <!-- <app-privacy class="hidden"></app-privacy> -->
 <p class="hidden" remove>
   الهيئة السعودية للمياه بالعربية: الهيئة السعودية للمياه هي الجهة الحكومية
@@ -258,8 +261,9 @@
 <!--National Day 95 Design Changes start-->
 <!-- <app-dga-footer-national-day-95></app-dga-footer-national-day-95> -->
 <app-dga-footer></app-dga-footer>
- <!--National Day 95 Design Changes end-->
+<!--National Day 95 Design Changes end-->
 
 <app-accept-policy></app-accept-policy>
 
+<!-- <app-ihsan-float></app-ihsan-float> -->
 <!-- <app-coming-soon></app-coming-soon> -->

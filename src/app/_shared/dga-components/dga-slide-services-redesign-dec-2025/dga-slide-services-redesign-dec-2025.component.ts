@@ -28,6 +28,7 @@ register();
 @Component({
   selector: 'app-dga-slide-services-redesign-dec-2025',
   templateUrl: './dga-slide-services-redesign-dec-2025.component.html',
+  // templateUrl: './dga-slide-services-foundation.component.html',
   styleUrls: ['./dga-slide-services-redesign-dec-2025.component.scss'],
   standalone: true,
   imports: [
@@ -85,12 +86,12 @@ export class DgaSlideServicesRedesignDec2025Component {
     if (this.isBrowser) {
       this.eService.loadAllServicesV2ForRedesignDec2025().subscribe((data: any) => {
         this.serviceData = data.filter((service: any) =>
-          (
-            service.beneficiaries.includes('Individual')
-            || service.beneficiaries.includes('Business')
-          )
-        );      
-        
+        (
+          service.beneficiaries.includes('Individual')
+          || service.beneficiaries.includes('Business')
+        )
+        );
+
 
         this.filterServiceData(this.selctedType);
       });
@@ -127,18 +128,18 @@ export class DgaSlideServicesRedesignDec2025Component {
   }
 
   filterServiceData(type: string) {
-    this.selctedType = type;    
+    this.selctedType = type;
     let individualServicesToDisplay = ['18', '23', '21', '22']
-    let businessServicesToDisplay = ['26','27','2','21'];
+    let businessServicesToDisplay = ['26', '27', '2', '21'];
     this.filterdService = this.serviceData.filter((service: any) => {
       // if (type === 'All') return true;
       // if (type == 'License' && service.id != '25') {
       //   return service.category == type;
       // }
       return (
-        type==='Individual' ? individualServicesToDisplay.includes(service.id) : businessServicesToDisplay.includes(service.id) 
-        && (service.beneficiaries.includes(type) ||
-        service.beneficiariesAr.includes(type))
+        type === 'Individual' ? individualServicesToDisplay.includes(service.id) : businessServicesToDisplay.includes(service.id)
+          && (service.beneficiaries.includes(type) ||
+            service.beneficiariesAr.includes(type))
       );
     });
     // console.log(this.filterdService);

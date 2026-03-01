@@ -859,6 +859,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'services/request-service/payment-service',
+
+    loadComponent: () =>
+      import(
+        './features/payment-service/payment-service.component'
+      ).then((m) => m.PaymentServiceComponent),
+  },
+  {
     path: 'request-non-potable-water-license',
     redirectTo: 'services/request-non-potable-water-license',
     pathMatch: 'full',

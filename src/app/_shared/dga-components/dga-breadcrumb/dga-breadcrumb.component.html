@@ -1,7 +1,7 @@
 <div class="flex flex-wrap gap-8 items-center justify-between text-[14px] ">
   <div class=" text-[14px] " [ngClass]="textColor" *ngIf="previousRoutes && previousRoutes.length > 0">
     <ng-container *ngFor="let route of previousRoutes">
-      <a *ngIf="route.link; else routeWithoutLink" class="hover:underline cursor-pointer"
+      <a *ngIf="route.link; else routeWithoutLink" class="hover:underline cursor-pointer text-white"
         [routerLink]="route.link.path">
         {{ route.title[language] }}
       </a>
@@ -11,6 +11,7 @@
         </span>
       </ng-template>
 
+      <!-- class="mx-2 text-[#c0c3c7] font-light text-[12px]" -->
       <span class="mx-2 text-[#c0c3c7] font-light text-[12px]">
         <i *ngIf="language == 'ar'" class="fa-regular fa-angle-left"></i>
         <i *ngIf="language == 'en'" class="fa-regular fa-angle-right"></i>
