@@ -11,6 +11,17 @@ export class ReportsService {
 
   cardData = [
     {
+      title: this.en === 'ar' ? 'التقارير المتخصصة' : 'Specialized Reports',
+      description:
+        this.en === 'ar'
+          ? '2025 بالمختصر'
+          : 'Summary of 2025',
+      fileUrl: this.cdn + 'Reports/260111_swa_report%20_2025_acheinvemnts002.pdf',
+      date: '2025',
+      img: this.cdn + 'images/summary_of_2025.webp',
+      color: '#1B8354',
+    },
+    {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
         this.en === 'ar'
