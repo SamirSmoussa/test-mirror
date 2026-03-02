@@ -176,7 +176,7 @@
     </div>
 
 
-    <div *ngIf="service.category !== 'License' && service?.id?.toString() !== '22' && service?.id?.toString() !== '24'">
+    <div *ngIf="service.category !== 'License' && service?.id?.toString() !== '22' && service?.id?.toString() !== '24' && service?.id?.toString() !== '2' && service?.id?.toString() !== '100'">
 
       <div class="w-full mx-auto py-1">
 
@@ -277,6 +277,34 @@
 
 
 
+
+    </div>
+
+
+    <div *ngIf="service.category !== 'License' && (service?.id?.toString() == '2' || service?.id?.toString() == '100')">
+      <div class="w-full overflow-x-auto mx-auto py-1">
+        <div
+          class="flex justify-start space-x-4 rtl:space-x-reverse mt-4 border-[var(--dga-gray-border-color)] border-b-[3px]">
+          <button *ngFor="let tab of tabsNotLicenseId22; let i = index" (click)="changeTab(i,tabsNotLicenseId22)"
+            class="text-sm group transition-all duration-300 relative px-4 py-2 hover:bg-[var(--bg-gray-card-hover)] active:bg-[var(--bg-gray-card-active)] rounded-md font-semibold min-w-fit whitespace-nowrap"
+            [ngClass]="!tab.isActive ? 'opacity-70' : 'opacity-100 hover:bg-white'">
+            {{ language === "ar" ? tab.titleAr : tab.titleEn }}
+            <span
+              [ngClass]="tab.isActive ? 'bg-[var(--dga-primary-btn-color)] block group-hover:bg-[var(--dga-primary-btn-color)]' : 'hidden'"
+              class="absolute transition-all duration-300 bottom-[-3px] left-0 right-0 mx-auto h-[3px] rounded-full group-hover:bg-[var(--dga-black-text-color)] group-hover:block"></span>
+          </button>
+        </div>
+      </div>
+      <div class="text-justify">
+        <div class="mt-4 w-full">
+          <ol class="mt-4 list-decimal list-inside">
+            <li class="--dga-black-text-color mt-4 text-[16px] text-[--dga-green-text-color]"
+              *ngFor="let item of steepNotLicense; let i = index">
+              {{language === 'ar' ? item.descriptionAr : item.descriptionEn}}
+            </li>
+          </ol>
+        </div>
+      </div>
     </div>
 
   </div>

@@ -6,13 +6,21 @@
   [isBodyOverlapped]="true">
 
 
-  <div class="w-full sm:w-auto mb-10">
+  <div class="w-full sm:w-auto mb-10 relative">
     <app-search-input [placeholder]="
       currentLang === 'en'
         ? 'Enter the search term...'
-        : 'عن ماذا تبحث ؟'" (keyup.enter)="search()" [(ngModel)]="searchText">
+        : 'عن ماذا تبحث ؟'" (keyup.enter)="search()" [formControl]="searchControl">
     </app-search-input>
 
+    <!-- Dynamic Suggestions Dropdown -->
+    <div *ngIf="dynamicSuggestions.length > 0"
+      class="absolute top-full left-0 w-full bg-white border border-gray-200 rounded-b-lg shadow-lg z-50 max-h-64 overflow-y-auto">
+      <div *ngFor="let suggestion of dynamicSuggestions" (click)="onSuggestionClick(suggestion)"
+        class="px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0 transition-colors text-start">
+        <div class="text-sm font-medium text-gray-800">{{ suggestion.title }}</div>
+      </div>
+    </div>
   </div>
 
   <div>

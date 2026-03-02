@@ -18,12 +18,21 @@
       <!-- Search Bar -->
       <div class="w-full flex flex-col sm:flex-row gap-4 items-center mt-7">
         <form class="w-full flex gap-4" [formGroup]="form" (ngSubmit)="search()">
-          <div class="w-full">
+          <div class="w-full relative">
             <app-search-input [placeholder]="
                 en == 'en'
                   ? 'Enter the search term'
                   : 'اكتب الكلمة التي تبحث عنها'
               " [formControl]="$any(form.get('search'))"></app-search-input>
+
+            <!-- Dynamic Suggestions Dropdown -->
+            <div *ngIf="dynamicSuggestions.length > 0"
+              class="absolute top-full left-0 w-full bg-white border border-gray-200 rounded-b-lg shadow-lg z-50 max-h-64 overflow-y-auto">
+              <div *ngFor="let suggestion of dynamicSuggestions" (click)="onSuggestionClick(suggestion)"
+                class="px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0 transition-colors">
+                <div class="text-sm font-medium text-gray-800">{{ suggestion.title }}</div>
+              </div>
+            </div>
           </div>
           <app-dga-button type="submit" [title]="en == 'en' ? 'Search' : 'بحث'" [color]="
               'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
