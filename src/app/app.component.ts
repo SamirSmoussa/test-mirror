@@ -119,11 +119,21 @@ export class AppComponent implements OnInit {
     private userwayService: UserwayService,
     private elRef: ElementRef
   ) {
+
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
         'lang'
       ) || 'ar';
     this.isBrowser = isPlatformBrowser(this.platformId);
+
+    // set cookie for language
+    if (isPlatformBrowser(this.platformId)) {
+      const days = 365;
+      const date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = `swa_user_language=${this.currentLang}; ${expires}; path=/; domain=.swa.gov.sa; SameSite=Lax`;
+    }
 
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {

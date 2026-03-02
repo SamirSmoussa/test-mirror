@@ -61,27 +61,20 @@ export class SurveyPopupService {
     this.shouldShowSubject.next(false);
   }
 
+  showNow() {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.shouldShowSubject.next(true);
+  }
+
   private isEligible(): boolean {
     if (!isPlatformBrowser(this.platformId)) return false;
 
-    const completed = localStorage.getItem(this.completionKey) === 'true';
-    if (completed) return false;
-
+    // Only check if it's been seen in the current session
     const seenSession = sessionStorage.getItem(this.seenSessionKey) === 'true';
     if (seenSession) return false;
 
-    const lastClosed = localStorage.getItem(this.lastClosedKey);
-    if (lastClosed) {
-      const last = parseInt(lastClosed, 10);
-      if (!isNaN(last)) {
-        const diff = Date.now() - last;
-        if (diff < this.cooldownMs) return false;
-      }
-    }
-
-    if (!localStorage.getItem(this.firstVisitKey)) {
-      localStorage.setItem(this.firstVisitKey, new Date().toISOString());
-    }
+    // We no longer check localStorage for permanent completion or cooldowns
+    // to ensure it shows once per every new session.
 
     return true;
   }

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SurveyPopupService } from '../../_services/survey-popup.service';
 
 @Component({
   selector: 'app-dga-survey-side',
@@ -10,7 +11,8 @@ import { Component } from '@angular/core';
 export class DgaSurveySideComponent {
   en = $localize`:@@en:en`
   surveyUrl = 'https://dxmisurvey.my.gov.sa/survey/p/steps/1/5b4fe765-4b83-4242-9613-efbd77349619/register';
-  openSurvey() {
-    window.open(this.surveyUrl, '_blank', 'noopener');
+  constructor(private surveyPopupService: SurveyPopupService) { }
+  openPopup() {
+    this.surveyPopupService.showNow();
   }
 }
