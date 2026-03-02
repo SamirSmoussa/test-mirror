@@ -76,6 +76,11 @@ export const menuItems: MenuItem[] = [
             titleEn: 'Local Content and Strategic Partnerships Deputyship',
             url: '/local-content',
           },
+          {
+            title: 'علاقات الموردين',
+            titleEn: 'Supplier Relations',
+            url: '/supplier-relations',
+          },
         ],
       },
       {
@@ -316,12 +321,6 @@ export const menuItems: MenuItem[] = [
         ],
       },
     ],
-  },
-
-  {
-    title: 'علاقات الموردين',
-    titleEn: 'Supplier Relations',
-    url: '/supplier-relations',
   },
 
   // ...(environment.staging
