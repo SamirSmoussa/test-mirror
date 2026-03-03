@@ -601,66 +601,68 @@ body {
 //   left: 20px !important;
 // }
 
-body .uwy.userway_p5 .userway_buttons_wrapper {
-  bottom: 20px !important;
-  left: 20px !important;
-  z-index: 200 !important;
-  opacity: 1;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
+// UserWay styles - DEPRECATED: Replaced with Muneer accessibility tool
+// Muneer handles its own styling with lazy-loading
+// body .uwy.userway_p5 .userway_buttons_wrapper {
+//   bottom: 20px !important;
+//   left: 20px !important;
+//   z-index: 200 !important;
+//   opacity: 1;
+//   transform: translateY(20px);
+//   transition: opacity 0.5s ease, transform 0.5s ease;
+// }
 
-body .uwy.userway_p5.show .userway_buttons_wrapper {
-  opacity: 1;
-  transform: translateY(0);
-}
+// body .uwy.userway_p5.show .userway_buttons_wrapper {
+//   opacity: 1;
+//   transform: translateY(0);
+// }
 
-body .uwy.userway_p5 .userway_buttons_wrapper:hover {
-  opacity: 1;
-  transform: translateY(0);
-}
+// body .uwy.userway_p5 .userway_buttons_wrapper:hover {
+//   opacity: 1;
+//   transform: translateY(0);
+// }
 
-body .uwy .uai .ups,
-body .uwy .ulsti .ups {
-  height: 55px !important;
-  width: 55px !important;
+// body .uwy .uai .ups,
+// body .uwy .ulsti .ups {
+//   height: 55px !important;
+//   width: 55px !important;
 
-  // Media query for mobile devices
-  @media (max-width: 767px) {
-    height: 55px !important;
-    width: 55px !important;
-  }
-}
+//   // Media query for mobile devices
+//   @media (max-width: 767px) {
+//     height: 55px !important;
+//     width: 55px !important;
+//   }
+// }
 
-body .uwy .uai,
-body .uwy .ulsti {
-  width: 54px !important;
-  height: 54px !important;
+// body .uwy .uai,
+// body .uwy .ulsti {
+//   width: 54px !important;
+//   height: 54px !important;
 
-  // Media query for mobile devices
-  @media (max-width: 767px) {
-    width: 54px !important;
-    height: 54px !important;
-  }
-}
+//   // Media query for mobile devices
+//   @media (max-width: 767px) {
+//     width: 54px !important;
+//     height: 54px !important;
+//   }
+// }
 
-.uwy .uai img:not(.userway_check_on),
-.uwy .ulsti img:not(.userway_check_on),
-body .uwy .uai img:not(.userway_check_on),
-body .uwy .ulsti img:not(.userway_check_on) {
-  width: 54px !important;
-  height: 54px !important;
+// .uwy .uai img:not(.userway_check_on),
+// .uwy .ulsti img:not(.userway_check_on),
+// body .uwy .uai img:not(.userway_check_on),
+// body .uwy .ulsti img:not(.userway_check_on) {
+//   width: 54px !important;
+//   height: 54px !important;
 
-  // Media query for mobile devices
-  @media (max-width: 767px) {
-    width: 54px !important;
-    height: 54px !important;
-  }
-}
+//   // Media query for mobile devices
+//   @media (max-width: 767px) {
+//     width: 54px !important;
+//     height: 54px !important;
+//   }
+// }
 
-.uwy:hover {
-  opacity: 100% !important;
-}
+// .uwy:hover {
+//   opacity: 100% !important;
+// }
 
 .external-progressbar-ar {
   .swiper-pagination-progressbar-fill {
