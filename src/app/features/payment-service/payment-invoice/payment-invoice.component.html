@@ -1,0 +1,110 @@
+<!-- ================ Payment Success Receipt ============== -->
+<div *ngIf="checkResponseResult && checkResponseResult?.status == 'PAID'"
+    class="payment-receipt-container w-4/5 md:w-2/3 lg:w-1/3 mx-auto my-10 py-5 shadow-2xl rounded-lg border border-gray-200">
+    <!-- Success Icon -->
+    <div class="flex justify-center mb-2">
+        <div class="bg-green-100 rounded-full p-3">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12.542 0C19.458 0 25.084 5.62599 25.084 12.542C25.084 19.458 19.458 25.084 12.542 25.084C5.62599 25.084 0 19.458 0 12.542C2.62617e-08 5.62599 5.62599 2.62624e-08 12.542 0ZM12.542 1.75C6.59199 1.75 1.75 6.59199 1.75 12.542C1.75 18.492 6.59199 23.334 12.542 23.334C18.492 23.334 23.334 18.492 23.334 12.542C23.334 6.59199 18.492 1.75 12.542 1.75ZM16.79 7.10742C17.2135 6.87556 17.7454 7.03173 17.9775 7.45508C18.2096 7.87846 18.0531 8.41031 17.6299 8.64258C14.1987 10.5186 11.4985 16.3479 11.4717 16.4062C11.3363 16.7011 11.0486 16.8972 10.7246 16.916C10.7084 16.916 10.6918 16.917 10.6768 16.917H10.6748C10.3681 16.9169 10.0823 16.7559 9.9248 16.4912C9.12843 15.1608 7.47383 14.1955 7.44141 14.1768C7.02257 13.9364 6.87802 13.4013 7.11719 12.9824C7.35767 12.564 7.89091 12.4182 8.30957 12.6572C8.37515 12.6949 9.51536 13.3539 10.5186 14.4141C11.5849 12.4377 13.891 8.69288 16.79 7.10742Z"
+                    fill="#067647" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <h2 class="text-center text-lg font-semibold text-gray-800 mb-4" [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
+        {{
+        en == "en"
+        ? "Payment completed successfully"
+        : "تمت عملية الدفع بنجاح"
+        }}
+    </h2>
+
+    <!-- Invoice Content -->
+    <div class="invoice p-2 px-5 border border-gray-200 rounded-lg">
+        <!-- Header with Logo -->
+        <div class="receipt-header text-center mb-4 pb-3 border-b-2 border-gray-200">
+            <div class="flex justify-center mb-3">
+                <img class="w-1/5" src="assets/images/swa logo dark.png" alt="Logo" />
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700" [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
+                {{
+                en == "en" ? "Electronic Payment Receipt" : "إيصال دفع إلكتروني"
+                }}
+            </h3>
+        </div>
+
+        <!-- Invoice Details Grid -->
+        <div class="receipt-details space-y-4 mb-4 pb-3 border-b-2 border-gray-200"
+            [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
+            <!-- Invoice Number -->
+            <div class="detail-row flex justify-between items-center py-1">
+                <span class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Payment ID:" : "رقم الدفعة:" }}
+                </span>
+                <span class="text-gray-900 font-bold">{{ checkResponseResult.paymentId}}</span>
+            </div>
+
+            <!-- Payment Date -->
+            <div class="detail-row flex justify-between items-center py-1">
+                <span class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Payment Date:" : "تاريخ الدفع:" }}
+                </span>
+                <span class="text-gray-900 font-bold">{{ checkResponseResult.createdAt }}</span>
+            </div>
+
+            <!-- Amount Paid -->
+            <div class="detail-row flex justify-between items-center py-1">
+                <span class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Amount Paid:" : "المبلغ المدفوع:" }}
+                </span>
+                <span class="text-gray-900 font-bold">{{ checkResponseResult.amount }}</span>
+            </div>
+
+            <!-- Invoice Status -->
+            <div class="detail-row flex justify-between items-center py-1">
+                <span class="text-gray-600 font-medium">
+                    {{ en == "en" ? "Invoice Status:" : "الحالة:" }}
+                </span>
+                <span class="bg-green-100 text-green-700 px-4 py-1 rounded-full font-semibold text-sm">
+                    {{ en == "en" ? "Paid" : "مدفوعة" }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Amount Section -->
+        <div class="amount-section bg-[#ECFDF3] border-2 border-[#067647] rounded-2xl p-4 mb-4 shadow-md">
+            <div class="flex items-center justify-between" [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
+                <span class="text-lg font-semibold text-[#067647]">
+                    {{ en == "en" ? "Amount Paid:" : "المبلغ المدفوع:" }}
+                </span>
+                <span class="text-2xl font-bold text-[#067647]">{{ checkResponseResult.amount }}</span>
+            </div>
+        </div>
+
+        <!-- Thank You Message -->
+        <div class="thank-you-section text-center py-4 bg-gray-50 rounded-lg">
+            <p class="text-gray-600 text-sm" [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
+                {{ en == "en" ? "Thank you" : "شكراً لك" }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ================ Payment Not Completed ================ -->
+<div *ngIf="checkResponseResult && checkResponseResult?.status == 'INITIATED'"
+    class="flex justify-center items-center w-4/5 md:w-2/3 lg:w-1/3 mx-auto my-10 py-5 shadow-2xl rounded-lg border border-gray-200">
+    <p class="text-2xl text-red-500 font-semibold">
+        {{ en == "en" ? "Payment not completed" : "عملية الدفع غير مكتملة" }}
+    </p>
+</div>
+
+<!-- ================ Transaction Not Found ================ -->
+<div *ngIf="!checkResponseResult || checkResponseResult?.status == 'FAILED'"
+    class="flex justify-center items-center w-4/5 md:w-2/3 lg:w-1/3 mx-auto my-10 py-5 shadow-2xl rounded-lg border border-gray-200">
+    <p class="text-2xl text-red-500 font-semibold">
+        {{ en == "en" ? "Transaction not found" : "رقم العملية غير صحيح" }}
+    </p>
+</div>
