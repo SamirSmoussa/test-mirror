@@ -23,7 +23,6 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { MuneerService } from './_shared/_services/muneer.service';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
 import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';
@@ -40,6 +39,7 @@ import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-floa
 import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
 import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
+import { MuneerService } from './_shared/_services/muneer.service';
 
 interface botpressEvent {
   type: string;
@@ -100,6 +100,7 @@ export class AppComponent implements OnInit {
   // Add navigation loader service
   navigationLoaderService = inject(NavigationLoaderService);
   surveyPopupService = inject(SurveyPopupService);
+  muneerService = inject(MuneerService);
   shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
@@ -116,7 +117,6 @@ export class AppComponent implements OnInit {
     private router: Router,
     private metaService: Meta,
     private elementRef: ElementRef,
-    private muneerService: MuneerService,
     private elRef: ElementRef
   ) {
 
@@ -161,13 +161,12 @@ export class AppComponent implements OnInit {
         this.updateMuneerWidgetVisibility();
       }
     });
-    this.muneerService.loadScript();
   }
 
   ngOnInit() {
     this.surveyPopupService.init();
+    this.muneerService.loadScript();
   }
-
   ngOnChanges() {
     // console.log(`ngOnChanges - data is `);
   }
@@ -646,40 +645,42 @@ export class AppComponent implements OnInit {
     this.updateMuneerWidgetVisibility();
   }
 
+  private styleInjected = false;
+
   private updateMuneerWidgetVisibility(): void {
     if (!this.isBrowser) {
       return;
     }
 
-    const yOffset = window.pageYOffset || document.documentElement.scrollTop;
+    if (!this.styleInjected) {
+      const style = document.createElement('style');
+      style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          bottom: -20px;
+        }
+        to {
+          opacity: 1;
+          bottom: 20px;
+          visibility: visible;
+        }
+      }
 
-    const style = document.createElement('style');
-    style.textContent = `
-
-    @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      bottom: -20px;
+      @keyframes fadeOutDown {
+        from {
+          opacity: 1;
+          bottom: 20px;
+        }
+        to {
+          opacity: 0;
+          bottom: -20px;
+        }
+      }
+      `;
+      document.head.appendChild(style);
+      this.styleInjected = true;
     }
-    to {
-      opacity: 1;
-      bottom: 20px;
-      visibility: visible;
-    }
-  }
-
-  @keyframes fadeOutDown {
-    from {
-      opacity: 1;
-      bottom: 20px;
-    }
-    to {
-      opacity: 0;
-      bottom: -20px;
-    }
-  }
-`;
-    document.head.appendChild(style);
 
     const fab = document.querySelector('iframe[name="fab"]');
 

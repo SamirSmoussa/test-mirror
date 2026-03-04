@@ -664,6 +664,63 @@ body {
 //   opacity: 100% !important;
 // }
 
+// Muneer accessibility trigger button - DGA theme and position on the left side
+.muneer-trigger-button-box {
+  left: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+
+  button {
+    background: #1b8354 !important;
+    color: #ffffff !important;
+
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:active {
+      background: #ffffff !important;
+      color: #1b8354 !important;
+      box-shadow: 0 0 0 1px #1b8354 !important;
+    }
+
+    .muneer-trigger-button-icon svg {
+      fill: #ffffff !important;
+    }
+
+    &:hover .muneer-trigger-button-icon svg,
+    &:focus .muneer-trigger-button-icon svg,
+    &:focus-visible .muneer-trigger-button-icon svg,
+    &:active .muneer-trigger-button-icon svg {
+      fill: #1b8354 !important;
+    }
+  }
+}
+
+// Muneer accessibility widget - DGA green color overrides
+#muneer-popup,
+#muneer-sidebar,
+#muneer-popup-box,
+#muneer-voice-nav-popup-box {
+  --muneer-color: #1b8354 !important;
+  --muneer-color-dark: #104631 !important;
+  --muneer-color-accent: #54c08a !important;
+  --muneer-color-transparent: #f3fcf6 !important;
+  --muneer-color-transparent-dark: rgba(27, 131, 84, 0.1) !important;
+  --muneer-overlay: rgba(27, 131, 84, 0.5) !important;
+  --muneer-btn-bg: #1b8354 !important;
+  --muneer-btn-bg-hover: #ffffff !important;
+  --muneer-btn-color: #ffffff !important;
+  --muneer-btn-color-hover: #1b8354 !important;
+  --muneer-highlight-focus-color: #54c08a !important;
+  --muneer-highlight-hover-color: #54c08a !important;
+  --muneer-highlight-links-color: #54c08a !important;
+  --muneer-highlight-titles-color: #54c08a !important;
+  --muneer-reading-guide-bg: #1b8354 !important;
+  --muneer-tts-bg: #1b8354 !important;
+  --muneer-lc-heading: #14573A !important;
+  --muneer-lc-link: #1b8354 !important;
+}
+
 .external-progressbar-ar {
   .swiper-pagination-progressbar-fill {
     transform-origin: right top !important;
