@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { DgaPageContainerComponent } from '../../_shared/dga-components/dga-page-container/dga-page-container.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -19,6 +19,7 @@ import { NafathService } from '../../_shared/_services/nafath.service';
 import { take } from 'rxjs';
 import { interval, switchMap, Subscription } from 'rxjs';
 import { OnDestroy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-payment-service',
@@ -34,6 +35,8 @@ import { OnDestroy } from '@angular/core';
   templateUrl: './payment-service.component.html',
 })
 export class PaymentServiceComponent implements OnDestroy {
+  private destroyRef = inject(DestroyRef);
+
   // check login
   logged: boolean = false;
   nafathFlag: boolean = false;
@@ -102,6 +105,8 @@ export class PaymentServiceComponent implements OnDestroy {
   // =============== Nafath =================
   isSubmitting = false;
   startAuth() {
+    if (this.isSubmitting) return;
+    this.isSubmitting = true;
     const formValue = this.nafathForm.value;
     const contactNationalId = formValue.nationalId;
     this.showLoadingLogo = true;
@@ -155,6 +160,7 @@ export class PaymentServiceComponent implements OnDestroy {
 
     this.http
       .post(`${this.baseUrl}/api/rajhi-payments/invoice-details`, payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res: any) => {
           this.showLoadingLogo = false;
@@ -164,6 +170,7 @@ export class PaymentServiceComponent implements OnDestroy {
         error: () => {
           this.showLoadingLogo = false;
           this.showModal = true;
+          this.inquiryResult = null;
           this.popupMessage =
             this.en === 'en' ? 'Something went wrong' : 'حدث خطأ غير متوقع';
         },
@@ -175,6 +182,7 @@ export class PaymentServiceComponent implements OnDestroy {
   waiting = false;
 
   initiatePayment() {
+    if (this.inquiryResult?.isPaid) return;
     this.showLoadingLogo = true;
     const payload = {
       invoiceNumber: this.inquiryResult.invoiceNumber,
@@ -184,6 +192,7 @@ export class PaymentServiceComponent implements OnDestroy {
 
     this.http
       .post(`${this.baseUrl}/api/rajhi-payments/initiate`, payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res: any) => {
           this.transactionId = res.transactionId;
@@ -206,13 +215,15 @@ export class PaymentServiceComponent implements OnDestroy {
 
   // ============ check payment status ===========
   pollingSubscription: Subscription | null = null;
+  private maxPollAttempts = 60;
+  private pollCount = 0;
 
   checkResponseResult: any;
   processSuccess = false;
 
   private startPolling() {
-
     this.stopPolling();
+    this.pollCount = 0;
 
     this.pollingSubscription = interval(5000)
       .pipe(
@@ -224,6 +235,7 @@ export class PaymentServiceComponent implements OnDestroy {
       )
       .subscribe({
         next: (res: any) => {
+          this.pollCount++;
           this.checkResponseResult = res;
 
           if (res.status === 'PAID') {
@@ -231,7 +243,15 @@ export class PaymentServiceComponent implements OnDestroy {
             this.processSuccess = true;
             this.showLoadingLogo = false;
             this.showModal = true;
-
+            this.stopPolling();
+          } else if (this.pollCount >= this.maxPollAttempts) {
+            this.waiting = false;
+            this.showLoadingLogo = false;
+            this.showModal = true;
+            this.popupMessage =
+              this.en === 'en'
+                ? 'Payment verification timed out. Please try again.'
+                : 'انتهت مهلة التحقق من الدفع. يرجى المحاولة مرة أخرى.';
             this.stopPolling();
           }
         },
@@ -249,5 +269,9 @@ export class PaymentServiceComponent implements OnDestroy {
 
   closeModal() {
     this.showModal = false;
+    this.inquiryResult = null;
+    this.checkResponseResult = false;
+    this.processSuccess = false;
+    this.popupMessage = '';
   }
 }
