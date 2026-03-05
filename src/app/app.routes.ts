@@ -864,15 +864,6 @@ export const routes: Routes = [
       ).then((m) => m.PaymentServiceComponent),
   },
   {
-    path: 'services/request-service/payment-invoice/:transactionId',
-
-    loadComponent: () =>
-      import(
-        './features/payment-service/payment-invoice/payment-invoice.component'
-      ).then((m) => m.PaymentInvoiceComponent),
-  },
-
-  {
     path: 'request-non-potable-water-license',
     redirectTo: 'services/request-non-potable-water-license',
     pathMatch: 'full',
