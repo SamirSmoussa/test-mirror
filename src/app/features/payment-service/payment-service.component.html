@@ -30,7 +30,6 @@
             [exactLength]="10" [label]="en == 'en' ? 'National Id' : 'الهوية / الإقامة'"
             [placeholder]="en == 'en' ? 'Enter the number' : 'أدخل الرقم'" [patternKey]="patternKeys.NATIONAL_ID_START"
             [isRequired]="true">
-            [isRequired]="true">
           </app-text-input-modern-temp>
 
           <button type="submit" [disabled]="nafathForm.invalid"
@@ -130,7 +129,8 @@
 
     <!-- ============ Action Button ============ -->
     <div class="mt-3 flex justify-center items-center">
-      <div *ngIf="inquiryResult.isPaid != true && !checkResponseResult && inquiryResult.amount !== 0 && !waiting">
+      <div
+        *ngIf="inquiryResult && inquiryResult.isPaid != true && !checkResponseResult && inquiryResult.amount !== 0 && !waiting">
         <app-dga-button type="button" [title]="en == 'en' ? 'Pay Now' : 'ادفع الان'" [color]="
               'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
             " (click)="initiatePayment()">
@@ -247,7 +247,7 @@
     </div>
 
     <!-- ================ Payment not found or wrong number =========== -->
-    <div *ngIf="inquiryResult.amount === 0">
+    <div *ngIf="inquiryResult && inquiryResult.amount === 0 && !checkResponseResult && !waiting">
       <div class="flex justify-center mb-2">
         <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -258,6 +258,18 @@
       <p class="text-lg text-center font-semibold text-red-700">
         {{ en == "en" ? "Bill number not found or wrong number" : "رقم الفاتورة غير صحيح" }}
       </p>
+    </div>
+
+    <!-- ================ Error Message ================ -->
+    <div *ngIf="popupMessage && !inquiryResult && !checkResponseResult && !waiting" class="text-center mb-4">
+      <div class="flex justify-center mb-2">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12.542 0C19.4686 0 25.084 5.61542 25.084 12.542C25.084 19.4686 19.4686 25.084 12.542 25.084C5.61542 25.084 8.05326e-07 19.4686 0 12.542C0 5.61542 5.61542 4.59036e-07 12.542 0ZM12.542 1.75C6.58192 1.75 1.75 6.58192 1.75 12.542C1.75 18.5021 6.58192 23.334 12.542 23.334C18.5021 23.334 23.334 18.5021 23.334 12.542C23.334 6.58192 18.5021 1.75 12.542 1.75ZM11.6982 10.5C11.9373 10.4999 12.1958 10.5 12.4141 10.5293C12.6699 10.5637 12.9974 10.6526 13.2725 10.9277C13.5474 11.2027 13.6355 11.5294 13.6699 11.7852C13.6993 12.0036 13.6993 12.2627 13.6992 12.502V18.375C13.6992 18.8582 13.3075 19.25 12.8242 19.25C12.3411 19.2498 11.9492 18.8581 11.9492 18.375V12.542C11.9492 12.4265 11.9495 12.3329 11.9482 12.252C11.8673 12.2506 11.7736 12.25 11.6582 12.25C11.175 12.25 10.7832 11.8582 10.7832 11.375C10.7834 10.8919 11.1751 10.5 11.6582 10.5C11.6714 10.5 11.6849 10.5 11.6982 10.5ZM12.543 6.70898C13.1872 6.70898 13.7098 7.23082 13.71 7.875C13.71 8.51933 13.1873 9.04199 12.543 9.04199H12.5332C11.8889 9.04199 11.3662 8.51933 11.3662 7.875C11.3664 7.23082 11.889 6.70898 12.5332 6.70898H12.543Z"
+            fill="#DC2626" />
+        </svg>
+      </div>
+      <p class="text-lg font-semibold text-red-700">{{ popupMessage }}</p>
     </div>
 
     <!-- ================ Waiting popup ================ -->
