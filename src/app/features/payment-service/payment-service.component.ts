@@ -145,6 +145,9 @@ export class PaymentServiceComponent implements OnDestroy {
     if (this.form.invalid) return;
 
     this.showLoadingLogo = true;
+    this.checkResponseResult = false;
+    this.processSuccess = false;
+    this.waiting = false;
 
     const payload = {
       invoiceNumber: this.form.value.value,
@@ -169,6 +172,8 @@ export class PaymentServiceComponent implements OnDestroy {
 
   // ================ initiatePayment ============ 
   transactionId: any;
+  waiting = false;
+
   initiatePayment() {
     this.showLoadingLogo = true;
     const payload = {
@@ -182,6 +187,8 @@ export class PaymentServiceComponent implements OnDestroy {
       .subscribe({
         next: (res: any) => {
           this.transactionId = res.transactionId;
+          this.showLoadingLogo = false;
+          this.waiting = true;
           if (res.redirectToGatewayUrl) {
             // window.location.href = res.redirectToGatewayUrl;
             window.open(`${this.baseUrl}${res.redirectToGatewayUrl}`, '_blank');
@@ -220,6 +227,7 @@ export class PaymentServiceComponent implements OnDestroy {
           this.checkResponseResult = res;
 
           if (res.status === 'PAID') {
+            this.waiting = false;
             this.processSuccess = true;
             this.showLoadingLogo = false;
             this.showModal = true;
