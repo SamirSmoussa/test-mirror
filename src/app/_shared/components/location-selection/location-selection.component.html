@@ -18,13 +18,15 @@
             id="modal-title">
             {{ en == 'en' ? 'Locate your address from the map' : 'حدد عنوانك من الخريطة' }}
           </h3>
-          <button (click)="onMapClose()">
+          <button (click)="onMapClose()" [attr.aria-label]="en == 'en' ? 'Close map' : 'إغلاق الخريطة'">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="30"
               height="30"
               viewBox="0 0 30 30"
-              fill="none">
+              fill="none"
+              aria-hidden="true"
+              focusable="false">
               <circle cx="15" cy="15" r="15" fill="#D2D6DB" />
               <path d="M20.5 10L10 20.5" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
               <path d="M10 10L20.5 20.5" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
@@ -48,7 +50,9 @@
               width="17"
               height="17"
               viewBox="0 0 17 17"
-              fill="none">
+              fill="none"
+              aria-hidden="true"
+              focusable="false">
               <g clip-path="url(#clip0_416_42563)">
                 <path
                   fill-rule="evenodd"
