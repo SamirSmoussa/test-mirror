@@ -69,7 +69,7 @@
 
     <!-- ========== Invoice Details ========== -->
     <div class="flex justify-between items-center mb-5">
-      <h2 class="text-xl">
+      <h2 *ngIf="!processSuccess && !waiting" class="text-xl">
         {{ en == "en" ? "Search Result" : "نتيجة الاستعلام" }}
       </h2>
       <button
@@ -165,7 +165,7 @@
         <!-- Header with Logo -->
         <div class="receipt-header text-center mb-4 pb-3 border-b-2 border-gray-200">
           <div class="flex justify-center mb-3">
-            <img class="w-1/5" src="assets/images/swa logo dark.png" alt="Logo" />
+            <img class="w-2/6" src="assets/images/default_meta_image.png" alt="Logo" />
           </div>
 
           <h3 class="text-lg font-semibold text-gray-700" [style.direction]="en == 'en' ? 'ltr' : 'rtl'">
@@ -181,9 +181,9 @@
           <!-- Invoice Number -->
           <div class="detail-row flex justify-between items-center py-1">
             <span class="text-gray-600 font-medium">
-              {{ en == "en" ? "Payment ID:" : "رقم الدفعة:" }}
+              {{ en == "en" ? "Invoice Number:" : "رقم الفاتورة" }}
             </span>
-            <span class="text-gray-900 font-bold">{{ checkResponseResult.paymentId}}</span>
+            <span class="text-gray-900 font-bold">{{ checkResponseResult.InvoiceNumber}}</span>
           </div>
 
           <!-- Payment Date -->
@@ -199,13 +199,16 @@
             <span class="text-gray-600 font-medium">
               {{ en == "en" ? "Amount Paid:" : "المبلغ المدفوع:" }}
             </span>
-            <span class="text-gray-900 font-bold">{{ checkResponseResult.amount }}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-gray-900 font-bold">{{ checkResponseResult.amount }}</span>
+              <img class="w-4 h-4" src="assets/images/Saudi_Riyal_Symbol.svg" alt="riyal-icon">
+            </div>
           </div>
 
           <!-- Invoice Status -->
           <div class="detail-row flex justify-between items-center py-1">
             <span class="text-gray-600 font-medium">
-              {{ en == "en" ? "Invoice Status:" : "الحالة:" }}
+              {{ en == "en" ? "Invoice Status:" : "حالة الفاتورة:" }}
             </span>
             <span class="bg-green-100 text-green-700 px-4 py-1 rounded-full font-semibold text-sm">
               {{ en == "en" ? "Paid" : "مدفوعة" }}
@@ -219,7 +222,10 @@
             <span class="text-lg font-semibold text-[#067647]">
               {{ en == "en" ? "Amount Paid:" : "المبلغ المدفوع:" }}
             </span>
-            <span class="text-2xl font-bold text-[#067647]">{{ checkResponseResult.amount }}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-semibold text-[#067647]">{{ checkResponseResult.amount }}</span>
+              <img class="w-4 h-4" src="assets/images/Saudi_Riyal_Symbol.svg" alt="riyal-icon">
+            </div>
           </div>
         </div>
 
