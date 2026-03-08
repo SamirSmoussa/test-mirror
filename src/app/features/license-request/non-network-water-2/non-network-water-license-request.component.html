@@ -188,7 +188,7 @@
                       currentStep > i + 1,
                     'bg-white text-[#1B8354] border-[#1B8354]':
                       currentStep === i + 1,
-                    'bg-white text-gray-400 border-gray-300':
+                    'bg-white text-gray-500 border-gray-300':
                       currentStep < i + 1
                   }"
                 >
@@ -203,7 +203,7 @@
                   class="text-sm mt-1"
                   [ngClass]="{
                     'text-[#1B8354] font-semibold': currentStep === i + 1,
-                    'text-gray-400': currentStep !== i + 1
+                    'text-gray-500': currentStep !== i + 1
                   }"
                 >
                   {{ step }}
@@ -391,7 +391,7 @@
                           (input)="onDayChange(dayInput.value)"
                         />
 
-                        <span class="text-gray-400">/</span>
+                        <span class="text-gray-500">/</span>
 
                         <input
                           #monthInput
@@ -403,7 +403,7 @@
                           (input)="onMonthChange(monthInput.value)"
                         />
 
-                        <span class="text-gray-400">/</span>
+                        <span class="text-gray-500">/</span>
 
                         <input
                           #yearInput

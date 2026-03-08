@@ -37,7 +37,7 @@
       <div class="flex items-center justify-between mb-2">
         <button type="button" (click)="en === 'ar' ? nextYearRange() : prevYearRange()"
           class="p-1 rounded-full hover:bg-gray-100" [ngClass]="isRtl ? 'rotate-180' : ''">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
             stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
@@ -49,7 +49,7 @@
 
         <button type="button" (click)="en === 'ar' ? prevYearRange() : nextYearRange()"
           class="p-1 rounded-full hover:bg-gray-100" [ngClass]="isRtl ? 'rotate-180' : ''">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
             stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -77,7 +77,7 @@
       <div class="flex items-center justify-between mb-2">
         <button type="button" (click)="en === 'ar' ? nextYear() : prevYear()" class="p-1 rounded-full hover:bg-gray-100"
           [ngClass]="isRtl ? 'rotate-180' : ''">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
             stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
@@ -91,7 +91,7 @@
 
         <button type="button" (click)="en === 'ar' ? prevYear() : nextYear()" class="p-1 rounded-full hover:bg-gray-100"
           [ngClass]="isRtl ? 'rotate-180' : ''">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
             stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -132,14 +132,14 @@
         <div class="flex items-center gap-2">
           <button type="button" (click)="prevMonth()" class="p-1 rounded-full hover:bg-gray-100"
             [ngClass]="isRtl ? 'rotate-180' : ''">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
               stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <button type="button" (click)="nextMonth()" class="p-1 rounded-full hover:bg-gray-100"
             [ngClass]="isRtl ? 'rotate-180' : ''">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24"
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
               stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
@@ -165,7 +165,7 @@
             class="w-8 h-8 flex items-center justify-center text-sm rounded-full focus:outline-none" [class]="
                 isSelectedDate(date) ? 'text-white bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)]' :
                 isToday(date) ? 'border-2 border-[var(--dga-primary-btn-color)] text-[var(--dga-primary-btn-color)] hover:bg-[#DFF6E7] active:bg-[#B8EACB]' :
-                !isCurrentMonth(date) ? 'text-gray-400 hover:bg-gray-100' :
+                !isCurrentMonth(date) ? 'text-gray-500 hover:bg-gray-100' :
                 ' hover:bg-gray-100 active:bg-gray-200'
               " [class.cursor-not-allowed]="isDisabled(date)" [class.opacity-40]="isDisabled(date)" type="button">
             {{ date.getDate() }}

@@ -22,7 +22,7 @@
           </h1>
 
           <a *ngIf="eventData" [href]="toGoogleCalendarUrl(eventData)" target="_blank" rel="noopener"
-            aria-label="Add to Google Calendar">
+            [attr.aria-label]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'">
             <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'"
               [color]="
                   'bg-[var(--dga-primary-btn-color)] text-nowrap   hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"
