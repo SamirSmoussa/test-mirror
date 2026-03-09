@@ -1,0 +1,83 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+  <!-- ==================== DASHBOARD SECTION ==================== -->
+  <div class="dashboard-container" *ngIf="isBrowser">
+
+    <!-- ---- Filter Bar ---- -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>{{ language === 'ar' ? 'العام' : 'Year' }}</label>
+        <select [(ngModel)]="selectedYear" (change)="onFilterChange()">
+          <option *ngFor="let y of availableYears" [value]="y">{{ y }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>{{ language === 'ar' ? 'الشهر' : 'Month' }}</label>
+        <select [(ngModel)]="selectedMonth" (change)="onFilterChange()">
+          <option *ngFor="let m of months" [value]="m.id">
+            {{ language === 'ar' ? m.nameAr : m.nameEn }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>{{ language === 'ar' ? 'فئة المستهلك' : 'Consumer Category' }}</label>
+        <select [(ngModel)]="selectedCategory" (change)="onFilterChange()">
+          <option *ngFor="let c of categories" [value]="c.id">
+            {{ language === 'ar' ? c.nameAr : c.nameEn }}
+          </option>
+        </select>
+      </div>
+
+      <button class="reset-btn" (click)="resetFilters()">
+        {{ language === 'ar' ? 'إعادة تعيين التصفية' : 'Reset Filters' }}
+      </button>
+    </div>
+
+    <!-- ---- Chart 1: Average Consumption Volume (m³) ---- -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar' ? 'متوسط حجم الاستهلاك بالمتر المكعب' : 'Average Consumption Volume (m³)' }}
+      </h3>
+      <p class="chart-subtitle" *ngIf="language === 'ar'">متر مكعب/حساب/شهر لاستهلاك المياه بالمناطق</p>
+      <p class="chart-subtitle" *ngIf="language !== 'ar'">m³/account/month water consumption by region</p>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="consumptionChartData" [options]="consumptionChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- ---- Chart 2: Average Bill Value (SAR) ---- -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar'
+        ? 'متوسط قيمة الفاتورة بالريال السعودي .ر (بدون ضريبة القيمة المضافة)'
+        : 'Average Bill Value in SAR (Excluding VAT)' }}
+      </h3>
+      <p class="chart-subtitle" *ngIf="language === 'ar'">ريال سعودي/حساب/شهر بحسب المناطق ونوع الحساب</p>
+      <p class="chart-subtitle" *ngIf="language !== 'ar'">SAR/account/month by region and account type</p>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="billValueChartData" [options]="billValueChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- ---- Chart 3: Tariff Bands by Admin Region ---- -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar'
+        ? 'شرائح سعر المتر لكل متر مكعب بالريال السعودي على مستوى المنطقة الإدارية'
+        : 'Water Tariff Price Bands per m³ (SAR) by Administrative Region' }}
+      </h3>
+      <div class="chart-wrapper chart-wrapper--tall">
+        <canvas baseChart [data]="tariffChartData" [options]="tariffChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+  <!-- ==================== END DASHBOARD ==================== -->
+
+</app-dga-page-container>
