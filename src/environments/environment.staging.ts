@@ -3,6 +3,7 @@
 export const environment = {
   production: false,
   staging: true,
+  eservicesUrl: 'https://swacrmportal-sit.swa.gov.sa',
   // apiUrl: 'https://e-services-swa-api.atit.sa', // revert back to original api
   apiUrl: 'https://e-services-tst-api.swa.gov.sa',
   url: 'https://tst.swa.gov.sa',
