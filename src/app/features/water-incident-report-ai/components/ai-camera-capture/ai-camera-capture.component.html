@@ -18,7 +18,7 @@
                 <button type="button" (click)="removeImage(i)" aria-label="Remove image"
                   class="absolute top-1.5 end-1.5 xs:top-2 xs:end-2 z-10 w-6 h-6 xs:w-7 xs:h-7 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all duration-200 shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 xs:w-4 xs:h-4" fill="none"
-                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
@@ -59,7 +59,7 @@
                   <div *ngIf="!isProcessing && !isOptimizing && !isCapturing" class="flex flex-col items-center px-2">
                     <svg xmlns="http://www.w3.org/2000/svg"
                       class="w-6 h-6 xs:w-8 xs:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500 mb-1.5 xs:mb-2 transition-transform duration-300 group-hover:scale-110"
-                      fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M3 8l2-2h4l2-2h2l2 2h4l2 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
                       <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2" fill="none" />
@@ -93,8 +93,9 @@
     <div *ngIf="showDesktopCamera && !isAnalyzing" class="fixed inset-0 bg-black z-[999999] flex flex-col">
       <div class="h-12 bg-transparent relative flex items-center justify-between px-4">
         <button type="button" (click)="closeDesktopCamera()"
-          class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all duration-200"
+          [attr.aria-label]="en === 'ar' ? 'إغلاق الكاميرا' : 'Close camera'">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -224,7 +225,7 @@
     <div *ngIf="errorMessage"
       class="mb-4 p-4 rounded-xl text-sm flex items-center bg-red-50 text-red-700 border border-red-200">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0 text-red-500" fill="none"
-        viewBox="0 0 24 24" stroke="currentColor">
+        viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
@@ -234,7 +235,7 @@
     <div *ngIf="!hasCamera && isBrowser"
       class="mb-4 text-sm text-red-600 flex items-center p-4 bg-red-50 rounded-xl border border-red-200">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 me-2 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-        stroke="currentColor">
+        stroke="currentColor" aria-hidden="true" focusable="false">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>

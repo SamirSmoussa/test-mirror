@@ -84,7 +84,7 @@
             class="w-full h-[250px] sm:h-[250px] xl:h-[250px] object-cover rounded-md border border-[#f3f4f6]" />
         </div>
         <div class="flex flex-col gap-2 text-[#161b26] flex-1">
-          <h4 class="text-md font-bold">{{en === 'ar' ? certificate.titleAr : certificate.title}}</h4>
+          <h3 class="text-md font-bold">{{en === 'ar' ? certificate.titleAr : certificate.title}}</h3>
         </div>
       </div>
     </div>
@@ -165,10 +165,10 @@
 
             <!-- Devices Section -->
             <div>
-              <h4
+              <h3
                 class="text-[var(--dga-green-text-color)] text-xl sm:text-2xl xl:dga-text-24 mb-3 xl:mb-4 font-medium">
                 {{en === 'ar' ? 'الأجهزة' : 'Equipment'}}
-              </h4>
+              </h3>
 
               <ul class="ps-6 sm:ps-8 text-start space-y-2">
                 <ng-container *ngFor="let field of content.Areas; let i = index">

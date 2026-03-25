@@ -3,7 +3,7 @@
 
   <!-- دائرة التقدم -->
   <div class="relative w-16 h-16">
-    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <circle cx="50" cy="50" r="45" stroke="#e5e7eb" stroke-width="8" fill="none" />
       <circle cx="50" cy="50" r="45" [attr.stroke-dasharray]="283" [attr.stroke-dashoffset]="calcOffset()"
         stroke="#1b8354" stroke-width="8" stroke-linecap="round" fill="none" />
@@ -41,7 +41,7 @@
           [@circleScale]="currentStep > i + 1 ? 'completed' : 'none'" [ngClass]="{
             'bg-[#1b8354] border-[#1b8354] text-white': currentStep > i + 1,
             'border-[#1b8354] text-[#1b8354] bg-white': currentStep === i + 1,
-            'border-gray-300 text-gray-400 bg-white': currentStep < i + 1
+            'border-gray-300 text-gray-500 bg-white': currentStep < i + 1
           }">
           <ng-container *ngIf="currentStep > i + 1">✔</ng-container>
           <ng-container *ngIf="currentStep <= i + 1">{{ i + 1 }}</ng-container>

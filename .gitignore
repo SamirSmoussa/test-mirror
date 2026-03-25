@@ -6,6 +6,8 @@
 /out-tsc
 /bazel-out
 
+/reports
+
 # Node
 /node_modules
 npm-debug.log
@@ -44,3 +46,5 @@ testem.log
 .DS_Store
 Thumbs.db
 /.vs
+A11Y-REMEDIATION-REPORT.md
+a11y-scan-all.sh

@@ -2,7 +2,7 @@
     <div class="flex">
         <span *ngFor="let star of stars; let i = index"
             class="text-4xl mx-1 cursor-pointer transition-colors duration-200" [ngClass]="{
-          'text-gray-300': i >= value,
+          'text-gray-400': i >= value,
           'text-amber-400': i < value
         }" (click)="rate(i + 1)" (mouseenter)="hoverValue = i + 1" (mouseleave)="hoverValue = 0">
             ★

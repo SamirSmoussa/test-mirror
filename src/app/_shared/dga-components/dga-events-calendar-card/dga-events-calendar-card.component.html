@@ -57,7 +57,7 @@
 
     </a>
 
-    <a [href]="toGoogleCalendarUrl(event)" target="_blank" rel="noopener" aria-label="Add to Google Calendar">
+    <a [href]="toGoogleCalendarUrl(event)" target="_blank" rel="noopener" [attr.aria-label]="en == 'en' ? 'Add to Google Calendar' : 'أضف إلى تقويم Google'">
       <app-dga-button [title]="en == 'en' ? 'Add to Google Calendar' : 'أضف إلى تقويم Google'"
         [color]="'border-[1px] border-[#D2D6DB] hover:bg-[#F3F4F6]'"
         [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'">
