@@ -348,8 +348,9 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <ng-container *ngFor="let card of affiliatedEntitiesCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
-            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" [url]="language === 'en' ? card.urlEn : card.urlAr"
+            [urlAr]="card.urlAr" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
+            data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 
@@ -372,8 +373,9 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6">
         <ng-container *ngFor="let card of waterSectorCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
-            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" [url]="language === 'en' ? card.urlEn : card.urlAr"
+            data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
+            data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 
