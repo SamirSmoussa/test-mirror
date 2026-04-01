@@ -137,14 +137,15 @@
           </li> -->
 
           <li>
-            <a [attr.href]="en === 'ar' ? '/ar/communication-channels' : '/en/communication-channels'"
-              class="font-normal text-white text-sm hover:underline">
+            <a [routerLink]="['/', 'communication-channels']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "تواصل معنا" : "Contact Us" }}
             </a>
           </li>
 
           <li>
-            <a href="en === 'ar' ? '/ar/faq' : '/en/faq'" class="font-normal text-white text-sm hover:underline">
+            <a [routerLink]="['/', 'faq']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
               {{ en === "ar" ? "الاسئلة الشائعة" : "Frequently Asked Questions" }}
             </a>
           </li>
