@@ -115,7 +115,7 @@ export class SupplierRelationsComponent implements OnInit {
           // link: this.cdn + `Reports/Suppliers_Code_of_Conduct_Document.pdf`,
           link:
             this.cdn +
-            `Reports/${this.language === 'ar' ? 'Supplier_Code_of_Conduct_Document_Ar' : 'Supplier_Code_of_Conduct_Document_En'
+            `Reports/${this.language === 'ar' ? 'Supplier_Code_of_Conduct_Document__Ar' : 'Supplier_Code_of_Conduct_Document__En'
             }.pdf`,
         },
       ],
