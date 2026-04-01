@@ -314,7 +314,7 @@ export class DgaHomeComponent implements OnInit {
       },
     },
     {
-      title: { en: '65%', ar: '65%' },
+      title: { en: '66.1%', ar: '66.1%' },
       content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' },
     },
   ];
@@ -328,13 +328,13 @@ export class DgaHomeComponent implements OnInit {
   affiliatedEntitiesCardsData: ICardWithImageOnly[] = [
     {
       img: '../../assets/images/dga-icons/SalineWater.svg',
-      urlEn: 'https://www.swcc.gov.sa/ar',
-      urlAr: 'https://www.swcc.gov.sa/en/',
+      urlEn: 'https://www.swcc.gov.sa/en',
+      urlAr: 'https://www.swcc.gov.sa/ar/',
     },
     {
       img: '../../assets/images/dga-icons/Wtiira.svg',
-      urlEn: 'https://www.swa.gov.sa/ar/wtiira',
-      urlAr: 'https://www.swa.gov.sa/en/wtiira',
+      urlEn: 'https://www.swa.gov.sa/en/wtiira',
+      urlAr: 'https://www.swa.gov.sa/ar/wtiira',
     },
     {
       img: '../../assets/images/dga-icons/WaterAcademy.svg',
@@ -357,17 +357,17 @@ export class DgaHomeComponent implements OnInit {
   waterSectorCardsData: ICardWithImageOnly[] = [
     {
       img: '../../assets/images/dga-icons/MEWA.svg',
-      urlEn: 'https://www.mewa.gov.sa/ar/pages/default.aspx',
-      urlAr: 'https://www.mewa.gov.sa/en/pages/default.aspx',
+      urlEn: 'https://www.mewa.gov.sa/en/pages/default.aspx',
+      urlAr: 'https://www.mewa.gov.sa/ar/pages/default.aspx',
     },
     {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',
-      urlEn: 'https://www.nwc.gov.sa/en/pages/default.aspx',
-      urlAr: 'https://www.nwc.gov.sa/ar/pages/default.aspx',
+      urlEn: 'https://www.nwc.com.sa/en/pages/default.aspx',
+      urlAr: 'https://www.nwc.com.sa/ar/pages/default.aspx',
     },
     {
       img: '../../assets/images/dga-icons/WaterTransmissionCompany.svg',
-      urlEn: 'https://www.wttco.com/en/',
+      urlEn: 'https://www.wttco.com',
       urlAr: 'https://www.wttco.com/ar/',
     },
     {
@@ -378,7 +378,7 @@ export class DgaHomeComponent implements OnInit {
     {
       img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
       urlEn: 'https://www.sharakat.com.sa/en',
-      urlAr: 'https://www.sharakat.com.sa/ar/',
+      urlAr: 'https://www.sharakat.com.sa',
     },
     {
       img: '../../assets/images/dga-icons/MaeeCenter.svg',
