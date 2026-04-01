@@ -376,7 +376,7 @@ export class DgaHomeComponent implements OnInit {
       urlAr: 'https://www.sio.gov.sa/',
     },
     {
-      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
+      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany1.svg',
       urlEn: 'https://www.sharakat.com.sa/en',
       urlAr: 'https://www.sharakat.com.sa',
     },
