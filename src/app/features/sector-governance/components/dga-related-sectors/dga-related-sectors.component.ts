@@ -637,9 +637,10 @@ export class DgaRelatedSectorsComponent implements OnInit {
       },
       Roles: [
         {
-          ar: 'تحلية مياه البحر.',
-          en: 'Desalination of seawater.'
+          ar: 'تحلية مياه البحر والمياه الجوفية وتنقية مياه السدود.',
+          en: 'Seawater & groundwater desalination, and dam water treatment.'
         },
+
         {
           ar: 'إيصال المياه المحلاة المنتجة لمختلف مناطق المملكة العربية السعودية.',
           en: 'Producing and supplying desalinated water to various regions of the Kingdom of Saudi Arabia.'

@@ -46,6 +46,7 @@ export class LicenseInquiryComponent implements OnInit {
   isBrowser?: boolean;
   private readonly baseUrl = `${environment.apiUrl}/api/`;
   showLogo = false;
+  ratingShown: boolean = false;
 
   headerContent: ILocalizedItem = {
     en: 'This service allows individuals and companies to efficiently inquire about and track their water and sewage service licenses for facilities, providing a centralized system for accessing licensing information and status updates.',
@@ -94,7 +95,7 @@ export class LicenseInquiryComponent implements OnInit {
       this.language
     );
   }
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   inquiryLicense() {
     const organization700Number = this.form.value.organization700Number;
@@ -111,7 +112,21 @@ export class LicenseInquiryComponent implements OnInit {
     this.isSending = true;
     this.http
       .get<any>(`${this.baseUrl}companies/public/${organization700Number}`)
-      .pipe(finalize(() => (this.isSending = false)))
+      .pipe(finalize(() => {
+        this.isSending = false;
+
+        if (!this.ratingShown) {
+          this.ratingShown = true;
+          setTimeout(() => {
+            this.sweetAlertService.successWithRating(
+              this.language === 'en' ? 'Rate the Service' : 'قيّم الخدمة',
+              this.language === 'en'
+                ? 'We appreciate your feedback on this service.'
+                : 'نقدّر تقييمك لهذه الخدمة.'
+            );
+          }, 10000);
+        }
+      }))
       .subscribe({
         next: () => {
           this.router.navigate(['/licensed-entities/', organization700Number]);

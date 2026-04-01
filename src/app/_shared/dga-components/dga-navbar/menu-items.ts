@@ -131,12 +131,6 @@ export const menuItems: MenuItem[] = [
             url: 'related-sectors/swcc',
           },
           {
-            title: 'الجهات المرخصة',
-            titleEn: 'Licensed Entities',
-            url: '/licensed-entities',
-            external: false,
-          },
-          {
             title: 'معهد ابتكار تقنيات المياه والأبحاث المتقدمة',
             titleEn:
               'The Water Technologies Innovation Institute and Research Advancements (WTIIRA)',
@@ -165,24 +159,24 @@ export const menuItems: MenuItem[] = [
         url: '',
         children: environment.production
           ? [
-              {
-                title: 'الأوراق البحثية والتقارير',
-                titleEn: 'Research papers and reports',
-                url: '/reports',
-              },
-            ]
+            {
+              title: 'الأوراق البحثية والتقارير',
+              titleEn: 'Research papers and reports',
+              url: '/reports',
+            },
+          ]
           : [
-              {
-                title: 'الأوراق البحثية والتقارير',
-                titleEn: 'Research papers and reports',
-                url: '/reports',
-              },
-              {
-                titleEn: 'Consumption Tariff',
-                title: 'تعريفة الاستهلاك',
-                url: '/consumption-tariff',
-              },
-            ],
+            {
+              title: 'الأوراق البحثية والتقارير',
+              titleEn: 'Research papers and reports',
+              url: '/reports',
+            },
+            {
+              titleEn: 'Consumption Tariff',
+              title: 'تعريفة الاستهلاك',
+              url: '/consumption-tariff',
+            },
+          ],
       },
       {
         title: 'البيانات المفتوحة',
@@ -287,6 +281,12 @@ export const menuItems: MenuItem[] = [
             title: 'المركز الوطني لكفاءة وترشيد المياه مائي',
             url: '/related-sectors/maee',
           },
+          {
+            title: 'الجهات المرخصة',
+            titleEn: 'Licensed Entities',
+            url: '/licensed-entities',
+            external: false,
+          },
         ],
       },
     ],
@@ -336,32 +336,32 @@ export const menuItems: MenuItem[] = [
   // Conditionally add investment opportunities
   ...(environment.staging
     ? [
-        {
-          title: 'الفرص الإستثمارية',
-          titleEn: 'Investment opportunities',
-          url: '',
-          children: [
-            {
-              title: 'الفرص الإستثمارية',
-              titleEn: 'Investment opportunities',
-              hasTitle: true,
-              children: [
-                {
-                  title: 'نبذة عن الفرص الإستثمارية',
-                  titleEn: 'About Investment opportunities',
-                  url: '/investment-chances',
-                },
-                {
-                  title: 'مجال التوطين',
-                  titleEn: 'Localization opportunities',
-                  url: '/localization-field',
-                },
-                //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
-              ],
-            },
-          ],
-        },
-      ]
+      {
+        title: 'الفرص الإستثمارية',
+        titleEn: 'Investment opportunities',
+        url: '',
+        children: [
+          {
+            title: 'الفرص الإستثمارية',
+            titleEn: 'Investment opportunities',
+            hasTitle: true,
+            children: [
+              {
+                title: 'نبذة عن الفرص الإستثمارية',
+                titleEn: 'About Investment opportunities',
+                url: '/investment-chances',
+              },
+              {
+                title: 'مجال التوطين',
+                titleEn: 'Localization opportunities',
+                url: '/localization-field',
+              },
+              //{ title: 'المشاريع' ,titleEn: 'Projects', url: '/investment-Projects' },
+            ],
+          },
+        ],
+      },
+    ]
     : []),
   {
     title: 'تواصل معنا',
