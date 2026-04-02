@@ -115,8 +115,7 @@ export class SupplierRelationsComponent implements OnInit {
           // link: this.cdn + `Reports/Suppliers_Code_of_Conduct_Document.pdf`,
           link:
             this.cdn +
-            `Reports/${
-              this.language === 'ar' ? 'supplier_report_ar' : 'supplierReportEn'
+            `Reports/${this.language === 'ar' ? 'Supplier_Code_of_Conduct_Document__Ar' : 'Supplier_Code_of_Conduct_Document__En'
             }.pdf`,
         },
       ],
@@ -214,7 +213,7 @@ export class SupplierRelationsComponent implements OnInit {
     },
   ];
 
-  constructor(private metaService: MetaTagsService) {}
+  constructor(private metaService: MetaTagsService) { }
 
   ngOnInit(): void {
     this.metaService.setMetaTags(
