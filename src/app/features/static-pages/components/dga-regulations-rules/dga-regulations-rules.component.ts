@@ -145,9 +145,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       id:
         this.en === 'ar'
           ? this.cdn +
-            'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf'
+          'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf'
           : this.cdn +
-            'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
+          'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf',
     },
     {
       external: true,
@@ -526,6 +526,17 @@ export class DgaRegulationsRulesComponent implements OnInit {
       id:
         this.cdn +
         'Reports/29-قواعد_المحتوى_المحلي_والتوطين_لأنشطة_تقديم_خدمات_المياه.pdf',
+    },
+    {
+      external: true,
+      TitleAr: 'دليل تقديم خدمات المياه والصرف الصحي',
+      TitleEn:
+        'Water and Wastewater Services Delivery Guide',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/Water_Wastewater_Delivery_Guide.pdf',
     },
     {
       // not found in cdn
