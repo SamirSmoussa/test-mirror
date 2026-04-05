@@ -107,6 +107,17 @@ export class DgaRegulationsRulesComponent implements OnInit {
   ruleList = [
     {
       external: true,
+      TitleAr: 'دليل تقديم خدمات المياه والصرف الصحي',
+      TitleEn:
+        'Water and Wastewater Services Delivery Guide',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.cdn +
+        'Reports/Water_Wastewater_Delivery_Guide_1.5.pdf',
+    },
+    {
+      external: true,
       TitleAr: 'دليل فحص عدادات المياه',
       TitleEn: 'Water Meter Inspection Guide',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
@@ -526,17 +537,6 @@ export class DgaRegulationsRulesComponent implements OnInit {
       id:
         this.cdn +
         'Reports/29-قواعد_المحتوى_المحلي_والتوطين_لأنشطة_تقديم_خدمات_المياه.pdf',
-    },
-    {
-      external: true,
-      TitleAr: 'دليل تقديم خدمات المياه والصرف الصحي',
-      TitleEn:
-        'Water and Wastewater Services Delivery Guide',
-      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
-      categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id:
-        this.cdn +
-        'Reports/Water_Wastewater_Delivery_Guide.pdf',
     },
     {
       // not found in cdn
