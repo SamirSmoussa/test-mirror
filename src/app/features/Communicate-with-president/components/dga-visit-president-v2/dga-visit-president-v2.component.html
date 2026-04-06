@@ -99,7 +99,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6  my-6">
           <!-- Complaint Number Dropdown -->
 
-          <!-- <div class="flex flex-col lg:col-span-2 gap-2">
+          <div class="flex flex-col lg:col-span-2 gap-2">
             <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
               [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
               [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
@@ -121,7 +121,7 @@
               </p>
             </div>
 
-            <div
+            <!-- <div
               *ngIf="complaintList.length == 0 && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
               class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
               <div class="flex items-center gap-2">
@@ -147,8 +147,8 @@
                 </svg>
                 {{ en === 'en' ? 'please contact us at 19913' : 'نرجو منكم الاتصال عبر الرقم الموحد 19913' }}
               </div>
-            </div>
-          </div> -->
+            </div> -->
+          </div>
 
 
           <!-- Related Authority Name -->
