@@ -615,14 +615,6 @@ export class DgaVisitV2Component implements OnInit {
     this.form.get('onBehalfMobileNumber')?.setValue(input.value);
   }
 
-  check() {
-    // this.form.markAllAsTouched();
-    // console.log(this.form.value);
-    // const visitPresidentRequest: VisitPresidentRequest = {
-    //   ...this.form.value,
-    // };
-    // console.log('Request created successfully:', visitPresidentRequest);
-  }
 
   // NAFATH
 
