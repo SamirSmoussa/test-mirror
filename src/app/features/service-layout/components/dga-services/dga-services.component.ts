@@ -192,21 +192,21 @@ export class DgaServicesComponent implements OnInit {
         }
         //   // hide coop
       );
-      // this.filterdService.push(
-      //   {
-      //     id: '99',
-      //     serviceTitle: 'Payment Service',
-      //     serviceTitleAr: 'خدمة الدفع الإلكتروني',
-      //     serviceDescription:
-      //       'This service allows individuals and establishments to make payments for water-related services.',
-      //     serviceDescriptionAr:
-      //       'تتيح هذه الخدمة للأفراد والمنشآت إجراء مدفوعات خدمات المياه.',
-      //     beneficiariesAr: ['الأفراد', 'المنشآت'],
-      //     beneficiaries: ['Individual', 'Establishments'],
-      //     icon: '../../assets/images/dga-icons/calc.svg',
-      //     slug: 'request-service/payment-service',
-      //   },
-      // );
+      this.filterdService.push(
+        {
+          id: '99',
+          serviceTitle: 'Payment Service',
+          serviceTitleAr: 'خدمة الدفع الإلكتروني',
+          serviceDescription:
+            'This service allows individuals and establishments to make payments for water-related services.',
+          serviceDescriptionAr:
+            'تتيح هذه الخدمة للأفراد والمنشآت إجراء مدفوعات خدمات المياه.',
+          beneficiariesAr: ['الأفراد', 'المنشآت'],
+          beneficiaries: ['Individual', 'Establishments'],
+          icon: '../../assets/images/dga-icons/calc.svg',
+          slug: 'request-service/payment-service',
+        },
+      );
       // حاسية استهلاك المياه
       this.filterdService.push(
         {
@@ -295,26 +295,26 @@ export class DgaServicesComponent implements OnInit {
       this.filterdService.push(
         // hide it
 
-        {
-          id: '270',
-          serviceTitle: 'Co-op Training Program',
-          serviceTitleAr: 'برنامج التدريب التعاوني',
-          serviceDescription:
-            'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
-          serviceDescriptionAr:
-            'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
-          // serviceTitle:
-          //   'King Fahd University of Petroleum and Minerals Career Fair',
-          // serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
-          // serviceDescription:
-          //   'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
-          // serviceDescriptionAr:
-          //   'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',
-          beneficiariesAr: ['الأفراد'],
-          beneficiaries: ['Individual'],
-          icon: '../../assets/images/dga-icons/droplet.svg',
-          slug: 'request-coop-training-program',
-        }
+        // {
+        //   id: '270',
+        //   serviceTitle: 'Co-op Training Program',
+        //   serviceTitleAr: 'برنامج التدريب التعاوني',
+        //   serviceDescription:
+        //     'This service allows beneficiaries to apply for cooperative training at the Saudi Water Authority, and to inquire about the status of their application and follow up on its details with ease.',
+        //   serviceDescriptionAr:
+        //     'تتيح هذه الخدمة للمستفيدين التقديم على طلب تدريب تعاوني لدى الهيئة السعودية للمياه.',
+        //   // serviceTitle:
+        //   //   'King Fahd University of Petroleum and Minerals Career Fair',
+        //   // serviceTitleAr: 'معرض التوظيف جامعة الملك فهد للبترول والمعادن',
+        //   // serviceDescription:
+        //   //   'This service allows Visitors of the career fair to apply for opportunities and training programs at the Saudi Water Authority.',
+        //   // serviceDescriptionAr:
+        //   //   'تتيح هذه الخدمة لزوار المعرض التقديم على الفرص الوظيفية والبرامج التدريبيه لدى الهيئة السعودية للمياه',
+        //   beneficiariesAr: ['الأفراد'],
+        //   beneficiaries: ['Individual'],
+        //   icon: '../../assets/images/dga-icons/droplet.svg',
+        //   slug: 'request-coop-training-program',
+        // }
       );
 
       this.filterdService.sort((a, b) => {

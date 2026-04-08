@@ -44,7 +44,7 @@
     <!-- Action buttons remain unchanged -->
     <div class="relative group" *ngIf="isEditMode">
       <svg (click)="onDelete()" width="46" height="46" viewBox="0 0 46 46" fill="none"
-        xmlns="http://www.w3.org/2000/svg">
+          xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <rect x="3" y="3" width="40" height="40" rx="20" fill="#F2F4F7" />
         <rect x="3" y="3" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
         <path d="M17 17L29 29" stroke="#E5191C" stroke-width="2" stroke-linecap="round" />
@@ -57,7 +57,7 @@
     </div>
     <div class="relative group" *ngIf="canDownload">
       <svg width="46" height="47" viewBox="0 0 46 47" fill="none" xmlns="http://www.w3.org/2000/svg"
-        (click)="onDownload()">
+          (click)="onDownload()" aria-hidden="true" focusable="false">
         <rect x="3" y="3.5" width="40" height="40" rx="20" fill="#F2F4F7" />
         <rect x="3" y="3.5" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
         <path
@@ -70,7 +70,7 @@
       </span>
     </div>
     <div class="relative group" *ngIf="isPdfOrImage() && canPreview">
-      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" (click)="onView()">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" (click)="onView()" aria-hidden="true" focusable="false">
         <rect x="3" y="3" width="40" height="40" rx="20" fill="#F2F4F7" />
         <rect x="3" y="3" width="40" height="40" rx="20" stroke="#F9FAFB" stroke-width="6" />
         <path fill-rule="evenodd" clip-rule="evenodd"

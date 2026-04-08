@@ -5,6 +5,7 @@ export const environment = {
   staging: false,
   apiUrl: 'https://e-services-api.swa.gov.sa',
   url: 'https://www.swa.gov.sa',
+  eservicesUrl: 'https://eservices.swa.gov.sa',
   // url: 'http://localhost:4000',
   recaptchaSiteKey: '6Lc4IrQaAAAAAJSPhkAYO76esanclJVFdVQrz-b3',
 

@@ -12,6 +12,8 @@ export interface ICardWithContent {
 }
 export interface ICardWithImageOnly {
   img: string;
+  urlEn: string;
+  urlAr: string;
 }
 export interface ICardWithTextContentOnly {
   title: ILocalizedItem;

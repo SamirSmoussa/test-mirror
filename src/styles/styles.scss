@@ -190,6 +190,18 @@ input[type="checkbox"]:checked:active {
   --swiper-pagination-progressbar-bg-color: #fff;
   --swiper-pagination-color: var(--dga-primary-btn-color);
 }
+/* WCAG 2.5.8 – ensure pagination bullets meet 24×24 px minimum target size */
+.swiper-pagination-bullet {
+  padding: 6px;
+  box-sizing: content-box;
+  background-clip: content-box;
+}
+/* Shadow-DOM swiper bullets (web-component <swiper-container>) */
+swiper-container::part(bullet),
+swiper-container::part(bullet-active) {
+  width: 24px;
+  height: 24px;
+}
 .swiper-button-next svg,
 .swiper-button-prev svg {
   width: 50% !important;

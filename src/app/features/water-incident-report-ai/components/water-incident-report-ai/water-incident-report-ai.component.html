@@ -5,9 +5,10 @@
       <div class="content h-full w-full   px-4 sm:px-4 lg:px-20 mx-auto text-white z-[99999999]">
 
         <!-- Navigation -->
-        <nav class="flex justify-between items-center py-5 mb-4 px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Water incident report navigation" class="flex justify-between items-center py-5 mb-4 px-4 sm:px-6 lg:px-8">
           <!-- Back Button -->
           <button (click)="prevStep()"
+            [attr.aria-label]="en === 'en' ? 'Go back' : 'رجوع'"
             class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center transition-transform duration-200 hover:scale-105"
             [ngClass]="en === 'en' ? 'rotate-180' : ''">
             <img src="../../../../../assets/images/arrow-right-01.svg" alt="" class="w-6 h-6" loading="lazy">
@@ -26,6 +27,7 @@
 
           <!-- Options Button -->
           <button (click)="openModal()"
+            [attr.aria-label]="en === 'en' ? 'Options' : 'خيارات'"
             class="w-8 h-8 rounded-full bg-[#FFFFFF1A] flex justify-center items-center transition-transform duration-200 hover:scale-105">
             <img src="../../../../../assets/images/elements.svg" alt="" class="w-6 h-6" loading="lazy">
           </button>
@@ -389,7 +391,7 @@
         </ng-template>
       </p>
 
-      <h3 class="text-xs sm:text-sm text-gray-300 font-semibold mb-2 mt-3 sm:mt-4 text-start">
+      <h3 class="text-xs sm:text-sm text-gray-500 font-semibold mb-2 mt-3 sm:mt-4 text-start">
         {{ en === 'en' ? 'Steps to Submit a Report:' : 'خطوات تقديم البلاغ:' }}
       </h3>
 
