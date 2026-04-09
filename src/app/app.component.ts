@@ -23,7 +23,6 @@ import {
   transition,
   animate,
 } from '@angular/animations';
-import { UserwayService } from './_shared/_services/userway.service';
 import { SearchOverlayComponent } from './_shared/components/search-overlay/search-overlay.component';
 import { SearchResultsComponent } from './features/search-results-list/components/search-results/search-results.component';
 import { botConfig } from '../../src/chatbot/config';
@@ -40,6 +39,7 @@ import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-floa
 import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
 import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
+import { MuneerService } from './_shared/_services/muneer.service';
 
 interface botpressEvent {
   type: string;
@@ -100,6 +100,7 @@ export class AppComponent implements OnInit {
   // Add navigation loader service
   navigationLoaderService = inject(NavigationLoaderService);
   surveyPopupService = inject(SurveyPopupService);
+  muneerService = inject(MuneerService);
   shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
@@ -116,7 +117,6 @@ export class AppComponent implements OnInit {
     private router: Router,
     private metaService: Meta,
     private elementRef: ElementRef,
-    private userwayService: UserwayService,
     private elRef: ElementRef
   ) {
 
@@ -157,17 +157,16 @@ export class AppComponent implements OnInit {
         //   AOS.refresh();
         // }, 100);
 
-        // Update UserWay widget visibility on route change
-        this.updateUserWayWidgetVisibility();
+        // Update Muneer widget visibility on route change
+        this.updateMuneerWidgetVisibility();
       }
     });
-    this.userwayService.loadScript();
   }
 
   ngOnInit() {
     this.surveyPopupService.init();
+    this.muneerService.loadScript();
   }
-
   ngOnChanges() {
     // console.log(`ngOnChanges - data is `);
   }
@@ -596,11 +595,11 @@ export class AppComponent implements OnInit {
       }, 100);
     }
 
-    // UserWay widget initial visibility logic
+    // Muneer widget initial visibility logic
     if (this.isBrowser) {
-      // Ensure the UserWay widget is loaded, then update its visibility
+      // Ensure the Muneer widget is loaded, then update its visibility
       setTimeout(() => {
-        this.updateUserWayWidgetVisibility();
+        this.updateMuneerWidgetVisibility();
       }, 0); // Adjust the delay as necessary
     }
   }
@@ -642,46 +641,46 @@ export class AppComponent implements OnInit {
     // Scroll-to-top button logic
     this.showScrollUpButton = yOffset > 300; // Show button after scrolling 300px
 
-    // Update UserWay widget visibility based on scroll position
-    this.updateUserWayWidgetVisibility();
+    // Update Muneer widget visibility based on scroll position
+    this.updateMuneerWidgetVisibility();
   }
 
-  private updateUserWayWidgetVisibility(): void {
+  private styleInjected = false;
+
+  private updateMuneerWidgetVisibility(): void {
     if (!this.isBrowser) {
       return;
     }
 
-    const yOffset = window.pageYOffset || document.documentElement.scrollTop;
-    const userwayElement = document.querySelector('.uwy');
-    const userway_check_on = document.querySelector('.userway_check_on');
+    if (!this.styleInjected) {
+      const style = document.createElement('style');
+      style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          bottom: -20px;
+        }
+        to {
+          opacity: 1;
+          bottom: 20px;
+          visibility: visible;
+        }
+      }
 
-    const style = document.createElement('style');
-    style.textContent = `
-
-    @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      bottom: -20px;
+      @keyframes fadeOutDown {
+        from {
+          opacity: 1;
+          bottom: 20px;
+        }
+        to {
+          opacity: 0;
+          bottom: -20px;
+        }
+      }
+      `;
+      document.head.appendChild(style);
+      this.styleInjected = true;
     }
-    to {
-      opacity: 1;
-      bottom: 20px;
-      visibility: visible;
-    }
-  }
-
-  @keyframes fadeOutDown {
-    from {
-      opacity: 1;
-      bottom: 20px;
-    }
-    to {
-      opacity: 0;
-      bottom: -20px;
-    }
-  }
-`;
-    document.head.appendChild(style);
 
     const fab = document.querySelector('iframe[name="fab"]');
 
@@ -704,58 +703,28 @@ export class AppComponent implements OnInit {
       }
     }
 
-    if (userwayElement) {
-      // console.log("Userway Element present");
-      if (
-        this.router.url !== '/' &&
-        this.router.url !== '/home' &&
-        this.router.url !== '/dga-home'
-      ) {
-        // console.log("True");
-        // Show the widget by default on other pages
-        userwayElement.classList.add('show');
-        userwayElement.classList.remove('pointer-events-none');
-        if (fab) {
-          fab.setAttribute(
-            'style',
-            'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;'
-          );
-          this.isInitialLoad = false;
-        }
-        // fab.setAttribute('style', 'visibility:hidden;');
-      } else {
-        // On '/' and '/home', show the widget only after scrolling 300px
-        // if (yOffset > 0) {
-        userwayElement.classList.add('show');
-        userwayElement.classList.remove('pointer-events-none');
-        if (fab) {
-          fab.setAttribute(
-            'style',
-            'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;'
-          );
-          this.isInitialLoad = false;
-        }
-        // }
-        //  else {
-        //   userwayElement.classList.remove('show');
-        //   userwayElement.classList.add('pointer-events-none');
-        //   if (fab && !this.isInitialLoad) {
-        //     fab.setAttribute(
-        //       'style',
-        //       'visibility: visible; bottom: -20px; animation: fadeOutDown 0.4s ease-in-out forwards;'
-        //     );
-        //   } else if (fab) {
-        //     // On initial load, just hide the widget without animation
-        //     fab.setAttribute('style', 'visibility: hidden; animation: none');
-        //   }
-        // }
+    // Muneer handles its own visibility with lazy-loading trigger button
+    // Just handle the chatbot fab visibility
+    if (
+      this.router.url !== '/' &&
+      this.router.url !== '/home' &&
+      this.router.url !== '/dga-home'
+    ) {
+      if (fab) {
+        fab.setAttribute(
+          'style',
+          'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;'
+        );
+        this.isInitialLoad = false;
       }
     } else {
-      // console.log("Userway element missing");
-      // If the widget is not yet loaded, try again after a short delay
-      setTimeout(() => {
-        this.updateUserWayWidgetVisibility();
-      }, 1000);//How frequent userway widget connection has to be checked
+      if (fab) {
+        fab.setAttribute(
+          'style',
+          'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;'
+        );
+        this.isInitialLoad = false;
+      }
     }
   }
 

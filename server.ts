@@ -734,7 +734,7 @@ if (fs.existsSync(searchIndexFilePath)) {
           'Beta Version',
           'Your browser does not support the video tag',
           'Please ensure Javascript is enabled for purposes of',
-          '<a href="https://userway.org">website accessibility</a>',
+          '<a href="https://userway.org">website accessibility</a>', // legacy reference
           'Visitors liked the content of the page out of',
           'من الزوار أعجبهم محتوى الصفحة من أصل',
         ];
