@@ -117,7 +117,7 @@ export class DgaHomeComponent implements OnInit {
   };
   authorityRolesArticleRedesignDec2025: ILocalizedItem = {
     en: "The Authority's mandate is centered on clearly defined strategic pillars that enhance the efficiency and sustainability of the water sector.",
-    ar: 'ترتكز مهام الهيئة على محاور استرتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:',
+    ar: 'ترتكز مهام الهيئة على محاور استراتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:',
   };
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
