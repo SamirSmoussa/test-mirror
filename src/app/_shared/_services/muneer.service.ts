@@ -1,35 +1,31 @@
-import { Injectable, Inject, PLATFORM_ID, NgZone } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
-export class MuneerService {
-  private loaded = false;
-  private readonly clientId = '622f0a75-655c-4160-9a93-2212818a0d37';
-
+export class UserwayService {
   constructor(
+    @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: Object,
-    private ngZone: NgZone
   ) {}
 
-  loadScript(delay: number = 2000): void {
-    if (!isPlatformBrowser(this.platformId) || this.loaded) {
-      return;
+  loadScript(position: 'bottom-left' | 'bottom-right' = 'bottom-right') {
+    if (isPlatformBrowser(this.platformId)) {
+      const script = this.document.createElement('script');
+      script.type = 'text/javascript';
+      script.innerHTML = `
+        window.onUserwayReady = function() {
+          UserWay.setPosition('${position}');
+        };
+        (function(d) {
+          var s = d.createElement("script");
+          s.setAttribute("data-account", "0UYGxnoXJv");
+          s.setAttribute("src", "https://cdn.userway.org/widget.js");
+          (d.body || d.head).appendChild(s);
+        })(document)
+      `;
+      this.document.body.appendChild(script);
     }
-    this.loaded = true;
-
-    this.ngZone.runOutsideAngular(() => {
-      setTimeout(() => {
-        // Create the script element the same way the Muneer docs recommend,
-        // but dynamically to avoid SSR/hydration issues.
-        // The loader looks for: document.querySelector("script#muneer-loader-js")
-        // and extracts the cid from its src attribute.
-        const script = document.createElement('script');
-        script.id = 'muneer-loader-js';
-        script.src = `https://muneer.cx/static/v3/js/loader.min.js?cid=${this.clientId}`;
-        document.body.appendChild(script);
-      }, delay);
-    });
   }
 }

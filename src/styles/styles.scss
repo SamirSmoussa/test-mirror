@@ -587,150 +587,79 @@ body {
   }
 }
 
-// Usersway
+// UserWay
 
 .uwy {
   z-index: 200 !important;
-  // opacity: .5 !important;
-  opacity: 0 !important;
+  opacity: 1 !important;
 
   transition: opacity 0.5s ease, transform 0.5s ease;
-  // transform: translateY(20px) !important;
 }
 
 .uwy.show {
   opacity: 1 !important;
-  // transform: translateY(0) !important;
 }
 
 .uwy:hover {
   opacity: 1 !important;
-  // transform: translateY(0) !important;
 }
 
-// body .uwy.userway_p5 .userway_buttons_wrapper {
-//   bottom: 20px !important;
-//   left: 20px !important;
-// }
-
-// UserWay styles - DEPRECATED: Replaced with Muneer accessibility tool
-// Muneer handles its own styling with lazy-loading
-// body .uwy.userway_p5 .userway_buttons_wrapper {
-//   bottom: 20px !important;
-//   left: 20px !important;
-//   z-index: 200 !important;
-//   opacity: 1;
-//   transform: translateY(20px);
-//   transition: opacity 0.5s ease, transform 0.5s ease;
-// }
-
-// body .uwy.userway_p5.show .userway_buttons_wrapper {
-//   opacity: 1;
-//   transform: translateY(0);
-// }
-
-// body .uwy.userway_p5 .userway_buttons_wrapper:hover {
-//   opacity: 1;
-//   transform: translateY(0);
-// }
-
-// body .uwy .uai .ups,
-// body .uwy .ulsti .ups {
-//   height: 55px !important;
-//   width: 55px !important;
-
-//   // Media query for mobile devices
-//   @media (max-width: 767px) {
-//     height: 55px !important;
-//     width: 55px !important;
-//   }
-// }
-
-// body .uwy .uai,
-// body .uwy .ulsti {
-//   width: 54px !important;
-//   height: 54px !important;
-
-//   // Media query for mobile devices
-//   @media (max-width: 767px) {
-//     width: 54px !important;
-//     height: 54px !important;
-//   }
-// }
-
-// .uwy .uai img:not(.userway_check_on),
-// .uwy .ulsti img:not(.userway_check_on),
-// body .uwy .uai img:not(.userway_check_on),
-// body .uwy .ulsti img:not(.userway_check_on) {
-//   width: 54px !important;
-//   height: 54px !important;
-
-//   // Media query for mobile devices
-//   @media (max-width: 767px) {
-//     width: 54px !important;
-//     height: 54px !important;
-//   }
-// }
-
-// .uwy:hover {
-//   opacity: 100% !important;
-// }
-
-// Muneer accessibility trigger button - DGA theme and position on the left side
-.muneer-trigger-button-box {
-  left: 0 !important;
+body .uwy.userway_p5 .userway_buttons_wrapper {
+  bottom: 20px !important;
+  left: 20px !important;
   right: auto !important;
-  bottom: 0 !important;
+  z-index: 200 !important;
+  opacity: 1;
+}
 
-  button {
-    background: #1b8354 !important;
-    color: #ffffff !important;
+body .uwy.userway_p5.show .userway_buttons_wrapper {
+  opacity: 1;
+}
 
-    &:hover,
-    &:focus,
-    &:focus-visible,
-    &:active {
-      background: #ffffff !important;
-      color: #1b8354 !important;
-      box-shadow: 0 0 0 1px #1b8354 !important;
-    }
+body .uwy.userway_p5 .userway_buttons_wrapper:hover {
+  opacity: 1;
+}
 
-    .muneer-trigger-button-icon svg {
-      fill: #ffffff !important;
-    }
+body .uwy .uai .ups,
+body .uwy .ulsti .ups {
+  height: 55px !important;
+  width: 55px !important;
 
-    &:hover .muneer-trigger-button-icon svg,
-    &:focus .muneer-trigger-button-icon svg,
-    &:focus-visible .muneer-trigger-button-icon svg,
-    &:active .muneer-trigger-button-icon svg {
-      fill: #1b8354 !important;
-    }
+  // Media query for mobile devices
+  @media (max-width: 767px) {
+    height: 55px !important;
+    width: 55px !important;
   }
 }
 
-// Muneer accessibility widget - DGA green color overrides
-#muneer-popup,
-#muneer-sidebar,
-#muneer-popup-box,
-#muneer-voice-nav-popup-box {
-  --muneer-color: #1b8354 !important;
-  --muneer-color-dark: #104631 !important;
-  --muneer-color-accent: #54c08a !important;
-  --muneer-color-transparent: #f3fcf6 !important;
-  --muneer-color-transparent-dark: rgba(27, 131, 84, 0.1) !important;
-  --muneer-overlay: rgba(27, 131, 84, 0.5) !important;
-  --muneer-btn-bg: #1b8354 !important;
-  --muneer-btn-bg-hover: #ffffff !important;
-  --muneer-btn-color: #ffffff !important;
-  --muneer-btn-color-hover: #1b8354 !important;
-  --muneer-highlight-focus-color: #54c08a !important;
-  --muneer-highlight-hover-color: #54c08a !important;
-  --muneer-highlight-links-color: #54c08a !important;
-  --muneer-highlight-titles-color: #54c08a !important;
-  --muneer-reading-guide-bg: #1b8354 !important;
-  --muneer-tts-bg: #1b8354 !important;
-  --muneer-lc-heading: #14573A !important;
-  --muneer-lc-link: #1b8354 !important;
+body .uwy .uai,
+body .uwy .ulsti {
+  width: 54px !important;
+  height: 54px !important;
+
+  // Media query for mobile devices
+  @media (max-width: 767px) {
+    width: 54px !important;
+    height: 54px !important;
+  }
+}
+
+.uwy .uai img:not(.userway_check_on),
+.uwy .ulsti img:not(.userway_check_on),
+body .uwy .uai img:not(.userway_check_on),
+body .uwy .ulsti img:not(.userway_check_on) {
+  width: 54px !important;
+  height: 54px !important;
+
+  // Media query for mobile devices
+  @media (max-width: 767px) {
+    width: 54px !important;
+    height: 54px !important;
+  }
+}
+
+.uwy:hover {
+  opacity: 100% !important;
 }
 
 .external-progressbar-ar {
