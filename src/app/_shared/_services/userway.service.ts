@@ -7,7 +7,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 export class UserwayService {
   constructor(
     @Inject(DOCUMENT) private document: Document,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
   ) {}
 
   loadScript(position: 'bottom-left' | 'bottom-right' = 'bottom-right') {

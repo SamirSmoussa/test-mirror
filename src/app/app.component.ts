@@ -72,7 +72,7 @@ interface botpressEvent {
         'void',
         style({
           opacity: 0,
-        })
+        }),
       ),
       transition(':enter, :leave', [animate('0.3s ease-in-out')]),
     ]),
@@ -117,12 +117,11 @@ export class AppComponent implements OnInit {
     private router: Router,
     private metaService: Meta,
     private elementRef: ElementRef,
-    private elRef: ElementRef
+    private elRef: ElementRef,
   ) {
-
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
-        'lang'
+        'lang',
       ) || 'ar';
     this.isBrowser = isPlatformBrowser(this.platformId);
 
@@ -130,8 +129,8 @@ export class AppComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       const days = 365;
       const date = new Date();
-      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-      const expires = "expires=" + date.toUTCString();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = 'expires=' + date.toUTCString();
       document.cookie = `swa_user_language=${this.currentLang}; ${expires}; path=/; domain=.swa.gov.sa; SameSite=Lax`;
     }
 
@@ -322,7 +321,7 @@ export class AppComponent implements OnInit {
 
                       styleElement.type = 'text/css';
                       styleElement.appendChild(
-                        iframeDocument.createTextNode(cssText)
+                        iframeDocument.createTextNode(cssText),
                       );
 
                       iframeDocument.head.appendChild(styleElement);
@@ -387,7 +386,7 @@ export class AppComponent implements OnInit {
 
                       styleElement.type = 'text/css';
                       styleElement.appendChild(
-                        iframeDocument.createTextNode(cssText)
+                        iframeDocument.createTextNode(cssText),
                       );
 
                       iframeDocument.head.appendChild(styleElement);
@@ -686,7 +685,7 @@ export class AppComponent implements OnInit {
 
     //bpFabContainer Size to 3.7rem
     const fab2 = document.querySelector(
-      'iframe[name="fab"]'
+      'iframe[name="fab"]',
     ) as HTMLIFrameElement;
     if (fab2) {
       const fab2Icon = fab2.contentDocument || fab2.contentWindow?.document;
@@ -696,7 +695,7 @@ export class AppComponent implements OnInit {
         if (bpFabContainerElement) {
           bpFabContainerElement.setAttribute(
             'style',
-            'width: 54px; height: 54px; background-color: #1b8354;'
+            'width: 54px; height: 54px; background-color: #1b8354;',
           );
           // bot icon color
         }
@@ -713,7 +712,7 @@ export class AppComponent implements OnInit {
       if (fab) {
         fab.setAttribute(
           'style',
-          'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;'
+          'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;',
         );
         this.isInitialLoad = false;
       }
@@ -721,7 +720,7 @@ export class AppComponent implements OnInit {
       if (fab) {
         fab.setAttribute(
           'style',
-          'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;'
+          'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;',
         );
         this.isInitialLoad = false;
       }
