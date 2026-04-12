@@ -47,10 +47,19 @@
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
             [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
             [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
-            [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="handleCheck()"
+            [isNumericOnly]="true" (input)="onIdNumberInput($event)"
             [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
             [startsWith]="['1', '2']">
           </app-text-input-modern-2>
+
+          <!-- check id code -->
+          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+            [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+            [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
+            [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="handleCheck()"
+            [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
+            [startsWith]="['1', '2']">
+          </app-text-input-modern-2> -->
 
           <!-- Phone Number -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
@@ -94,12 +103,13 @@
             <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
               [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
               [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
-              [isRequired]="true" (ngModelChange)="onComplaintSelection($event)">
+              [isRequired]="false" (ngModelChange)="onComplaintSelection($event)">
             </app-dropdown-input>
 
             <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
               *ngIf="!form.get('beneficiaryIdentityNumber')?.value && requestType === 'Complaint'">
-              <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -111,11 +121,12 @@
               </p>
             </div>
 
-            <div
+            <!-- <div
               *ngIf="complaintList.length == 0 && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
               class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
               <div class="flex items-center gap-2">
-                <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -128,15 +139,15 @@
               </div>
 
 
-              <a class="cursor-pointer underline text-sm flex items-center gap-2 transition-all duration-200"
-                [routerLink]="['/services/request-service/escalate-complaints']">
-                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor">
+              <div class="text-sm flex items-center gap-2 transition-all duration-200">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
-                {{ en === 'en' ? 'Go to Complaint Escalation Service' : 'اذهب لخدمة تصعيد الشكاوى' }} </a>
-            </div>
+                {{ en === 'en' ? 'please contact us at 19913' : 'نرجو منكم الاتصال عبر الرقم الموحد 19913' }}
+              </div>
+            </div> -->
           </div>
 
 
@@ -279,8 +290,7 @@
             : 'يجب عليك التأكيد على أن جميع البيانات دقيقة'
         "></app-checkbox-input>
           </div>
-          <button (mouseenter)="check()" type="submit"
-            [disabled]="form.invalid || agreementChecked || !dataAccuracyChecked"
+          <button type="submit" [disabled]="form.invalid || agreementChecked || !dataAccuracyChecked"
             class="text-white  bg-black py-2 px-4 rounded-md w-full md:w-auto my-4  disabled:bg-[#e5e7eb] disabled:text-[#9da4ae]">
             {{ en == "en" ? "Send Request" : "إرسال الطلب" }}
           </button>

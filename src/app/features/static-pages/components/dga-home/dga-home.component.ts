@@ -268,11 +268,11 @@ export class DgaHomeComponent implements OnInit {
 
   swaByNumbersCardsData: ICardWithTextContentOnly[] = [
     {
-      title: { en: '+36K', ar: '+36 ألف' },
+      title: { en: '+72K', ar: '+72 ألف' },
       content: { en: 'Regulatory Inspection Visits', ar: ' زيارة رقابية' },
     },
     {
-      title: { en: '+12K', ar: '+12 ألف' },
+      title: { en: '+19K', ar: '+19 ألف' },
       content: {
         en: 'Resolved Escalated Complaints',
         ar: ' شكوى مصعدة  تم معالجتها',
@@ -314,7 +314,7 @@ export class DgaHomeComponent implements OnInit {
       },
     },
     {
-      title: { en: '65%', ar: '65%' },
+      title: { en: '66.1%', ar: '66.1%' },
       content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' },
     },
   ];
@@ -328,15 +328,23 @@ export class DgaHomeComponent implements OnInit {
   affiliatedEntitiesCardsData: ICardWithImageOnly[] = [
     {
       img: '../../assets/images/dga-icons/SalineWater.svg',
+      urlEn: 'https://www.swcc.gov.sa/en',
+      urlAr: 'https://www.swcc.gov.sa/ar/',
     },
     {
       img: '../../assets/images/dga-icons/Wtiira.svg',
+      urlEn: 'https://www.swa.gov.sa/en/wtiira',
+      urlAr: 'https://www.swa.gov.sa/ar/wtiira',
     },
     {
       img: '../../assets/images/dga-icons/WaterAcademy.svg',
+      urlEn: 'https://watercademy.com/en/',
+      urlAr: 'https://watercademy.com/ar/',
     },
     {
       img: '../../assets/images/dga-icons/SaudiWaterInnvationCenter.svg',
+      urlEn: 'https://www.swic.sa/',
+      urlAr: 'https://www.swic.sa/',
     },
   ];
 
@@ -349,21 +357,33 @@ export class DgaHomeComponent implements OnInit {
   waterSectorCardsData: ICardWithImageOnly[] = [
     {
       img: '../../assets/images/dga-icons/MEWA.svg',
+      urlEn: 'https://www.mewa.gov.sa/en/pages/default.aspx',
+      urlAr: 'https://www.mewa.gov.sa/ar/pages/default.aspx',
     },
     {
       img: '../../assets/images/dga-icons/NationalWatercompany.svg',
+      urlEn: 'https://www.nwc.com.sa/en/pages/default.aspx',
+      urlAr: 'https://www.nwc.com.sa/ar/pages/default.aspx',
     },
     {
       img: '../../assets/images/dga-icons/WaterTransmissionCompany.svg',
+      urlEn: 'https://www.wttco.com',
+      urlAr: 'https://www.wttco.com/ar/',
     },
     {
       img: '../../assets/images/dga-icons/SaudiIrrigationOrg.svg',
+      urlEn: 'https://www.sio.gov.sa/Home/Home_en',
+      urlAr: 'https://www.sio.gov.sa/',
     },
     {
-      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany.svg',
+      img: '../../assets/images/dga-icons/SaudiwaterPartnershipCompany1.svg',
+      urlEn: 'https://www.sharakat.com.sa/en',
+      urlAr: 'https://www.sharakat.com.sa',
     },
     {
       img: '../../assets/images/dga-icons/MaeeCenter.svg',
+      urlEn: 'https://maee.gov.sa/sites/en/pages/home.aspx',
+      urlAr: 'https://maee.gov.sa/sites/ar/Pages/Home.aspx',
     },
   ];
 

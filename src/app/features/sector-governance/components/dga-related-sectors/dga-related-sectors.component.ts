@@ -95,8 +95,8 @@ export class DgaRelatedSectorsComponent implements OnInit {
       "The Kingdom of Saudi Arabia regards the sea as a strategic source of desalinated water. Since the early adoption of seawater desalination to meet national water demands, the Kingdom has maintained a global leadership position in this vital sector. Today, Saudi Arabia stands as the world's largest producer of desalinated water, with a daily production capacity exceeding 7.5 million cubic meters an achievement built over decades of sustained development, innovation, and strategic investment.",
       'تنظُر المملكة العربية السعودية إلى البحر بوصفه موردًا إستراتيجيًّا للمياه المحلاة، فمنذ أن بدأت فكرة استثماره لتأمين حاجتها من الإمداد المائي، ما تزال المملكة تتبوأ مركز الريادة في إنتاج المياه المحلاة، حتى أصبحت اليوم أكبر منتج للمياه المحلاة في العالم، بطاقةٍ يومية تتجاوز 7.5 مليون متر مكعب، نتيجة لعقود من العمل، والتطوير، والرهان​ على الابتكار.',
       'https://www.swcc.gov.sa/ar',
-      '../../assets/images/related-sectors/swcc.jpg',
-      'assets/images/related-sectors/swcc.jpg',
+      '../../assets/images/related-sectors/swcc1.jpg',
+      'assets/images/related-sectors/swcc1.jpg',
       'swcc',
       ['', ''],
       ['', ''],
@@ -637,9 +637,10 @@ export class DgaRelatedSectorsComponent implements OnInit {
       },
       Roles: [
         {
-          ar: 'تحلية مياه البحر.',
-          en: 'Desalination of seawater.'
+          ar: 'تحلية مياه البحر والمياه الجوفية وتنقية مياه السدود.',
+          en: 'Seawater & groundwater desalination, and dam water treatment.'
         },
+
         {
           ar: 'إيصال المياه المحلاة المنتجة لمختلف مناطق المملكة العربية السعودية.',
           en: 'Producing and supplying desalinated water to various regions of the Kingdom of Saudi Arabia.'

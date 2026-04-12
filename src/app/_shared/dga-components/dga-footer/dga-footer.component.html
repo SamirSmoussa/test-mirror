@@ -113,7 +113,7 @@
             </a>
           </li>
 
-          
+
           <li *ngIf="env.staging">
             <a href="https://gpiw.net/"
               class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
@@ -125,7 +125,7 @@
       <!-- Second list goes here -->
       <div class="md:col-span-1">
         <h3 class="leading-6 text-white text-base font-medium">
-          {{ en === "ar" ? "تواصل" : "Contact" }}
+          {{ en === "ar" ? "المساعدة والدعم" : "Contact & Support" }}
         </h3>
 
         <hr class="mt-[16px] border-t-[0.3px] border-slate-50" />
@@ -137,12 +137,20 @@
           </li> -->
 
           <li>
-            <a href="tel:00966114631111" class="font-normal text-white text-sm hover:underline">
-              00966114631111
+            <a [routerLink]="['/', 'communication-channels']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "تواصل معنا" : "Contact Us" }}
             </a>
           </li>
 
           <li>
+            <a [routerLink]="['/', 'faq']"
+              class="cursor-pointer text-sm text-white hover:text-gray-200 active:text-gray-300 font-normal">
+              {{ en === "ar" ? "الاسئلة الشائعة" : "Frequently Asked Questions" }}
+            </a>
+          </li>
+
+          <!-- <li>
             <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9+%D9%84%D9%84%D9%85%D9%8A%D8%A7%D9%87%E2%80%AD/@24.6963745,46.6813238,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2f033a89f198c7:0xe6876a156e62b030!8m2!3d24.6963745!4d46.6813238!16s%2Fg%2F1tgdm0qp?entry=ttu&g_ep=EgoyMDI1MDEwNi4xIKXMDSoASAFQAw%3D%3D"
               target="_blank" class="font-normal text-white text-sm hover:underline">
               {{
@@ -151,7 +159,7 @@
               : "P.O. Box: 5968 Riyadh 11432 Olaya - Prince Mohammed Bin Abdulaziz Road - Kingdom of Saudi Arabia"
               }}
             </a>
-          </li>
+          </li> -->
         </ul>
       </div>
 

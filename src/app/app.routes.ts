@@ -862,9 +862,9 @@ export const routes: Routes = [
     path: 'services/request-service/payment-service',
 
     loadComponent: () =>
-      import(
-        './features/payment-service/payment-service.component'
-      ).then((m) => m.PaymentServiceComponent),
+      import('./features/payment-service/payment-service.component').then(
+        (m) => m.PaymentServiceComponent,
+      ),
   },
   {
     path: 'request-non-potable-water-license',
@@ -1020,6 +1020,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/static-pages/components/system-maintenance/system-maintenance.component').then(
         (m) => m.SystemMaintenanceComponent,
+      ),
+    pathMatch: 'full',
+  },
+  //service-maintenance
+  {
+    path: 'service-maintenance',
+    loadComponent: () =>
+      import('./features/static-pages/components/service-maintenance/service-maintenance.component').then(
+        (m) => m.ServiceMaintenanceComponent,
       ),
     pathMatch: 'full',
   },

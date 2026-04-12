@@ -30,9 +30,8 @@ export class DgaNewsCardComponent {
 
   extractText(html: string) {
     if (!html) return '';
-    const div = document.createElement("div");
-    div.innerHTML = html;
-    return div.textContent?.trim() || '';
+    // Use regex instead of document.createElement to avoid SSR "document is not defined" error
+    return html.replace(/<[^>]*>/g, '').trim();
   }
 
 }
