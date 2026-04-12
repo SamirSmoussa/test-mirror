@@ -1,9 +1,10 @@
 import { CommonModule, isPlatformBrowser } from "@angular/common";
-import { Component, OnInit, Inject, PLATFORM_ID, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { Component, OnInit, Inject, PLATFORM_ID, CUSTOM_ELEMENTS_SCHEMA, HostListener } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import * as XLSX from 'xlsx';
 
 import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.interface";
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
@@ -46,13 +47,17 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   };
 
   // ─── Filter State ───
-  selectedYear: number = 2024;
-  selectedMonth: number = 1;
-  selectedCategory: string = 'all';
+  selectedYears: number[] = [2024];
+  selectedMonths: number[] = [1];
+  selectedCategories: string[] = ['all'];
+  selectedAreas: string[] = [];
 
   availableYears: number[] = [];
   months: { id: number; nameAr: string; nameEn: string }[] = [];
   categories: { id: string; nameAr: string; nameEn: string }[] = [];
+  areas: { id: string; nameAr: string; nameEn: string }[] = [];
+
+  activeDropdown: string | null = null;
 
   // ─── Chart 1: Average Consumption ───
   consumptionChartData: ChartData<'bar'> = { labels: [], datasets: [] };
@@ -156,20 +161,51 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     // Load filter options then fetch chart data
     this.dashboardService.getAvailableYears().subscribe(years => {
       this.availableYears = years;
-      if (years.length) this.selectedYear = years[years.length - 1];
+      if (years.length) this.selectedYears = [years[years.length - 1]];
     });
 
     this.dashboardService.getAvailableMonths().subscribe(months => {
       this.months = months;
-      if (months.length) this.selectedMonth = months[0].id;
+      if (months.length) this.selectedMonths = [months[0].id];
     });
 
     this.dashboardService.getConsumerCategories().subscribe(categories => {
       this.categories = categories;
-      if (categories.length) this.selectedCategory = categories[0].id;
+      if (categories.length) this.selectedCategories = [categories[0].id];
+    });
+
+    this.dashboardService.getAvailableAreas().subscribe(areas => {
+      this.areas = areas;
+      this.selectedAreas = []; // Empty means all
     });
 
     this.loadAllCharts();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.filter-group')) {
+      this.activeDropdown = null;
+    }
+  }
+
+  toggleDropdown(dropdownName: string): void {
+    this.activeDropdown = this.activeDropdown === dropdownName ? null : dropdownName;
+  }
+
+  toggleSelection(list: any[], value: any): void {
+    const idx = list.indexOf(value);
+    if (idx > -1) {
+      list.splice(idx, 1);
+    } else {
+      list.push(value);
+    }
+    this.onFilterChange();
+  }
+
+  isChecked(list: any[], value: any): boolean {
+    return list.indexOf(value) > -1;
   }
 
   /** Called when any filter dropdown changes */
@@ -179,11 +215,12 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
   /** Reset all filters to defaults */
   resetFilters(): void {
-    this.selectedYear = this.availableYears.length
-      ? this.availableYears[this.availableYears.length - 1]
-      : 2024;
-    this.selectedMonth = this.months.length ? this.months[0].id : 1;
-    this.selectedCategory = this.categories.length ? this.categories[0].id : 'all';
+    this.selectedYears = this.availableYears.length
+      ? [this.availableYears[this.availableYears.length - 1]]
+      : [2024];
+    this.selectedMonths = this.months.length ? [this.months[0].id] : [1];
+    this.selectedCategories = this.categories.length ? [this.categories[0].id] : ['all'];
+    this.selectedAreas = [];
     this.loadAllCharts();
   }
 
@@ -200,7 +237,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     const colors = ['#1a5632', '#4db06a'];
 
     this.dashboardService
-      .getConsumptionData(this.selectedYear, this.selectedMonth, this.selectedCategory)
+      .getConsumptionData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
       .subscribe((data: ConsumptionData) => {
         this.consumptionChartData = {
           labels: data.labels,
@@ -218,7 +255,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   private loadBillValueChart(): void {
     // 1 dataset: average bill value
     this.dashboardService
-      .getBillValueData(this.selectedYear, this.selectedMonth, this.selectedCategory)
+      .getBillValueData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
       .subscribe((data: BillValueData) => {
         this.billValueChartData = {
           labels: data.labels,
@@ -236,7 +273,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
   private loadTariffChart(): void {
     this.dashboardService
-      .getTariffBandsData(this.selectedYear, this.selectedMonth, this.selectedCategory)
+      .getTariffBandsData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
       .subscribe((data: TariffBandsData) => {
         this.tariffChartData = {
           labels: data.labels,
@@ -248,5 +285,36 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
           }))
         };
       });
+  }
+
+  exportToExcel(): void {
+    const regions = this.consumptionChartData.labels as string[];
+    if (!regions || regions.length === 0) return;
+
+    const data: any[] = [];
+    regions.forEach((region, i) => {
+      const row: any = {
+        'المنطقة (Region)': region
+      };
+
+      this.consumptionChartData.datasets.forEach(ds => {
+        row[ds.label || ''] = (ds.data[i] !== undefined) ? ds.data[i] : null;
+      });
+
+      if (this.billValueChartData.datasets[0]) {
+        row['متوسط قيمة الفاتورة (Average Bill)'] = this.billValueChartData.datasets[0].data[i];
+      }
+
+      this.tariffChartData.datasets.forEach(ds => {
+        row[`تعرفة: ${ds.label || ''}`] = (ds.data[i] !== undefined) ? ds.data[i] : null;
+      });
+
+      data.push(row);
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Dashboard Data');
+    XLSX.writeFile(workbook, 'Water_Dashboard_Data.xlsx');
   }
 }

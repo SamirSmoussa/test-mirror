@@ -6,34 +6,95 @@
 
     <!-- ---- Filter Bar ---- -->
     <div class="filter-bar">
-      <div class="filter-group">
+      <!-- Year Filter -->
+      <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'العام' : 'Year' }}</label>
-        <select [(ngModel)]="selectedYear" (change)="onFilterChange()">
-          <option *ngFor="let y of availableYears" [value]="y">{{ y }}</option>
-        </select>
+        <div class="dropdown-trigger" (click)="toggleDropdown('year'); $event.stopPropagation()">
+          <div class="selected-text" *ngIf="selectedYears.length > 0">
+            {{ selectedYears.length === availableYears.length ? (language === 'ar' ? 'الكل' : 'All') : selectedYears.length + (language === 'ar' ? ' محدد' : ' Selected') }}
+          </div>
+          <div class="selected-text" *ngIf="selectedYears.length === 0">
+            {{ language === 'ar' ? 'الكل' : 'All' }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'year'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let y of availableYears">
+            <input type="checkbox" [checked]="isChecked(selectedYears, y)" (change)="toggleSelection(selectedYears, y)">
+            <span>{{ y }}</span>
+          </label>
+        </div>
       </div>
 
-      <div class="filter-group">
+      <!-- Month Filter -->
+      <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'الشهر' : 'Month' }}</label>
-        <select [(ngModel)]="selectedMonth" (change)="onFilterChange()">
-          <option *ngFor="let m of months" [value]="m.id">
-            {{ language === 'ar' ? m.nameAr : m.nameEn }}
-          </option>
-        </select>
+        <div class="dropdown-trigger" (click)="toggleDropdown('month'); $event.stopPropagation()">
+          <div class="selected-text" *ngIf="selectedMonths.length > 0">
+            {{ selectedMonths.length === months.length ? (language === 'ar' ? 'الكل' : 'All') : selectedMonths.length + (language === 'ar' ? ' محدد' : ' Selected') }}
+          </div>
+          <div class="selected-text" *ngIf="selectedMonths.length === 0">
+            {{ language === 'ar' ? 'الكل' : 'All' }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'month'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let m of months">
+            <input type="checkbox" [checked]="isChecked(selectedMonths, m.id)" (change)="toggleSelection(selectedMonths, m.id)">
+            <span>{{ language === 'ar' ? m.nameAr : m.nameEn }}</span>
+          </label>
+        </div>
       </div>
 
-      <div class="filter-group">
+      <!-- Category Filter -->
+      <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'فئة المستهلك' : 'Consumer Category' }}</label>
-        <select [(ngModel)]="selectedCategory" (change)="onFilterChange()">
-          <option *ngFor="let c of categories" [value]="c.id">
-            {{ language === 'ar' ? c.nameAr : c.nameEn }}
-          </option>
-        </select>
+        <div class="dropdown-trigger" (click)="toggleDropdown('cat'); $event.stopPropagation()">
+          <div class="selected-text" *ngIf="selectedCategories.length > 0">
+            {{ selectedCategories.length === categories.length ? (language === 'ar' ? 'الكل' : 'All') : selectedCategories.length + (language === 'ar' ? ' محدد' : ' Selected') }}
+          </div>
+          <div class="selected-text" *ngIf="selectedCategories.length === 0">
+            {{ language === 'ar' ? 'الكل' : 'All' }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'cat'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let c of categories">
+            <input type="checkbox" [checked]="isChecked(selectedCategories, c.id)" (change)="toggleSelection(selectedCategories, c.id)">
+            <span>{{ language === 'ar' ? c.nameAr : c.nameEn }}</span>
+          </label>
+        </div>
       </div>
 
-      <button class="reset-btn" (click)="resetFilters()">
-        {{ language === 'ar' ? 'إعادة تعيين التصفية' : 'Reset Filters' }}
-      </button>
+      <!-- Area Filter -->
+      <div class="filter-group custom-select-wrapper">
+        <label>{{ language === 'ar' ? 'المنطقة' : 'Area' }}</label>
+        <div class="dropdown-trigger" (click)="toggleDropdown('area'); $event.stopPropagation()">
+          <div class="selected-text" *ngIf="selectedAreas.length > 0">
+            {{ selectedAreas.length === areas.length ? (language === 'ar' ? 'الكل' : 'All') : selectedAreas.length + (language === 'ar' ? ' محدد' : ' Selected') }}
+          </div>
+          <div class="selected-text" *ngIf="selectedAreas.length === 0">
+            {{ language === 'ar' ? 'الكل' : 'All' }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'area'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let a of areas">
+            <input type="checkbox" [checked]="isChecked(selectedAreas, a.id)" (change)="toggleSelection(selectedAreas, a.id)">
+            <span>{{ language === 'ar' ? a.nameAr : a.nameEn }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-buttons">
+        <button class="reset-btn" (click)="resetFilters()">
+          {{ language === 'ar' ? 'إعادة تعيين التصفية' : 'Reset Filters' }}
+        </button>
+        <button class="export-btn" (click)="exportToExcel()">
+          {{ language === 'ar' ? 'تصدير كجدول إكسيل' : 'Export to Excel' }}
+        </button>
+      </div>
     </div>
 
     <!-- ---- Chart 1: Average Consumption Volume (m³) ---- -->
@@ -41,8 +102,8 @@
       <h3 class="chart-title">
         {{ language === 'ar' ? 'متوسط حجم الاستهلاك بالمتر المكعب' : 'Average Consumption Volume (m³)' }}
       </h3>
-      <p class="chart-subtitle" *ngIf="language === 'ar'">متر مكعب/حساب/شهر لاستهلاك المياه بالمناطق</p>
-      <p class="chart-subtitle" *ngIf="language !== 'ar'">m³/account/month water consumption by region</p>
+      <!-- <p class="chart-subtitle" *ngIf="language === 'ar'">متر مكعب/حساب/شهر لاستهلاك المياه بالمناطق</p>
+      <p class="chart-subtitle" *ngIf="language !== 'ar'">m³/account/month water consumption by region</p> -->
       <div class="chart-wrapper">
         <canvas baseChart [data]="consumptionChartData" [options]="consumptionChartOptions" [type]="'bar'">
         </canvas>
@@ -56,8 +117,8 @@
         ? 'متوسط قيمة الفاتورة بالريال السعودي .ر (بدون ضريبة القيمة المضافة)'
         : 'Average Bill Value in SAR (Excluding VAT)' }}
       </h3>
-      <p class="chart-subtitle" *ngIf="language === 'ar'">ريال سعودي/حساب/شهر بحسب المناطق ونوع الحساب</p>
-      <p class="chart-subtitle" *ngIf="language !== 'ar'">SAR/account/month by region and account type</p>
+      <!-- <p class="chart-subtitle" *ngIf="language === 'ar'">ريال سعودي/حساب/شهر بحسب المناطق ونوع الحساب</p>
+      <p class="chart-subtitle" *ngIf="language !== 'ar'">SAR/account/month by region and account type</p> -->
       <div class="chart-wrapper">
         <canvas baseChart [data]="billValueChartData" [options]="billValueChartOptions" [type]="'bar'">
         </canvas>
