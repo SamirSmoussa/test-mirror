@@ -39,7 +39,7 @@ import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-floa
 import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
 import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
-import { MuneerService } from './_shared/_services/muneer.service';
+import { UserwayService } from './_shared/_services/userway.service';
 
 interface botpressEvent {
   type: string;
@@ -100,7 +100,7 @@ export class AppComponent implements OnInit {
   // Add navigation loader service
   navigationLoaderService = inject(NavigationLoaderService);
   surveyPopupService = inject(SurveyPopupService);
-  muneerService = inject(MuneerService);
+  userwayService = inject(UserwayService);
   shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
@@ -157,15 +157,15 @@ export class AppComponent implements OnInit {
         //   AOS.refresh();
         // }, 100);
 
-        // Update Muneer widget visibility on route change
-        this.updateMuneerWidgetVisibility();
+        // Update UserWay widget visibility on route change
+        this.updateUserwayWidgetVisibility();
       }
     });
   }
 
   ngOnInit() {
     this.surveyPopupService.init();
-    this.muneerService.loadScript();
+    this.userwayService.loadScript('bottom-left');
   }
   ngOnChanges() {
     // console.log(`ngOnChanges - data is `);
@@ -595,11 +595,11 @@ export class AppComponent implements OnInit {
       }, 100);
     }
 
-    // Muneer widget initial visibility logic
+    // UserWay widget initial visibility logic
     if (this.isBrowser) {
-      // Ensure the Muneer widget is loaded, then update its visibility
+      // Ensure the UserWay widget is loaded, then update its visibility
       setTimeout(() => {
-        this.updateMuneerWidgetVisibility();
+        this.updateUserwayWidgetVisibility();
       }, 0); // Adjust the delay as necessary
     }
   }
@@ -641,13 +641,13 @@ export class AppComponent implements OnInit {
     // Scroll-to-top button logic
     this.showScrollUpButton = yOffset > 300; // Show button after scrolling 300px
 
-    // Update Muneer widget visibility based on scroll position
-    this.updateMuneerWidgetVisibility();
+    // Update UserWay widget visibility based on scroll position
+    this.updateUserwayWidgetVisibility();
   }
 
   private styleInjected = false;
 
-  private updateMuneerWidgetVisibility(): void {
+  private updateUserwayWidgetVisibility(): void {
     if (!this.isBrowser) {
       return;
     }
@@ -703,7 +703,7 @@ export class AppComponent implements OnInit {
       }
     }
 
-    // Muneer handles its own visibility with lazy-loading trigger button
+    // UserWay handles its own visibility
     // Just handle the chatbot fab visibility
     if (
       this.router.url !== '/' &&
