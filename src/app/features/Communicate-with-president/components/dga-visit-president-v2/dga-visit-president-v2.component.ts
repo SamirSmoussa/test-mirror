@@ -260,7 +260,7 @@ export class DgaVisitV2Component implements OnInit {
     this.form.get('complainRelatedAuthorityName')?.disable();
 
     // this.requestTypeAr = 'إقتراحات';
-    this.requestType = 'Suggestion';
+    this.requestType = 'Complaint';
     this.meetingType = 'In-Person';
     // this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
     //   this.updateComplaintFields();
