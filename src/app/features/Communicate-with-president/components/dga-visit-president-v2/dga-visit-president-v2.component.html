@@ -100,7 +100,7 @@
           <!-- Complaint Number Dropdown -->
 
           <div class="flex flex-col lg:col-span-2 gap-2">
-            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
+            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complainRelatedAuthorityComplaintNumber"
               [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
               [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
               [isRequired]="true" (ngModelChange)="onComplaintSelection($event)">

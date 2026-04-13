@@ -225,7 +225,7 @@ export class DgaVisitV2Component implements OnInit {
       onBehalfMobileNumber: [undefined],
 
       onOther: [false],
-      complaintId: [''],
+      // complaintId: [''],
       complainRelatedAuthorityName: [''],
       // complainRelatedAuthorityNameAr: [''],
       complainRelatedAuthorityComplaintNumber: [undefined],
@@ -374,6 +374,7 @@ export class DgaVisitV2Component implements OnInit {
       const visitPresidentRequest: VisitPresidentRequest = {
         ...this.form.value,
       };
+
       // Nafath verification
       this.showLogo = true;
       this.nafathService
@@ -825,10 +826,10 @@ export class DgaVisitV2Component implements OnInit {
       next: (res: any) => {
         // res.data is now just an array of integers [1, 2, 3, ...]
         let data = res;
-        this.complaintList = data.data.map((complaintId: number) => {
+        this.complaintList = data.data.map((relatedAuthorityComplaintNumber: string) => {
           return {
-            value: complaintId,
-            label: complaintId.toString(), // Just show the ID
+            value: relatedAuthorityComplaintNumber,
+            label: relatedAuthorityComplaintNumber, // Just show the ID
             disabled: false,
             disabledMsg: '',
           };
