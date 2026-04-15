@@ -225,7 +225,7 @@ export class DgaVisitV2Component implements OnInit {
       onBehalfMobileNumber: [undefined],
 
       onOther: [false],
-      complaintId: [''],
+      // complaintId: [''],
       complainRelatedAuthorityName: [''],
       // complainRelatedAuthorityNameAr: [''],
       complainRelatedAuthorityComplaintNumber: [undefined],
@@ -260,7 +260,7 @@ export class DgaVisitV2Component implements OnInit {
     this.form.get('complainRelatedAuthorityName')?.disable();
 
     // this.requestTypeAr = 'إقتراحات';
-    this.requestType = 'Suggestion';
+    this.requestType = 'Complaint';
     this.meetingType = 'In-Person';
     // this.form.get('complainRelatedAuthorityName')?.valueChanges.subscribe(() => {
     //   this.updateComplaintFields();
@@ -374,6 +374,7 @@ export class DgaVisitV2Component implements OnInit {
       const visitPresidentRequest: VisitPresidentRequest = {
         ...this.form.value,
       };
+
       // Nafath verification
       this.showLogo = true;
       this.nafathService
@@ -596,6 +597,10 @@ export class DgaVisitV2Component implements OnInit {
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
 
+    this.complaintList = [];
+    this.form.get('complaintId')?.reset();
+    this.form.get('complainRelatedAuthorityComplaintNumber')?.reset();
+
     // Only trigger the complaints fetch if it's a valid ID
     // if (input.value.length === 10) {
     //   this.idInputSubject.next(input.value);
@@ -802,6 +807,10 @@ export class DgaVisitV2Component implements OnInit {
   }[] = [];
 
   handleCheck() {
+    this.complaintList = [];
+    this.form.get('complaintId')?.reset();
+    this.form.get('complainRelatedAuthorityComplaintNumber')?.reset();
+
     if (
       this.form.get('beneficiaryIdentityNumber')?.value.length === 10 &&
       this.requestType == 'Complaint'
@@ -812,9 +821,6 @@ export class DgaVisitV2Component implements OnInit {
       this.fetchUserComplaints(
         this.form.get('beneficiaryIdentityNumber')?.value
       );
-    } else {
-      // Clear complaints list if ID is not complete
-      this.complaintList = [];
     }
   }
 
@@ -825,10 +831,10 @@ export class DgaVisitV2Component implements OnInit {
       next: (res: any) => {
         // res.data is now just an array of integers [1, 2, 3, ...]
         let data = res;
-        this.complaintList = data.data.map((complaintId: number) => {
+        this.complaintList = data.data.map((relatedAuthorityComplaintNumber: string) => {
           return {
-            value: complaintId,
-            label: complaintId.toString(), // Just show the ID
+            value: relatedAuthorityComplaintNumber,
+            label: relatedAuthorityComplaintNumber, // Just show the ID
             disabled: false,
             disabledMsg: '',
           };

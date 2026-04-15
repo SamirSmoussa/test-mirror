@@ -4,6 +4,7 @@ import {
   Component,
   ElementRef,
   Inject,
+  OnDestroy,
   OnInit,
   PLATFORM_ID,
   Renderer2,
@@ -40,6 +41,7 @@ import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/s
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
 import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
 import { UserwayService } from './_shared/_services/userway.service';
+import { HamsAIChatBotServiceService } from './_shared/_services/hams-aichat-bot-service.service';
 
 interface botpressEvent {
   type: string;
@@ -78,10 +80,12 @@ interface botpressEvent {
     ]),
   ],
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   currentLang: string = 'ar';
   isInitialLoad = true;
   @ViewChild(SearchOverlayComponent) searchOverlay!: SearchOverlayComponent;
+
+  private observer!: MutationObserver;
 
   openSearchOverlay() {
     this.searchOverlay.open();
@@ -101,6 +105,7 @@ export class AppComponent implements OnInit {
   navigationLoaderService = inject(NavigationLoaderService);
   surveyPopupService = inject(SurveyPopupService);
   userwayService = inject(UserwayService);
+  hamsAiService = inject(HamsAIChatBotServiceService);
   shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
@@ -118,6 +123,7 @@ export class AppComponent implements OnInit {
     private metaService: Meta,
     private elementRef: ElementRef,
     private elRef: ElementRef,
+    private renderer: Renderer2
   ) {
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
@@ -165,6 +171,7 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.surveyPopupService.init();
     this.userwayService.loadScript('bottom-left');
+    // this.hamsAiService.loadScript(this.currentLang);
   }
   ngOnChanges() {
     // console.log(`ngOnChanges - data is `);
@@ -183,6 +190,9 @@ export class AppComponent implements OnInit {
   // }
 
   ngAfterViewInit() {
+    
+//  //FS TODO: Comment out - start**********hide botpress (nahla chatbot)
+//  //**********New Hams Ai chat widget button integrated in botpress' place.
     if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
@@ -587,6 +597,9 @@ export class AppComponent implements OnInit {
       //   }
       // });
     }
+
+//  //FS TODO: Comment out - end**********hide botpress (nahla chatbot)
+
     // this.addMetaTags();
     if (this.isBrowser) {
       setTimeout(() => {
@@ -601,14 +614,69 @@ export class AppComponent implements OnInit {
         this.updateUserwayWidgetVisibility();
       }, 0); // Adjust the delay as necessary
     }
+
+    // // FS TODO: UNCOMMENT FOR HAMS AI CHATBOT
+    // // //Hams Ai chat widget button alignment for english only. 
+    // // //default arabic alignment is fine, it doesn't overlap with userway in arabic.
+    // // //overlap issue with userway button is only in english
+    // // this.observer = new MutationObserver(() => {
+    // //   this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // // });
+
+    // // this.observer.observe(document.body, {
+    // //   childList: true,
+    // //   subtree: true
+    // // });
+
+    // // // Run once initially
+    // // this.applyHamsAiWidgetAlignmentForEnglishOnly();
+  }
+
+  applyHamsAiWidgetAlignmentForEnglishOnly() {    
+    const isArabic = document.dir === 'rtl';
+    var button = document.querySelector('#hams-widget-root button') as HTMLElement;
+    var dialog = document.querySelector('#hams-widget-portal #radix-_r_0_') as HTMLElement;
+
+    // fallback for shadow DOM
+    const container = document.getElementById('hams-widget-container');
+    if (!button) {
+      button = container?.shadowRoot?.querySelector('button') as HTMLElement;
+    }    
+    if(!dialog)
+    {
+      dialog = container?.shadowRoot?.querySelector('#radix-_r_0_') as HTMLElement;
+    }
+
+    if (button) {
+      this.renderer.setStyle(button, 'position', 'fixed');
+      this.renderer.setStyle(button, 'bottom', '20px');
+
+      if (!isArabic) {
+        this.renderer.setStyle(button, 'right', '20px');
+        this.renderer.setStyle(button, 'left', 'auto');
+      }
+    }
+
+    if (dialog) {
+      // this.renderer.setStyle(dialog, 'position', 'fixed');
+      // this.renderer.setStyle(dialog, 'bottom', '20px');
+
+      if (!isArabic) {        
+        this.renderer.setStyle(dialog, 'right', '20px');
+        this.renderer.setStyle(dialog, 'left', 'auto');
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    // // FS TODO: UNCOMMENT FOR HAMS AI CHATBOT
+    // // if (this.observer) {
+    // //   this.observer.disconnect();
+    // // }
   }
 
   // ngAfterViewChecked() {
   //   console.log("ngAfterViewChecked");
-  // }
-
-  // ngOnDestroy() {
-  //   console.log("ngOnDestroy");
   // }
 
   addMetaTags() {
