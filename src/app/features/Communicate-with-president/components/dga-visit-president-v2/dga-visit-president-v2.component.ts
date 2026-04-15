@@ -597,6 +597,10 @@ export class DgaVisitV2Component implements OnInit {
     input.value = input.value.replace(/[^0-9]/g, '');
     this.form.get('beneficiaryIdentityNumber')?.setValue(input.value);
 
+    this.complaintList = [];
+    this.form.get('complaintId')?.reset();
+    this.form.get('complainRelatedAuthorityComplaintNumber')?.reset();
+
     // Only trigger the complaints fetch if it's a valid ID
     // if (input.value.length === 10) {
     //   this.idInputSubject.next(input.value);
@@ -803,6 +807,10 @@ export class DgaVisitV2Component implements OnInit {
   }[] = [];
 
   handleCheck() {
+    this.complaintList = [];
+    this.form.get('complaintId')?.reset();
+    this.form.get('complainRelatedAuthorityComplaintNumber')?.reset();
+
     if (
       this.form.get('beneficiaryIdentityNumber')?.value.length === 10 &&
       this.requestType == 'Complaint'
@@ -813,9 +821,6 @@ export class DgaVisitV2Component implements OnInit {
       this.fetchUserComplaints(
         this.form.get('beneficiaryIdentityNumber')?.value
       );
-    } else {
-      // Clear complaints list if ID is not complete
-      this.complaintList = [];
     }
   }
 
