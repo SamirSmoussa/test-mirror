@@ -115,9 +115,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       id:
         this.en === 'ar'
           ? this.cdn +
-          'Reports/FO62901269AC6_English_Version%20_Revision.pdf'
+          'Reports/Arabic_version_11_4%20original_2.pdf'
           : this.cdn +
-          'Reports/Arabic_version_11_4%20original_2.pdf',
+          'Reports/FO62901269AC6_English_Version%20_Revision.pdf',
     },
     {
       external: true,
