@@ -185,6 +185,32 @@
             <p class="text-lg font-bold">{{ licenseData.licenseNumber }}</p>
           </div>
         </div>
+        <div class="border border-gray-200 rounded-lg p-2">
+          <div
+            class="px-3 py-1 border-r-4"
+            [ngClass]="{
+              'border-green-700': active,
+              'border-gray-300': inactive
+            }"
+          >
+            <p class="text-md text-gray-600 mb-2">
+              {{ en == "en" ? "Qualification Status:" : "حالة التأهيل:" }}
+            </p>
+            <p
+              class="px-3 py-1 rounded-2xl inline-block"
+              [ngClass]="{
+                'bg-green-200 text-green-800': licenseData.isTankerInspectionValid,
+                'bg-red-200 text-red-800': !licenseData.isTankerInspectionValid
+              }"
+            >
+              {{
+                licenseData.isTankerInspectionValid
+                  ? (en == "en" ? "Qualified" : "مؤهل")
+                  : (en == "en" ? "Not Qualified" : "غير مؤهل")
+              }}
+            </p>
+          </div>
+        </div>
       </div>
 
       <div *ngIf="!noData && pending">
@@ -228,6 +254,32 @@
               </p>
               <p class="text-lg font-bold">
                 {{ licenseData.transportPlateNumber }}
+              </p>
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-lg p-2">
+            <div
+              class="px-3 py-1 border-r-4"
+              [ngClass]="{
+                'border-green-700': active,
+                'border-gray-300': inactive
+              }"
+            >
+              <p class="text-md text-gray-600 mb-2">
+                {{ en == "en" ? "Qualification Status:" : "حالة التأهيل:" }}
+              </p>
+              <p
+                class="px-3 py-1 rounded-2xl inline-block"
+                [ngClass]="{
+                  'bg-green-200 text-green-800': licenseData.isTankerInspectionValid,
+                  'bg-red-200 text-red-800': !licenseData.isTankerInspectionValid
+                }"
+              >
+                {{
+                  licenseData.isTankerInspectionValid
+                    ? (en == "en" ? "Qualified" : "مؤهل")
+                    : (en == "en" ? "Not Qualified" : "غير مؤهل")
+                }}
               </p>
             </div>
           </div>
