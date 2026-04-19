@@ -20,10 +20,10 @@
     <!-- Main -->
     <div class="">
       <!-- Request Type -->
-      <div class="flex justify-center w-full my-6 p-4 ">
+      <!-- <div class="flex justify-center w-full my-6 p-4 ">
         <app-dga-toggle-button-group (click)="checkType()" [options]="requestTypeOptions"
           [(selectedValue)]="requestType"></app-dga-toggle-button-group>
-      </div>
+      </div> -->
 
       <hr class="lg:col-span-2" />
 
@@ -44,22 +44,22 @@
           </app-text-input-modern-2>
 
           <!-- National ID/Iqama -->
-          <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
             [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
             [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
             [isNumericOnly]="true" (input)="onIdNumberInput($event)"
             [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
             [startsWith]="['1', '2']">
-          </app-text-input-modern-2>
+          </app-text-input-modern-2> -->
 
           <!-- check id code -->
-          <!-- <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
+          <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryIdentityNumber'))"
             [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
             [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية'" [isRequired]="true" [exactLength]="10"
             [isNumericOnly]="true" (input)="onIdNumberInput($event)" (change)="handleCheck()"
             [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
             [startsWith]="['1', '2']">
-          </app-text-input-modern-2> -->
+          </app-text-input-modern-2>
 
           <!-- Phone Number -->
           <app-text-input-modern-2 [formControl]="$any(form.get('beneficiaryMobileNumber'))" [type]="'tel'"
@@ -100,10 +100,10 @@
           <!-- Complaint Number Dropdown -->
 
           <div class="flex flex-col lg:col-span-2 gap-2">
-            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complaintId"
+            <app-dropdown-input *ngIf="requestType == 'Complaint'" class="lg:col-span-2 " formControlName="complainRelatedAuthorityComplaintNumber"
               [label]="en == 'en' ? 'Escalated Complaint ID to the Authority' : 'رقم الشكوى المصعدة للهيئة'"
               [options]="complaintList" [placeholder]="en == 'en' ? 'Select your complaint' : 'اختر الشكوى'"
-              [isRequired]="false" (ngModelChange)="onComplaintSelection($event)">
+              [isRequired]="true" (ngModelChange)="onComplaintSelection($event)">
             </app-dropdown-input>
 
             <div class="flex lg:col-span-2  items-center gap-2 text-[#b52218]"
@@ -116,12 +116,12 @@
               <p class="text-sm">
                 {{ en === 'en' ?
                 'Please enter National ID Number first' :
-                'ادخل رقم الهوية اولا'
+                'ادخل رقم الهوية اولاً'
                 }}
               </p>
             </div>
 
-            <!-- <div
+            <div
               *ngIf="complaintList.length == 0 && form.get('beneficiaryIdentityNumber')?.value && requestType == 'Complaint' "
               class="flex flex-col lg:col-span-2  gap-2 text-[#b52218]">
               <div class="flex items-center gap-2">
@@ -147,7 +147,7 @@
                 </svg>
                 {{ en === 'en' ? 'please contact us at 19913' : 'نرجو منكم الاتصال عبر الرقم الموحد 19913' }}
               </div>
-            </div> -->
+            </div>
           </div>
 
 

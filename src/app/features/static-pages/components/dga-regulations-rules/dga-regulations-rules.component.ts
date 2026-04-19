@@ -107,6 +107,20 @@ export class DgaRegulationsRulesComponent implements OnInit {
   ruleList = [
     {
       external: true,
+      TitleAr: 'الدليل الإرشادي للاقتصاد الدائري في قطاع المياه',
+      TitleEn:
+        'Circular Economy for Water Value Efficiency',
+      categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
+      categoryEn: 'Guides, Rules and Regulatory Frameworks',
+      id:
+        this.en === 'ar'
+          ? this.cdn +
+          'Reports/Arabic_version_11_4%20original_2.pdf'
+          : this.cdn +
+          'Reports/FO62901269AC6_English_version%20_Revision.pdf',
+    },
+    {
+      external: true,
       TitleAr: 'دليل تقديم خدمات المياه والصرف الصحي',
       TitleEn:
         'Water and Wastewater Services Delivery Guide',

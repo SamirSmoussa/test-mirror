@@ -4,6 +4,7 @@ import {
   Component,
   ElementRef,
   Inject,
+  OnDestroy,
   OnInit,
   PLATFORM_ID,
   Renderer2,
@@ -39,7 +40,8 @@ import { IhsanFloatComponent } from './_shared/components/ihsan-float/ihsan-floa
 import { SurveyDgaFloatComponent } from './_shared/components/survey-dga-float/survey-dga-float.component';
 import { SurveyPopupService } from './_shared/_services/survey-popup.service';
 import { DgaSurveySideComponent } from './_shared/components/dga-survey-side/dga-survey-side.component';
-import { MuneerService } from './_shared/_services/muneer.service';
+import { UserwayService } from './_shared/_services/userway.service';
+import { HamsAIChatBotServiceService } from './_shared/_services/hams-aichat-bot-service.service';
 
 interface botpressEvent {
   type: string;
@@ -72,16 +74,18 @@ interface botpressEvent {
         'void',
         style({
           opacity: 0,
-        })
+        }),
       ),
       transition(':enter, :leave', [animate('0.3s ease-in-out')]),
     ]),
   ],
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   currentLang: string = 'ar';
   isInitialLoad = true;
   @ViewChild(SearchOverlayComponent) searchOverlay!: SearchOverlayComponent;
+
+  private observer!: MutationObserver;
 
   openSearchOverlay() {
     this.searchOverlay.open();
@@ -100,7 +104,8 @@ export class AppComponent implements OnInit {
   // Add navigation loader service
   navigationLoaderService = inject(NavigationLoaderService);
   surveyPopupService = inject(SurveyPopupService);
-  muneerService = inject(MuneerService);
+  userwayService = inject(UserwayService);
+  hamsAiService = inject(HamsAIChatBotServiceService);
   shouldShowSurvey$ = this.surveyPopupService.shouldShow$;
 
   @ViewChild('evaluationSection')
@@ -117,12 +122,12 @@ export class AppComponent implements OnInit {
     private router: Router,
     private metaService: Meta,
     private elementRef: ElementRef,
-    private elRef: ElementRef
+    private elRef: ElementRef,
+    private renderer: Renderer2
   ) {
-
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
-        'lang'
+        'lang',
       ) || 'ar';
     this.isBrowser = isPlatformBrowser(this.platformId);
 
@@ -130,8 +135,8 @@ export class AppComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       const days = 365;
       const date = new Date();
-      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-      const expires = "expires=" + date.toUTCString();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = 'expires=' + date.toUTCString();
       document.cookie = `swa_user_language=${this.currentLang}; ${expires}; path=/; domain=.swa.gov.sa; SameSite=Lax`;
     }
 
@@ -157,15 +162,17 @@ export class AppComponent implements OnInit {
         //   AOS.refresh();
         // }, 100);
 
-        // Update Muneer widget visibility on route change
-        this.updateMuneerWidgetVisibility();
+        // Update UserWay widget visibility on route change
+        this.updateUserwayWidgetVisibility();
       }
     });
   }
 
   ngOnInit() {
     this.surveyPopupService.init();
-    this.muneerService.loadScript();
+    this.userwayService.loadScript('bottom-left');
+    ////FS TODO: UNCOMMENT IT FOR HAMS AI CHATBOT
+    // this.hamsAiService.loadScript(this.currentLang);
   }
   ngOnChanges() {
     // console.log(`ngOnChanges - data is `);
@@ -184,6 +191,10 @@ export class AppComponent implements OnInit {
   // }
 
   ngAfterViewInit() {
+    
+ ////START-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
+ ////**********hide botpress (nahla chatbot)
+ ////**********New Hams Ai chat widget button integrated in botpress' place.
     if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
@@ -322,7 +333,7 @@ export class AppComponent implements OnInit {
 
                       styleElement.type = 'text/css';
                       styleElement.appendChild(
-                        iframeDocument.createTextNode(cssText)
+                        iframeDocument.createTextNode(cssText),
                       );
 
                       iframeDocument.head.appendChild(styleElement);
@@ -387,7 +398,7 @@ export class AppComponent implements OnInit {
 
                       styleElement.type = 'text/css';
                       styleElement.appendChild(
-                        iframeDocument.createTextNode(cssText)
+                        iframeDocument.createTextNode(cssText),
                       );
 
                       iframeDocument.head.appendChild(styleElement);
@@ -588,6 +599,8 @@ export class AppComponent implements OnInit {
       //   }
       // });
     }
+    ////END-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
+
     // this.addMetaTags();
     if (this.isBrowser) {
       setTimeout(() => {
@@ -595,21 +608,77 @@ export class AppComponent implements OnInit {
       }, 100);
     }
 
-    // Muneer widget initial visibility logic
+    // UserWay widget initial visibility logic
     if (this.isBrowser) {
-      // Ensure the Muneer widget is loaded, then update its visibility
+      // Ensure the UserWay widget is loaded, then update its visibility
       setTimeout(() => {
-        this.updateMuneerWidgetVisibility();
+        this.updateUserwayWidgetVisibility();
       }, 0); // Adjust the delay as necessary
     }
+
+    ////START-FS TODO: UNCOMMENT IT  FOR HAMS AI CHATBOT
+    ////Hams Ai chat widget button alignment for english only. 
+    ////default arabic alignment is fine, it doesn't overlap with userway in arabic.
+    ////overlap issue with userway button is only in english
+    // this.observer = new MutationObserver(() => {
+    //   this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // });
+
+    // this.observer.observe(document.body, {
+    //   childList: true,
+    //   subtree: true
+    // });
+
+    // // Run once initially
+    // this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    ////END-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
+  }
+
+  applyHamsAiWidgetAlignmentForEnglishOnly() {    
+    const isArabic = document.dir === 'rtl';
+    var button = document.querySelector('#hams-widget-root button') as HTMLElement;
+    var dialog = document.querySelector('#hams-widget-portal #radix-_r_0_') as HTMLElement;
+
+    // fallback for shadow DOM
+    const container = document.getElementById('hams-widget-container');
+    if (!button) {
+      button = container?.shadowRoot?.querySelector('button') as HTMLElement;
+    }    
+    if(!dialog)
+    {
+      dialog = container?.shadowRoot?.querySelector('#radix-_r_0_') as HTMLElement;
+    }
+
+    if (button) {
+      this.renderer.setStyle(button, 'position', 'fixed');
+      this.renderer.setStyle(button, 'bottom', '20px');
+
+      if (!isArabic) {
+        this.renderer.setStyle(button, 'right', '20px');
+        this.renderer.setStyle(button, 'left', 'auto');
+      }
+    }
+
+    if (dialog) {
+      // this.renderer.setStyle(dialog, 'position', 'fixed');
+      // this.renderer.setStyle(dialog, 'bottom', '20px');
+
+      if (!isArabic) {        
+        this.renderer.setStyle(dialog, 'right', '20px');
+        this.renderer.setStyle(dialog, 'left', 'auto');
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    //// FS TODO: UNCOMMENT IT FOR HAMS AI CHATBOT
+    // if (this.observer) {
+    //   this.observer.disconnect();
+    // }
   }
 
   // ngAfterViewChecked() {
   //   console.log("ngAfterViewChecked");
-  // }
-
-  // ngOnDestroy() {
-  //   console.log("ngOnDestroy");
   // }
 
   addMetaTags() {
@@ -641,13 +710,13 @@ export class AppComponent implements OnInit {
     // Scroll-to-top button logic
     this.showScrollUpButton = yOffset > 300; // Show button after scrolling 300px
 
-    // Update Muneer widget visibility based on scroll position
-    this.updateMuneerWidgetVisibility();
+    // Update UserWay widget visibility based on scroll position
+    this.updateUserwayWidgetVisibility();
   }
 
   private styleInjected = false;
 
-  private updateMuneerWidgetVisibility(): void {
+  private updateUserwayWidgetVisibility(): void {
     if (!this.isBrowser) {
       return;
     }
@@ -686,7 +755,7 @@ export class AppComponent implements OnInit {
 
     //bpFabContainer Size to 3.7rem
     const fab2 = document.querySelector(
-      'iframe[name="fab"]'
+      'iframe[name="fab"]',
     ) as HTMLIFrameElement;
     if (fab2) {
       const fab2Icon = fab2.contentDocument || fab2.contentWindow?.document;
@@ -696,14 +765,14 @@ export class AppComponent implements OnInit {
         if (bpFabContainerElement) {
           bpFabContainerElement.setAttribute(
             'style',
-            'width: 54px; height: 54px; background-color: #1b8354;'
+            'width: 54px; height: 54px; background-color: #1b8354;',
           );
           // bot icon color
         }
       }
     }
 
-    // Muneer handles its own visibility with lazy-loading trigger button
+    // UserWay handles its own visibility
     // Just handle the chatbot fab visibility
     if (
       this.router.url !== '/' &&
@@ -713,7 +782,7 @@ export class AppComponent implements OnInit {
       if (fab) {
         fab.setAttribute(
           'style',
-          'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;'
+          'visibility: visible;bottom: -20px; animation: fadeInUp 0.5s ease-in-out forwards;',
         );
         this.isInitialLoad = false;
       }
@@ -721,7 +790,7 @@ export class AppComponent implements OnInit {
       if (fab) {
         fab.setAttribute(
           'style',
-          'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;'
+          'visibility: visible; bottom: -20px; animation: fadeInUp 0.4s ease-in-out forwards;',
         );
         this.isInitialLoad = false;
       }
