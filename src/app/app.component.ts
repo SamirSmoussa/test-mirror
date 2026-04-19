@@ -171,6 +171,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit() {
     this.surveyPopupService.init();
     this.userwayService.loadScript('bottom-left');
+    ////FS TODO: UNCOMMENT IT FOR HAMS AI CHATBOT
     // this.hamsAiService.loadScript(this.currentLang);
   }
   ngOnChanges() {
@@ -191,8 +192,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     
-//  //FS TODO: Comment out - start**********hide botpress (nahla chatbot)
-//  //**********New Hams Ai chat widget button integrated in botpress' place.
+ ////START-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
+ ////**********hide botpress (nahla chatbot)
+ ////**********New Hams Ai chat widget button integrated in botpress' place.
     if (this.isBrowser) {
       localStorage.removeItem('botpress-webchat');
       let initialBpLoad = true;
@@ -597,8 +599,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       //   }
       // });
     }
-
-//  //FS TODO: Comment out - end**********hide botpress (nahla chatbot)
+    ////END-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
 
     // this.addMetaTags();
     if (this.isBrowser) {
@@ -615,21 +616,22 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       }, 0); // Adjust the delay as necessary
     }
 
-    // // FS TODO: UNCOMMENT FOR HAMS AI CHATBOT
-    // // //Hams Ai chat widget button alignment for english only. 
-    // // //default arabic alignment is fine, it doesn't overlap with userway in arabic.
-    // // //overlap issue with userway button is only in english
-    // // this.observer = new MutationObserver(() => {
-    // //   this.applyHamsAiWidgetAlignmentForEnglishOnly();
-    // // });
+    ////START-FS TODO: UNCOMMENT IT  FOR HAMS AI CHATBOT
+    ////Hams Ai chat widget button alignment for english only. 
+    ////default arabic alignment is fine, it doesn't overlap with userway in arabic.
+    ////overlap issue with userway button is only in english
+    // this.observer = new MutationObserver(() => {
+    //   this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // });
 
-    // // this.observer.observe(document.body, {
-    // //   childList: true,
-    // //   subtree: true
-    // // });
+    // this.observer.observe(document.body, {
+    //   childList: true,
+    //   subtree: true
+    // });
 
-    // // // Run once initially
-    // // this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // // Run once initially
+    // this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    ////END-FS TODO: COMMENT IT OUT FOR HAMS AI CHATBOT
   }
 
   applyHamsAiWidgetAlignmentForEnglishOnly() {    
@@ -669,10 +671,10 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // // FS TODO: UNCOMMENT FOR HAMS AI CHATBOT
-    // // if (this.observer) {
-    // //   this.observer.disconnect();
-    // // }
+    //// FS TODO: UNCOMMENT IT FOR HAMS AI CHATBOT
+    // if (this.observer) {
+    //   this.observer.disconnect();
+    // }
   }
 
   // ngAfterViewChecked() {
