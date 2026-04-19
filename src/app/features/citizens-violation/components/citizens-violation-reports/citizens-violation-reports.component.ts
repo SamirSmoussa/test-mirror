@@ -279,6 +279,8 @@ export class CitizensViolationReportsComponent implements OnInit {
     if (this.router.url.includes('inquiry')) {
       this.isInquiry = true;
       this.isLoading = true;
+      this.nafathFlag = false;
+      this.mainFormFlag = true;
       this.pageName = {
         ar: 'خدمة الاستعلام عن بلاغ',
         en: 'Report inquiry service',
@@ -475,7 +477,6 @@ export class CitizensViolationReportsComponent implements OnInit {
           if (this.report.version == 0) {
             this.types = this.citizensViolationReportsService.types;
           }
-          console.log('report', this.report);
           this.loadMapData();
           this.form.patchValue(this.report);
         },
