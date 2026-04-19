@@ -474,7 +474,6 @@ export class CitizensViolationReportsComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.report = res;
-          console.log('report', this.report);
           if (this.report.version == 0) {
             this.types = this.citizensViolationReportsService.types;
           }
