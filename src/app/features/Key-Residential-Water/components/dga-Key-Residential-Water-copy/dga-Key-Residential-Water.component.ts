@@ -47,13 +47,13 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   };
 
   // ─── Filter State ───
-  selectedYears: number[] = [2024];
-  selectedMonths: number[] = [1];
-  selectedCategories: string[] = ['all'];
-  selectedAreas: string[] = [];
+  selectedYears: any[] = ['all'];
+  selectedMonths: any[] = ['all'];
+  selectedCategories: any[] = ['all'];
+  selectedAreas: any[] = ['all'];
 
-  availableYears: number[] = [];
-  months: { id: number; nameAr: string; nameEn: string }[] = [];
+  availableYears: { id: any; nameAr: string; nameEn: string }[] = [];
+  months: { id: any; nameAr: string; nameEn: string }[] = [];
   categories: { id: string; nameAr: string; nameEn: string }[] = [];
   areas: { id: string; nameAr: string; nameEn: string }[] = [];
 
@@ -161,22 +161,22 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     // Load filter options then fetch chart data
     this.dashboardService.getAvailableYears().subscribe(years => {
       this.availableYears = years;
-      if (years.length) this.selectedYears = [years[years.length - 1]];
+      if (years.length) this.selectedYears = ['all'];
     });
 
     this.dashboardService.getAvailableMonths().subscribe(months => {
       this.months = months;
-      if (months.length) this.selectedMonths = [months[0].id];
+      if (months.length) this.selectedMonths = ['all'];
     });
 
     this.dashboardService.getConsumerCategories().subscribe(categories => {
       this.categories = categories;
-      if (categories.length) this.selectedCategories = [categories[0].id];
+      if (categories.length) this.selectedCategories = ['all'];
     });
 
     this.dashboardService.getAvailableAreas().subscribe(areas => {
       this.areas = areas;
-      this.selectedAreas = []; // Empty means all
+      this.selectedAreas = ['all'];
     });
 
     this.loadAllCharts();
@@ -195,17 +195,43 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   }
 
   toggleSelection(list: any[], value: any): void {
-    const idx = list.indexOf(value);
-    if (idx > -1) {
-      list.splice(idx, 1);
+    if (value === 'all') {
+      if (!list.includes('all')) {
+        list.length = 0;
+        list.push('all');
+      } else {
+        list.splice(list.indexOf('all'), 1);
+      }
     } else {
-      list.push(value);
+      const allIndex = list.indexOf('all');
+      if (allIndex > -1) {
+        list.splice(allIndex, 1);
+      }
+      
+      const idx = list.indexOf(value);
+      if (idx > -1) {
+        list.splice(idx, 1);
+      } else {
+        list.push(value);
+      }
     }
+
+    // Default to "All" if nothing is selected
+    if (list.length === 0) list.push('all');
+
     this.onFilterChange();
   }
 
   isChecked(list: any[], value: any): boolean {
     return list.indexOf(value) > -1;
+  }
+
+  getSelectionText(selectedItems: any[], allItems: any[]): string {
+    if (selectedItems.length === 0 || selectedItems.length === allItems.length || (selectedItems.length === 1 && selectedItems[0] === 'all')) {
+      return this.language === 'ar' ? 'الكل' : 'All';
+    }
+    const count = selectedItems.includes('all') ? selectedItems.length - 1 : selectedItems.length;
+    return count + (this.language === 'ar' ? ' محدد' : ' Selected');
   }
 
   /** Called when any filter dropdown changes */
@@ -215,24 +241,123 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
   /** Reset all filters to defaults */
   resetFilters(): void {
-    this.selectedYears = this.availableYears.length
-      ? [this.availableYears[this.availableYears.length - 1]]
-      : [2024];
-    this.selectedMonths = this.months.length ? [this.months[0].id] : [1];
-    this.selectedCategories = this.categories.length ? [this.categories[0].id] : ['all'];
-    this.selectedAreas = [];
+    this.selectedYears = ['all'];
+    this.selectedMonths = ['all'];
+    this.selectedCategories = ['all'];
+    this.selectedAreas = ['all'];
     this.loadAllCharts();
   }
 
   // ─── Data Loading ───
 
   private loadAllCharts(): void {
-    this.loadConsumptionChart();
-    this.loadBillValueChart();
-    this.loadTariffChart();
+    // --- 1. NEW API IMPLEMENTATION (ACTIVE) ---
+    this.loadChartsFromApi();
+
+    // --- 2. OLD LOCAL IMPLEMENTATION (COMMENTED OUT) ---
+    /*
+    this.loadConsumptionChartLocal();
+    this.loadBillValueChartLocal();
+    this.loadTariffChartLocal();
+    */
   }
 
-  private loadConsumptionChart(): void {
+  private loadChartsFromApi(): void {
+    this.dashboardService
+      .getBillRangesFromApi(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
+      .subscribe((apiData: any) => {
+        this.mapTariffChartFromApi(apiData);
+      }, error => {
+        console.error("Error fetching data from API:", error);
+      });
+
+    // Populate chart 1 & 2 with local defaults so they do not remain blank
+    this.loadConsumptionChartLocal();
+    this.loadBillValueChartLocal();
+  }
+
+  private mapTariffChartFromApi(apiData: any): void {
+    if (!apiData || !apiData.items) return;
+
+    // Group items by region across all classifications
+    const regionMap = new Map<string, any>();
+    const regionNamesAr: any = {
+      'Riyadh': 'الرياض',
+      'Makkah': 'مكة المكرمة',
+      'Al Madinah': 'المدينة المنورة',
+      'Eastern Province': 'المنطقة الشرقية',
+      'Al Qassim': 'القصيم',
+      'Asir': 'عسير',
+      'Tabuk': 'تبوك',
+      'Hail': 'حائل',
+      'Northern Borders': 'الحدود الشمالية',
+      'Jazan': 'جازان',
+      'Najran': 'نجران',
+      'Al Baha': 'الباحة',
+      'Al Jouf': 'الجوف',
+    };
+
+    apiData.items.forEach((item: any) => {
+      let regionName = '';
+      if (!item.region) {
+        regionName = this.language === 'ar' ? 'الكل/غير محدد' : 'All/Unknown';
+      } else {
+        const arName = regionNamesAr[item.region] || item.region;
+        regionName = this.language === 'ar' ? arName : item.region;
+      }
+      
+      if (!regionMap.has(regionName)) {
+        regionMap.set(regionName, {
+          totalCount: 0,
+          count_0_15: 0,
+          count_16_100: 0,
+          count_101_200: 0,
+          count_201_500: 0,
+          count_501_1000: 0,
+          count_gt_1000: 0
+        });
+      }
+      
+      const aggregated = regionMap.get(regionName);
+      aggregated.totalCount += (item.totalCount || 0);
+      aggregated.count_0_15 += (item.count_Range_0_15 || 0);
+      aggregated.count_16_100 += (item.count_Range_16_100 || 0);
+      aggregated.count_101_200 += (item.count_Range_101_200 || 0);
+      aggregated.count_201_500 += (item.count_Range_201_500 || 0);
+      aggregated.count_501_1000 += (item.count_Range_501_1000 || 0);
+      aggregated.count_gt_1000 += (item.count_Range_gt_1000 || 0);
+    });
+
+    const labels: string[] = [];
+    const v1: number[] = [], v2: number[] = [], v3: number[] = [], v4: number[] = [], v5: number[] = [], v6: number[] = [];
+
+    regionMap.forEach((data, regionName) => {
+      labels.push(regionName);
+      const total = data.totalCount > 0 ? data.totalCount : 1; // prevent division by zero
+      
+      // Calculate Percentage for each band based on total items corresponding to that region
+      v1.push(Number(((data.count_0_15 / total) * 100).toFixed(2)));
+      v2.push(Number(((data.count_16_100 / total) * 100).toFixed(2)));
+      v3.push(Number(((data.count_101_200 / total) * 100).toFixed(2)));
+      v4.push(Number(((data.count_201_500 / total) * 100).toFixed(2)));
+      v5.push(Number(((data.count_501_1000 / total) * 100).toFixed(2)));
+      v6.push(Number(((data.count_gt_1000 / total) * 100).toFixed(2)));
+    });
+
+    this.tariffChartData = {
+      labels,
+      datasets: [
+        { label: '0-15', data: v1, backgroundColor: '#1a5632', barPercentage: 0.6 },
+        { label: '16-100', data: v2, backgroundColor: '#2d8a4e', barPercentage: 0.6 },
+        { label: '101-200', data: v3, backgroundColor: '#4db06a', barPercentage: 0.6 },
+        { label: '201-500', data: v4, backgroundColor: '#7ecf96', barPercentage: 0.6 },
+        { label: '501-1000', data: v5, backgroundColor: '#a4dfb7', barPercentage: 0.6 },
+        { label: '>1000', data: v6, backgroundColor: '#cbebd5', barPercentage: 0.6 },
+      ]
+    };
+  }
+
+  private loadConsumptionChartLocal(): void {
     // 2 datasets: per unit, per meter
     const colors = ['#1a5632', '#4db06a'];
 
@@ -252,7 +377,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       });
   }
 
-  private loadBillValueChart(): void {
+  private loadBillValueChartLocal(): void {
     // 1 dataset: average bill value
     this.dashboardService
       .getBillValueData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
@@ -271,7 +396,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       });
   }
 
-  private loadTariffChart(): void {
+  private loadTariffChartLocal(): void {
     this.dashboardService
       .getTariffBandsData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
       .subscribe((data: TariffBandsData) => {

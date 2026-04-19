@@ -10,18 +10,15 @@
       <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'العام' : 'Year' }}</label>
         <div class="dropdown-trigger" (click)="toggleDropdown('year'); $event.stopPropagation()">
-          <div class="selected-text" *ngIf="selectedYears.length > 0">
-            {{ selectedYears.length === availableYears.length ? (language === 'ar' ? 'الكل' : 'All') : selectedYears.length + (language === 'ar' ? ' محدد' : ' Selected') }}
-          </div>
-          <div class="selected-text" *ngIf="selectedYears.length === 0">
-            {{ language === 'ar' ? 'الكل' : 'All' }}
+          <div class="selected-text">
+            {{ getSelectionText(selectedYears, availableYears) }}
           </div>
           <span class="dropdown-arrow">▼</span>
         </div>
         <div class="dropdown-menu" *ngIf="activeDropdown === 'year'" (click)="$event.stopPropagation()">
           <label class="checkbox-item" *ngFor="let y of availableYears">
-            <input type="checkbox" [checked]="isChecked(selectedYears, y)" (change)="toggleSelection(selectedYears, y)">
-            <span>{{ y }}</span>
+            <input type="checkbox" [checked]="isChecked(selectedYears, y.id)" (change)="toggleSelection(selectedYears, y.id)">
+            <span>{{ language === 'ar' ? y.nameAr : y.nameEn }}</span>
           </label>
         </div>
       </div>
@@ -30,11 +27,8 @@
       <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'الشهر' : 'Month' }}</label>
         <div class="dropdown-trigger" (click)="toggleDropdown('month'); $event.stopPropagation()">
-          <div class="selected-text" *ngIf="selectedMonths.length > 0">
-            {{ selectedMonths.length === months.length ? (language === 'ar' ? 'الكل' : 'All') : selectedMonths.length + (language === 'ar' ? ' محدد' : ' Selected') }}
-          </div>
-          <div class="selected-text" *ngIf="selectedMonths.length === 0">
-            {{ language === 'ar' ? 'الكل' : 'All' }}
+          <div class="selected-text">
+            {{ getSelectionText(selectedMonths, months) }}
           </div>
           <span class="dropdown-arrow">▼</span>
         </div>
@@ -50,11 +44,8 @@
       <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'فئة المستهلك' : 'Consumer Category' }}</label>
         <div class="dropdown-trigger" (click)="toggleDropdown('cat'); $event.stopPropagation()">
-          <div class="selected-text" *ngIf="selectedCategories.length > 0">
-            {{ selectedCategories.length === categories.length ? (language === 'ar' ? 'الكل' : 'All') : selectedCategories.length + (language === 'ar' ? ' محدد' : ' Selected') }}
-          </div>
-          <div class="selected-text" *ngIf="selectedCategories.length === 0">
-            {{ language === 'ar' ? 'الكل' : 'All' }}
+          <div class="selected-text">
+            {{ getSelectionText(selectedCategories, categories) }}
           </div>
           <span class="dropdown-arrow">▼</span>
         </div>
@@ -70,11 +61,8 @@
       <div class="filter-group custom-select-wrapper">
         <label>{{ language === 'ar' ? 'المنطقة' : 'Area' }}</label>
         <div class="dropdown-trigger" (click)="toggleDropdown('area'); $event.stopPropagation()">
-          <div class="selected-text" *ngIf="selectedAreas.length > 0">
-            {{ selectedAreas.length === areas.length ? (language === 'ar' ? 'الكل' : 'All') : selectedAreas.length + (language === 'ar' ? ' محدد' : ' Selected') }}
-          </div>
-          <div class="selected-text" *ngIf="selectedAreas.length === 0">
-            {{ language === 'ar' ? 'الكل' : 'All' }}
+          <div class="selected-text">
+            {{ getSelectionText(selectedAreas, areas) }}
           </div>
           <span class="dropdown-arrow">▼</span>
         </div>

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-// import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
+import { environment } from '../../../../../environments/environment';
 
 // ---- Interfaces for chart data ----
 export interface ConsumptionData {
@@ -28,17 +29,26 @@ export interface TariffBandsData {
 @Injectable({ providedIn: 'root' })
 export class WaterDashboardService {
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
 
   // years for the filter dropdown
-  getAvailableYears(): Observable<number[]> {
-    return of([2019, 2020, 2021, 2022, 2023, 2024]);
+  getAvailableYears(): Observable<{ id: any; nameAr: string; nameEn: string }[]> {
+    return of([
+      { id: 'all', nameAr: 'الكل', nameEn: 'All' },
+      { id: 2019, nameAr: '2019', nameEn: '2019' },
+      { id: 2020, nameAr: '2020', nameEn: '2020' },
+      { id: 2021, nameAr: '2021', nameEn: '2021' },
+      { id: 2022, nameAr: '2022', nameEn: '2022' },
+      { id: 2023, nameAr: '2023', nameEn: '2023' },
+      { id: 2024, nameAr: '2024', nameEn: '2024' }
+    ]);
   }
 
   // months for the filter dropdown
-  getAvailableMonths(): Observable<{ id: number; nameAr: string; nameEn: string }[]> {
+  getAvailableMonths(): Observable<{ id: any; nameAr: string; nameEn: string }[]> {
     return of([
+      { id: 'all', nameAr: 'الكل', nameEn: 'All' },
       { id: 1, nameAr: 'يناير', nameEn: 'January' },
       { id: 2, nameAr: 'فبراير', nameEn: 'February' },
       { id: 3, nameAr: 'مارس', nameEn: 'March' },
@@ -67,32 +77,53 @@ export class WaterDashboardService {
   // areas for the filter dropdown
   getAvailableAreas(): Observable<{ id: string; nameAr: string; nameEn: string }[]> {
     const areas = [
-      'الرياض', 'مكة المكرمة', 'المدينة المنورة', 'المنطقة الشرقية',
-      'القصيم', 'عسير', 'تبوك', 'حائل', 'الحدود الشمالية',
-      'جازان', 'نجران', 'الباحة', 'الجوف'
+      { id: 'Riyadh', nameAr: 'الرياض', nameEn: 'Riyadh' },
+      { id: 'Makkah', nameAr: 'مكة المكرمة', nameEn: 'Makkah' },
+      { id: 'Al Madinah', nameAr: 'المدينة المنورة', nameEn: 'Al Madinah' },
+      { id: 'Eastern Province', nameAr: 'المنطقة الشرقية', nameEn: 'Eastern Province' },
+      { id: 'Al Qassim', nameAr: 'القصيم', nameEn: 'Al Qassim' },
+      { id: 'Asir', nameAr: 'عسير', nameEn: 'Asir' },
+      { id: 'Tabuk', nameAr: 'تبوك', nameEn: 'Tabuk' },
+      { id: 'Hail', nameAr: 'حائل', nameEn: 'Hail' },
+      { id: 'Northern Borders', nameAr: 'الحدود الشمالية', nameEn: 'Northern Borders' },
+      { id: 'Jazan', nameAr: 'جازان', nameEn: 'Jazan' },
+      { id: 'Najran', nameAr: 'نجران', nameEn: 'Najran' },
+      { id: 'Al Baha', nameAr: 'الباحة', nameEn: 'Al Baha' },
+      { id: 'Al Jouf', nameAr: 'الجوف', nameEn: 'Al Jouf' },
     ];
-    return of(areas.map(a => ({ id: a, nameAr: a, nameEn: a })));
+    return of([
+      { id: 'all', nameAr: 'الكل', nameEn: 'All' },
+      ...areas
+    ]);
   }
 
   // Chart 1: Two bars per region (Consumption per unit, Consumption per meter)
   getConsumptionData(years: number[], months: number[], categories: string[], areas: string[]): Observable<ConsumptionData> {
-    const allLabels = [
-      'الرياض', 'مكة المكرمة', 'المدينة المنورة', 'المنطقة الشرقية',
-      'القصيم', 'عسير', 'تبوك', 'حائل', 'الحدود الشمالية',
-      'جازان', 'نجران', 'الباحة', 'الجوف'
+    const dataList = [
+      { id: 'Riyadh', ar: 'الرياض', u: 20.6, m: 45.1 },
+      { id: 'Makkah', ar: 'مكة المكرمة', u: 18.2, m: 40.5 },
+      { id: 'Al Madinah', ar: 'المدينة المنورة', u: 16.2, m: 38.3 },
+      { id: 'Eastern Province', ar: 'المنطقة الشرقية', u: 19.7, m: 42.1 },
+      { id: 'Al Qassim', ar: 'القصيم', u: 18.3, m: 39.5 },
+      { id: 'Asir', ar: 'عسير', u: 14.5, m: 32.8 },
+      { id: 'Tabuk', ar: 'تبوك', u: 15.7, m: 36.4 },
+      { id: 'Hail', ar: 'حائل', u: 14.0, m: 33.2 },
+      { id: 'Northern Borders', ar: 'الحدود الشمالية', u: 13.5, m: 31.9 },
+      { id: 'Jazan', ar: 'جازان', u: 11.0, m: 28.5 },
+      { id: 'Najran', ar: 'نجران', u: 14.9, m: 35.1 },
+      { id: 'Al Baha', ar: 'الباحة', u: 12.2, m: 29.8 },
+      { id: 'Al Jouf', ar: 'الجوف', u: 23.1, m: 50.4 }
     ];
-    const unitValues = [20.6, 18.2, 16.2, 19.7, 18.3, 14.5, 15.7, 14.0, 13.5, 11.0, 14.9, 12.2, 23.1];
-    const meterValues = [45.1, 40.5, 38.3, 42.1, 39.5, 32.8, 36.4, 33.2, 31.9, 28.5, 35.1, 29.8, 50.4];
 
     const labels: string[] = [];
     const filteredUnitValues: number[] = [];
     const filteredMeterValues: number[] = [];
 
-    allLabels.forEach((label, idx) => {
-      if (!areas || areas.length === 0 || areas.includes(label)) {
-        labels.push(label);
-        filteredUnitValues.push(unitValues[idx]);
-        filteredMeterValues.push(meterValues[idx]);
+    dataList.forEach((item) => {
+      if (!areas || areas.length === 0 || areas.includes(item.id)) {
+        labels.push(item.ar);
+        filteredUnitValues.push(item.u);
+        filteredMeterValues.push(item.m);
       }
     });
 
@@ -107,20 +138,29 @@ export class WaterDashboardService {
 
   // Chart 2: One bar per region (Average bill amount per region)
   getBillValueData(years: number[], months: number[], categories: string[], areas: string[]): Observable<BillValueData> {
-    const allLabels = [
-      'الرياض', 'مكة المكرمة', 'المدينة المنورة', 'المنطقة الشرقية',
-      'القصيم', 'عسير', 'تبوك', 'حائل', 'الحدود الشمالية',
-      'جازان', 'نجران', 'الباحة', 'الجوف'
+    const dataList = [
+      { id: 'Riyadh', ar: 'الرياض', v: 185.3 },
+      { id: 'Makkah', ar: 'مكة المكرمة', v: 150.7 },
+      { id: 'Al Madinah', ar: 'المدينة المنورة', v: 145.3 },
+      { id: 'Eastern Province', ar: 'المنطقة الشرقية', v: 156.7 },
+      { id: 'Al Qassim', ar: 'القصيم', v: 136.5 },
+      { id: 'Asir', ar: 'عسير', v: 116.8 },
+      { id: 'Tabuk', ar: 'تبوك', v: 149.6 },
+      { id: 'Hail', ar: 'حائل', v: 122.0 },
+      { id: 'Northern Borders', ar: 'الحدود الشمالية', v: 118.6 },
+      { id: 'Jazan', ar: 'جازان', v: 105.6 },
+      { id: 'Najran', ar: 'نجران', v: 125.1 },
+      { id: 'Al Baha', ar: 'الباحة', v: 98.2 },
+      { id: 'Al Jouf', ar: 'الجوف', v: 230.4 }
     ];
-    const allValues = [185.3, 150.7, 145.3, 156.7, 136.5, 116.8, 149.6, 122.0, 118.6, 105.6, 125.1, 98.2, 230.4];
     
     const labels: string[] = [];
     const values: number[] = [];
     
-    allLabels.forEach((label, idx) => {
-      if (!areas || areas.length === 0 || areas.includes(label)) {
-        labels.push(label);
-        values.push(allValues[idx]);
+    dataList.forEach((item) => {
+      if (!areas || areas.length === 0 || areas.includes(item.id)) {
+        labels.push(item.ar);
+        values.push(item.v);
       }
     });
 
@@ -165,5 +205,25 @@ export class WaterDashboardService {
         { label: 'أكثر من 60 م³', values: v5, color: '#b5e6c5' },
       ]
     });
+  }
+
+  // --- NEW API REQUEST ---
+  getBillRangesFromApi(years: any[], months: any[], categories: any[], areas: any[]): Observable<any> {
+    let params = new HttpParams();
+
+    if (years && years.length > 0) {
+      years.filter(y => y !== 'all').forEach(y => { params = params.append('Years', y.toString()); });
+    }
+    if (months && months.length > 0) {
+      months.filter(m => m !== 'all').forEach(m => { params = params.append('Months', m.toString()); });
+    }
+    if (categories && categories.length > 0) {
+      categories.filter(c => c !== 'all').forEach(c => { params = params.append('ConsumerCategory', c); });
+    }
+    if (areas && areas.length > 0) {
+      areas.filter(a => a !== 'all').forEach(a => { params = params.append('Regions', a); });
+    }
+
+    return this.http.get<any>(`${environment.apiUrl}/api/WaterCalculator/GetBillRanges`, { params });
   }
 }
