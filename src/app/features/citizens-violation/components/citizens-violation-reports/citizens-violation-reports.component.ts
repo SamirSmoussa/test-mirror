@@ -182,7 +182,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       type: [''],
       leakAmount: [''],
 
-      description: [''],
+      description: ['', [Validators.required]],
       attachmentFile: [undefined, [Validators.required]],
 
       // address data for ui
