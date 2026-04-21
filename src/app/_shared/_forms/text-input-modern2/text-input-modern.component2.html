@@ -85,18 +85,28 @@
     </div> -->
 
   <div class="w-full flex gap-1 flex-wrap">
-    <!-- Error messages section -->
-    <div *ngIf="control.touched && control.invalid && !customErrorMsg " class="text-[#b52218] text-[12px] mt-1">
+    <!-- Required error always shows the generic required message -->
+    <div *ngIf="control.touched && control.invalid && (control.hasError('required') || control.hasError('onlyWhitespace'))" class="text-[#b52218] text-[12px] mt-1">
       <div class="error-message">
-        <!-- {{ getErrorMessage(error.key, error.value) }} -->
         {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
       </div>
     </div>
-    <!-- custom error -->
-    <div *ngIf="control.touched && control.invalid && customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
+    <!-- MinLength error with custom message -->
+    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && control.hasError('minLength') && customMinLengthErrorMsg" class="text-[#b52218] text-[12px] mt-1">
       <div class="error-message">
-        <!-- {{ getErrorMessage(error.key, error.value) }} -->
+        {{customMinLengthErrorMsg}}
+      </div>
+    </div>
+    <!-- Custom error for non-required, non-minLength validation failures -->
+    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !control.hasError('minLength') && customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
+      <div class="error-message">
         {{customErrorMsg}}
+      </div>
+    </div>
+    <!-- Generic error for non-required failures without custom message -->
+    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !control.hasError('minLength') && !customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
+      <div class="error-message">
+        {{en == 'en' ? 'Invalid input' : 'إدخال غير صالح' }}
       </div>
     </div>
   </div>

@@ -322,12 +322,16 @@
                 isInquiry
                   ? ''
                   : en == 'en'
-                  ? 'Please provide a brief description if exists'
-                  : 'يرجى تقديم وصف موجز للبلاغ إن وجد'
-              " [rows]="7" [isRequired]="true" [minLength]="0" [maxLength]="500" [customErrorMsg]="
+                  ? 'Please provide a brief description'
+                  : 'يرجى تقديم وصف موجز للبلاغ'
+              " [rows]="7" [isRequired]="true" [minLength]="20" [maxLength]="5000" [customMinLengthErrorMsg]="
                 en == 'en'
-                  ? 'Description must not exceed 500 characters.'
-                  : 'يجب ألا يتجاوز الوصف 500 حرف'
+                  ? 'Description must be at least 20 characters.'
+                  : 'يجب أن يكون الوصف 20 حرفًا على الأقل'
+              " [customErrorMsg]="
+                en == 'en'
+                  ? 'Description must not exceed 5000 characters.'
+                  : 'يجب ألا يتجاوز الوصف 5000 حرف'
               ">
             </app-text-input-modern-2>
             }
