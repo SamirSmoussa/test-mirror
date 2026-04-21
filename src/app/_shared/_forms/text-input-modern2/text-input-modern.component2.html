@@ -91,20 +91,20 @@
         {{en == 'en' ? 'This field is required' : 'هذا الحقل مطلوب' }}
       </div>
     </div>
-    <!-- MinLength error with custom message -->
+    <!-- MinLength error with custom minLength message -->
     <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && control.hasError('minLength') && customMinLengthErrorMsg" class="text-[#b52218] text-[12px] mt-1">
       <div class="error-message">
         {{customMinLengthErrorMsg}}
       </div>
     </div>
-    <!-- Custom error for non-required, non-minLength validation failures -->
-    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !control.hasError('minLength') && customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
+    <!-- Custom error for non-required failures (excluding minLength when it has its own message) -->
+    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !(control.hasError('minLength') && customMinLengthErrorMsg) && customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
       <div class="error-message">
         {{customErrorMsg}}
       </div>
     </div>
-    <!-- Generic error for non-required failures without custom message -->
-    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !control.hasError('minLength') && !customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
+    <!-- Generic error for non-required failures without any custom message -->
+    <div *ngIf="control.touched && control.invalid && !control.hasError('required') && !control.hasError('onlyWhitespace') && !(control.hasError('minLength') && customMinLengthErrorMsg) && !customErrorMsg" class="text-[#b52218] text-[12px] mt-1">
       <div class="error-message">
         {{en == 'en' ? 'Invalid input' : 'إدخال غير صالح' }}
       </div>
