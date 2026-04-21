@@ -1,14 +1,10 @@
 <div class="w-full" id="swiper-service" [ngClass]="color">
   <div class="w-full" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-in-out">
-
     <div class="dga-container py-5 lg:py-10 relative">
-
-
       <div class="mb-6">
         <div class="flex justify-between items-center mb-8">
-
           <h2
-            class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)]  "
+            class="dga-text-30 text-[var(--dga-black-text-color)] relative"
             data-aos="fade-up" data-aos-duration="800" data-aos-delay="0" data-aos-easing="ease-in-out">
 
             {{ en == "en" ? "Key Services" : "أبرز الخدمات" }}
@@ -20,19 +16,12 @@
               [title]="en == 'en' ? 'Show All' : 'عرض الكل'" data-aos="fade-up" data-aos-duration="600"
               data-aos-delay="100" data-aos-easing="ease-in-out"></app-dga-button>
           </a>
-
-
         </div>
 
-
-        <!-- <p class=" w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)] " data-aos="fade-up"
+        <p class=" w-full md:w-[70%] dga-text-title-desc text-[var(--dga-black-text-color)] " data-aos="fade-up"
           data-aos-duration="800" data-aos-delay="200" data-aos-easing="ease-in-out">
-          {{ en == "en" ? "You can view more Digital Services of the Saudi Water Authority​
-          " : "يمكنك الاطلاع على المزيد
-          من
-          الخدمات الرقمية الخاصة بالهيئة السعودية للمياه" }} </p> -->
-
-
+          {{en == "en" ? "The Authority provides a suite of digital services that enable individuals and the business sector to access inquiry, reporting, licensing, and regulatory services related to the water sector, thereby facilitating procedures and enhancing the beneficiary experience." : "توفر الهيئة مجموعة من الخدمات الرقمية التي تمكّن الأفراد و قطاع الأعمال من الوصول إلى خدمات الاستعلام و البلاغات و التراخيص و الخدمات التنظيمية المرتبطة بقطاع المياه ، بما يسهم في تسهيل الإجراءات و تعزيز تجربة المستفيد."}}
+        </p>
       </div>
 
       <!-- Tabs -->
@@ -52,8 +41,6 @@
       </div>
 
       <div *ngIf="filterdService" class="self-stretch" style="position: relative mt-8">
-
-
         <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           <ng-container *ngFor="let item of filterdService; let i = index">
               <app-dga-card-service [data]="item" [tags]="false" [icon]="true"
@@ -79,13 +66,8 @@
             </div>
           </swiper-slide>
         </swiper-container> -->
-
-
+        
       </div>
-
     </div>
-
   </div>
-
-
 </div>
