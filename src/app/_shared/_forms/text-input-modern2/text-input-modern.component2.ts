@@ -64,6 +64,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   @Input() maxValue: number | null = null;
   @Input() minValue: number | null = null;
   @Input() customErrorMsg: string | null = null;
+  @Input() customMinLengthErrorMsg: string | null = null;
 
   en = $localize`:@@en:en`;
   today = new Date().toISOString().split('T')[0];
