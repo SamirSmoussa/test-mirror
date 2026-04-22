@@ -18,4 +18,6 @@ export interface ICardWithImageOnly {
 export interface ICardWithTextContentOnly {
   title: ILocalizedItem;
   content: ILocalizedItem;
+  icon: string;
+  iconBgColor: string;
 }
