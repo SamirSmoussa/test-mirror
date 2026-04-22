@@ -254,7 +254,9 @@ export class TextInputModernTempComponent implements ControlValueAccessor, OnIni
       if (!errorValue.hasSymbol) errors.push('one symbol');
       if (!errorValue.isLongEnough) errors.push('at least 8 characters');
 
-      return `Password must contain ${errors.join(', ')}`;
+      return this.en === 'en'
+        ? 'Password does not meet complexity requirements'
+        : 'كلمة المرور لا تستوفي متطلبات الأمان';
     } else {
       const errors: string[] = [];
       if (!errorValue.hasNumber) errors.push('رقم واحد');

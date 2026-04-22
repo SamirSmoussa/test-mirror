@@ -133,6 +133,7 @@ export class TextInputModernComponent2 implements ControlValueAccessor {
   }
 
   onInput(event: Event): void {
+    if (this.type === 'password') return;
     const input = event.target as HTMLInputElement;
     let value = convertToEnglishNumbers(input.value);
 

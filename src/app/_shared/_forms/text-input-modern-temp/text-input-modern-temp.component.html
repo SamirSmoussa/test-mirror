@@ -20,7 +20,7 @@
 
       <!-- Textarea Input -->
       <textarea *ngSwitchCase="'textarea'" [formControl]="control" [id]="uniqueId" [placeholder]="placeholder"
-        (input)="onInput($event)" [ngClass]="{
+        (input)="type !== 'password' ? onInput($event) : null" [ngClass]="{
   'border-1 border-[#b52218] focus:border-gray-300': control.touched && control.invalid
 }" class="w-full text-base font-normal placeholder-gray-400 bg-white text-gray-800 disabled:bg-gray-50 border border-gray-300 rounded transition-colors duration-200 hover:border-[#161616] focus:ring-0 focus:border-neutral-300"
         [rows]="textAreaRows"></textarea>
