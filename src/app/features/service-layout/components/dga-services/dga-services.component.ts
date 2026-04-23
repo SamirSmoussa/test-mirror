@@ -237,25 +237,25 @@ export class DgaServicesComponent implements OnInit {
           beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/calc.svg',
           slug: 'request-saudi-water-quality-index',
+        },
+        {
+          id: '255',
+          serviceTitle: 'Document Status Inquiry',
+          serviceTitleAr: 'الاستعلام عن المعاملات',
+          serviceDescription:
+            'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
+          serviceDescriptionAr:
+            'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
+          beneficiariesAr: ['الأفراد', 'القطاع الخاص، والقطاع​ العام'],
+          beneficiaries: ['Individual', 'Public sector and private sector'],
+          icon: '../../assets/images/dga-icons/droplet.svg',
+          slug: 'request-transaction-inquiry',
         }
         // hide coop
       );
       if (environment.staging) {
         // Active only in staging
         this.filterdService.push(
-          {
-            id: '255',
-            serviceTitle: 'Document Status Inquiry',
-            serviceTitleAr: 'الاستعلام عن المعاملات',
-            serviceDescription:
-              'The Document Status Inquiry Service ensures transparent, efficient tracking of transaction statuses, enhancing operational effectiveness.',
-            serviceDescriptionAr:
-              'تتيح خدمة الاستعلام عن المعاملات بقطاع المياه الأفراد والمؤسسات من متابعة حالة معاملاتهم بوضوح وسهولة، مما يعزز سرعة الاستجابة والكفاءة.',
-            beneficiariesAr: ['الأفراد', 'القطاع الخاص، والقطاع​ العام'],
-            beneficiaries: ['Individual', 'Public sector and private sector'],
-            icon: '../../assets/images/dga-icons/droplet.svg',
-            slug: 'request-transaction-inquiry',
-          },
           {
             id: '300',
             serviceTitle: 'AI-Powered Water Incident Reporting (Nahla)',
