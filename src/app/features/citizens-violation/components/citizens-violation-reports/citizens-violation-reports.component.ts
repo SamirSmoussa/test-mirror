@@ -182,7 +182,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       type: [''],
       leakAmount: [''],
 
-      description: [''],
+      description: ['', [Validators.required]],
       attachmentFile: [undefined, [Validators.required]],
 
       // address data for ui
@@ -280,7 +280,7 @@ export class CitizensViolationReportsComponent implements OnInit {
       this.isInquiry = true;
       this.isLoading = true;
       this.nafathFlag = false;
-      this.mainFormFlag = true;
+      this.mainFormFlag = false;
       this.pageName = {
         ar: 'خدمة الاستعلام عن بلاغ',
         en: 'Report inquiry service',
@@ -320,6 +320,68 @@ export class CitizensViolationReportsComponent implements OnInit {
     });
   }
 
+  startInquiryNafath(nationalId: string) {
+    this.showLogo = true;
+
+    this.nafathService
+      .startNafathAuthentication(nationalId)
+      .pipe(
+        take(1),
+        finalize(() => {
+          this.showLogo = false;
+        })
+      )
+      .subscribe({
+        next: (status) => {
+          switch (status) {
+            case 'COMPLETED':
+              this.nafathFlag = false;
+              this.mainFormFlag = true;
+              sessionStorage.setItem('logged', 'true');
+
+              if (this.report) {
+                if (this.report.version == 0) {
+                  this.types = this.citizensViolationReportsService.types;
+                }
+                this.loadMapData();
+                this.form.patchValue(this.report);
+              }
+
+              if (!this.ratingShown) {
+                this.ratingShown = true;
+                setTimeout(() => {
+                  this.sweetAlertService.successWithRating(
+                    this.en == 'en' ? 'Rate the Service' : 'قيّم الخدمة',
+                    this.en == 'en'
+                      ? 'We appreciate your feedback on this service.'
+                      : 'نقدّر تقييمك لهذه الخدمة.'
+                  );
+                }, 60000);
+              }
+              break;
+            case 'CANCELLED':
+            case 'EXPIRED':
+            case 'NOTFOUND':
+            case 'ERROR':
+            default:
+              this.report = null;
+              this.nafathService.showAuthenticationError(status);
+              break;
+          }
+        },
+        error: () => {
+          this.report = null;
+          this.sweetAlertService.error(
+            this.en === 'en' ? 'Error' : 'خطأ',
+            this.en === 'en'
+              ? 'Nafath verification failed. Please try again.'
+              : 'فشل التحقق من نفاذ. يرجى المحاولة مرة أخرى.',
+            this.en === 'en' ? 'OK' : 'موافق'
+          );
+        },
+      });
+  }
+
   startAuth() {
     const formValue = this.nafathForm.value;
     const contactNationalId = formValue.nationalId;
@@ -333,7 +395,6 @@ export class CitizensViolationReportsComponent implements OnInit {
           case 'COMPLETED':
             console.log('Nafath verification completed');
             this.showLogo = false;
-            // this.onAuthenticationSuccess();
             this.nafathFlag = false;
             this.mainFormFlag = true;
             sessionStorage.setItem('logged', 'true');
@@ -447,7 +508,6 @@ export class CitizensViolationReportsComponent implements OnInit {
   inquiryReport() {
     if (this.inquiryForm.invalid) return;
     this.isSending = true;
-    console.log('inquiryForm', this.inquiryForm.value);
 
     let query = {
       ...this.inquiryForm.value,
@@ -457,28 +517,12 @@ export class CitizensViolationReportsComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isSending = false;
-
-          if (!this.ratingShown) {
-            this.ratingShown = true;
-            setTimeout(() => {
-              this.sweetAlertService.successWithRating(
-                this.en == 'en' ? 'Rate the Service' : 'قيّم الخدمة',
-                this.en == 'en'
-                  ? 'We appreciate your feedback on this service.'
-                  : 'نقدّر تقييمك لهذه الخدمة.'
-              );
-            }, 30000);
-          }
         })
       )
       .subscribe({
         next: (res) => {
           this.report = res;
-          if (this.report.version == 0) {
-            this.types = this.citizensViolationReportsService.types;
-          }
-          this.loadMapData();
-          this.form.patchValue(this.report);
+          this.startInquiryNafath(this.inquiryForm.get('beneficiaryId')?.value);
         },
         error: (err) => {
           this.report = null;

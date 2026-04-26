@@ -25,6 +25,7 @@ import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loade
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
 import { DgaToggleButtonGroupComponent } from "../../../../_shared/dga-components/dga-toggle-button-group/dga-toggle-button-group.component";
 import { UrlService } from "../../../../core/services/url.service";
+import { TarasulDocumentResponse } from "../../../../_shared/_models/tarasul-document-response.interface";
 
 @Component({
   selector: 'app-dga-transaction-inquery-form',
@@ -109,7 +110,7 @@ export class DgaTransactionInqueryFormComponent {
         this.en === 'en' ? 'Treatment received by the Authority' : 'معاملة واردة للهيئة',
     },
   ];
-  result: any = null
+  result: TarasulDocumentResponse | null = null
   noResult: any = null
 
   select = [
@@ -390,7 +391,7 @@ export class DgaTransactionInqueryFormComponent {
       docNo: "", //534656
       docYear: "", //1444
       docOrgnSrc: "null", //Optional
-      bSysDocNo: true, // False to pass InDocNo
+      bSysDocNo: false, // False to pass InDocNo
       bExtDocNo:true,
       fcntctId: "777001367",//From External Department List
       lang: this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
@@ -420,7 +421,7 @@ export class DgaTransactionInqueryFormComponent {
         docNo:docNo, //534656
         docYear:date, //1444
         docOrgnSrc:"null", //Optional
-        bSysDocNo:true, // False to pass InDocNo
+        bSysDocNo:false, // False to pass InDocNo
         fcntctId:dep, //From External Department List
         lang:this.en === 'en' ? 1 : 0, //0 for arabic and 1 for english
         userId:"name",
@@ -433,7 +434,7 @@ export class DgaTransactionInqueryFormComponent {
     this.showLogo = true
     this.tarasulDocumentStatus.tarasulGetDocumentStatus(this.requestType === 'created' ? DocumentRequestBody : DocumentIncomingRequestBody).subscribe({
       next: (response) => {
-        if (response.ErrorCode == null) {
+        if (response.errorCode == null) {
 
           this.result = response;
           if (!this.ratingShown) {
@@ -452,11 +453,11 @@ export class DgaTransactionInqueryFormComponent {
         }
         else {
 
-          if (response.ErrorCode == '1') {
+          if (response.errorCode == '1') {
             this.noResult = this.en === 'en' ? 'Invalid Authorization' : 'المصادقة غير صحيحة'
-          } else if (response.ErrorCode == '2') {
+          } else if (response.errorCode == '2') {
             this.noResult = this.en === 'en' ? 'Invalid Input Parameters' : 'خطاء في الادخال'
-          } else if (response.ErrorCode == '3') {
+          } else if (response.errorCode == '3') {
             this.noResult = this.en === 'en' ? 'Document Not Found' : 'المعاملة غير موجودة'
           }
           else {

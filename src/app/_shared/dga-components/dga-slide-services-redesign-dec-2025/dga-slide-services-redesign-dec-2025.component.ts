@@ -44,7 +44,7 @@ register();
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DgaSlideServicesRedesignDec2025Component {
-  @Input() color = 'bg-[var(--dga-green-light-bg-color)]';
+  @Input() color = 'bg-[#F3F4F6]';
   @Input() size = 'max-w-[1500px]';
   isBrowser: boolean;
 
