@@ -734,22 +734,22 @@ export const routes: Routes = [
   },
 
   // Investment
-  {
-    path: 'investment-chances',
+  // {
+  //   path: 'investment-chances',
 
-    loadComponent: () =>
-      import('./features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component').then(
-        (m) => m.DgaInvestmentChancesComponent,
-      ),
-  },
-  {
-    path: 'localization-field',
+  //   loadComponent: () =>
+  //     import('./features/investment-and-localization/components/dga-investment-chances/dga-investment-chances.component').then(
+  //       (m) => m.DgaInvestmentChancesComponent,
+  //     ),
+  // },
+  // {
+  //   path: 'localization-field',
 
-    loadComponent: () =>
-      import('./features/investment-and-localization/components/dga-localization-field/dga-localization-field.component').then(
-        (m) => m.DgaLocalizationFieldComponent,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/investment-and-localization/components/dga-localization-field/dga-localization-field.component').then(
+  //       (m) => m.DgaLocalizationFieldComponent,
+  //     ),
+  // },
   {
     path: 'localization-item/:id',
 
@@ -806,14 +806,14 @@ export const routes: Routes = [
         (m) => m.DgaCoopTrainingComponent,
       ),
   },
-  {
-    path: 'services/request-service/request-coop-training-program/coop-training',
+  // {
+  //   path: 'services/request-service/request-coop-training-program/coop-training',
 
-    loadComponent: () =>
-      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
-        (m) => m.DgaCoopTrainingFormComponent,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+  //       (m) => m.DgaCoopTrainingFormComponent,
+  //     ),
+  // },
   {
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
@@ -827,14 +827,14 @@ export const routes: Routes = [
         (m) => m.DgaCoopTrainingComponent,
       ),
   },
-  {
-    path: 'services/request-service/request-coop-training-program/coop-training',
+  // {
+  //   path: 'services/request-service/request-coop-training-program/coop-training',
 
-    loadComponent: () =>
-      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
-        (m) => m.DgaCoopTrainingFormComponent,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+  //       (m) => m.DgaCoopTrainingFormComponent,
+  //     ),
+  // },
 
   // License Service
   {
