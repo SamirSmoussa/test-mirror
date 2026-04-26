@@ -1,0 +1,132 @@
+<app-dga-page-container [language]="language" [previousRoutes]="previousRoutes" [pageName]="pageName"
+  [isBodyOverlapped]="true">
+
+  <!-- ==================== DASHBOARD SECTION ==================== -->
+  <div class="dashboard-container" *ngIf="isBrowser">
+
+    <!-- ---- Filter Bar ---- -->
+    <div class="filter-bar">
+      <!-- Year Filter -->
+      <div class="filter-group custom-select-wrapper">
+        <label>{{ language === 'ar' ? 'العام' : 'Year' }}</label>
+        <div class="dropdown-trigger" (click)="toggleDropdown('year'); $event.stopPropagation()">
+          <div class="selected-text">
+            {{ getSelectionText(selectedYears, availableYears) }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'year'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let y of availableYears">
+            <input type="checkbox" [checked]="isChecked(selectedYears, y.id)"
+              (change)="toggleSelection(selectedYears, y.id)">
+            <span>{{ language === 'ar' ? y.nameAr : y.nameEn }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Month Filter -->
+      <div class="filter-group custom-select-wrapper">
+        <label>{{ language === 'ar' ? 'الشهر' : 'Month' }}</label>
+        <div class="dropdown-trigger" (click)="toggleDropdown('month'); $event.stopPropagation()">
+          <div class="selected-text">
+            {{ getSelectionText(selectedMonths, months) }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'month'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let m of months">
+            <input type="checkbox" [checked]="isChecked(selectedMonths, m.id)"
+              (change)="toggleSelection(selectedMonths, m.id)">
+            <span>{{ language === 'ar' ? m.nameAr : m.nameEn }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-group custom-select-wrapper">
+        <label>{{ language === 'ar' ? 'فئة المستهلك' : 'Consumer Category' }}</label>
+        <div class="dropdown-trigger" (click)="toggleDropdown('cat'); $event.stopPropagation()">
+          <div class="selected-text">
+            {{ getSelectionText(selectedCategories, categories) }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'cat'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let c of categories">
+            <input type="checkbox" [checked]="isChecked(selectedCategories, c.id)"
+              (change)="toggleSelection(selectedCategories, c.id)">
+            <span>{{ language === 'ar' ? c.nameAr : c.nameEn }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Area Filter -->
+      <div class="filter-group custom-select-wrapper">
+        <label>{{ language === 'ar' ? 'المنطقة' : 'Area' }}</label>
+        <div class="dropdown-trigger" (click)="toggleDropdown('area'); $event.stopPropagation()">
+          <div class="selected-text">
+            {{ getSelectionText(selectedAreas, areas) }}
+          </div>
+          <span class="dropdown-arrow">▼</span>
+        </div>
+        <div class="dropdown-menu" *ngIf="activeDropdown === 'area'" (click)="$event.stopPropagation()">
+          <label class="checkbox-item" *ngFor="let a of areas">
+            <input type="checkbox" [checked]="isChecked(selectedAreas, a.id)"
+              (change)="toggleSelection(selectedAreas, a.id)">
+            <span>{{ language === 'ar' ? a.nameAr : a.nameEn }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-buttons">
+        <button class="reset-btn" (click)="resetFilters()">
+          {{ language === 'ar' ? 'إعادة تعيين التصفية' : 'Reset Filters' }}
+        </button>
+        <button class="export-btn" (click)="exportToExcel()">
+          {{ language === 'ar' ? 'تصدير كجدول إكسيل' : 'Export to Excel' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Chart 1: Average Consumption Volume (m³) -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar' ? 'متوسط حجم الاستهلاك بالمتر المكعب' : 'Average Consumption Volume (m³)' }}
+      </h3>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="consumptionChartData" [options]="consumptionChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Average Bill Value (SAR) -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar'
+        ? 'متوسط قيمة الفاتورة بالريال السعودي .ر (بدون ضريبة القيمة المضافة)'
+        : 'Average Bill Value in SAR (Excluding VAT)' }}
+      </h3>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="billValueChartData" [options]="billValueChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Chart 3: Tariff Bands by Admin Region -->
+    <div class="chart-section">
+      <h3 class="chart-title">
+        {{ language === 'ar'
+        ? 'شرائح سعر المتر لكل متر مكعب بالريال السعودي على مستوى المنطقة الإدارية'
+        : 'Water Tariff Price Bands per m³ (SAR) by Administrative Region' }}
+      </h3>
+      <div class="chart-wrapper chart-wrapper--tall">
+        <canvas baseChart [data]="tariffChartData" [options]="tariffChartOptions" [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+  <!-- ==================== END DASHBOARD ==================== -->
+
+</app-dga-page-container>
