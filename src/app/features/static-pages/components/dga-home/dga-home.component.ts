@@ -39,6 +39,7 @@ register();
   // templateUrl: './dga-home-water-banner.component.html',
   // templateUrl: './dga-home-innovation.component.html',
   templateUrl: './dga-home-redesign-dec-2025.component.html',
+  // templateUrl: './dga-home-redesign-april-2026.component.html',
   // templateUrl: './dga-home-foundation-day.component.html',
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
@@ -98,8 +99,8 @@ export class DgaHomeComponent implements OnInit {
     ar: 'عـن الهيئة',
   };
   aboutAuthorityArticle: ILocalizedItem = {
-    en: 'The Saudi Water Authority regulate activities and services related to water operations, oversees them, and develops methodologies that contribute to achieving the objectives of the National Water Strategy in line with the aspirations of Saudi Vision 2030.',
-    ar: 'تنظم الهيئة السعودية للميـــاه الأعمال والخدمات المتعلقة بأنشطة المياه، والرقابة عليها، وتطوير أساليبها، بما يسهم في تحقيق أهداف الإستراتيجية الوطنية للمياه وفقًا لتطلعات رؤية السعودية 2030م.',
+    en: 'The Saudi Water Authority regulates the activities and services related to water in the Kingdom, oversees sector development, and monitors its performance, thereby contributing to the achievement of the objectives of the National Water Strategy and enhancing water sustainability in line with the goals of Saudi Vision 2030.',
+    ar: 'تنظم الهيئة لسعودية للمياه الأعمال و الخدمات المرتبطة بأنشطة المياه في المملكة و تشرف على تطوير القطاع و الرقابة على أدائه بما يسهم في تحقيق أهداف الاستراتيجية الوطنية للمياه و تعزيز الاستدامة المائية وفق مستهدفات رؤية السعودية ٢٠٣٠ .',
   };
   aboutAuthorityArticleRedesignDec2025: ILocalizedItem = {
     en: 'The Saudi Water Authority (SWA) oversees and regulates all water-sector activities, ensuring strong governance, high service standards, and continuous improvement in water management practices.Through its mandate, SWA plays a central role in advancing the National Water Strategy and supporting the broader objectives of Saudi Vision 2030.',
@@ -118,6 +119,10 @@ export class DgaHomeComponent implements OnInit {
   authorityRolesArticleRedesignDec2025: ILocalizedItem = {
     en: "The Authority's mandate is centered on clearly defined strategic pillars that enhance the efficiency and sustainability of the water sector.",
     ar: 'ترتكز مهام الهيئة على محاور استراتيجية واضحة تسهم في تعزيز كفاءة القطاع واستدامته:',
+  };
+  authorityRolesArticleRedesignApril2026: ILocalizedItem = {
+    en: "The Authority’s work is based on a set of strategic pillars that contribute to developing the water sector and enhancing its efficiency and sustainability, including:",
+    ar: 'ترتكز أعمال الهيئة على مجموعة من المحاور الاستراتيجية التي تسهم في تطوير قطاع المياه و تعزيز كفاءته و استدامته و تشمل :',
   };
   authorityRolesArticle: ILocalizedItem = {
     en: 'The Saudi Water Authority has a mandate to promote water conservation and ensure that water is available to all. The SWA roles are:',
@@ -268,26 +273,40 @@ export class DgaHomeComponent implements OnInit {
 
   swaByNumbersCardsData: ICardWithTextContentOnly[] = [
     {
-      title: { en: '+72K', ar: '+72 ألف' },
+      icon: '../../assets/images/dga-icons/swa_numbers/search.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '+59.000', ar: '+59.000' },
       content: { en: 'Regulatory Inspection Visits', ar: ' زيارة رقابية' },
     },
     {
-      title: { en: '+19K', ar: '+19 ألف' },
+      icon: '../../assets/images/dga-icons/swa_numbers/calls.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '+67.000', ar: '+67.000' },
       content: {
-        en: 'Resolved Escalated Complaints',
-        ar: ' شكوى مصعدة  تم معالجتها',
+        en: 'Received Calls',
+        ar: 'مكالمة مستلمة',
       },
     },
     {
-      title: { en: '+339', ar: '+339' },
+      icon: '../../assets/images/dga-icons/swa_numbers/reports.svg',
+      iconBgColor: '#F3FCF6',
+      title: { en: '+330', ar: '+330' },
       content: {
         en: 'Published Research Papers and Reports',
-        ar: 'أوراق وتقارير علمية منشورة',
+        ar: 'تقرير ومنشور علمي',
       },
     },
     {
-      title: { en: '74', ar: '74' },
-      content: { en: 'Registered Patents', ar: 'براءة اختراع نوعية مسجلة' },
+      icon: '../../assets/images/dga-icons/swa_numbers/award.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '76', ar: '76' },
+      content: { en: 'Registered Patents', ar: 'براءة اختراع مسجلة' },
+    },
+    {
+      icon: '../../assets/images/dga-icons/swa_numbers/group.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '+12.285', ar: '+12.285' },
+      content: { en: 'Beneficiaries of Capacity Building Programs', ar: 'مستفيداً من برامج بناء القدرات'},
     },
   ];
 
@@ -299,14 +318,20 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [
     {
-      title: { en: '+16 million m³/day', ar: '+16 مليون م³ ' },
-      content: { en: 'Daily Production Capacity', ar: 'قدرات الإنتاج اليومي' },
+      icon: '../../assets/images/dga-icons/swa_numbers/water-drop.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '+16 million m³/day', ar: '+16.14 مليون م³ يومياً' },
+      content: { en: 'Total Production Capacity of Water in the Kingdom', ar: 'القدرة الإنتاجية الإجمالية للمياه في المملكة' },
     },
     {
+      icon: '../../assets/images/dga-icons/swa_numbers/cpu.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+18K km', ar: '+18 ألف كم' },
-      content: { en: 'Transmission Pipelines Length', ar: 'أطوال خطوط النقل' },
+      content: { en: 'Total Length of Transmission Networks', ar: 'إجمالي أطوال شبكات النقل' },
     },
     {
+      icon: '../../assets/images/dga-icons/swa_numbers/camera-lens.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+135K km', ar: '+135 ألف كم' },
       content: {
         en: 'Distribution Networks Length',
@@ -314,8 +339,22 @@ export class DgaHomeComponent implements OnInit {
       },
     },
     {
-      title: { en: '66.1%', ar: '66.1%' },
+      icon: '../../assets/images/dga-icons/swa_numbers/pie-chart.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '65.5%', ar: '65.5%' },
       content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' },
+    },
+    {
+      icon: '../../assets/images/dga-icons/swa_numbers/refresh.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '+33%', ar: '+33%' },
+      content: { en: 'Ratio of Treated Water Reuse', ar: 'نسبة إعادة إستخدام المياه المعالجة' },
+    },
+    {
+      icon: '../../assets/images/dga-icons/swa_numbers/user.svg',
+      iconBgColor: 'var(--dga-green-light-bg-color)',
+      title: { en: '287 liters/day', ar: '287 لتر يوميا' },
+      content: { en: 'Average per capita water consumption in the Kingdom (according to 2024 data)', ar: 'متوسط استهلاك الفرد من المياه في المملكة ( وفق بيانات 2024م )' },
     },
   ];
 
