@@ -1,14 +1,19 @@
 <div
-  class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl bg-white transition-all ease-linear duration-300">
+  class="w-full h-full p-3 flex flex-col gap-2 rounded-2xl bg-white transition-all ease-linear duration-300">
+
+  <!-- icon -->
+  <div class="flex justify-center bg-[#F3FCF6] rounded-full w-fit mx-auto p-4 mb-2">
+    <img [src]="data.icon" alt="">
+  </div>
 
   <!-- title -->
-  <div class="text-[var(--dga-green-text-color)]  text-center" [ngClass]="en === 'ar' ? '' : ''">
+  <div class="text-black text-center font-bold" [ngClass]="en === 'ar' ? '' : ''">
     <h1 class="text-custom-lg font-bold">{{en === 'en' ? data.title.en : data.title.ar}}</h1>
   </div>
 
   <!-- content -->
   <div>
-    <p class="text-sm text-center" [ngClass]="en === 'ar' ? '' : ''">
+    <p class="text-custom-md text-center" [ngClass]="en === 'ar' ? '' : ''">
       {{en === 'en' ? data.content.en : data.content.ar}}
     </p>
 
