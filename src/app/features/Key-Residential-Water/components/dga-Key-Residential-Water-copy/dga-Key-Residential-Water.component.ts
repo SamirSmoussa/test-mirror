@@ -10,7 +10,7 @@ import { ILocalizedItem } from "../../../../_shared/_models/ILocalizedItem.inter
 import { MetaTagsService } from "../../../../_shared/_services/meta-tags.service";
 import { IPreviousRoutes } from "../../../../_shared/components/page-container/IPreviousRoutes.interface";
 import { DgaPageContainerComponent } from "../../../../_shared/dga-components/dga-page-container/dga-page-container.component";
-import { WaterDashboardService, ConsumptionData, BillValueData, TariffBandsData } from "./water-dashboard.service";
+import { WaterDashboardService } from "./water-dashboard.service";
 
 @Component({
   selector: 'app-dga-Key-Residential-Water',
@@ -24,6 +24,22 @@ import { WaterDashboardService, ConsumptionData, BillValueData, TariffBandsData 
 export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   language: string = $localize`:@@en:en`;
   isBrowser: boolean;
+
+  readonly regionNamesAr: { [key: string]: string } = {
+    'Riyadh': 'الرياض',
+    'Makkah': 'مكة المكرمة',
+    'Al Madinah': 'المدينة المنورة',
+    'Eastern Province': 'المنطقة الشرقية',
+    'Al Qassim': 'القصيم',
+    'Asir': 'عسير',
+    'Tabuk': 'تبوك',
+    'Hail': 'حائل',
+    'Northern Borders': 'الحدود الشمالية',
+    'Jazan': 'جازان',
+    'Najran': 'نجران',
+    'Al Baha': 'الباحة',
+    'Al Jouf': 'الجوف',
+  };
 
   previousRoutes: IPreviousRoutes[] = [
     { title: { en: 'Main Page', ar: ' الرئيسية' }, link: { path: '/home' } },
@@ -161,7 +177,14 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     // Load filter options then fetch chart data
     this.dashboardService.getAvailableYears().subscribe(years => {
       this.availableYears = years;
-      if (years.length) this.selectedYears = ['all'];
+      const currentYear = new Date().getFullYear();
+      if (years.some(y => y.id === currentYear)) {
+        this.selectedYears = [currentYear];
+      } else if (years.length) {
+        this.selectedYears = [years[years.length - 1].id];
+      } else {
+        this.selectedYears = ['all'];
+      }
     });
 
     this.dashboardService.getAvailableMonths().subscribe(months => {
@@ -207,7 +230,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       if (allIndex > -1) {
         list.splice(allIndex, 1);
       }
-      
+
       const idx = list.indexOf(value);
       if (idx > -1) {
         list.splice(idx, 1);
@@ -241,7 +264,15 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
   /** Reset all filters to defaults */
   resetFilters(): void {
-    this.selectedYears = ['all'];
+    const currentYear = new Date().getFullYear();
+    if (this.availableYears.some(y => y.id === currentYear)) {
+      this.selectedYears = [currentYear];
+    } else if (this.availableYears.length) {
+      this.selectedYears = [this.availableYears[this.availableYears.length - 1].id];
+    } else {
+      this.selectedYears = ['all'];
+    }
+
     this.selectedMonths = ['all'];
     this.selectedCategories = ['all'];
     this.selectedAreas = ['all'];
@@ -249,17 +280,8 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   }
 
   // ─── Data Loading ───
-
   private loadAllCharts(): void {
-    // --- 1. NEW API IMPLEMENTATION (ACTIVE) ---
     this.loadChartsFromApi();
-
-    // --- 2. OLD LOCAL IMPLEMENTATION (COMMENTED OUT) ---
-    /*
-    this.loadConsumptionChartLocal();
-    this.loadBillValueChartLocal();
-    this.loadTariffChartLocal();
-    */
   }
 
   private loadChartsFromApi(): void {
@@ -268,149 +290,196 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       .subscribe((apiData: any) => {
         this.mapTariffChartFromApi(apiData);
       }, error => {
-        console.error("Error fetching data from API:", error);
+        console.error("Error fetching Tariff data from API:", error);
       });
 
-    // Populate chart 1 & 2 with local defaults so they do not remain blank
-    this.loadConsumptionChartLocal();
-    this.loadBillValueChartLocal();
+    this.dashboardService
+      .getAverageConsumptionsFromApi(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
+      .subscribe((apiData: any) => {
+        this.mapConsumptionChartFromApi(apiData);
+      }, error => {
+        console.error("Error fetching Consumption data from API:", error);
+      });
+
+    this.dashboardService
+      .getAverageBillsFromApi(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
+      .subscribe((apiData: any) => {
+        this.mapBillValueChartFromApi(apiData);
+      }, error => {
+        console.error("Error fetching Average Bills data from API:", error);
+      });
   }
 
   private mapTariffChartFromApi(apiData: any): void {
     if (!apiData || !apiData.items) return;
 
     // Group items by region across all classifications
-    const regionMap = new Map<string, any>();
-    const regionNamesAr: any = {
-      'Riyadh': 'الرياض',
-      'Makkah': 'مكة المكرمة',
-      'Al Madinah': 'المدينة المنورة',
-      'Eastern Province': 'المنطقة الشرقية',
-      'Al Qassim': 'القصيم',
-      'Asir': 'عسير',
-      'Tabuk': 'تبوك',
-      'Hail': 'حائل',
-      'Northern Borders': 'الحدود الشمالية',
-      'Jazan': 'جازان',
-      'Najran': 'نجران',
-      'Al Baha': 'الباحة',
-      'Al Jouf': 'الجوف',
-    };
+    const regionMap = new Map<string, any[]>();
 
     apiData.items.forEach((item: any) => {
       let regionName = '';
       if (!item.region) {
         regionName = this.language === 'ar' ? 'الكل/غير محدد' : 'All/Unknown';
       } else {
-        const arName = regionNamesAr[item.region] || item.region;
+        const arName = this.regionNamesAr[item.region] || item.region;
         regionName = this.language === 'ar' ? arName : item.region;
       }
-      
+
       if (!regionMap.has(regionName)) {
-        regionMap.set(regionName, {
-          totalCount: 0,
-          count_0_15: 0,
-          count_16_100: 0,
-          count_101_200: 0,
-          count_201_500: 0,
-          count_501_1000: 0,
-          count_gt_1000: 0
-        });
+        regionMap.set(regionName, []);
       }
-      
-      const aggregated = regionMap.get(regionName);
-      aggregated.totalCount += (item.totalCount || 0);
-      aggregated.count_0_15 += (item.count_Range_0_15 || 0);
-      aggregated.count_16_100 += (item.count_Range_16_100 || 0);
-      aggregated.count_101_200 += (item.count_Range_101_200 || 0);
-      aggregated.count_201_500 += (item.count_Range_201_500 || 0);
-      aggregated.count_501_1000 += (item.count_Range_501_1000 || 0);
-      aggregated.count_gt_1000 += (item.count_Range_gt_1000 || 0);
+      regionMap.get(regionName)?.push(item);
     });
 
     const labels: string[] = [];
     const v1: number[] = [], v2: number[] = [], v3: number[] = [], v4: number[] = [], v5: number[] = [], v6: number[] = [];
 
-    regionMap.forEach((data, regionName) => {
+    regionMap.forEach((itemsArr, regionName) => {
       labels.push(regionName);
-      const total = data.totalCount > 0 ? data.totalCount : 1; // prevent division by zero
-      
-      // Calculate Percentage for each band based on total items corresponding to that region
-      v1.push(Number(((data.count_0_15 / total) * 100).toFixed(2)));
-      v2.push(Number(((data.count_16_100 / total) * 100).toFixed(2)));
-      v3.push(Number(((data.count_101_200 / total) * 100).toFixed(2)));
-      v4.push(Number(((data.count_201_500 / total) * 100).toFixed(2)));
-      v5.push(Number(((data.count_501_1000 / total) * 100).toFixed(2)));
-      v6.push(Number(((data.count_gt_1000 / total) * 100).toFixed(2)));
+
+      if (itemsArr.length === 1) {
+        // Only one object (e.g. filtered by specific customerClassification)
+        const item = itemsArr[0];
+        v1.push(item.pct_Range_0_15 || 0);
+        v2.push(item.pct_Range_16_100 || 0);
+        v3.push(item.pct_Range_101_200 || 0);
+        v4.push(item.pct_Range_201_500 || 0);
+        v5.push(item.pct_Range_501_1000 || 0);
+        v6.push(item.pct_Range_gt_1000 || 0);
+      } else {
+        // Multiple objects, calculate weighted average (for "all" classifications)
+        let total = 0, c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0;
+
+        itemsArr.forEach(item => {
+          total += (item.totalCount || 0);
+          c1 += (item.count_Range_0_15 || 0);
+          c2 += (item.count_Range_16_100 || 0);
+          c3 += (item.count_Range_101_200 || 0);
+          c4 += (item.count_Range_201_500 || 0);
+          c5 += (item.count_Range_501_1000 || 0);
+          c6 += (item.count_Range_gt_1000 || 0);
+        });
+
+        const t = total > 0 ? total : 1; // prevent division by zero
+        v1.push(Number(((c1 / t) * 100).toFixed(2)));
+        v2.push(Number(((c2 / t) * 100).toFixed(2)));
+        v3.push(Number(((c3 / t) * 100).toFixed(2)));
+        v4.push(Number(((c4 / t) * 100).toFixed(2)));
+        v5.push(Number(((c5 / t) * 100).toFixed(2)));
+        v6.push(Number(((c6 / t) * 100).toFixed(2)));
+      }
     });
+
+    // Provide localized labels for the chart using mapped colors
+    const lbl0_15 = this.language === 'ar' ? '0-15 م³' : '0-15';
+    const lbl16_100 = this.language === 'ar' ? '16-100 م³' : '16-100';
+    const lbl101_200 = this.language === 'ar' ? '101-200 م³' : '101-200';
+    const lbl201_500 = this.language === 'ar' ? '201-500 م³' : '201-500';
+    const lbl501_1000 = this.language === 'ar' ? '501-1000 م³' : '501-1000';
+    const lbl_gt_1000 = this.language === 'ar' ? 'أكثر من 1000 م³' : '>1000';
 
     this.tariffChartData = {
       labels,
       datasets: [
-        { label: '0-15', data: v1, backgroundColor: '#1a5632', barPercentage: 0.6 },
-        { label: '16-100', data: v2, backgroundColor: '#2d8a4e', barPercentage: 0.6 },
-        { label: '101-200', data: v3, backgroundColor: '#4db06a', barPercentage: 0.6 },
-        { label: '201-500', data: v4, backgroundColor: '#7ecf96', barPercentage: 0.6 },
-        { label: '501-1000', data: v5, backgroundColor: '#a4dfb7', barPercentage: 0.6 },
-        { label: '>1000', data: v6, backgroundColor: '#cbebd5', barPercentage: 0.6 },
+        { label: lbl0_15, data: v1, backgroundColor: '#1a5632', barPercentage: 0.6 },
+        { label: lbl16_100, data: v2, backgroundColor: '#2d8a4e', barPercentage: 0.6 },
+        { label: lbl101_200, data: v3, backgroundColor: '#4db06a', barPercentage: 0.6 },
+        { label: lbl201_500, data: v4, backgroundColor: '#7ecf96', barPercentage: 0.6 },
+        { label: lbl501_1000, data: v5, backgroundColor: '#a4dfb7', barPercentage: 0.6 },
+        { label: lbl_gt_1000, data: v6, backgroundColor: '#cbebd5', barPercentage: 0.6 },
       ]
     };
   }
 
-  private loadConsumptionChartLocal(): void {
-    // 2 datasets: per unit, per meter
+  private mapConsumptionChartFromApi(apiData: any): void {
+    if (!apiData || !apiData.items) return;
+
+    const regionMap = new Map<string, { unit: number, meter: number }>();
+
+    apiData.items.forEach((item: any) => {
+      let regionName = '';
+      if (!item.region) {
+        regionName = this.language === 'ar' ? 'الكل/غير محدد' : 'All/Unknown';
+      } else {
+        const arName = this.regionNamesAr[item.region] || item.region;
+        regionName = this.language === 'ar' ? arName : item.region;
+      }
+
+      if (!regionMap.has(regionName)) {
+        regionMap.set(regionName, { unit: 0, meter: 0 });
+      }
+
+      const current = regionMap.get(regionName)!;
+      current.unit += (item.averageConsumptionByUnit || 0);
+      current.meter += (item.averageConsumptionByMeter || 0);
+    });
+
+    const labels: string[] = [];
+    const unitValues: number[] = [];
+    const meterValues: number[] = [];
+
+    regionMap.forEach((totals, regionName) => {
+      labels.push(regionName);
+      unitValues.push(Number(totals.unit.toFixed(2)));
+      meterValues.push(Number(totals.meter.toFixed(2)));
+    });
+
+    const lblUnit = this.language === 'ar' ? 'معدل الاستهلاك بالمتر لكل وحدة' : 'Average Consumption per Unit';
+    const lblMeter = this.language === 'ar' ? 'معدل الاستهلاك بالمتر لكل عداد' : 'Average Consumption per Meter';
     const colors = ['#1a5632', '#4db06a'];
 
-    this.dashboardService
-      .getConsumptionData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
-      .subscribe((data: ConsumptionData) => {
-        this.consumptionChartData = {
-          labels: data.labels,
-          datasets: data.datasets.map((ds, i) => ({
-            label: ds.label,
-            data: ds.values,
-            backgroundColor: colors[i % colors.length],
-            borderRadius: 4,
-            barPercentage: 0.7,
-          }))
-        };
-      });
+    this.consumptionChartData = {
+      labels,
+      datasets: [
+        { label: lblUnit, data: unitValues, backgroundColor: colors[0], borderRadius: 4, barPercentage: 0.7 },
+        { label: lblMeter, data: meterValues, backgroundColor: colors[1], borderRadius: 4, barPercentage: 0.7 }
+      ]
+    };
   }
 
-  private loadBillValueChartLocal(): void {
-    // 1 dataset: average bill value
-    this.dashboardService
-      .getBillValueData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
-      .subscribe((data: BillValueData) => {
-        this.billValueChartData = {
-          labels: data.labels,
-          datasets: [
-            {
-              data: data.values,
-              backgroundColor: '#1a5632',
-              borderRadius: 4,
-              barPercentage: 0.6,
-            }
-          ]
-        };
-      });
+  private mapBillValueChartFromApi(apiData: any): void {
+    if (!apiData || !apiData.items) return;
+
+    const regionMap = new Map<string, number>();
+
+    apiData.items.forEach((item: any) => {
+      let regionName = '';
+      if (!item.region) {
+        regionName = this.language === 'ar' ? 'الكل/غير محدد' : 'All/Unknown';
+      } else {
+        const arName = this.regionNamesAr[item.region] || item.region;
+        regionName = this.language === 'ar' ? arName : item.region;
+      }
+
+      if (!regionMap.has(regionName)) {
+        regionMap.set(regionName, 0);
+      }
+
+      const current = regionMap.get(regionName)!;
+      regionMap.set(regionName, current + (item.averageBillAmount || 0));
+    });
+
+    const labels: string[] = [];
+    const values: number[] = [];
+
+    regionMap.forEach((totalBill, regionName) => {
+      labels.push(regionName);
+      values.push(Number(totalBill.toFixed(2)));
+    });
+
+    this.billValueChartData = {
+      labels,
+      datasets: [
+        {
+          data: values,
+          backgroundColor: '#1a5632',
+          borderRadius: 4,
+          barPercentage: 0.6,
+        }
+      ]
+    };
   }
 
-  private loadTariffChartLocal(): void {
-    this.dashboardService
-      .getTariffBandsData(this.selectedYears, this.selectedMonths, this.selectedCategories, this.selectedAreas)
-      .subscribe((data: TariffBandsData) => {
-        this.tariffChartData = {
-          labels: data.labels,
-          datasets: data.datasets.map(ds => ({
-            label: ds.label,
-            data: ds.values,
-            backgroundColor: ds.color,
-            barPercentage: 0.6,
-          }))
-        };
-      });
-  }
 
   exportToExcel(): void {
     const regions = this.consumptionChartData.labels as string[];
