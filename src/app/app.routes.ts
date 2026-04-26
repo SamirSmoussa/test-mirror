@@ -411,10 +411,18 @@ export const routes: Routes = [
     path: 'Key-Residential-Water',
 
     loadComponent: () =>
-      import('./features/Key-Residential-Water/components/dga-Key-Residential-Water-copy/dga-Key-Residential-Water.component').then(
+      import('./features/Key-Residential-Water/components/dga-Key-Residential-Water/dga-Key-Residential-Water.component').then(
         (m) => m.DgaWaterKeyResidentialWaterComponent,
       ),
   },
+  // {
+  //   path: 'Key-Residential-Water',
+
+  //   loadComponent: () =>
+  //     import('./features/Key-Residential-Water/components/dga-Key-Residential-Water-copy/dga-Key-Residential-Water.component').then(
+  //       (m) => m.DgaWaterKeyResidentialWaterComponent,
+  //     ),
+  // },
   {
     path: 'Dashboards',
 
