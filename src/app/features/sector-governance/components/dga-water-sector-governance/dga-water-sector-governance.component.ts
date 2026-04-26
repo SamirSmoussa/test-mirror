@@ -237,7 +237,7 @@ export class DgaWaterSectorGovernanceComponent implements OnInit {
       logos: [
         // 'assets/images/water-sector-governance/logos/3.svg',
         // 'assets/images/water-sector-governance/logos/8.svg',
-        'assets/images/water-academy/1-4.png',
+        'assets/images/dga-icons/SaudiwaterPartnershipCompany1.svg',
         // 'assets/images/water-academy/1-4.png',
 
 
