@@ -38,8 +38,8 @@ register();
   // templateUrl: './dga-home-national-day-95.component.html',
   // templateUrl: './dga-home-water-banner.component.html',
   // templateUrl: './dga-home-innovation.component.html',
-  templateUrl: './dga-home-redesign-dec-2025.component.html',
-  // templateUrl: './dga-home-redesign-april-2026.component.html',
+  // templateUrl: './dga-home-redesign-dec-2025.component.html',
+  templateUrl: './dga-home-redesign-april-2026.component.html',
   // templateUrl: './dga-home-foundation-day.component.html',
   // National day 95 changes - end
   styleUrls: ['./dga-home.component.scss'],
