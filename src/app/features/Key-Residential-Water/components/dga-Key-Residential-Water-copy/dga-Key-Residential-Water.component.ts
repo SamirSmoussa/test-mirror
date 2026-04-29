@@ -394,7 +394,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   private mapConsumptionChartFromApi(apiData: any): void {
     if (!apiData || !apiData.items) return;
 
-    const regionMap = new Map<string, { unit: number, meter: number }>();
+    const regionMap = new Map<string, { unit: number, meter: number, count: number }>();
 
     apiData.items.forEach((item: any) => {
       let regionName = '';
@@ -406,12 +406,13 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       }
 
       if (!regionMap.has(regionName)) {
-        regionMap.set(regionName, { unit: 0, meter: 0 });
+        regionMap.set(regionName, { unit: 0, meter: 0, count: 0 });
       }
 
       const current = regionMap.get(regionName)!;
       current.unit += (item.averageConsumptionByUnit || 0);
       current.meter += (item.averageConsumptionByMeter || 0);
+      current.count += 1;
     });
 
     const labels: string[] = [];
@@ -420,8 +421,10 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
 
     regionMap.forEach((totals, regionName) => {
       labels.push(regionName);
-      unitValues.push(Number(totals.unit.toFixed(2)));
-      meterValues.push(Number(totals.meter.toFixed(2)));
+      const avgUnit = totals.count > 0 ? totals.unit / totals.count : 0;
+      const avgMeter = totals.count > 0 ? totals.meter / totals.count : 0;
+      unitValues.push(Number(avgUnit.toFixed(2)));
+      meterValues.push(Number(avgMeter.toFixed(2)));
     });
 
     const lblUnit = this.language === 'ar' ? 'معدل الاستهلاك بالمتر لكل وحدة' : 'Average Consumption per Unit';
@@ -440,7 +443,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   private mapBillValueChartFromApi(apiData: any): void {
     if (!apiData || !apiData.items) return;
 
-    const regionMap = new Map<string, number>();
+    const regionMap = new Map<string, { total: number, count: number }>();
 
     apiData.items.forEach((item: any) => {
       let regionName = '';
@@ -452,19 +455,21 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
       }
 
       if (!regionMap.has(regionName)) {
-        regionMap.set(regionName, 0);
+        regionMap.set(regionName, { total: 0, count: 0 });
       }
 
       const current = regionMap.get(regionName)!;
-      regionMap.set(regionName, current + (item.averageBillAmount || 0));
+      current.total += (item.averageBillAmount || 0);
+      current.count += 1;
     });
 
     const labels: string[] = [];
     const values: number[] = [];
 
-    regionMap.forEach((totalBill, regionName) => {
+    regionMap.forEach((data, regionName) => {
       labels.push(regionName);
-      values.push(Number(totalBill.toFixed(2)));
+      const avgBill = data.count > 0 ? data.total / data.count : 0;
+      values.push(Number(avgBill.toFixed(2)));
     });
 
     this.billValueChartData = {
