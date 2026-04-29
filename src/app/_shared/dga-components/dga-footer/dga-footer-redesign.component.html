@@ -2,7 +2,7 @@
     <h2 id="footer-heading" class="sr-only">Footer</h2>
     <div class="text-[14px] dga-container pt-[40px] pb-[5px]">
         <!-- Footer Nav -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 lg:gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-8">
             <!-- First list goes here -->
             <div class="md:col-span-1">
                 <h3 class="leading-6 text-[#384250] text-base font-medium">
@@ -12,25 +12,15 @@
                 <hr class="mt-[16px] border-t-[0.3px] border-[#D2D6DB]" />
                 <ul role="list" class="mt-[16px] space-y-4">
                     <li>
+                        <a [routerLink]="['/', 'about-us']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "لمحة عن الهيئة" : "About Authority" }}
+                        </a>
+                    </li>
+                    <li>
                         <a [routerLink]="['/', 'terms-and-policies']"
                             class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
                             {{ en === "ar" ? "الأحكام والسياسات" : "Terms and policies" }}
-                        </a>
-                    </li>
-                    <li>
-                        <a [routerLink]="['/', 'use-and-disclaimer']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{
-                            en === "ar"
-                            ? "الاستخدام وإخلاء المسؤولية"
-                            : "Use and Disclaimer"
-                            }}
-                        </a>
-                    </li>
-                    <li>
-                        <a [routerLink]="['/', 'privacy-policy']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{ en === "ar" ? "سياسة الخصوصية" : "Privacy policy" }}
                         </a>
                     </li>
                     <li>
@@ -63,28 +53,6 @@
                             }}
                         </a>
                     </li>
-
-                    <li>
-                        <a [routerLink]="['/', 'safe-usage-policy']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{
-                            en === "ar"
-                            ? 'سياسة الاستخدام الآمن'
-                            : "Safe Usage Policy"
-                            }}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a [routerLink]="['/', 'service-level-agreement']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{
-                            en === "ar"
-                            ? "اتفاقية مستوى الخدمات"
-                            : "Service Level Agreement"
-                            }}
-                        </a>
-                    </li>
                     <li>
                         <a [routerLink]="['/', 'community-participation']"
                             class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
@@ -95,25 +63,6 @@
                             }}
                         </a>
                     </li>
-                    <li>
-                        <a [routerLink]="['/', 'digital-accessibility-policy']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{
-                            en === "ar"
-                            ? 'سياسة سهولة الوصول'
-                            : "Accessibility Policy"
-                            }}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a [routerLink]="['/', 'site-map']"
-                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
-                        </a>
-                    </li>
-
-
                     <li *ngIf="env.staging">
                         <a href="https://gpiw.net/"
                             class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
@@ -122,7 +71,63 @@
                     </li>
                 </ul>
             </div>
-            <!-- Second list goes here -->
+
+            <!-- second list goes here -->
+            <div class="md:col-span-1">
+                <h3 class="leading-6 text-[#384250] text-base font-medium">
+                    {{ en === "ar" ? "السياسات" : "Policies" }}
+                </h3>
+
+                <hr class="mt-[16px] border-t-[0.3px] border-[#D2D6DB]" />
+                <ul role="list" class="mt-[16px] space-y-4">
+                    <li>
+                        <a [routerLink]="['/', 'service-level-agreement']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "اتفاقية مستوى الخدمة" : "Service Level Agreement" }}
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/', '']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "الاستخدام وإخلاء المسؤولية" : "Use and Disclaimer" }}
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/', '']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{
+                            en === "ar"
+                            ? "سياسة سهولة الوصول"
+                            : "Accessibility Policy"
+                            }}
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/', 'privacy-policy']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "سياسة الخصوصية" : "Privacy policy" }}
+                        </a>
+                    </li>
+                    <li>
+                        <a [routerLink]="['/', 'safe-usage-policy']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{
+                            en === "ar"
+                            ? "سياسة الاستخدام الآمن"
+                            : "Safe Usage Policy"
+                            }}
+                        </a>
+                    </li>                   
+                    <li>
+                        <a [routerLink]="['/', 'site-map']"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "خريطة الموقع" : "Site map" }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Third list -->
             <div class="md:col-span-1">
                 <h3 class="leading-6 text-[#384250] text-base font-medium">
                     {{ en === "ar" ? "المساعدة والدعم" : "Contact & Support" }}
@@ -163,7 +168,7 @@
                 </ul>
             </div>
 
-            <!-- Third list goes here -->
+            <!-- Fourth list -->
             <div class="md:col-span-1">
                 <h3 class="leading-6 text-[#384250] text-base font-medium">
                     {{ en === "ar" ? "روابط ذات صلة" : "Related links" }}
@@ -171,35 +176,52 @@
 
                 <hr class="mt-[16px] border-t-[0.3px] border-[#D2D6DB]" />
                 <ul role="list" class="mt-[16px] space-y-4">
-                    <li (click)="dgaLink()"
-                        class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                        {{ en === "ar" ? 'المنصة الوطنية' : "National platform" }}
-
+                    <li>
+                        <a href="https://www.mewa.gov.sa" target="_blank"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal flex items-center gap-2">
+                            {{ en === "ar" ? "وزارة البيئة و المياه و الزراعة" : "Ministry of Environment, Water and Agriculture" }} <span><img src="assets/images/dga-icons/link_black.svg" alt=""></span>
+                        </a>
                     </li>
                     <li>
-                        <a [routerLink]="['/', 'jadarat']"
+                        <a href="https://maee.gov.sa/" target="_blank"
                             class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{ en === "ar" ? "المنصة الوطنية الموحدة للتوظيف" : "Unified National Employment Platform"
+                            {{ en === "ar" ? "المركز الوطني لكفاءة الترشيد (مائي)" : "National Water Efficiency Center"
                             }}
                         </a>
                     </li>
-                    <!-- <li>
-            <a href="https://career23.sapsf.com/career?company=salinewate&rcm%5fsite%5flocale=ar%5fSA&"
-              class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-              {{ en === "ar" ? "بوابة التوظيف " : "Employment portal" }}
-            </a>
-          </li> -->
-                    <!-- <li>
-            <a href="/tamkeen"
-              class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-              {{ en === "ar" ? "برنامج تمكين" : "Tamkeen Program" }}
-            </a>
-          </li> -->
                     <li>
-                        <a target="_blank"
-                            href="https://sts.swcc.gov.sa/adfs/ls/?SAMLRequest=hZLRbtsgFEB%2FxaLPBozd1EFOpGxR1UjtFjXZHvaGgSRI9iXl4nj9%2B9G0U%2FrS9hF0ru45gmYxxAM82qfBYswWiDZE5%2BG7Bxx6GzY2nJy2vx7vZ%2BQQ4xElY0ofjDl1%2BEyV1n6AiNSDsb0CQ7XvGaq%2BE8yZYyLxK5pk6%2BCj17775sA42M%2FIEEB6hQ4lqN6ijFpuFg%2F3UlAu21cI5d12u87XPzdbki2TuQP1on2RxLQHR63p3p8oKqbMDlmHjGSr5Yxs6roV%2FEbzvCjLSV7V0zJXrW7zNp2FmE7Ktr5OKOJgV4BRQZwRwUWV82nOq21RyLKW1TWd8Js%2FJPttA563J0WS%2Fe07wM8zjm%2FNb7AEFJ8PqP8Pc5moXmNT6ziOdCypD3smOC8Yr1iCLOirC11%2BQHPGpy%2B0Qbe%2FIvMmmchzdph%2F8XINe8c2P5Lyarn2ndPP2a0PvYofFxW0ON84k%2B%2FOqBwAj1a7nbOGsHnD3v%2FK%2BT8%3D&RelayState=__HOST-arcacfe1c&SigAlg=http%3A%2F%2Fwww.w3.org%2F2001%2F04%2Fxmldsig-more%23rsa-sha256&Signature=RsWQh2bt%2By7ih8WWkUApZM7sLRUFZh4pXZX7nbGtY2FsG2Zjs6HWHualMwcJJ%2FeEHkzjgQ%2BjIF%2FTgZxh8aYg%2BO%2BgWrWOPEY2h6RQXcRSeXomYTetL8nOVOimTT8aWHTixFxcnk%2BOX8acJBRhH535pGn9sXf1wdK96VnFmUDKGjO6CsM7tv85cSyDZCoaqCxo%2F96vXd3QpJOXddr3h%2BoHqLBRQqL62SHbWOzTzU18kzMyegNuvpuUaAZe9rqj2TrbSQ2PpQ2iIpdITe8w8USUH3MCY9PjPGUWUKXeFK8DrRHHDWZ0Uxk7TTPb8OufqPSjvQz57hoWo6slB6VaVgCLxw%3D%3D"
+                        <a href="https://ncec.gov.sa/" target="_blank"
                             class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
-                            {{ en === "ar" ? "بوابة الموظفين" : "Employee portal" }}
+                            {{ en === "ar" ? "المركز الوطني للرقابة علي الإلتزام البيئي" : "National Center for Environmental Compliance"
+                            }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://my.gov.sa/" target="_blank"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "المنصة الوطنية الموحدة" : "Unified National Platform"
+                            }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://misa.gov.sa/" target="_blank"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "استثمر في السعودية - وزارة الاستثمار" : "Invest Saudi - Ministry of Investment"
+                            }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://login.etimad.sa/" target="_blank"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "وزارة المالية - منصة اعتماد" : "Ministry of Finance - Etimad Platform"
+                            }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://lcgpa.gov.sa/" target="_blank"
+                            class="cursor-pointer text-sm text-[#384250] active:text-gray-300 font-normal">
+                            {{ en === "ar" ? "هيئة المحتوى المحلي و المشتريات الحكومية" : "Local content and government procurement authority"
+                            }}
                         </a>
                     </li>
                 </ul>
