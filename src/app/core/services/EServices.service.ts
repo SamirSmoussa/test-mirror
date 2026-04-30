@@ -16,7 +16,7 @@ export class EServicesService {
     if (!this.isProduction) {
       // this.apiUrl = `https://e-services-swa-api.atit.sa/api/eservicesexternal`;
       this.apiUrl = `https://e-services-tst-api.swa.gov.sa/api/eservicesexternal`;
-      // this.apiUrl = `http://localhost:5000/api/eservicesexternallllll`;
+      // this.apiUrl = `http://localhost:5000/api/eservicesexternal`;
     }
   }
 
@@ -101,6 +101,8 @@ export class EServicesService {
             beneficiariesAr: ['الأفراد'],
             beneficiaries: ['Individual'],
             icon: '../../assets/images/dga-icons/calc.svg',
+            serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Saudi_Water_Quality_Index_Service_AR.pdf',
+            serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Saudi_Water_Quality_Index_Service_EN.pdf',
             slug: 'request-saudi-water-quality-index',
           },
           // hide coop training
