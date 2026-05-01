@@ -25,7 +25,7 @@ export class SearchInputComponent {
   }
   onInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.control.setValue(input.value, { emitEvent: false });
+    this.control.setValue(input.value);
   }
 
 

@@ -37,6 +37,15 @@
       </div>
     </div>
 
+    <div *ngIf="serviceData.serviceGuideAr && serviceData.serviceGuideEn" class="mt-2 w-fit">
+      <a class="link-DGA font-normal hover:underline flex items-center gap-1"
+        [href]="this.language == 'en' ? this.serviceData.serviceGuideEn : this.serviceData.serviceGuideAr"
+        target="_blank">
+        {{language == 'en' ? 'View the Service Guide' : 'الاطلاع على الدليل للخدمة'}}
+
+        <i class="fa-solid fa-file-pdf"></i> </a>
+    </div>
+
   </div>
 </div>
 

@@ -326,7 +326,7 @@ export class DgaHomeComponent implements OnInit {
     {
       icon: '../../assets/images/dga-icons/swa_numbers/cpu.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
-      title: { en: '+18K km', ar: '+18 ألف كم' },
+      title: { en: '+18K.5 km', ar: '+18.5 ألف كم' },
       content: { en: 'Total Length of Transmission Networks', ar: 'إجمالي أطوال شبكات النقل' },
     },
     {
@@ -353,8 +353,8 @@ export class DgaHomeComponent implements OnInit {
     {
       icon: '../../assets/images/dga-icons/swa_numbers/user.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
-      title: { en: '287 liters/day', ar: '287 لتر يوميا' },
-      content: { en: 'Average per capita water consumption in the Kingdom (according to 2024 data)', ar: 'متوسط استهلاك الفرد من المياه في المملكة ( وفق بيانات 2024م )' },
+      title: { en: '286.71 liters/day', ar: '286.71 لتر يوميا' },
+      content: { en: 'Average per capita water consumption in the Kingdom', ar: 'متوسط استهلاك الفرد من المياه في المملكة' },
     },
   ];
 

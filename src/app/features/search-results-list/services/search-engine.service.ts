@@ -21,6 +21,9 @@ export class SearchEngineService {
 
   search(term: string): Observable<SearchResult[]> {
     // console.log(`/api/search?term=${encodeURIComponent(term)}`);
-    return this.http.get<SearchResult[]>(`${this.baseUrl}/api/search?term=${encodeURIComponent(term)}`);
+    const base = this.baseUrl.replace(/\/+$/, '');
+    return this.http.get<SearchResult[]>(
+      `${base}/api/search/?term=${encodeURIComponent(term)}`
+    );
   }
 }

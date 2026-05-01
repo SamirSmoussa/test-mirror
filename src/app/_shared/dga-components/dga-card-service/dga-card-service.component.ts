@@ -27,14 +27,14 @@ export class DgaCardServiceComponent {
     this.url =
       this.data.slug === 'request-license'
         ? 'desalinated-water-eservice'
-        : this.data.slug == 'water-bill-calculator-details'
-        ? '../services/service-calculator/water-bill-calculator'
         : this.data.slug == 'request-transaction-inquiry'
         ? '../services/request-service/request-transaction-inquiry'
         : this.data.slug == 'request-saudi-water-quality-index'
         ? '../services/request-service/request-saudi-water-quality-index'
         : this.data.slug == 'request-coop-training-program'
         ? '../services/request-service/request-coop-training-program'
+        : this.data.slug == 'service-calculator/water-consumption-calculator'
+        ? '../services/water-consumption-calculator-details'
         : this.data.slug;
   }
 }

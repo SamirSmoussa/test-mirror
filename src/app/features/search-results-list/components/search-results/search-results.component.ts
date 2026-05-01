@@ -1,10 +1,11 @@
 import { CommonModule, isPlatformBrowser, isPlatformServer } from "@angular/common";
 import { Component, AfterViewInit, ViewChild, ElementRef, Inject, PLATFORM_ID } from "@angular/core";
-import { FormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule, FormControl } from "@angular/forms";
 import { Meta, Title } from "@angular/platform-browser";
 import { RouterModule, ActivatedRoute } from "@angular/router";
 import { Router } from "@angular/router";
-import { switchMap } from "rxjs";
+import { switchMap, debounceTime, distinctUntilChanged, catchError } from "rxjs/operators";
+import { of } from "rxjs";
 import { SearchInputComponent } from "../../../../_shared/_forms/search-input/search-input.component";
 
 import { DgaLoaderComponent } from "../../../../_shared/dga-components/dga-loader/dga-loader.component";
@@ -25,7 +26,7 @@ type Translator = {
   selector: 'app-search-results',
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss'],
-  imports: [CommonModule, RouterModule, FormsModule, DgaLoaderComponent, SearchInputComponent, DgaPageContainerComponent],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, DgaLoaderComponent, SearchInputComponent, DgaPageContainerComponent],
 
 
 })
@@ -44,6 +45,8 @@ export class SearchResultsComponent implements AfterViewInit {
   };
   apiResult!: NewsItem[];
   searchText!: string;
+  searchControl = new FormControl('');
+  dynamicSuggestions: SearchResult[] = [];
   searchResults: SearchResult[] = [
     //Uncomment to debug
     // {
@@ -140,24 +143,47 @@ export class SearchResultsComponent implements AfterViewInit {
     //   }
     // });
     if (this.isBrowser) {
+      this.searchControl.valueChanges.pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((term: string | null) => {
+          if (!term || term.trim().length < 2) {
+            return of([]);
+          }
+          return this.searchEngineService.search(term).pipe(
+            catchError(() => of([]))
+          );
+        })
+      ).subscribe((results: SearchResult[]) => {
+        this.dynamicSuggestions = results;
+      });
+
       this.route.queryParams
         .pipe(
           switchMap((params) => {
             const searchTerm = params['term'];
-            this.searchQuery = searchTerm;
-            return this.searchEngineService.search(searchTerm);
+            this.searchQuery = searchTerm ?? '';
+            this.searchControl.setValue(searchTerm ?? '', { emitEvent: false });
+            if (
+              searchTerm == null ||
+              typeof searchTerm !== 'string' ||
+              searchTerm.trim().length === 0
+            ) {
+              this.searchResults = [];
+              return of([]);
+            }
+            return this.searchEngineService.search(searchTerm).pipe(
+              catchError((err) => {
+                console.error('Error fetching search results:', err);
+                return of([]);
+              })
+            );
           })
         )
-        .subscribe(
-          (results) => {
-            this.searchResults = results; //Comment to debug
-            this.showLogo = false;
-          },
-          (error) => {
-            console.error('Error fetching search results:', error);
-            // this.showLogo=false; //Uncomment to debug
-          }
-        );
+        .subscribe((results) => {
+          this.searchResults = results;
+          this.showLogo = false;
+        });
     }
 
     this.setMetaTags();
@@ -283,12 +309,21 @@ export class SearchResultsComponent implements AfterViewInit {
   }
 
   search() {
-    if (this.searchText.length >= 1) {
+    const searchText = this.searchControl.value;
+    if (searchText && searchText.length >= 1) {
       this.router.navigate(['/search'], {
-        queryParams: { term: this.searchText },
+        queryParams: { term: searchText },
       });
-      this.searchText = '';
+      this.dynamicSuggestions = [];
     }
+  }
+
+  onSuggestionClick(suggestion: SearchResult) {
+    this.searchControl.setValue(suggestion.title);
+    this.router.navigate(['/search'], {
+      queryParams: { term: suggestion.title },
+    });
+    this.dynamicSuggestions = [];
   }
 
   setMetaTags() {

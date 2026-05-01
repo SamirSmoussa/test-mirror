@@ -188,6 +188,8 @@ export class DgaServicesComponent implements OnInit {
           beneficiariesAr: ['الأفراد'],
           beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/droplet.svg',
+          serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Inquiry_Service_for_Non-Network_Water_License_%28Tanker%29_AR.pdf',
+          serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Inquiry_Service_for_Non-Network_Water_License_(Tanker)_EN.pdf',
           slug: 'inquery-service/non-networked-water-license',
         }
         //   // hide coop
@@ -220,6 +222,8 @@ export class DgaServicesComponent implements OnInit {
           beneficiariesAr: ['الأفراد'],
           beneficiaries: ['Individual'],
           icon: '../../assets/images/dga-icons/calc.svg',
+          serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Water_Consumption_Estimation_Calculator_Service_AR.pdf',
+          serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Water_Consumption_Estimation_Calculator_Service_EN.pdf',
           slug: 'service-calculator/water-consumption-calculator',
         }
         //   // hide coop

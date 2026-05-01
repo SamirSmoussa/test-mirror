@@ -16,7 +16,7 @@ export class EServicesService {
     if (!this.isProduction) {
       // this.apiUrl = `https://e-services-swa-api.atit.sa/api/eservicesexternal`;
       this.apiUrl = `https://e-services-tst-api.swa.gov.sa/api/eservicesexternal`;
-      // this.apiUrl = `http://localhost:5000/api/eservicesexternallllll`;
+      // this.apiUrl = `http://localhost:5000/api/eservicesexternal`;
     }
   }
 
@@ -33,6 +33,104 @@ export class EServicesService {
   }
 
   getEserviceBySlug(slug: string): Observable<any[]> {
+    if (slug === 'water-bill-calculator-details') {
+      return of({
+          id: '2',
+          serviceTitle: 'Water Bill Calculator',
+          serviceTitleAr: 'حاسبة فاتورة المياه',
+          serviceDescription:
+            'The Water Bill Calculator helps users estimate their water bill based on their consumption. It calculates costs according to applied tariffs, making it easier to manage water expenses.',
+          serviceDescriptionAr:
+            'حاسبة فاتورة المياه تساعد المستخدمين في تقدير فاتورة المياه بناءً على استهلاكهم، حيث تحسب التكاليف وفقًا للاستهلاك والتعريفات المطبقة، مما يسهل إدارة نفقات المياه.',
+          serviceLink: '/services/service-calculator/water-bill-calculator',
+          category: 'Calculator',
+          steps: [
+            {
+              id: 1,
+              descriptionEn: 'Click on "Start Service" to access the calculator.',
+              descriptionAr: 'اضغط على "بدء الخدمة" للوصول إلى الحاسبة.',
+            },
+            {
+              id: 2,
+              descriptionEn:
+                'Select your category (Residential, Non-Residential, or Governmental).',
+              descriptionAr: 'اختر الفئة (سكني، غير سكني، أو حكومي).',
+            },
+            {
+              id: 3,
+              descriptionEn:
+                'Enter your water consumption and other required details.',
+              descriptionAr: 'أدخل استهلاك المياه والتفاصيل المطلوبة الأخرى.',
+            },
+            {
+              id: 4,
+              descriptionEn: 'Click "Calculate Bill" to see the estimated cost.',
+              descriptionAr: 'اضغط على "احسب الفاتورة" لرؤية التكلفة التقديرية.',
+            },
+          ],
+          beneficiaries: ['Individual', 'Business', 'Government'],
+          beneficiariesAr: ['الأفراد', 'قطاع الأعمال', 'الجهات الحكومية'],
+          timeToDeliver: 'Immediate',
+          timeToDeliverAr: 'فوري',
+          duration: 'Immediate',
+          durationAr: 'فوري',
+          cost: 'Free',
+          costAr: 'مجاني',
+          contactNumber: '199101',
+          requirements: [],
+          policies: [],
+          slug: 'water-bill-calculator-details',
+        } as any);
+    }
+    if (slug === 'water-consumption-calculator-details') {
+      return of({
+        id: '100',
+        serviceTitle: 'Water Consumption Estimation Calculator',
+        serviceTitleAr: ' حاسبة تقدير استهلاك المياه',
+        serviceDescription:
+          'helps you estimate your monthly water consumption based on the number of residents and daily water usage, contributing to improved water-use efficiency.',
+        serviceDescriptionAr:
+          'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
+        serviceLink: '/services/service-calculator/water-consumption-calculator',
+        category: 'Calculator',
+        steps: [
+          {
+            id: 1,
+            descriptionEn: 'Click on "Start Service" to access the calculator.',
+            descriptionAr: 'اضغط على "بدء الخدمة" للوصول إلى الحاسبة.',
+          },
+          {
+            id: 2,
+            descriptionEn:
+              'Select the number of residents in your household.',
+            descriptionAr: 'اختر عدد الأفراد في منزلك.',
+          },
+          {
+            id: 3,
+            descriptionEn:
+              'Enter your daily water usage habits.',
+            descriptionAr: 'أدخل عادات استهلاكك اليومي للمياه.',
+          },
+          {
+            id: 4,
+            descriptionEn: 'View your estimated monthly consumption.',
+            descriptionAr: 'اطلع على تقدير استهلاكك الشهري.',
+          },
+        ],
+        beneficiaries: ['Individual'],
+        beneficiariesAr: ['الأفراد'],
+        timeToDeliver: 'Immediate',
+        timeToDeliverAr: 'فوري',
+        duration: 'Immediate',
+        durationAr: 'فوري',
+        cost: 'Free',
+        costAr: 'مجاني',
+        contactNumber: '199101',
+        requirements: [],
+        policies: [],
+        slug: 'water-consumption-calculator-details',
+      } as any);
+    }
     const url = `${this.apiUrl}/${slug}`;
     return this.http.get<any[]>(url).pipe(catchError(this.handleError));
   }
@@ -91,6 +189,32 @@ export class EServicesService {
         // Add Saudi Water Quality Index service
         filteredServices.push(
           {
+            id: '2',
+            serviceTitle: 'Water Bill Calculator',
+            serviceTitleAr: 'حاسبة فاتورة المياه',
+            serviceDescription:
+              'The Water Bill Calculator helps users estimate their water bill based on their consumption. It calculates costs according to applied tariffs, making it easier to manage water expenses.',
+            serviceDescriptionAr:
+              'حاسبة فاتورة المياه تساعد المستخدمين في تقدير فاتورة المياه بناءً على استهلاكهم، حيث تحسب التكاليف وفقًا للاستهلاك والتعريفات المطبقة، مما يسهل إدارة نفقات المياه.',
+            beneficiaries: ['Individual', 'Business', 'Government'],
+            beneficiariesAr: ['الأفراد', 'قطاع الأعمال', 'الجهات الحكومية'],
+            icon: '../../assets/images/dga-icons/calc.svg',
+            slug: 'water-bill-calculator-details',
+          },
+          {
+            id: '100',
+            serviceTitle: 'Water Consumption Estimation Calculator',
+            serviceTitleAr: ' حاسبة تقدير استهلاك المياه',
+            serviceDescription:
+              'helps you estimate your monthly water consumption based on the number of residents and daily water usage, contributing to improved water-use efficiency.',
+            serviceDescriptionAr:
+              'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
+            beneficiariesAr: ['الأفراد'],
+            beneficiaries: ['Individual'],
+            icon: '../../assets/images/dga-icons/calc.svg',
+            slug: 'water-consumption-calculator-details',
+          },
+          {
             id: '260',
             serviceTitle: 'Saudi Water Quality Index',
             serviceTitleAr: 'مؤشر جودة المياه السعودي',
@@ -101,6 +225,8 @@ export class EServicesService {
             beneficiariesAr: ['الأفراد'],
             beneficiaries: ['Individual'],
             icon: '../../assets/images/dga-icons/calc.svg',
+            serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Saudi_Water_Quality_Index_Service_AR.pdf',
+            serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Saudi_Water_Quality_Index_Service_EN.pdf',
             slug: 'request-saudi-water-quality-index',
           },
           // hide coop training

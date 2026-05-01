@@ -6,6 +6,8 @@ export interface Service {
   serviceDescription: string;
   serviceDescriptionAr: string;
   imgSrc: string;
+  serviceGuideAr: string | undefined;
+  serviceGuideEn: string | undefined;
   serviceType: string;
   serviceTypeAr: string;
   beneficiaries: string;
