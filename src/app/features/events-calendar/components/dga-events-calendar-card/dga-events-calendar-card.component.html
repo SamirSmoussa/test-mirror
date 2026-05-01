@@ -68,7 +68,7 @@
 
     <!-- تصدير إلى تقويم Google -->
     <a class="flex-1 basis-full sm:basis-[calc(50%-0.5rem)] md:basis-auto min-w-0" [href]="toGoogleCalendarUrl(event)"
-      target="_blank" rel="noopener" aria-label="Add to Google Calendar">
+      target="_blank" rel="noopener" [attr.aria-label]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'">
       <app-dga-button [title]="en == 'en' ? 'Export to Calendar' : 'تصدير للتقويم'" [color]="
           'w-full border border-[#D2D6DB] hover:bg-[#F3F4F6]'
         " [img]="'../../../../assets/images/events-calendar/Trailing icon.svg'">

@@ -1,12 +1,10 @@
-<div
-  class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2  border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300">
+<a class="w-full h-full p-3 flex flex-col gap-4 rounded-2xl border-2  border-[var(--dga-border-color)] bg-white transition-all ease-linear duration-300"
+  [href]="url" target="_blank">
 
   <!-- icon -->
-  <div *ngIf="img"
-    class="w-full h-110 p-3 flex justify-center items-center rounded-full"
-  >
-    <img loading="lazy" class="w-full h-full" [src]="img" >
+  <div *ngIf="img" class="w-full h-110 p-3 flex justify-center items-center rounded-full">
+    <img loading="lazy" class="w-full h-full" [src]="img" alt="">
   </div>
 
 
-</div>
+</a>

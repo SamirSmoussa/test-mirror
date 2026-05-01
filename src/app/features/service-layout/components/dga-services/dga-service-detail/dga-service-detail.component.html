@@ -15,7 +15,7 @@
 
       <div *ngIf="!showLogo" class="w-full xl:col-span-8">
         <app-dga-breadcrumb [textColor]="'text-[var(--dga-black-text-color)]'" [previousRoutes]="previousRoutes"
-          [noLink]="'text-[#9DA4AE]'" [language]="language" [pageName]="pageName">
+          [noLink]="'text-[#6C737F]'" [language]="language" [pageName]="pageName">
         </app-dga-breadcrumb>
         <div class="flex justify-between flex-wrap items-center">
           <h2 class="dga-text-30  my-6 ">
@@ -73,12 +73,20 @@
       </div>
     </div>
 
-
     <div *ngIf="!showLogo && service.serviceLink == '/escalate-complaints' " class="mt-2 w-fit">
       <a class="link-DGA font-normal hover:underline flex items-center gap-1"
         [href]="this.en == 'en' ? this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service_en.pdf': this.cdn + 'Reports/Guidelines_Manual_for_the_Complaint_Escalation_Service.pdf'"
         target="_blank">
         {{en == 'en' ? 'View the Service Guide' : 'الاطلاع على الدليل الإرشادي للخدمة'}}
+
+        <i class="fa-solid fa-file-pdf"></i> </a>
+    </div>
+
+    <div *ngIf="service.serviceGuideAr && service.serviceGuideEn" class="mt-2 w-fit">
+      <a class="link-DGA font-normal hover:underline flex items-center gap-1"
+        [href]="this.en == 'en' ? this.service.serviceGuideEn : this.service.serviceGuideAr"
+        target="_blank">
+        {{en == 'en' ? 'View the Service Guide' : 'الاطلاع على الدليل للخدمة'}}
 
         <i class="fa-solid fa-file-pdf"></i> </a>
     </div>

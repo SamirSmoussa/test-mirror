@@ -4,12 +4,23 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class ReportsService {
-  constructor() {}
+  constructor() { }
   en = $localize`:@@en:en`;
 
   cdn = environment.cdnUrl;
 
   cardData = [
+    {
+      title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
+      description:
+        this.en === 'ar'
+          ? '2025 بالمختصر'
+          : 'Summary of 2025',
+      fileUrl: this.cdn + 'Reports/260111_swa_report%20_2025_acheinvemnts002.pdf',
+      date: '2025',
+      img: this.cdn + 'images/summary_of_2025.webp',
+      color: '#DBA102',
+    },
     {
       title: this.en === 'ar' ? 'التقارير السنوية' : 'Annual Reports',
       description:
@@ -50,9 +61,9 @@ export class ReportsService {
       fileUrl:
         this.en === 'ar'
           ? this.cdn +
-            'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf'
+          'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf'
           : this.cdn +
-            'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf',
+          'Reports/The_Innovation_Value_Chain_in_The_Water_Sector_of_Saudi_Arabia_en.pdf',
       date: '2025',
       img: '/assets/images/reports/The-Innovation-Value-Chain.png',
       color: '#1B8354',

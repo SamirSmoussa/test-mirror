@@ -1,5 +1,5 @@
 <!-- Home Video Section -->
-<div id="home" class="relative h-[70vh]">
+<!-- <div id="home" class="relative h-[70vh]">
   <div class="w-full h-full overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-black -z-10"></div>
 
@@ -41,20 +41,20 @@
       </video>
     </ng-container>
   </div>
-</div>
+</div> -->
 
 
-<!-- =============== Non Network Banner ================ -->
-<!-- <div id="home" class="relative">
+<!-- =============== Majat Besahel Banner ================ -->
+<div id="home" class="relative">
   <div class="w-full h-full overflow-hidden relative">
-    <a [routerLink]="['/request-non-networked-water-license']">
+    <a href="https://x.com/swa_gov/status/2039769695545426393" target="_blank">
 
       <ng-container *ngIf="isBrowser">
-        <img src="../../../.././../assets/images/banners/non-network-banner.jpg" alt="" class="w-full h-full object-contain cursor-pointer">
+        <img src="../../../.././../assets/images/banners/majat_besahel.jpg" alt="" class="w-full h-full object-contain cursor-pointer">
       </ng-container>
     </a>
   </div>
-</div> -->
+</div>
 
 
 
@@ -348,8 +348,9 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <ng-container *ngFor="let card of affiliatedEntitiesCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
-            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" [url]="language === 'en' ? card.urlEn : card.urlAr"
+            [urlAr]="card.urlAr" data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
+            data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 
@@ -372,8 +373,9 @@ transition-transform duration-500 ease-out">
       <!-- Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6">
         <ng-container *ngFor="let card of waterSectorCardsData; let i = index">
-          <app-dga-card-info-image [img]="card.img" data-aos="fade-up" [attr.data-aos-delay]="i * 100"
-            data-aos-duration="600" data-aos-easing="ease-in-out"></app-dga-card-info-image>
+          <app-dga-card-info-image [img]="card.img" [url]="language === 'en' ? card.urlEn : card.urlAr"
+            data-aos="fade-up" [attr.data-aos-delay]="i * 100" data-aos-duration="600"
+            data-aos-easing="ease-in-out"></app-dga-card-info-image>
         </ng-container>
       </div>
 

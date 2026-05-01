@@ -11,6 +11,7 @@ import { Component, Input } from '@angular/core';
 export class DgaCardInfoImageComponent {
 
   @Input() img: any
+  @Input() url: string = ''
 
   en = $localize`:@@en:en`
 

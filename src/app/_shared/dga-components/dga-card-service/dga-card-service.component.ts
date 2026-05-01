@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { DgaButtonComponent } from '../dga-button/dga-button.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dga-card-service',
@@ -18,6 +19,7 @@ export class DgaCardServiceComponent {
   @Input() link: any;
 
   url = '';
+  environment = environment;
 
   en = $localize`:@@en:en`;
 

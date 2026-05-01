@@ -190,6 +190,18 @@ input[type="checkbox"]:checked:active {
   --swiper-pagination-progressbar-bg-color: #fff;
   --swiper-pagination-color: var(--dga-primary-btn-color);
 }
+/* WCAG 2.5.8 – ensure pagination bullets meet 24×24 px minimum target size */
+.swiper-pagination-bullet {
+  padding: 6px;
+  box-sizing: content-box;
+  background-clip: content-box;
+}
+/* Shadow-DOM swiper bullets (web-component <swiper-container>) */
+swiper-container::part(bullet),
+swiper-container::part(bullet-active) {
+  width: 24px;
+  height: 24px;
+}
 .swiper-button-next svg,
 .swiper-button-prev svg {
   width: 50% !important;
@@ -575,49 +587,37 @@ body {
   }
 }
 
-// Usersway
+// UserWay
 
 .uwy {
   z-index: 200 !important;
-  // opacity: .5 !important;
-  opacity: 0 !important;
+  opacity: 1 !important;
 
   transition: opacity 0.5s ease, transform 0.5s ease;
-  // transform: translateY(20px) !important;
 }
 
 .uwy.show {
   opacity: 1 !important;
-  // transform: translateY(0) !important;
 }
 
 .uwy:hover {
   opacity: 1 !important;
-  // transform: translateY(0) !important;
 }
-
-// body .uwy.userway_p5 .userway_buttons_wrapper {
-//   bottom: 20px !important;
-//   left: 20px !important;
-// }
 
 body .uwy.userway_p5 .userway_buttons_wrapper {
   bottom: 20px !important;
   left: 20px !important;
+  right: auto !important;
   z-index: 200 !important;
   opacity: 1;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 body .uwy.userway_p5.show .userway_buttons_wrapper {
   opacity: 1;
-  transform: translateY(0);
 }
 
 body .uwy.userway_p5 .userway_buttons_wrapper:hover {
   opacity: 1;
-  transform: translateY(0);
 }
 
 body .uwy .uai .ups,
