@@ -162,21 +162,28 @@ export class SearchResultsComponent implements AfterViewInit {
         .pipe(
           switchMap((params) => {
             const searchTerm = params['term'];
-            this.searchQuery = searchTerm;
-            this.searchControl.setValue(searchTerm, { emitEvent: false });
-            return this.searchEngineService.search(searchTerm);
+            this.searchQuery = searchTerm ?? '';
+            this.searchControl.setValue(searchTerm ?? '', { emitEvent: false });
+            if (
+              searchTerm == null ||
+              typeof searchTerm !== 'string' ||
+              searchTerm.trim().length === 0
+            ) {
+              this.searchResults = [];
+              return of([]);
+            }
+            return this.searchEngineService.search(searchTerm).pipe(
+              catchError((err) => {
+                console.error('Error fetching search results:', err);
+                return of([]);
+              })
+            );
           })
         )
-        .subscribe(
-          (results) => {
-            this.searchResults = results; //Comment to debug
-            this.showLogo = false;
-          },
-          (error) => {
-            console.error('Error fetching search results:', error);
-            // this.showLogo=false; //Uncomment to debug
-          }
-        );
+        .subscribe((results) => {
+          this.searchResults = results;
+          this.showLogo = false;
+        });
     }
 
     this.setMetaTags();
