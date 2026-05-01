@@ -119,6 +119,8 @@ export class SawqiServiceRequestComponent {
   ];
 
 
+
+
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private metaService: MetaTagsService,
@@ -150,6 +152,8 @@ export class SawqiServiceRequestComponent {
       this.serviceData.serviceDescription =
         'An advanced tool for assessing and monitoring water quality using scientific methods. It provides insights into safety, risks, and environmental health for informed decision-making.';
       // this.serviceData.contactEmail = 'info@swa.gov.sa';
+      this.serviceData.serviceGuideAr= 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Saudi_Water_Quality_Index_Service_AR.pdf',
+      this.serviceData.serviceGuideEn= 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Saudi_Water_Quality_Index_Service_EN.pdf',
       this.showLogo = false
     });
   }
