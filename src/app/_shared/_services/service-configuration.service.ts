@@ -38,7 +38,7 @@ export class ServiceConfigurationService {
     {
       id: 2,
       serviceUrl: '/services/service-calculator/water-bill-calculator',
-      detailsUrl: null,
+      detailsUrl: '/services/water-bill-calculator-details',
       isInternal: false,
       hasRating: true,
       nameEn: 'Water Bill Calculator',
@@ -298,31 +298,21 @@ export class ServiceConfigurationService {
       detailsUrl: '/services/request-non-potable-water-license',
       isInternal: false,
       hasRating: true,
-      nameEn: 'Non-Potable Water Production License Request',
-      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
+      nameEn: 'Request Non-Potable Water License',
+      nameAr: 'طلب ترخيص المياه غير الصالحة للشرب',
     },
     {
-      id: 29,
-      serviceUrl: '/request-service/request-non-potable-water-license',
-      detailsUrl: '/services/request-non-potable-water-license',
+      id: 100,
+      serviceUrl: '/services/service-calculator/water-consumption-calculator',
+      detailsUrl: '/services/water-consumption-calculator-details',
       isInternal: false,
       hasRating: true,
-      nameEn: 'Non-Potable Water Production License Request',
-      nameAr: 'طلب رخصة إنتاج المياه غير صالحة للشرب',
+      nameEn: 'Water Consumption Estimation Calculator',
+      nameAr: 'حاسبة تقدير استهلاك المياه',
     },
-    // ADD CALC TO THE DETAILS HERE WHAT KH UPDATE
-    // {
-    //   id: 30,
-    //   serviceUrl: '/request-service/request-non-potable-water-license',
-    //   detailsUrl: '/services/request-non-potable-water-license',
-    //   isInternal: false,
-    //   hasRating: true,
-    //   nameEn: 'Non-Potable Water Production License Request',
-    //   nameAr: 'حاسبة استهلاك المياه',
-    // },
   ];
 
-  constructor() {}
+  constructor() { }
 
   /**
    * Check if the current URL is a service page (either service or details URL)

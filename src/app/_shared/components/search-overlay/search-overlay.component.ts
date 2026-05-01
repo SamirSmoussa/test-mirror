@@ -14,9 +14,10 @@ import { NewsItem, NewsService } from '../../../features/news/services/news.serv
 
 import { SearchInputComponent } from '../../_forms/search-input/search-input.component';
 import { DgaButtonComponent } from '../../dga-components/dga-button/dga-button.component';
-import test from 'node:test';
 import { NavbarToggleService } from '../../_services/navbar-toggle.service';
-import { SearchResult } from '../../../features/search-results-list/services/search-engine.service';
+import { SearchEngineService, SearchResult } from '../../../features/search-results-list/services/search-engine.service';
+import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
+import { of, Subject } from 'rxjs';
 
 // export interface NewsSearchProps {
 //   id: number;
@@ -56,6 +57,7 @@ export class SearchOverlayComponent {
   currentLang!: string;
   searchText: string | null | undefined = null;
   apiResult: SearchResult[] = [];
+  dynamicSuggestions: SearchResult[] = [];
   form = this.fb.group({
     search: [''],
   });
@@ -82,7 +84,8 @@ export class SearchOverlayComponent {
     private elRef: ElementRef,
     private router: Router,
     private fb: FormBuilder,
-    private NavbarToggle: NavbarToggleService
+    private NavbarToggle: NavbarToggleService,
+    private searchEngineService: SearchEngineService
   ) {
     this.currentLang =
       this.elRef.nativeElement.ownerDocument.documentElement.getAttribute(
@@ -92,6 +95,36 @@ export class SearchOverlayComponent {
     this.NavbarToggle.isOpen.subscribe((isOpen) => {
       this.isOpen = isOpen;
     });
+
+    this.setupSearchSubscription();
+  }
+
+  setupSearchSubscription() {
+    this.form.get('search')?.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap((term: string | null) => {
+        if (!term || term.trim().length < 2) {
+          return of([]);
+        }
+        return this.searchEngineService.search(term).pipe(
+          catchError(() => of([]))
+        );
+      })
+    ).subscribe((results: SearchResult[]) => {
+      this.dynamicSuggestions = results;
+    });
+  }
+
+  onSuggestionClick(suggestion: SearchResult) {
+    this.close();
+    // Navigate to search results page with the suggestion title as the search term
+    // Or if the suggestion has a specific route, we could use that, but requirements say "take him to the search result page"
+    this.router.navigate(['/search'], {
+      queryParams: { term: suggestion.title },
+    });
+    this.form.patchValue({ search: '' });
+    this.dynamicSuggestions = [];
   }
 
   open() {
@@ -106,7 +139,7 @@ export class SearchOverlayComponent {
     });
     // this.isOpen = false || this.NavbarToggle.getValue();
     this.NavbarToggle.toggle(false);
-
+    this.dynamicSuggestions = [];
     this.closeOverlay.emit();
   }
 
@@ -120,7 +153,7 @@ export class SearchOverlayComponent {
   search() {
     this.searchText = this.form.value.search;
     // const mockSearchText=this.searchText.toString();
-    if (this.searchText !== null) {
+    if (this.searchText !== null && this.searchText !== undefined && this.searchText.trim() !== '') {
       //Not used anymore
       // this.searchEngineService.search(this.searchText).subscribe({
       //   next: (results) => {
@@ -139,7 +172,9 @@ export class SearchOverlayComponent {
       this.router.navigate(['/search'], {
         queryParams: { term: this.searchText },
       });
+      this.form.patchValue({ search: '' });
       this.searchText = '';
+      this.dynamicSuggestions = [];
     }
   }
 
