@@ -140,8 +140,12 @@ export class DgaRegulationsRulesComponent implements OnInit {
     },
 
     {
-      external: true,
-      id: this.cdn + 'Reports/Regulations_Governing_the_Licensee%E2%80%99s_Compliance_in_Providing_Water_Services.pdf',
+      external: this.en === 'ar' ? false : true,
+      id:
+        this.en === 'ar'
+          ? 'Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services'
+          : this.cdn +
+          'Reports/Regulations_Governing_the_Licensee%E2%80%99s_Compliance_in_Providing_Water_Services.pdf',
       TitleAr: 'قواعد التزام المرخص له بأنشطة تقديم خدمات المياه',
       TitleEn:
         'Regulations Governing the Licensee’s Compliance in Providing Water Services',
@@ -150,9 +154,13 @@ export class DgaRegulationsRulesComponent implements OnInit {
     },
 
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Plans_and_Development_Projects.pdf',
+      id:
+        this.en === 'ar'
+          ? 'Regulations_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Developments_and_Development_Projects'
+          : this.cdn +
+          'Reports/Rules_for_the_Provision_of_Water_and_Wastewater_Services_to_Approved_Plans_and_Development_Projects.pdf',
       TitleAr:
         'قواعد إيصال خدمات المياه والصرف الصحي للمخططات المعتمدة والمشاريع التنموية',
       TitleEn:
@@ -202,15 +210,17 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Guidance Manual For Environmental Compliance In The Water Sector',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id:
-        this.cdn +
+      id: this.en === "ar"
+        ? this.cdn +
+        'Reports/Guidance_Manual_for_Environmental_Compliance_in_the_Water_Sector.pdf'
+        : this.cdn +
         'Reports/Guidance_Manual_For_Environmental_Compliance_In_The_Water_Sector.pdf',
     },
 
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_and_Conditions_for_the_Off-Grid_Water_Distribution_Activities_License.pdf',
+      id: this.en === 'ar' ? 'Rules_and_Conditions_for_Off-Grid_Water_Distribution_Activities' : this.cdn + 'Reports/Rules_and_Conditions_for_the_Off-Grid_Water_Distribution_Activities_License.pdf',
       TitleAr: 'قواعد وشروط مزاولة نشاط توزيع المياه اللاشبكية',
       TitleEn:
         'Rules and Conditions for the Off-Grid Water Distribution Activities License',
@@ -219,9 +229,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
     },
 
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_and_Conditions_for_the_Wastewater_Collection_and_Transportation_License.pdf',
+      id: this.en === 'ar' ? 'Rules_and_Conditions_for_the_License_to_Collect_and_Transport_Wastewater' : this.cdn + 'Reports/Rules_and_Conditions_for_the_Wastewater_Collection_and_Transportation_License.pdf',
       TitleAr: 'قواعد وشروط رخصة تجميع ونقل مياه الصرف الصحي',
       TitleEn:
         'Rules and Conditions for the Wastewater Collection and Transportation License',
@@ -252,9 +262,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
     // },
 
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Water_Distribution_Activity_Code.pdf',
+      id: this.en === 'ar' ? 'water_distribution_activity_code' : this.cdn + 'Reports/Water_Distribution_Activity_Code.pdf',
       TitleAr: 'كود نشاط توزيع المياه',
       TitleEn: 'Water Distribution Activity Code',
       categoryAr: 'الأكواد والمعايير',
@@ -293,9 +303,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
     // },
 
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Council_of_Ministers_Resolution_No._%28918%29%2C_dated_28101445H_%28The_Regulatory_Arrangements_of_Saudi_Water_Authority%29.pdf',
+      id: this.en === 'ar' ? "1" : this.cdn + 'Reports/Council_of_Ministers_Resolution_No._%28918%29%2C_dated_28101445H_%28The_Regulatory_Arrangements_of_Saudi_Water_Authority%29.pdf',
       TitleAr:
         'قرار مجلس الوزراء رقم (918)، بتاريخ 28/ 10/ 1445هـ، والترتيبات التنظيمية للهيئة السعودية للمياه',
       TitleEn:
@@ -313,9 +323,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Regulations and rules',
     },
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Regulatory_Controls_on_the_Determination_of_Repair_Costs_and_the_Assessment_of_Compensation_for_Utility_Loss.pdf',
+      id: this.en === 'ar' ? "Rules_for_determining_repair_costs_for_lost_utility_benefits" : this.cdn + 'Reports/Regulatory_Controls_on_the_Determination_of_Repair_Costs_and_the_Assessment_of_Compensation_for_Utility_Loss.pdf',
       TitleAr:
         'الضوابط الخاصة بتحديد تكاليف الإصلاح، وتقدير التعويضات عن المنفعة التي فقدها المرفق',
       TitleEn:
@@ -397,9 +407,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
     //   categoryEn: 'Decisions',
     // }
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/High%20_Order_No._%2832508%29%2C_dated_471439H.pdf',
+      id: this.en === 'ar' ? "13" : this.cdn + 'Reports/High%20_Order_No._%2832508%29%2C_dated_471439H.pdf',
       TitleAr:
         'الأمر السامي رقم 32508، بتاريخ 4/ 7/ 1439هـ، بشأن توجيهات الإستراتيجية​ الوطنية للمياه',
       TitleEn: 'High Order No. (32508), dated 4/7/1439H',
@@ -407,9 +417,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Decisions',
     },
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_for_Detecting%2C_Documenting%2C_and_Investigating_Violations_of_the_Water_Law_Provisions_within_the_Authority’s_Jurisdiction.pdf',
+      id: this.en === 'ar' ? "14" : this.cdn + 'Reports/Rules_for_Detecting%2C_Documenting%2C_and_Investigating_Violations_of_the_Water_Law_Provisions_within_the_Authority’s_Jurisdiction.pdf',
       TitleAr:
         'قواعد ضبط وإثبات مخالفات أحكام نظام المياه المتعلقة باختصاصات الهيئة، والتحقيق​ فيها',
       TitleEn:
@@ -418,18 +428,18 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Licensing_Rules_and_Procedures.pdf',
+      id: this.en === 'ar' ? 'Licensing_Rules_and_Procedures' : this.cdn + 'Reports/Licensing_Rules_and_Procedures.pdf',
       TitleAr: 'قواعد وإجراءات الرخص',
       TitleEn: 'Licensing Rules and Procedures',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_of_Procedure_for_the_Committees_for_Review_and_Adjudication_of_Violations_of_the_Water_Law_Provisions_Related_to_the_SWA_Jurisdiction.pdf',
+      id: this.en === 'ar' ? "16" : this.cdn + 'Reports/Rules_of_Procedure_for_the_Committees_for_Review_and_Adjudication_of_Violations_of_the_Water_Law_Provisions_Related_to_the_SWA_Jurisdiction.pdf',
       TitleAr:
         'قواعد عمل لجان النظر، والفصل​ في مخالفات أحكام نظام المياه المتعلقة باختصاص الهيئة',
       TitleEn:
@@ -438,9 +448,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
     },
     {
-      external: true,
+      external: this.en === 'ar' ? false : true,
 
-      id: this.cdn + 'Reports/Rules_for_Risk%2C_Emergency%2C_and_Business_Continuity_Management_for_Licensees_Engaged_in_Water_Services_Activities.pdf',
+      id: this.en === 'ar' ? "17" : this.cdn + 'Reports/Rules_for_Risk%2C_Emergency%2C_and_Business_Continuity_Management_for_Licensees_Engaged_in_Water_Services_Activities.pdf',
       TitleAr:
         'قواعد إدارة المخاطر والطوارئ، واستمرارية​ الأعمال للجهات المرخص لها بتقديم أنشطة خدمات المياه',
       TitleEn:
@@ -460,8 +470,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
       // الرابط المحدث بعد تعديل اسم الملف في لينكس
-      id:
-        this.cdn +
+      id: this.en === "ar"
+        ? this.cdn + 'Reports/7-القواعد_الإجرائية_لمراقبة_معايير_جودة_مياه_الشرب_غير_المعبأة.pdf'
+        : this.cdn +
         'Reports/Procedural_Rules_for_Monitoring_Standards_of_Non-Bottled_Drinking_Water_Quality.pdf',
     },
     {
@@ -471,7 +482,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Regulatory Framework for Non-Networked Water Services',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Regulatory_Framework_for_Non-Networked_Water_Services.pdf',
+      id: this.en === "ar"
+        ? this.cdn + 'Reports/الاطار_التنظيمي_لخدمات_المياه_اللاشبكية_2.pdf'
+        : this.cdn + 'Reports/Regulatory_Framework_for_Non-Networked_Water_Services.pdf',
     },
     {
       external: true,
@@ -480,8 +493,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
         'Governance Rules and Management of Non-Compliance Cases Related to the Quality of Unbottled Drinking Water',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id:
-        this.cdn +
+      id: this.en === 'ar'
+        ? this.cdn + 'Reports/23-القواعد_حوكمة_وإدارة_حالات_حيود_جودة_مياه_الشرب_غير_المعبأة.pdf'
+        : this.cdn +
         'Reports/Governance_Rules_and_Management_of_Non-Compliance_Cases_Related_to_the_Quality_of_Unbottled_Drinking_Water.pdf',
     },
     {
@@ -490,7 +504,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
       TitleEn: 'Regulatory Framework for Water Filling Stations',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id: this.cdn + 'Reports/Regulatory_Framework_for_Water_Filling_Stations.pdf',
+      id: this.en === 'ar'
+        ? this.cdn + 'Reports/24-الاطار_التنظيمي_لمحطات_التعبئة_النهائي.pdf'
+        : this.cdn + 'Reports/Regulatory_Framework_for_Water_Filling_Stations.pdf',
     },
     {
       // not found in cdn
@@ -500,9 +516,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
         'Technical Codes of the Water Services Chain Governance Guidelines',
       categoryAr: 'الأكواد والمعايير',
       categoryEn: 'Codes and Standards',
-      id:
-        this.cdn +
-        'Reports/Technical_Codes_of_the_Water_Services_Chain_Governance_Guidelines.pdf',
+      id: this.en === 'ar'
+        ? this.cdn + 'Reports/25-دليل_حوكمة_الأكواد_الفنية_لسلسلة_خدمات_المياه.pdf'
+        : this.cdn + 'Reports/Technical_Codes_of_the_Water_Services_Chain_Governance_Guidelines.pdf',
     },
     {
       external: true,
@@ -512,9 +528,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
         'Guidelines for Handling Damages to Public Facilities Caused by the Licensee or its Contractors',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id:
-        this.cdn +
-        'Reports/Guidelines_for_Handling_Damages_to_Public_Facilities_Caused_by_the_Licensee_or_its_Contractors.pdf',
+      id: this.en === 'ar'
+        ? this.cdn + 'Reports/26-القواعد_الإرشادية_للتعامل_مع_إضرار_المرخص_له_أو_مقاوليه_على_المرافق_العامة.pdf'
+        : this.cdn + 'Reports/Guidelines_for_Handling_Damages_to_Public_Facilities_Caused_by_the_Licensee_or_its_Contractors.pdf',
     },
 
     {
@@ -548,9 +564,9 @@ export class DgaRegulationsRulesComponent implements OnInit {
         'Guiding Rules for Local Content and Localization',
       categoryAr: 'الأدلة والقواعد والأطر التنظيمية',
       categoryEn: 'Guides, Rules and Regulatory Frameworks',
-      id:
-        this.cdn +
-        'Reports/Guiding_Rules_for_Local_Content_and_Localization.pdf',
+      id: this.en === 'ar'
+        ? this.cdn + 'Reports/29-قواعد_المحتوى_المحلي_والتوطين_لأنشطة_تقديم_خدمات_المياه.pdf'
+        : this.cdn + 'Reports/Guiding_Rules_for_Local_Content_and_Localization.pdf',
     },
     {
       // not found in cdn
