@@ -52,8 +52,8 @@ export class ServiceLvlComponent {
         "en": "Escalating Complaints Request"
       },
       "expectedTime": {
-        "ar": "10 أيام",
-        "en": "10 days"
+        "ar": "5 أيام",
+        "en": "5 days"
       },
       "serviceAvailability": {
         "ar": "24/7",
@@ -127,8 +127,8 @@ export class ServiceLvlComponent {
         "en": "Non-Networked Water Services License Request (Tanker)"
       },
       "expectedTime": {
-        "ar": "15 يومًا",
-        "en": "15 days"
+        "ar": "ترخيص فوري",
+        "en": "Instant License"
       },
       "serviceAvailability": {
         "ar": "24/7",
@@ -155,8 +155,8 @@ export class ServiceLvlComponent {
     {
       "id": 8,
       "mainService": {
-        "ar": "إنتاج المياه المحلاة",
-        "en": "Production of Desalinated Water"
+        "ar": "محطة تعبئة المياه الصالحة للشرب (إنتاج المياه المحلاة)",
+        "en": "Potable Water Filling Station (Production of Desalinated Water)"
       },
       "expectedTime": {
         "ar": "15 يومًا",
@@ -170,8 +170,8 @@ export class ServiceLvlComponent {
     {
       "id": 9,
       "mainService": {
-        "ar": "إنتاج المياه المنقاة",
-        "en": "Production of Purified Water"
+        "ar": "محطة تعبئة المياه الصالحة للشرب (إنتاج المياه المنقاة)",
+        "en": "Potable Water Filling station (Production of Purified Water)"
       },
       "expectedTime": {
         "ar": "15 يومًا",
@@ -245,21 +245,6 @@ export class ServiceLvlComponent {
     {
       "id": 14,
       "mainService": {
-        "ar": "معالجة مياه الصرف الصحي",
-        "en": "Wastewater Treatment"
-      },
-      "expectedTime": {
-        "ar": "15 يومًا",
-        "en": "15 days"
-      },
-      "serviceAvailability": {
-        "ar": "24/7",
-        "en": "24/7"
-      }
-    },
-    {
-      "id": 15,
-      "mainService": {
         "ar": "نقل وتوزيع المياه المعالجة",
         "en": "Transport and Distribution of Treated Water"
       },
@@ -273,37 +258,7 @@ export class ServiceLvlComponent {
       }
     },
     {
-      "id": 16,
-      "mainService": {
-        "ar": "إنتاج المياه المنقاة من المحطات المصغرة",
-        "en": "Production of Purified Water from small stations"
-      },
-      "expectedTime": {
-        "ar": "15 يومًا",
-        "en": "15 days"
-      },
-      "serviceAvailability": {
-        "ar": "24/7",
-        "en": "24/7"
-      }
-    },
-    {
-      "id": 17,
-      "mainService": {
-        "ar": "إنتاج المياه المحلاة من المحطات المصغرة",
-        "en": "Production of Desalinated Water from small stations"
-      },
-      "expectedTime": {
-        "ar": "15 يومًا",
-        "en": "15 days"
-      },
-      "serviceAvailability": {
-        "ar": "24/7",
-        "en": "24/7"
-      }
-    },
-    {
-      "id": 18,
+      "id": 15,
       "mainService": {
         "ar": "طلب الدعم التنظيمي",
         "en": "Organization Support Request"
@@ -318,7 +273,7 @@ export class ServiceLvlComponent {
       }
     },
     {
-      "id": 19,
+      "id": 16,
       "mainService": {
         "ar": "تواصل مع معالي رئيس الهيئة السعودية للمياه",
         "en": "Contact His Excellency the President  of the Saudi Water Authority"
@@ -333,7 +288,7 @@ export class ServiceLvlComponent {
       }
     },
     {
-      "id": 20,
+      "id": 17,
       "mainService": {
         "ar": "طلب البيانات المفتوحة",
         "en": "Request Open Data"
@@ -346,7 +301,97 @@ export class ServiceLvlComponent {
         "ar": "24/7",
         "en": "24/7"
       }
-    }
+    },
+    {
+      "id": 18,
+      "mainService": {
+        "ar": "خدمة الاستعلام عن التراخيص",
+        "en": "License Inquiry Service"
+      },
+      "expectedTime": {
+        "ar": "استعلام فوري",
+        "en": "Instant Inquiry"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
+    {
+      "id": 19,
+      "mainService": {
+        "ar": "الاستعلام عن رخص المياه اللاشبكية (صهريج)",
+        "en": "Inquiry about a non-network water license (Tanker)"
+      },
+      "expectedTime": {
+        "ar": "استعلام فوري",
+        "en": "Instant Inquiry"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
+    {
+      "id": 20,
+      "mainService": {
+        "ar": "خدمة الدفع الإلكتروني",
+        "en": "Payment Service"
+      },
+      "expectedTime": {
+        "ar": "دفع فوري",
+        "en": "Instant Payment"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
+    {
+      "id": 21,
+      "mainService": {
+        "ar": "حاسبة تقدير استهلاك المياه",
+        "en": "Water Consumption Estimation Calculator"
+      },
+      "expectedTime": {
+        "ar": "حساب فوري",
+        "en": "Instant Calculation"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
+    {
+      "id": 22,
+      "mainService": {
+        "ar": "مؤشر جودة المياه السعودي",
+        "en": "Saudi Water Quality Index"
+      },
+      "expectedTime": {
+        "ar": "حساب فوري",
+        "en": "Instant calculation"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
+    {
+      "id": 23,
+      "mainService": {
+        "ar": "ترخيص محطة تعبئة المياه",
+        "en": "License for a Water Filling Station"
+      },
+      "expectedTime": {
+        "ar": "15 يومًا",
+        "en": "15 days"
+      },
+      "serviceAvailability": {
+        "ar": "24/7",
+        "en": "24/7"
+      }
+    },
   ]
 
   keywords = {
