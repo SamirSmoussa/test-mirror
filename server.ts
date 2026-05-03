@@ -384,7 +384,7 @@ if (fs.existsSync(searchIndexFilePath)) {
 
 
   //Used to return the results for searched term (both paths — CDN/proxies often 301 `/api/search` → `/api/search/` and `**` would otherwise return HTML)
-  server.get(['/api/search', '/api/search/'], (req, res) => {
+  server.get(['/api/search'], (req, res) => {
     const term = req.query['term'] as string | undefined;
     if (!term) {
       return res.status(400).json({ error: 'Search term is required' });

@@ -23,7 +23,7 @@ export class SearchEngineService {
     // console.log(`/api/search?term=${encodeURIComponent(term)}`);
     const base = this.baseUrl.replace(/\/+$/, '');
     return this.http.get<SearchResult[]>(
-      `${base}/api/search/?term=${encodeURIComponent(term)}`
+      `${base}/api/search?term=${encodeURIComponent(term)}`
     );
   }
 }
