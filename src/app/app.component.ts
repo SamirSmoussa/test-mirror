@@ -80,12 +80,12 @@ interface botpressEvent {
     ]),
   ],
 })
-export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+export class AppComponent implements OnInit, AfterViewInit {
   currentLang: string = 'ar';
   isInitialLoad = true;
   @ViewChild(SearchOverlayComponent) searchOverlay!: SearchOverlayComponent;
 
-  private observer!: MutationObserver;
+  // private observer!: MutationObserver;
 
   openSearchOverlay() {
     this.searchOverlay.open();
@@ -616,66 +616,66 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       }, 0); // Adjust the delay as necessary
     }
 
-    ////START-HAMS AI CHATBOT
-    ////Hams Ai chat widget button alignment for english only. 
-    ////default arabic alignment is fine, it doesn't overlap with userway in arabic.
-    ////overlap issue with userway button is only in english
-    this.observer = new MutationObserver(() => {
-      this.applyHamsAiWidgetAlignmentForEnglishOnly();
-    });
+    // ////START-HAMS AI CHATBOT
+    // ////Hams Ai chat widget button alignment for english only. 
+    // ////default arabic alignment is fine, it doesn't overlap with userway in arabic.
+    // ////overlap issue with userway button is only in english
+    // this.observer = new MutationObserver(() => {
+    //   this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // });
 
-    this.observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
+    // this.observer.observe(document.body, {
+    //   childList: true,
+    //   subtree: true
+    // });
 
-    // Run once initially
-    this.applyHamsAiWidgetAlignmentForEnglishOnly();
-    ////END-HAMS AI CHATBOT
+    // // Run once initially
+    // this.applyHamsAiWidgetAlignmentForEnglishOnly();
+    // ////END-HAMS AI CHATBOT
   }
 
-  applyHamsAiWidgetAlignmentForEnglishOnly() {    
-    const isArabic = document.dir === 'rtl';
-    var button = document.querySelector('#hams-widget-root button') as HTMLElement;
-    var dialog = document.querySelector('#hams-widget-portal #radix-_r_0_') as HTMLElement;
+  // applyHamsAiWidgetAlignmentForEnglishOnly() {    
+  //   const isArabic = document.dir === 'rtl';
+  //   var button = document.querySelector('#hams-widget-root button') as HTMLElement;
+  //   var dialog = document.querySelector('#hams-widget-portal #radix-_r_0_') as HTMLElement;
 
-    // fallback for shadow DOM
-    const container = document.getElementById('hams-widget-container');
-    if (!button) {
-      button = container?.shadowRoot?.querySelector('button') as HTMLElement;
-    }    
-    if(!dialog)
-    {
-      dialog = container?.shadowRoot?.querySelector('#radix-_r_0_') as HTMLElement;
-    }
+  //   // fallback for shadow DOM
+  //   const container = document.getElementById('hams-widget-container');
+  //   if (!button) {
+  //     button = container?.shadowRoot?.querySelector('button') as HTMLElement;
+  //   }    
+  //   if(!dialog)
+  //   {
+  //     dialog = container?.shadowRoot?.querySelector('#radix-_r_0_') as HTMLElement;
+  //   }
 
-    if (button) {
-      this.renderer.setStyle(button, 'position', 'fixed');
-      this.renderer.setStyle(button, 'bottom', '20px');
+  //   if (button) {
+  //     this.renderer.setStyle(button, 'position', 'fixed');
+  //     this.renderer.setStyle(button, 'bottom', '20px');
 
-      if (!isArabic) {
-        this.renderer.setStyle(button, 'right', '20px');
-        this.renderer.setStyle(button, 'left', 'auto');
-      }
-    }
+  //     if (!isArabic) {
+  //       this.renderer.setStyle(button, 'right', '20px');
+  //       this.renderer.setStyle(button, 'left', 'auto');
+  //     }
+  //   }
 
-    if (dialog) {
-      // this.renderer.setStyle(dialog, 'position', 'fixed');
-      // this.renderer.setStyle(dialog, 'bottom', '20px');
+  //   if (dialog) {
+  //     // this.renderer.setStyle(dialog, 'position', 'fixed');
+  //     // this.renderer.setStyle(dialog, 'bottom', '20px');
 
-      if (!isArabic) {        
-        this.renderer.setStyle(dialog, 'right', '20px');
-        this.renderer.setStyle(dialog, 'left', 'auto');
-      }
-    }
-  }
+  //     if (!isArabic) {        
+  //       this.renderer.setStyle(dialog, 'right', '20px');
+  //       this.renderer.setStyle(dialog, 'left', 'auto');
+  //     }
+  //   }
+  // }
 
-  ngOnDestroy(): void {
-    //// FOR HAMS AI CHATBOT
-    if (this.observer) {
-      this.observer.disconnect();
-    }
-  }
+  // ngOnDestroy(): void {
+  //   //// FOR HAMS AI CHATBOT
+  //   if (this.observer) {
+  //     this.observer.disconnect();
+  //   }
+  // }
 
   // ngAfterViewChecked() {
   //   console.log("ngAfterViewChecked");
