@@ -6,6 +6,7 @@ import { DgaCoopTrainingFormComponent } from './features/coop-training/component
 import { environment } from '../environments/environment';
 import { EventsCalendarComponent } from './features/events-calendar/components/events-calendar/events-calendar.component';
 import { SystemMaintenanceComponent } from './features/static-pages/components/system-maintenance/system-maintenance.component';
+// import { DgaComplaintComponent } from './features/complaint-v1/components/dga-complaint/dga-complaint.component';
 // import { SystemMaintenanceGuard } from './core/guards/system-maintenance.guard';
 
 //TODO: removed the guard if not using feature flags, can be done in a better way in root/parent
