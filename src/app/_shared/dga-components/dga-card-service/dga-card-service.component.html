@@ -49,8 +49,8 @@
 
   <!-- Button section -->
   <div class="mt-auto  w-fit">
-    @if(data.id == '18' || data.id == '22') {
-      <a  [href]="data.id == '18' ? environment.eservicesUrl + '/ComplaintEscalationRequest': environment.eservicesUrl + '/ComplaintInquiryRequest'" 
+    @if(data.id == '18') {
+      <a  [href]="environment.eservicesUrl + '/ComplaintEscalationRequest'" 
        target="_blank">
         <app-dga-button [title]="en == 'en' ? 'Service details' : 'تفاصيل الخدمة'"
         [color]="'bg-[var(--dga-primary-btn-color)] hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'"></app-dga-button>

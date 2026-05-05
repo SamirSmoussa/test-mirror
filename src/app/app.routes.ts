@@ -6,6 +6,7 @@ import { DgaCoopTrainingFormComponent } from './features/coop-training/component
 import { environment } from '../environments/environment';
 import { EventsCalendarComponent } from './features/events-calendar/components/events-calendar/events-calendar.component';
 import { SystemMaintenanceComponent } from './features/static-pages/components/system-maintenance/system-maintenance.component';
+import { DgaComplaintComponent } from './features/complaint-v1/components/dga-complaint/dga-complaint.component';
 // import { SystemMaintenanceGuard } from './core/guards/system-maintenance.guard';
 
 //TODO: removed the guard if not using feature flags, can be done in a better way in root/parent
@@ -129,15 +130,15 @@ export const routes: Routes = [
   // },
 
   // v1
-  // {
-  //   path: 'inquiry-complaints',
-  //   redirectTo: '/services/request-service/inquiry-complaints',
-  //   pathMatch: 'full',
-  // },
-  // {
-  //   path: 'services/request-service/inquiry-complaints',
-  //   component: DgaComplaintComponent,
-  // },
+  {
+    path: 'inquiry-complaints',
+    redirectTo: '/services/request-service/inquiry-complaints',
+    pathMatch: 'full',
+  },
+  {
+    path: 'services/request-service/inquiry-complaints',
+    component: DgaComplaintComponent,
+  },
 
   // Complaints - All lazy loaded
   {
@@ -154,19 +155,19 @@ export const routes: Routes = [
         (m) => m.DgaComplaintV2Component,
       ),
   },
-  {
-    path: 'inquiry-complaints',
-    redirectTo: '/services/request-service/inquiry-complaints',
-    pathMatch: 'full',
-  },
-  {
-    path: 'services/request-service/inquiry-complaints',
+  // {
+  //   path: 'inquiry-complaints',
+  //   redirectTo: '/services/request-service/inquiry-complaints',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'services/request-service/inquiry-complaints',
 
-    loadComponent: () =>
-      import('./features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component').then(
-        (m) => m.DgaComplaintV2Component,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component').then(
+  //       (m) => m.DgaComplaintV2Component,
+  //     ),
+  // },
 
   // Visit President
   {
