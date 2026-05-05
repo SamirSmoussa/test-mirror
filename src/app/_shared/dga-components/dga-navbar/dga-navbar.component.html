@@ -11,6 +11,53 @@
   class="text-base sm:text-sm top-0 w-full z-50 border-b border-[var(--dga-gray-border-color)] transition-all ease-linear duration-100">
   <!-- Desktop Version .-->
 
+  <!-- survey -->
+  <div class="bg-[#1b5b3f] text-white py-3 md:py-4 px-6 2xl:px-12 w-full md:text-base transition-all duration-300">
+    <div class="mx-auto max-w-[1550px] flex flex-col xl:flex-row items-center justify-between gap-3 xl:gap-6">
+
+      <!-- Top Row on Mobile / Left Side on Desktop -->
+      <div class="flex w-full xl:w-auto items-center justify-between xl:justify-start gap-4 shrink-0">
+        <!-- DGA Logo -->
+        <img src="assets/images/dga-icons/dga_logo_white.svg" alt="DGA" class="h-8 md:h-10 xl:h-auto">
+
+        <!-- Mobile Button & Arrow (Visible only on small screens) -->
+        <div class="flex xl:hidden items-center gap-2">
+          <a href="https://dxmisurvey.my.gov.sa/survey/p/steps/1/5b4fe765-4b83-4242-9613-efbd77349619/register" target="_blank" class="bg-white text-[--dga-black-text-color] text-[12px] font-semibold px-2 py-1.5 rounded-md flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors shadow-sm">
+            <span>{{ en == 'en' ? 'Start Evaluation' : 'بدء التقييم' }}</span>
+            <i class="fa-solid fa-external-link-alt"></i>
+          </a>
+          <button class="text-white w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors focus:outline-none focus:ring-0 outline-none" (click)="toggleSurveyText()">
+            <i class="fa-solid transition-transform duration-300 text-sm" [ngClass]="isSurveyTextOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="hidden xl:block w-[1px] h-10 bg-white/30 mx-1"></div>
+      
+      <!-- Paragraph Content -->
+      <div class="w-full transition-all duration-300 overflow-hidden" [ngClass]="isSurveyTextOpen ? 'max-h-[500px] opacity-100 mt-2 xl:mt-0' : 'max-h-0 opacity-0 xl:max-h-[500px] xl:opacity-100'">
+        <p class="leading-relaxed text-sm xl:text-base text-center xl:text-start">
+          <ng-container *ngIf="en == 'en'">
+            Your participation in the “Rate Your Digital Experience Survey 2026” contributes to improving and developing the official website of the Saudi Water Authority and enhancing the quality of our digital services.<br>All data will be treated confidentially and securely, and will only be accessed by authorized official entities.
+          </ng-container>
+          <ng-container *ngIf="en != 'en'">
+            مشاركتكم في تعبئة استبيان “ قيم تجربتك الرقمية 2026 “ تساهم  في تحسين وتطوير الموقع الرسمي للهيئة السعودية للمياه ورفع جودة خدماتنا الرقمية.<br>ستُعامل البیانات بشكل سريّ وآمن، ولن تطّلع علیھا إلا الجھات الرسمیة المخولة بذلك.
+          </ng-container>
+        </p>
+      </div>
+
+      <!-- Desktop Button (Visible only on desktop) -->
+      <div class="hidden xl:flex items-center shrink-0 ms-0 xl:ms-2">
+        <a href="https://dxmisurvey.my.gov.sa/survey/p/steps/1/5b4fe765-4b83-4242-9613-efbd77349619/register" target="_blank" class="bg-white text-[--dga-black-text-color] text-[14px] font-semibold px-4 py-2 rounded-md flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors shadow-sm">
+          <span class="text-lg">{{ en == 'en' ? 'Start Evaluation' : 'بدء التقييم' }}</span>
+          <i class="fa-solid fa-external-link-alt text-lg"></i>
+        </a>
+      </div>
+      
+    </div>
+  </div>
+
   <!-- Verify  -->
   <div class="bg-[#F3F4F6]">
     <div class="mx-auto max-w-[1500px] flex flex-col justify-center bg-[#F3F4F6] px-4 2xl:px-12 py-2">
@@ -110,7 +157,7 @@
             rel="noopener noreferrer"
             class="link-DGA hover:underline"
           >
-            20250417616
+            20260422173
           </a>
         </h2>
       </div> -->
@@ -125,7 +172,7 @@
           : "مسجل لدى هيئة الحكومة الرقمية برقم : "
           }}
           <span (click)="openLink()" class="link-DGA hover:underline cursor-pointer">
-            20250417616
+            20260422173
           </span>
         </h2>
       </div>
