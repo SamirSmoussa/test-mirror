@@ -71,6 +71,11 @@ export class DgaNavbarComponent implements OnInit {
     return this.sharedService.getAuthoritySection();
   }
 
+  isSurveyTextOpen = true;
+  toggleSurveyText() {
+    this.isSurveyTextOpen = !this.isSurveyTextOpen;
+  }
+
   isMobileMenuOpen = false;
   toggleMenu2() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
