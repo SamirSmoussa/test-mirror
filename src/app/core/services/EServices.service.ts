@@ -44,6 +44,8 @@ export class EServicesService {
             'حاسبة فاتورة المياه تساعد المستخدمين في تقدير فاتورة المياه بناءً على استهلاكهم، حيث تحسب التكاليف وفقًا للاستهلاك والتعريفات المطبقة، مما يسهل إدارة نفقات المياه.',
           serviceLink: '/services/service-calculator/water-bill-calculator',
           category: 'Calculator',
+          serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Water_Bill_Calculator_Service_AR.pdf',
+          serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Water_Bill_Calculator_Service_EN.pdf',
           steps: [
             {
               id: 1,
@@ -93,6 +95,8 @@ export class EServicesService {
           'حاسبة تقدير استهلاك المياه تساعدك في تقدير استهلاكك الشهري بشكل تقريبي بناءً على عدد الأفراد واستخداماتك اليومية، لتتمكن من تقدير استهلاكك ورفع الكفاءة في استخدام المياه.',
         serviceLink: '/services/service-calculator/water-consumption-calculator',
         category: 'Calculator',
+        serviceGuideAr: 'https://swa-cdn.swa.gov.sa/ServiceGuides/ar/Water_Consumption_Estimation_Calculator_Service_AR.pdf',
+        serviceGuideEn: 'https://swa-cdn.swa.gov.sa/ServiceGuides/en/Water_Consumption_Estimation_Calculator_Service_EN.pdf',
         steps: [
           {
             id: 1,

@@ -523,10 +523,10 @@ export class DgaBillCalculatorComponent {
       value: 'calculator',
       label: this.en === 'en' ? 'Bill Calculator' : 'حاسبة فاتورة المياه',
     },
-    {
-      value: 'details',
-      label: this.en === 'en' ? 'Service details' : 'تفاصيل الخدمة',
-    },
+    // {
+    //   value: 'details',
+    //   label: this.en === 'en' ? 'Service details' : 'تفاصيل الخدمة',
+    // },
   ];
   selctedType = 'calculator';
 
