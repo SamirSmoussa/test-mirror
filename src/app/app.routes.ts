@@ -164,8 +164,8 @@ export const routes: Routes = [
     path: 'services/request-service/inquiry-complaints',
 
     loadComponent: () =>
-      import('./features/complaint-v2/components/dga-complaint-v2/dga-complaint-v2.component').then(
-        (m) => m.DgaComplaintV2Component,
+      import('./features/complaint-inquiry-crm/complaint-inquiry-crm.component').then(
+        (m) => m.ComplaintInquiryCrmComponent,
       ),
   },
 

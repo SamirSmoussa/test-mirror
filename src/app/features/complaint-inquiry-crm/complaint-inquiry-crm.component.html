@@ -1,0 +1,73 @@
+@if (showLogo) {
+<app-dga-loader></app-dga-loader>
+}
+
+<app-dga-page-container [previousRoutes]="previousRoutes" [pageName]="pageName" [language]="language"
+    [isBodyOverlapped]="true" [headerContent]="headerContent">
+    <!-- overlapped page -->
+    <section>
+        <form [formGroup]="inquiryForm" (ngSubmit)="inquiryComplaint()" class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-10 items-end">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('complaintId'))"
+                    [label]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'"
+                    [placeholder]="en == 'en' ? 'Complaint Number' : 'رقم الشكوى'" [isRequired]="true"
+                    [isNumericOnly]="true" (input)="onQueryComplaintIdNumberInput($event)">
+                </app-text-input-modern-2>
+                <app-text-input-modern-2 [formControl]="$any(inquiryForm.get('nationalId'))"
+                    [label]="en == 'en' ? 'National ID/Iqama' : 'رقم الهوية / الإقامة'"
+                    [placeholder]="en == 'en' ? '109*******' : 'ادخل رقم الهوية / الإقامة'" [isRequired]="true"
+                    [exactLength]="10" [isNumericOnly]="true" (input)="onQuerynationalIdNumberInput($event)"
+                    [customErrorMsg]="en === 'en' ?'Please enter a valid 10-digit number starting with 1 (for Saudi ID) or 2 (for Iqama)' :'يرجى إدخال رقم هوية صحيح مكوّن من 10 أرقام، ويبدأ بـ 1 للهوية الوطنية أو 2 للإقامة.'"
+                    [startsWith]="['1', '2']">
+                </app-text-input-modern-2>
+            </div>
+            <!-- <button> -->
+            <div class="grid grid-cols-1 justify-self-end">
+                <app-dga-button [type]="'submit'" [disabled]="inquiryForm.invalid || isLoading"
+                    [title]="language === 'ar' ? 'الاستعلام' : 'Inquiry'" [color]="
+            'bg-[var(--dga-primary-btn-color)] text-nowrap  hover:bg-[var(--dga-primary-btn-color-hover)] active:bg-[var(--dga-primary-btn-color-active)] text-white'
+          "></app-dga-button>
+            </div>
+            <!-- </button> -->
+        </form>
+
+        <!-- table -->
+        @if (complaints.length > 0) {
+        <table class="w-full mt-12 border border-gray-200 rounded-xl overflow-hidden">
+            <!-- table head -->
+            <thead class="bg-[#e9ecef]">
+                <tr class="h-14">
+                    <th class="px-6">#</th>
+                    <th class="px-6">{{ language === 'ar' ? 'رقم الشكوى' : 'Complaint Number' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'موضوع الشكوى' : 'Complaint Subject' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'المنطقة' : 'Region' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'الجهة المختصة' : 'Responsible Authority' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'الحالة' : 'Status' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'الرد' : 'Response' }}</th>
+                    <th class="px-6">{{ language === 'ar' ? 'الملفات' : 'Attachments' }}</th>
+                </tr>
+            </thead>
+            <!-- table body -->
+            <tbody>
+                @for (complaint of complaints; track complaint.complaintId; let i = $index) {
+                <tr class="border-b h-14">
+                    <td class="px-6 text-center">{{ i + 1 }}</td>
+                    <td class="px-6 text-center">{{ complaint.complaintId }}</td>
+                    <td class="px-6 text-center">{{ complaint.subject }}</td>
+                    <td class="px-6 text-center">{{ complaint.region }}</td>
+                    <td class="px-6 text-center">{{ complaint.authority }}</td>
+                    <td class="px-6 text-center">{{ complaint.status }}</td>
+                    <td class="px-6 text-center">{{ complaint.response }}</td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-gray-500">
+                        لا توجد شكاوى
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+</app-dga-page-container>
