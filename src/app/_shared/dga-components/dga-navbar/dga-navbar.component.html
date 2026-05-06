@@ -91,6 +91,30 @@
         opacity: Verify ? '1' : '0'
       }" [ngClass]="Verify ? ' py-10' : ''">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-500 ease-in-out">
+
+        <div class="flex items-start gap-4">
+          <img src="../../../../assets/svg/link-04.svg" alt="link" loading="lazy" />
+
+          <div class="flex flex-col gap-2 leading-relaxed">
+            <h2 class="text-[18px] font-semibold">
+              {{
+              en == "en"
+              ? "Official Saudi Government website URL ends with "
+              : "رابط الموقع الرسمي للحكومة السعودية ينتهي بـ"
+              }}
+              <span class="text-[#1B8354]">.gov.sa</span>
+            </h2>
+            <p class="text-[16px] font-normal text-[#6C737F]">
+              {{
+              en == "en"
+              ? "Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with
+              .gov.sa."
+              : "الموقع الذي يتبع جهة حكومية رسمية في المملكة العربية السعودية ينتهي دائمًا بـ ‎.gov.sa"
+              }}
+            </p>
+          </div>
+        </div>
+
         <div class="flex items-start gap-4">
           <img src="../../../../assets/svg/https.svg" alt="https" loading="lazy" />
 
@@ -115,28 +139,6 @@
           </div>
         </div>
 
-        <div class="flex items-start gap-4">
-          <img src="../../../../assets/svg/link-04.svg" alt="link" loading="lazy" />
-
-          <div class="flex flex-col gap-2 leading-relaxed">
-            <h2 class="text-[18px] font-semibold">
-              {{
-              en == "en"
-              ? "Official Saudi Government website URL ends with "
-              : "رابط الموقع الرسمي للحكومة السعودية ينتهي بـ"
-              }}
-              <span class="text-[#1B8354]">.gov.sa</span>
-            </h2>
-            <p class="text-[16px] font-normal text-[#6C737F]">
-              {{
-              en == "en"
-              ? "Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with
-              .gov.sa."
-              : "الموقع الذي يتبع جهة حكومية رسمية في المملكة العربية السعودية ينتهي دائمًا بـ ‎.gov.sa"
-              }}
-            </p>
-          </div>
-        </div>
       </div>
       <!-- <div
         class="bg-white px-4 py-2 rounded-xl mt-6 flex flex-col md:flex-row items-center gap-3"
