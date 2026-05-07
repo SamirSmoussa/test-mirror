@@ -318,19 +318,19 @@ export class DgaHomeComponent implements OnInit {
 
   waterSectorInNumbersCardsData: ICardWithTextContentOnly[] = [
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/water-drop.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/water-drop-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+16 million m³/day', ar: '+16.14 مليون م³ يومياً' },
       content: { en: 'Total Production Capacity of Water in the Kingdom', ar: 'القدرة الإنتاجية الإجمالية للمياه في المملكة' },
     },
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/cpu.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/cpu-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+18K.5 km', ar: '+18.5 ألف كم' },
       content: { en: 'Total Length of Transmission Networks', ar: 'إجمالي أطوال شبكات النقل' },
     },
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/camera-lens.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/camera-lens-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+135K km', ar: '+135 ألف كم' },
       content: {
@@ -339,19 +339,19 @@ export class DgaHomeComponent implements OnInit {
       },
     },
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/pie-chart.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/pie-chart-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '65.5%', ar: '65.5%' },
       content: { en: 'Local Content Ratio', ar: ' نسبة المحتوى المحلي' },
     },
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/refresh.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/refresh-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+33%', ar: '+33%' },
       content: { en: 'Ratio of Treated Water Reuse', ar: 'نسبة إعادة إستخدام المياه المعالجة' },
     },
     {
-      icon: '../../assets/images/dga-icons/swa_numbers/user.svg',
+      icon: '../../assets/images/dga-icons/swa_numbers/user-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '286.71 liters/day', ar: '286.71 لتر يوميا' },
       content: { en: 'Average per capita water consumption in the Kingdom', ar: 'متوسط استهلاك الفرد من المياه في المملكة' },
