@@ -807,14 +807,14 @@ export const routes: Routes = [
         (m) => m.DgaCoopTrainingComponent,
       ),
   },
-  // {
-  //   path: 'services/request-service/request-coop-training-program/coop-training',
+  {
+    path: 'services/request-service/request-coop-training-program/coop-training',
 
-  //   loadComponent: () =>
-  //     import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
-  //       (m) => m.DgaCoopTrainingFormComponent,
-  //     ),
-  // },
+    loadComponent: () =>
+      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+        (m) => m.DgaCoopTrainingFormComponent,
+      ),
+  },
   {
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
