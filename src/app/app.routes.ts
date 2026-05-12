@@ -867,19 +867,19 @@ export const routes: Routes = [
         (m) => m.PaymentServiceComponent,
       ),
   },
-  {
-    path: 'request-non-potable-water-license',
-    redirectTo: 'services/request-non-potable-water-license',
-    pathMatch: 'full',
-  },
-  {
-    path: 'request-service/request-non-potable-water-license',
+  // {
+  //   path: 'request-non-potable-water-license',
+  //   redirectTo: 'services/request-non-potable-water-license',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'request-service/request-non-potable-water-license',
 
-    loadComponent: () =>
-      import('./features/license-request/non-potable-water/non-potable-water-license-request.component').then(
-        (m) => m.NonPotableWaterLicenseRequestComponent,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/license-request/non-potable-water/non-potable-water-license-request.component').then(
+  //       (m) => m.NonPotableWaterLicenseRequestComponent,
+  //     ),
+  // },
 
   // New Open Data
   {
