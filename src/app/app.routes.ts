@@ -807,14 +807,14 @@ export const routes: Routes = [
         (m) => m.DgaCoopTrainingComponent,
       ),
   },
-  // {
-  //   path: 'services/request-service/request-coop-training-program/coop-training',
+  {
+    path: 'services/request-service/request-coop-training-program/coop-training',
 
-  //   loadComponent: () =>
-  //     import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
-  //       (m) => m.DgaCoopTrainingFormComponent,
-  //     ),
-  // },
+    loadComponent: () =>
+      import('./features/coop-training/components/dga-coop-training-form/dga-coop-training-form.component').then(
+        (m) => m.DgaCoopTrainingFormComponent,
+      ),
+  },
   {
     path: 'request-coop-training-program',
     redirectTo: '/services/request-service/request-coop-training-program',
@@ -867,19 +867,19 @@ export const routes: Routes = [
         (m) => m.PaymentServiceComponent,
       ),
   },
-  {
-    path: 'request-non-potable-water-license',
-    redirectTo: 'services/request-non-potable-water-license',
-    pathMatch: 'full',
-  },
-  {
-    path: 'request-service/request-non-potable-water-license',
+  // {
+  //   path: 'request-non-potable-water-license',
+  //   redirectTo: 'services/request-non-potable-water-license',
+  //   pathMatch: 'full',
+  // },
+  // {
+  //   path: 'request-service/request-non-potable-water-license',
 
-    loadComponent: () =>
-      import('./features/license-request/non-potable-water/non-potable-water-license-request.component').then(
-        (m) => m.NonPotableWaterLicenseRequestComponent,
-      ),
-  },
+  //   loadComponent: () =>
+  //     import('./features/license-request/non-potable-water/non-potable-water-license-request.component').then(
+  //       (m) => m.NonPotableWaterLicenseRequestComponent,
+  //     ),
+  // },
 
   // New Open Data
   {
