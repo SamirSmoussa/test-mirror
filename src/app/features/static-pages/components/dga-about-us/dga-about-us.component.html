@@ -124,12 +124,57 @@
               </p>
             </app-content>
           </div>
+
+          <div>
+            <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="700"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == "en" ? "objectives" : "اهدافنا" }}
+            </h4>
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-delay="800">
+                {{
+                en == "en"
+                ? "
+                The Authority aims to regulate, oversee, and develop the methods of works and services related to water activities, in a manner that contributes to enhancing financial sustainability and achieving the objectives of Saudi Vision 2030.
+                "
+                : "
+                تهدف الهيئة السعودية للمياه إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يُسهم في تعزيز الاستدامة المالية وتحقيق أهداف رؤية المملكة.
+                "
+                }}
+              </p>
+            </app-content>
+          </div>
+          
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Second Section -->
+  <!-- Authority Mandate -->
+  <section class="relative w-full pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{ authorityMandatesTitle[language] }}
+      </h2>
+
+      <app-content>
+        <ol class="leading-relaxed space-y-4 list-decimal list-inside">
+          <li *ngFor="let mandate of authorityMandates; let i = index" data-aos="fade-up"
+            [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 50) + 300" [attr.data-aos-once]="'true'"
+            class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ mandate[language] }}
+          </li>
+        </ol>
+      </app-content>
+    </div>
+  </section>
+
+  <!-- Values -->
   <section class="relative w-full   pb-20">
     <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
       data-aos-once="true">
@@ -154,5 +199,28 @@
     </div>
   </section>
 
+<!--
+  <section class="relative w-full   pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)] ">
+        {{ valuesTitle[language] }}
+      </h2>
 
+      <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-[24px] w-[80%] md:w-full mx-auto">
+        <ng-container *ngFor="let value of values; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 300" [attr.data-aos-once]="'true'"
+            class=" flex gap-6 flex-col items-center justify-start">
+            <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
+            <h3 class="text-[24px] text-center xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
+              {{language === "ar" ? value.ar : value.en}}
+            </h3>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+-->
 </app-dga-page-container>
