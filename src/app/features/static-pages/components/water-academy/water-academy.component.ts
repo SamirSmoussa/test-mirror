@@ -55,6 +55,45 @@ export class WaterAcademyComponent {
     ar: 'برامجنا مصممة وفق أعلى المعايير الدولية وتستهدف الفنيين والمهندسين والقياديين، وتوفر مسارات تطوير متخصصة تلبي الطموح',
     en: 'Providing training programs designed according to the highest international standards, targeting technicians, engineers, and leaders, and offering specialized development paths that meet ambition.',
   };
+
+  waterGuardianPointLabel: ILocalizedItem = {
+    ar: 'النقطة الأولى — مبادرة حافظ المياه',
+    en: 'Point 1 — Water Guardian Initiative',
+  };
+  waterGuardianTitle: ILocalizedItem = {
+    ar: 'مبادرة حافظ المياه',
+    en: 'Water Guardian Initiative',
+  };
+  waterGuardianSubtitle: ILocalizedItem = {
+    ar: 'تأهيل الكفاءات الوطنية وتمكينها من تنفيذ مهام رقابية عبر نموذج العمل الحر',
+    en: 'Qualifying National Talent and Enabling Them to Perform Inspection Tasks Through a Freelance Model',
+  };
+  waterGuardianParagraph1: ILocalizedItem = {
+    ar: 'تهدف مبادرة حافظ المياه إلى تأهيل الكفاءات الوطنية وتمكينها من العمل الحر في مجال الرقابة على خدمات وأنشطة المياه، بما يدعم كفاءة الرقابة الميدانية، ويفتح فرصاً مهنية مرنة في قطاع المياه.',
+    en: 'The Water Guardian Initiative aims to qualify national talent and enable them to work under a freelance model in inspecting water services and activities. This contributes to enhancing the efficiency of field inspection and creating flexible professional opportunities in the water sector.',
+  };
+  waterGuardianParagraph2: ILocalizedItem = {
+    ar: 'وتنطلق المبادرة من أكاديمية المياه بوصفها المنصة التأهيلية المعتمدة؛ إذ يُعدّ إتمام البرامج التدريبية المتخصصة التي تقدمها الأكاديمية الخطوة الأولى للانضمام إلى المبادرة، والحصول على الاعتماد اللازم لممارسة المهام الرقابية.',
+    en: 'The initiative is anchored in the Water Academy as the accredited qualification platform. Completing the Academy’s specialized training programs is the first and essential step toward joining the initiative and obtaining the required accreditation to perform inspection tasks.',
+  };
+
+  trainingProgramsPointLabel: ILocalizedItem = {
+    ar: 'النقطة الثانية — برامج التدريب',
+    en: 'Point 2 — Training Programs',
+  };
+  trainingProgramsTitle: ILocalizedItem = {
+    ar: 'برامج التدريب',
+    en: 'Training Programs',
+  };
+  trainingProgramsParagraph1: ILocalizedItem = {
+    ar: 'تقدم أكاديمية المياه برامج تدريبية وتأهيلية متخصصة تغطي مجالات الرقابة والجودة، والتشغيل والصيانة، وإدارة الأصول، والتنظيم والحوكمة، وسلاسل إمداد المياه. وتهدف هذه البرامج إلى تأهيل المتدربين للعمل باحترافية وكفاءة عالية في قطاع المياه.',
+    en: 'The Water Academy offers specialized training and qualification programs covering inspection and quality, operations and maintenance, asset management, regulation and governance, and water supply chains. These programs aim to qualify trainees to work professionally and efficiently in the water sector.',
+  };
+  trainingProgramsParagraph2: ILocalizedItem = {
+    ar: 'للاطلاع على البرامج المتاحة والتسجيل، تواصل مع أكاديمية المياه.',
+    en: 'To explore available programs and register, please contact the Water Academy.',
+  };
+
   keywords: ILocalizedItem = {
     en: 'Water Academy, Saudi Water Authority, training, capacity building, innovation, water sector, sustainable development, international standards, professional workforce, knowledge empowerment, technical training, future of water',
     ar: 'أكاديمية المياه، الهيئة السعودية للمياه، تدريب، بناء القدرات، ابتكار، قطاع المياه، تنمية مستدامة، معايير دولية، قوة عاملة مهنية، تمكين معرفي، تدريب تقني، مستقبل المياه',

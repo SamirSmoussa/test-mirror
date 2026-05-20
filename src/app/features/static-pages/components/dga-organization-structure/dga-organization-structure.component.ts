@@ -30,8 +30,8 @@ export class DgaOrganizationStructureComponent implements OnInit {
   ];
 
   headerContent: ILocalizedItem = {
-    en: 'The Authority has been restructured to segregate water desalination operations and their associated support services,ensuring seamless workflow and operational continuity.​',
-    ar: 'تم تطوير الهيكل التنظيمي للهيئة، حيث تم فصل مهام وعمليات تحلية المياه، والخدمات المساندة الخاصة بها دون التأثير على سير العمل.',
+    en: 'The Saudi Water Authority has evolved its organizational structure to meet the demands of the water sector, achieving integration across its regulatory, operational, and strategic functions.',
+    ar: 'طورت الهيئة هيكلها التنظيمي بما يستجيب لمتطلبات قطاع المياه، ويحقق التكامل بين وظائفها التنظيمية والتشغيلية والاستراتيجية.',
   };
 
   pageName: ILocalizedItem = {

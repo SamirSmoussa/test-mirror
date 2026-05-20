@@ -220,7 +220,7 @@ export class DgaHomeComponent implements OnInit {
     {
       title: {
         en: 'Supervising the Implementation of Strategic Directions',
-        ar: 'الإشراف على تنفيذ التوجهات الإستراتيجية',
+        ar: 'الإشراف على تنفيذ التوجهات الاستراتيجية',
       },
       content: {
         en: 'Integration with national strategies, programmes to localise the water sector industry and raise the percentage of local content, programmes to apply environmental, social and quality of life standards, and programmes to enhance research, innovation and international cooperation for water solutions.',
@@ -349,7 +349,7 @@ export class DgaHomeComponent implements OnInit {
       icon: '../../assets/images/dga-icons/swa_numbers/refresh-green.svg',
       iconBgColor: 'var(--dga-green-light-bg-color)',
       title: { en: '+33%', ar: '+33%' },
-      content: { en: 'Ratio of Treated Water Reuse', ar: 'نسبة إعادة إستخدام المياه المعالجة' },
+      content: { en: 'Ratio of Treated Water Reuse', ar: 'نسبة إعادة استخدام المياه المعالجة' },
     },
     {
       icon: '../../assets/images/dga-icons/swa_numbers/user-green.svg',
