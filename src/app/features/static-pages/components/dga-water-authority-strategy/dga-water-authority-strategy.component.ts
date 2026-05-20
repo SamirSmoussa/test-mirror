@@ -44,7 +44,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   pageName: ILocalizedItem = {
     en: 'Saudi Water Authority Strategy',
-    ar: 'إستراتيجية الهيئة السعودية للمياه',
+    ar: 'استراتيجية الهيئة السعودية للمياه',
   };
 
   vision: ILocalizedItem = {
@@ -97,7 +97,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   strategicDirectionsTitle: ILocalizedItem = {
     en: 'Strategic Directions',
-    ar: 'التوجهــات الإستراتيجية',
+    ar: 'التوجهــات الاستراتيجية',
   };
 
   strategicDirections = [
@@ -187,7 +187,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   strategicObjectivesTitle: ILocalizedItem = {
     en: 'Strategic objectives ',
-    ar: ' الأهداف الإستراتيجية',
+    ar: ' الأهداف الاستراتيجية',
   };
 
   cards: ICard[] = [
@@ -249,7 +249,7 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
     {
       title: {
         en: 'Enable water sector contribution to economic development and local content.',
-        ar: 'الإسهام في التنمية الاقتصادية، وتمكين المحتوى المحلي في قطاع المياه.​',
+        ar: 'الاسهام في التنمية الاقتصادية، وتمكين المحتوى المحلي في قطاع المياه.​',
       },
       content: {
         en: '',
@@ -272,12 +272,12 @@ export class DgaWaterAuthorityStrategyComponent implements OnInit, AfterViewInit
 
   description: ILocalizedItem = {
     en: 'This page outlines the strategic vision and mission of the Saudi Water Authority. It highlights our commitment to sustainable water management, innovation, regulatory oversight, and the continuous improvement of service quality, aiming to set a global standard in the water sector.',
-    ar: 'تستعرض هذه الصفحة الرؤية والرسالة الإستراتيجية لهيئة المياه السعودية. وتبرز التزامنا بالإدارة المستدامة للمياه، والابتكار، والرقابة التنظيمية، والتحسين المستمر لجودة الخدمات، بهدف وضع معيار عالمي في قطاع المياه.',
+    ar: 'تستعرض هذه الصفحة الرؤية والرسالة الاستراتيجية لهيئة المياه السعودية. وتبرز التزامنا بالإدارة المستدامة للمياه، والابتكار، والرقابة التنظيمية، والتحسين المستمر لجودة الخدمات، بهدف وضع معيار عالمي في قطاع المياه.',
   };
 
   keywords: ILocalizedItem = {
     en: 'water strategy, sustainable management, innovation, regulatory oversight, service quality, global standard',
-    ar: 'إستراتيجية المياه، الإدارة المستدامة، الابتكار، الرقابة التنظيمية، جودة الخدمات، معيار عالمي',
+    ar: 'استراتيجية المياه، الإدارة المستدامة، الابتكار، الرقابة التنظيمية، جودة الخدمات، معيار عالمي',
   };
 
   @ViewChild('swiperRef') swiper!: ElementRef;

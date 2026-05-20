@@ -29,8 +29,8 @@ export class DgaSustainabilityComponent implements OnInit {
   ];
 
   headerContent: ILocalizedItem = {
-    en: "'The Authority's electronic services enable the regulation of water production, transmission, and treatment processes, contributing to improved water distribution, enhanced sustainability in different regions, and meeting users' needs in a safe and efficient manner.'",
-    ar: 'تتيح خدمات الهيئة الإلكترونية تنظيم عمليات إنتاج المياه، ونقلها، ومعالجتها بما يسهم في تحسين توزيع المياه، وتعزيز استدامتها في المناطق المختلفة، وتلبية احتياجات المستخدمين بشكل آمن وفعّال.'
+    en: "Sustainability is a core pillar of the Saudi Water Authority’s work — a genuine commitment to preserving water resources, protecting the environment, and enhancing quality of life for generations to come.",
+    ar: 'تمثل الاستدامة ركيزة أساسية في عمل الهيئة السعودية للمياه، وتجسيداً حقيقياً لمسؤوليتها في صون الموارد المائية وحماية البيئة وتعزيز جودة الحياة للأجيال القادمة.'
   };
 
   pageName: ILocalizedItem = { en: ' Sustainability', ar: 'الاستدامــة ' };
@@ -50,7 +50,7 @@ export class DgaSustainabilityComponent implements OnInit {
   };
   ourApproachArticle: ILocalizedItem = {
     en: 'We continue to work to find innovative solutions and sustainable technologies that enhance our pioneering role in providing a sustainable and safe water supply for generations in the long term, while adhering to occupational safety and health, preserving ecosystems, contributing to the quality of life in the Kingdom, supporting energy efficiency, and addressing the global challenge of reducing carbon emissions. We have worked to draw a roadmap and an ambitious strategy in accordance with the standards of the environment, societal impact, and governance (ESG), which will contribute to achieving our goals of providing a reliable, unconventional, and sustainable water source, taking into account environmental protection and the responsible use of natural resources for a better sustainable future for future generations.',
-    ar: 'نواصل العمل لإيجاد حلول مبتكرة، وتقنيات مستدامة تعزز دورنا الريادي في توفير إمداد مائي مستدام، وآمن للأجيال على المدى الطويل، مع الالتزام بالسلامة والصحة المهنية، والمحافظة على النظم البيئية، والإسهام في جودة الحياة في المملكة، ودعم كفاءة استهلاك الطاقة، والتصدي للتحدي العالمي بالحد من الانبعاثات الكربونية. وقد عملنا على رسم خارطة الطريق، والإستراتيجية الطموحة وفق معايير البيئة، والأثر المجتمعي، والحوكمة (ESG) التي ستساهم في تحقيق أهدافنا بتوفير مصدر مائي موثوق، غير تقليدي، ومستدام، آخذين بعين الاعتبار حماية البيئة، والاستخدام المسؤول للموارد الطبيعية لمستقبل أفضل، ومستدام ​ للأجيال القادمة.',
+    ar: 'نواصل العمل لإيجاد حلول مبتكرة، وتقنيات مستدامة تعزز دورنا الريادي في توفير إمداد مائي مستدام، وآمن للأجيال على المدى الطويل، مع الالتزام بالسلامة والصحة المهنية، والمحافظة على النظم البيئية، والإسهام في جودة الحياة في المملكة، ودعم كفاءة استهلاك الطاقة، والتصدي للتحدي العالمي بالحد من الانبعاثات الكربونية. وقد عملنا على رسم خارطة الطريق، والاستراتيجية الطموحة وفق معايير البيئة، والأثر المجتمعي، والحوكمة (ESG) التي ستساهم في تحقيق أهدافنا بتوفير مصدر مائي موثوق، غير تقليدي، ومستدام، آخذين بعين الاعتبار حماية البيئة، والاستخدام المسؤول للموارد الطبيعية لمستقبل أفضل، ومستدام ​ للأجيال القادمة.',
   };
   // section 2 data
   transparency: ILocalizedItem = {
@@ -69,7 +69,7 @@ export class DgaSustainabilityComponent implements OnInit {
   };
   authoritySustainabilityArticle: ILocalizedItem = {
     en: 'As sustainability is one of our core values, we are proceeding based on an ambitious roadmap that meets the aspirations and leadership of the Authority globally; according to a sustainable strategy and approach, based on the main foundations of the Authority’s strategy, the Kingdom of Saudi Arabia’s Vision 2030, and the United Nations Sustainable Development Goals (SDG`s). We also realize our leading position in the water sector; therefore, we support the innovation of many advanced technologies in the water sector, and the development of operational processes; to achieve a balance between preserving the environment and meeting the growing needs for water. We have our significant contributions to increasing local content, adopting renewable energy, and working ambitiously to address climate change. We work to improve the efficiency of resource use, reduce their environmental impact, and encourage sustainable practices among stakeholders and the local community.',
-    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق إستراتيجية ونهج مستدامين، يرتكزان على أسس رئيسة، هي: إستراتيجية​ الهيئة، ورؤية السعودية 2030م، وأهداف الأمم المتحدة للتنمية المستدامة (SDG`s)، كما إننا​ ندرك موقعنا الريادي في قطاع المياه؛ لذلك ندعم ابتكار العديد من التقنيات المتقدمة في قطاع المياه، وتطوير العمليات التشغيلية؛ لنحقق التوازن بين الحفاظ على البيئة، وتلبية الاحتياجات المتزايدة للمياه. ولدينا إسهامات كبيرة​ في زيادة المحتوى المحلي، وتبني الطاقة المتجددة، والعمل بطموح من أجل التصدي للتغير المناخي، ونعمل على تحسين كفاءة استخدام الموارد، وتقليل تأثيرها البيئي، وتشجيع الممارسات المستدامة لدى أصحاب المصلحة، والمجتمع المحلي.',
+    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق استراتيجية ونهج مستدامين، يرتكزان على أسس رئيسة، هي: استراتيجية​ الهيئة، ورؤية السعودية 2030م، وأهداف الأمم المتحدة للتنمية المستدامة (SDG`s)، كما إننا​ ندرك موقعنا الريادي في قطاع المياه؛ لذلك ندعم ابتكار العديد من التقنيات المتقدمة في قطاع المياه، وتطوير العمليات التشغيلية؛ لنحقق التوازن بين الحفاظ على البيئة، وتلبية الاحتياجات المتزايدة للمياه. ولدينا إسهامات كبيرة​ في زيادة المحتوى المحلي، وتبني الطاقة المتجددة، والعمل بطموح من أجل التصدي للتغير المناخي، ونعمل على تحسين كفاءة استخدام الموارد، وتقليل تأثيرها البيئي، وتشجيع الممارسات المستدامة لدى أصحاب المصلحة، والمجتمع المحلي.',
   };
   communicationChannels: ILocalizedItem = {
     en: 'Communication channels',
@@ -130,11 +130,11 @@ export class DgaSustainabilityComponent implements OnInit {
 
   description: ILocalizedItem = {
     en: 'As sustainability is one of our core values, we are proceeding based on an ambitious roadmap that meets the aspirations and leadership of the Authority globally; according to a sustainable strategy and approach, based on the main foundations of the Authority’s strategy, the Kingdom of Saudi Arabia’s Vision 2030 ',
-    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق إستراتيجية ونهج مستدامين، يرتكزان على أسس رئيسية هي إستراتيجية الهيئة، ورؤية المملكة العربية السعودية 2030م',
+    ar: 'كون الاستدامة إحدى قيمنا الأساسية، فإننا نسير بناءً على خارطة طريق طموحة، تلبي تطلّعات الهيئة، وريادتها عالميًّا وفق استراتيجية ونهج مستدامين، يرتكزان على أسس رئيسية هي استراتيجية الهيئة، ورؤية المملكة العربية السعودية 2030م',
   };
   keywords: ILocalizedItem = {
     en: 'Sustainability, Water, Innovation, Climate, Energy, Community, Strategy',
-    ar: 'استدامة، مياه، ابتكار، مناخ، طاقة، مجتمع، إستراتيجية',
+    ar: 'استدامة، مياه، ابتكار، مناخ، طاقة، مجتمع، استراتيجية',
   };
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,

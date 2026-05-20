@@ -124,6 +124,138 @@ export class DgaAboutUsComponent {
     ar: 'القيـم',
   };
 
+  authorityMandatesTitle: ILocalizedItem = {
+    en: 'Authority Mandate',
+    ar: 'مهام الهيئة',
+  };
+
+  authorityMandates: ILocalizedItem[] = [
+    {
+      ar: 'وضع المعايير والإجراءات والنماذج ذات الصلة بمجالات اختصاصها.',
+      en: 'Establishing standards, procedures, and forms relevant to its areas of competence.',
+    },
+    {
+      ar: 'وضع وتطوير السياسات والخطط والبرامج والمبادرات ذات الصلة بقطاع المياه، والرفع عمّا يتطلب استكمال إجراءات نظامية في شأنه.',
+      en: 'Formulating and developing policies, plans, programs, and initiatives related to the water sector, and referring matters that require the completion of statutory procedures.',
+    },
+    {
+      ar: 'وضع الضوابط والاشتراطات اللازمة لما تصدره من تراخيص ذات صلة بالأنشطة المرتبطة بمجالات اختصاصها.',
+      en: 'Establishing the necessary controls and requirements for licenses issued in relation to activities within its areas of competence.',
+    },
+    {
+      ar: 'تطوير وتوحيد المعايير الفنية والهندسية المتعلقة بالأنشطة المرتبطة بمجالات اختصاصها، والتحقق من مواءمتها مع معايير ومواصفات المحتوى المحلي ومعايير الاستدامة.',
+      en: 'Developing and unifying technical and engineering standards related to activities within its areas of competence, and verifying their alignment with local content standards and specifications, as well as sustainability standards.',
+    },
+    {
+      ar: 'اقتراح مشروعات الأنظمة ذات الصلة بمجالات اختصاص الهيئة، واقتراح تعديل المعمول به منها، والرفع عن ذلك وفقاً للإجراءات النظامية المتبعة.',
+      en: 'Proposing draft regulations related to the Authority’s areas of competence, proposing amendments to existing ones, and submitting them in accordance with the applicable statutory procedures.',
+    },
+    {
+      ar: 'إدارة وتخطيط متطلبات البنية التحتية لمشروعات قطاع المياه.',
+      en: 'Managing and planning infrastructure requirements for water sector projects.',
+    },
+    {
+      ar: 'إدارة عملية تخطيط المحافظ الرأسمالية لسلسلة إمداد المياه في المملكة، ورفع التقارير والتوصيات والحلول الاستراتيجية والفنية للأداء العام لقطاع المياه.',
+      en: 'Managing the capital investment portfolio planning process for the water supply chain in the Kingdom, and submitting reports, recommendations, and strategic and technical solutions related to the overall performance of the water sector.',
+    },
+    {
+      ar: 'احتساب مقدار العجز الناتج عن الفرق بين الدخل المفترض للخدمات -الذي تقدره بناءً على أسس تجارية- والدخل الحقيقي المتحقق من التعريفة المعتمدة للسنة المعنية، وتقوم وزارة المالية بسداد ذلك العجز بالاتفاق مع المجلس ووفق النموذج المعتمد في هذا الشأن.',
+      en: 'Calculating the deficit resulting from the difference between the assumed service revenue — estimated on a commercial basis — and the actual revenue realized from the approved tariff for the relevant year, with the Ministry of Finance settling such deficit in agreement with the Board and in accordance with the approved model.',
+    },
+    {
+      ar: 'توطين الصناعة والخدمات المتصلة بالأنشطة المرتبطة بمجالات اختصاصها، ورفع نسبة المحتوى المحلي فيها.',
+      en: 'Localizing industries and services connected to activities within its areas of competence, and increasing the local content percentage therein.',
+    },
+    {
+      ar: 'تنظيم ورقابة قطاع المياه، من خلال دراسة وإقرار التكاليف والأسعار البينية المرتبطة بتقديم خدمات المياه في المملكة.',
+      en: 'Regulating and overseeing the water sector by studying and approving the costs and transfer prices associated with the provision of water services in the Kingdom.',
+    },
+    {
+      ar: 'تنظيم الاتفاقيات التجارية مع الجهات ذات العلاقة بقطاع المياه.',
+      en: 'Regulating commercial agreements with entities related to the water sector.',
+    },
+    {
+      ar: 'وضع إطار تنظيمي لخدمات المياه بالتنسيق مع المؤسسات والجهات ذات العلاقة والمرخص لهم؛ لوضع الإطار التنظيمي والإجرائي اللازم لضمان مزاولة جميع أنشطة خدمات المياه -بصفة عامة- سواء للاستخدام العام أو الخاص عند مستويات ذات جودة وموثوقية عالية، وتوفير هذه الخدمات للمستهلك بأسعار وتعريفات مناسبة ومساندة للتنمية المستدامة.',
+      en: 'Establishing a regulatory framework for water services in coordination with relevant institutions, entities, and licensees, to develop the necessary regulatory and procedural framework to ensure that all water service activities are carried out — whether for public or private use — at high levels of quality and reliability, and that such services are provided to consumers at appropriate prices and tariffs that support sustainable development.',
+    },
+    {
+      ar: 'الإشراف والرقابة على تطبيق مواصفات وضوابط جودة المياه والأصول التشغيلية والخدمات المرتبطة بهذه الأصول.',
+      en: 'Supervising and monitoring the application of specifications and controls related to water quality, operational assets, and services associated with such assets.',
+    },
+    {
+      ar: 'اعتماد المواصفات الفنية والهندسية للأصول التشغيلية لمزودي الخدمة على جميع سلاسل إمداد المياه.',
+      en: 'Approving the technical and engineering specifications for the operational assets of service providers across all water supply chains.',
+    },
+    {
+      ar: 'إبرام الاتفاقيات ومذكرات التفاهم ذات الصلة بقطاع المياه مع الجهات المعنية داخل المملكة وخارجها، وفقاً للإجراءات النظامية المتبعة.',
+      en: 'Concluding agreements and memoranda of understanding related to the water sector with relevant entities inside and outside the Kingdom, in accordance with the applicable statutory procedures.',
+    },
+    {
+      ar: 'عقد المؤتمرات والندوات وجلسات العمل والفعاليات ذات الصلة بنشاط الهيئة داخل المملكة وخارجها، والاشتراك فيها، وفقاً للإجراءات النظامية المتبعة.',
+      en: 'Organizing and participating in conferences, seminars, workshops, and events related to the Authority’s activities inside and outside the Kingdom, in accordance with the applicable statutory procedures.',
+    },
+    {
+      ar: 'دعم البحوث والدراسات وإجراؤها في مجالات اختصاصها، سواء بشكل منفرد أو بالاشتراك مع الجهات ذات العلاقة.',
+      en: 'Supporting and conducting research and studies within its areas of competence, whether independently or in collaboration with relevant entities.',
+    },
+    {
+      ar: 'التعاون مع مراكز البحوث وبيوت الخبرة على المستويين المحلي والدولي عند الحاجة، بما يسهم في تحقيق أهداف الهيئة.',
+      en: 'Cooperating with research centers and consultancy firms at the local and international levels when needed, in a manner that contributes to achieving the Authority’s objectives.',
+    },
+    {
+      ar: 'تقديم الخدمات أو الأعمال أو المبادرات ذات الصلة بمجالات اختصاصها.',
+      en: 'Providing services, works, or initiatives related to its areas of competence.',
+    },
+    {
+      ar: 'إصدار التراخيص والتصاريح المرتبطة بتقديم الخدمات في قطاع المياه.',
+      en: 'Issuing licenses and permits associated with the provision of services in the water sector.',
+    },
+    {
+      ar: 'مراقبة جميع مقدمي الخدمات في قطاع المياه؛ للتأكد من تقيدهم بالأنظمة وتنفيذ شروط وأحكام التراخيص الصادرة لهم.',
+      en: 'Monitoring all service providers in the water sector to ensure their compliance with applicable laws and regulations, and their implementation of the terms and conditions of licenses issued to them.',
+    },
+    {
+      ar: 'مراقبة تطبيق معايير الاستدامة البيئية والاجتماعية والحوكمة في قطاع المياه.',
+      en: 'Monitoring the application of environmental, social, and governance sustainability standards in the water sector.',
+    },
+    {
+      ar: 'تلقي الشكاوى ذات الصلة بمجالات اختصاصها، والتحقيق فيها والبت فيها وفقاً لما تقضي به الأنظمة.',
+      en: 'Receiving complaints related to its areas of competence, investigating them, and deciding on them in accordance with applicable laws and regulations.',
+    },
+    {
+      ar: 'العمل على توفير البيئة الاستثمارية الملائمة في مجالات اختصاصها، بالتنسيق مع الجهات ذات العلاقة.',
+      en: 'Working to provide an appropriate investment environment within its areas of competence, in coordination with relevant entities.',
+    },
+    {
+      ar: 'العمل على زيادة فرص حصول المستهلكين على الإمدادات اللازمة من خدمات المياه، والعمل على التحقق من إيصالها إلى المناطق التي لم تصل إليها.',
+      en: 'Working to increase consumers’ access to the necessary water services, and verifying the delivery of such services to areas not yet served.',
+    },
+    {
+      ar: 'التأكد من توفير إمدادات مأمونة وموثوقة من المياه يمكن الاعتماد عليها وذات كفاءة عالية.',
+      en: 'Ensuring the provision of safe, reliable, dependable, and highly efficient water supplies.',
+    },
+    {
+      ar: 'حماية حقوق المستهلكين والأشخاص المرخص لهم والمستثمرين في تطوير أنشطة تقديم الخدمة.',
+      en: 'Protecting the rights of consumers, licensees, and investors in the development of service provision activities.',
+    },
+    {
+      ar: 'التخطيط التكاملي لجميع مكونات سلسلة إمدادات المياه وفقاً لخطة العرض والطلب المعتمدة من الوزارة وفقاً للأحكام النظامية ذات الصلة، وإدارة الأمن المائي، وإعداد تقييم شامل لجاهزية وموثوقية البنية التحتية، والإشراف على أصول المصادر المكملة لأمن الإمداد المائي من المصادر الطبيعية والخزن الاستراتيجي.',
+      en: 'Carrying out integrated planning for all components of the water supply chain in accordance with the supply and demand plan approved by the Ministry pursuant to the relevant statutory provisions, managing water security, preparing a comprehensive assessment of infrastructure readiness and reliability, and overseeing the assets of complementary sources for water supply security, including natural sources and strategic storage.',
+    },
+    {
+      ar: 'مراقبة سلسلة الإمداد، وتحليل ورفع كفاءة البيانات والمعلومات المرتبطة بقطاع المياه، ومراقبة تنفيذ أعمال تطوير البنية التحتية.',
+      en: 'Monitoring the supply chain, analyzing and enhancing the efficiency of data and information related to the water sector, and monitoring the implementation of infrastructure development works.',
+    },
+    {
+      ar: 'الإسهام في بناء القدرات لقطاع المياه عبر التدريب والتأهيل، وذلك بالتنسيق مع الجهات التدريبية.',
+      en: 'Contributing to capacity building in the water sector through training and qualification, in coordination with training entities.',
+    },
+    {
+      ar: 'تمثيل المملكة في الهيئات والمنظمات الإقليمية والدولية في مجالات اختصاص الهيئة وفقاً للإجراءات النظامية.',
+      en: 'Representing the Kingdom in regional and international bodies and organizations within the Authority’s areas of competence, in accordance with statutory procedures.',
+    },
+  ];
+
   values = [
     {
       en: 'Responsibility',

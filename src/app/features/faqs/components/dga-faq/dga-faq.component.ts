@@ -29,7 +29,7 @@ export class DgaFAQComponent implements OnInit {
 
   description: ILocalizedItem = {
     en: 'This page offers a collection of frequently asked questions (FAQs) along with detailed answers regarding the Saudi Water Authority website. ',
-    ar: 'تقدم هذه الصفحة مجموعة من الأسئلة الشائعة مع إجابات مفصلة حول موقع الهيئة العامة للمياه',
+    ar: 'تقدم هذه الصفحة مجموعة من الأسئلة الشائعة مع إجابات مفصلة حول موقع الهيئة السعودية للمياه',
   };
   keywords: ILocalizedItem = {
     en: 'FAQ, Contact, Questions, Answers',

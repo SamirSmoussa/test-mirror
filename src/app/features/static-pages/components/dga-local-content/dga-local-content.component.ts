@@ -129,7 +129,7 @@ export class DgaLocalContentComponent {
     },
     {
       en: 'Building strategic partnerships',
-      ar: 'بنـــاء الشراكــات الإستراتيجية',
+      ar: 'بنـــاء الشراكــات الاستراتيجية',
       img: '../../assets/images/dga-icons/peer-to-peer-02.svg',
     },
   ];
@@ -167,7 +167,7 @@ export class DgaLocalContentComponent {
     },
     {
       en: 'Strategic partnerships with local and global private sectors',
-      ar: 'الشراكات الإستراتيجية مع القطاع الخاص المحلي والعالمي.',
+      ar: 'الشراكات الاستراتيجية مع القطاع الخاص المحلي والعالمي.',
       img: '../../assets/images/dga-icons/handshake-regular.svg',
     },
   ];

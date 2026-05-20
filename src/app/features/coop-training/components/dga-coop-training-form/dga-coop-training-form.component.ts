@@ -602,11 +602,11 @@ export class DgaCoopTrainingFormComponent {
       { value: 'Communication and Marketing', label: this.en == 'en' ? 'Communication and Marketing' : 'التواصل والتسويق' },
       { value: 'Research and Innovation', label: this.en == 'en' ? 'Research and Innovation' : 'الأبحاث والإبتكار' },
       { value: 'Project Management', label: this.en == 'en' ? 'Project Management' : 'إدارة المشاريع' },
-      { value: 'Strategy and Planning', label: this.en == 'en' ? 'Strategy and Planning' : 'الإستراتيجية والتخطيط' },
+      { value: 'Strategy and Planning', label: this.en == 'en' ? 'Strategy and Planning' : 'الاستراتيجية والتخطيط' },
       { value: 'Financial Management', label: this.en == 'en' ? 'Financial Management' : 'الإدارة المالية' },
       { value: 'Supply Chain', label: this.en == 'en' ? 'Supply Chain' : 'سلاسل الإمداد' },
       { value: 'Creative Design', label: this.en == 'en' ? 'Creative Design' : 'التصميم الإبداعي' },
-      { value: 'Sustainability and Environment', label: this.en == 'en' ? 'Sustainability and Environment' : 'الإستدامة والبيئة' },
+      { value: 'Sustainability and Environment', label: this.en == 'en' ? 'Sustainability and Environment' : 'الاستدامة والبيئة' },
       { value: 'Water Desalination', label: this.en == 'en' ? 'Water Desalination' : 'تحلية المياه' }
     ];
   }
