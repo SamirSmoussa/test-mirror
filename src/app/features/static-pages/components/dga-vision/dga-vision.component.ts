@@ -102,8 +102,13 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'National Transformation Program',
         },
         content: {
-          ar: 'تساهم الهيئة من خلال إدارة الأمن المائي والتخطيط التكاملي للبنية التحتية لإمدادات المياه لضمان استدامة الموارد المائية وتحسين كفاءة إدارة الطلب على المياه. كما تدعم الهيئة التحول الرقمي عن طريق إدارة وأتمتة بيانات منظومة المياه.',
-          en: 'The Authority contributes through water security management and integrated infrastructure planning for water supply, aiming to ensure the sustainability of water resources and improve the efficiency of water demand management. The Authority also supports digital transformation by managing and automating water system data.',
+          ar: `تساهم الهيئة من خلال إدارة الأمن المائي والتخطيط التكاملي للبنية التحتية لإمدادات المياه لضمان استدامة الموارد المائية وتحسين كفاءة إدارة الطلب على المياه. كما تدعم الهيئة التحول الرقمي عن طريق إدارة وأتمتة بيانات منظومة المياه.
+
+وفي إطار هذه المساهمة، بلغت القدرة الإنتاجية لمنظومة المياه أكثر من 16.14 مليون م³ يومياً، كما تم تطوير أنظمة النقل بأطوال بلغت 18.5 ألف كم، ورفع قدرات نقل الشبكات وخطوط الأنابيب إلى 17.2 مليون م³ يومياً، إضافة إلى تطوير سعات تخزين المياه لتتجاوز 30 مليون م³، والتوسع في خدمات المياه الشبكية لتصل إلى 84.4%، وتحسين مدة إيصال خدمات المياه بنسبة 24%.`,
+          en: `The Authority contributes through water security management and integrated infrastructure planning for water supply systems to ensure the sustainability of water resources and improve water demand management efficiency. The Authority also supports digital transformation through the management and automation of water system data.
+
+As part of this contribution, the production capacity of the water system has exceeded 16.14 million m³ per day. Transmission systems have also been developed, reaching 18.5 thousand km in length, while network and pipeline transmission capacity has increased to 17.2 million m³ per day. In addition, water storage capacity has been expanded to exceed 30 million m³, networked water services have expanded to reach 84.4%, and the time required to deliver water services has improved by 24%.
+`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v1_en.png' : 'assets/images/vision/v1.png',
       },
@@ -113,8 +118,14 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'National Industrial Development and Logistics Program',
         },
         content: {
-          ar: 'تدعم الهيئة التنمية الاقتصادية عبر تمكين المحتوى المحلي بقطاع المياه بطرح فرص وتوطين صناعة المياه، ودعم تطوير تقنيات متقدمة لمعالجة مياه الصرف الصحي ورفع نسبة إعادة استخدام المياه المعالجة للأغراض الصناعية، وذلك لتلبية احتياجات المناطق الاقتصادية والمدن الصناعية.',
-          en: 'The Authority supports economic development by enabling local content in the water sector through the introduction of investment opportunities and the localization of the water industry. It also supports the development of advanced technologies for wastewater treatment and works to increase the reuse rate of treated water for industrial purposes, in order to meet the needs of economic zones and industrial cities.',
+          ar: `تدعم الهيئة التنمية الاقتصادية عبر تمكين المحتوى المحلي بقطاع المياه بطرح فرص وتوطين صناعة المياه، ودعم تطوير تقنيات متقدمة لمعالجة مياه الصرف الصحي ورفع نسبة إعادة استخدام المياه المعالجة للأغراض الصناعية، وذلك لتلبية احتياجات المناطق الاقتصادية والمدن الصناعية.
+
+وتعزيزاً لهذا الدور، أسهمت الهيئة في رفع نسبة المحتوى المحلي إلى 66.1%، بإجمالي إنفاق محلي بلغ 23.4 مليار ريال، وبقيمة تكلفة تصل إلى 36 مليار ريال، كما تم رفع سعة محطات معالجة مياه الصرف الصحي المرخصة للقطاعين العام والخاص إلى أكثر من 7.81 مليون م³ يومياً، بما يدعم إعادة استخدام المياه المعالجة للأغراض الصناعية.
+`,
+          en: `The Authority supports economic development by enabling local content in the water sector, offering opportunities, localizing the water industry, supporting the development of advanced wastewater treatment technologies, and increasing the reuse of treated water for industrial purposes to meet the needs of economic zones and industrial cities.
+
+In support of this role, the Authority contributed to increasing the local content rate to 66.1%, with total local spending of SAR 23.4 billion and initiatives with a total cost of up to SAR 36 billion. The licensed capacity of wastewater treatment plants for the public and private sectors has also increased to more than 7.81 million m³ per day, supporting the reuse of treated water for industrial purposes.
+`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v2_en.png' : 'assets/images/vision/v2.png',
       },
@@ -124,8 +135,14 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'Human Capability Development Program',
         },
         content: {
-          ar: 'تساهم الهيئة من خلال تقديم برامج تدريبية متخصصة وشهادات مهنية احترافية لتطوير الكوادر الوطنية في قطاع المياه وتلبية احتياج سوق العمل الحالي والمستقبلي، وتعزيز الابتكار والبحث العلمي في مجال إدارة الموارد المائية.',
-          en: 'The Authority contributes by offering specialized training programs and professional certifications to develop national talent in the water sector and meet current and future labor market needs. It also works to promote innovation and scientific research in the field of water resources management. ',
+          ar: `تساهم الهيئة من خلال تقديم برامج تدريبية متخصصة وشهادات مهنية احترافية لتطوير الكوادر الوطنية في قطاع المياه وتلبية احتياج سوق العمل الحالي والمستقبلي، وتعزيز الابتكار والبحث العلمي في مجال إدارة الموارد المائية.
+
+وفي هذا السياق، عززت الهيئة دورها في بناء القدرات الوطنية من خلال أكاديمية المياه، التي قدمت خدمات تدريبية لأكثر من 15 ألف متدرب ومتدربة، عبر برامج تدريبية متخصصة وشهادات مهنية احترافية تسهم في تأهيل الكوادر الوطنية المتخصصة في قطاع المياه.
+`,
+          en: `The Authority contributes by providing specialized training programs and professional certifications to develop national talent in the water sector, meet current and future labor market needs, and promote innovation and scientific research in water resources management.
+
+In this context, the Authority has strengthened its role in building national capabilities through the Water Academy, which provided training services to more than 15,000 male and female trainees through specialized training programs and professional certifications that contribute to qualifying national talent specialized in the water sector.
+`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v3_en.png' : 'assets/images/vision/v3.png',
       },
@@ -135,8 +152,14 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'Quality of Life Program',
         },
         content: {
-          ar: 'تعمل الهيئة على تحسين جودة الحياة من خلال ضبط جودة المياه بمراقبة الالتزام والامتثال ورفع كفاءة خدمات المياه والصرف الصحي، وضمان استدامة الإمدادات المائية، وتحسين البيئة المحلية والصحة العامة عن طريق مراقبة الالتزام والامتثال للمعايير التشغيلية البيئية.',
-          en: 'The Authority works to enhance quality of life by regulating water quality through compliance monitoring, improving the efficiency of water and sanitation services, and ensuring the sustainability of water supply. It also contributes to improving the local environment and public health by monitoring adherence to environmental operational standards.',
+          ar: `تعمل الهيئة على تحسين جودة الحياة من خلال ضبط جودة المياه، بمراقبة الالتزام والامتثال ورفع كفاءة خدمات المياه والصرف الصحي، وضمان استدامة الإمدادات المائية، وتحسين البيئة المحلية والصحة العامة عن طريق مراقبة الالتزام والامتثال للمعايير التشغيلية البيئية.
+
+وتتجسد هذه المساهمة في استمرار جهود الهيئة لرفع موثوقية الخدمات المقدمة للمستفيدين، وتعزيز كفاءة خدمات المياه والصرف الصحي، ودعم استدامة الإمدادات المائية، بما يسهم في تحسين البيئة المحلية والصحة العامة.
+`,
+          en: `The Authority works to improve quality of life by controlling water quality, monitoring compliance and Commitment, improving the efficiency of water and wastewater services, ensuring the sustainability of water supplies, and improving the local environment and public health through monitoring compliance with operational and environmental standards.
+
+This contribution is reflected in the Authority’s continued efforts to enhance the reliability of services provided to beneficiaries, improve the efficiency of water and wastewater services, and support the sustainability of water supplies, contributing to the improvement of the local environment and public health.
+`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v4_en.png' : 'assets/images/vision/v4.png',
       },
@@ -146,8 +169,14 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'Health Sector Transformation Program',
         },
         content: {
-          ar: 'تدعم الهيئة جهود القطاع الصحي من خلال توفير مياه نظيفة وصحية للمستشفيات والمرافق الصحية. كما تعمل على تطوير تقنيات لمعالجة مياه الصرف الصحي بشكل آمن وصديق للبيئة، مما يساهم في الحفاظ على الصحة العامة.',
-          en: 'The Authority supports the healthcare sector by providing clean and safe water to hospitals and healthcare facilities. It also works on developing environmentally friendly and safe technologies for wastewater treatment, contributing to the protection of public health. ',
+          ar: `تدعم الهيئة جهود القطاع الصحي من خلال توفير مياه نظيفة وصحية للمستشفيات والمرافق الصحية. كما تعمل على تطوير تقنيات لمعالجة مياه الصرف الصحي بشكل آمن وصديق للبيئة، مما يساهم في الحفاظ على الصحة العامة.
+
+واستكمالاً لهذا الدور، تسهم الهيئة في تعزيز موثوقية خدمات المياه للمرافق الصحية، ودعم الحلول الآمنة لمعالجة مياه الصرف الصحي، بما يرفع جودة الخدمات المرتبطة بالمياه ويدعم حماية الصحة العامة.
+`,
+          en: `The Authority supports the efforts of the health sector by providing clean and healthy water to hospitals and healthcare facilities. It also works to develop technologies for treating wastewater in a safe and environmentally friendly manner, contributing to the protection of public health.
+
+In continuation of this role, the Authority contributes to enhancing the reliability of water services for healthcare facilities and supporting safe wastewater treatment solutions, thereby improving the quality of water-related services and supporting the protection of public health.
+`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v5_en.png' : 'assets/images/vision/v5.png',
       },
@@ -157,8 +186,13 @@ export class DgaVisionComponent implements OnInit, AfterViewInit {
           en: 'Pilgrim Experience Program',
         },
         content: {
-          ar: 'بضمان جودة المياه وتلبية احتياج منطقتي مكة المكرمة والمدينة المنورة من المياه خلال موسم الحج، مما يساهم في إثراء تجربة ضيوف الرحمن وضمان راحتهم وسلامتهم.',
-          en: 'By ensuring water quality and meeting the water needs of the Makkah and Madinah regions during the Hajj season, the Authority contributes to enriching the experience of pilgrims while safeguarding their comfort and safety.',
+          ar: `بضمان جودة المياه وتلبية احتياج منطقتي مكة المكرمة والمدينة المنورة من المياه خلال موسم الحج، مما يساهم في إثراء تجربة ضيوف الرحمن وضمان راحتهم وسلامتهم.
+
+وتعزيزاً لجاهزية منظومة المياه خلال موسم حج 1446هـ، وفرت الهيئة قدرة إنتاجية يومية للمياه المحلاة تزيد على 1.2 مليون م³ يومياً، وضخت أكثر من 10 ملايين م³ من المياه، عبر شبكات رئيسية تمتد إلى 1,316 كم، إلى جانب تنفيذ أكثر من 6,500 جولة متابعة ميدانية لضمان جودة الخدمة واستمرارية الإمداد خلال الموسم.
+`,
+          en: `By ensuring water quality and meeting the water needs of Makkah Al-Mukarramah and Madinah Al-Munawwarah during the Hajj season, the Authority contributes to enriching the experience of pilgrims and ensuring their comfort and safety.
+
+To enhance the readiness of the water system during the 1446 AH Hajj season, the Authority provided daily desalinated water production capacity exceeding 1.2 million m³ per day and pumped more than 10 million m³ of water through main networks extending 1,316 km. In addition, more than 6,500 field monitoring rounds were conducted to ensure service quality and supply continuity throughout the season.`,
         },
         img: this.en == 'en' ? 'assets/images/vision/v6_en.png' : 'assets/images/vision/v6.png',
       },

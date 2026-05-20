@@ -164,7 +164,7 @@ export class DgaDashboardsComponent implements OnInit {
     {
       title: {
         en: 'Monitoring Performance Indicators and Financial Sustainability of the Sector',
-        ar: 'مراقبة مؤشرات الأداء والاستدامة الماليه للقطاع',
+        ar: 'مراقبة مؤشرات الأداء والاستدامة المالية للقطاع',
       },
       img: '../../assets/images/dga-icons/presentation-online.svg'
     },

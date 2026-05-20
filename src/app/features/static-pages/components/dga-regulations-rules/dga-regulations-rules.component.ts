@@ -358,7 +358,7 @@ export class DgaRegulationsRulesComponent implements OnInit {
       external: false,
 
       id: '6',
-      TitleAr: 'الإستراتيجية الوطنية للمياه لعام 1439هـ',
+      TitleAr: 'الاستراتيجية الوطنية للمياه لعام 1439هـ',
       TitleEn: 'National Water Strategy 1439H',
       categoryAr: 'القرارات',
       categoryEn: 'Decisions',

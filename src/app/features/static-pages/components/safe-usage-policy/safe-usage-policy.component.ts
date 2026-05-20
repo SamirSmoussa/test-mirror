@@ -127,7 +127,7 @@ export class SafeUsagePolicyComponent implements OnInit {
 
   privacyPolicyContent3: ILocalizedItem = {
     en: 'All information provided by website visitors is considered the property of the Authority, which reserves the right to use this information for any purpose. The Authority may also utilize any ideas, concepts, expertise, or techniques contained in any information submitted by a visitor to this website.',
-    ar: 'تعد جميع المعلومات المقدمة من زوار الموقع ملكًا للمؤسسة التي يحق لها استخدام هذه المعلومات لأي غرض، وكذلك استخدام أيّ أفكار، أو مفاهيم، أو أيّ خبرة، أو تقنية تحتويها أيّ معلومات يوفرها أيّ زائر لهذا الموقع.',
+    ar: 'تعد جميع المعلومات المقدمة من زوار الموقع ملكًا للهيئة التي يحق لها استخدام هذه المعلومات لأي غرض، وكذلك استخدام أيّ أفكار، أو مفاهيم، أو أيّ خبرة، أو تقنية تحتويها أيّ معلومات يوفرها أيّ زائر لهذا الموقع.',
   };
 
   // Roles and Responsibilities section

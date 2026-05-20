@@ -17,10 +17,10 @@
               supervisory and regulatory level" +
               " and strategic support for the sector through regulatory oversite and supervision, sustainable water
               management, improving services," +
-              " enhancing capabilities and economic growth, innovation and technology, and environmental protection."
+              " enhancing capabilities and economic growth, innovation and technology, and environmental protection. The Authority shall also enjoy a public legal personality, as well as financial and administrative independence, and it shall be organizationally linked to His Excellency the Minister of Environment, Water, and Agriculture."
               : "الهيئة السعودية للمياه هي الجهة المختصة في المملكة بجميع شؤون منظومة المياه على المستويين الإشرافي
               والتنظيمي، وتقديم الدعم الإستراتيجي للقطاع من خلال الرقابة التنظيمية، والإشراف، وإدارة المياه المستدامة،
-              وتحسين الخدمات، وتعزيز القدرات، والنمو الاقتصادي، والابتكار والتقنية، وحماية البيئة.​"
+              وتحسين الخدمات، وتعزيز القدرات، والنمو الاقتصادي، والابتكار والتقنية، وحماية البيئة كما تتمتع الهيئة بالشخصية الاعتبارية العامة، والاستقلال المالي والإداري، وترتبط تنظيميًا بمعالي وزير البيئة والمياه والزراعة.​"
               }}
             </p>
           </app-content>
@@ -69,12 +69,14 @@
                 ? "The Saudi Water Authority was established pursuant to Cabinet Resolution No. (918) dated 28/10/1445
                 AH, which approved the transformation of the Saline Water Conversion Corporation into an authority named
                 the Saudi Water Authority. It was designated as the regulator of water service activities in the
-                Kingdom."
+                Kingdom. The Authority enjoys a public legal personality and financial and administrative independence,
+                and is organizationally affiliated with His Excellency the Minister of Environment, Water and
+                Agriculture."
                 :"تأسست الهيئة السعودية للمياه بموجب قرار مجلس الوزراء رقم (918) بتاريخ 28 /10 /1445هـ، القاضي بالموافقة
                 على تحويل (المؤسسة العامة لتحلية المياه المالحة) إلى هيئة باسم (الهيئة السعودية للمياه)؛ لتكون الجهة
-                المنظِّمة لأنشطة خدمات المياه.​
-
-                ​"
+                المنظِّمة لأنشطة خدمات المياه.​ حيث تتمتع الهيئة بالشخصية الاعتبارية العامة، والاستقلال المالي والإداري،
+                وترتبط تنظيميًّا بمعالي وزير البيئة والمياه والزراعة
+                "
                 }}
               </p>
             </app-content>
@@ -122,12 +124,35 @@
               </p>
             </app-content>
           </div>
+
+          <div>
+            <h4 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="700"
+              class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] ps-4 border-[var(--dga-green-text-color)] mb-7">
+              {{ en == "en" ? "objectives" : "اهدافنا" }}
+            </h4>
+            <app-content>
+              <p class="dga-text-title-desc mb-7" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+                data-aos-delay="800">
+                {{
+                en == "en"
+                ? "
+                The Authority aims to regulate, oversee, and develop the methods of works and services related to water activities, in a manner that contributes to enhancing financial sustainability and achieving the objectives of Saudi Vision 2030.
+                "
+                : "
+                تهدف الهيئة السعودية للمياه إلى تنظيم الأعمال والخدمات المتعلقة بأنشطة المياه والرقابة عليها وتطوير أساليبها؛ بما يُسهم في تعزيز الاستدامة المالية وتحقيق أهداف رؤية المملكة.
+                "
+                }}
+              </p>
+            </app-content>
+          </div>
+          
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Second Section -->
+
+  <!-- Values -->
   <section class="relative w-full   pb-20">
     <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
       data-aos-once="true">
@@ -152,5 +177,51 @@
     </div>
   </section>
 
+  <!-- Authority Mandate -->
+  <section class="relative w-full pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{ authorityMandatesTitle[language] }}
+      </h2>
 
+      <app-content>
+        <ol class="leading-relaxed space-y-4 list-decimal list-inside">
+          <li *ngFor="let mandate of authorityMandates; let i = index" data-aos="fade-up"
+            [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 50) + 300" [attr.data-aos-once]="'true'"
+            class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ mandate[language] }}
+          </li>
+        </ol>
+      </app-content>
+    </div>
+  </section>
+
+<!--
+  <section class="relative w-full   pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)] ">
+        {{ valuesTitle[language] }}
+      </h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-[24px] w-[80%] md:w-full mx-auto">
+        <ng-container *ngFor="let value of values; let i = index">
+          <div data-aos="fade-up" [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 100) + 300" [attr.data-aos-once]="'true'"
+            class=" flex gap-6 flex-col items-center justify-start">
+            <img [src]="value.icon" [alt]="value.en" class="w-[24px]">
+            <h3 class="text-[24px] text-center xl:text-[36px] text-[var(--dga-green-text-color-darker)]">
+              {{language === "ar" ? value.ar : value.en}}
+            </h3>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+-->
 </app-dga-page-container>

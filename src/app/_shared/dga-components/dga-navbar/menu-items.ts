@@ -42,7 +42,7 @@ export const menuItems: MenuItem[] = [
             url: '/about-us',
           },
           {
-            title: 'إستراتيجية الهيئة السعودية للمياه',
+            title: 'استراتيجية الهيئة السعودية للمياه',
             titleEn: 'Saudi Water Authority Strategy',
             url: '/swa-strategy',
           },
@@ -73,7 +73,7 @@ export const menuItems: MenuItem[] = [
           },
           {
             title: 'المحتوى المحلي',
-            titleEn: 'Local Content and Strategic Partnerships Deputyship',
+            titleEn: 'Local Content',
             url: '/local-content',
           },
           {
@@ -95,7 +95,7 @@ export const menuItems: MenuItem[] = [
             url: '/vision',
           },
           {
-            title: 'الإستراتيجية الوطنية للمياه',
+            title: 'الاستراتيجية الوطنية للمياه',
             titleEn: 'National Water Strategy',
             url: '/water-strategy',
           },

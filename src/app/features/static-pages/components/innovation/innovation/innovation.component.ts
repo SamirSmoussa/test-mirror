@@ -111,7 +111,7 @@ export class InnovationComponent {
   > = {
     en: [
       {
-        number: '74',
+        number: '76',
         text: 'Registered specialized patents',
       },
       {
@@ -153,7 +153,7 @@ export class InnovationComponent {
     ],
     ar: [
       {
-        number: '74',
+        number: '76',
         text: 'براءة اختراع نوعية مسجلة',
       },
       {
