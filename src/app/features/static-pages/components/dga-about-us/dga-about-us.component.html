@@ -151,28 +151,6 @@
     </div>
   </div>
 
-  <!-- Authority Mandate -->
-  <section class="relative w-full pb-20">
-    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
-      data-aos-once="true">
-      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
-        data-aos-once="true"
-        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
-        {{ authorityMandatesTitle[language] }}
-      </h2>
-
-      <app-content>
-        <ol class="leading-relaxed space-y-4 list-decimal list-inside">
-          <li *ngFor="let mandate of authorityMandates; let i = index" data-aos="fade-up"
-            [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
-            [attr.data-aos-delay]="(i * 50) + 300" [attr.data-aos-once]="'true'"
-            class="dga-text-title-desc text-[var(--dga-black-text-color)]">
-            {{ mandate[language] }}
-          </li>
-        </ol>
-      </app-content>
-    </div>
-  </section>
 
   <!-- Values -->
   <section class="relative w-full   pb-20">
@@ -196,6 +174,29 @@
           </div>
         </ng-container>
       </div>
+    </div>
+  </section>
+
+  <!-- Authority Mandate -->
+  <section class="relative w-full pb-20">
+    <div class="dga-container py-5 lg:py-10" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out"
+      data-aos-once="true">
+      <h2 data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200"
+        data-aos-once="true"
+        class="dga-text-30 text-[var(--dga-black-text-color)] relative border-s-[6px] mb-10 ps-4 border-[var(--dga-green-text-color)]">
+        {{ authorityMandatesTitle[language] }}
+      </h2>
+
+      <app-content>
+        <ol class="leading-relaxed space-y-4 list-decimal list-inside">
+          <li *ngFor="let mandate of authorityMandates; let i = index" data-aos="fade-up"
+            [attr.data-aos-duration]="'600'" [attr.data-aos-easing]="'ease-out'"
+            [attr.data-aos-delay]="(i * 50) + 300" [attr.data-aos-once]="'true'"
+            class="dga-text-title-desc text-[var(--dga-black-text-color)]">
+            {{ mandate[language] }}
+          </li>
+        </ol>
+      </app-content>
     </div>
   </section>
 
