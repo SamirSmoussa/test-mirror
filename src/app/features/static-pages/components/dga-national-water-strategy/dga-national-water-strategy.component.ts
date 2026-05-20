@@ -31,7 +31,7 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   ];
   pageName: ILocalizedItem = {
     en: 'National Water Strategy',
-    ar: 'الإستراتيجية الوطنية للمياه',
+    ar: 'الاستراتيجية الوطنية للمياه',
   };
   // Message data
   message: ILocalizedItem = {
@@ -47,7 +47,7 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
 
   strategicObjectivesTitle: ILocalizedItem = {
     en: 'Strategic Objectives',
-    ar: 'الأهداف الإستراتيجية',
+    ar: 'الأهداف الاستراتيجية',
   };
   strategicObjectives = [
     {
@@ -78,12 +78,12 @@ export class DgaNationalWaterStrategyComponent implements OnInit {
   ];
   description: ILocalizedItem = {
     en: 'This page previews the strategic goals of the Saudi Water Authority, which aim to enhance water resources management, improve water services, and ensure sustainability for future generations.',
-    ar: 'تستعرض هذه الصفحة الأهداف الإستراتيجية لهيئة المياه السعودية، والتي تهدف إلى تعزيز إدارة الموارد المائية، وتحسين خدمات المياه، وضمان الاستدامة للأجيال القادمة.',
+    ar: 'تستعرض هذه الصفحة الأهداف الاستراتيجية لهيئة المياه السعودية، والتي تهدف إلى تعزيز إدارة الموارد المائية، وتحسين خدمات المياه، وضمان الاستدامة للأجيال القادمة.',
     img: '../../assets/images/dga-image/dga-water-strategy-6.webp',
   };
   keywords: ILocalizedItem = {
     en: 'water management, water services, strategic goals, Saudi Water Authority',
-    ar: 'إدارة المياه،  خدمات المياه، الأهداف الإستراتيجية، هيئة المياه السعودية',
+    ar: 'إدارة المياه،  خدمات المياه، الأهداف الاستراتيجية، هيئة المياه السعودية',
     img: 'assets/images/dga/strategic-goals.webp',
   };
   constructor(

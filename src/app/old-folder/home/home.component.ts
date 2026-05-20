@@ -143,7 +143,7 @@ export class HomeComponent implements OnInit {
       id: 2,
       name: this.en != "en" ? "النقل والخزن" : 'Transmission',
       definition: this.en !== "en" ?
-        `<span class="font-bold text-[#3FBFFF]">تتم عملية</span> نقل المياه المنتجة من خلال أنظمة نقل مياه رئيسية ذات سعات عالية بأنابيب تتجاوز أطوالها آلاف الكيلومترات موازية للقدرات الإنتاجية للإيصال لجميع مناطق المملكة ويتم تخزين هذه المياه عبر خزانات إستراتيجية وتشغيلية ذات تقنيات متقدمة لإمداد آمن.
+        `<span class="font-bold text-[#3FBFFF]">تتم عملية</span> نقل المياه المنتجة من خلال أنظمة نقل مياه رئيسية ذات سعات عالية بأنابيب تتجاوز أطوالها آلاف الكيلومترات موازية للقدرات الإنتاجية للإيصال لجميع مناطق المملكة ويتم تخزين هذه المياه عبر خزانات استراتيجية وتشغيلية ذات تقنيات متقدمة لإمداد آمن.
         ` :
         `
         The process of transferring produced water is through water transmission systems with high capacities and pipe lengths exceeding thousands of kilometers, relative to the production capacity, to reach all regions of the Kingdom. The water is kept in specialized tanks equipped with advanced technology to ensure safe distribution.

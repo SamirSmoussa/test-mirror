@@ -51,14 +51,14 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
   // Strategy and Policies
   strategyAndPoliciesTitle: ILocalizedItem = {
     en: 'Strategy and Policies',
-    ar: 'الإستراتيجية والسياسات ',
+    ar: 'الاستراتيجية والسياسات ',
 
   };
   strategyAndPolicies = [
     {
       title: {
         en: 'National Water Strategy',
-        ar: 'إستراتيجية المياه الوطنية',
+        ar: 'استراتيجية المياه الوطنية',
       },
       img: '../../assets/images/dga-icons/give-blood.svg'
     },
@@ -194,7 +194,7 @@ export class DgaWaterKeyResidentialWaterComponent implements OnInit {
     {
       title: {
         en: 'Monitoring Performance Indicators and Financial Sustainability of the Sector',
-        ar: 'مراقبة مؤشرات الأداء والاستدامة الماليه للقطاع',
+        ar: 'مراقبة مؤشرات الأداء والاستدامة المالية للقطاع',
       },
       img: '../../assets/images/dga-icons/presentation-online.svg'
     },
