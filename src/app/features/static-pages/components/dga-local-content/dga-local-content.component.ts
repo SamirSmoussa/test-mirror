@@ -196,7 +196,7 @@ export class DgaLocalContentComponent {
   ];
 
   pageName: ILocalizedItem = {
-    en: 'Local Content and Strategic Partnerships Deputyship',
+    en: 'Local Content',
     ar: 'المحتوى المحلي',
   };
 
