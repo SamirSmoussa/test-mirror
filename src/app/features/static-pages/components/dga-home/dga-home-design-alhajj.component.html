@@ -7,10 +7,10 @@
             <ng-container *ngIf="isBrowser">
                 <div class="absolute inset-0 w-full h-full">
                     <picture class="h-full w-full lg:aspect-[18/27] block">
-                        <source srcset="assets/images/alhajj/hero-section.png"
-                            media="(max-width: 440px)">
+                        <source srcset="assets/images/alhajj/hero-section-mobile.png"
+                            media="(max-width: 430px)">
                         <img src="assets/images/alhajj/hero-section.png" alt="Image 1"
-                            class="h-full w-full object-cover lg:aspect-[18/27] block alhajj-img-anim">
+                            class="h-full w-full lg:aspect-[18/27] block">
                     </picture>
                 </div>
             </ng-container>
@@ -167,7 +167,7 @@
   </section>
   
   <!-- divider -->
-<img *ngIf="isMobileDivider" src="assets/images/alhajj/divid-hajj.svg" alt="" class="w-full" />
+<img *ngIf="isMobileDivider" src="assets/images/alhajj/divider-mobile.svg" alt="" class="w-full" />
 <img *ngIf="!isMobileDivider" src="assets/images/alhajj/divid-hajj.svg" alt="" class="w-[95%] mx-auto" />
 
   
@@ -230,7 +230,7 @@
         <app-dga-latest-news></app-dga-latest-news>
       </div>
     </div>
-    <img *ngIf="isMobileDivider" src="assets/images/alhajj/divid-hajj.svg" alt="" class="w-full" />
+    <img *ngIf="isMobileDivider" src="assets/images/alhajj/divider-mobile.svg" alt="" class="w-full" />
     <img *ngIf="!isMobileDivider" src="assets/images/alhajj/divid-hajj.svg" alt="" class="w-[95%] mx-auto" />
   </section>
   
